@@ -33,6 +33,7 @@ const GD = {
   spR: { OpenArea: 8, Corridor: 3, CreatureNest: 4, LargeWreck: 10, RewardArea: 6 },
   spD: { OpenArea: 2, Corridor: 1, CreatureNest: 4, LargeWreck: 1, RewardArea: 2 },
   khoGiu: { 'DL-G01': 0.4, 'DL-G02': 1.3, 'DL-G04': 1.2, 'DL-G05': 1.6 }, hazDmg: 10, hazNhip: 5, hazGap: 0.3, luonCanh: 9, khung: 9, giuBeacon: 5, nhamLam: 60, nhamTui: 1 / 3, denCinder: 80, cinderGiay: 170, bossGiay: 60,
+  themQuang: 0, // GD-183, bản 149: phần node Quặng thêm ở khu Gần và Giữa. Đặt bằng --them-quang 0.25. shortcut: chưa có trong config, đọc từ config khi 149 thêm trường
   truyen: { mo: 5, ingrid: 2.5, linh: 2.5, huongDan: 1.9, manhMoi: 1.5, ket: 4 }, suaPhut: 0.6, chuanBiChuyen: 0.9, chuanBiBan: 1.0, ngu: 0.4,
 };
 
@@ -145,6 +146,7 @@ export function taoMap(R, nguoi = 1, luoi = LUOI.dangA) {
   const cho = n => ({ x: n.cho[0] + (R() - 0.5) * 8, y: n.cho[1] + (R() - 0.5) * 6 }), oGhep = (z, f = () => true) => o(...chon(R, Object.values(luoi.o).filter(q => q.loai === 'ghep' && q.khu === z && f(q)), () => 1).o);
   for (const n of mo) for (let i = 0; i < (thuong[n.so] || 0); i++) { const ds1 = ds.filter(q => q.id && !q.ngach && ['ghep', 'tay'].includes(luoi.o[[Math.floor(q.x / w), Math.floor((q.y - luoi.y0) / h)]]?.loai) && luoi.o[[Math.floor(q.x / w), Math.floor((q.y - luoi.y0) / h)]].khu === n.khu); if (ds1.length) Object.assign(chon(R, ds1, () => 1), cho(n), { ngach: n.so }); }
   const ca = [[3, 'Mid'], [6, 'Mid'], [10, 'Far'], [0, 'Far']].map(([so, z]) => { const n = mo.find(k => k.so === so); return n ? cho(n) : oGhep(z); });
+  if (GD.themQuang) for (const q of ds.filter(d => d.id === 'SLV-102' && !d.ngach)) { const c = Math.floor(q.x / w), r = Math.floor((q.y - luoi.y0) / h), khu = luoi.o[[c, r]]?.khu; if ((khu === 'Near' || khu === 'Mid') && R() < GD.themQuang) ds.push({ ...o(c, r), id: 'SLV-102' }); }
   // Gần trạm thì thưa (map.md 2.4 ý 13), cùng luật với greybox-web/src/map/ghep-dang.mjs. Đặt đủ rồi mới bớt nên quặng và hai khu kia không đổi.
   let quanhEmber = 0; const cach = q => Math.hypot(q.x, q.y - 36), bot = new Set();
   for (const q of ds.filter(d => d.loai).sort((a, b) => cach(a) - cach(b))) { const d = cach(q);
@@ -454,9 +456,10 @@ export { B as BANG, P as thamSo, REC, UPG, PROD, CS, CP, EQ, LOAI, kg, phan, tb 
 if (process.argv[1] && fileURLToPath(import.meta.url).toLowerCase() === process.argv[1].replace(/\//g, '\\').toLowerCase() || process.argv.includes('--chay')) import('./scrapmaw.mjs').then(sm => { SM = sm;
   const co = (k, m) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : m; };
   const N = +co('--lan', 200), S0 = +co('--seed', 2212), HS = by('PlayerBehavior', 'PlayerBehaviorID'), ra = []; const w = s => ra.push(s), f = (x, n = 1) => x.toFixed(n).replace('.', ','), pc = x => Math.round(x * 100) + '%';
+  if (co('--them-quang')) { GD.themQuang = +co('--them-quang'); if (!(GD.themQuang >= 0 && GD.themQuang <= 1)) throw Error('--them-quang từ 0 đến 1'); }
   const OXY1 = P('OxygenProfile', 'oxy_lv1', 'OxygenCapacity');
   const lap = fn => Array.from({ length: N }, (_, i) => fn(rng(S0 + i * 7919)));
-  w('# Kết quả sim cân bằng chương 1'); w(''); w(`Chạy bằng \`sim/chuong-1.mjs\`, ${N} lần mỗi dòng, seed ${S0}. Số đọc từ \`config/chuong-1/\`${RIENG ? `, đè bằng \`${RIENG}\`` : ''}. Đây là phép tính trên mô hình, không phải playtest.`); w('');
+  w('# Kết quả sim cân bằng chương 1'); w(''); w(`Chạy bằng \`sim/chuong-1.mjs\`, ${N} lần mỗi dòng, seed ${S0}. Số đọc từ \`config/chuong-1/\`${RIENG ? `, đè bằng \`${RIENG}\`` : ''}${GD.themQuang ? `, thêm ${pc(GD.themQuang)} node Quặng ở khu Gần và Giữa (dự kiến bản 149)` : ''}. Đây là phép tính trên mô hình, không phải playtest.`); w('');
   const l = kiem(); w('## 1. Kiểm tĩnh'); w(''); w(l.length ? l.map(x => '- LỖI ' + x).join('\n') : 'Không lỗi (ID, enum, tham chiếu, kg, bắt được và tới được 3 sao, vật liệu trước dụng cụ, mua rồi bán lại, ngưỡng nhiệt, tầm và đạn Plasma Rifle).'); w('');
   w('## 2. Nhu cầu vật liệu bắt buộc'); w(''); w('| Việc | kg thô | Vật liệu thô |'); w('|---|---|---|'); const tong = {}; for (const [r, ten] of [['RPR-KH04', 'Khoang neo'], ['RPR-KH05', 'Xưởng'], ['RCP-205', 'Bộ kích nguồn'], ['RPR-KH06', 'Khoang liên lạc'], ['RPR-KH07', 'Cảng'], ['RPR-ENG1', 'Động cơ giai đoạn 1']]) { const o = thoCong(r); for (const k in o) tong[k] = (tong[k] || 0) + o[k]; w(`| ${ten} | ${f(kg(o))} | ${Object.entries(o).map(([k, v]) => v + ' ' + k).join(', ')} |`); } w(`| Tổng | ${f(kg(tong))} | ${Object.entries(tong).map(([k, v]) => v + ' ' + k).join(', ')} |`); w('');
   w('## 3. Bắt sống'); w(''); w('| Loài | Tether | Hồ sơ | Chết | 1 sao | 2 sao | 3 sao | Giây mỗi con | Tally trung bình |'); w('|---|---|---|---|---|---|---|---|---|');

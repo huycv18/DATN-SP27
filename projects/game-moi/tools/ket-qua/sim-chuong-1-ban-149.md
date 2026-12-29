@@ -1,6 +1,6 @@
-# Kết quả sim cân bằng chương 1, bộ số chờ cho bản 148
+# Kết quả sim cân bằng chương 1, dự kiến bản 149
 
-Chạy bằng `sim/chuong-1.mjs`, 400 lần mỗi dòng, seed 2212. Số đọc từ `config/chuong-1/`, đè bằng `projects/game-moi/ban-giao/hang-ban/gia-gd183` --binh 360,480 --hao 80:1,240:1.1,480:1.25 --giam-xa 0.5. Đây là phép tính trên mô hình, không phải playtest.
+Chạy bằng `sim/chuong-1.mjs`, 400 lần mỗi dòng, seed 2212. Số đọc từ `config/chuong-1/`, thêm 25% node Quặng ở khu Gần và Giữa (dự kiến bản 149). Đây là phép tính trên mô hình, không phải playtest.
 
 ## 1. Kiểm tĩnh
 
@@ -85,60 +85,60 @@ Bay gần:
 
 | Hồ sơ | Trang bị | Phút P50 | P10 đến P90 | kg mang về | Đầy túi | Thất bại | Mẫu mỗi chuyến | Tally mang về | Về bằng Beacon | Khu xa nhất |
 |---|---|---|---|---|---|---|---|---|---|---|
-| moi_can_than | Đầu game | 4,6 | 4,1 đến 5,4 | 25,2 | 21% | 0% | 5,5 | 541 | 0% | 48%, 52%, 0% |
-| tb_can_than | Đầu game | 4,7 | 4,1 đến 5,5 | 28,0 | 56% | 0% | 6,2 | 613 | 1% | 34%, 67%, 0% |
-| tb_can_than | Đủ dụng cụ | 4,5 | 3,8 đến 5,4 | 29,0 | 78% | 0% | 5,2 | 618 | 0% | 40%, 60%, 0% |
-| tb_can_bang | Đủ dụng cụ | 4,7 | 3,8 đến 5,5 | 29,4 | 88% | 0% | 5,2 | 625 | 0% | 36%, 64%, 0% |
-| gioi_can_bang | Đủ dụng cụ | 4,1 | 3,4 đến 5,1 | 29,7 | 98% | 0% | 5,3 | 642 | 0% | 38%, 62%, 0% |
-| tb_tham | Đủ dụng cụ | 5,6 | 5,2 đến 6,5 | 28,3 | 40% | 10% | 5,8 | 570 | 0% | 22%, 78%, 0% |
-| moi_can_than | Oxy 480 | 5,5 | 4,3 đến 6,6 | 29,6 | 93% | 0% | 5,3 | 625 | 0% | 37%, 63%, 0% |
-| tb_can_than | Oxy 480 | 4,8 | 3,8 đến 6,0 | 29,8 | 99% | 0% | 5,3 | 636 | 0% | 34%, 66%, 0% |
-| tb_can_than | Cargo 40 | 4,8 | 4,4 đến 5,7 | 32,8 | 9% | 0% | 6,1 | 705 | 0% | 37%, 63%, 0% |
-| tb_can_than | Oxy 480 và Cargo 40 | 6,2 | 5,3 đến 7,0 | 39,0 | 82% | 0% | 7,6 | 851 | 0% | 18%, 83%, 0% |
-| tb_can_than | Tether cấp 2 | 4,5 | 3,7 đến 5,3 | 29,0 | 79% | 0% | 5,1 | 620 | 0% | 41%, 60%, 0% |
+| moi_can_than | Đầu game | 4,5 | 4,0 đến 5,3 | 26,2 | 33% | 0% | 5,2 | 562 | 0% | 55%, 45%, 0% |
+| tb_can_than | Đầu game | 4,5 | 3,8 đến 5,2 | 28,6 | 70% | 0% | 5,9 | 620 | 0% | 41%, 59%, 0% |
+| tb_can_than | Đủ dụng cụ | 4,4 | 3,6 đến 5,1 | 29,1 | 81% | 0% | 5,0 | 614 | 0% | 46%, 54%, 0% |
+| tb_can_bang | Đủ dụng cụ | 4,5 | 3,6 đến 5,2 | 29,4 | 90% | 0% | 5,0 | 622 | 0% | 42%, 58%, 0% |
+| gioi_can_bang | Đủ dụng cụ | 4,0 | 3,2 đến 5,0 | 29,7 | 99% | 0% | 5,1 | 635 | 0% | 42%, 58%, 0% |
+| tb_tham | Đủ dụng cụ | 5,6 | 5,2 đến 6,5 | 28,3 | 42% | 6% | 5,6 | 583 | 0% | 25%, 75%, 0% |
+| moi_can_than | Oxy 480 | 5,2 | 4,1 đến 6,4 | 29,6 | 96% | 0% | 5,0 | 624 | 0% | 41%, 60%, 0% |
+| tb_can_than | Oxy 480 | 4,6 | 3,6 đến 5,9 | 29,8 | 100% | 0% | 5,1 | 632 | 0% | 40%, 60%, 0% |
+| tb_can_than | Cargo 40 | 4,8 | 4,4 đến 5,7 | 34,2 | 23% | 0% | 5,9 | 728 | 0% | 42%, 58%, 0% |
+| tb_can_than | Oxy 480 và Cargo 40 | 6,0 | 4,8 đến 6,9 | 39,2 | 85% | 0% | 7,1 | 849 | 0% | 24%, 76%, 0% |
+| tb_can_than | Tether cấp 2 | 4,4 | 3,6 đến 5,0 | 29,1 | 82% | 0% | 5,0 | 618 | 0% | 45%, 55%, 0% |
 
 Nhắm xa:
 
 | Hồ sơ | Trang bị | Phút P50 | P10 đến P90 | kg mang về | Đầy túi | Thất bại | Mẫu mỗi chuyến | Tally mang về | Về bằng Beacon | Khu xa nhất |
 |---|---|---|---|---|---|---|---|---|---|---|
-| moi_can_than | Đầu game | 4,2 | 3,6 đến 4,8 | 14,2 | 0% | 1% | 4,4 | 346 | 11% | 0%, 96%, 5% |
-| tb_can_than | Đầu game | 4,3 | 3,8 đến 5,1 | 16,5 | 1% | 1% | 5,4 | 423 | 24% | 0%, 75%, 26% |
-| tb_can_than | Đủ dụng cụ | 4,3 | 3,8 đến 5,1 | 17,9 | 1% | 0% | 4,7 | 432 | 23% | 0%, 77%, 23% |
-| tb_can_bang | Đủ dụng cụ | 4,7 | 4,1 đến 5,4 | 19,7 | 3% | 8% | 5,4 | 451 | 34% | 0%, 58%, 42% |
-| gioi_can_bang | Đủ dụng cụ | 4,7 | 4,2 đến 5,4 | 24,1 | 24% | 5% | 7,2 | 612 | 51% | 0%, 11%, 89% |
-| tb_tham | Đủ dụng cụ | 5,0 | 4,4 đến 5,8 | 22,0 | 5% | 41% | 6,5 | 347 | 57% | 0%, 35%, 65% |
-| moi_can_than | Oxy 480 | 5,7 | 4,9 đến 6,5 | 20,1 | 5% | 4% | 5,7 | 481 | 42% | 0%, 33%, 67% |
-| tb_can_than | Oxy 480 | 5,7 | 5,0 đến 6,5 | 25,8 | 37% | 2% | 7,9 | 674 | 52% | 0%, 1%, 99% |
-| tb_can_than | Cargo 40 | 4,3 | 3,8 đến 5,0 | 19,0 | 0% | 0% | 5,1 | 460 | 20% | 0%, 82%, 18% |
-| tb_can_than | Oxy 480 và Cargo 40 | 5,9 | 5,2 đến 6,6 | 28,2 | 8% | 1% | 8,5 | 732 | 51% | 0%, 5%, 96% |
-| tb_can_than | Tether cấp 2 | 4,2 | 3,7 đến 5,0 | 20,3 | 5% | 2% | 4,8 | 486 | 23% | 0%, 80%, 20% |
+| moi_can_than | Đầu game | 4,2 | 3,7 đến 4,9 | 14,5 | 0% | 1% | 4,4 | 352 | 9% | 0%, 96%, 4% |
+| tb_can_than | Đầu game | 4,3 | 3,8 đến 5,0 | 17,3 | 1% | 1% | 5,3 | 431 | 28% | 0%, 76%, 24% |
+| tb_can_than | Đủ dụng cụ | 4,3 | 3,8 đến 5,0 | 18,5 | 1% | 0% | 4,6 | 440 | 24% | 0%, 80%, 20% |
+| tb_can_bang | Đủ dụng cụ | 4,6 | 4,1 đến 5,4 | 19,8 | 3% | 5% | 5,1 | 458 | 35% | 0%, 61%, 39% |
+| gioi_can_bang | Đủ dụng cụ | 4,7 | 4,3 đến 5,5 | 24,1 | 25% | 7% | 6,9 | 592 | 52% | 0%, 13%, 88% |
+| tb_tham | Đủ dụng cụ | 4,9 | 4,4 đến 5,7 | 22,0 | 5% | 41% | 5,8 | 341 | 49% | 0%, 35%, 65% |
+| moi_can_than | Oxy 480 | 5,6 | 4,9 đến 6,4 | 20,1 | 5% | 3% | 5,4 | 478 | 41% | 0%, 35%, 65% |
+| tb_can_than | Oxy 480 | 5,6 | 5,0 đến 6,5 | 25,8 | 39% | 2% | 7,5 | 664 | 53% | 0%, 2%, 98% |
+| tb_can_than | Cargo 40 | 4,3 | 3,8 đến 5,0 | 19,6 | 0% | 0% | 5,0 | 465 | 19% | 0%, 85%, 15% |
+| tb_can_than | Oxy 480 và Cargo 40 | 5,8 | 5,1 đến 6,6 | 28,0 | 4% | 2% | 8,2 | 716 | 51% | 0%, 5%, 96% |
+| tb_can_than | Tether cấp 2 | 4,2 | 3,8 đến 4,9 | 20,9 | 4% | 1% | 4,6 | 496 | 24% | 0%, 82%, 18% |
 
 Quãng bay trống: số giây bay liền mà trong tầm nhìn không có điểm khai thác dùng được, Driftlife, hazard, cụm mốc, Cinder hay Beacon. Tầm 9 u gần bằng khung hình ở mức camera Zmin, tầm 20 u là tầm người chơi trong sim chọn mục tiêu. Không so thẳng với mốc 8 giây: mốc đó đo trên map ghép thật bằng tools/kiem-greybox.mjs, lý do ở map.md mục 8.
 
 | Hồ sơ | Cách bay | Phút P50 | P50, tầm 9 u | P90, tầm 9 u | P90 lúc đi, tầm 9 u | P90, tầm 20 u | Quãng dài nhất mỗi chuyến P50, tầm 9 u |
 |---|---|---|---|---|---|---|---|
-| tb_can_than, đầu game | Bay gần | 4,8 | 9,4 | 41,6 | 45,3 | 22,4 | 48,9 |
-| tb_can_than, đầu game | Nhắm xa | 4,4 | 6,2 | 21,6 | 21,5 | 11,1 | 27,1 |
-| tb_can_than, Oxy 480 | Bay gần | 4,8 | 8,4 | 36,4 | 37,9 | 19,2 | 41,3 |
-| tb_can_than, Oxy 480 | Nhắm xa | 5,6 | 5,7 | 19,0 | 18,6 | 9,0 | 24,0 |
+| tb_can_than, đầu game | Bay gần | 4,5 | 9,3 | 36,6 | 39,9 | 18,4 | 46,0 |
+| tb_can_than, đầu game | Nhắm xa | 4,3 | 5,9 | 22,1 | 21,7 | 11,9 | 26,6 |
+| tb_can_than, Oxy 480 | Bay gần | 4,6 | 8,6 | 35,1 | 37,0 | 18,8 | 39,4 |
+| tb_can_than, Oxy 480 | Nhắm xa | 5,7 | 5,7 | 18,8 | 18,3 | 9,1 | 23,9 |
 
 Nội dung mỗi map một người, gồm cả Ember Mooring và cụm mốc:
 
 | Nội dung | Cả map, P10 đến P90 | Gần P50 | Giữa P50 | Xa P50 |
 |---|---|---|---|---|
-| Node và hòm | 135 đến 161 | 28 | 49 | 70 |
-| Nhóm Driftlife | 71 đến 89 | 7 | 28 | 45 |
+| Node và hòm | 139 đến 167 | 31 | 52 | 70 |
+| Nhóm Driftlife | 71 đến 90 | 7 | 28 | 45 |
 | Chunk có hazard | 20 đến 30 | 1 | 9 | 14 |
 
-Quãng về từ ô xa nhất của khu Xa, bay qua các lỗ mở ở 6 u/s: tới Corridor 502 u, 84 giây. Tới Beacon gần nhất: P50 81 u, 13 giây, P90 163 u, 27 giây, chưa tính 5 giây giữ phím.
+Quãng về từ ô xa nhất của khu Xa, bay qua các lỗ mở ở 6 u/s: tới Corridor 502 u, 84 giây. Tới Beacon gần nhất: P50 81 u, 14 giây, P90 178 u, 30 giây, chưa tính 5 giây giữ phím.
 
-Vật liệu bắt buộc ở khu Gần và Giữa (D-C1-16), chỉ tính SLV-101, SLV-102, SLV-104, gồm 6 SLV-101 của Ember Mooring và các cụm mốc ở hai khu. Số node mỗi chuyến: ít nhất 41, P10 48, P50 55.
+Vật liệu bắt buộc ở khu Gần và Giữa (D-C1-16), chỉ tính SLV-101, SLV-102, SLV-104, gồm 6 SLV-101 của Ember Mooring và các cụm mốc ở hai khu. Số node mỗi chuyến: ít nhất 44, P10 52, P50 60.
 
 | Vật liệu | Cần cho Khoang neo | Cần cho Xưởng | Có mỗi chuyến, P10 | P50 |
 |---|---|---|---|---|
 | RES-101 | 6 | 8 | 32 | 42 |
 | RES-102 | 4 | 8 | 25 | 36 |
-| RES-103 | 0 | 7 | 30 | 40 |
+| RES-103 | 0 | 7 | 36 | 50 |
 | RES-104 | 1 | 2 | 7 | 11 |
 
 Tỷ lệ map đủ mọi loại vật liệu trong một chuyến, rồi trong hai chuyến liền: Khoang neo 100% và 100%, Xưởng 100% và 100%.
@@ -147,11 +147,11 @@ Người tham tới mức nào thì hỏng (hồ sơ trung bình, đủ dụng c
 
 | Oxy chừa lại khi quay về | Sai số ước lượng đường về | Phút P50 | Thất bại |
 |---|---|---|---|
-| 20 | 25% | 5,4 và 4,9 | 1% và 24% |
-| 8 | 25% | 5,6 và 5,0 | 10% và 41% |
-| 0 | 25% | 5,8 và 5,1 | 23% và 61% |
-| 0 | 40% | 5,8 và 5,1 | 30% và 59% |
-| -10 | 40% | 5,9 và 5,2 | 70% và 86% |
+| 20 | 25% | 5,4 và 4,8 | 1% và 19% |
+| 8 | 25% | 5,6 và 4,9 | 6% và 41% |
+| 0 | 25% | 5,8 và 5,0 | 18% và 60% |
+| 0 | 40% | 5,8 và 5,1 | 21% và 53% |
+| -10 | 40% | 5,9 và 5,2 | 63% và 85% |
 
 ## 6. Một phiên Giờ giao thương
 
@@ -193,29 +193,29 @@ Chiến lược ghi thứ người chơi quyết mua hết rồi mới lắp đ�
 
 | Hồ sơ | Chiến lược | Phút P10 | P50 | P90 | Ngày P50 | Chuyến P50 | Phiên bán P50 | Tally mỗi phiên | Phần bay | Chuyến hỏng | Xong | Lượt thiếu vật liệu | Lần đánh boss P50 | P90 | P50 nếu thắng ngay | Lượt quá 120 phút | Phút mỗi lần thua P50 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| tb_can_than | Chỉ van | 95 | 106 | 118 | 8 | 13 | 2 | 1218 | 51% | 8% | 100% | 0 | 2 | 4 | 99 | 7% | 4,3 |
-| tb_can_than | Tether 2, rồi van | 104 | 113 | 126 | 8 | 13 | 2 | 1233 | 52% | 7% | 100% | 0 | 2 | 4 | 110 | 29% | 4,3 |
-| tb_can_than | Oxy, rồi van | 115 | 127 | 139 | 9 | 15 | 3 | 1276 | 52% | 7% | 100% | 0 | 2 | 4 | 118 | 79% | 4,3 |
-| tb_can_than | Oxy, Cargo, rồi van | 128 | 141 | 156 | 10 | 17 | 4 | 1308 | 53% | 6% | 100% | 0 | 2 | 4 | 136 | 98% | 4,3 |
-| tb_can_than | Van, rồi Oxy, Cargo, Thruster | 142 | 152 | 167 | 10 | 18 | 4 | 1257 | 53% | 6% | 100% | 0 | 2 | 4 | 149 | 100% | 4,3 |
-| tb_can_than | Bốn dụng cụ, rồi van | 111 | 124 | 137 | 9 | 15 | 3 | 1233 | 51% | 7% | 100% | 0 | 2 | 4 | 115 | 69% | 4,3 |
-| tb_can_than | Bốn dụng cụ, Oxy, rồi van | 128 | 141 | 154 | 10 | 17 | 4 | 1251 | 52% | 6% | 100% | 0 | 2 | 4 | 134 | 100% | 4,3 |
-| tb_can_than | Mua hết | 197 | 213 | 226 | 13 | 23 | 7 | 1355 | 54% | 4% | 100% | 0 | 2 | 4 | 205 | 100% | 4,3 |
-| moi_can_than | Chỉ van | 126 | 142 | 165 | 10 | 17 | 2 | 1065 | 52% | 24% | 100% | 0 | 5 | 9 | 121 | 94% | 5,0 |
-| moi_can_than | Oxy, rồi van | 149 | 166 | 188 | 11 | 19 | 3 | 1126 | 52% | 21% | 100% | 0 | 5 | 8 | 144 | 100% | 5,0 |
-| moi_can_than | Rifle, rồi van | 134 | 151 | 175 | 10 | 17 | 3 | 1068 | 52% | 22% | 100% | 0 | 5 | 9 | 129 | 99% | 5,0 |
-| tb_tham | Oxy, rồi van | 134 | 148 | 172 | 10 | 17 | 3 | 1176 | 58% | 15% | 100% | 0 | 2 | 4 | 141 | 99% | 4,3 |
-| gioi_can_bang | Oxy, rồi van | 98 | 103 | 115 | 8 | 13 | 3 | 1366 | 54% | 1% | 100% | 0 | 1 | 2 | 102 | 3% | 3,7 |
-| gioi_can_bang | Chỉ van | 82 | 86 | 98 | 7 | 11 | 2 | 1302 | 53% | 1% | 100% | 0 | 1 | 2 | 85 | 0% | 3,7 |
+| tb_can_than | Chỉ van | 92 | 98 | 112 | 7 | 11 | 2 | 1168 | 49% | 4% | 100% | 0 | 1 | 2 | 96 | 1% | 4,5 |
+| tb_can_than | Tether 2, rồi van | 95 | 108 | 120 | 8 | 13 | 2 | 1215 | 50% | 4% | 100% | 0 | 1 | 2 | 108 | 10% | 4,5 |
+| tb_can_than | Oxy, rồi van | 112 | 119 | 130 | 8 | 13 | 3 | 1229 | 50% | 3% | 100% | 0 | 1 | 2 | 116 | 49% | 4,5 |
+| tb_can_than | Oxy, Cargo, rồi van | 125 | 136 | 149 | 9 | 15 | 4 | 1258 | 52% | 3% | 100% | 0 | 1 | 2 | 136 | 95% | 4,5 |
+| tb_can_than | Van, rồi Oxy, Cargo, Thruster | 138 | 150 | 161 | 10 | 17 | 4 | 1208 | 51% | 3% | 100% | 0 | 1 | 2 | 147 | 100% | 4,5 |
+| tb_can_than | Bốn dụng cụ, rồi van | 110 | 116 | 128 | 8 | 13 | 3 | 1204 | 50% | 3% | 100% | 0 | 1 | 2 | 114 | 44% | 4,5 |
+| tb_can_than | Bốn dụng cụ, Oxy, rồi van | 126 | 134 | 146 | 9 | 15 | 4 | 1203 | 51% | 3% | 100% | 0 | 1 | 2 | 133 | 98% | 4,5 |
+| tb_can_than | Mua hết | 195 | 206 | 222 | 12 | 21 | 7 | 1314 | 53% | 2% | 100% | 0 | 1 | 2 | 204 | 100% | 4,5 |
+| moi_can_than | Chỉ van | 116 | 130 | 146 | 9 | 15 | 2 | 1070 | 49% | 15% | 100% | 0 | 3 | 5 | 120 | 77% | 5,1 |
+| moi_can_than | Oxy, rồi van | 139 | 153 | 169 | 10 | 17 | 3 | 1093 | 50% | 13% | 100% | 0 | 3 | 5 | 142 | 100% | 5,1 |
+| moi_can_than | Rifle, rồi van | 123 | 138 | 154 | 9 | 15 | 3 | 1071 | 50% | 14% | 100% | 0 | 3 | 5 | 125 | 94% | 5,1 |
+| tb_tham | Oxy, rồi van | 126 | 141 | 160 | 9 | 15 | 3 | 1157 | 57% | 10% | 100% | 0 | 1 | 2 | 141 | 100% | 4,5 |
+| gioi_can_bang | Oxy, rồi van | 96 | 101 | 109 | 8 | 13 | 3 | 1307 | 52% | 0% | 100% | 0 | 1 | 1 | 101 | 0% | 4,0 |
+| gioi_can_bang | Chỉ van | 80 | 84 | 93 | 7 | 11 | 2 | 1270 | 52% | 0% | 100% | 0 | 1 | 1 | 84 | 0% | 3,8 |
 
 Mốc theo phút, P50, mua Oxy trước (người mới: chỉ van). Mở đầu theo GD-166: chuyến đầu có đồ bảo đảm ở FirstTripNode.csv, tối đó giao đơn đầu, các tối sau bán tạm.
 
 | Hồ sơ | sửa neo | xong đơn đầu | cứu Ingrid | Xưởng | cứu Linh | đủ ba dock | hạ boss | mua van | Sửa neo sau đúng một chuyến | Đơn đầu P90 | Tối bán tạm | Tally bán tạm | Đoạn dài nhất chỉ thiếu tiền, P50 và P90 | Tối không đủ 8 suất, trung bình |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| moi_can_than | 11 | 14 | 22 | 39 | 51 | 65 | 99 | 137 | 100% | 14,1 | 2 | 164 | 32 và 39 | 3,2 |
-| tb_can_than | 9 | 11 | 18 | 33 | 43 | 51 | 67 | 123 | 100% | 10,8 | 2 | 164 | 20 và 33 | 1,7 |
-| tb_can_than, thêm Cargo | 9 | 11 | 18 | 33 | 43 | 51 | 67 | 137 | 100% | 10,8 | 2 | 164 | 33 và 37 | 1,7 |
-| gioi_can_bang | 7 | 9 | 15 | 28 | 35 | 42 | 53 | 99 | 100% | 8,8 | 2 | 164 | 17 và 30 | 1,2 |
+| moi_can_than | 11 | 14 | 22 | 39 | 51 | 61 | 89 | 125 | 100% | 14,1 | 2 | 164 | 32 và 39 | 2,0 |
+| tb_can_than | 9 | 11 | 18 | 33 | 42 | 50 | 64 | 115 | 100% | 10,8 | 2 | 164 | 19 và 33 | 1,1 |
+| tb_can_than, thêm Cargo | 9 | 11 | 18 | 33 | 42 | 50 | 64 | 132 | 100% | 10,8 | 2 | 164 | 25 và 37 | 1,1 |
+| gioi_can_bang | 7 | 9 | 15 | 27 | 35 | 42 | 52 | 97 | 100% | 8,8 | 2 | 164 | 17 và 29 | 0,8 |
 
 Đoạn chỉ thiếu tiền: đã hạ boss, đủ vật liệu cho mọi thứ còn muốn, chỉ chờ Tally. Sim không chạy Night Expedition.
 
@@ -223,13 +223,13 @@ Một map cho cả ngày (GD-176): chuyến chiều bay trên phần chuyến s�
 
 | Hồ sơ | Buổi | Phút P50 | kg P50 | Tally mang về, trung bình | Thua chuyến | Chỉ tới Gần, tới Giữa, tới Xa | Lượt chơi có ngày cạn |
 |---|---|---|---|---|---|---|---|
-| moi_can_than | Sáng | 4,7 | 26,4 | 549 | 0,0% | 43%, 57%, 0% |  |
-| moi_can_than | Chiều | 4,6 | 22,4 | 501 | 0,0% | 29%, 71%, 0% | 0,0% |
-| tb_can_than | Sáng | 4,8 | 29,5 | 617 | 0,0% | 30%, 70%, 0% |  |
-| tb_can_than | Chiều | 4,7 | 27,4 | 597 | 0,0% | 17%, 83%, 0% | 0,3% |
-| tb_can_than, Oxy và Cargo | Sáng | 5,0 | 29,7 | 674 | 0,0% | 28%, 72%, 0% |  |
-| tb_can_than, Oxy và Cargo | Chiều | 5,1 | 29,4 | 665 | 0,0% | 14%, 86%, 0% | 1,5% |
-| tb_tham, Oxy | Sáng | 6,0 | 28,9 | 583 | 8,4% | 15%, 85%, 0% |  |
-| tb_tham, Oxy | Chiều | 6,0 | 28,7 | 575 | 14,6% | 5%, 94%, 0% | 17,8% |
-| gioi_can_bang | Sáng | 4,7 | 29,8 | 659 | 0,1% | 24%, 76%, 0% |  |
-| gioi_can_bang | Chiều | 4,9 | 29,7 | 684 | 0,3% | 15%, 85%, 0% | 0,0% |
+| moi_can_than | Sáng | 4,7 | 27,6 | 560 | 0,0% | 48%, 52%, 0% |  |
+| moi_can_than | Chiều | 4,6 | 24,3 | 522 | 0,0% | 35%, 65%, 0% | 0,3% |
+| tb_can_than | Sáng | 4,7 | 29,7 | 621 | 0,0% | 35%, 65%, 0% |  |
+| tb_can_than | Chiều | 4,7 | 28,9 | 606 | 0,1% | 22%, 78%, 0% | 0,0% |
+| tb_can_than, Oxy và Cargo | Sáng | 4,9 | 29,8 | 673 | 0,0% | 32%, 68%, 0% |  |
+| tb_can_than, Oxy và Cargo | Chiều | 5,0 | 29,7 | 677 | 0,0% | 16%, 84%, 0% | 1,8% |
+| tb_tham, Oxy | Sáng | 6,0 | 29,0 | 579 | 8,4% | 14%, 86%, 0% |  |
+| tb_tham, Oxy | Chiều | 6,0 | 28,8 | 577 | 13,0% | 7%, 93%, 0% | 22,8% |
+| gioi_can_bang | Sáng | 4,5 | 29,8 | 651 | 0,0% | 27%, 73%, 0% |  |
+| gioi_can_bang | Chiều | 4,8 | 29,7 | 674 | 0,1% | 17%, 83%, 0% | 0,0% |
