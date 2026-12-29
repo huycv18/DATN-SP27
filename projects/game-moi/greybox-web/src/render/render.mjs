@@ -885,6 +885,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         song.lat = ma === 'BS-1-p2' && trumTrai; // pha 1 tự lật đầu trong dáng, pha 2 lật cả con
         if (ma === 'BS-1-p2') { // cú đâm vách: hình húc sát, dồn lại, vỏ rung lúc sắp khép (GD-164)
           const v = trumTrung.sau(ctx, cam, cr, rig.khop, goc1, { dang: d, time, lat: song.lat, giam, fly: FLY });
+          if (song.chop) song.khop.bo = trumTrung.bo(rig.khop, cam, cr, ctx.player, song.lat, FLY);
           song.nhip = { ...song.nhip, dx: song.nhip.dx + v.dx, dy: song.nhip.dy + v.dy, sx: song.nhip.sx * v.sx, sy: song.nhip.sy * v.sy };
         }
         if (d === 'mo' || d === 'khung') { // lõi đập, cửa sổ A (3,2 giây) đập nhanh dần

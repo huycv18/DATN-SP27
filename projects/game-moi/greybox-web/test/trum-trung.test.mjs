@@ -1,6 +1,6 @@
 // Chớp trắng bộ phận trúng đòn (GD-165) và hình cú đâm vách (GD-164).
 import { test, assert } from './khung.mjs';
-import { createTrumTrung, mucChop } from '../src/render/trum-trung.mjs';
+import { boCham, createTrumTrung, mucChop } from '../src/render/trum-trung.mjs';
 import { DANG, dangTrum, ghepKhop } from '../src/render/khop.mjs';
 
 test('chớp: 85% trong 0,06 giây rồi tắt, hết sau 0,16 giây', () => {
@@ -83,4 +83,21 @@ test('cú hãm: càng chỉ phóng ra khi sắp tới chỗ dừng trước vác
   assert.ok(ham(13.1) > 0.99);
   assert.ok(ham(13.1, { phase: 'recover', t: 0.1 }) > 0.99);
   assert.equal(ham(13.1, { phase: 'recover', t: 0.5 }), 0);
+});
+
+test('vỏ mở: chớp thêm bộ phận tia chạm trước tiên, ngực thì chỉ vỏ, giữ nguyên suốt một nhịp', async () => {
+  const { readFileSync } = await import('node:fs');
+  const rig = JSON.parse(readFileSync(new URL('../anh/sinh-vat/BS-1-p2.json', import.meta.url), 'utf8'));
+  assert.ok(boCham(rig, [400, -20]).includes('c1Mong'), 'bắn từ bên phải trúng càng trước');
+  assert.ok(boCham(rig, [-400, -350]).includes('duoi1'), 'bắn từ trên trái trúng đuôi');
+  assert.ok(boCham(rig, [70, -400]).includes('dau'), 'bắn từ trên trúng đầu');
+  assert.deepEqual(boCham(rig, [74, 42]), ['voT', 'voP'], 'đứng đè lên ngực');
+  const t = createTrumTrung();
+  const cam = { toScreen: (x, z) => ({ x: x * 108, y: z * 108 }), scale: () => 1 };
+  const cr = { id: 'BS-1', x: 0, z: 0 };
+  t.trung('BS-1', 300, 1);
+  t.trung('BS-1', 290, 2);
+  const dau = t.bo(rig, cam, cr, { x: 8, z: -0.2 }, false, 0);
+  assert.deepEqual(t.bo(rig, cam, cr, { x: 0.7, z: -8 }, false, 0), dau);
+  assert.deepEqual(t.bo(rig, cam, cr, { x: -8, z: -0.2 }, true, 0), dau); // cùng nhịp thì không đổi
 });

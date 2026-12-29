@@ -13,12 +13,39 @@ const TOI_DA = 2.2; // u, hình xê nhiều nhất
 const DAU_R = 0.6; // u, nửa bề ngang đầu
 const kep = (v) => Math.max(0, Math.min(1, v));
 
+// Bộ phận chớp cùng lõi khi vỏ mở (GD-165). Ngực và hai nửa vỏ là một nhóm.
+const NHOM = [['dau'], ['than'], ['dot1', 'duoi1', 'duoi2', 'duoi3'], ['c1Goc', 'c1Khuyu', 'c1Mong'], ['c2Goc', 'c2Khuyu', 'c2Mong'], ['c3Goc', 'c3Khuyu', 'c3Mong'], ['voT', 'voP']];
+const NGUC = NHOM.at(-1);
+const nhomCua = (ten) => (ten === 'khoang' ? NGUC : NHOM.find((n) => n.includes(ten)));
+
+/**
+ * Nhóm bộ phận tia chạm đầu tiên trên đường từ người bắn vào ngực. tu: người bắn, px của rig tính từ điểm neo.
+ * Lấy hình bầu dục trong ô của từng bộ phận lúc nghỉ, chỗ chồng nhau thì lớp trên cùng.
+ */
+export function boCham(rig, tu) {
+  const [nx, ny] = rig.khung.neo;
+  const ds = rig.boPhan.filter((b) => nhomCua(b.ten)).map((b) => ({
+    ten: b.ten, z: b.z, x: b.dat[0] + b.o[2] / 2 - nx, y: b.dat[1] + b.o[3] / 2 - ny, rx: b.o[2] / 2, ry: b.o[3] / 2,
+  })).sort((p, q) => q.z - p.z);
+  const nguc = ds.find((b) => b.ten === 'khoang');
+  if (!nguc) return NGUC;
+  const [dx, dy] = [tu[0] - nguc.x, tu[1] - nguc.y];
+  const dai = Math.hypot(dx, dy);
+  for (let d = Math.min(dai, 320); d > 0; d -= 4) {
+    const [x, y] = [nguc.x + (dx / dai) * d, nguc.y + (dy / dai) * d];
+    const b = ds.find((v) => ((x - v.x) / v.rx) ** 2 + ((y - v.y) / v.ry) ** 2 <= 1);
+    if (b) return nhomCua(b.ten);
+  }
+  return NGUC;
+}
+
 export function createTrumTrung() {
   const mau = new Map(); // id -> { hp, luc: lúc bắt đầu chớp }
   let events = null;
   let dam = null; // cú đâm vừa xong { x, z, noi, luc, off }
   let moCu = false;
   let khepLuc = -9;
+  let cham = { luc: -9, bo: [] }; // giữ nguyên bộ phận suốt một nhịp chớp
 
   const phong = (ctx, x, z) => ctx.map.zones?.find((v) => x >= v.minX && x <= v.maxX && z >= v.minZ && z <= v.maxZ);
   const tru = (ctx) => ctx.map.solids?.find((s) => s.id === 'CINDER:CORE');
@@ -52,6 +79,17 @@ export function createTrumTrung() {
       const mat = hp < cu.hp;
       mau.set(id, { hp, luc: mat && time - cu.luc >= CACH_CHOP ? time : cu.luc });
       return { muc: mucChop(time - mau.get(id).luc) * (giam ? 0.5 : 1), mat };
+    },
+
+    /** Bộ phận chớp cùng lõi trong nhịp chớp đang chạy. */
+    bo(rig, cam, cr, nguoi, lat, fly) {
+      const luc = mau.get(cr.id)?.luc ?? -9;
+      if (luc !== cham.luc) {
+        const [a, b] = [cam.toScreen(cr.x, cr.z, fly), cam.toScreen(nguoi.x, nguoi.z, fly)];
+        const k = rig.pxPerU / (108 * cam.scale());
+        cham = { luc, bo: boCham(rig, [(b.x - a.x) * k * (lat ? -1 : 1), (b.y - a.y) * k]) };
+      }
+      return cham.bo;
     },
 
     /** Trước khi chọn dáng. vuaDam: đang dồn người vào vách. ham: 0 đến 1, càng phóng ra chống lúc sắp tới vách của cú hãm. */

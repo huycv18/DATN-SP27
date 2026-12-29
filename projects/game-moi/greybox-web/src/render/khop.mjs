@@ -355,7 +355,7 @@ export function createKhop(makeCanvas) {
   };
   return {
     /** Ghép thẳng mỗi khung màn: cánh, thân, đuôi mượt cùng nhịp với thân trôi (GD-162). khoa: mỗi con một canvas. */
-    song(entry, ma, dang, pha, box, { sang, khoa = '', goc, hien, sam, chop = 0 } = {}) {
+    song(entry, ma, dang, pha, box, { sang, khoa = '', goc, hien, sam, chop = 0, bo = [] } = {}) { // bo: bộ phận chớp cùng lõi
       const d = DANG[ma][dang];
       const rig = entry.khop;
       const tiLe = entry.pxPerU / rig.pxPerU;
@@ -379,7 +379,8 @@ export function createKhop(makeCanvas) {
       c.translate(lx, ly);
       c.scale(tiLe, tiLe);
       const g = goc ?? gocCua(ma, dang, pha);
-      const trang = chop ? { bo: LOI_TRUNG, muc: chop, hinh: nhuomCu(entry, 'chop', { mau: MAU.player, bo: LOI_TRUNG, dam: 1 }) } : null;
+      const chopBo = [...LOI_TRUNG, ...bo];
+      const trang = chop ? { bo: chopBo, muc: chop, hinh: nhuomCu(entry, 'chop', { mau: MAU.player, bo: chopBo, dam: 1 }) } : null;
       ghepKhop(c, rig, entry.khopAnh, g, { chop: trang, hien: hien ?? d.hien, sang, nghi: g.nghiDai?.[0], vien: entry.khopVien, nhuom: d.to && nhuomCu(entry, dang, d.to) });
       if (sam) { // mỗi con một độ tối, tô thẳng vào canvas cho đỡ một bản sao mỗi khung
         c.setTransform(1, 0, 0, 1, 0, 0);
