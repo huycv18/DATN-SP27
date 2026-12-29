@@ -293,7 +293,7 @@ Dáng nhận ra: **lùi, dựng cao, gầm**. Mô phỏng lùi thân ngay từ T
 | 5,00 | Vào đòn khép | Nhìn người chơi | **TỰA** cả ba | Vỏ sập trong 0,15 giây |
 
 - **Ngực và camera.** Dáng đích là dáng mở ngực của Art: ngồi dựng, ngửa ra sau, trộn từng mốc từ dáng rình sang. Từ 0,38 tới 4,50, tính trên mặt bằng, ngực lệch khỏi hướng về camera không quá 35 độ dù húc vách nào. Lõi hở ít nhất 75%, đầu và càng không che.
-- **Lõi khớp chỗ bắn.** Vùng trúng là vòng 1,6 u quanh tâm thân trên sàn, còn lõi trên hình cao chừng 2,5 u. Chỉ chuột đúng vào lõi thì điểm trên sàn lùi ra sau 2,5 u, và chỉ 44% số hướng đứng là bắn trúng. Vì vậy bản 3D cần thêm một luật ngắm như 66a của xúc tu: **con trỏ nằm trên hình thân hay lõi lúc lõi lộ thì tính là ngắm vào tâm thân.** Màn chạm và tay cầm ngắm theo hướng nên không bị. `CAO_LOI` trong `hieu-ung-song.mjs` đang là 0,67, đổi theo chỗ lõi thật.
+- **Lõi khớp chỗ bắn.** Vùng trúng là vòng 1,6 u quanh tâm thân trên sàn, còn lõi trên hình cao chừng 2,5 u. Chỉ chuột đúng vào lõi thì điểm trên sàn lùi ra sau 2,5 u, và chỉ 44% số hướng đứng là bắn trúng. Vì vậy có luật 66d: **con trỏ nằm trên hình thân, đầu hay ngực thì tính là ngắm vào tâm thân**, Dev 3 làm ở bản 146. Màn chạm và tay cầm ngắm theo hướng nên không bị. `CAO_LOI` trong `hieu-ung-song.mjs` đang là 0,67, đổi theo chỗ lõi thật.
 - **Húc trụ** thì như trên, trụ rung mạnh gấp đôi. Vướng trụ hay vách khi dội thì dừng sớm, vẫn xoay đủ.
 - **Trúng người** thì không có đoạn này: ba càng cắm sàn hãm tại chỗ, hồi 1 giây như cú hãm hai, vỏ không nứt.
 
