@@ -23,7 +23,7 @@ Phần này thay các số ở mục dưới, chỗ nào khác nhau thì theo ph
 | Ngoài không gian, Cinder | **3,6** | 58%, 45 px, 14% chiều cao màn |
 | Trong trạm Ember | **4,2** | 36% |
 | Đang ngắm Stasis Gun hoặc Plasma Rifle | lùi êm ra **4,2**, bỏ ngắm 0,5 giây thì về 3,6 | 36% |
-| Trận Scrapmaw | nhỏ nhất mà gd-combat tính là đạt, đang là 5 | |
+| Trận Scrapmaw | 5 ở bản 140. Từ 141 là **4,2**, kèm cách đặt camera mới ở `combat-driftlife.md` 2.10 | 36% |
 
 1. Ở 3,6 chỉ thấy 5,1 u lên xuống, nên nhìn trước tăng lên **1,9 u** tính từ tâm thật để phía trước vẫn thấy 7 u.
 2. Trần trượt ngắm: ở 3,6 (Tether, khoan, cắt) là **2,6 u**, đủ thấy hết 7 u của Tether bậc 1 và vẫn thấy 2,5 u sau lưng. Lúc lùi ra 4,2 thì giữ 3,5 u như đã kiểm.
