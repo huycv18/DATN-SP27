@@ -301,7 +301,7 @@ Thay bố cục máy tính thu nhỏ đang chạy (chữ 9 đến 10 px). Nội 
 | Phần | Luật | 962 x 325 | 844 x 390 |
 |---|---|---|---|
 | Khung, đầu màn | như Cài đặt và Kho (mục 3c) | x 32 tới 930 | x 47 tới 797 |
-| Thẻ mục | dải dưới như thẻ trang của Cài đặt, đang chọn `dt-the-chon`, thay cột mục bên trái | y 247, cao 54 | y 307, cao 54 |
+| Thẻ mục | dải dưới như thẻ trang của Cài đặt, đang chọn `dt-the-chon`, thay cột mục bên trái. Chỉ hiện thẻ đã có nội dung (Driftlife khi kho có mẫu, Công thức khi có Xưởng, như đang chạy), không hiện thẻ trống | y 247, cao 54 | y 307, cao 54 |
 | Đóng | `dt-nut-vai-*` 120 x 54, góc phải dải dưới | x 798 | x 665 |
 | Danh sách dòng | tấm `dt-khung-nap`, hàng cao 49 ngăn bằng nét chỉ khâu, chữ 14, `dau-chon` cam ở dòng đang chọn, dòng xong có dấu tích, cuộn dọc | rộng 260 | rộng 220 |
 | Nội dung | khung trắng, tên 16 đậm, chữ 14, cuộn dọc | phần còn lại | phần còn lại |
