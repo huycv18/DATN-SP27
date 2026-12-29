@@ -274,6 +274,36 @@ Bắt xong ở bước 6 thì giữ mẫu, dù người đó trúng đòn ở b�
 
 Hai loài Sau MVP cần thêm dấu hướng vẽ phẳng quanh chân: mặt gương của Mirror Mantis và khiên trước của Warden Lancer (PROPOSED). Sprite vài hướng không đủ cho người chơi biết mình đã vòng ra sau chưa. Loài phục kích nấp sau L0 là TBD-MAP-03.
 
+#### Camera gần trên điện thoại (GD-156)
+
+Soát bằng mã camera của bản web, khung 962 x 325, ngày 2026-12-29. Chưa thử trên máy thật.
+
+**Scrapmaw, size 5: đạt** (PROPOSED). "Đạt" là lúc báo đòn thì người chơi ở trong khung và thấy ít nhất một chỗ né. Vệt đâm, quật và lao luôn chạy qua người chơi nên thấy được vệt cả khi thân Scrapmaw ở ngoài màn.
+
+| Đòn | Size nhỏ nhất đạt khi người chơi đang bay hết tốc | Thấy thân Scrapmaw ở size 5 | Ở size 6, máy tính |
+|---|---|---|---|
+| Đâm càng, pha 1 | 4,6 | 100% | 100% |
+| Đâm càng, pha 2 | 4,6 | 98,6% | 100% |
+| Quật xúc tu | 4,6 | 100% | 100% |
+| Quét càng | 3,8 | 100% | 100% |
+| Lao băng phòng | 4,7 | 95,7% | 98,3% |
+| Quét đuôi | 4,3 | 100% | 100% |
+| Lõi phòng phóng điện | 5,3 | 100% | 100% |
+
+Lõi phòng phóng điện: ở size 5 chỉ 0,1% thế đứng xấu nhất chưa thấy chỗ né. Thử thêm 4.059 ca Scrapmaw vừa lao vào vùng phóng thì ca nào cũng thấy chỗ né ngay từ lúc báo, nên giữ size 5. Hai cột phần trăm tính khi camera đã đứng yên. Trận boss giữ kiểu lệch 4 u về phía Scrapmaw, không cộng nhìn trước hay trượt theo ngắm.
+
+**Bốn Driftlife, size 4,2: đạt khi bay và khi ngắm Tether 7 u. Chưa đạt khi camera trượt xa theo ngắm.** Driftmoth và Skitter Ray không có đòn. Arc Eel phát hiện từ 7 u nhưng chỉ ra đòn từ 4,5 u, Sting Krill từ 3,5 u, đều trong khung khi camera không trượt. Camera trượt lên hoặc xuống theo ngắm thì phía sau lưng hẹp lại:
+
+| Đang đứng, ngắm lên hoặc xuống bằng | Camera trượt | Còn thấy sau lưng | Đòn từ sau lưng |
+|---|---|---|---|
+| Tether cấp 1, 7 u | 1,8 u | 4,2 u | Luôn thấy con vật |
+| Tether cấp 2 hoặc Stasis cấp 1, 8 u | 2,8 u | 3,2 u | Có ca không thấy con vật, vẫn thấy vệt báo |
+| Stasis cấp 2, 9 u | 3,8 u | 2,2 u | Như trên |
+| Plasma Rifle, 11 u | 5,8 u | 0,2 u | Có ca không thấy cả con vật lẫn vệt báo |
+
+- Mũi tên của luật 54 **chưa có trong bản web** cho đòn của Driftlife, mới có cho mảnh trôi H01. Phải làm trước khi bật size 4,2.
+- Khi chưa có mũi tên, trần trượt trên màn chạm nên là 3,5 u thay cho 6 u (PROPOSED). Ở mức đó mọi đòn còn thấy vệt báo hoặc vùng báo. Đổi lại, ngắm Rifle thẳng lên hoặc xuống chỉ thấy tới 9,4 u.
+
 ### 2.11 Luật chung của boss
 
 58. **Mỗi boss một cơ chế lõi riêng**, kết hợp combat, trang bị, di chuyển và Dash (LOCKED D-EXP-29). Boss chỉ có ở map nhánh (K7), mỗi chương một boss (REFERENCE).
@@ -361,7 +391,7 @@ Số nằm ở `config/chuong-1/`: `AttackPattern.csv`, `AttackSet.csv`, và cá
 
 Cỡ (PROPOSED): pha 1 cao 3 u, cả vòng quấn rộng 5 u. Pha 2 dài 6 u, để miệng không nhỏ hẳn đi khi nó rời tổ. Phòng 16 x 12 u, nên prototype phải kiểm nó xoay và lao quanh lõi phòng không kẹt.
 
-Camera trong trận (PROPOSED): cỡ khung lùi từ 5,7 ra 6 và lệch về phía Scrapmaw, tối đa 4 u, để thấy trọn thân nó mà người chơi không ra mép màn. Hết trận thì về khung thường.
+Camera trong trận (PROPOSED): cỡ khung lùi từ 5,7 ra 6 và lệch về phía Scrapmaw, tối đa 4 u, để thấy trọn thân nó mà người chơi không ra mép màn. Hết trận thì về khung thường. Trên điện thoại cỡ khung trong trận là 5, soát ở mục 2.10.
 
 Số thử của trận (PROPOSED): mỗi xúc tu 27, lõi 72 chia bốn nấc, reset sau 10 giây không còn ai trong phòng. Tether cấp 1 gây 3 mỗi phát mỗi 0,8 giây, nên một xúc tu đứt sau 9 phát trúng và lõi vỡ sau 24 phát trúng, mỗi nấc 6 phát. HP cũ 600 cần 200 phát trúng, dài hơn nhiều mục tiêu 1,5 đến 2 phút (PROPOSED), nên đã bỏ. Scrapmaw miễn nhiễm Tê liệt để Stasis Gun không bỏ qua được cơ chế lộ lõi.
 
@@ -836,6 +866,7 @@ Dữ kiện Dave the Diver từ `docs/knowledge/indie/06-dave-the-diver-cau-truc
 
 | Ngày | Thay đổi | Lý do | Ai |
 |---|---|---|---|
+| 2026-12-29 | Thêm mục Camera gần trên điện thoại ở 2.10. Không đổi số đòn | GDM giao soát camera size 5 và 4,2 (GD-156) | gd-combat |
 | 2026-12-29 | Độ bền xúc tu 21 thành 27 | GDM chốt sau ba trận đo thật của Dev 3, trận ngắn hơn đích (GD-148) | gd-combat |
 | 2026-12-29 | Luật 66c: hai cáp chập ở Khoang máy tắt khi đánh Scrapmaw. Chạy lại bảng sim, số trận giữ nguyên | GDM duyệt, cáp lấy 12 đến 48 Oxy mỗi trận của bot (GD-148) | gd-combat |
 | 2026-12-29 | Mục 2.12: bộ đòn mới của Scrapmaw (Đâm càng, Quật xúc tu, Quét đuôi, lao băng phòng hai cú), đánh theo lượt, nhịp đổi theo số neo, luật 68b đến 68e. Lõi rạn bốn nấc, lõi 75 thành 72, xúc tu 24 thành 21, cân theo mức Oxy đo trong game. Camera trận cỡ 6. Sửa luật 69: cửa sổ A mở sau cú lao cuối, 4,8 giây, nấp sau trụ thì không mở, cửa sổ B nạp 12 giây. Luật 66a, 66b chép cách trúng đạn đã có trong mã (GD-147). Bỏ gọi Sting Krill. Sim theo không gian thay bảng sim cũ | Lead chơi bản 130 chê boss tầm gần, tù, không đe dọa (GD-148) | gd-combat |
