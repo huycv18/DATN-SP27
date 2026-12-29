@@ -149,6 +149,7 @@ ${M}.so-tay{--ds:260px}
 ${M}.so-tay .nap{right:calc(var(--mr) + 4px)}
 ${M}.so-tay .tam{right:auto;width:var(--ds)}
 ${M}.so-tay button.hang{width:100%;min-height:49px!important;text-align:left}
+${M}.so-tay .hang .mon{position:static;width:28px;height:28px;flex:none;object-fit:contain}
 ${M}.so-tay .dau{position:static;width:24px;height:24px;margin:0}
 ${M}.so-tay .hang-chip{right:calc(var(--mr) + 140px)}
 ${M}.so-tay .dong{right:calc(var(--mr) + 12px)}
@@ -350,7 +351,7 @@ export function dungCaiDat({ muc, trang, cacTrang, nen, he }, lam = {}) {
 export function dungSoTay(mo, lam, hinh) {
   const muc = mo.muc.map((m) => ({ ...m, khoa: `muc:${m.id}`, lam: () => lam.chonMuc?.(m.id) }));
   const ds = el('div', 'cuon', mo.ds.map((d) => nutM(`hang${d.chon ? ' chon' : ''}`, `dong:${d.id}`, [
-    el('span', 'ten-hang', d.ten), d.xong && el('i', 'dau dat'),
+    hinhVat(d.ten, 'mon'), el('span', 'ten-hang', d.ten), d.xong && el('i', 'dau dat'), // hình vật phẩm ở đầu dòng như bản máy tính (dien-thoai.md 3e)
   ], () => lam.chonDong?.(d.id))));
   ds.dataset.cuon = `so-tay:${muc.find((m) => m.chon)?.id}`;
   const chon = mo.ds.find((d) => d.chon);
