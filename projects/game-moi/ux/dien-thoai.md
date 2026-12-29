@@ -199,7 +199,7 @@ Thay ba dòng Kho, Xưởng, Shop ở bảng mục 3. Luật, số và máy tín
 | Khung ngoài | `dt-khung-bat`, phủ vùng an toàn | x 32 tới 930 | x 47 tới 797 |
 | Đầu màn | `dt-khung-nap`: tên màn, Tally | y từ 5 | y từ 5 |
 | Lưới ô (Kho) | `dt-khung-ngan`, ô `dt-o-*` 56, hở 6, cuộn dọc, thanh 3 px | 10 cột x 3 hàng | 7 cột x 4 hàng |
-| Thẻ ngang (Shop, Xưởng) | `dt-khung-nap` cao 56, hở ngang 12, hở dọc 8, chia đều bề ngang vùng trái, cuộn dọc khi quá hàng thấy được | 3 cột x 3 hàng, rộng khoảng 194 | 3 cột, rộng khoảng 148 |
+| Thẻ ngang (Shop, Xưởng) | `dt-khung-nap` cao 56, hở 6, chia đều bề ngang vùng trái, cuộn dọc khi quá hàng thấy được | 3 cột x 3 hàng, rộng khoảng 196 | 3 cột, rộng khoảng 152 |
 | Cột việc, rộng 260 | `dt-khung-hong`, chữ tối | x 670 tới 930 | x 537 tới 797 |
 | Đóng, một chỗ cho Kho, Xưởng, Shop | `dt-nut-vai-*` 120 x 54, ngay trái cột việc | x 544, y 247 | x 411, y 307 |
 | Thẻ lọc, thẻ tab | `dt-nut-vai-*`, đang chọn dùng `-bam`, chữ được xuống hai dòng | dải trái nút Đóng | như bên |
