@@ -10,9 +10,9 @@ Tranh xoay đã duyệt đủ bốn góc cùng chiều cao, không phải vẽ t
 
 ## Khác bốn người chơi
 
-1. **Thân rất rộng.** Hai cẳng tay cách nhau 0,67 u, gần bằng đường kính va chạm 0,8 u. Tay phải dang chừng 20 độ, không thì cắm vào đai.
+1. **Thân rất rộng.** Bề ngang tính cả hai tay là 0,67 u, gần bằng đường kính va chạm 0,8 u. Tay phải dang chừng 20 độ, không thì cắm vào đai.
 2. **Tranh trước có tay che hông, tranh nghiêng có tay che sườn.** Chỗ bị che lấp bằng màu áo cạnh đó, không cần nét.
-3. **Mặt ở góc trước hơi nghiêng sang trái**, không thẳng tuyệt đối. Cắt nguyên từ tranh, đừng nắn và đừng vẽ lại.
+3. **Mặt ở góc trước hơi xoay lệch**, không thẳng tuyệt đối. Cắt nguyên từ tranh, đừng nắn và đừng vẽ lại.
 4. **Tạp dề là hai phần.** Trên đai bám thân, dưới đai là vạt rời có hai khớp.
 5. **Đồ trên đai gắn theo hông.** Búa, kìm bên tay trái của Ingrid, cờ lê nhỏ và cuộn thảm bên tay phải.
 6. **Cờ lê lớn** dài 0,8 u là khối rời. Đang đi thì vác vai hoặc để lại Xưởng, không kéo lê.
