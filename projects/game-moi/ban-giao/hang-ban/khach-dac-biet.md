@@ -15,7 +15,7 @@ PROPOSED, gd-story soạn, chờ Lead đọc. Chưa sửa cot-truyen.md. Món v�
 
 Cả ba là người Oru (không dùng người còn sống, không đụng giống của chương sau), tàu chạy tốt, không ai nhờ sửa gì. Tới sau C1.7 vì lúc đó đủ ba dock và Linh dịch được. Người chơi không nói: người đáp là Linh hoặc Ingrid.
 
-Cách tới chung: một tối bến tắt bớt đèn khác, một con tàu lạ cập riêng, không vào thẻ đơn, không chiếm dock. Nói điều mình muốn rồi đi. Không hạn, không phạt. Thưởng là tiếng tăm của trạm và một mẩu chuyện.
+Cách tới chung: cảnh ngắn sau bảng tổng kết buổi tối, bến tắt bớt đèn khác, một con tàu lạ cập riêng. Không nằm trong giờ bán, không chiếm dock. Nói điều mình muốn rồi đi, tối nào kho có món đó thì quay lại nhận. Món chế ở Xưởng, không vào menu. Không hạn, không phạt. Thưởng là tiếng tăm của trạm và một mẩu chuyện.
 
 ## 1. Moa: cái đèn (tiễn biệt)
 
@@ -26,7 +26,7 @@ Cách tới chung: một tối bến tắt bớt đèn khác, một con tàu l�
 | Nói muốn | "Một cái đèn thật sáng, cháy thật lâu" |
 | Thật ra cần | Dân Oru không tháo một con tàu còn đèn. Tối nào bà cũng quay lại châm đèn trên xác tàu ông, nên không đi đâu được. Một cái đèn tự cháy cho bà được thôi canh |
 | Vì sao chỉ Ember | Đèn phải sống: Driftmoth 3 sao, khung làm từ vỏ chính tàu của Teo. Và Ember là trạm sáng đèn, nhìn thấy được ngọn đèn đó hộ bà |
-| Nhận xong | Bà tự tay treo đèn rồi đi xa lần đầu. Từ đó cửa sổ trạm có một chấm sáng đứng yên ngoài bãi. Lâu lâu tàu bà đi ngang, chớp đèn, không ghé |
+| Nhận xong | Bà tự tay treo đèn rồi đi xa lần đầu. Từ đó ra khỏi cửa khí là thấy một chấm sáng đứng yên ngoài bãi. Lâu lâu tàu bà đi ngang, chớp đèn, không ghé |
 
 | Lúc | Ai | Lời |
 |---|---|---|
@@ -40,7 +40,8 @@ Cách tới chung: một tối bến tắt bớt đèn khác, một con tàu l�
 **Dấu hiệu tầng hai, không ai nói ra:**
 - Tàu bà có hai móc treo đèn, một móc trống.
 - Lần nào bà cũng tới từ cùng một hướng và đậu quay mũi về hướng đó.
-- Ngoài bãi, đúng hướng ấy, có một chấm đèn yếu dần qua mỗi tối.
+- Ngoài bãi, đúng hướng ấy, có một chấm đèn. Người chơi thấy nó từ ngày đầu, rất lâu trước khi Moa tới, mà không hiểu.
+- Chấm đèn yếu đi trong ngày, tối lại sáng lên. Sau khi gặp Moa mới thấy: đèn sáng lại đúng lúc tàu bà vắng bến.
 - Bay tới đó thấy xác tàu, đèn treo trên mũi, cạnh cửa có hai cái ghế buộc đôi.
 
 ## 2. Nuri: sợi cáp (một chỗ để về)
@@ -96,10 +97,14 @@ Cách tới chung: một tối bến tắt bớt đèn khác, một con tàu l�
 
 **Cần Lead quyết trước khi làm Hoku:** cuộn băng là nội dung mới về đêm Cradle vỡ. Tôi giữ nó chỉ là tiếng gọi cứu và tên người, không nói Solace hay Daskel. Câu "Nói lại được không" cũng gần cảnh Bram ở cuối chương, làm Hoku thì phải đổi một trong hai.
 
-## Chờ gd-quan
+## Món và độ khó (gd-quan)
 
-| Người | Món gợi ý | Hỏi |
-|---|---|---|
-| Moa | Đèn tiễn: Driftmoth 3 sao, vỏ tàu Teo | Xác tàu đặt ở đâu, lấy vỏ bằng dụng cụ gì |
-| Nuri | Cáp neo: dây cáp, quặng sắt | Đủ khó chưa khi không cần con sống |
-| Hoku | Đài: đồ Trái Đất, bo mạch, pin Arc Eel | Trùng "Đài radio" trong bảng món thường, đặt khác thế nào |
+Nguồn: thiet-ke-hang-ban.md mục 8.
+
+| Người | Món | Công thức | Khó ở đâu |
+|---|---|---|---|
+| Moa | Đèn tiễn | 1 Driftmoth sống 3 sao, 1 mảnh vỏ tàu Teo | Tìm đúng một xác tàu, bắt nhẹ tay |
+| Nuri | Cáp neo | 2 dây dẫn bện, 2 thỏi sắt | Phải tinh chế trước, dùng đúng thứ đang cần cho động cơ và nâng cấp |
+| Hoku | Đài nghe tiếng người | 1 đồ Trái Đất, 1 bo mạch, 1 Arc Eel | Gom ba thứ hiếm |
+
+Thứ tự: Moa trước, Nuri thứ hai, Hoku để sau MVP (GDM). gd-quan đề nghị Nuri cũng để sau MVP, chờ Lead chọn. Chỗ đặt xác tàu Teo và cách lấy vỏ đang hỏi gd-world.
