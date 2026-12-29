@@ -1,6 +1,6 @@
 # Ba hình cho phần mở đầu (GD-166)
 
-Có hình cho cảnh sửa neo xong, tờ Tikko vẽ trong Sổ tay và bong bóng của Tikko lúc chưa ai dịch. Xem trước: `art/C/34-mo-dau/to-canh-neo.png` và `to-bong.png`. GDM duyệt cảnh neo và tờ vẽ 2026-12-29. Bong bóng bản vẽ lại chờ Lead duyệt.
+Có hình cho cảnh sửa neo xong, tờ Tikko vẽ trong Sổ tay và bong bóng của Tikko lúc chưa ai dịch. Xem trước: `art/C/34-mo-dau/to-canh-neo.png` và `to-bong.png`. GDM duyệt cảnh neo và tờ vẽ 2026-12-29. Lead duyệt bong bóng bản vẽ lại, mặt Tikko và mẫu đồng Tally cùng ngày, Dev nối được.
 
 | Hình | File trong `greybox-web/anh/` | Cỡ | Nơi dùng |
 |---|---|---|---|
