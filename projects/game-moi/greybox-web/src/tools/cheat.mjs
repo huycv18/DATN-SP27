@@ -126,6 +126,7 @@ const DO = [['oxygen', 'Bình Oxy bộ đồ', 'Oxygen'], ['cargo', 'Cargo', 'Ca
 const capChu = (cap) => (cap ? `bậc ${cap}` : 'chưa có');
 
 const LON = 1e6; // đủ để hạ mọi thứ
+const KG_DAY = 9999; // ô Cargo trên màn chỉ đủ chỗ cho bốn chữ số
 export const CONG_TAC = [['oxy', 'Không mất Oxy'], ['dan', 'Không hết đạn'], ['cargo', 'Cargo không giới hạn'], ['motPhat', 'Một phát là hạ'], ['nhanh', 'Bay nhanh gấp đôi'], ['banDo', 'Mở hết bản đồ']];
 const gocCua = new WeakMap(); // ctx -> số gốc của các khóa đang đổi tạm
 function datTam(ctx, khoa, bat, gia) {
@@ -143,9 +144,9 @@ export function giuCongTac(ctx, bat) {
   if (!g) return;
   // Sức chứa do game đặt theo bậc Cargo mỗi chuyến, nên trả về cũng tính theo bậc.
   const kg = ctx.c1.so.CargoStats[`cargo_lv${g.suit.cargo}`].CapacityKg;
-  if (bat.cargo || ctx.params['CargoStats.CapacityKg'] === LON) {
-    ctx.params['CargoStats.CapacityKg'] = bat.cargo ? LON : kg;
-    if (ctx.cargo) ctx.cargo.capKg = bat.cargo ? LON : kg;
+  if (bat.cargo || ctx.params['CargoStats.CapacityKg'] === KG_DAY) {
+    ctx.params['CargoStats.CapacityKg'] = bat.cargo ? KG_DAY : kg;
+    if (ctx.cargo) ctx.cargo.capKg = bat.cargo ? KG_DAY : kg;
   }
   if (!dangBay(ctx)) return;
   if (bat.oxy) ctx.player.oxygen = ctx.player.oxygenMax;
@@ -197,7 +198,8 @@ function theLucBay(ctx, bat) {
     toi('toi:boss', 'Tới phòng Scrapmaw', khoa, () => vaoPhongBoss(ctx)),
     ...Object.entries(LOAI).map(([speciesId, ten]) => toi(`goi:${speciesId}`, `Gọi ${ten}`, lyBay, () => {
       const p = ctx.player;
-      ctx.events.emit('creature:call', { speciesId, ...choTrong(ctx, { x: p.x + p.faceX * 4, z: p.z + p.faceZ * 4 }) });
+      // Phía trên người trên màn hình (cả hai trục tăng): phía dưới và hai bên dễ rơi sau cần gạt, hàng nút.
+      ctx.events.emit('creature:call', { speciesId, ...choTrong(ctx, { x: p.x + 2, z: p.z + 2 }) });
     })),
   ];
 }

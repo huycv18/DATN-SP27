@@ -30,7 +30,7 @@ test('công tắc lúc bay có tác dụng và tắt đi thì số về như cũ
   assert.equal(ctx.params['PlayerMovement.MaxMoveSpeed'], goc['PlayerMovement.MaxMoveSpeed'] * 2);
   v.chay(120);
   assert.equal(ctx.player.oxygen, ctx.player.oxygenMax);
-  assert.ok(ctx.cargo.capKg > 1e5);
+  assert.equal(ctx.cargo.capKg, 9999);
   for (const [k] of CONG_TAC) v.bam(`bat:${k}`);
   for (const k of ['PlayerMovement.MaxMoveSpeed', 'PlayerMovement.Acceleration', 'NavigationProfile.RevealRadius', 'CargoStats.CapacityKg']) assert.equal(ctx.params[k], goc[k], k);
   assert.equal(ctx.cargo.capKg, goc['CargoStats.CapacityKg']);
