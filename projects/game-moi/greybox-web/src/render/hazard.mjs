@@ -3,7 +3,7 @@ import { MAU } from './mau.mjs';
 import { flat, ring } from './khoi.mjs';
 import { createRng, hashSeed } from '../core/rng.mjs';
 import { FLY, creatureHeight, mauDon } from './song.mjs';
-import { coDoc } from './nhan.mjs';
+import { coDoc, thayTrenMan } from './nhan.mjs';
 
 // Chỉ đọc type, không đọc id: mã chunk G-H01, G-H02 cũng chứa chữ H01, H02.
 export function hazardKind(h) {
@@ -189,8 +189,7 @@ const LE_MUI = 48;
 export function attackSpot(cam, c, screenW, screenH, hud = []) {
   if (!['telegraph', 'active'].includes(c.attack?.phase)) return null;
   const p = cam.toScreen(c.x, c.z, FLY + creatureHeight(c) / 2);
-  const trong = p.x >= 0 && p.x <= screenW && p.y >= 0 && p.y <= screenH;
-  if (trong && !hud.some((o) => p.x > o.l && p.x < o.r && p.y > o.t && p.y < o.b)) return null;
+  if (thayTrenMan(p, screenW, screenH, hud)) return null;
   const le = LE_MUI * phongMui();
   const kep = (v, max) => Math.max(le, Math.min(max - le, v));
   const q = tranhO({ x: kep(p.x, screenW), y: kep(p.y, screenH) }, hud, screenW, screenH);

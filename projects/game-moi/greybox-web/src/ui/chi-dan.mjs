@@ -2,6 +2,8 @@
 import { el } from './bo.mjs';
 import { CHU, CHU_CHAM, PHIM, PHIM_CHAM, PHIM_TAY } from '../data/chi-dan.mjs';
 import { MAU } from './mau.mjs';
+import { SCREEN_W, SCREEN_H } from '../core/camera.mjs';
+import { thayTrenMan } from '../render/nhan.mjs';
 
 /** Tách '{move} để bay' thành [{ phim }, 'chữ']. cham: lấy câu viết riêng cho màn chạm nếu có. */
 export function tachChu(ma, rieng = {}, cham = false) {
@@ -42,8 +44,10 @@ export function taoThanh() {
   return e;
 }
 
-/** Vòng sáng ở đích, ở xa thì thêm mũi tên cạnh người. */
-export function veDich(g, cam, pl, dich, nhay, time, yen) {
+const GIU_MUI = 0.25; // giây giữ mũi tên sau khi đích lọt vào màn, để đích thập thò ở mép không làm nháy
+let khuatLuc = -Infinity;
+/** Vòng sáng ở đích. Đích ở ngoài khung hay nằm dưới ô HUD thì thêm mũi tên cạnh người. hud: các ô ở render/nhan.mjs oHud. */
+export function veDich(g, cam, pl, dich, nhay, time, yen, hud = []) {
   const nhip = yen ? 0.5 : 0.5 + 0.5 * Math.sin(time * (nhay ? 9 : 3));
   const p = cam.toScreen(dich.x, dich.z, 0);
   const r = dich.r * 108 * cam.scale() * (1 + 0.06 * nhip);
@@ -56,10 +60,11 @@ export function veDich(g, cam, pl, dich, nhay, time, yen) {
   const a = cam.toScreen(pl.x, pl.z, 0.3);
   const [dx, dy] = [p.x - a.x, p.y - a.y];
   const L = Math.hypot(dx, dy);
-  if (L > 330 * cam.scale()) {
+  if (!thayTrenMan(p, SCREEN_W, SCREEN_H, hud)) khuatLuc = time;
+  if (L && time >= khuatLuc && time - khuatLuc < GIU_MUI) {
     const [ux, uy] = [dx / L, dy / L];
     // Lời nhắc của người nằm ngay dưới chân: đích ở phía dưới thì đẩy mũi tên xuống dưới lời nhắc.
-    const xa = (uy > 0.6 && pl.prompt ? 215 : 130) * cam.scale();
+    const xa = Math.min(L * 0.6, (uy > 0.6 && pl.prompt ? 215 : 130) * cam.scale()); // đích khuất ngay cạnh thì mũi tên không vượt qua đích
     const q = { x: a.x + ux * xa, y: a.y + uy * xa };
     g.fillStyle = MAU.amber;
     g.beginPath();

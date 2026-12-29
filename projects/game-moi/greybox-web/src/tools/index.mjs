@@ -19,6 +19,7 @@ import { lopChung } from '../ui/lop.mjs';
 import { baoDong } from '../ui/bo.mjs';
 import { createChiDan } from './chi-dan.mjs';
 import { taoThanh, veDich } from '../ui/chi-dan.mjs';
+import { oHud } from '../render/nhan.mjs';
 import * as game from '../game/index.mjs';
 import { xuatChuyen, tenFile, ghiHoiHuong } from '../metrics/index.mjs';
 import { soDaDoi, datSo } from '../params/index.mjs';
@@ -472,7 +473,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
   ctx.render.addOverlay((g, _, view) => {
     const mo = goiY() && !trang.che ? chiDan.goi(trang.man?.loai ?? (trang.banDoMo ? 'bando' : null), performance.now() / 1000) : null;
     thanh?.capNhat(mo, trang.man ? 'man' : ctx.game?.where === 'port' ? 'cang' : 'bay', nhapDang());
-    if (mo?.dich && !trang.man) veDich(g, view.camera, view.player, mo.dich, mo.nhay, view.time, giamChuyenDong());
+    if (mo?.dich && !trang.man) veDich(g, view.camera, view.player, mo.dich, mo.nhay, view.time, giamChuyenDong(), oHud(ctx.render.canvas));
   });
 
   ctx.render.addOverlay((g) => {

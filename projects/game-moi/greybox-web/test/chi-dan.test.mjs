@@ -3,7 +3,8 @@ import { test, assert } from './khung.mjs';
 import { readFileSync } from 'node:fs';
 import { CHU, PHIM } from '../src/data/chi-dan.mjs';
 import { BUOC, createChiDan, vongSang } from '../src/tools/chi-dan.mjs';
-import { tachChu } from '../src/ui/chi-dan.mjs';
+import { tachChu, veDich } from '../src/ui/chi-dan.mjs';
+import { createCamera, datRong, RONG_CHUAN } from '../src/core/camera.mjs';
 
 test('chữ: mã tut.* khớp strings.tsv, không câu nào quá 40 ký tự, phím nào cũng có tên', () => {
   const nguon = Object.fromEntries(readFileSync(new URL('../../strings/strings.tsv', import.meta.url), 'utf8').split(/\r?\n/).map((d) => d.split('\t')).map(([ma, chu]) => [ma, chu]));
@@ -83,4 +84,26 @@ test('chuyến đầu của lượt chơi mới dùng map chọn sẵn, chuyến
   const { seedChuyen, SEED_DAU } = await import('../src/game/index.mjs');
   assert.deepEqual([seedChuyen(5, 1), seedChuyen(99, 1)], [SEED_DAU, SEED_DAU]);
   assert.notEqual(seedChuyen(5, 2), seedChuyen(99, 2));
+});
+
+test('mũi tên cạnh người chỉ hiện khi đích ngoài khung hay dưới ô HUD, đích ở mép không làm nháy, 16:9 và 3:1', () => {
+  let to = 0; // mũi tên là hình tô duy nhất, vòng sáng chỉ có nét
+  const g = new Proxy({}, { get: (_, k) => () => { if (k === 'fill') to += 1; }, set: () => true });
+  let luc = 0;
+  const co = (cam, dich, hud) => { luc += 1; to = 0; veDich(g, cam, { x: 0, z: 0 }, { r: 1, ...dich }, false, luc, true, hud); return to === 1; };
+  try {
+    for (const rong of [1920, 3240]) {
+      datRong(rong);
+      const cam = createCamera({ x: 0, z: 0, size: 5, smoothTime: 0, deadZone: 0 });
+      const mep = rong / 2 / 152.7; // u theo đường ngang màn (x tăng, z giảm)
+      assert.equal(co(cam, { x: mep - 0.3, z: 0.3 - mep }), false, `${rong}: xa mà còn thấy thì chỉ có vòng`);
+      assert.equal(co(cam, { x: mep + 0.3, z: -mep - 0.3 }), true, `${rong}: ngoài khung`);
+      const p = cam.toScreen(3, 3);
+      assert.equal(co(cam, { x: 3, z: 3 }, [{ l: p.x - 50, r: p.x + 50, t: p.y - 50, b: p.y + 50 }]), true, 'dưới ô HUD');
+      assert.equal(co(cam, { x: 3, z: 3 }), false);
+      const nhip = Array.from({ length: 20 }, (_, i) => { to = 0; veDich(g, cam, { x: 0, z: 0 }, { r: 1, x: mep + (i % 4 ? -0.02 : 0.02), z: -mep }, false, luc + 1 + i / 50, true); return to; });
+      luc += 2;
+      assert.ok(nhip.every((n) => n === 1), nhip.join(''));
+    }
+  } finally { datRong(RONG_CHUAN); }
 });

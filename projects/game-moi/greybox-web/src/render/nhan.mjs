@@ -25,6 +25,9 @@ export function oHud(canvas) {
   hudCu = { luc, o };
   return o;
 }
+/** Điểm p (px khung) có thấy trên màn không: trong khung và không nằm dưới ô HUD nào. */
+export const thayTrenMan = (p, rong, cao, hud = []) => p.x >= 0 && p.x <= rong && p.y >= 0 && p.y <= cao
+  && !hud.some((o) => p.x > o.l && p.x < o.r && p.y > o.t && p.y < o.b);
 /** Màn chạm: mép trên cho chữ và thẻ trong cảnh, dưới dòng tên khu ở giữa màn (ui/cham.mjs .dt-bao). le: mép của máy tính. */
 export const mepTren = (le) => (mayManCham() ? Math.max(le, 38 * pxMay()) : le);
 /** Màn chạm: chữ canh giữa ở x, đáy ở y mà rơi vào cụm Oxy, bản đồ nhỏ hay dòng tên khu thì tụt xuống dưới. Vật đã ra khỏi mép trên thì thôi. Trả y. */
