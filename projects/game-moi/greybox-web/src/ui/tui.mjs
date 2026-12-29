@@ -8,18 +8,21 @@ import { PHONG } from './mau.mjs';
 import { giamChuyenDong } from '../data/cai-dat.mjs';
 
 // cat: px của file hình, vien và tran: px màn (khai-bao-dt.json).
-const vien = (ten, cat, rong, tran) => `border:0 solid transparent;border-image:var(--${ten}) ${cat} fill / ${rong} / ${tran} round`;
+export const vien = (ten, cat, rong, tran) => `border:0 solid transparent;border-image:var(--${ten}) ${cat} fill / ${rong} / ${tran} round`;
 const G = '.ui-man-lop .dt-tui';
+/** Gốc chung của màn điện thoại: tính px thật trong khung 1920, mọi thứ định vị tuyệt đối, nút không theo cỡ của PC. */
+export const kieuGoc = (g) => `${g}{position:absolute;left:0;top:0;width:calc(var(--ui-co-rong) / var(--px));height:calc(var(--ui-co-cao) / var(--px));transform:scale(var(--px));transform-origin:0 0;color:var(--ui-muc);font-variant-numeric:tabular-nums}
+${g} *{box-sizing:border-box;margin:0;padding:0}
+${g} :is(div,i,b,span,img){position:absolute;display:block;font-style:normal;pointer-events:none}
+${g} button{pointer-events:auto;position:absolute;min-width:0!important;min-height:0!important;border:0;background:none;font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+${g} button::after{display:none}
+${g} img{object-fit:contain;filter:drop-shadow(1.2px 2px 0 color-mix(in srgb,var(--ui-muc) 50%,transparent))}`;
 export const KIEU_TUI = `
-${G}{position:absolute;left:0;top:0;width:calc(var(--ui-co-rong) / var(--px));height:calc(var(--ui-co-cao) / var(--px));transform:scale(var(--px));transform-origin:0 0;pointer-events:none;font:600 14px/18px ${PHONG};color:var(--ui-muc);font-variant-numeric:tabular-nums}
-${G} *{box-sizing:border-box;margin:0;padding:0}
-${G} :is(div,i,b,span,img){position:absolute;display:block;font-style:normal;pointer-events:none}
+${kieuGoc(G)}
+${G}{pointer-events:none;font:600 14px/18px ${PHONG}}
 ${G} .khoi{right:max(26px,env(safe-area-inset-right));top:26px;bottom:max(9px,env(safe-area-inset-bottom));width:374px;pointer-events:auto}
 ${G}.vao .khoi{animation:dt-tui-vao .15s ease-out}
 @keyframes dt-tui-vao{from{transform:translateX(60px);opacity:0}}
-${G} button{pointer-events:auto;position:absolute;min-width:0!important;min-height:0!important;border:0;background:none;font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-${G} button::after{display:none}
-${G} img{object-fit:contain;filter:drop-shadow(1.2px 2px 0 color-mix(in srgb,var(--ui-muc) 50%,transparent))}
 ${G} .quai{top:-26px;width:18px;height:30px;background:var(--dt-quai) 0 0/100% 100%}
 ${G} .bat{inset:0;${vien('dt-khung-bat', 66, '33px', '5px')}}
 ${G} .ngan{left:9px;top:20px;width:186px;bottom:84px;${vien('dt-khung-ngan', 42, '21px', '7px')}}
@@ -80,7 +83,7 @@ ${G} .rong-kg{left:0;right:0;top:187px;text-align:center}
 const so = (v) => String(Math.round(v * 100) / 100).replace('.', ',');
 const icon = (ten, chet) => hinhVat(ten, 'mon', chet) ?? el('span', 'chu', ten.split(' ').pop());
 const sao = (n, x) => Array.from({ length: n }, (_, j) => { const e = el('i', 'sao-dac'); e.style.left = `${x + j * 12}px`; return e; });
-const nutDt = (lop, khoa, con, lam) => {
+export const nutDt = (lop, khoa, con, lam) => {
   const b = el('button', lop, con);
   b.type = 'button';
   b.dataset.khoa = khoa;
@@ -101,7 +104,7 @@ export function chiChamTrenNut(b, lam) {
 // Giữ − + thì chạy. Mỗi lần đổi là màn vẽ lại và nút bị thay, nên nhả tay nghe ở window.
 let lap = null;
 const nhaLap = () => { clearTimeout(lap); lap = null; };
-function nutSo(lop, buoc, n, max, datSo) {
+export function nutSo(lop, buoc, n, max, datSo) {
   const b = nutDt(lop, lop, [], (e) => { if (!e.detail) datSo(Math.max(1, Math.min(max, n + buoc))); }); // e.detail 0: bàn phím
   b.setAttribute('aria-label', buoc < 0 ? 'Bớt một' : 'Thêm một');
   b.disabled = buoc < 0 ? n <= 1 : n >= max;

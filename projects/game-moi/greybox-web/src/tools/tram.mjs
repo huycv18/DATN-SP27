@@ -74,13 +74,15 @@ const TEN_O = { ngu: 'Buồng ngủ đông', kho: 'Kho', cuakhi: 'Cửa khí', g
 const GHI_O = { ngu: 'Sang ngày mới', kho: 'Kho chung', cuakhi: 'Ra ngoài bãi vỡ' };
 
 // Mục tiêu lúc đang ở trạm, theo giờ trong ngày (ux-tung-man.md U1.3, xét từ trên xuống): { cau, dich }, dich là phòng cần tới.
+const khoangCanSua = ({ rooms, milestones: m }) => (!rooms.KH04 ? 'KH04' : !m['C1.4'] ? null : !rooms.KH05 ? 'KH05' : !m['C1.6'] ? null : ['KH06', 'KH07', 'ENG1'].find((id) => !rooms[id]));
+
 export function mucTieuLuc(ctx) {
   const g = ctx.game;
   const m = g.milestones;
   const ngu = { cau: 'Về buồng ngủ đông để qua ngày', dich: 'ngu' };
   const ra = (cau) => ({ cau, dich: 'cuakhi' });
   if (g.phase === 'sleep') return ngu;
-  const sua = !g.rooms.KH04 ? 'KH04' : !m['C1.4'] ? null : !g.rooms.KH05 ? 'KH05' : !m['C1.6'] ? null : ['KH06', 'KH07', 'ENG1'].find((id) => !g.rooms[id]);
+  const sua = khoangCanSua(g);
   if (sua && game.kiemSua(ctx, sua).ok) return { cau: `Đủ đồ rồi. Đi sửa ${KHOANG[sua].ten}`, dich: sua };
   if (g.phase === 'evening') {
     if (m['C1.8']) return { cau: 'Tối: bán hàng, đi đêm hoặc đi ngủ', dich: 'KH07' };
@@ -348,6 +350,19 @@ function moGiu(ctx, ui) {
 
 const KET_QUA = { extracted: 'Đã về trạm', failed: 'Hết Oxy, chuyến thất bại', quit: 'Đã bỏ chuyến' };
 
+// Câu chính của màn Đã về trạm trên điện thoại (ux/dien-thoai.md 3c): dòng đầu tiên đúng, chỉ đọc luật sẵn có.
+function viecTiep(ctx) {
+  const id = khoangCanSua(ctx.game);
+  if (id) {
+    const k = game.kiemSua(ctx, id);
+    if (k.ok) return `Đủ đồ sửa ${KHOANG[id].ten}.`;
+    const t = k.thieu?.[0];
+    if (t) return `Còn thiếu ${t.qty} ${game.tenVat(ctx, t.itemId)} để sửa ${KHOANG[id].ten}.`;
+  }
+  const u = ctx.c1.UpgradeLevel.find((x) => game.kiemNangCap(ctx, x.UpgradeLevelID).ok);
+  return u ? `Đủ đồ nâng cấp ${tenNang(u)}.` : 'Đồ đã vào Kho.';
+}
+
 function moKetQua(ctx) {
   const kq = ctx.game.lastResult;
   const mang = kq.outcome === 'extracted';
@@ -365,6 +380,7 @@ function moKetQua(ctx) {
     giuLai: kq.kept ? (kq.kept.specimen ? tenMau(kq.kept.specimen) : `1 ${game.tenVat(ctx, kq.kept.itemId)}`) : null,
     baoMoc: ctx.game.flags.notice ?? null,
     dongVien: mang ? null : THUA.ve,
+    viec: mang && loot.length ? viecTiep(ctx) : null,
   };
 }
 

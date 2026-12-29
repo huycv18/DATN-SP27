@@ -2,10 +2,12 @@
 import { el, man, panel, nut, hang, trong } from '../bo.mjs';
 import { hinhVat } from '../hinh-vat.mjs';
 import { nutDong } from './chung.mjs';
+import { laDtMay, dungShop } from '../man-dt.mjs';
 
 export const id = 'shop';
 
 export function dung(mo, lam = {}) {
+  if (laDtMay()) return dungShop(mo, lam); // màn chạm (GD-154)
   const ct = mo.chiTiet;
   return man({
     ten: 'Shop',

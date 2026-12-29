@@ -4,6 +4,7 @@ import { test, assert } from './khung.mjs';
 import { MANH_DT } from '../src/ui/manh-dt.mjs';
 import { KIEU_TUI, chiChamTrenNut } from '../src/ui/tui.mjs';
 import { hinhViec } from '../src/ui/cham.mjs';
+import '../src/ui/man-dt.mjs';
 
 test('mảnh nào khai trong MANH_DT cũng có file, mảnh nào CSS túi gọi cũng được khai', () => {
   for (const t of MANH_DT) assert.ok(existsSync(new URL(`../anh/ui/${t}.webp`, import.meta.url)), t);

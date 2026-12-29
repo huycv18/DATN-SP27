@@ -978,3 +978,13 @@ test('Ingrid và Linh có hình trong bảng hình do gop-anh.mjs dựng lại l
   const { pictures } = JSON.parse(readFileSync(new URL('../anh/bang-anh.json', import.meta.url), 'utf8'));
   for (const n of ['ingrid', 'linh']) assert.equal(pictures[`nguoi-tram:${n}`], `nhan-vat/${n}-tram.webp`);
 });
+
+test('Đã về trạm (GD-154): câu việc tiếp theo nói còn thiếu gì để sửa khoang mục tiêu', async () => {
+  const { ctx, g } = await moi();
+  const { ui, xem } = man(ctx);
+  chuyen(ctx, 'extracted', { stacks: [dong('RES-101', 14)] });
+  ui.xemKetQua = true;
+  assert.equal(xem().mo.viec, `Còn thiếu 6 ${game.tenVat(ctx, 'RES-102')} để sửa Khoang neo.`);
+  Object.assign(g.storage.items, { 'RES-102': 6, 'RES-104': 1 });
+  assert.equal(xem().mo.viec, 'Đủ đồ sửa Khoang neo.');
+});

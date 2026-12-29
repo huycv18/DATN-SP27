@@ -2,6 +2,7 @@
 import { el, man, panel, nut, hang, chinhSo, trong, xacNhan, tab } from '../bo.mjs';
 import { hinhVat, hinhMa, hinhHaiBac } from '../hinh-vat.mjs';
 import { cot, nutDong } from './chung.mjs';
+import { laDtMay, dungXuong } from '../man-dt.mjs';
 
 export const id = 'xuong';
 
@@ -46,6 +47,7 @@ function phanNang(mo, lam) {
 }
 
 export function dung(mo, lam = {}) {
+  if (laDtMay()) return dungXuong(mo, lam); // màn chạm (GD-154)
   const p = mo.the === 'che' ? phanChe(mo, lam) : phanNang(mo, lam);
   const trai = cot([tab([
     { ten: 'Chế', chon: mo.the === 'che', lam: () => lam.the?.('che') },

@@ -3,6 +3,7 @@
 //   ui = { loc, chon } do chỗ gọi giữ.
 import { el, man, panel, nut, hang, luoi, theVat } from '../bo.mjs';
 import { hinhMan } from '../hinh-vat.mjs';
+import { laDtMay, dungKho } from '../man-dt.mjs';
 import { tenVat, LOAI, TRANG_BI, KHOANG } from '../../game/index.mjs';
 
 export const id = 'kho';
@@ -76,6 +77,7 @@ export function moHinh(ctx, ui = {}) {
 }
 
 export function dung(mo, lam = {}) {
+  if (laDtMay()) return dungKho(mo, lam); // màn chạm (GD-154)
   const phai = [nut({ chu: 'Đóng', phim: 'Esc', lui: true, lam: lam.dong })];
   if (mo.rong) return man({ ten: 'Kho', phai, than: el('div', 'ui-rong', [hinhMan('ke-trong'), el('p', null, mo.rong)]) });
   const muc = mo.nhom.flatMap((g) => g.muc);

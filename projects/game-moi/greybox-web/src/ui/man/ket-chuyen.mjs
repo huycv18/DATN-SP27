@@ -2,6 +2,7 @@
 import { el, man, panel, nut, luoi, theVat, trong } from '../bo.mjs';
 import { hinhVat } from '../hinh-vat.mjs';
 import { laFocus } from './chung.mjs';
+import { laDtMay, dungKetChuyen } from '../man-dt.mjs';
 
 export const id = 'ket-chuyen';
 
@@ -45,7 +46,10 @@ function ve(mo, lam) {
   });
 }
 
-export const dung = (mo, lam = {}) => (mo.kieu === 'giu' ? giu(mo, lam) : ve(mo, lam));
+export const dung = (mo, lam = {}) => {
+  if (laDtMay()) return dungKetChuyen(mo, lam); // màn chạm (GD-154)
+  return mo.kieu === 'giu' ? giu(mo, lam) : ve(mo, lam);
+};
 
 const m = (i, ten, soLuong, phu, sao = 0, chet = false, chon = false) => ({ i, ten, soLuong, phu, sao, chet, chon });
 const LOOT = [m(0, 'Driftmoth', 'x1', '1,2 kg', 3, false, true), m(1, 'Mảnh vỏ Cradle', 'x8', '4 kg'), m(2, 'Skitter Ray', 'x1', '1,8 kg', 0, true)];
