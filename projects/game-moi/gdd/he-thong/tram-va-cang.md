@@ -24,6 +24,7 @@ Phụ thuộc: vật phẩm và công thức (gd-items), giá và nâng cấp (g
 | Xưởng | Tinh chế, chế, nâng cấp tức thời, làm hàng loạt, có Craft Missing | LOCKED D-ST-03, 04 | MVP |
 | Shop | Giá cố định, stock chung làm mới theo ngày trong game, không mua lại hàng người chơi | LOCKED D-ST-07 | MVP |
 | Mở phiên | Buổi tối, chọn một trong ba: Giờ giao thương, Night Expedition, bỏ qua | LOCKED R02-DAY, D-C1-07 | MVP |
+| Cảng chạy tạm | Từ lúc sửa xong khoang neo: 1 dock, chỉ Delivery, chỉ hàng phế liệu, tối đa 5 suất, bán hết thì đóng (B12b) | PROPOSED GD-166 | MVP |
 | Chuẩn bị | Menu gồm loại sản phẩm và số lượng tối đa, nạp đủ nguyên liệu lúc mở | LOCKED D-TRADE-09 đến 11 | MVP |
 | Sản xuất | 1 Fabricator, 1 sản phẩm mỗi lúc, theo thứ tự đơn đến | LOCKED D-TRADE-01 đến 04 | MVP |
 | Đơn | Mỗi tàu 1 đơn, mỗi đơn 1 sản phẩm. Giao cho bất kỳ tàu nào đang gọi đúng loại và phẩm cấp | LOCKED D-TRADE-08, 21 | MVP |
@@ -48,8 +49,8 @@ Sim 23/12/2026 trên bộ số chương 1, một người trung bình: giao 20 �
 | KH03 | Kho | Chỗ chứa chung, tìm và lọc đồ | Có sẵn | Hoạt động | 1 | MVP |
 | KH04 | Khoang neo | Hãm trôi và neo Ember, việc sửa đầu tiên | Có sẵn | Hỏng | 1 | MVP |
 | KH05 | Xưởng | Tinh chế, chế, nâng cấp | Kỹ sư | Hỏng | 1 | MVP |
-| KH06 | Khoang liên lạc | Shop, liên lạc, nối tín hiệu gọi tàu tới cảng | Thông dịch viên | Hỏng | 1 | MVP |
-| KH07 | Cảng | Chuẩn bị menu và mở Giờ giao thương. Có Fabricator, khu bảo trì, 3 dock | Thông dịch viên | Hỏng | 1 | MVP |
+| KH06 | Khoang liên lạc | Shop, liên lạc, phát lời gọi để có thêm tàu tới cảng | Thông dịch viên | Hỏng | 1 | MVP |
+| KH07 | Cảng | Chuẩn bị menu và mở Giờ giao thương. Có Fabricator, khu bảo trì, 3 dock | Thông dịch viên | Hỏng. Chạy tạm một dock từ lúc KH04 xong (B12b) | 1 | MVP |
 | KH08 | Khoang dẫn đường | Đọc lõi dẫn đường, mở vùng theo truyện | Hoa tiêu | Hỏng | 2 | Sau MVP |
 | KH09 | Bến Skiff | Đi thẳng tới map nhánh đã biết. Sửa cùng lúc với KH08 | Hoa tiêu | Hỏng | 2 | Sau MVP |
 | KH10 | Phòng nghiên cứu | Nghiên cứu mẫu Driftlife | Nhà sinh học | Hỏng | 2 | Sau MVP |
@@ -65,8 +66,8 @@ Tàu chỉ khác nhau ở người lái, giọng, hình dáng và nhịp kiên n
 
 | ID | Tàu | Ai | Có mặt từ | Phạm vi |
 |---|---|---|---|---|
-| TA01 | Loose Bolt | Tikko, thương nhân người Oru, khách quen đầu tiên | Phiên hướng dẫn, mở ở mốc C1.7 | MVP |
-| TA02 | Tàu vội | Dân Oru vãng lai, không tên riêng | Phiên thường đầu tiên (PROPOSED, xem mục 10) | MVP |
+| TA01 | Loose Bolt | Tikko, thương nhân người Oru, khách quen đầu tiên | Phiên hướng dẫn, tối ngày sửa xong khoang neo (sau mốc C1.2) | MVP |
+| TA02 | Tàu vội | Dân Oru vãng lai, không tên riêng | Phiên bán tạm đầu tiên (PROPOSED, P-GDM-12, GD-166) | MVP |
 | TA03 | Lamplighter | Bram Kowalski, Station Lantern | Phiên kế tiếp sau mốc C2.2 | Sau MVP |
 | TA04 | Vellune | Ilsume, thương nhân người Sennari. Thật ra là Sevra Ilvane giả danh | Mốc C2.7 đến mốc C3.8 | Sau MVP |
 | TA05 | Glasswing | Vaeth, thương nhân người Aelith | Mốc C2.4 | Sau MVP |
@@ -190,6 +191,7 @@ Ví dụ: đang đứng ở kho, người chơi mở mục Thermal Cutter ở th
 
 - T8 (LOCKED D-ST-06, MVP): người chơi tới khoang hỏng, xem danh sách, bấm xác nhận. Kho đủ thì toàn bộ vật liệu bị trừ đúng một lần. Trạng thái khoang đổi sang Hoạt động ngay lúc xác nhận, animation ngắn chỉ để nhìn (PROPOSED I-CFG-10). Không có thao tác giữ phím dài, không có tiến độ dở dang.
 - T9 (LOCKED D-ST-06, MVP): việc sửa chính theo điều kiện trước sau của truyện. Việc sửa tùy chọn thì làm lúc nào cũng được khi đủ vật liệu.
+- T9b (PROPOSED GD-166, GDM chốt 2026-12-29, MVP): sửa xong KH04 thì ngày chuyển thẳng sang pha Tối. Cảnh sửa kết bằng trời tối và đèn dock 2 sáng lên. Không bắt bay thêm, không bắt ngủ. Sửa ở pha Sáng hay Chiều đều vậy, sửa vào ngày nào cũng vậy, và chỉ xảy ra một lần cho mỗi bản lưu.
 - T10 (LOCKED D-ST-06, K17, MVP): khoang Hoạt động không tự hỏng lại, không cần bảo trì, không có phí duy trì (phí duy trì: PROPOSED I-C1-12).
 - T11 (LOCKED D-C1-16, MVP): vật liệu sửa khoang neo và Xưởng phải lấy được bằng nhặt tay, Mining Drill hoặc Salvage Container, trước khi có dụng cụ khác. Vật liệu tinh chế không nằm trong hai danh sách này vì Xưởng chưa chạy.
 - T12 (PROPOSED, MVP): danh sách và số lượng vật liệu từng khoang ở [vat-pham.md](vat-pham.md) mục 2.7, tổng tăng theo D-GDD-05.
@@ -197,24 +199,25 @@ Ví dụ: đang đứng ở kho, người chơi mở mục Thermal Cutter ở th
 | Trạng thái khoang | Vào khi | Ra khi | Người chơi thấy |
 |---|---|---|---|
 | Hỏng | Đầu game | Xác nhận sửa | Phòng tối, mảnh vỡ, đi qua được. Đứng gần hiện danh sách vật liệu hoặc lý do chưa sửa được |
+| Chạy tạm (chỉ KH07) | KH04 Hoạt động | KH06 và KH07 đều Hoạt động | Phòng vẫn tối và hỏng. Chỉ lối đi, máy, quầy và dock 2 có đèn. Vẫn xem và sửa được như phòng Hỏng |
 | Hoạt động | Xác nhận sửa thành công | Không quay lại Hỏng | Phòng sáng ấm, người phụ trách đứng làm việc |
 
 Chuỗi sửa chính ở chương 1 (LOCKED D-C1-01 đến 05, D-ST-05):
 
 ```mermaid
 flowchart LR
-  A["Sửa KH04: Ember neo lại"] --> B["Cứu Ingrid, tỉnh cùng ngày"]
+  A["Sửa KH04: Ember neo lại"] --> F["Tối đó: giao đơn đầu cho Tikko"]
+  F --> B["Cứu Ingrid, tỉnh cùng ngày"]
   B --> C["Sửa KH05: Xưởng"]
   C --> D["Cứu Linh, tỉnh cùng ngày"]
-  D --> E["Sửa KH06 và KH07"]
-  E --> F["Tutorial: giao xong đơn đầu"]
-  F --> G["Mua van ở Shop"]
-  F --> H["Hạ Scrapmaw"]
+  D --> E["Sửa KH06 và KH07: đủ ba dock"]
+  E --> G["Mua van ở Shop"]
+  D --> H["Linh đọc hình vẽ, hạ Scrapmaw"]
   G --> I["Lắp động cơ giai đoạn 1"]
   H --> I
 ```
 
-Ví dụ: buổi sáng nhóm mang buồng của Linh về. Cả nhóm vừa kết thúc chuyến thì Linh tỉnh. Kho đủ vật liệu nên nhóm sửa khoang liên lạc và cảng ngay buổi trưa, bỏ pha Chiều, tối đó Tikko cập bến.
+Ví dụ: buổi sáng nhóm mang buồng của Linh về. Cả nhóm vừa kết thúc chuyến thì Linh tỉnh. Kho đủ vật liệu nên nhóm sửa khoang liên lạc và cảng ngay buổi trưa, bỏ pha Chiều, tối đó cảng mở đủ ba dock.
 
 ### A4. Người được cứu và người phụ trách khoang
 
@@ -227,7 +230,7 @@ Ví dụ: buổi sáng nhóm mang buồng của Linh về. Cả nhóm vừa kế
 | Người | Khoang | Mở ngay khi sửa xong | Phạm vi |
 |---|---|---|---|
 | Ingrid Halvorsen, Kỹ sư | KH05 | Tinh chế, chế, nâng cấp (gồm bán Thermal Cutter và Salvage Cutter sau phiên bán đầu, Lead 2026-12-28) | MVP |
-| Linh Tran, Thông dịch viên | KH06, KH07 | Shop, Giờ giao thương. Cả hai khoang xong là mốc C1.7 | MVP |
+| Linh Tran, Thông dịch viên | KH06, KH07 | Shop, cảng đủ ba dock và các hoạt động còn lại. Cả hai khoang xong là mốc C1.7 | MVP |
 | Rafael Ortega, Hoa tiêu | KH08, KH09 | Đọc lõi dẫn đường, Skiff tới map nhánh đã biết | Sau MVP |
 | Amara Okafor, Nhà sinh học | KH10, KH11 | Nghiên cứu mẫu, nuôi Driftlife. Mốc C3.7: cú lật Driftlife | Sau MVP |
 | Yusuf Demir, Trưởng cảng | KH12 | Bến mở rộng, tiện ích cảng | Sau MVP |
@@ -261,7 +264,7 @@ Ví dụ: người chơi muốn chế món cần 4 tấm thép, kho chỉ có ph
 ### A7. Shop
 
 - T26 (LOCKED D-ST-07, K20, MVP): Shop ở khoang liên lạc, mở khi KH06 Hoạt động. Giá cố định, không đổi theo Hạng cảng, theo ngày hay theo số người (LOCKED D-ECO-03).
-- T27 (LOCKED D-ST-07, D-ECO-01, MVP): linh kiện bắt buộc để qua chương luôn có hàng từ lúc truyện mở nó, không cần Hạng cảng. Ở chương 1 là Van tiết lưu ENG-101, có từ mốc C1.8, khi giao xong đơn hướng dẫn (LOCKED D-C1-03).
+- T27 (LOCKED D-ST-07, D-ECO-01, MVP): linh kiện bắt buộc để qua chương luôn có hàng từ lúc truyện mở nó, không cần Hạng cảng. Ở chương 1 là Van tiết lưu ENG-101, bán khi mốc C1.8 đã xong (giao xong đơn hướng dẫn, LOCKED D-C1-03) và Shop đã mở (T26). Theo mạch GD-166 thì C1.8 luôn tới trước, nên Shop mở là có van.
 - T28 (LOCKED D-ST-07, MVP): vật tư thường có số lượng giới hạn mỗi ngày trong game, cả nhóm dùng chung. Sang ngày mới thì về đúng mức đầy, không cộng dồn (PROPOSED I-CFG-11). Về chuyến, vào lại phiên, mở lại Shop hay đồng hồ máy đều không làm mới hàng.
 - T29 (LOCKED D-ST-07, MVP): Shop không bán đồ hiếm, không bán đồ boss, không mua lại đồ của người chơi.
 - T30 (LOCKED D-ST-07): Highest Rank có thể giữ các quyền lợi tùy chọn ở Shop. Không quyền nào trong đó được là thứ bắt buộc để qua chương.
@@ -280,8 +283,8 @@ Ví dụ: người chơi muốn chế món cần 4 tấm thép, kho chỉ có ph
 - T37 (LOCKED D-EXP-65, C5, MVP): mọi người online Ready ở cửa khí thì mới xuất phát. Không ai ở lại trạm.
 - T38 (LOCKED D-EXP-56, 59, C9, MVP): người thoát chuyến trước đồng đội không dùng được trạm cho tới khi cả nhóm kết thúc.
 - T39 (LOCKED D-ST-06, MVP): cả nhóm kết thúc chuyến thì Oxy của mọi người được nạp đầy.
-- T40 (LOCKED R02-DAY, D-C1-07, MVP): buổi tối chọn một trong ba: Giờ giao thương, Night Expedition, bỏ qua. Night Expedition chỉ có sau tutorial Giờ giao thương. Trạm không có đồng hồ chạy.
-- T41 (LOCKED D-ST-07, MVP): sửa xong liên lạc và cảng trong ngày thì tối đó mở phiên được, miễn là chưa qua pha Tối.
+- T40 (LOCKED R02-DAY, D-C1-07, MVP): buổi tối chọn một trong ba: Giờ giao thương, Night Expedition, bỏ qua. Night Expedition có khi đã giao xong đơn hướng dẫn (LOCKED D-C1-07) và Xưởng đã Hoạt động (PROPOSED GD-166). Trạm không có đồng hồ chạy.
+- T41 (LOCKED D-ST-07, MVP): sửa xong liên lạc và cảng trong ngày thì tối đó mở phiên đủ ba dock, miễn là chưa mở phiên tối đó.
 - T42 (PROPOSED I-CFG-12, MVP): bỏ qua một pha cần cả nhóm đang online đồng ý.
 - T43 (REFERENCE): KH01 có 4 buồng. N người chơi thì N buồng chạy, buồng còn lại hỏng theo truyện và không sửa được. Người chơi vào sau có buồng riêng đặt ở khu hồi sức. Người được cứu bằng cách kéo buồng (chương 1 là Ingrid và Linh) dùng tiếp chính buồng đã kéo về, đặt ở khu hồi sức, mở và có đèn để không lẫn với buồng hỏng (PROPOSED).
 
@@ -315,7 +318,7 @@ Hình khối quyết định của người chơi:
 
 ### B2. Mở phiên
 
-- G1 (LOCKED R02-DAY, D-ST-07, K13, MVP): mở được khi KH06 và KH07 đều Hoạt động, đang ở pha Tối, cả nhóm đang ở trạm. Một buổi tối có tối đa một phiên.
+- G1 (LOCKED R02-DAY, D-ST-07, K13, MVP): mở được khi KH04 đã Hoạt động, đang ở pha Tối, cả nhóm đang ở trạm. Một buổi tối có tối đa một phiên. KH06 và KH07 chưa cùng Hoạt động thì phiên theo luật Cảng chạy tạm (B12b, PROPOSED GD-166), đủ cả hai thì theo luật thường.
 - G2 (LOCKED D-TRADE-09, MVP): màn chuẩn bị mở ngay trước phiên. Không có thông tin trước về tàu nào sẽ tới hay sẽ gọi gì (LOCKED D-TRADE-14).
 - G3 (LOCKED D-TRADE-31, MVP): bỏ phiên không mất gì. Kho và RP giữ nguyên (LOCKED `Reputation.SkippedSessionRP`).
 - G4 (PROPOSED I-CFG-13, MVP): lúc bấm mở, host chụp lại số người đang online và Current Rank. Số tàu của phiên tính theo hai số đó và không đổi giữa phiên.
@@ -636,20 +639,86 @@ Ví dụ: tàu vội vừa vào dock, nhờ vá vỏ 4 điểm trong lúc chờ 
 
 | Giai đoạn | Hoạt động mở thêm | Điều kiện đề xuất | Câu dẫn trong game |
 |---|---|---|---|
-| Tutorial | Delivery | Phiên đầu tiên | Tikko đặt đơn đầu |
-| 1 | Waste Disposal, Cooling | Xong tutorial | Linh báo máy đã chạy hết công suất |
+| Tutorial | Delivery | Tối ngày sửa xong KH04 | Tikko gọi bằng bong bóng hình |
+| Chạy tạm | Không thêm gì | Xong tutorial, KH06 và KH07 chưa cùng Hoạt động | Không có |
+| 1 | Waste Disposal, Cooling | Xong tutorial, KH06 và KH07 cùng Hoạt động (mốc C1.7) | Linh báo máy đã chạy hết công suất |
 | 2 | Dock Reset, Recharging, Hull Repair, Diagnostics | Đã nén chất thải và đã làm mát ít nhất một lần | Tàu lạ mặt bắt đầu ghé nhiều hơn |
 
-Người chơi gặp đủ bảy hoạt động từ phiên thứ ba kể cả tutorial, tức trong chương 1. Phiên đầu của giai đoạn 2 chỉ giới thiệu mỗi loại dịch vụ một lần, từng loại một, để không dồn bốn thứ mới cùng lúc (PROPOSED).
+Phiên đủ ba dock đầu tiên là giai đoạn 1. Nén và làm mát mỗi thứ một lần trong phiên đó thì phiên đủ ba dock thứ hai có cả bảy hoạt động, vẫn trong chương 1. Thứ tự dạy của D-GDD-04 không đổi. Các tối bán tạm không tính là đã qua giai đoạn nào. Phiên đầu của giai đoạn 2 chỉ giới thiệu mỗi loại dịch vụ một lần, từng loại một, để không dồn bốn thứ mới cùng lúc (PROPOSED).
 
 ### B12. Tutorial
 
-- G49 (LOCKED D-C1-01, 02, 03, 07, MVP): KH06 và KH07 cùng Hoạt động là mốc C1.7, phiên hướng dẫn mở được. Giao thành công đơn hướng dẫn là mốc C1.8, khi đó bốn việc xảy ra: Tikko đưa manh mối Scrapmaw, Shop bán Van tiết lưu, Night Expedition mở, các phiên sau dùng luật thường. Không cần thêm số ngày, số phiên hay Hạng cảng.
-- G50 (PROPOSED I-C1-06, MVP): đơn đầu được thiết kế sẵn, điều kiện chuẩn bị nói rõ, thử lại được.
-- G51 (PROPOSED, MVP): phiên tutorial chọn sẵn một loại phế liệu CGO-101, số lượng 1, một tàu là TA01. Chỉ Delivery bật. Hết kiên nhẫn thì Tikko nói một câu và đặt lại đúng đơn đó, không trừ RP. Hết giờ mà chưa giao thì Tikko quay lại ở phiên sau. Lặp tới khi giao được. Kho thiếu phế liệu thì game cấp đủ nguyên liệu cho đúng 1 suất, Tikko mang theo (LOCKED P-GDM-13).
-- G52 (PROTOTYPE): thu nhập tutorial trong mô hình của gói là 60 Tally, không phải mức thưởng cứng.
+- G49 (LOCKED D-C1-01, 02, 03, 07 cho thứ tự, PROPOSED GD-166 cho lúc mở, MVP): KH04 Hoạt động là mốc C1.2, phiên hướng dẫn mở ngay tối đó (T9b), chưa cần Linh và chưa cần sửa cảng. Giao thành công đơn hướng dẫn là mốc C1.8. Thứ mở ra sau đó tách theo bảng dưới. Không cần thêm số ngày, số phiên hay Hạng cảng.
 
-Các bước người chơi học: đọc cảnh báo mất nguyên liệu, mở phiên, nhìn bong bóng, nhìn máy chế, lấy hàng, giao, đọc báo cáo. Lời và nhịp dẫn do gd-ux và gd-story viết.
+| Mở ra | Điều kiện |
+|---|---|
+| Bán tạm mỗi tối (B12b) | C1.8 |
+| Night Expedition | C1.8 và Xưởng KH05 Hoạt động |
+| Manh mối và khu Scrapmaw | C1.10: C1.8 xong và Linh đã tỉnh (C1.6) |
+| Van tiết lưu | C1.8 và Shop đã mở (KH06) |
+| Phiên thường, đủ ba dock | C1.8 và C1.7 (KH06, KH07 cùng Hoạt động) |
+
+- G50 (PROPOSED I-C1-06, MVP): đơn đầu được thiết kế sẵn, điều kiện chuẩn bị nói rõ, thử lại được.
+- G51 (PROPOSED, MVP): phiên hướng dẫn chọn sẵn một loại phế liệu CGO-101, số lượng 1, một tàu là TA01, vào dock 2. Chỉ Delivery bật. Hết kiên nhẫn thì Tikko hiện bong bóng sốt ruột và đặt lại đúng đơn đó, tàu không rời, món đã chế vẫn giao được, không trừ RP. Quá 180 giây mà chưa giao thì phiên đóng, tối sau Tikko quay lại. Bỏ qua tối đó thì tối sau Tikko vẫn tới. Lặp tới khi giao được. Kho thiếu phế liệu thì game cấp đủ nguyên liệu cho đúng 1 suất, Tikko mang theo (LOCKED P-GDM-13).
+- G51b (PROPOSED GD-166, MVP): trước khi Linh tỉnh (C1.6), mọi tàu chỉ dùng bong bóng hình và tiếng líu ríu, không chữ, không câu có giọng. Nội dung từng bong bóng ở [cot-truyen.md](cot-truyen.md). Giao xong, Tikko để lại tờ hình vẽ rồi rời bến.
+- G52 (PROPOSED): đơn hướng dẫn trả đúng giá CGO-101, hiện là 35 Tally, không có tip. Số 60 Tally trong mô hình cũ của gói không còn dùng.
+
+Các bước người chơi học: mở phiên, nhìn bong bóng, nhìn máy chế, lấy hàng, giao, đọc báo cáo. Cảnh báo mất nguyên liệu không dạy ở đây vì phiên một suất không thể thừa, dời sang phiên đủ ba dock đầu tiên. Lời và nhịp dẫn do gd-ux và gd-story viết.
+
+Ngân sách thời gian, từ lúc bảng chuẩn bị hiện ra tới lúc đóng báo cáo. Hàng máy chạy và tàu lấy từ `config/chuong-1/`, hàng của người chơi là ước tính cho người mới, chưa đo:
+
+| Đoạn | Giây |
+|---|---|
+| Bảng chuẩn bị đã điền sẵn, bấm mở | 30 (ước) |
+| Tàu tới và cập dock | 2 + 3 |
+| Đọc bong bóng, máy chế 7 giây chạy cùng lúc | 10 (ước) |
+| Lấy hàng, đi, giao | 20 (ước) |
+| Tikko đưa hình vẽ, tàu rời | 10 (ước) |
+| Báo cáo và nhận bình Oxy | 40 (ước) |
+| Tổng, làm trôi chảy | 115 |
+| Tổng, để lỡ hết một lượt kiên nhẫn 52 giây (45 giây, lệch tối đa 15%) | 167 |
+
+Cả hai dưới 4 phút. Riêng phần máy và tàu đo bằng `sim/cang-tam.mjs`: 1 suất hết 18 giây với người mới.
+
+### B12b. Cảng chạy tạm
+
+Cảng hỏng nhưng còn một dock sáng đèn. Người chơi được bán ngay từ ngày 1, ít và rẻ, để biết mình sửa cảng để làm gì. Cả mục là PROPOSED GD-166, MVP.
+
+- G79: Cảng chạy tạm có hiệu lực từ lúc KH04 Hoạt động tới lúc KH06 và KH07 cùng Hoạt động. Mới xong một trong hai khoang thì vẫn chạy tạm. Trạng thái suy từ khoang đã sửa và mốc C1.8, không lưu cờ riêng.
+- G80: chỉ dock 2 nhận tàu, vì nó đối diện máy, đi một đường thẳng. Dock 1, dock 3, van làm mát và máy nén tối đèn, đứng gần không hiện phím. Bố cục cảng không đổi, vẫn là 3 dock chữ U (LOCKED D-TRADE-22).
+- G81: chỉ bán CGO-101, tối đa 5 suất. Kho có hàng khác cũng không chọn được, màn chuẩn bị ghi "Sửa xong cảng mới bán được". Chỉ Delivery bật. Máy không nóng, khay không đầy, khóa neo không kẹt, tàu không nhờ dịch vụ (G48).
+- G82: tàu nối nhau vào dock ngay khi dock trống, không theo giờ đến. Bán hết suất đã nạp thì phiên đóng (G62). Vì vậy chơi bình thường thì không thừa nguyên liệu, không có tàu bỏ đi từ hàng chờ. Trần 180 giây, tới trần thì đóng theo B14. Không báo trước có bao nhiêu tàu, đúng D-TRADE-14.
+- G83: tàu đầu mỗi tối là TA01, các tàu sau là TA02. Giá, tip, kiên nhẫn theo luật thường.
+- G84: phiên tạm và phiên hướng dẫn không cộng, không trừ RP. Uy tín bắt đầu tính từ phiên đủ ba dock đầu tiên. Báo cáo của phiên tạm bỏ hàng Dịch vụ và hàng Uy tín.
+- G85: số suất điền sẵn là phần phế liệu dư sau khi chừa đủ cho khoang đang cần sửa, chia 4 rồi làm tròn xuống, tối đa 5. Người chơi tăng được, khi đó màn hình ghi số Mảnh vỏ còn thiếu cho khoang đó. Điền sẵn ra 0 thì vẫn mở màn để người chơi tự chọn.
+- G86: hết phiên, Tikko bán bình Oxy nhỏ CON-101 ngay ở màn báo cáo, giá Shop, chung mức giới hạn ngày với Shop (hiện 80 Tally, 2 bình). Tối hướng dẫn thì Tikko tặng 1 bình thay vì bán, vì đơn đầu chỉ trả 35 Tally, không mua nổi. Bỏ qua phiên thì tối đó không có. Khi Shop mở thì mục này tắt.
+- G87: 2 người dùng cùng số suất, cùng một dock. Một dock là nút thắt nên thêm tàu không giúp ai có thêm việc.
+- G88: sửa xong khoang thứ hai trong KH06 và KH07 thì hai dock tối sáng lên, khu máy sáng, phiên kế tiếp là giai đoạn 1 ở B11. Không đổi giữa phiên vì không sửa khoang được trong phiên.
+
+| Tham số | Phiên hướng dẫn | Bán tạm | Đủ ba dock |
+|---|---|---|---|
+| Có khi | KH04 xong, chưa C1.8 | C1.8 xong, KH06 và KH07 chưa cùng Hoạt động | C1.8 xong, KH06 và KH07 cùng Hoạt động |
+| Dock nhận tàu | 1 (dock 2) | 1 (dock 2) | 3 |
+| Hàng | CGO-101 | CGO-101 | Mọi loại đã tìm ra, tối đa 4 loại |
+| Suất | 1 | 1 đến 5 | Theo kho |
+| Tàu | 1, TA01 | Bằng số suất, TA01 rồi TA02 | 25, dao động 15% |
+| Trần thời gian | 180 giây | 180 giây | 300 giây |
+| Hoạt động | Delivery | Delivery | Giai đoạn 1, rồi 2 (B11) |
+| Tip | Không | Có | Có |
+| RP | Không | Không | Có |
+
+Số đo bằng `node projects/game-moi/sim/cang-tam.mjs` (300 lượt mỗi hàng, seed 166). Đây là phép tính trên mô hình, chưa chơi thật:
+
+| Hồ sơ | Suất | Giây tới khi tàu cuối rời | Tally, gồm tip | Mảnh vỏ đã dùng |
+|---|---|---|---|---|
+| Người mới | 5 | 95 | 205 | 20 |
+| Trung bình | 5 | 86 | 207 | 20 |
+| Giỏi | 5 | 79 | 209 | 20 |
+| Trung bình | 3 | 51 | 124 | 12 |
+
+Vì sao không để tàu tới theo giờ như phiên thường: chạy script trên với `--theo-gio`, 6 tàu trong 120 giây với một dock, thì 1,4 tàu bỏ đi, 1,4 suất mất trắng và người chơi đứng không 81% thời gian. Lần đầu tự bán mà mất khách vì lỗi của cảng là bài học sai.
+
+Ví dụ: tối ngày 2, kho có 30 Mảnh vỏ, Xưởng cần 14. Màn chuẩn bị điền sẵn 4 suất (16 chia 4). Việt mở phiên, bốn tàu lần lượt vào dock 2, hơn một phút là xong, được khoảng 166 Tally, cộng 35 của tối hướng dẫn là 201. Tikko chìa ra 2 bình Oxy, Việt mua cả hai hết 160, còn 41.
 
 ### B13. Bố cục cảng
 
@@ -789,7 +858,7 @@ Mọi tàu theo đúng luật B4 đến B10. Bảng này chỉ cho cách nói, d
 | TA11 | Người của The Kindling nói mật ngữ, luôn nhìn quanh | Dài | Sau MVP |
 
 - G74 (REFERENCE, Sau MVP): tàu đang giữ một mốc truyện (TA03 cho mốc C2.3, TA06 cho C3.2, TA08 cho C3.3, TA11 cho C4.7 và C5.2) chắc chắn có mặt một lần trong mỗi phiên cho tới khi mốc đó xong, tối đa 2 tàu như vậy mỗi phiên. Tàu truyện vẫn gọi hàng ngẫu nhiên theo G19 như mọi tàu. Người chơi không được báo trước. Bỏ phiên thì không mất mốc.
-- G75 (LOCKED D-C1-02, MVP): TA01 chắc chắn có mặt trong phiên tutorial.
+- G75 (LOCKED D-C1-02, PROPOSED GD-166 cho các tối bán tạm, MVP): TA01 chắc chắn có mặt trong phiên hướng dẫn, và là tàu đầu của mọi phiên bán tạm (G83).
 - G76 (REFERENCE, Sau MVP): TA11 đặt đơn thường. Truyện đếm số đơn đã giao xong cho TA11, ngưỡng TBD ở [cot-truyen.md](cot-truyen.md) mục 3. Gói tin STY-701 đi kèm món hàng giao, không cần thao tác thêm ở cảng.
 - G77 (REFERENCE, Sau MVP): TA04 và TA08 không ghé Ember nữa sau mốc C3.8.
 - G78 (REFERENCE, Sau MVP): cảnh truyện nổ ra trong phiên chỉ hiện lời bong bóng, cảnh đầy đủ phát sau báo cáo. Đồng hồ phiên không dừng.
@@ -975,13 +1044,18 @@ Số dock của MVP là 3 (LOCKED D-TRADE-22). Bảng `PortLayout.DockCount` tro
 | Dịch vụ trước giao đã xong, sau đó đơn thất bại | Tiền và RP dịch vụ giữ nguyên | PROPOSED |
 | Hết giờ khi đang làm dịch vụ sau giao | Tàu rời. Tính như không nhận, không trừ RP | PROPOSED, TBD-26 |
 | Cả 3 dock cần reset | Không có tàu mới vào tới khi reset ít nhất một dock | PROTOTYPE |
-| Đơn hướng dẫn hỏng vì hết giờ | Tikko đặt lại ở phiên sau, tới khi giao được. Mốc C1.8 chưa xong, van và Night Expedition chưa mở (G51) | LOCKED D-C1-02 cho điều kiện mở, cách lặp PROPOSED I-C1-06 |
+| Đơn hướng dẫn hỏng vì hết giờ | Tikko đặt lại ở phiên sau, tới khi giao được. Mốc C1.8 chưa xong nên những thứ ở bảng G49 chưa mở (G51) | LOCKED D-C1-02 cho điều kiện mở, cách lặp PROPOSED I-C1-06 |
 | Tàu TA11 tới mà đơn của nó hỏng | Không cộng vào số đơn đếm cho truyện. Tàu quay lại phiên sau (G74) | REFERENCE |
 | RP đang 0 mà phiên có nhiều đơn hỏng | RP đứng ở 0, số tàu không xuống dưới mức tối thiểu | PROPOSED I-CFG-18 |
 | Tụt hạng sau khi đã mở quyền | Quyền giữ nguyên, chỉ số tàu và cơ hội gặp khách đổi | LOCKED D-TRADE-32 |
 | Kho hết sạch, ví 0 Tally | Ra chuyến lấy đồ. Sửa khoang và xuất phát không tốn Tally nên không kẹt | LOCKED D-ST-06 |
 | Van đã mở bán nhưng chưa đủ tiền | Van luôn còn hàng, không hết hạn | LOCKED D-ST-07 |
-| Đã qua pha Tối mới sửa xong cảng | Phiên đầu mở vào tối hôm sau | LOCKED D-ST-07 |
+| Đã bán tạm tối đó rồi mới sửa xong cảng | Phiên đủ ba dock mở vào tối hôm sau | LOCKED D-ST-07 |
+| Cứu Linh, sửa KH06 và KH07 xong mà đơn hướng dẫn chưa giao (bỏ qua mọi tối, hoặc bản lưu cũ) | Phiên kế tiếp vẫn là phiên hướng dẫn, một dock dùng, Tikko có Linh dịch. Giao xong thì tối sau vào giai đoạn 1 | PROPOSED GD-166 |
+| Sửa xong cảng mà chưa sửa liên lạc, hoặc ngược lại | Vẫn chạy tạm (G79). Khoang đã sửa vẫn dùng được chức năng riêng, ví dụ Shop | PROPOSED GD-166 |
+| Tối bán tạm mà kho không đủ 4 Mảnh vỏ | Nút mở khóa, ghi còn thiếu bao nhiêu. Bỏ qua tối đó, không mất gì | PROPOSED GD-166 |
+| Đơn bán tạm hết kiên nhẫn | Tàu rời, suất trả lại, tàu sau gọi được suất đó. Không trừ RP (G84) | PROPOSED GD-166 |
+| Dùng tối bán tạm để kiếm đủ tiền van mà không sửa cảng | Van chỉ bán ở Shop nên vẫn phải sửa KH06. 2.000 Tally cần khoảng 10 tối bán tạm, chậm hơn hẳn sửa cảng | PROPOSED GD-166, theo dõi |
 | Rớt mạng ngay lúc xác nhận sửa khoang | Hoặc trừ đủ và khoang Hoạt động, hoặc không có gì xảy ra | PROPOSED I-CFG-10 |
 | Cả nhóm thất bại chuyến khi đang kéo buồng | Buồng về chỗ cũ, cứu lại được | LOCKED |
 | Thoát game giữa phiên khi chơi một mình | Pha Tối tính là đã dùng, nguyên liệu đã nạp bị mất | LOCKED P-GDM-14 |
@@ -1122,6 +1196,8 @@ Nghiệm thu chức năng:
 | 13 | Người chơi lần đầu nói được vì sao một đơn hỏng | Playtest, hỏi sau phiên |
 | 14 | Hai người chơi đều có việc trong cao điểm, không ai chỉ đứng nhìn | Playtest co-op |
 | 15 | Bảy hoạt động nhìn khác nhau và thao tác khác nhau | Playtest, chú ý Waste với Cooling |
+| 16 | Sửa xong neo thì tối đó mở được phiên hướng dẫn, từ bảng chuẩn bị tới đóng báo cáo dưới 4 phút | Test, playtest người mới |
+| 17 | Cảng chạy tạm: chỉ dock 2 nhận tàu, bán hết suất thì đóng, RP không đổi. Sửa xong KH06 và KH07 thì tối kế tiếp đủ ba dock và bật giai đoạn 1 | Test theo bảng B12b |
 
 ## 9. Lệch tham chiếu
 
@@ -1219,3 +1295,4 @@ Tham chiếu: Dave the Diver (quán sushi ban đêm). Chỉ lấy cấu trúc.
 | 2026-12-24 | Thêm G54b: máy và quầy ở cảng chặn người | Bản web đi xuyên đồ đặc nhìn sai, bot đo không đổi số đơn | GDM |
 | 2026-12-26 | Điền số cho Recharging, Hull Repair, Diagnostics và thứ tự giới thiệu ba dịch vụ | GD-137, chạy trên bản web 125 | GDM |
 | 2026-12-29 | GD-146: A1 thêm luật trạm liền mạch (mở nóc tại chỗ, camera một cỡ 5,7, bỏ cỡ 5,1 của phòng nhỏ) theo bản web 133 | `ux/tram-di-lai.md`, commit 4aa19a08, GDM duyệt | gd-ux |
+| 2026-12-29 | GD-166: bán chuyến đầu ngay tối ngày sửa xong khoang neo. Thêm B12b Cảng chạy tạm (G79 đến G88), T9b, G51b. Sửa T27, T40, T41, G1, G49, G51, G52, G75, bảng giai đoạn B11, chuỗi sửa A3, trường hợp biên. Thứ tự dạy D-GDD-04 giữ nguyên | Lead 2026-12-29, `briefs/dot68-onboarding-ban-som.md`, số từ `sim/cang-tam.mjs` | gd-quan |
