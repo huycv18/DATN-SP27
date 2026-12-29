@@ -5,7 +5,7 @@ import * as T from '../thu-vien/three.module.js';
 import { taoDoNghe } from '../src/nhan-vat/khoi.mjs';
 import { taoKhoi } from '../src/trum-3d/khoi.mjs';
 import { SO, NO, DAI_THAN, RAD, hangThan, gocXucTu } from '../src/trum-3d/so.mjs';
-import { createDongTac, gioBang, vongDam, vongQuat, vongQuet, mucChop, BANG } from '../src/trum-3d/dong-tac.mjs';
+import { createDongTac, gioBang, vongDam, vongQuat, vongQuet, mucChop, BANG, THAN, theoMoc } from '../src/trum-3d/dong-tac.mjs';
 import { daiTrongPhong } from '../src/render/tay.mjs';
 
 const PHONG = { minX: 40, maxX: 56, minZ: 0, maxZ: 12 };
@@ -209,6 +209,17 @@ test('Đầu quay đủ 360 độ, mỗi nấc 15 độ: không khối nào củ
     });
     for (const [id, ds] of Object.entries(r.xucTu)) for (const q of ds) xet(q[0], q[1], -q[2], id);
     k.dau.children.forEach((m, i) => { const g = m.geometry; if (!g) return; const v = new T.Vector3(); for (let j = 0; j < g.attributes.position.count; j++) { v.fromBufferAttribute(g.attributes.position, j).applyMatrix4(m.matrixWorld); xet(v.x, v.y, v.z, `đồ trên gáy ${i}`); } });
+  }
+});
+
+test('Răng sắc: thon đều tới một điểm, dài ít nhất 2,5 lần gốc, có 3 tới 4 nanh dài, lấy đà thì xòe và đánh thì chụm', () => {
+  const { nanh } = SO;
+  assert.ok(nanh.rong <= 0.4 && nanh.nho.rong <= 0.4 && nanh.to.length >= 10 && nanh.to.length <= 12);
+  const dai = nanh.to.filter(([, d]) => d >= 0.7).length;
+  assert.ok(dai >= 3 && dai <= 4, `${dai} nanh dài`);
+  for (const [ten, than] of Object.entries(THAN)) {
+    const tai = (T0) => theoMoc(than.rang, T0);
+    assert.ok(tai(BANG[ten].bao - 0.12) > 25 && tai(BANG[ten].bao + 0.1) < -8, ten);
   }
 });
 

@@ -8,7 +8,9 @@ export const NHOM = ['than', 'duoi', 'dau', 'vo', 'NEO-N', 'NEO-S', 'NEO-E', 'ca
 export const SO = {
   than: [[-1.0, 0.3, -0.5, 0.06], [-1.3, 0.34, 0.3, 0.2], [-0.85, 0.42, 1.1, 0.34], [0.2, 0.52, 1.42, 0.46], [1.2, 0.6, 0.8, 0.54], [1.42, 0.66, -0.2, 0.58], [0.82, 0.7, -1.16, 0.58], [-0.2, 0.82, -1.38, 0.6], [-1.12, 1.1, -0.88, 0.66], [-1.42, 1.56, 0.1, 0.72], [-1.0, 2.12, 1.02, 0.78], [0.05, 2.7, 1.3, 0.83], [0.38, 3.08, 0.62, 0.85], [0.14, 3.18, -0.05, 0.86], [0.05, 3.2, -0.62, 0.8]],
   dau: { tam: [0, 3.24, -0.9], ngua: 0.44, r: 0.9, veCamera: 0.7, lech: 0.72 }, // ngua: radian. veCamera: ngoài đòn mặt lệch về camera nhiều nhất chừng này để còn thấy họng. lech: cổ vươn sang một bên trụ, mặt vẫn nhìn đúng hướng
-  hong: { sau: 1.15, dau: 0.78, cuoi: 0.14, rangTo: [11, 0.93, 0.4, 0.17], rangNho: [8, 0.65, 0.27, 0.095, 0.22] }, // số cái, cách tâm (phần của bán kính), dài u, nửa bề ngang u, lùi vào họng u. Răng nhỏ mọc từ gờ lợi trong họng
+  hong: { sau: 1.15, dau: 0.78, cuoi: 0.14 },
+  // Răng (Lead: phải sắc). Số của Art, tính theo bán kính miệng: to là [góc quanh miệng, dài] từng nanh, rong bề ngang gốc chia dài, troi [tới phần này của chiều dài thì trồi khỏi lợi, chừng này], nhoRa lưng nhô, cup mũi chìm vào họng, moc mũi ngoặt sang bên, dan màu ở chân và mũi.
+  nanh: { to: [[2, 0.7], [31, 0.54], [60, 0.6], [91, 0.72], [122, 0.52], [150, 0.58], [180, 0.7], [210, 0.55], [238, 0.57], [268, 0.74], [299, 0.54], [330, 0.6]], chan: 0.97, rong: 0.4, troi: [0.16, 0.24], nhoRa: 0.08, cup: -0.34, moc: 0.1, nho: { so: 10, chan: 0.68, dai: 0.4, rong: 0.2, lui: 0.2 }, dan: [0.8, 1.18] },
   tru: [[1.2, 0], [1.2, 0.35], [0.9, 0.35], [0.9, 0.65], [0.74, 0.65], [0.74, 1.49], [0.87, 1.49], [0.87, 1.62], [0.74, 1.62], [0.74, 2.32], [0.87, 2.32], [0.87, 2.45], [0.01, 2.45]],
   ngan: [0.33, 0.405, 0.48, 0.56, 0.64, 0.715, 0.79, 0.86, 0.925], // chỗ trên thân, 0 là chót đuôi, 1 là miệng
   vo: [[0.53, 35, 0.5, 45], [0.915, -8, 0.48, 58], [0.8, 25, 0.42, 40]], // chỗ trên thân, góc quanh ống (0 là đỉnh, dương ra ngoài trụ), nửa dài u, nửa góc

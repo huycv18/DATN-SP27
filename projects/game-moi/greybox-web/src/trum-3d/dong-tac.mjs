@@ -4,7 +4,7 @@
 import { RAD, SO, CHO_TU, dayTu, gocXucTu, hangThan, hangTuCang, nhipTho, kep, mem, goc, tron, cong } from './so.mjs';
 import { BANG, THAN, DAM, QUET, QUAT, DUT, NGHI, TRUNG, VACH } from './bang-dong-tac.mjs';
 
-export { BANG };
+export { BANG, THAN };
 const HUONG_CAM = -135 * RAD; // từ trụ về camera, hệ game
 const GIOI = 0.34; // giây, không quá ba chớp mỗi giây trên một bộ phận
 const SO_TAY = 24;
@@ -30,7 +30,7 @@ export function gioBang({ name, phase, t, telegraph }) {
   return t < dai - 0.3 ? (t * (bao - 0.3)) / Math.max(0.01, dai - 0.3) : bao - (dai - t); // 0,3 giây cuối giữ đúng nhịp
 }
 
-const YEN = { van: 0, siet: 0, ha: 0, lao: 0, cui: 0, ham: 1 }; // dáng thân lúc không ra đòn
+const YEN = { van: 0, siet: 0, ha: 0, lao: 0, cui: 0, ham: 1, rang: 0 }; // dáng thân lúc không ra đòn
 const thanCua = (name, T) => Object.fromEntries(Object.keys(YEN).map((k) => [k, theoMoc(THAN[name][k], T)]));
 
 // ---- Tay càng. Điểm [dọc theo vệt, ngang, cao] tính từ tâm trụ ----
@@ -208,7 +208,7 @@ export function createDongTac() {
     const dang = { gDau: gDuoi + goc(gDau - gDuoi), gDuoi, van: than.van * RAD + (tuDut < 0.5 ? 20 * RAD * Math.sin(Math.PI * kep(tuDut / 0.5)) : 0), siet: than.siet, ha: than.ha, nga: [Math.cos(huongLao) * (than.lao + giat), Math.sin(huongLao) * (than.lao + giat)], tho };
     const hang = hangThan(dang);
     const cui = (than.cui - DUT.nguaGam * gam) * RAD;
-    const ham = [than.ham + DUT.haGam * gam, than.ham + 0.6 * DUT.haGam * gam];
+    const [ham, xoe] = [than.ham + DUT.haGam * gam, (than.rang + DUT.xoeGam * gam) * RAD];
 
     // ---- Xúc tu ----
     const xucTu = {};
@@ -291,7 +291,7 @@ export function createDongTac() {
       }
     }
     const trang = Object.fromEntries(Object.entries(neoCu).map(([id, n]) => [id, mucChop(time - n.chop) * (giam ? 0.5 : 1)]));
-    return { dang, mat, cui, ham, hang, xucTu, cang, trang, cham, rungTam: giam || tuCham > 0.25 ? 0 : 0.05 * (1 - tuCham / 0.25) * Math.sin(time * 70), tay };
+    return { dang, mat, cui, ham, xoe, hang, xucTu, cang, trang, cham, rungTam: giam || tuCham > 0.25 ? 0 : 0.05 * (1 - tuCham / 0.25) * Math.sin(time * 70), tay };
   }
   return { capNhat };
 }
