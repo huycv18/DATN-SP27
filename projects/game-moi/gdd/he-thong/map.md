@@ -922,7 +922,7 @@ Miệng ngách rộng 8 đến 10 u.
 - Đàn ngày và đàn đêm phải để hai danh sách. Cùng một mã có ở cả hai buổi nhưng là hai đàn khác nhau.
 - Mã trong The Wake và Station Cinder để riêng theo cảnh.
 - Luôn dựng map đủ rồi mới đánh dấu đã lấy. Bỏ vật ra trước khi dựng thì các vật sau đổi chỗ, đổi mã.
-- Danh sách ghi kèm số ngày, seed và `LayoutHash`. Khác một trong ba thì coi như chưa lấy gì. Nhờ vậy bản game mới đổi map giữa ngày không làm mất nhầm đồ. Mã không còn trên map thì bỏ qua, không báo lỗi.
+- Danh sách ghi kèm số ngày, seed và số bản game. Khác một trong ba thì coi như chưa lấy gì. Không dùng `LayoutHash`, vì đổi luật rải đồ thì map đổi mà mã này vẫn giữ nguyên. Mã không còn trên map thì bỏ qua, không báo lỗi.
 - Chỉ ghi khi chuyến kết thúc mà có người về được. Xóa khi ngủ. Ván cũ không có danh sách này thì coi như chưa lấy gì.
 - Không nằm trong danh sách này vì nhớ mãi: cửa, boss, buồng, vật truyện, loot của Scrapmaw (`BS-1:LOOT`), Blueprint đã học.
 - Host chọn nội dung và giữ trạng thái node, container, hazard. Đồng bộ ở [ky-thuat.md](ky-thuat.md) mục 2.2.
