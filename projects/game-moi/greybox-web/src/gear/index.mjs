@@ -90,7 +90,9 @@ export function chiXucTu(ctx) {
   const b = ctx.boss;
   if (cam && b?.state === 'p2' && ctx.input.chuot) {
     const [s, t] = [cam.toScreen(x, z), cam.toScreen(b.x, b.z)];
-    if (Math.hypot(s.x - t.x, s.y - t.y) <= SO_TAM.hinhThan * PX_U * cam.scale()) return { x: b.x, z: b.z };
+    const { ban, nang } = SO_TAM.hinhThan;
+    const k = PX_U * cam.scale();
+    if (Math.hypot(s.x - t.x, s.y - t.y + nang * k) <= ban * k) return { x: b.x, z: b.z };
   }
   for (const c of cam && b ? ctx.creatures ?? [] : []) {
     if (!c.den) continue;

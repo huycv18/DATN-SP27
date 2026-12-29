@@ -801,22 +801,26 @@ test('66d: Scrapmaw pha 2 thì chuột trên hình thân là ngắm vào tâm th
   const than = { x: 48, z: 6, radius: 1.6 }; // vòng trúng đạn của lõi
   const boss = { state: 'p2', x: than.x, z: than.z };
   const tam = camera.toScreen(than.x, than.z);
-  const chi = (dx, dy, them = {}) => { // con trỏ lệch tâm thân (dx, dy) u trên màn
+  const chi = ([dx, dy], them = {}) => { // con trỏ lệch điểm sàn giữa thân (dx, dy) u trên màn, dy âm là lên trên
     const p = camera.toWorld(tam.x + dx * PX_U * camera.scale(), tam.y + dy * PX_U * camera.scale());
     return { diem: p, ra: chiXucTu({ camera, creatures: [], boss: { ...boss, ...them.boss }, input: { aimX: p.x, aimZ: p.z, chuot: them.chuot ?? true } }) };
   };
-  for (let k = 0; k < 16; k++) {
-    const g = (k * Math.PI) / 8;
-    const me = { x: than.x + Math.cos(g) * 6, z: than.z + Math.sin(g) * 6 };
-    for (const r of [0, 0.8, 1.6, 2.35]) { // từ giữa ra tới mép thân, lõi hình 3D cao chừng 1,8 u trên màn
-      for (let j = 0; j < 12; j++) {
-        const { ra } = chi(Math.cos((j * Math.PI) / 6) * r, Math.sin((j * Math.PI) / 6) * r);
+  // Đo trên tấm BS-1_p2 (lật được hai phía): lõi, giữa miệng, mép xa của miệng, đáy khoang ngực. Lõi hình 3D cao 2,5 u.
+  const HINH = [[1.22, 0.52], [-1.22, 0.52], [1.07, -1.17], [-1.07, -1.17], [1.75, -1.9], [-1.75, -1.9], [0.5, 1.3], [0, -1.77]];
+  for (let k = 0; k < 36; k++) {
+    for (const xa of [2.5, 4, 5.5, 7]) {
+      const g = (k * Math.PI) / 18;
+      const me = { x: than.x + Math.cos(g) * xa, z: than.z + Math.sin(g) * xa };
+      for (const diem of HINH) {
+        const { ra } = chi(diem);
         const d = Math.hypot(ra.x - me.x, ra.z - me.z);
-        assert.ok(chamThan(than, me.x, me.z, (ra.x - me.x) / d, (ra.z - me.z) / d) !== null, `đứng hướng ${k}, chuột ${r} u hướng ${j}: trượt`);
+        assert.ok(chamThan(than, me.x, me.z, (ra.x - me.x) / d, (ra.z - me.z) / d) !== null, `đứng hướng ${k * 10} độ cách ${xa} u, chuột ${diem}: trượt`);
       }
     }
   }
-  for (const [ten, c] of [['ngoài thân', chi(2.6, 0)], ['chưa sang pha 2', chi(1.8, 0, { boss: { state: 'p1' } })], ['cần, ngón tay', chi(1.8, 0, { chuot: false })]]) {
+  const trong = [];
+  for (let k = 0; k < 36; k++) trong.push([Math.cos((k * Math.PI) / 18) * 3, Math.sin((k * Math.PI) / 18) * 3]);
+  for (const [ten, c] of [...trong.map((d) => ['sàn trống cách thân 3 u', chi(d)]), ['chưa sang pha 2', chi([1, 0], { boss: { state: 'p1' } })], ['cần, ngón tay', chi([1, 0], { chuot: false })]]) {
     assert.deepEqual(c.ra, c.diem, ten + ': giữ nguyên điểm ngắm');
   }
 });
