@@ -20,10 +20,22 @@ ${M} .nap *{position:static}
 ${M} .nap b{font-size:18px;font-weight:800}
 ${M} .ngan{left:calc(var(--ml) + 9px);right:calc(var(--mr) + 264px);top:46px;bottom:calc(var(--mb) + 69px);${vien('dt-khung-ngan', 42, '21px', '7px')}}
 ${M} .luoi{left:calc(var(--ml) + 12px);right:calc(var(--mr) + 267px);top:49px;bottom:calc(var(--mb) + 71px);display:grid;grid-template-columns:repeat(auto-fill,56px);grid-auto-rows:56px;gap:6px;justify-content:center;align-content:start;padding:4px 4px 5px;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;overscroll-behavior:contain;pointer-events:auto}
-${M} .luoi::-webkit-scrollbar,${M} .giua::-webkit-scrollbar{width:3px}
-${M} .luoi::-webkit-scrollbar-thumb,${M} .giua::-webkit-scrollbar-thumb{background:var(--ui-chu-phu);border-radius:2px}
+${M} .luoi::-webkit-scrollbar,${M} .giua::-webkit-scrollbar,${M} .ngang::-webkit-scrollbar{width:3px}
+${M} .luoi::-webkit-scrollbar-thumb,${M} .giua::-webkit-scrollbar-thumb,${M} .ngang::-webkit-scrollbar-thumb{background:var(--ui-chu-phu);border-radius:2px}
 /* Kho 10 cột ở khung 962: ô 56 hở 5. */
 ${M} .luoi[data-cuon=kho]{column-gap:5px}
+/* Thẻ ngang: đệm 5 để khung cuộn không cắt viền. */
+${M} .ngang{left:calc(var(--ml) + 12px);right:calc(var(--mr) + 267px);top:49px;bottom:calc(var(--mb) + 64px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:56px;gap:8px 12px;align-content:start;padding:5px;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;overscroll-behavior:contain;pointer-events:auto}
+${M} .ng{position:relative;z-index:0;height:56px;color:var(--ui-muc);text-align:left}
+${M} .ng::before{content:'';position:absolute;inset:0;z-index:-1;${vien('dt-khung-nap', 42, '21px', '5px')}}
+${M} .ng.chon::before{${vien('dt-the-chon', 44, '22px', '5px')}}
+${M} .ng :is(img,.hinh-chung){left:8px;top:6px;width:44px;height:44px}
+${M} .ng.mo :is(img,.hinh-chung){opacity:.45}
+${M} .ng .chu{left:58px;right:6px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;font-size:14px;line-height:15px}
+${M} .ng .chu *{position:static}
+${M} .ng .chu b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:700}
+${M} .ng .chu span{font-weight:600;white-space:nowrap}
+${M} .ng .chu .thieu{color:var(--ui-thieu-trang)}
 ${M} .luoi .o{position:relative;width:56px;height:56px}
 ${M} .o::before{content:'';position:absolute;inset:-5px;background:var(--dt-o-co) 0 0/100% 100%}
 ${M} .o.chon::before{background-image:var(--dt-o-chon)}
@@ -137,8 +149,28 @@ function luoi(khoa, ds) {
   });
   return e;
 }
+/** Dòng thứ hai của thẻ ngang. */
+export function dongShop(d, tally) {
+  if (/^Hết/.test(d.phu)) return { chu: 'Hết', thieu: false };
+  const gia = /^(\d+) Tally/.exec(d.phu)?.[1];
+  return { chu: gia ? `${gia} Tally` : d.phu, thieu: Number(gia) > tally };
+}
+export function dongXuong(d) {
+  if (d.trangThai === 'Tối đa') return { chu: 'Tối đa', thieu: false };
+  const thieu = d.muc === 'thieu' || !!d.khoa;
+  return { chu: thieu ? 'Thiếu' : 'Đủ', thieu };
+}
+// Shop, Xưởng: thẻ ngang có tên, đọc được mà không phải chạm.
+const theNgang = (d, dong2, mo, hinh, lam) => nutM(`ng${d.chon ? ' chon' : ''}${mo ? ' mo' : ''}`, d.id, [
+  ...hinh, el('div', 'chu', [el('b', null, d.ten), el('span', dong2.thieu ? 'thieu' : null, dong2.chu)]),
+], () => lam.chon?.(d.id));
+function bangThe(khoa, ds) {
+  const e = el('div', 'ngang', ds);
+  e.dataset.cuon = khoa;
+  return e;
+}
 const khung = (ten, phu, giua, cot, duoi = [], doc) => goc([
-  el('i', 'bat'), dau(ten, phu), el('i', 'ngan'), giua, el('i', 'hong'), el('div', 'cot', cot), duoi,
+  el('i', 'bat'), dau(ten, phu), giua.className !== 'ngang' && el('i', 'ngan'), giua, el('i', 'hong'), el('div', 'cot', cot), duoi,
 ], doc);
 
 export function dungKho(mo, lam = {}) {
@@ -162,16 +194,8 @@ export function dungShop(mo, lam = {}) {
   if (!mo.ds.length) return goc([el('i', 'bat'), dau('Shop', `${mo.tally} Tally`), el('div', 'mot-cau', 'Hôm nay không có hàng'), dong(lam.dong)]);
   const ct = mo.chiTiet;
   const chon = mo.ds.find((d) => d.chon);
-  const o = mo.ds.map((d) => {
-    const gia = /^(\d+) Tally/.exec(d.phu)?.[1];
-    const het = /^Hết/.test(d.phu);
-    const b = nutM(`o${d.chon ? ' chon' : ''}${het ? ' mo' : ''}`, d.id, [
-      icon(d.ten), d.tienTrinh && el('i', 'can'), el('b', `nhan${Number(gia) > mo.tally ? ' thieu' : ''}`, het ? 'Hết' : gia ?? ''),
-    ], () => lam.chon?.(d.id));
-    b.setAttribute('aria-label', d.ten);
-    return b;
-  });
-  return khung('Shop', `${mo.tally} Tally`, luoi('shop', o), ct && [
+  const o = mo.ds.map((d) => theNgang(d, dongShop(d, mo.tally), /^Hết/.test(d.phu), [icon(d.ten), d.tienTrinh && el('i', 'can')], lam));
+  return khung('Shop', `${mo.tally} Tally`, bangThe('shop', o), ct && [
     el('div', 'to', icon(chon?.ten ?? ct.ten)), el('div', 'ten', ct.ten), el('div', null, `Trong kho đang có ${ct.coSan}`),
     el('div', ct.sau < 0 ? 'thieu' : null, ct.sau < 0 ? `Còn thiếu ${-ct.sau} Tally` : `Có ${mo.tally}, mua xong còn ${ct.sau}`),
     ct.lyDo && !ct.ok && ct.sau >= 0 && el('div', 'thieu', hoa(ct.lyDo)),
@@ -193,14 +217,7 @@ function vatLieu(ds) {
 export function dungXuong(mo, lam = {}) {
   const che = mo.the === 'che';
   const ct = mo.chiTiet;
-  const o = mo.ds.map((d) => {
-    const toiDa = d.trangThai === 'Tối đa';
-    const b = nutM(`o${d.chon ? ' chon' : ''}${d.muc === 'thieu' || d.khoa ? ' mo' : ''}`, d.id, [
-      che ? icon(d.ten) : iconNang(d), d.khoa && el('i', 'khoa-o'), toiDa && el('b', 'nhan', 'Tối đa'),
-    ], () => lam.chon?.(d.id));
-    b.setAttribute('aria-label', d.ten);
-    return b;
-  });
+  const o = mo.ds.map((d) => theNgang(d, dongXuong(d), d.muc === 'thieu' || d.khoa, [che ? icon(d.ten) : iconNang(d), d.khoa && el('i', 'khoa-o')], lam));
   const cot = ct && [
     el('div', 'dau-ten', [el('div', 'to', che ? icon(ct.ten) : iconNang(ct)), el('div', 'ten', ct.ten)]),
     el('div', null, che ? `Trong kho đang có ${ct.coSan}` : ct.hieuUng),
@@ -214,7 +231,7 @@ export function dungXuong(mo, lam = {}) {
     ? nutM('chinh', che ? 'che' : 'nang', che ? 'Chế phần thiếu' : 'Tinh chế phần thiếu', lam.hoiCheThieu)
     : nutM('chinh', che ? 'che' : 'nang', che ? 'Chế' : `Nâng cấp - ${ct.tally} Tally`, () => (che ? lam.che?.() : lam.nang?.()), !ct.ok));
   const the = [['che', 'Chế'], ['nang', 'Nâng cấp']].map(([id, ten]) => ({ ten, khoa: ten, chon: mo.the === id, lam: () => lam.the?.(id) }));
-  const e = khung('Xưởng', null, o.length ? luoi(`ds-${mo.the}`, o) : el('div', 'luoi'), cot, [chip(the), dong(lam.dong), chinh]);
+  const e = khung('Xưởng', null, bangThe(`ds-${mo.the}`, o), cot, [chip(the), dong(lam.dong), chinh]);
   if (mo.hoi) {
     const thoi = nutM('vai', 'thoi', 'Thôi', lam.thoiCheThieu);
     thoi.dataset.lui = '1';
