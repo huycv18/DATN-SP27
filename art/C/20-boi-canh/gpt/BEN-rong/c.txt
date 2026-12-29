@@ -1,0 +1,9 @@
+The reference image is a piece of a 2.5D isometric space game map, seen from above: pale octagonal station domes at the top, the violet grey roof of a big module at the bottom right, and a deep dark gap with girders and pipes at the left. In the left quarter there is a painting mistake: a hard straight HORIZONTAL line at 48 percent of the height, from the left border to the front dome. Above it the girders under the left dome end, below it other, wider girders start in different places.
+
+TASK: repair this place so it is one painting. The supports of the left dome go straight down into the dark gap and get darker and softer with depth, the cross braces continue, the thick pipe passes behind them. No horizontal line, no step in brightness.
+CHANGE ONLY the dark area in the left quarter, about 18 percent of the height above and below that line.
+KEEP everything else exactly as it is: the domes, the orange bands, the windows, the roof, the airlock door, all colors and light. No zoom, no shift, same crop.
+No lamps, no lights, no new objects. Very dark indigo, low contrast, few details.
+CAMERA LOCK: orthographic isometric. Wide 16:9 landscape.
+STYLE: clean dark navy ink outlines, flat matte colors with two or three tones, subtle paper grain.
+No people, no creatures, no text, no letters, no logos, no interface, no frame.

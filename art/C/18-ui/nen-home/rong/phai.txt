@@ -1,0 +1,11 @@
+Reference image 1 is a part of the title art of a 2.5D space game. The LEFT part of the picture is finished art: a wrecked mother ship seen from inside a torn opening, big curved broken ribs, torn hull plates, decks with small machines, a violet night sky with stars. The RIGHT part is an empty flat dark area.
+Reference image 2 is the whole finished title art. Use it only to see the drawing style and the light.
+
+TASK: fill the empty RIGHT area with the continuation of the same wreck, so that the two parts become one picture with no visible border.
+KEEP the finished part exactly as it is: same place, same size, same colors, same light. No zoom, no shift.
+CONTINUE every shape that is cut at the border: the ribs run on to their thick roots in the hull, the torn plates get their other half, the decks, pipes and cables run on and end inside the hull. Above the wreck the sky goes on.
+WHAT IS THERE: further out the wreck closes into the heavy side of the ship: large quiet curved hull plates and thick rib roots, rising higher toward the outer border of the picture, with a few dashed seams, rivets and one or two dark openings. About one third of the detail of the finished part. At the top a calm piece of dark indigo sky with a few stars stays open.
+DARKER OUTWARD: it starts with the same brightness at the border and becomes clearly darker toward the outer right edge of the picture, almost a silhouette there.
+NO new lamps, no glowing strips, no screens, no lights at all in the new area, no bright orange. Nothing that pulls the eye. Do not mirror or repeat the finished part.
+STYLE: clean dark navy ink outlines of varied weight, flat matte colors with two or three tones, subtle paper grain. Wide 16:9 landscape.
+No people, no creatures, no text, no letters, no logo, no buttons, no interface, no frame.

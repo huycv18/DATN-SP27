@@ -1,0 +1,12 @@
+Reference image 1 is a piece of a 2.5D isometric space game map, seen from above. It shows a small space station with pale octagonal domes, standing on the dark hull of a dead mother ship, and a landing deck at the right. The flat dark empty area along the LEFT border (about one seventh of the width, with an irregular edge, and a small notch between the domes) is not painted yet.
+
+TASK: paint ONLY this flat empty area, so the picture is complete to its left border.
+KEEP everything that is already painted exactly as it is: same place, same size, same colors, same light. No zoom, no shift, no new light.
+WHAT GOES THERE:
+- Top left: the dark hull of the mother ship goes on: big flat dark plates with dashed seams, a stepped edge, the two pipes run on to the left. Same dark tone as the hull next to it.
+- Middle left: the pale dome that is cut by the border gets its missing left half, with the same roof facets, dashed seams and orange band. No windows with light in the new half, or at most one dark window.
+- Bottom left and the notch: dark hull and dark support girders below the domes, in shadow.
+CALM: this is the edge of the map. Few details, a little darker toward the left border. No new lamps, no screens, no doors, no platforms, no machines.
+CAMERA LOCK: orthographic isometric, same crop and scale, no perspective. Wide 16:9 landscape.
+STYLE: clean dark navy ink outlines of varied weight, flat matte colors with two or three tones, subtle paper grain.
+No people, no creatures, no text, no letters, no numbers, no logos, no interface, no frame.

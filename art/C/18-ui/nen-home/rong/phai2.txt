@@ -1,0 +1,12 @@
+The reference image is the right part of the title art of a 2.5D space game. It was put together from two paintings, and there is a hard vertical seam at 64 percent of the width, from top to bottom: left of it is the original art with machines, lit lamps and pipes, right of it the big dark hull. At the seam the shapes do not meet: decks, pipes, a torn plate and shading are cut off by a straight vertical line.
+
+TASK: repair the seam, so it becomes one painting with no visible border.
+CHANGE ONLY a strip to the RIGHT of the seam, about 12 percent of the picture width. In this strip:
+- the deck with the amber strip and the pipes that arrive at the seam from the left go on to the right and end behind the torn hull plate,
+- the torn light plate that is cut by the seam gets its right part and joins the big hull,
+- the shading and brightness pass over the seam without a step.
+KEEP everything LEFT of the seam exactly as it is, pixel for pixel: all lamps stay lit, the blue and amber light strips, the server cabinets, the two bottles, the ribs, the cables, the space station, the stars. Do not simplify them, do not switch off any light, do not move them.
+KEEP the far right side as it is: big calm hull plates, darker toward the border, the orange stripe.
+No new lamps and no new lights right of the seam. No zoom, no shift, same crop. Wide 16:9 landscape.
+STYLE: clean dark navy ink outlines of varied weight, flat matte colors with two or three tones, subtle paper grain.
+No people, no creatures, no text, no letters, no logo, no buttons, no interface, no frame.

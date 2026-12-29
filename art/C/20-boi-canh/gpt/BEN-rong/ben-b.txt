@@ -1,0 +1,11 @@
+Reference image 1 is a piece of a 2.5D isometric space game map, seen from above. It shows the violet grey roof of a big station module, and pale octagonal domes at the top. The flat dark empty area at the LEFT border and in the big triangle between the domes and the roof is not painted yet.
+
+TASK: paint ONLY this flat empty area, so the picture is complete to its left border.
+KEEP everything that is already painted exactly as it is: same place, same size, same colors, same light. No zoom, no shift, no new light.
+WHAT GOES THERE:
+- The triangle between the domes and the roof is a deep dark gap: the lower walls of the domes go down into shadow, below them dark support girders, thick pipes and the dark hull of a dead mother ship far below, indigo and very dark, low contrast.
+- The roof goes on to the left border in the same direction: the same square plates, the same seams and the double pipe line at the same angle, until the picture border. The upper edge of the roof keeps its straight diagonal line.
+CALM: this is the edge of the map. Few details, a little darker toward the left border. No lamps, no lit windows, no screens, no doors, no platforms, no machines.
+CAMERA LOCK: orthographic isometric, same crop and scale, no perspective. Wide 16:9 landscape.
+STYLE: clean dark navy ink outlines of varied weight, flat matte colors with two or three tones, subtle paper grain.
+No people, no creatures, no text, no letters, no numbers, no logos, no interface, no frame.
