@@ -1,6 +1,6 @@
 # Thiết kế hàng bán chương 1 (GD-183)
 
-gd-quan chủ trì, gd-story góp phần khách, 2026-12-29. Trạng thái: PROPOSED, chờ Lead duyệt. Chưa sửa GDD, config, mã, chưa vẽ gì. Thay cho `bang-mon-gd183.md`.
+gd-quan chủ trì, gd-story góp phần khách, 2026-12-29. Trạng thái: bảy món và hướng LOCKED (Lead "Duyệt" 2026-12-29). Giá, giây chế và phần Fizzo còn PROPOSED. Chưa sửa GDD, config, mã. Thay cho `bang-mon-gd183.md`.
 
 ## Tóm tắt cho Lead
 
