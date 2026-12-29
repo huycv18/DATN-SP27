@@ -294,7 +294,7 @@ Theo đề `briefs/dot65-camera-va-di-chay.md` phần A: camera bám sát ngư�
 - Rifle mất gần nửa tầm khi ngắm lên hoặc xuống, còn ngắn hơn cả Tether. Chỉ 36% số hướng ngắm giữ đủ 11 u.
 - Lùi khung không cứu được: muốn đủ 11 u mọi hướng thì khung phải 8,2, nhân vật nhỏ hơn cả bản 139.
 
-**Đề xuất bù tầm: dấu đích ở mép màn** (PROPOSED, chờ GDM). Đang ngắm mà đường ngắm chạm một con ở ngoài khung hoặc dưới HUD, trong tầm và không bị che, thì hiện một dấu ở mép màn đúng hướng đó, có hình loài và số u. Có dấu thì coi như đã thấy, Rifle bắn trúng đủ 11 u. Áp cho cả Tether và Stasis để người chơi biết mình sắp trúng con gì. Chỉ hiện con đang nằm trên đường ngắm, không dò cả vùng. Camera không động. Dấu này khác hình với mũi tên báo đòn.
+**Đề xuất bù tầm: dấu đích ở mép màn** (PROPOSED, câu hỏi Q12). Đang ngắm mà đường ngắm chạm một con ở ngoài khung hoặc dưới HUD, trong tầm và không bị che, thì hiện một dấu ở mép màn đúng hướng đó, có hình loài và số u. Có dấu thì coi như đã thấy, Rifle bắn trúng đủ 11 u. Áp cho cả Tether và Stasis để người chơi biết mình sắp trúng con gì. Chỉ hiện con đang nằm trên đường ngắm, không dò cả vùng. Camera không động. Dấu này khác hình với mũi tên báo đòn.
 
 **Scrapmaw, khung 4,2: đạt** (PROPOSED). "Đạt" là lúc báo đòn thì người chơi ở trong khung và thấy ngay ít nhất một chỗ né. Cách đặt camera trong trận, chỉ cho màn chạm:
 
@@ -872,6 +872,7 @@ Dữ kiện Dave the Diver từ `docs/knowledge/indie/06-dave-the-diver-cau-truc
 | Q9 | Truyện chương 5 cần Daskel bị bắt sống. Có cho một boss kết bằng khuất phục không | Đề xuất: vẫn một đường thắng, chỉ khác cảnh kết. Không trái D-C1-10, vì mã đó chỉ nói Scrapmaw | TBD-15 |
 | Q10 | Latchjaw nấp sau L0, tầm nhìn 10 u so với camera 7 u | Quyết khi mở chương 2 | TBD-MAP-03 |
 | Q11 | Truyện còn để ngỏ một nhánh kết khác cho Tempest Gulper ngoài hạ (mốc C2.2, câu hỏi 1 của [cot-truyen.md](cot-truyen.md)) | Đề xuất chỉ một cách hạ, cho đồng nhất với Scrapmaw. File này đang viết theo hướng đó | TBD-15 |
+| Q12 | Trên điện thoại, Plasma Rifle ngắm lên hoặc xuống chỉ trúng tới 5,9 u trong tầm 11 u. Bù thế nào mà camera không trôi | A: dấu đích ở mép màn, có dấu thì bắn trúng đủ 11 u. B: chấp nhận tầm ngắn, không làm gì. C: khung rộng hơn khi cầm Rifle, 5,7 thì trúng tới 8 u nhưng nhân vật nhỏ lại. Đề xuất A | GD-160 |
 
 ## Lịch sử thay đổi
 
