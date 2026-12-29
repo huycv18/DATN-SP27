@@ -178,3 +178,4 @@ Mã lớn nhất đã cấp: GD-129
 | GD-171 | game-moi | Cheat dịch chuyển: chọn điểm trên bản đồ lớn hoặc chọn nơi trong danh sách. Đề `projects/game-moi/briefs/dot73-cheat-dich-chuyen.md` | Dev 1, sau GD-170 | 500 điểm không kẹt, Lead dùng thử | todo |  |
 | GD-172 | game-moi | Bỏ phanh: thả tay là tự hãm trôi, có động tác, bỏ nút Phanh. Đề `projects/game-moi/briefs/dot74-bo-phanh.md` | Dev 2, gd-character, gd-ux | Không còn chữ Phanh trong game, Lead chơi | doing |  |
 | GD-173 | game-moi | Bóng đổ theo hình dáng thật cho người chơi và Driftlife, thay chấm tròn. Giữ luật to nhỏ đậm nhạt theo độ cao của GD-143, sau công tắc | Dev 3, Tech Lead giao | Lead xem ảnh trước và sau rồi mới bật, không giữ bản 146 | doing |  |
+| GD-174 | game-moi | Làm mới wiki: sửa công cụ sinh, nội dung chương 1 đang chơi được, không lộ truyện về sau. Đề `projects/game-moi/briefs/dot75-wiki.md` | gd-tech, gd-qa | Khớp config, GDM soi, Lead cho phép rồi mới đăng | doing |  |
