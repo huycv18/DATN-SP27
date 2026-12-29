@@ -32,6 +32,17 @@ Mọi số là px màn thật, trừ `cat` là px của file hình. Hình nét g
 
 Lúc đang chạm (`-bam`), chữ và hình trong nút dời xuống 2 px.
 
+### Thẻ ngang cho Shop và Xưởng, cao 56
+
+Dùng `dt-khung-nap`, đang chọn thì `dt-the-chon`. Không dùng `dt-khung-hong`: nẹp cam chiếm mất 12 px, tên hai dòng bị đè. Hình mẫu: `art/C/32-ui-dien-thoai/the-ngang.png`, hàng trên là cách bỏ, hai hàng dưới là cách dùng.
+
+| Phần | Số |
+|---|---|
+| Thẻ | 194 x 56, hở ngang 12, hở dọc 8 |
+| Hình món | 44, tâm cách mép trái 30 |
+| Chữ | cỡ 14, từ x 58. Tên đậm 700, giá hoặc đủ thiếu đậm 600, thiếu thì `#B3261E` |
+| Tên hai dòng | vẫn đủ chỗ cho dòng giá, dòng cách nhau 15 px |
+
 ## Túi đồ mở, vị trí ở 962 x 325
 
 | Mảnh | x, y | Rộng x cao |
