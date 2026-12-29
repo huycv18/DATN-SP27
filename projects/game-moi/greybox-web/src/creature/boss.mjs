@@ -201,7 +201,7 @@ export function createBoss(ctx, shared) {
     nam ??= { x: v.x, z: v.z, guong: false };
     const dat = chan(nam);
     if (p) dat.push([p.x, p.z, 1.2]); // giáp và lõi không rơi trúng chỗ người đứng
-    const khuat = (q, o, { ngang, sau }) => { const d = (q.x - o.x + q.z - o.z) / Math.SQRT2; return d > 0 && d < sau && Math.abs(q.x - o.x - q.z + o.z) / Math.SQRT2 < ngang; };
+    const khuat = (q, o, { ngang, sau, truoc = 0 }) => { const d = (q.x - o.x + q.z - o.z) / Math.SQRT2; return d > -truoc && d < sau && Math.abs(q.x - o.x - q.z + o.z) / Math.SQRT2 < ngang; };
     const thay = (q) => !khuat(q, c, BOSS.che.cot) && !khuat(q, nam, BOSS.che.xac); // người chơi phải thấy viên lõi
     const tim = (r, vach, ds, duoc = () => true) => { // chỗ trống đầu tiên cho một vật tròn bán kính r, cách vách ít nhất vach
       for (const [lech, xa] of ds) {
@@ -213,7 +213,7 @@ export function createBoss(ctx, shared) {
     };
     const quanh = (goc, xa) => xa.flatMap((d) => goc.map((g) => [g, d]));
     const loi = tim(1, 1.3, quanh([0, 15, -15, 30, -30, 50, -50, 75, -75, 110, -110, 145, -145, 180], [3.4, 3.8, 4.3, 5, 6, 7]), thay) ?? { x: v.x, z: v.z };
-    const giap = [1, -1].map((ben) => tim(0.75, 0.8, [80, 95, 65, 50, 35, 110, -35, -50, -65, 130, 150].flatMap((g) => [2.8, 3.1, 3.4, 3.8, 4.3, 5].map((d) => [g * ben, d]))) ?? { x: nam.x, z: nam.z });
+    const giap = [1, -1].map((ben) => tim(0.75, 0.8, [80, 95, 65, 50, 35, 110, -35, -50, -65, 130, 150].flatMap((g) => [2.8, 3.1, 3.4, 3.8, 4.3, 5].map((d) => [g * ben, d])), (q) => !khuat(q, c, BOSS.che.giap)) ?? { x: nam.x, z: nam.z });
     return { x: nam.x, z: nam.z, guong: nam.guong, loi, giap: giap.sort((p, q) => p.x - p.z - q.x + q.z) }; // cánh bên trái màn trước
   }
 

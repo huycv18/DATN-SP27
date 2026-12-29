@@ -58,6 +58,7 @@ const dat = (dt) => `(async()=>{
       let [x, z] = V.cho;
       if (b.exposed || a?.name === 'scrapmaw_tail') [x, z] = [b.x + 2.4, b.z - 1.6];
       if (a?.shape === 'line' && (a.phase !== 'telegraph' || a.t > a.telegraph - 0.4)) { const g = a.dirDeg * Math.PI / 180; const l = (z - a.z) * Math.cos(g) - (x - a.x) * Math.sin(g); if (Math.abs(l) < 3) { const k = (l >= 0 ? 3 : -3) - l; x -= Math.sin(g) * k; z += Math.cos(g) * k; } }
+      if (V.choNguoi && !V.ran && b.state !== 'dead') { Object.assign(p, V.choNguoi); [x, z] = [p.x, p.z]; }
       x = Math.max(40.7, Math.min(55.3, x)); z = Math.max(0.7, Math.min(11.3, z));
       if (c.phim?.dang()) { step0({}); continue; } // cảnh quay thì người đứng yên như trong game
       if (V.sauGiap && b.state === 'dead') { const g = b.xac.giap[1]; [x, z] = [g.x + 0.75, g.z + 0.75]; } // đi ra đứng sau cánh giáp bên phải
@@ -216,7 +217,7 @@ try {
     }
     if (process.argv[4]?.startsWith('tran')) {
       const [, boQua, n, moi = 4, ran = 0] = process.argv[4].split(':').map(Number);
-      await h.js(`V.dung=true;greybox.world.step=()=>{};${process.argv[4].endsWith(':2d') ? '' : 'V.bat();'}T.toi(43.2,3.4);V.ran=${ran};V.choChet=${process.env.CHET ?? 'null'};V.sauGiap=${!!process.env.SAUGIAP};1`); await h.cho(0.6); // CHET='{x:51,z:9.6}': dời trùm tới đó rồi hạ. SAUGIAP=1: hạ xong người ra đứng sau cánh giáp
+      await h.js(`V.dung=true;greybox.world.step=()=>{};${process.argv[4].endsWith(':2d') ? '' : 'V.bat();'}T.toi(43.2,3.4);V.ran=${ran};V.choChet=${process.env.CHET ?? 'null'};V.choNguoi=${process.env.NGUOI ?? 'null'};V.sauGiap=${!!process.env.SAUGIAP};1`); await h.cho(0.6); // CHET='{x:51,z:9.6}': dời trùm tới đó rồi hạ, NGUOI tương tự cho người. SAUGIAP=1: hạ xong người ra đứng sau cánh giáp
       if (process.env.DEN) await h.js("V.den=1;1"); // DEN=1: cả con vật trắng xóa, để cắt lấy bóng dáng
       const nhat = [];
       if (boQua) for (let i = 0; i < boQua * 5; i++) await h.js('(async()=>{V.tran(10);await new Promise((r)=>requestAnimationFrame(r));return 1})()'); // vẫn vẽ để động tác chạy theo
