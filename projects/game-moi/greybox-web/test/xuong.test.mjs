@@ -116,8 +116,8 @@ test('chân trụ không trượt quá 0,05 u, không lún sàn, nhịp bước 
   }
 });
 
-test('dáng Việt giữ số GDM chốt (GD-124): hông không lắc quá 0,01 u, khuỷu đi 12 đến 28 độ, chạy 76 đến 97 độ, tay không quá vai', () => {
-  for (const [v, a, b] of [[1.4, 12, 28], [2.3, 76, 97]]) {
+test('dáng Việt giữ số GDM chốt (GD-124): hông không lắc quá 0,01 u, khuỷu đi và chạy theo bảng 7.4 (GD-168), tay không quá vai', () => {
+  for (const [v, a, b] of [[1.4, 20, 55], [2.3, 64, 111]]) {
     const ra = chay(() => [1, 0, v], 3).slice(60);
     const ngang = ra.map((o) => o.cho.hong[2]);
     assert.ok(Math.max(...ngang) - Math.min(...ngang) <= 0.02, `${v}: hông lắc ${(Math.max(...ngang) - Math.min(...ngang)).toFixed(3)}`);
