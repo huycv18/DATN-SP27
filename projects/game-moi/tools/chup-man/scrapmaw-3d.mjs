@@ -129,11 +129,15 @@ try {
         const ngoai=([x,y],r=0)=>x-r<0||x+r>962||y-r<0||y+r>325;const duoi=([x,y])=>NUT.some(([a,b,d,e])=>x>a&&x<d&&y>b&&y<e);
         for(let i=0;i<10;i++){V.tran(5);await new Promise((r)=>requestAnimationFrame(r));const b=c.boss;if(b?.state!=='p2')continue;Q.khung++;
           const n=man(c.player.x,c.player.z,0.5);if(ngoai(n))Q.nguoiNgoai++;else if(duoi(n))Q.nguoiDuoiNut++;
-          const l=V.t3.loi;if(b.exposed&&l&&b.exposedTime<4.5){Q.loLoi++;const p=man(l.x,l.z,l.h);if(ngoai(p,6))Q.loiNgoai++;else if(duoi(p))Q.loiDuoiNut++}
+          const l=V.t3.loi;if(b.exposed&&l){Q.loLoi++;const p=man(l.x,l.z,l.h);if(ngoai(p,6))Q.loiNgoai++;else if(duoi(p))Q.loiDuoiNut++}
           const d=V.t3.trum.dang?.dang?.dau;if(!b.exposed&&d){Q.rinh++;const p=man(b.x+d[0],b.z+d[2],d[1]);if(ngoai(p,1.18*108*c.camera.scale()*t))Q.miengCat++}
-          const a=c.creatures.find((o)=>o.id==='BS-1')?.attack;if(a&&a.phase==='telegraph'){Q.baoDon++;const p=man(a.x,a.z,0),q=n;const m=[(p[0]+q[0])/2,(p[1]+q[1])/2];if([p,m].some((v)=>ngoai(v)))Q.vetChoNguoiNgoai++}}
+          Q.co=[Math.min(Q.co?.[0]??9,c.camera.size),Math.max(Q.co?.[1]??0,c.camera.size)].map((v)=>+v.toFixed(2));
+          const a=c.creatures.find((o)=>o.id==='BS-1')?.attack;if(a&&a.phase==='telegraph'){Q.baoDon++;const g=a.dirDeg*Math.PI/180,toi=[],het=[];
+            if(a.shape==='line'){const nguoi=Math.hypot(c.player.x-a.x,c.player.z-a.z);for(let d=0;d<=a.range;d+=0.5){const x=a.x+Math.cos(g)*d,z=a.z+Math.sin(g)*d;if(x<40||x>56||z<0||z>12)break;const q=man(x,z,0);het.push(q);if(d<=nguoi)toi.push(q)}}
+            else for(let u=0;u<6.28;u+=0.4){const q=man(Math.max(40,Math.min(56,a.x+Math.cos(u)*a.radius)),Math.max(0,Math.min(12,a.z+Math.sin(u)*a.radius)),0);het.push(q);toi.push(q)}
+            const ten=a.name.slice(9),R=((Q.don??={})[ten]??={bao:0,toiNguoiNgoai:0,caVungNgoai:0});R.bao++;if(toi.some((v)=>ngoai(v))){R.toiNguoiNgoai++;Q.vetChoNguoiNgoai++}if(het.some((v)=>ngoai(v)))R.caVungNgoai++}}
         return 1})()`);
-      console.log(ten, 'đếm', await h.js('JSON.stringify({...V.kq,co:greybox.ctx.camera.size,loi:[...__loi,...V.shader()].slice(0,3)})'));
+      console.log(ten, 'đếm', await h.js('JSON.stringify({...V.kq,loi:[...__loi,...V.shader()].slice(0,3)})'));
       continue;
     }
     if (process.argv[4]?.startsWith('tran')) {
