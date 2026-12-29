@@ -91,7 +91,11 @@ test('cảnh cảng: đủ chỗ làm việc, thẻ đơn có tên tàu, tên m�
   cho(ctx, () => t.orders.length > 0);
   const ra = chuTrenCanh(ctx);
   const chu = ra.map((r) => r.s);
-  for (const s of ['Fabricator', 'Quầy', 'Làm mát', 'Ô cất: 0', 'Dock 2: trống']) assert.ok(chu.includes(s), `${s}: ${chu.join(' | ')}`);
+  for (const s of ['Fabricator', 'Quầy', 'Làm mát', 'Ô cất: 0']) assert.ok(chu.includes(s), `${s}: ${chu.join(' | ')}`);
+  assert.ok(!chu.some((s) => /^Dock \d: (trống|có tàu|đang)/.test(s)), 'dock dùng được thì không ghi trạng thái');
+  t.docks[1].needsReset = true;
+  assert.ok(chuTrenCanh(ctx).some((r) => r.s === '▲ Dock 2: khóa neo kẹt'));
+  t.docks[1].needsReset = false;
   // Chữ về máy gom vào một bảng ngoài sàn, lý do kẹt chỉ ghi một lần.
   Object.assign(t, { waste: 100 }).fab.blocked = ['khay chất thải đầy'];
   const kq = chuTrenCanh(ctx);
@@ -188,7 +192,7 @@ test('điện thoại 962 x 325: mọi chữ trong cảnh đủ 14 px thật, th
     ctx.game.milestones = { ...cu, 'C1.6': 1 };
     assert.ok(coBong > yThe(), `${coBong} ${yThe()}`);
     [t.stage, ctx.game.milestones] = [chang, cu];
-    assert.ok(chu(dock).includes('Dock 2: có tàu') && !chu(dock).some((s) => /Làm mát|Ô cất|Dock 1|\d\/100|Loose Bolt/.test(s)), chu(dock).join(' | '));
+    assert.ok(!chu(dock).some((s) => /Làm mát|Ô cất|Dock \d: |\d\/100|Loose Bolt/.test(s)), chu(dock).join(' | '));
     const { cooling, waste } = t.layout;
     assert.ok(chu(xem({ x: cooling.x + 2, z: cooling.z }, null)).includes('Làm mát'));
     assert.ok(chu(xem(cooling, { type: 'cool' })).includes('Làm mát máy'));

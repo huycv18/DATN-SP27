@@ -128,7 +128,7 @@ export function moHinhVat(ctx) {
   });
   const dock = t.docks.map((d, i) => ({
     i, ket: d.needsReset,
-    chu: `Dock ${i + 1}: ${d.closed ? 'chưa sửa' : d.needsReset ? 'khóa neo kẹt' : !d.ship ? 'trống' : d.ship.state === 'docking' ? 'đang cập' : d.ship.state === 'undocking' ? 'đang rời' : 'có tàu'}`,
+    chu: d.closed || d.needsReset ? `Dock ${i + 1}: ${d.closed ? 'chưa sửa' : 'khóa neo kẹt'}` : null, // chỉ ghi khi dock chưa dùng được, còn lại nhìn tàu là biết
   }));
 
   const hang = hangDoiMay(t);
@@ -622,7 +622,7 @@ function oBong(s, dt, px, phai) {
 }
 
 /** tauO: chỗ tàu đậu { x, z } theo thứ tự dock, do cang.mjs tính. */
-export function veChuCang(g, cam, ctx, tauO, tayO = null) {
+export function veChuCang(g, cam, ctx, tauO, tayO = null, duoiNguoi = (ve) => ve()) {
   const t = ctx.trade;
   const m = moHinhVat(ctx);
   const { layout } = t;
@@ -639,11 +639,11 @@ export function veChuCang(g, cam, ctx, tauO, tayO = null) {
   const boc = (i) => oBong(at(tauO[i], 1), dt, px, lechPhai(i));
   const duoiBong = (i) => boc(i).y + boc(i).h;
   // Trạng thái dock nằm trên sàn, dưới vòng đậu. Dock 3 có tàu ở ngay dưới nên chữ nằm trên vòng.
-  m.dock.forEach((d, i) => {
-    if (!hien(layout.docks[i])) return;
+  duoiNguoi(() => m.dock.forEach((d, i) => {
+    if (!d.chu || !hien(layout.docks[i])) return;
     const s = at(layout.docks[i]);
     chu(g, d.ket ? `▲ ${d.chu}` : d.chu, s.x, s.y + (i === 2 ? -1 : 1) * (0.57 * k + 18 * f), { co, canh: 'center', mau: d.ket ? NGUY : MAU.chu });
-  });
+  }));
 
   // Khu máy: quanh máy chỉ có thanh dọc, vòng tiến độ và dấu tam giác ở đúng chỗ phải tới. Chữ ở bảng máy.
   const fab = at(layout.fab);
