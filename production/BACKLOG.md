@@ -168,3 +168,5 @@ Mã lớn nhất đã cấp: GD-129
 | GD-161 | game-moi | Tách đi bộ và chạy trong trạm: giữ Shift, nút Chạy trên điện thoại. Cùng đề, phần B | Tech Lead giao | Lead chơi thử | done (bản 142, 143) |  |
 | GD-162 | game-moi | Driftlife hết giật: cánh, thân đổi mỗi khung màn, vòng lặp không khựng ở mốc giữa. Đề `projects/game-moi/briefs/dot66-driftlife-muot-boss-3d.md` phần A | Dev 1 | Phép kiểm đạt, GDM soi clip, Lead xem | doing |  |
 | GD-163 | game-moi | Mẫu Scrapmaw 3D pha 1, hai đòn, sau công tắc, mặc định tắt. Cùng đề, phần B | Art Lead, gd-combat, Tech Lead giao Dev | GDM gật khối thô, Lead xem clip rồi quyết đổi hay không | doing |  |
+| GD-164 | game-moi | Scrapmaw chỉ lộ lõi khi lao đầu vào vách, bỏ cửa sổ lộ lõi do lõi phòng phóng điện. Đề `projects/game-moi/briefs/dot67-boss-lo-loi-va-chop-trang.md` phần A | gd-combat, rồi Dev 3 | Mô phỏng 1000 lượt không lộ lõi ngoài cú đâm, sim giữ độ khó, Lead chơi | doing |  |
+| GD-165 | game-moi | Bộ phận Scrapmaw trúng đòn chớp trắng, bắn chỗ không ăn thì tia xám. Cùng đề, phần B | Dev 1, sau GD-162 | Nhìn ra ngay ở cỡ điện thoại, Lead chơi | todo |  |
