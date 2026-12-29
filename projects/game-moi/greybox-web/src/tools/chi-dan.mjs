@@ -61,7 +61,8 @@ export const BUOC = [
   { id: 'tut.t14', canh: true, khi: (s) => bay(s) && (s.ctx.creatures ?? []).some((c) => c.attack?.phase === 'telegraph' && xa(c, s.p) < 7), xong: (s) => s.dem.ne > 0 },
   { id: 'tut.t39', khi: (s) => bay(s) && s.ctx.gear?.beam.state === 'slipping', xong: (s) => s.dem.giuLai > 0 || s.dem.thoat > 0 },
   { id: 'tut.t19', khi: (s) => bay(s) && s.ctx.gear?.beam.state === 'holding', xong: (s) => s.dem.bat > 0 || s.dem.chet > 0 },
-  { id: 'tut.t04', bo: 60, khi: (s) => ngoai(s) && s.g.tripIndex === 1 && s.vong.length > 0, dich: (s) => ({ ...s.vong[0], r: 1.6 }), xong: (s) => ngoai(s) && s.vong.length > 0 && xa(s.p, s.vong[0]) < 1.6 },
+  // Đứng cạnh đồ nhặt được thì nhường câu nhặt (tut.t07), nhặt được món đầu là thôi (GD-181).
+  { id: 'tut.t04', bo: 60, khi: (s) => ngoai(s) && s.g.tripIndex === 1 && s.vong.length > 0 && !node('Loose', 4)(s), dich: (s) => ({ ...s.vong[0], r: 1.6 }), xong: (s) => s.dem.nhat > 0 || (ngoai(s) && s.vong.length > 0 && xa(s.p, s.vong[0]) < 1.6) },
   { id: 'tut.t08', khi: (s) => bay(s) && s.ctx.gear?.slots.includes(KHOAN) && !!s.quang, dich: (s) => s.quang, xong: (s) => s.dem.vo > 0,
     chu: (s) => (s.ctx.gear.slots[s.ctx.gear.active] === KHOAN ? 'tut.t08' : 'demo.drill'), phim: (s) => ({ slot: String(s.ctx.gear.slots.indexOf(KHOAN) + 1) }) },
   { id: 'tut.t38', khi: (s) => bay(s) && !!node('Container', 3.2)(s), dich: node('Container', 3.2), xong: (s) => s.dem.thung > 0 },

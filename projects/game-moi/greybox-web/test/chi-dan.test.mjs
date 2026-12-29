@@ -109,6 +109,21 @@ test('ngày đầu ở trạm và tối bán đầu: đi tới điểm sáng, m�
   assert.equal(createChiDan(cu).goi('baocao', 0), null, 'bản lưu đã có Linh: không nói bình Oxy và hình vẽ');
 });
 
+test('GD-181: cạnh đồ nhặt được thì câu nhặt thắng câu bay tới vòng sáng, nhặt món đầu là tắt hẳn', () => {
+  const ctx = gia();
+  ctx.map.nodes = [{ id: 'n1', kind: 'Loose', x: 8, z: 0 }];
+  const cd = createChiDan(ctx);
+  let t = 0;
+  const goi = (giay) => { let r; for (const het = t + giay; t < het;) r = cd.goi(null, t += 0.4); return r?.ma; };
+  assert.equal(goi(1), 'tut.t04');
+  ctx.player.x = 6;
+  assert.equal(goi(3), 'tut.t07');
+  ctx.map.nodes[0].done = true;
+  ctx.events.emit('node:done', { nodeId: 'n1' });
+  ctx.player.x = 0;
+  for (let i = 0; i < 20; i++) assert.notEqual(goi(0.4), 'tut.t04');
+});
+
 test('đang đánh Scrapmaw chỉ hiện chỉ dẫn của trận, câu khác chờ xong trận', () => {
   const ctx = gia();
   Object.assign(ctx.map, { scene: 'cinder', beacons: [{ x: 2, z: 0 }] });
