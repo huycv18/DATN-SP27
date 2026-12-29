@@ -114,14 +114,15 @@ Neo thứ ba vỡ thì vào chuyển pha. Mẫu chưa có pha 2, nên đổi san
 
 | Lúc | Khựng | Rung |
 |---|---|---|
-| Đâm càng cắm vách | 4 khung (0,067 giây), chỉ Scrapmaw | Trụ, ba tấm neo và xúc tu căng rung 0,05 u trong 0,25 giây. Màn rung 0,03 u trong 0,12 giây |
-| Quật xúc tu đập sàn | 3 khung (0,05 giây), chỉ Scrapmaw | Như trên, màn rung 0,02 u |
+| Đâm càng cắm vách | 4 khung (0,067 giây), chỉ Scrapmaw | Trụ, ba tấm neo và xúc tu căng rung 0,05 u trong 0,25 giây |
+| Quật xúc tu đập sàn | 3 khung (0,05 giây), chỉ Scrapmaw | Như trên |
 | Người chơi trúng một trong hai đòn | Thêm 2 khung, chỉ Scrapmaw | Không thêm |
 | Neo vỡ | 5 khung cả màn, giữ như bản 143 | Không thêm |
 
 - Đòn thường chỉ khựng Scrapmaw. Khựng cả màn mỗi 3 giây thì người đang né sẽ thấy điều khiển bị dính.
 - Hết khựng thì hình đuổi kịp giờ đòn trong 0,05 giây, không lùi các mốc sau.
-- Trên điện thoại không rung màn. Bật Giảm chuyển động thì bỏ rung, run, thở và khựng. Lấy đà, đánh, thu vẫn giữ.
+- Không rung màn ở cả hai đòn, trên máy tính lẫn điện thoại (GDM chốt 2026-12-29, vì Lead từng chóng mặt với camera bản 140). Sức nặng lấy từ khựng hình, bụi, trụ và xúc tu rung. Hợp với mục 7b của GDD.
+- Bật Giảm chuyển động thì bỏ rung, run, thở và khựng. Lấy đà, đánh, thu vẫn giữ.
 
 ## 9. Bản tối thiểu của Quét càng
 
@@ -149,10 +150,7 @@ Mẫu chỉ cần đẹp hai đòn trên, nhưng ai đứng trong 4 u thì Scrap
 
 Không số nào của đòn cần đổi để làm mẫu. Cú phóng 0,08 giây trông giả là số của hình 2D, không phải luật. Tay phóng sớm 0,1 giây không làm đòn trúng sớm hơn: người rời vệt trước giây trúng vẫn thoát.
 
-| # | Việc | Đề xuất |
-|---|---|---|
-| 1 | Mục 7b của GDD chỉ cho rung màn khi trúng đòn từ 15 Oxy và khi đổi pha. Hai đòn này là 9 và 7 Oxy | Nên bỏ rung màn, chỉ rung vật trong phòng: Lead vừa kêu chóng mặt vì camera. Muốn giữ rung màn như đề thì dùng số ở mục 8 và sửa 7b. Mẫu làm công tắc cho cả hai |
-| 2 | Trúng Quật xúc tu thì người bị đẩy dọc vệt ra phía vách, trong khi roi đập từ trên xuống | Đẩy ngang ra khỏi vệt, về phía người đang đứng lệch. Có đổi mô phỏng, nên để sau khi Lead xem mẫu |
+Để sau khi Lead xem mẫu, vì có đổi mô phỏng: trúng Quật xúc tu thì người bị đẩy dọc vệt ra phía vách, trong khi roi đập từ trên xuống. Đề xuất đẩy ngang ra khỏi vệt, về phía người đang đứng lệch.
 
 ## 12. Thứ tự làm
 
