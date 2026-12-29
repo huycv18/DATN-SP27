@@ -264,7 +264,7 @@ flowchart TD
   C --> D["C1.4 Ingrid về, tỉnh cùng ngày"]
   D --> E["C1.5 Xưởng chạy, chế Bộ kích nguồn"]
   E --> F["C1.6 Linh về, tỉnh cùng ngày"]
-  F --> H["C1.10 Linh đọc hình vẽ, mở khu Scrapmaw"]
+  F --> H["C1.10 Linh đọc hình vẽ (không bắt buộc)"]
   F --> G["C1.7 Liên lạc và cảng chạy đủ"]
   H --> J["C1.9 Lắp động cơ giai đoạn 1: van, lõi Scrapmaw, vật liệu"]
   G --> J
