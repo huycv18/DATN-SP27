@@ -89,8 +89,8 @@ const dat = (dt) => `(async()=>{
         const o = ds.find((v) => v.id === 'BS-1:NEO-' + neo); if (V.moc === m.length - 1) ngam = [o.x, o.z];
       } else if (b) {
         const [dx, dz] = [p.x - b.x, p.z - b.z]; const l = Math.hypot(dx, dz) || 1;
-        const xa = b.exposed ? 3.2 : 5.2;
-        const goc = Math.atan2(dz, dx) + (b.exposed ? 0 : 0.25);
+        const xa = b.exposed ? 3.2 : V.k.xa;
+        const goc = Math.atan2(dz, dx) + (b.exposed ? 0 : V.k.goc);
         dich = [b.x + Math.cos(goc) * xa, b.z + Math.sin(goc) * xa];
         if (b.exposed && b.exposedTime < 4.4) ngam = [b.x, b.z];
       }
@@ -103,7 +103,7 @@ const dat = (dt) => `(async()=>{
           dash = a.phase === 'telegraph' && a.t > a.telegraph - 0.42 && V.dash !== a.name + a.dirDeg; if (dash) V.dash = a.name + a.dirDeg;
         }
       } else if (a && a.phase !== 'recover' && b.state === 'p2') { const l = Math.hypot(p.x - b.x, p.z - b.z) || 1; dich = [p.x + (p.x - b.x) / l * 3, p.z + (p.z - b.z) / l * 3]; }
-      dich = [b && p.x > 41 ? Math.max(b.state === 'p2' ? 43 : 40.8, Math.min(55.2, dich[0])) : dich[0], Math.max(0.8, Math.min(11.2, dich[1]))];
+      dich = [b && p.x > 41 ? Math.max(b.state === 'p2' ? V.k.bien : 40.8, Math.min(55.2, dich[0])) : dich[0], Math.max(0.8, Math.min(11.2, dich[1]))];
       const [dx, dz] = [dich[0] - p.x, dich[1] - p.z]; const d = Math.hypot(dx, dz);
       const di = d < 0.25 ? 0 : Math.min(1, d);
       step0({ moveX: di * dx / (d || 1), moveZ: di * dz / (d || 1), dash, interact: nhat, aimActive: !!ngam, aimX: ngam?.[0] ?? p.x + dx, aimZ: ngam?.[1] ?? p.z + dz, fire: !!ngam && V.buoc % 5 === 0, fireHeld: !!ngam });
@@ -111,6 +111,17 @@ const dat = (dt) => `(async()=>{
     const b = c.boss; const a = c.creatures.find((o) => o.id === 'BS-1')?.attack;
     return [(V.buoc * 0.02).toFixed(1), b?.state, b?.exposed ? 'lộ' : '', a ? a.name.slice(9) + ' ' + a.phase : '', 'rạn', b?.cracks, 'neo', c.creatures.filter((o) => o.part === 'anchor').map((o) => o.hp.toFixed(0)).join('/'), 'người', p.x.toFixed(1), p.z.toFixed(1), 'oxy', p.oxygen.toFixed(0), 'bơm', V.bom ?? 0, V.xong ? 'NHẶT XONG' : ''].join(' ');
   };
+  V.k = { bien: 43, goc: 0.25, xa: 5.2 }; // cách người máy đứng ở pha 2: không sang trái quá bien, lệch goc rad mỗi nhịp, cách trùm xa u
+  V.do = () => { // đánh thử nhiều cách đứng, không vẽ, trả giây trùm chết của từng cách
+    const ra = [];
+    for (const bien of [42, 43, 44]) for (const goc of [-0.3, -0.15, 0.15, 0.3]) for (const xa of [4.4, 5.2, 6]) {
+      V.k = { bien, goc, xa }; V.nghi(150);
+      while (c.boss.state !== 'dead' && V.buoc < 5000) V.choi(1);
+      ra.push([c.boss.state === 'dead' ? V.buoc * 0.02 : 999, V.bom ?? 0, bien, goc, xa]);
+    }
+    return ra.sort((a, b) => a[0] - b[0]).slice(0, 7);
+  };
+  V.nghi = (n) => { Object.assign(V, { buoc: 0, bom: 0, xong: null, neo: null, moc: 0, dash: null }); if (c.game?.flags) c.game.flags.bossDown = false; const i0 = c.map.nodes.findIndex((o) => o.id === 'BS-1:LOOT'); if (i0 >= 0) c.map.nodes.splice(i0, 1); c.events.emit('boss:cheat', { lam: 'lai' }); c.events.emit('door:open', { id: 'D2' }); for (let i = 0; i < n; i++) { Object.assign(c.player, { x: 38.4, z: 6, vx: 0, vz: 0, oxygen: 400 }); step0({}); } };
   V.bat = () => { c.render.trum3D = V.t3; };
   V.shader = () => { const { gl } = c.render.nhanVat.doNghe; const x = gl.getContext(); return gl.info.programs.filter((p) => !x.getProgramParameter(p.program, x.LINK_STATUS)).map((p) => p.name + ' ' + x.getShaderInfoLog(p.vertexShader) + x.getShaderInfoLog(p.fragmentShader)); }; // shader hỏng thì lưới biến mất mà không báo
   return 1;
@@ -187,7 +198,9 @@ try {
     }
     if (process.argv[4]?.startsWith('tron')) { // tron:<bỏ qua giây>:<số khung>:<bước mỗi khung>, số khung 0 là chỉ in diễn biến từng giây
       const [, boQua, n, moi = 4] = process.argv[4].split(':').map(Number);
-      await h.js("V.dung=true;greybox.world.step=()=>{};V.bat();T.toi(38.4,6);greybox.ctx.player.oxygen=400;1"); await h.cho(0.6);
+      await h.js("V.dung=true;greybox.world.step=()=>{};V.bat();T.toi(38.4,6);greybox.ctx.player.oxygen=400;V.nghi(150);1"); await h.cho(0.6); // trận làm lại từ đầu và đứng yên 3 giây ngoài cửa, để lần chạy nào cũng y hệt, chụp từng đoạn rồi ghép được
+      if (process.argv[4] === 'tron:do') { console.log(await h.js('JSON.stringify(V.do())')); continue; }
+      if (process.env.K) await h.js(`V.k=${process.env.K};1`); // cách đứng chọn từ tron:do
       const nhat = [];
       for (let i = 0; i < boQua * 5; i++) { const s = await h.js('(async()=>{const s=V.choi(10);await new Promise((r)=>requestAnimationFrame(r));return s})()'); if (!n && i % 5 === 4) console.log(s); if (!n && s.endsWith('XONG')) { console.log(s); break; } }
       for (let i = 0; i < n; i++) {

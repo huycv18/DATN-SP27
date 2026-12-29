@@ -132,6 +132,7 @@ export function createBoss(ctx, shared) {
       roar: b.roar, cracks: Math.floor(((num.hp - v.hp) / num.hp) * num.stages + 1e-9), // neo vừa vỡ đang gầm (giây), số nấc lõi đã rạn
       anchors: b.anchors.map((a) => ({ id: a.propId, x: a.view.x, z: a.view.z, broken: a.view.hp <= 0 })),
       core: { x: b.core.view.x, z: b.core.view.z, range: num.core.range, attack: b.core.view.attack },
+      xac: b.xac ?? null, // chỗ xác nằm, null là còn sống
     };
   }
 
@@ -189,9 +190,12 @@ export function createBoss(ctx, shared) {
     b.core.view.attack = null;
     b.exposed = 0;
     ctx.events.emit('boss:down', { id: ID });
-    // Lõi lăn ra sàn về phía camera, cách thân một khoảng để thấy mà nhặt. Bí chỗ thì nằm ngay tại thân.
+    const z = room.zone;
+    const m = BOSS.xac;
+    b.xac = { x: Math.max(z.minX + m.x0, Math.min(z.maxX - m.x1, v.x)), z: Math.max(z.minZ + m.z0, Math.min(z.maxZ - m.z1, v.z)) };
+    // Lõi lăn ra sàn về phía camera, cách xác một khoảng để thấy mà nhặt. Bí chỗ thì nằm ngay tại thân.
     const c = room.core;
-    const cho = [0, 35, -35, 70, -70, 110, -110].map((lech) => ((lech - 135) * Math.PI) / 180).map((a) => ({ x: v.x + Math.cos(a) * 2.6, z: v.z + Math.sin(a) * 2.6 }))
+    const cho = [0, 35, -35, 70, -70, 110, -110].map((lech) => ((lech - 135) * Math.PI) / 180).map((a) => ({ x: b.xac.x + Math.cos(a) * 2.6, z: b.xac.z + Math.sin(a) * 2.6 }))
       .find((q) => q.x > room.zone.minX + 0.6 && q.x < room.zone.maxX - 0.6 && q.z > room.zone.minZ + 0.6 && q.z < room.zone.maxZ - 0.6 && isFree(ctx.map, q.x, q.z, 0.5) && Math.hypot(q.x - c.x, q.z - c.z) > pillar() + 0.5);
     addBossLoot(ctx, ctx.map, cho?.x ?? v.x, cho?.z ?? v.z);
   }

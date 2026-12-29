@@ -107,6 +107,7 @@ export function createDongTac2() {
   let quay = 0; // radian mỗi giây
   let lo = null; // lúc húc { x, z, g, luc }
   let khep = null; // { luc, mo, vo, ran }
+  let doiCu = [0, 0]; // thân lệch khỏi chỗ của mô phỏng ở khung trước, u
   let phaLoi = 0; // nhịp nháy của lõi, 0 tới 1
   let chet = null; // { luc, mo, vo, g }
   let nacCu = 0;
@@ -135,7 +136,7 @@ export function createDongTac2() {
     if (mauThan !== null) mauCu = mauThan;
     if (boss.exposed && !lo) { const g0 = huong ?? faceDeg * RAD; lo = { ...tamThan, g0, g: vach ? Math.atan2(vach.z - boss.z, vach.x - boss.x) : g0, luc: time }; khep = null; hamLuc = null; }
     if (!boss.exposed && lo && pha !== 'dead') { khep = { luc: time, mo, vo, ran: (boss.cracks ?? 0) > nacCu }; lo = null; }
-    if (pha === 'dead' && !chet) { chet = { luc: time, mo, vo, g: huong ?? faceDeg * RAD }; lo = null; for (const t of TEN) if (chan[t]) chan[t].kieu = chan[t].kieu === 'tua' ? 'tua' : 'do'; }
+    if (pha === 'dead' && !chet) { chet = { luc: time, mo, vo, g: huong ?? faceDeg * RAD, doi: doiCu }; lo = null; for (const t of TEN) if (chan[t]) chan[t].kieu = chan[t].kieu === 'tua' ? 'tua' : 'do'; }
     if (pha !== 'dead') { nacCu = boss.cracks ?? 0; chet = null; }
     if (khep && time - khep.luc > 0.6) khep = null;
     if (dang && dang.name.startsWith('scrapmaw_charge') && donCu?.phase === 'active' && dang.phase === 'recover') hamLuc = { luc: time, dai: dang.name !== 'scrapmaw_charge_long' }, TEN.forEach((t) => { if (chan[t]) chan[t].chong = false; }); // cú đâm vách mà trúng người thì cũng hãm lại như vậy
@@ -251,6 +252,8 @@ export function createDongTac2() {
       than.ngua += (XAC.ngua * RAD - than.ngua) * wDau;
       for (const t of TEN) than.vai[t] = tron(than.vai[t], XAC.vai[t], w);
     }
+    if (chet) doi = tron(chet.doi, boss.xac ? [boss.xac.x - boss.x, boss.xac.z - boss.z] : [0, 0], theoMoc(CHET.xac, tC)); // đổ vào chỗ đủ rộng, không chui vách
+    doiCu = doi;
     const b0 = { x: boss.x + doi[0], z: boss.z + doi[1] };
 
     // ---- Chân ----

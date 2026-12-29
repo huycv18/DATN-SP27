@@ -13,5 +13,6 @@ export const BOSS = {
   nestRadius: 1.8,     // TẠM: thân quấn quanh lõi phòng
   anchorInset: 0.5,    // TẠM: neo lùi vào trong phòng để bắn trúng được
   chaseStop: 3.6,      // TẠM: tới gần chừng này thì thôi áp sát
+  xac: { x0: 3.9, x1: 4.1, z0: 2.9, z1: 3.6 }, // u, xác nằm bẹt cần chừng này chỗ về bốn phía, trùm chết sát vách thì trượt vào lòng phòng (GD-169)
   coreDelay: 8,        // TẠM: phòng chờ bấy lâu sau khi vào pha 2 mới phóng lần đầu
 };
