@@ -1,6 +1,8 @@
 // Cảnh C1.2 sau khi sửa Khoang neo (cot-truyen.md "Tối ngày 1"): không chữ, không giọng. Vẽ theo bảng
 // anh/ui/tranh/neo-canh.json của Art (ban-giao/art/mo-dau.md): toạ độ trên tờ 2000 x 1160, mốc giây, máy quay.
 // Bấm một lần nhảy tới khung cuối, bấm lần nữa mới đóng.
+import { laDtMay } from '../man-dt.mjs';
+import { napManhDt } from '../manh-dt.mjs';
 import { el, nut } from '../bo.mjs';
 import { urlHinh } from '../hinh-vat.mjs';
 import { giamChuyenDong } from '../../data/cai-dat.mjs';
@@ -116,6 +118,7 @@ export function dung(mo, lam = {}) {
   tiep.dataset.space = '1';
   Object.assign(tiep.style, { position: 'absolute', right: '48px', bottom: '48px' });
   const e = el('div', 'ui-neo', [cv, tiep]);
+  if (laDtMay()) { e.classList.add('dt-anh'); napManhDt(); } // nút Tiếp cùng khung dt-nut-* với các nút điện thoại
   Object.assign(e.style, { position: 'absolute', inset: '0', pointerEvents: 'auto', isolation: 'isolate', background: 'var(--ui-nen)' });
   e.addEventListener('click', (v) => { if (!v.target.closest?.('button')) bam(); });
   const g = cv.getContext?.('2d');

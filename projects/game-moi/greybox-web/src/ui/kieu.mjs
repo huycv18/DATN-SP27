@@ -401,6 +401,9 @@ html.cham .ui-dai-pha{font-size:calc(22px*var(--px))}
 .ui-hang-nut.het .hai-dong,.ui-hang-nut.het>.ui-kem-icon{opacity:.6}
 .ui-panel-than>.ui-hang-nut{flex:none}
 html.cham .ui-goc.dt-may :is(.ui-neo,.ui-tinh-day) .ui-nut{font-size:calc(16px*var(--px))}
+html.cham .ui-goc.dt-may .ui-neo .ui-nut{z-index:0;background:none;border:0;border-image:none}
+html.cham .ui-goc.dt-may .ui-neo .ui-nut::before{content:'';position:absolute;z-index:-1;inset:0;border:0 solid transparent;border-image:var(--dt-nut-thuong) 44 fill / calc(22px*var(--px)) / calc(5px*var(--px)) round}
+html.cham .ui-goc.dt-may .ui-neo .ui-nut:active::before{border-image-source:var(--dt-nut-bam)}
 .ui-tab{display:flex;gap:8px;padding-left:10px}
 .ui-tab-nut{position:relative;flex:1;min-height:58px;font:inherit;font-size:26px;font-weight:600;cursor:pointer;color:var(--ui-chu);background:none;${vien('tab-thuong', '28 24 8 46', '6 6 0')}}
 .ui-tab-nut.dang-chon{color:var(--ui-muc);${vien('tab-chon', '28 24 8 46', '6 6 0')}}
