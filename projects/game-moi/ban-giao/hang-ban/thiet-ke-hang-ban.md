@@ -13,7 +13,7 @@ Khách là dân Oru: sống luôn trên tàu, lang thang nhiều tuần, không 
 | Bán | Sắp thiếu một thứ | Giao đúng món | Tàu đi tiếp được |
 | Sửa | Đang hỏng | Giao phụ tùng, lắp giúp nếu tàu nhờ | Chỗ hỏng lành ngay trước mắt |
 | Cứu (sau MVP) | Không tự tới được | Ban ngày kéo tàu trôi về, tối nó thành khách | Con tàu tối đen sáng đèn lại |
-| Khách VIP | Không thiếu gì, chỉ muốn một thứ | Đang chọn hướng, chưa có trong tài liệu này | |
+| Khách VIP | Không thiếu gì, chỉ muốn một thứ | Chế món đặt riêng, khó hơn hẳn. Người đầu tiên là Fizzo, trùm tên lửa (Lead chốt 2026-12-29) | Tên lửa lần đầu chạy mà không nổ |
 
 **Bảy món.** Mỗi món là một chỗ hỏng nhìn thấy được trên tàu:
 

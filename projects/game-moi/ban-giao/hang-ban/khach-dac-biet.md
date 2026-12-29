@@ -2,6 +2,78 @@
 
 PROPOSED, gd-story soạn, chờ Lead đọc. Chưa sửa cot-truyen.md. Món và độ khó chờ gd-quan.
 
+## Khách VIP đầu tiên: Fizzo (Lead chốt 2026-12-29: "Lấy ông trùm tên lửa nhé")
+
+PROPOSED, gd-story soạn. Lead muốn người đầu tiên vui. Moa, Nuri, Hoku cất lại nguyên ở phần sau.
+
+Cả hai là Oru mới giàu, nhân vật gốc, chỉ mượn kiểu tính cách. **Đề xuất làm Fizzo trước:** trò cười nằm ngay ở hình (tàu cháy đen mà vẫn bán vé) và Ingrid có việc để làm.
+
+| | A. Fizzo | B. Dobu |
+|---|---|---|
+| Kiểu người | Ông trùm tên lửa, thất bại nào cũng gọi là thắng | Vua chốt kèo, cái gì của mình cũng nhất |
+| Nói muốn | Lõi đẩy mạnh nhất bãi vỡ | Một thứ to nhất |
+| Thật ra cần | Một người dám nói thật | Một người thích mình không vì tiền |
+| Vì sao chỉ Ember | Người trạm đèn chưa biết nể ông | Người trạm đèn không biết ông giàu |
+| Món (gd-quan quyết) | Pin khởi động loại mạnh: Arc Eel 3 sao, bo mạch | Tấm chắn nhiệt cỡ lớn: Skitter Ray 3 sao, mảnh vỏ |
+| Nhận xong | Bớt bán vé, mỗi lần nổ lại mang bản vẽ tới hỏi Ingrid | Ghé chỉ để ngồi, vẫn cãi là mình ghé vì làm ăn |
+
+### A. Fizzo
+
+Ngoại hình cho họa sĩ: Oru lùn tròn, đội mũ bay quá khổ, mặt và râu cháy đen một bên, đeo xấp vé quanh cổ, sau lưng là đuôi tên lửa còn bốc khói.
+
+Cảnh lần đầu:
+
+| Ai | Lời |
+|---|---|
+| Fizzo | Năm sau tới Solace! Vé còn hai chỗ, một chỗ có ghế! |
+| Linh | Đuôi tàu ông đang cháy kìa. |
+| Fizzo | Đó là đèn ăn mừng. Fizzo vừa thành công ngoài dự kiến. |
+| Linh | Ông nói câu đó mấy lần rồi? |
+| Fizzo | Mười bảy. Năm nay thành công dữ lắm! |
+| Fizzo | Fizzo cần cái lõi đẩy mạnh nhất bãi. Mạnh tới mức Fizzo cũng sợ. |
+| Ingrid | Ống xả lắp ngược. Đừng lắp thêm gì mạnh vào đó. |
+
+Cảnh nhận hàng:
+
+| Ai | Lời |
+|---|---|
+| Fizzo | Mạnh chưa? Nói mạnh đi. Ở nhà ai cũng nói mạnh. |
+| Ingrid | Mạnh. Lắp vào ống ngược thì ông bay tới Solace thành từng miếng. |
+| Fizzo | ...Chưa ai nói với Fizzo chữ "ngược". |
+| Ingrid | Lật lại. Siết bốn con ốc. Đừng dùng vé làm gioăng. |
+| Fizzo | Nó chạy! Nó không nổ! Fizzo hơi thất vọng. |
+| Fizzo | Năm sau tới... cái mỏ quặng gần đây. Mai Fizzo hỏi nữa được không? |
+
+### B. Dobu
+
+Ngoại hình cho họa sĩ: Oru to bè, áo khoác vai rộng gấp đôi người, tàu mạ vàng tróc từng mảng, ngón nào cũng đeo đai ốc mạ vàng như nhẫn.
+
+Cảnh lần đầu:
+
+| Ai | Lời |
+|---|---|
+| Dobu | Trạm nhỏ quá. Nhỏ nhất Dobu từng thấy. Dobu thích, nó kỷ lục! |
+| Dobu | Dobu cần một thứ to nhất. Thứ gì cũng được, miễn to. |
+| Linh | Ngân sách bao nhiêu ạ? |
+| Dobu | Một trăm! Không, thấp quá. Hai trăm! Dobu không nhận dưới hai trăm. |
+| Ingrid | ...Được. Hai trăm. |
+| Dobu | Ha! Lại thắng. Không ai ép giá nổi Dobu. |
+
+Cảnh nhận hàng:
+
+| Ai | Lời |
+|---|---|
+| Dobu | To thật. To hơn cửa tàu Dobu. Dobu không đem về được. Tuyệt! |
+| Dobu | Trả gấp đôi. Giờ thì mấy người phải thích Dobu gấp đôi. |
+| Ingrid | Tiền thừa cầm về. Tôi không bán cái đó. |
+| Dobu | Vậy... mấy người ghét Dobu hả? |
+| Linh | Ghét thì ai nấu cho ông ăn? Ngồi xuống đi, canh nguội bây giờ. |
+| Dobu | Canh này nhỏ quá. ...Cho Dobu chén nữa. |
+
+Dấu hiệu để tự hiểu: Fizzo nhìn quanh chờ người khen trước khi tự cười. Dobu hạ giọng khi không nói về tiền, và lần sau tới sớm hơn giờ hẹn.
+
+## Cất lại: Moa, Nuri, Hoku
+
 **Đề xuất:** làm **Moa** (tiễn biệt) trước. Nếu có người thứ hai thì **Nuri**, vì khác hẳn Moa về cảm xúc và dùng đúng cái người chơi đã làm ở ngày 1: neo trạm.
 
 | | Moa | Nuri | Hoku |
