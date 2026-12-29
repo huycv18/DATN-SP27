@@ -69,6 +69,7 @@ const dat = (dt) => `(async()=>{
   };
   // Trận trọn vẹn bằng đúng nút của game: đi vào cửa, phá ba neo, né, bắn lõi, nhặt lõi. Oxy cạn thì công cụ tự bơm và đếm số lần.
   const DUONG = { S: [[44.2, 1.9]], E: [[48, 1.7], [52.6, 2.2], [53.4, 3.4]], N: [[54, 8], [52.4, 10.2]] };
+  V.trangXoa = () => V.t3.trum?.khoi.goc.traverse((m) => { const u = m.material?.uniforms; if (u?.trang) u.trang = { value: new Float32Array(9).fill(1) }; });
   V.choi = (n) => {
     const p = c.player;
     for (let i = 0; i < n; i++) {
@@ -214,11 +215,11 @@ try {
     if (process.argv[4]?.startsWith('tran')) {
       const [, boQua, n, moi = 4, ran = 0] = process.argv[4].split(':').map(Number);
       await h.js(`V.dung=true;greybox.world.step=()=>{};${process.argv[4].endsWith(':2d') ? '' : 'V.bat();'}T.toi(43.2,3.4);V.ran=${ran};1`); await h.cho(0.6);
-      if (process.env.DEN) await h.js("(()=>{const tr=V.t3.trum.khoi.trang;for(let i=0;i<tr.length;i++)Object.defineProperty(tr,i,{get:()=>1,set(){},configurable:true});return 1})()"); // DEN=1: cả con vật trắng xóa, để cắt lấy bóng dáng
+      if (process.env.DEN) await h.js("V.den=1;1"); // DEN=1: cả con vật trắng xóa, để cắt lấy bóng dáng
       const nhat = [];
       if (boQua) for (let i = 0; i < boQua * 5; i++) await h.js('(async()=>{V.tran(10);await new Promise((r)=>requestAnimationFrame(r));return 1})()'); // vẫn vẽ để động tác chạy theo
       for (let i = 0; i < n; i++) {
-        nhat.push(await h.js('(async()=>{const s=[];for(let k=0;k<' + moi + ';k++){s[0]=V.tran(1);await new Promise((r)=>requestAnimationFrame(r))}return s[0]})()'));
+        nhat.push(await h.js('(async()=>{const s=[];for(let k=0;k<' + moi + ';k++){s[0]=V.tran(1);if(V.den)V.trangXoa();await new Promise((r)=>requestAnimationFrame(r))}return s[0]})()'));
         writeFileSync(join(RA, `${ten}-tran-${String(i).padStart(3, '0')}.png`), await e.chup());
         writeFileSync(join(RA, `${ten}-tran.txt`), nhat.join('\n'));
       }

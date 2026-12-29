@@ -137,5 +137,5 @@ export const XAC = {
   dau: [2.65, 1.02, -1.25], ngua: -10, quay: 22, // miệng chúi, ngoảnh sang bên C1
   ben: [0, -0.77, -0.64], // hông bên C1 úp xuống sàn, bụng ngửa lên chừng 40 độ
   vai: { C1: [0.9, 0.7, -0.95], C2: [-0.35, 0.75, -0.95], C3: [0.1, 2.1, 0.5] },
-  giap: [[-3.5, 0.4, -0.7], [3.9, 0.4, 0.7]], // chỗ hai cánh giáp nằm
+  giap: [[-3.5, 0.4, -0.7], [3.3, 0.4, 2.3]], // chỗ hai cánh giáp nằm
 };

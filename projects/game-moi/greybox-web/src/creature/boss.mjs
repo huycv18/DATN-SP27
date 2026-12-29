@@ -198,7 +198,7 @@ export function createBoss(ctx, shared) {
     if (Math.hypot(b.xac.x - c.x, dz) < 3) b.xac.x = c.x + (v.x < c.x ? -1 : 1) * Math.sqrt(9 - dz * dz);
     // Lõi lăn ra sàn về phía camera, cách xác một khoảng để thấy mà nhặt. Bí chỗ thì nằm ngay tại thân.
     const cho = [-8, 20, -55, 50, -90, 90].map((lech) => ((lech - 135) * Math.PI) / 180).map((a) => ({ x: b.xac.x + Math.cos(a) * 3.7, z: b.xac.z + Math.sin(a) * 3.7 }))
-      .find((q) => q.x > room.zone.minX + 0.6 && q.x < room.zone.maxX - 0.6 && q.z > room.zone.minZ + 0.6 && q.z < room.zone.maxZ - 0.6 && isFree(ctx.map, q.x, q.z, 0.5) && Math.hypot(q.x - c.x, q.z - c.z) > pillar() + 0.5);
+      .find((q) => q.x > room.zone.minX + 1.2 && q.x < room.zone.maxX - 1.2 && q.z > room.zone.minZ + 1.2 && q.z < room.zone.maxZ - 1.2 && isFree(ctx.map, q.x, q.z, 0.5) && Math.hypot(q.x - c.x, q.z - c.z) > pillar() + 0.5);
     addBossLoot(ctx, ctx.map, cho?.x ?? v.x, cho?.z ?? v.z);
   }
 
