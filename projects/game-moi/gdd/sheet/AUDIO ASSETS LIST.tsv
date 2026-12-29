@@ -39,7 +39,7 @@ STT	Name	Loại	Mô tả	Sự kiện phát	Phát	Nhãn	Nguồn GDD	Link	Web Ref
 38	SFX_Item_Drop	SFX	Tiếng thả nhẹ, món trôi ra khỏi Cargo	Thả một món khỏi Cargo	Một lần	MVP	nguoi-choi.md mục 7		
 39	SFX_Pin_Click	SFX	Click ghim	Ghim hoặc bỏ ghim trên World Map, hoặc ghim công thức	Một lần	MVP	map.md mục 2.12, tram-va-cang.md mục Xem từ xa, làm tại phòng		
 40	SFX_Container_Open	SFX	Tiếng chốt bật, nắp mở	Giữ đủ để mở một hòm	Một lần	MVP	vat-pham.md mục 7		
-41	SFX_Mine_Drill	SFX	Tiếng khoan quặng khi Mining Drill đánh node, mỗi hit một tiếng	Đang dùng Mining Drill lên node quặng	Lặp	MVP	vat-pham.md mục 7		
+41	SFX_Mine_Drill	SFX	Khoan đập kình kịch: cú pít tông trầm nặng rồi cú mũi khô vào đá, mô tơ chỉ làm nền. Chạy vòng, nối không nghe chỗ nối	Đang dùng Mining Drill lên node quặng	Lặp	MVP	vat-pham.md mục 7		
 42	SFX_Mine_Thermal	SFX	Tiếng cắt nhiệt xèo, băng rạn	Đang dùng Thermal Cutter lên tảng băng	Lặp	MVP	vat-pham.md mục 7		
 43	SFX_Mine_Salvage	SFX	Đĩa cưa rít, trầm xuống khi ăn vào kim loại, mối gắn bật	Đang dùng Salvage Cutter lên tấm vỏ hoặc hòm gia cố	Lặp	MVP	vat-pham.md mục 7		
 44	SFX_Mine_Break	SFX	Tiếng vỡ trầm khi node vỡ, loot bung	Node hết độ bền	Một lần	MVP	vat-pham.md mục 7		
@@ -136,3 +136,5 @@ STT	Name	Loại	Mô tả	Sự kiện phát	Phát	Nhãn	Nguồn GDD	Link	Web Ref
 135	UI_Volume_Test	UI	Một mẫu ngắn của đúng nhóm âm đang chỉnh	Thả thanh âm lượng ở Cài đặt, phát mẫu để nghe mức mới	Một lần	MVP	ux-ui.md mục 2		
 136	UI_Keybind_Set	UI	Click khô, chắc	Gán xong một phím mới ở màn Đổi phím	Một lần	MVP	ux-ui.md mục 2.9		
 137	SFX_Dash_No_Oxy	SFX	Tiếng cạch hụt ngắn, khô, khác tiếng Dash và không giống tiếng báo mua hàng	Bấm Dash khi Oxy không lớn hơn chi phí Dash	Một lần	MVP	nguoi-choi.md mục 2.1		
+138	SFX_Mine_Drill_Start	SFX	Mồi khoan: cú đầu chậm và nặng, mô tơ lên dần	Bắt đầu giữ Mining Drill lên node quặng	Một lần	MVP	vat-pham.md mục 7		
+139	SFX_Mine_Drill_Stop	SFX	Nhả khoan: đập thêm một cú yếu, mô tơ tụt	Nhả Mining Drill hoặc node hết độ bền	Một lần	MVP	vat-pham.md mục 7		
