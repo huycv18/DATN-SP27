@@ -8,7 +8,7 @@ Số là cỡ khung (`Camera.Size`), càng nhỏ càng gần. Chuỗi "5,7 / 3,6
 
 1. **Lùi ra khi cần nhìn nhiều thứ:** nguy hiểm, nơi mới, đông tàu.
 2. **Lại gần khi chỉ còn một việc quan trọng:** nói chuyện, làm việc tay, khoảnh khắc thắng.
-3. **Còn con vật đang tấn công trong 8 u thì không lại gần.** Hai ngoại lệ: đang kéo Tether như hiện nay, và lúc Scrapmaw lộ lõi.
+3. **Còn con vật đang tấn công trong 8 u thì không lại gần**, trừ lúc đang kéo Tether như hiện nay.
 4. **Không bao giờ đổi khung vì hướng ngắm hay hướng bay.** Bản 140 làm vậy và Lead bị chóng mặt.
 
 ## Đang có trong game
@@ -31,8 +31,7 @@ Cột "từ" là khung ngay trước đó. Giây tính theo trần tốc độ �
 
 | Ưu tiên | Lúc | Đổi | Máy tính: từ, tới | Giây vào / ra | Điện thoại: từ, tới | Giây vào / ra |
 |---|---|---|---|---|---|---|
-| 1 | Hạ Scrapmaw | Lại gần, giữ 1,5 giây | 6 tới 4,8 | 1,2 / 1,2 | 5,4 tới 4,6 | 1,2 / 1,5 |
-| 1 | Scrapmaw lộ lõi | Lại gần nhẹ | 6 tới 5,5 | 0,6 / 0,6 | 5,4 tới 5,0 | 0,6 / 0,6 |
+| 1 | Hạ Scrapmaw | Lại gần, giữ 1,5 giây từ lúc tới nơi | 6 tới 4,6 | 1,4 / 1,2 | 5,4 tới 4,4 | 1,5 / 1,2 |
 | 1 | Scrapmaw rời tổ sang phase 2 | Lùi ra | 6 tới 6,4 | 2,0 / theo trận | 4,6 tới 5,4 | 2,0 / theo trận |
 | 2 | Nói chuyện với Ingrid, Linh, khách đặc biệt | Lại gần, hai người vào giữa | 5,7 tới 4,8 | 0,9 / 0,9 | 4,2 tới 3,6 | 0,9 / 0,9 |
 | 2 | Lần đầu thấy một khu, Station Cinder, xác tàu lớn | Lùi ra, giữ 2 giây, mỗi nơi một lần | 5,7 tới 7,0 | 1,4 / 1,4 | 3,6 tới 4,8 | 1,8 / 1,8 |
@@ -42,25 +41,21 @@ Cột "từ" là khung ngay trước đó. Giây tính theo trần tốc độ �
 
 Khung trước đó khác cột "từ" (ví dụ đang cầm súng) thì tính lại giây theo trần, không giữ nguyên số giây.
 
-### Lộ lõi: ngoại lệ của nguyên tắc 3
+### Hạ Scrapmaw: số đo của gd-combat
 
-Được lại gần vì trong 5 giây lộ lõi không có đòn nào nhắm vào người chơi:
+- Sau khi nó chết, trong phòng không còn gì gây sát thương. 10 trận mã thật, 12 giây sau khi hạ, không lượt trúng nào.
+- Điện thoại dừng ở 4,4: thân gần trọn trong khung 99%. Ở 3,8 chỉ còn 83%.
+- Giữ phần camera lệch về thân tới hết cảnh. Mã hiện bỏ lệch ngay khi nó chết, làm thân gần trọn còn 78 tới 82%.
+- Thay đoạn tự thu khung lúc hết trận đang có, đừng chồng lên. Khung đi một chiều: 5,4, tới 4,4, giữ, rồi 3,6.
+- Lần sau không chạy P3 thì dòng này không khóa điều khiển. Oxy vẫn hao, người mới thắng chỉ còn chừng 24 tới 35.
 
-- Scrapmaw không ra đòn: `boss.mjs` xóa đòn đang có khi `exposed` còn dương. Luật 69c ghi đòn khép chỉ tới sau khi vỏ khép.
-- Lõi phòng không phóng điện, đang báo dở thì hủy (luật 69f).
+### Đã bỏ: lại gần khi lộ lõi
 
-Cách chạy:
-
-1. Chờ 0,3 giây cho nó dội ngược xong rồi mới lại gần.
-2. Còn 1,2 giây lộ lõi thì lùi ra, để khung rộng trở lại trước đòn khép.
-3. Lõi rạn thêm một nấc làm vỏ khép sớm thì lùi ra ngay. Đòn khép có thời gian báo, mà lùi hết khung chỉ mất 0,6 giây.
-4. Lúc đang gần, trọn lõi, hai càng và chót đuôi phải còn trong khung 962 x 325. Không đạt thì bỏ dòng này trên điện thoại.
-
-Chờ gd-combat xác nhận bằng sim trận.
+gd-combat đo 43 lần lộ lõi rồi bác, bản đầu của tôi sai ở chỗ này. Lúc lộ không có đòn nào, nhưng vỏ hay khép sớm: chỉ dùng Tether thì 25 tới 30% số lần dưới 1,5 giây, Plasma Rifle cấp 2 là 82%. Khung sẽ vào rồi ra liên tục, lại còn gần đúng lúc đòn khép bắt đầu báo.
 
 Bắt được con vật, vớt được người: dùng tiếp nhịp bung của Tether đang có.
 
-**Cố ý không đổi khung:** hết Oxy hay ngạt (người chơi cần thấy đường về), Dash, đổi hướng, mở bảng, giao từng món ở cảng.
+**Cố ý không đổi khung:** boss lộ lõi, hết Oxy hay ngạt (người chơi cần thấy đường về), Dash, đổi hướng, mở bảng, giao từng món ở cảng.
 
 ## Luật chung
 
@@ -124,8 +119,8 @@ Tính từ bảng hình và tranh nền, chưa xem trong game.
 
 | Điều cần biết | Kết quả |
 |---|---|
-| P3 đẩy tới 4,8 trên máy tính có vỡ nét không | Không. Xác Scrapmaw, tấm khớp phase 2 và mảnh neo có 108 px mỗi u, màn cần 113, tức phóng 1,04 lần |
-| P3 tới 4,6 trên điện thoại | Không. Xa hơn khung bay thường 3,6 nên nét hơn lúc đang chơi |
+| P3 đẩy tới 4,6 trên máy tính có vỡ nét không | Không. Xác Scrapmaw, tấm khớp phase 2 và mảnh neo có 108 px mỗi u, màn cần 118, tức phóng 1,09 lần |
+| P3 tới 4,4 trên điện thoại | Không. Xa hơn khung bay thường 3,6 nên nét hơn lúc đang chơi |
 | Cinder có hở nền khi lùi ra không | Không. 300 chỗ đứng, mỗi chỗ thử khung 7,0 máy tính và 5,4 điện thoại, đều kín hình |
 | Bến Ember khi lùi ra 7,0 | Có thể lộ mép cắt bên trái khi người đứng ở z trên 43 (ở khung 5,7 là trên 46). P4 đừng chạy khi còn cách cửa khí dưới 15 u |
 
@@ -133,11 +128,11 @@ Ba chỗ hình có thể hỏng khi lia, Dev 1 để ý lúc dựng:
 
 1. **Hình nạp trễ.** Hình được xin theo chỗ camera đang đứng. Lia tới mốc xa thì phải xin hình ở điểm đến trước ít nhất 1 giây, nạp chưa đủ thì hoãn cảnh.
 2. **Vách và nóc trong Cinder** ẩn theo chỗ người đứng, không theo camera. Lia sang phòng khác thì vách phòng đó hiện lại và che cảnh. Ẩn theo điểm camera nhìn trong lúc chạy cảnh.
-3. **Scrapmaw phase 1 bản 2D** chỉ có 70 px mỗi u, đẩy tới 4,8 sẽ mờ rõ (phóng 1,6 lần). P1 chờ bản 3D là đúng.
+3. **Scrapmaw phase 1 bản 2D** chỉ có 70 px mỗi u, đẩy tới 4,6 sẽ mờ rõ (phóng 1,7 lần). P1 chờ bản 3D là đúng.
 
 ## Làm trước
 
-Theo đề GD-184: bản 149 làm nói chuyện, lộ lõi, P3 và P4. P1, P2 đi cùng boss 3D. P5 đi cùng NPC 3D. P6 tới P9 chờ Lead xem đợt đầu. Hai dòng Driftlife báo động và khoan cắt xảy ra liên tục nên dễ gây chóng mặt, làm đợt hai sau khi Lead chơi đợt đầu. Dòng về gần trạm để cuối.
+Theo đề GD-184: bản 149 làm nói chuyện, hạ Scrapmaw, P3 và P4. P1, P2 đi cùng boss 3D. P5 đi cùng NPC 3D. P6 tới P9 chờ Lead xem đợt đầu. Hai dòng Driftlife báo động và khoan cắt xảy ra liên tục nên dễ gây chóng mặt, làm đợt hai sau khi Lead chơi đợt đầu. Dòng về gần trạm để cuối.
 
 ## Đạt khi
 
