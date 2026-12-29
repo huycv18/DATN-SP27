@@ -129,7 +129,7 @@ Ví dụ: buổi tối bạn muốn bán, bạn bấm Giờ giao thương ở UI
 | UI-01 | Ở: màn mở đầu. Làm: chơi tiếp, thế giới mới, xem cách chơi, cài đặt, tham gia bạn (khi có co-op). Về: thoát game. | Chơi tiếp thế giới gần nhất |
 | UI-02 | Ở: tạo thế giới mới. Làm: chọn một trong Việt, Niamh, Jonas, Mei, khi co-op chạy thì thêm đặt tên và số người (MVP 1 hoặc 2, ô 3 và 4 khóa). Về: Esc về menu chính, chưa tạo gì. | Bắt đầu |
 | UI-04 | Ở: tìm thế giới của bạn. Làm: chọn bạn hoặc nhập mã. Về: Esc về menu chính. | Vào |
-| UI-05 | Ở: cảnh tỉnh dậy hoặc cảnh người mới đến. Làm: xem, bấm một lần là bỏ qua cả cảnh. Về: tự sang trạm. | Bỏ qua |
+| UI-05 | Ở: cảnh tỉnh dậy hoặc cảnh người mới đến. Làm: xem, bấm một lần là bỏ qua cả cảnh (điện thoại: chạm là sang câu, bỏ cảnh bằng nút Bỏ qua, GD-185). Về: tự sang trạm. | Bỏ qua |
 | UI-10 | Ở: Station Ember, cụm module một tầng quanh trung tâm kết nối. Làm: đi tới phòng theo mục tiêu, xem Kho, công thức, bản đồ và Sổ tay từ xa (LOCKED D-ST-08). Về: cửa khí để ra ngoài. | Đi tới mục tiêu hiện tại |
 | UI-11 | Ở: Cửa khí trước chuyến. Làm: chọn 3 món cho Toolbelt, xem Oxy, kg túi và World Map, bấm Sẵn sàng thì bảng thu gọn lên HUD (D-UX-01). Host có nút Mời ra cạnh tên người chưa Ready (LOCKED D-GDD-06). Về: Esc đóng bảng khi chưa Ready, đã Ready thì bấm Bỏ sẵn sàng hoặc rời khu. | Ready |
 | UI-12 | Ở: Kho chung không giới hạn. Làm: xem số lượng, kg, sao của mẫu sống, lọc và tìm. Về: Esc. | Tìm một món |
@@ -352,7 +352,7 @@ Cỡ và vị trí không phụ thuộc món (hình và tên món sẽ đổi �
 
 - Sao chỉ có ở hàng làm từ Driftlife: vẽ 1 đến 3 sao đặc màu hổ phách, không vẽ sao rỗng, không viết số "3★". Hàng vật liệu không có sao. Mẫu chết giữ dấu "✕ Chết".
 - Sao luôn vẽ trên cùng, ô bên cạnh không che được.
-- Menu còn lại: tối đa 4 dòng (G7), mỗi dòng có hình, tên món và số còn (mục 2.13). Hết suất thì hình mờ, chữ "Hết suất" thay số, điện thoại thay cả tên và số.
+- Menu còn lại: tối đa 4 dòng (G7), mỗi dòng có hình, tên món và số còn (mục 2.13). Hết suất thì hình mờ, chữ "Hết suất" thay số, giữ tên món ở cả hai cỡ (máy tính đặt chữ dưới tên).
 - Thanh kiên nhẫn trên thẻ giữ luật HCH-06 (đổi hình ở 50% và 25%), ảnh chỉ phác.
 - Tàu vội: máy tính giữ dòng "Dock {n}: Tàu vội" trên thẻ đơn. Điện thoại không thêm chữ, đặt dấu đồng hồ bấm giờ 16 px ở góc phải trên của thẻ.
 - Ảnh trước và sau: `ux/wireframe-png/kien-hang/`, dựng bằng `ux/ve-kien-hang.py`.
@@ -378,7 +378,7 @@ Chỉ màn chạm thấp (`html.cham .ui-goc.dt-may`), máy tính giữ nguyên.
 | Dấu sang câu | Tam giác cam 14 x 9, góc dưới phải vùng chữ, thay nút "Tiếp" và "Xong". Nháy mờ 100% và 35%, chu kỳ 1 giây. "Giảm chuyển động" thì đứng yên |
 | Chống chạm đúp | Câu mới hiện thì 0,4 giây đầu không nhận chạm, hết 0,4 giây mới hiện dấu |
 | Sang câu | Chạm bất kỳ đâu trừ Bỏ qua. Câu cuối chạm là đóng |
-| Bỏ qua | Góc trên phải, 88 x 44, cách mép trên 8 (hoặc lề an toàn), chữ 14, không ghi Esc |
+| Bỏ qua | Góc trên phải, 88 x 48, cách mép trên 8 (hoặc lề an toàn), chữ 14, không ghi Esc. Kiểu nút giấy của điện thoại |
 | Khoảng im trong cảnh (GD-175) | Ẩn khung lời và biển tên, không nhận chạm, như đang chạy |
 | Không có chân dung (Trạm Ember) | Bỏ chân dung, chừa 20 hai bên |
 | Cảnh tỉnh dậy (UI-05) | Giữ tranh và dải phụ đề, cao tối đa 40% màn. Phụ đề cỡ 17, tối đa hai dòng, cùng dấu sang câu và chống chạm đúp. "Bỏ qua" lên góc trên phải, "Tắt gợi ý" đứng bên trái nó. Trên điện thoại chạm là sang câu, không bỏ cả cảnh |
