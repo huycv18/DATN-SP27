@@ -4,7 +4,7 @@ Project: game-moi (The Novent) | Vai giữ: gd-world | Trạng thái: hiện hà
 
 ## Tóm tắt
 
-Bãi vỡ của tàu mẹ, tên là The Wake, là nơi mọi Expedition diễn ra. Người chơi rời Station Ember, qua Recovery Corridor rồi đi sâu dần vào các dải nối tiếp. Khung định hướng luôn đứng yên: trạm, hành lang về, Ember Mooring, Station Cinder. Địa hình, tài nguyên, Driftlife và hazard quanh khung đó đổi mỗi chuyến. Người chơi quen đường nhưng không thuộc lòng nội dung. Truyện, người sống sót và boss nằm trong map nhánh dựng tay.
+Bãi vỡ của tàu mẹ, tên là The Wake, là nơi mọi Expedition diễn ra. Người chơi rời Station Ember, qua Recovery Corridor rồi đi sâu dần vào các dải nối tiếp. Khung định hướng luôn đứng yên: trạm, hành lang về, Ember Mooring, Station Cinder. Địa hình, tài nguyên, Driftlife và hazard quanh khung đó đổi mỗi ngày. Người chơi quen đường nhưng không thuộc lòng nội dung. Truyện, người sống sót và boss nằm trong map nhánh dựng tay.
 
 MVP có một dải là Vành đai ngoài, chia ba khu Gần, Giữa, Xa, và một map nhánh là Station Cinder.
 
@@ -14,6 +14,7 @@ MVP có một dải là Vành đai ngoài, chia ba khu Gần, Giữa, Xa, và m�
 |---|---|---|
 | Cấu trúc | Station Ember, Recovery Corridor, Ember Anchorage, Shepherd Belt, Glass Nebula, nối tiếp theo độ xa | LOCKED D-EXP-45 |
 | Khung cố định, nội dung đổi | Anchored Procedural Map, ghép chunk | LOCKED D-EXP-48 |
+| Nhịp đổi map | Mỗi ngày một map, mọi chuyến trong ngày dùng chung. Đồ đã lấy thì hết tới sáng hôm sau (mục 2.9.1) | LOCKED nhịp theo ngày (Lead 2026-12-29), chi tiết PROPOSED |
 | Chunk | Đơn vị kỹ thuật, không lộ thành phòng nối cửa | LOCKED D-EXP-47 |
 | Khu trong Vành đai ngoài | Gần, Giữa, Xa, mỗi khu một phân bố | LOCKED D-C1-06 |
 | Vị trí Cinder | Cố định trong khu Giữa | PROPOSED I-C1-01 |
@@ -78,7 +79,7 @@ SP-P, SP-O, SP-E là mã mới, đặt để khớp `MarkerType` của CFG-03 (P
 
 ## 1. Mục đích và cảm giác
 
-Người chơi phải thấy hai điều cùng lúc: "tôi biết nhà ở đâu" và "tôi không biết phía trước có gì". Khung cố định lo điều thứ nhất, nội dung đổi mỗi chuyến lo điều thứ hai.
+Người chơi phải thấy hai điều cùng lúc: "tôi biết nhà ở đâu" và "tôi không biết phía trước có gì". Khung cố định lo điều thứ nhất, nội dung đổi mỗi ngày lo điều thứ hai.
 
 Bốn câu hỏi người chơi tự hỏi trong một chuyến:
 1. Đi sâu tới đâu. Khu Gần dễ về nhưng ít thứ giá trị. Khu Xa ngược lại.
@@ -119,7 +120,7 @@ flowchart LR
 | Giữa | Đông đúc, nhiều lối vòng quanh xác tàu | Khoáng, cáp, băng, các loài trộn nhau, lối vào Cinder | REFERENCE, như trên |
 | Xa | Thứ quý nằm cạnh thứ nguy hiểm, đường về dài | Tài nguyên và POI giá trị, Sting Krill, Arc Eel | REFERENCE, như trên |
 
-5. Thứ luôn đứng yên (Permanent Landmark): Station Ember, Recovery Corridor, Ember Mooring, lối vào Station Cinder. Thứ đổi mỗi chuyến: địa hình quanh các mốc đó, tài nguyên, Driftlife, hazard, POI, Beacon (LOCKED D-EXP-48). Viền map, xác tàu lớn ở bờ và năm cụm mốc lớn cũng đứng yên, danh sách ở mục 2.14 (PROPOSED).
+5. Thứ luôn đứng yên (Permanent Landmark): Station Ember, Recovery Corridor, Ember Mooring, lối vào Station Cinder. Thứ đổi mỗi ngày: địa hình quanh các mốc đó, tài nguyên, Driftlife, hazard, POI, Beacon (LOCKED D-EXP-48, nhịp đổi theo ngày do Lead chốt 2026-12-29, mục 2.9.1). Viền map, xác tàu lớn ở bờ và năm cụm mốc lớn cũng đứng yên, danh sách ở mục 2.14 (PROPOSED).
 6. Chunk là khối dựng tay để ghép map. Người chơi không được nhận ra chunk. Ở chỗ hai chunk giáp nhau không đặt cửa, gờ, tường hay đường kẻ. Phía bị chặn là một mảng xác, cụm thiên thạch hay đám mảnh vỡ tự nhiên, nằm vắt qua ranh hai chunk (LOCKED D-EXP-47, cách che mối nối là PROPOSED).
 7. Rìa map có hai kiểu, bờ đặc và viền mở, theo mục 2.14 (PROPOSED). Cả hai không làm mất Oxy.
 
@@ -161,8 +162,8 @@ Số từng hazard ở mục 3.5. Tất cả chờ greybox (TBD-09).
 1. Mỗi chunk đặt sẵn các marker. Marker ghi loại nội dung, tag môi trường và khoảng cách tối thiểu. Khi sinh map, máy chọn marker nào được dùng và đặt gì vào đó (LOCKED D-EXP-50).
 2. Ngẫu nhiên có kiểm soát: mỗi nhóm nội dung có ngân sách riêng cho từng khu, và máy kiểm không để vùng trống quá lớn hay dồn hết vào một góc (LOCKED D-EXP-50, I-CFG-03). Ngân sách và độ phủ là TBD-08.
 3. Bảy nhóm có ngân sách tách nhau: tài nguyên, Driftlife, hazard, POI, Beacon, Oxygen Cache, trang bị. Không nhóm nào lấy phần của nhóm khác.
-4. Tài nguyên và Driftlife sinh một lần khi chuyến bắt đầu. Đã lấy, đã bắt, đã chết thì trống tới hết chuyến. Chuyến sau sinh lại đầy đủ, map không cạn dần qua các ngày (REFERENCE K8, `RespawnWithinExpedition` = false).
-5. Vật liệu bắt buộc để sửa Khoang neo và Xưởng phải lấy được bằng tay, Mining Drill hoặc container (LOCKED D-C1-16). Vì vậy khu Gần và Giữa luôn được bảo đảm ít nhất 2 SLV-102 và 2 SLV-104 trong mỗi chuyến, tính chung hai khu (PROPOSED, `MinCount`). Ba cụm mốc ở Gần và Giữa đã có sẵn 3 SLV-102 và 7 SLV-104, nên mức này luôn đạt khi đủ cụm. Bộ sinh thấy thiếu thì đổi node khác cùng khu, không thêm node. Không còn node nào đổi được thì dời một node dư sang chunk còn trống trong hai khu, tổng số node giữ nguyên. Số đo ở mục 8.
+4. Tài nguyên sinh một lần cho cả ngày, Driftlife sinh một lần cho ban ngày và một lần cho ban đêm. Đã lấy, đã bắt, đã chết thì trống tới sáng hôm sau. Ngày mới sinh lại đầy đủ, map không cạn dần qua các ngày (sửa REFERENCE K8, `RespawnWithinExpedition` = false giữ nguyên). Luật đủ ở mục 2.9.1.
+5. Vật liệu bắt buộc để sửa Khoang neo và Xưởng phải lấy được bằng tay, Mining Drill hoặc container (LOCKED D-C1-16). Vì vậy khu Gần và Giữa luôn được bảo đảm ít nhất 8 SLV-102 và 10 SLV-104 cho cả ngày, tính chung hai khu (PROPOSED, `MinCount`). Mức này đủ cho bất kỳ một khoang bắt buộc nào sửa trọn trong ngày. Đo 200 seed, map tự có ít nhất 17 SLV-102 và 11 SLV-104, nên bộ sinh gần như không phải bù. Bộ sinh thấy thiếu thì đổi node khác cùng khu, không thêm node. Không còn node nào đổi được thì dời một node dư sang chunk còn trống trong hai khu, tổng số node giữ nguyên. Số đo ở mục 8.
 6. Loài có chỗ bám riêng chỉ sinh ở marker có đúng tag đó, ví dụ Arc Eel cần xác có điện hoặc cạnh Cáp chập. Tag do gd-combat cấp (REFERENCE). Máy chọn loài theo tỷ lệ của khu trước, rồi mới tìm marker có tag hợp. Làm ngược lại thì Arc Eel chiếm 24% ở khu Giữa thay vì 8%, vì marker xác có điện chỉ nhận một loài (PROPOSED).
 7. Thứ quý đi cùng rủi ro: chunk Reward Area luôn có ít nhất một hazard hoặc một loài tấn công ở gần (REFERENCE). Khi chọn chunk để bật hazard, máy chỉ bốc trong các chunk có marker SP-H dùng được, tức còn chỗ đặt cách Beacon ít nhất 8 u, tính tới mép vùng gây hại hoặc vùng đẩy. Với Mảnh trôi là mép của cả đường trôi. Chunk Reward Area được chọn trước. Hazard của cụm mốc luôn bật và không tính vào tỷ lệ chunk có hazard (PROPOSED).
 8. Mảnh vỡ trôi SLV-101, thứ nhặt bằng tay, chiếm tối đa 25% marker tài nguyên của một chunk để người chơi còn lý do dùng dụng cụ (REFERENCE). Ember Mooring là ngoại lệ: luôn có 6 SLV-101 và 1 nhóm Driftmoth cho người mới có việc làm ngay. Node khai thác đứng thành cụm 2 đến 3 node trong 4 u (REFERENCE).
@@ -172,14 +173,14 @@ Số từng hazard ở mục 3.5. Tất cả chờ greybox (TBD-09).
 12. Quanh trạm: một nhóm Driftmoth luôn ở 12 đến 16 u trước cửa khí, để vừa bay ra là thấy. Loài tấn công cách cửa khí ít nhất 40 u (PROPOSED, `EmberCreatureDistance`, `AttackerMinDistanceFromEmber`).
 13. Càng gần trạm càng ít Driftlife (Lead 2026-12-29, GD-177, số PROPOSED ở `SpawnRules`). Trong 40 u quanh cửa khí chỉ có tối đa hai nhóm Driftmoth, mỗi nhóm không quá 6 con, không loài nào khác. Từ 40 u trở ra tới hết khu Gần, số nhóm tăng dần theo đường thẳng: ở 40 u gần như không có, ở 95 u còn một nửa, tới 150 u thì đủ như cũ. Đặt đủ Driftlife rồi mới bớt, nên khu Giữa, khu Xa, quặng và hòm không đổi. Ban đêm cùng cách. Nhóm Driftmoth trước cửa khí ở ý 12 luôn giữ, để có con mà học bắt.
 
-Khác biệt giữa các chuyến phải đến từ loại nội dung và vị trí. Không tăng mật độ chỉ để kéo dài chuyến: Oxy và Cargo thay nhau làm giới hạn tùy hoạt động (LOCKED D-EXP-67).
+Khác biệt giữa các ngày phải đến từ loại nội dung và vị trí. Không tăng mật độ chỉ để kéo dài chuyến: Oxy và Cargo thay nhau làm giới hạn tùy hoạt động (LOCKED D-EXP-67).
 
 #### 2.4.1 Chuyến đầu
 
 Một chuyến ngắn, có dẫn, nhặt đồ trên đường là đủ sửa Khoang neo (GD-166). Bảng chỗ đặt ở `config/chuong-1/FirstTripNode.csv`. Kiểm bằng `tools/kiem-chuyen-dau.mjs`. Cả mục này PROPOSED.
 
-1. **Khi nào áp.** Mọi chuyến bay khi Khoang neo còn hỏng đều dùng cùng một map, seed `SEED_DAU` (đang là 47), với cùng bộ đồ bảo đảm. Chuyến đầu thua hoặc về thiếu đồ thì chuyến sau vẫn đủ. Khoang neo sửa xong thì từ chuyến kế tiếp map sinh như mục 2.9.
-2. **Đường đi.** Một vòng 73 u quanh cửa khí, xa nhất 31 u: ra khỏi cửa khí, qua hai vòng sáng ở (12, 36) và (19, 36), gom phế liệu ở bến, vòng xuống phía nam qua node khoan và hai hòm, rồi vào Recovery Corridor ở (-3, 5,5). Từ chỗ thứ tư trở đi, hai chỗ liền nhau cách không quá 8 u, nên đứng chỗ này thấy chỗ kế tiếp.
+1. **Khi nào áp.** Mọi chuyến bay khi Khoang neo còn hỏng đều dùng cùng một map, seed `SEED_DAU` (đang là 47), với cùng bộ đồ bảo đảm. Chuyến đầu thua hoặc về thiếu đồ thì chuyến sau vẫn đủ. Khoang neo sửa xong thì từ chuyến kế tiếp dùng map của ngày (mục 2.9.1). Map chuyến đầu không cạn: chuyến nào cũng đủ đồ như mới.
+2. **Đường đi.** Một vòng 73 u quanh cửa khí, xa nhất 31 u: ra khỏi cửa khí, qua hai vòng sáng dẫn đường ở (12, 36) và (19, 36), chỉ cần bay qua, không phải dừng trong vòng (phanh đã bỏ, GD-172), gom phế liệu ở bến, vòng xuống phía nam qua node khoan và hai hòm, rồi vào Recovery Corridor ở (-3, 5,5). Từ chỗ thứ tư trở đi, hai chỗ liền nhau cách không quá 8 u, nên đứng chỗ này thấy chỗ kế tiếp.
 3. **Đồ rơi cố định**, không bốc thăm theo bảng rơi:
 
 | Thứ tự | Vật | x, y (u) | Rơi ra |
@@ -212,7 +213,7 @@ Chỉ có hai nơi thoát được (LOCKED D-EXP-08, D-EXP-45). Mỗi người t
 2. Trong hành lang người chơi thấy lệnh Return to Station. Xác nhận xong có một cảnh chuyển ngắn: Recovery Shuttle do trạm điều khiển tới đón (PROPOSED, gói Expedition mục 7). Bay ngang qua hành lang mà không xác nhận thì không bị kéo về.
 3. Mọi chunk ở cột sát hành lang đều mở phía hành lang. Không chunk nào biến hành lang thành một cửa duy nhất (PROPOSED).
 4. Hành lang không có hazard, Driftlife hay tài nguyên, để không ai khai thác tại chỗ thoát (PROPOSED).
-5. Recall Beacon là lối về từ vùng xa. Mỗi chuyến ở Vành đai ngoài có 3 Beacon: một ở nửa xa khu Giữa, hai ở khu Xa. Vị trí đổi mỗi chuyến (PROPOSED).
+5. Recall Beacon là lối về từ vùng xa. Mỗi chuyến ở Vành đai ngoài có 3 Beacon: một ở nửa xa khu Giữa, hai ở khu Xa. Vị trí giữ cả ngày, sang ngày mới thì đổi (PROPOSED).
 6. Beacon chưa thấy thì không hiện trên bản đồ. Tới gần thì cả nhóm cùng biết vị trí (LOCKED D-EXP-49, bán kính là REFERENCE).
 7. Trong map nhánh, Beacon đứng cố định. Phòng boss luôn có một Beacon ở phía lối vào, ngoài phòng, để rút giữa trận (REFERENCE).
 
@@ -230,7 +231,7 @@ Ví dụ: "Tôi còn 60 Oxy, Cargo gần đầy. Hành lang ở xa, nhưng lúc 
 
 1. Map nhánh dựng tay, bố cục không đổi. Người sống sót, manh mối, vật nhiệm vụ và boss chỉ nằm ở đây (LOCKED D-C1-05, K7).
 2. Vào bằng lối cố định trên The Wake, có màn chuyển cảnh ngắn. Truyện quyết định lúc nào cửa mở. Trước đó người chơi vẫn thấy xác nhưng cửa đóng.
-3. Map nhánh nhớ tiến trình giữa các chuyến: cửa đã mở, boss đã hạ, vật đã lấy, buồng đã cứu. Tài nguyên và Driftlife thường trong nhánh sinh lại mỗi chuyến (REFERENCE K7).
+3. Map nhánh nhớ tiến trình giữa các chuyến: cửa đã mở, boss đã hạ, vật đã lấy, buồng đã cứu. Tài nguyên và Driftlife thường trong nhánh sinh lại mỗi ngày (sửa REFERENCE K7, mục 2.9.1).
 4. Tiến trình tính theo khu đã mở. Game không đếm số lần ghé và không bắt ghé đủ số lần (LOCKED D-C1-05).
 5. Khóa mở bằng một trong ba thứ: dụng cụ truyện, mốc truyện, hoặc hạ boss. Một người mở là mở cho cả nhóm và mở luôn từ đó về sau.
 6. Người sống sót đang ngủ nằm trong buồng ngủ đông. Người chơi kéo buồng về lối thoát. Một mình kéo được, nhiều người thì nhanh hơn (LOCKED D-EXP-62). Luật kéo và vị trí buồng khi chuyến hỏng ở [nguoi-choi.md](nguoi-choi.md) mục 2.5.
@@ -255,11 +256,11 @@ Ví dụ: "Tôi còn 60 Oxy, Cargo gần đầy. Hành lang ở xa, nhưng lúc 
 
 ### 2.9 Quy trình sinh map
 
-Host sinh map một lần khi cả nhóm xuất phát. Máy khách dựng lại đúng map đó từ seed (PROPOSED I-CFG-03).
+Mỗi ngày một map. Host dựng map của ngày khi cả nhóm xuất phát, rồi bỏ đi những thứ đã lấy ở chuyến trước trong ngày. Máy khách dựng lại đúng map đó từ seed và danh sách đã lấy (PROPOSED I-CFG-03).
 
 ```mermaid
 flowchart TD
-  A["Cả nhóm Ready"] --> B["Tạo seed từ thế giới, ngày, thứ tự chuyến"]
+  A["Cả nhóm Ready"] --> B["Tạo seed từ thế giới và ngày"]
   B --> C["Đọc dải đã mở, pha ngày hay đêm, số người lúc xuất phát"]
   C --> D["Đặt phần đứng yên: viền, bờ, mốc cố định, 5 cụm mốc lớn"]
   D --> D2["Chọn 7 ngách mở, bịt miệng 3 ngách còn lại"]
@@ -269,13 +270,13 @@ flowchart TD
   F -->|"không"| R{"Còn lượt thử"}
   F -->|"có"| G["Đặt Beacon, hazard, Oxygen Cache, tài nguyên, Driftlife, mốc nhìn"]
   G --> H["Bỏ hazard chặn mất lối"]
-  H --> K["Khóa map cho cả chuyến"]
+  H --> K["Khóa map cho cả ngày, bỏ thứ đã lấy"]
   R -->|"còn"| D2
   R -->|"hết"| L["Dùng map dự phòng, ghi log seed"]
   L --> K
 ```
 
-1. Seed lấy từ thế giới, số ngày và thứ tự chuyến trong ngày (PROTOTYPE, `SeedStrategy` = WorldDayTrip). Cùng seed luôn ra cùng map. Mỗi lần thử lại dùng một seed con lấy từ seed gốc.
+1. Seed lấy từ thế giới và số ngày, không tính thứ tự chuyến (PROPOSED, `SeedStrategy` = WorldDay). Cùng seed luôn ra cùng map. Pha ngày hay đêm chỉ được đổi Driftlife, mọi thứ khác phải giống hệt. Mỗi lần thử lại dùng một seed con lấy từ seed gốc.
 2. Anchor đặt trước và không bao giờ dời (LOCKED D-EXP-48). Viền, bờ và năm cụm mốc lớn cũng đứng yên (PROPOSED, mục 2.14).
 3. Mỗi ô ghép bốc một chunk theo trọng số của khu (mục 3.3). Hai ô kề nhau không cùng chunk gốc và không cùng là chunk rủi ro cao. Chunk đặt nghiêng 8 đến 24 độ sang trái hoặc phải để thân tàu không xếp song song. Không xét khớp cổng nữa: chunk đã nghiêng thì cổng không còn thẳng nhau, nên máy kiểm bằng cách bay thử trên lưới (ý 5) (PROPOSED).
 4. Vật cản nào của chunk chạm chỗ phải để trống, đè lên mốc cố định, hoặc để khe dưới 3 u với vật khác thì bỏ riêng vật đó, giữ phần còn lại. Hai vật chạm hẳn vào nhau thì được, vì không tạo khe hẹp. Chỗ phải để trống ở mục 3.1 (PROPOSED).
@@ -284,9 +285,34 @@ flowchart TD
 7. Marker được chọn theo ngân sách từng nhóm. Chỉ dùng marker nằm trong viền, không bị khối che và bay tới được. Ô dựng tay ở mép và hẻm dùng các điểm trống đặt sẵn, tính như chunk Mở. Số lượng bằng mức gốc nhân hệ số pha, khu và co-op. Phần lẻ làm tròn ngẫu nhiên theo seed, rồi giữ trong khoảng tối thiểu và tối đa.
 8. Hazard luôn phải có lối né (LOCKED D-EXP-53, V-011). Hazard nào bật lên mà chặn mất lối tới ngách đang mở hay Beacon thì bị bỏ, không phải ghép lại cả map (PROPOSED).
 9. Quá số lần thử thì dùng map dự phòng, là map ví dụ dựng sẵn của cùng hình này. Người chơi không thấy lỗi, chỉ gặp một map quen hơn.
-10. Trong chuyến, map không đổi. Hết chuyến, map đó bỏ đi.
+10. Trong ngày, map không đổi. Ngủ sang ngày mới, map đó bỏ đi.
 
-Ví dụ: ngày 6, chuyến thứ hai. Lần ghép đầu có một cụm đá bịt lối vào ngách Mắt Đá đang mở nên bị loại. Lần hai đạt. Người chơi chỉ thấy một màn chuyển cảnh.
+Ví dụ: sáng ngày 6. Lần ghép đầu có một cụm đá bịt lối vào ngách Mắt Đá đang mở nên bị loại. Lần hai đạt. Chiều và đêm ngày 6 dùng lại đúng map đó.
+
+#### 2.9.1 Một ngày một map
+
+Lead 2026-12-29: "Map sẽ làm mới sau 1 ngày chứ không phải là phiên" (GD-176). Nhịp theo ngày là LOCKED, các chi tiết dưới đây PROPOSED.
+
+| Thứ | Sáng sang chiều | Ngày sang đêm | Ngủ sang ngày mới |
+|---|---|---|---|
+| Địa hình, xác tàu, ngách, hazard, mốc nhìn, Recall Beacon | Giữ | Giữ | Đổi |
+| Quặng, hòm, phế liệu, Oxygen Cache | Đã lấy thì hết | Đã lấy thì hết | Sinh lại đủ |
+| Driftlife | Đã bắt, đã hạ thì hết | Đổi sang đàn đêm theo mục 3.9 | Sinh lại đủ |
+| Dấu trên bản đồ: hòm, quặng, Beacon, ngách | Giữ, lấy rồi thì tắt dấu | Giữ | Xóa |
+| Station Cinder: đồ và Driftlife thường | Như hai hàng trên | Như trên | Sinh lại đủ |
+| Station Cinder: cửa, boss, buồng, vật truyện | Nhớ mãi | Nhớ mãi | Nhớ mãi |
+
+1. **Chỉ tính là đã lấy khi về được trạm.** Thua chuyến, bỏ chuyến, thoát game hay tải lại trang giữa chuyến thì map về như lúc xuất phát, vì đồ của chuyến đó cũng mất. Pha đã dùng vẫn tính là đã dùng. Vùng đã mở sương vẫn giữ.
+2. **Thế nào là đã lấy.** Node đã vỡ, hòm đã mở, món rời đã nhặt, Oxygen Cache đã dùng. Node khoan dở thì độ bền đầy lại ở chuyến sau.
+3. **Đồ rơi chưa nhặt.** Node vỡ hay hòm mở mà còn đồ nằm lại, vì Cargo đầy chẳng hạn, thì chuyến sau trong ngày phần đó vẫn nằm đúng chỗ. Món người chơi tự thả ra thì mất khi hết chuyến, như D-EXP-41.
+4. **Đàn bị bắt một phần.** Đàn 8 con đã bắt 3 thì buổi chiều còn 5 con, đứng ở chỗ sinh ban đầu.
+5. **Đồ trong hòm cố định theo seed.** Mở buổi sáng hay buổi chiều đều ra như nhau, thua rồi mở lại cũng vậy.
+6. **Co-op.** Cả nhóm dùng chung một danh sách đã lấy. Ít nhất một người về được trạm thì mọi thứ nhóm đã lấy trong chuyến tính là đã lấy. Cả nhóm thua thì map về như lúc xuất phát.
+7. **Khoang neo còn hỏng** thì không áp mục này: mọi chuyến dùng map chuyến đầu, luôn đủ đồ (mục 2.4.1).
+8. **Báo cho người chơi.** Sáng ra có một dòng ngắn: "Bãi vỡ đã trôi khác đi qua đêm."
+9. **Không kẹt.** Đo 200 seed: khu Gần và Giữa của một ngày luôn đủ vật liệu cho Xưởng, cho Khoang liên lạc, hoặc cho Cảng, tính từng khoang. Bán lỡ hay tiêu lỡ thì ngày sau có lại.
+
+Ví dụ: sáng ngày 3 người chơi mở hai hòm ở Tháp Đôi và khoan bốn node, rồi về. Chiều quay lại, hai hòm và bốn node đó đã trống nên phải bay xa hơn. Chuyến chiều thua giữa đường sau khi mở thêm một hòm ở Bãi Tàu Vỡ. Đêm đó hòm này lại còn nguyên, còn hai hòm buổi sáng thì vẫn trống.
 
 ### 2.10 Map nhánh từng nơi
 
@@ -410,7 +436,7 @@ Hướng đã chọn là Discovery Navigation (LOCKED D-EXP-49). Bản đồ gi�
 
 Thứ gì hiện lúc nào:
 
-| Thứ | Hiện trên bản đồ khi | Giữ sang chuyến sau | Nhãn |
+| Thứ | Hiện trên bản đồ khi | Giữ tới khi nào | Nhãn |
 |---|---|---|---|
 | Recovery Corridor | Luôn hiện | Có | LOCKED |
 | Ranh giới và tên dải, khu đã mở | Luôn hiện | Có | LOCKED |
@@ -418,11 +444,11 @@ Thứ gì hiện lúc nào:
 | Ember Mooring | Từ đầu | Có | LOCKED |
 | Lối vào Station Cinder | Khi truyện nhắc tới hoặc khi đã nhìn thấy | Có | LOCKED, điều kiện nhắc tới là PROPOSED |
 | Vùng đã mở sương | Khi bay tới | Có, giữ mãi trong ván, sáng như lúc vừa mở | LOCKED, Lead 2026-12-29 (GD-170) |
-| Địa hình, xác tàu, lối vòng | Ở mọi ô đã mở, theo map của chuyến đang bay | Ô mở thì giữ, hình đổi theo map mới | PROPOSED, GD-170 |
-| Recall Beacon | Khi vào bán kính phát hiện | Không, Beacon đổi vị trí | LOCKED |
-| POI đặc biệt | Khi đã phát hiện | Không | LOCKED |
-| Ngách đang mở | Khi đã tới cách miệng ngách 8 u. Có dấu nhỏ trên Minimap | Không, ngách nào mở đổi mỗi chuyến | PROPOSED |
-| Ngách đang đóng | Như trên, kèm dấu ✕. Chỉ trên World Map | Không | PROPOSED |
+| Địa hình, xác tàu, lối vòng | Ở mọi ô đã mở, theo map của ngày | Ô mở thì giữ mãi, hình đổi khi sang ngày mới | PROPOSED, GD-170, GD-176 |
+| Recall Beacon | Khi vào bán kính phát hiện | Hết ngày, vì ngày mới Beacon đổi vị trí | LOCKED điều kiện hiện, hết ngày là GD-176 |
+| POI đặc biệt | Khi đã phát hiện | Hết ngày | LOCKED điều kiện hiện, hết ngày là GD-176 |
+| Ngách đang mở | Khi đã tới cách miệng ngách 8 u. Có dấu nhỏ trên Minimap | Hết ngày, ngách nào mở đổi mỗi ngày | PROPOSED |
+| Ngách đang đóng | Như trên, kèm dấu ✕. Chỉ trên World Map | Hết ngày | PROPOSED |
 | Hẻm | Khi đã đi qua, tức tới cách chỗ hẹp nhất 6 u. Chỉ trên World Map | Có | PROPOSED |
 | Cụm mốc lớn và The Keel | Khi đã tới cách thân khối 8 u. Chỉ trên World Map | Có | PROPOSED |
 | Trong map nhánh: khu đã vào, cửa, Beacon cố định | Khi đã vào | Có | PROPOSED |
@@ -443,7 +469,7 @@ Thứ không bao giờ hiện, vì chính người chơi phải tự tìm và t�
 
 Hỗ trợ thêm, chưa chốt (PROPOSED):
 - Không có la bàn hay mũi tên mép màn chỉ về Ember và Beacon, chỉ dùng minimap (Lead 2026-12-23). Playtest thấy người chơi hay lạc thì xét lại.
-- Pin tay: người chơi tự đặt trên World Map để nhớ một chỗ. Pin mất khi hết chuyến. Số pin tối đa là TBD-10.
+- Pin tay: người chơi tự đặt trên World Map để nhớ một chỗ. Pin mất khi hết ngày. Số pin tối đa là TBD-10.
 - Chỉ báo ở mép màn hình cho đồng đội.
 
 Co-op: mọi khám phá là của chung (LOCKED D-EXP-49). Một người mở sương hay thấy Beacon thì cả nhóm thấy ngay. Người đã thoát hoặc đang xem đồng đội vẫn thấy bản đồ chung. Người vào phiên sau thấy các mốc cố định mà thế giới đã biết.
@@ -469,9 +495,9 @@ Lead chọn phương án "ba vũng nối bằng hẻm" ngày 2026-12-24 (LOCKED 
 
 Người chơi đi từ chỗ rộng qua chỗ hẹp rồi ra chỗ rộng hơn. Vũng Neo thoáng, cổng Tháp Đôi hẹp, Vịnh Cinder thoáng, Hẻm Sống Tàu chỉ rộng 10 u, Bãi Xẻ mở ra, Cổ Gãy hẹp lại, rồi tới Vực Trống là vùng rộng nhất. Sống Tàu là xác lớn nằm chéo giữa khu Giữa, chia map thành đường bắc và đường nam.
 
-**Đứng yên ở mọi chuyến và đổi mỗi chuyến**
+**Đứng yên ở mọi ngày và đổi mỗi ngày**
 
-| Đứng yên | Đổi mỗi chuyến |
+| Đứng yên | Đổi mỗi ngày |
 |---|---|
 | Viền map, tám vùng, bốn hẻm | Chunk trong lòng các vùng, xác lẻ, cụm đá |
 | Sống Tàu và xác lớn ở bờ | Tài nguyên, Driftlife, hazard trong lòng |
@@ -496,7 +522,7 @@ Người chơi đi từ chỗ rộng qua chỗ hẹp rồi ra chỗ rộng hơn.
 **Ngách**
 
 11. Ngách là chỗ rẽ vào có miệng hẹp, trong phình ra. Chín ngách là ngõ cụt, vào lối nào ra lối đó. Khoang Kẹt từng hở một khe 3,5 u ở lưng sang khu Gần, đã bịt. Ngách 4 Bụng Tàu thông hai đầu, làm đường tắt giữa Bãi Xẻ và Lạch Dài.
-12. Mỗi chuyến mở 7 ngách: Bụng Tàu luôn mở, thêm 1 ở Gần, 2 ở Giữa, 3 ở Xa. Máy chọn theo seed.
+12. Mỗi ngày mở 7 ngách: Bụng Tàu luôn mở, thêm 1 ở Gần, 2 ở Giữa, 3 ở Xa. Máy chọn theo seed.
 13. Ngách đóng có mảnh vỡ bịt miệng và tắt dấu hiệu. Người chơi biết ngách đóng từ ngoài miệng, không phải bay vào mới biết.
 14. Ngách mở có dấu hiệu riêng thấy được từ trước miệng: đèn, mảnh vỏ khác màu hoặc ánh sáng rò ra. Dấu hiệu nói trước trong đó có loại gì.
 15. Trong ngách luôn có thứ đáng công đi. Thưởng dời từ phần của khu đó, không thêm vào tổng. Ngách đóng thì phần thưởng của nó về lại các chunk trong khu.
@@ -513,7 +539,7 @@ Số ở đây là điểm khởi đầu để dựng greybox. Nơi chỉnh là 
 
 | Tên | Giá trị | Khoảng thử | Tăng thì | Giảm thì | Nhãn |
 |---|---|---|---|---|---|
-| Lưới Vành đai ngoài | 12 cột x 14 hàng, dùng 144 ô trong hình | chưa đặt | Ghép được nhiều ô hơn | Ít chỗ đổi giữa các chuyến | PROPOSED, I-C1-01 |
+| Lưới Vành đai ngoài | 12 cột x 14 hàng, dùng 144 ô trong hình | chưa đặt | Ghép được nhiều ô hơn | Ít chỗ đổi giữa các ngày | PROPOSED, I-C1-01 |
 | Kích thước chunk | 40 x 24 u | rộng 32 đến 48 | Ít mối nối, ít đa dạng | Nhiều mối nối, dễ vụn | PROTOTYPE I-C1-01 |
 | Cổng nối | 8 u | 6 đến 10 | Thoáng | Dễ va ở mối nối | PROTOTYPE. Chỉ còn là số để dựng chunk, bộ ghép không xét |
 | Góc nghiêng của chunk | 8 đến 24 độ, trái hoặc phải | chưa đặt | Bớt cảm giác ô lưới | Thân tàu xếp song song | PROPOSED |
@@ -646,7 +672,7 @@ Vì sao H01 cần mũi tên ở mép màn: người chơi Dash 15 u/s gặp mả
 | Marker hạng hiếm, nửa gần và nửa xa của dải | 5% và 15% | 10% và 20% | 15% và 30% | REFERENCE, TBD-08 |
 | Chunk có hazard | Theo khu, bảng dưới | 50% | 70% | PROPOSED cho Vành đai ngoài, còn lại REFERENCE, TBD-08 |
 | Marker SP-W được dùng, từ chương 3 | 0% | 0% | 25% | REFERENCE |
-| Recall Beacon mỗi chuyến | 3 | 2 | 3 | PROPOSED cho Vành đai ngoài, còn lại REFERENCE |
+| Recall Beacon mỗi ngày | 3 | 2 | 3 | PROPOSED cho Vành đai ngoài, còn lại REFERENCE |
 
 Trong Vành đai ngoài, hai tỷ lệ SP-R và SP-D nhân thêm một hệ số theo khu của chunk, và mỗi khu có tỷ lệ hazard riêng (PROPOSED, `SpawnProfile.c1_day` trong `config/chuong-1/ThamSoDon.csv`):
 
@@ -687,7 +713,7 @@ Mỗi nhóm nội dung có hệ số riêng (LOCKED D-EXP-51). Số người l�
 | Driftlife | x 1,00 | x 1,30 | Như trên | REFERENCE |
 | Hazard | x 1,00 | x 1,00 | Thêm hazard không làm co-op vui hơn | PROPOSED |
 | POI | x 1,00 | x 1,00 | Thứ hiếm vẫn hiếm | PROPOSED |
-| Oxygen Cache | x 1,00 | Chưa có | Hai bình Oxy, có Chia Oxy | Một người: 4 điểm mỗi chuyến, hai ở Giữa, hai ở Xa, mỗi điểm dùng một lần (PROPOSED, `UseLimitPerTrip` là tổng số điểm). Hai người: TBD-05 |
+| Oxygen Cache | x 1,00 | Chưa có | Hai bình Oxy, có Chia Oxy | Một người: 4 điểm mỗi ngày, hai ở Giữa, hai ở Xa, mỗi điểm dùng một lần (PROPOSED, `UseLimitPerTrip` giữ tên cũ, là tổng số điểm của một ngày). Hai người: TBD-05 |
 | Recall Beacon | 3 | 3 | Dùng được nhiều lần | PROPOSED |
 
 HP và sức chống bắt do gd-combat giữ. Loot của một node không nhân theo số người (LOCKED D-EXP-14).
@@ -836,7 +862,7 @@ Miệng ngách rộng 8 đến 10 u.
 | Đá trong lòng map | Gần | Giữa | Xa |
 |---|---|---|---|
 | Viên trên 1000 u² ở map ví dụ | 0,67 | 0,95 | 5,7 |
-| Thân tàu lẻ, đổi mỗi chuyến | 8 | 22 | 17 |
+| Thân tàu lẻ, đổi mỗi ngày | 8 | 22 | 17 |
 
 ## 4. Trường hợp biên
 
@@ -853,7 +879,7 @@ Miệng ngách rộng 8 đến 10 u.
 | Vật cản của chunk nằm đè đường tới Cinder | Vật đó bị bỏ. Đường chính và khoảng trước lối vào Cinder luôn để trống | PROPOSED |
 | Chunk bị viền cắt ngang | Chỉ giữ vật cản có tâm trong viền và marker nằm trong viền | PROPOSED |
 | Hazard nằm trùng vùng khai thác | Node cách vùng gây hại ít nhất 2 u. Vẫn được đặt cạnh nhau có chủ ý, trong khoảng 2 đến 4 u | REFERENCE |
-| Thoát game giữa chuyến | Đồ trong chuyến mất, pha đã dùng. Chuyến sau có thứ tự mới nên map khác, không quay lại đúng map cũ được | REFERENCE K23 |
+| Thoát game giữa chuyến | Đồ trong chuyến mất, pha đã dùng. Chuyến sau trong ngày vẫn map đó, về như lúc chuyến dở xuất phát | REFERENCE K23, sửa theo GD-176 |
 | Người vào phiên giữa chuyến | Chờ tới khi chuyến kết thúc. Số người của map không đổi | REFERENCE, TBD-06 |
 | Người rời phiên giữa chuyến | Map không sinh lại, mật độ giữ nguyên | PROPOSED |
 | Một người ở Cinder, một người ở The Wake | Cho phép. Luật Oxy theo nơi từng người đứng | REFERENCE |
@@ -880,7 +906,8 @@ Miệng ngách rộng 8 đến 10 u.
 ### 6.1 Dữ liệu và lưu
 
 - Mỗi chunk là một prefab. Marker là điểm đặt sẵn, không va chạm. Trường dữ liệu theo CFG-03 (mục 3.10).
-- Lưu theo thế giới: seed của chuyến đang chạy, mốc cố định đã biết, trạng thái map nhánh (cửa, boss, vật đã lấy, buồng đã cứu). Vùng đã khám phá trên bản đồ giữ qua chuyến và qua ngày (Lead 2026-12-29, GD-158). Địa hình của chuyến đang bay hiện ở mọi ô đã mở. Container, quặng và Beacon đổi chỗ mỗi chuyến nên chỉ hiện khi đã tới gần trong chuyến đó (GD-170).
+- Lưu theo thế giới: số ngày và seed của ngày, danh sách đã lấy trong ngày, mốc cố định đã biết, trạng thái map nhánh (cửa, boss, vật đã lấy, buồng đã cứu). Vùng đã khám phá trên bản đồ giữ qua chuyến và qua ngày (Lead 2026-12-29, GD-158). Địa hình của ngày hiện ở mọi ô đã mở. Container, quặng và Beacon hiện khi đã tới gần, giữ dấu tới hết ngày (GD-170, GD-176).
+- Danh sách đã lấy trong ngày gồm: mã node, hòm, món rời, Oxygen Cache đã lấy, đồ rơi còn nằm lại theo mã nguồn, số con đã mất của từng đàn ngày và đàn đêm, dấu đã thấy trên bản đồ. Dưới 10 KB. Chỉ ghi khi chuyến kết thúc mà có người về được, xóa khi ngủ. Ván cũ không có danh sách này thì coi như chưa lấy gì.
 - Host chọn nội dung và giữ trạng thái node, container, hazard. Đồng bộ ở [ky-thuat.md](ky-thuat.md) mục 2.2.
 - Khám phá là một lớp dữ liệu chung của nhóm, gộp từ mọi người chơi.
 
@@ -1077,7 +1104,7 @@ Năm cụm mốc lớn ghép từ nhiều chunk dựng tay, dùng hình xác tà
 | LM-STONECROWN Vương miện đá | Xa, 2 x 2 | Chùm đá lớn dính quanh một mũi tàu, bay vòng quanh được | 4 SLV-102, 2 SLV-103, 1 nhóm Sting Krill, 1 nhóm Skitter Ray, 1 Cáp chập | Chỗ duy nhất có đá mọc quanh mũi tàu, mỏ quặng lớn nhất |
 | LM-COLDVAULT Kho lạnh | Xa, 2 x 1 | Hai thân tàu nằm song song, giữa là hẻm rộng hơn 10 u | 2 SLV-104, 2 SLV-105, 1 SLV-103, 1 nhóm Arc Eel, 2 Cáp chập | Hai sợi cáp phóng điện cách nhau 16 u, phải canh nhịp hai lần |
 
-1. Mỗi chuyến có đủ năm cụm. Chỗ đứng và hướng nằm cố định theo mục 2.14.
+1. Ngày nào cũng có đủ năm cụm. Chỗ đứng và hướng nằm cố định theo mục 2.14.
 2. Cụm không có Beacon.
 3. SLV-104 ở Tháp đôi là ngoại lệ có chủ ý. Khu Gần và Giữa đủ thưa thì hòm hiếm đi, người chơi có thể thiếu RES-104 để sửa Khoang neo và Xưởng. Khi cụm này chưa có hòm, sim cả chương 1 có lượt vẫn thiếu RES-104 sau 15 chuyến. Có hai hòm thì 1200 lượt của mỗi hồ sơ không lượt nào kẹt.
 
@@ -1200,16 +1227,16 @@ Nội dung mỗi map, gồm cả Ember Mooring và cụm mốc:
 | Nhóm Driftlife | 31 đến 43 | 5 | 7 | 24 |
 | Chunk có hazard | 24 đến 35 | 1 | 12 | 16 |
 
-Vật liệu sửa Khoang neo và Xưởng ở khu Gần và Giữa (D-C1-16), chỉ tính SLV-101 nhặt tay, SLV-102 dùng Mining Drill và container SLV-104, gồm 6 SLV-101 của Ember Mooring và các cụm mốc ở hai khu. Số node mỗi chuyến: ít nhất 41, P10 48, P50 54 (sim chạy lại 2026-12-29).
+Vật liệu sửa Khoang neo và Xưởng ở khu Gần và Giữa (D-C1-16), chỉ tính SLV-101 nhặt tay, SLV-102 dùng Mining Drill và container SLV-104, gồm 6 SLV-101 của Ember Mooring và các cụm mốc ở hai khu. Số node mỗi ngày: ít nhất 41, P10 48, P50 54 (sim chạy lại 2026-12-29).
 
-| Vật liệu | Cần cho Khoang neo | Cần cho Xưởng | Có mỗi chuyến, P10 | P50 |
+| Vật liệu | Cần cho Khoang neo | Cần cho Xưởng | Có mỗi ngày, P10 | P50 |
 |---|---|---|---|---|
 | RES-101 | 6 | 14 | 31 | 40 |
 | RES-102 | 4 | 4 | 27 | 36 |
 | RES-103 | 0 | 7 | 30 | 40 |
 | RES-104 | 1 | 2 | 8 | 11 |
 
-Tỷ lệ map đủ mọi loại vật liệu trong một chuyến, rồi trong hai chuyến liền: Khoang neo 100% và 100%, Xưởng 100% và 100%. Đây là đồ có trên map, không phải đồ một người nhặt kịp. Chuyến đầu có đồ bảo đảm riêng (mục 2.4.1).
+Tỷ lệ map đủ mọi loại vật liệu trong một ngày, rồi trong hai ngày liền: Khoang neo 100% và 100%, Xưởng 100% và 100%. Đây là đồ có trên map, không phải đồ một người nhặt kịp. Chuyến đầu có đồ bảo đảm riêng (mục 2.4.1).
 
 Chưa đo: chuyến đêm, 2 người, các dải sau.
 
@@ -1233,7 +1260,7 @@ Chạy `node sim/chuong-1.mjs`, seed 2212, 200 lần mỗi dòng, ngày 2026-12-
 | Chuyến 4 đến 6 phút (D-EXP-66) | Chưa đạt hẳn, từ 3,8 (người giỏi bay gần) tới 5,8 |
 | Thất bại khi cẩn thận dưới 5% (D-EXP-68) | Đạt, cao nhất 3% |
 | Thất bại khi tham 15 đến 40% (D-EXP-68) | Chưa đạt, bay gần 5%, nhắm xa 44% |
-| Đủ vật liệu Khoang neo và Xưởng trong một chuyến (D-C1-16) | 100% và 100% |
+| Map của một ngày đủ vật liệu Khoang neo và Xưởng (D-C1-16) | 100% và 100% |
 | Cả chương 1, chỉ mua van, trung bình và người mới | 99 và 114 phút |
 
 Map một người trong sim có 135 đến 161 node và hòm, 81 đến 99 nhóm Driftlife (P10 đến P90). So với trước GD-125, thất bại đổi không quá 3 điểm phần trăm, tiền mang về mỗi chuyến tăng 7 đến 18%, thời gian cả chương gần như không đổi. Chưa đo bằng sim: chuyến đêm, chuyến hai người, tốc độ sinh vật, hệ số chậm và quái biết vòng vật cản.
@@ -1331,7 +1358,7 @@ Số con theo quãng cách cửa khí, ban ngày, để thấy tăng dần chứ
 |---|---|---|---|
 | Trục khám phá | Blue Hole chia dải theo độ sâu [D3] | Độ xa so với trạm trên mặt phẳng. Lấy cảm giác càng sâu càng lạ, không lấy layout | Không gian không có trên dưới (D-C1-06) |
 | Mặt biển | Ngoi lên mặt nước là về | Recovery Corridor dọc rìa gần | Cùng vai trò, ở đâu trên rìa cũng về được (D-EXP-45) |
-| Đổi map mỗi chuyến | Chọn trong nhiều cảnh dựng tay theo tiến độ, xác suất và giờ trong game [A1]. Từng thử sinh thủ tục rồi bỏ vì độ vui chênh nhiều [A4] | Giữ mốc cố định, ghép chunk dựng tay quanh mốc | Vẫn là nội dung dựng tay, thêm độ lạ giữa các chuyến (D-EXP-48) |
+| Đổi map mỗi ngày | Chọn trong nhiều cảnh dựng tay theo tiến độ, xác suất và giờ trong game [A1]. Từng thử sinh thủ tục rồi bỏ vì độ vui chênh nhiều [A4] | Giữ mốc cố định, ghép chunk dựng tay quanh mốc | Vẫn là nội dung dựng tay, thêm độ lạ giữa các ngày (D-EXP-48) |
 | Thoát khẩn cấp | Escape Pod, giữ phím 6 giây, đổi vị trí mỗi lần lặn [D9] | Recall Beacon, giữ 5 giây, phải tìm thấy trước | Tạo quyết định về lúc nào (D-EXP-08) |
 | Khu đặc biệt | Khu có tên, cố định, có đường tắt [D3][D6] | Map nhánh dựng tay, nhớ tiến trình | Truyện phải ở chỗ chắc chắn gặp (K7) |
 | Số người | Một | 1 đến 4, mỗi nhóm nội dung một hệ số | D-EXP-51 |
@@ -1427,3 +1454,4 @@ Nguồn: D-EXP-49, 51, 56, 58, 59, 62, 65. Không cửa, công tắc hay boss n�
 | 2026-12-25 | Quái đông gấp 2,2 lần, rải bám đường bay, cách vật cản 1 u, loài tấn công cách trạm 40 u (2.4 ý 10 đến 12, 3.6, 3.9). Đo lại 8.1, 8.2, thêm 8.3 | Lead: "Mật độ và số lượng quái cực ít và rất thấp" (GD-125) | GDM giao, Dev 5 |
 | 2026-12-29 | Thêm chuyến đầu có dẫn, đồ rơi cố định (2.4.1). Bỏ mảnh vỡ trôi ngang ở phút đầu (mục 1) | Lead: đi phiên đầu là đủ đồ sửa neo (GD-166) | gd-world |
 | 2026-12-29 | Bớt Driftlife gần trạm theo quãng cách (2.4 ý 13, 3.6, 8.4) | Lead: "Giảm Drifflife ở gần nơi xuất phát đi" (GD-177) | gd-world |
+| 2026-12-29 | Map đổi theo ngày thay vì theo chuyến, thêm mục 2.9.1. `MinCount` lên 8 SLV-102 và 10 SLV-104 cho cả ngày. Vòng sáng thứ hai của chuyến đầu chỉ để dẫn đường | Lead: "Map sẽ làm mới sau 1 ngày chứ không phải là phiên" (GD-176), bỏ phanh (GD-172) | gd-world |
