@@ -199,7 +199,7 @@ Thay ba dòng Kho, Xưởng, Shop ở bảng mục 3. Luật, số và máy tín
 | Khung ngoài | `dt-khung-bat`, phủ vùng an toàn | x 32 tới 930 | x 47 tới 797 |
 | Đầu màn | `dt-khung-nap`: tên màn, Tally | y từ 5 | y từ 5 |
 | Lưới ô (Kho) | `dt-khung-ngan`, ô `dt-o-*` 56, hở 6, cuộn dọc, thanh 3 px | 10 cột x 3 hàng | 7 cột x 4 hàng |
-| Thẻ ngang (Shop, Xưởng) | `dt-khung-hong` cao 56, hở 6, chia đều bề ngang vùng trái, cuộn dọc khi quá hàng thấy được | 3 cột x 3 hàng, rộng khoảng 196 | 3 cột, rộng khoảng 152 |
+| Thẻ ngang (Shop, Xưởng) | `dt-khung-nap` cao 56, hở 6, chia đều bề ngang vùng trái, cuộn dọc khi quá hàng thấy được | 3 cột x 3 hàng, rộng khoảng 196 | 3 cột, rộng khoảng 152 |
 | Cột việc, rộng 260 | `dt-khung-hong`, chữ tối | x 670 tới 930 | x 537 tới 797 |
 | Đóng, một chỗ cho Kho, Xưởng, Shop | `dt-nut-vai-*` 120 x 54, ngay trái cột việc | x 544, y 247 | x 411, y 307 |
 | Thẻ lọc, thẻ tab | `dt-nut-vai-*`, đang chọn dùng `-bam`, chữ được xuống hai dòng | dải trái nút Đóng | như bên |
@@ -212,7 +212,7 @@ Thay ba dòng Kho, Xưởng, Shop ở bảng mục 3. Luật, số và máy tín
 | Xưởng, Nâng cấp | thẻ: hình, tên, "Đủ", "Thiếu" hay "Tối đa". Khóa thêm `huy-hieu-khoa` | hình 48 cạnh tên, hiệu ứng, hàng ô vật liệu | "Nâng cấp - {x} Tally". Tinh chế phần thiếu được thì nút thành "Tinh chế phần thiếu", giá ghi ở dòng trên | như trên |
 | Shop | thẻ: hình, tên, giá (chữ đỏ khi không đủ Tally), hết hàng thì mờ, "Hết" thay giá, `huy-hieu-can-sua` cho món cần cho động cơ | hình 74, tên, Trong kho đang có, "Có {x}, mua xong còn {y}" | "Mua - {x} Tally" | không |
 
-- **Thẻ Shop, Xưởng:** hình 44 bên trái, bên phải là tên cỡ 14 (tối đa 2 dòng) và một dòng giá hoặc đủ thiếu. Đang chọn viền cam 4 px. Mỗi màn khoảng 7 món nên lưới ô 56 để trống phần lớn, còn thẻ cho đọc tên mà không phải chạm. Kho giữ lưới ô vì nhiều món.
+- **Thẻ Shop, Xưởng:** hình 44 bên trái, bên phải là tên cỡ 14 (tối đa 2 dòng) và một dòng giá hoặc đủ thiếu. Đang chọn dùng `dt-the-chon`. Số đo ở `ban-giao/art/ui-dien-thoai.md`, mục "Thẻ ngang". Mỗi màn khoảng 7 món nên lưới ô 56 để trống phần lớn, còn thẻ cho đọc tên mà không phải chạm. Kho giữ lưới ô vì nhiều món.
 - **Ô vật liệu** (Xưởng): ô 56, tối đa bốn ô hở 4, `dt-nhan` ghi "có/cần". Món thiếu có viền đỏ `#B3261E` 3 px và số đỏ. Đủ thì không viền. Chạm ô hiện tên món. Dưới hàng ô là dòng đỏ sẵn có, ví dụ "Thiếu 810 Tally, 4 Tấm thép nén".
 - Hộp hỏi chế phần thiếu giữ nguyên nội dung, khung `dt-khung-bat`, nút đồng ý ở đúng chỗ nút chính.
 - Lúc mở chọn sẵn món đầu. Kho trống, Shop không có hàng: một câu giữa lưới, cột việc ẩn, Đóng giữ chỗ.
