@@ -19,6 +19,6 @@ export function noiMoi(ctx) {
   const moc = (id) => map.landmarks?.find((v) => v.id === id);
   if (moc('LM-AIRLOCK') && gan(moc('LM-AIRLOCK'), CUA_KHI)) return null;
   const ds = (map.places ?? []).filter((v) => v.kind === 'Landmark').map((v) => ({ id: v.id, ...ganNhat(p, v.path) }));
-  if (moc('LM-CINDER')) ds.push(moc('LM-CINDER'));
+  if (moc('LM-CINDER')) ds.push({ ...moc('LM-CINDER'), ten: 'Station Cinder' }); // xác tàu chưa có tên
   return ds.find((v) => !game.flags.daQuay?.[v.id] && gan(v, GAN_NOI)) ?? null;
 }

@@ -413,6 +413,7 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
   const noi = () => ctx.game?.where ?? 'trip';
   const keo = (ben, e) => {
     const n = ngon[ben];
+    n.cuoi = { clientX: e.clientX, clientY: e.clientY };
     const k = keoCan(n.goc, { x: e.clientX, y: e.clientY });
     veKeo(ben, n.goc.x, n.goc.y, k);
     can[ben].classList.add('keo');
@@ -454,6 +455,8 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
   ctx.events.on('trip:start', () => { nho = {}; });
 
   return {
+    /** input vừa nhả hết (hết cảnh quay): cần lái đang giữ yên thì ghi lại hướng, không đợi ngón nhúc nhích. */
+    docLai() { if (ngon.trai) keo('trai', ngon.trai.cuoi); },
     capNhat(giay) {
       const kieu = input.kieu();
       const hien = kieu !== 'phim' && kieu !== 'tay'; // có phím hay tay cầm thì ẩn, chạm lại thì hiện

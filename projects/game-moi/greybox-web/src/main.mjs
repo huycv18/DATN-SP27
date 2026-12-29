@@ -293,7 +293,7 @@ async function main() {
   const docInput = () => input.read(ctx.camera, ctx.player, { khoaTayCam: lopChung(canvas).dangMo() !== null });
   const cham = laCham ? taoCham({ ctx, input, canvas, goc: lopChung(canvas).goc, menu: () => lopChung(canvas).dangMo() }) : null;
   const lopPhim = createLopPhim(lopChung(canvas).goc, { boQua: () => ctx.phim.boQua(), cham: () => laCham });
-  ctx.events.on('phim:xong', () => input.nha()); // nút đang giữ được đọc lại, người không tự lao đi
+  ctx.events.on('phim:xong', ({ boQua }) => { input.nha(); if (boQua) cham?.docLai(); }); // nút đang giữ được đọc lại, bỏ qua thì cần lái chạy ngay
   const stepper = createStepper(() => {
     prev = snapshot();
     noiSuy.nho();
@@ -346,7 +346,7 @@ async function main() {
       const player = ctx.player ? { ...ctx.player, ...lerp(prev?.player, ctx.player, t) } : null;
       const hazards = (ctx.hazards ?? []).map((h) => ({ ...h, ...(h.x === undefined ? {} : lerp(prev?.hazards.get(h.id), h, t)) }));
       noiSuy.ve(t, () => renderer.draw({ cheKin: !ctx.game && (coiCong || lopChung(canvas).dangMo() === 'modau'), camera: eye, player, hazards, time: (ctx.tick + t) * DT - ctx.phim.tre(), dt: seconds }));
-      lopPhim(!!ctx.phim.dang());
+      lopPhim(!!ctx.phim.dang(), ctx.phim.ten());
       lopChung(canvas).goc.classList.toggle('cho-hinh', !!ctx.render.stats.cho); // đang chờ hình thì chỉ còn logo và thanh
       cham?.capNhat(ctx.tick * DT);
       nhip.xong(performance.now() - now);

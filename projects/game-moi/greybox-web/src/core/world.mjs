@@ -160,7 +160,7 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
     if (choNoi.giay < 1 || ctx.render.sanHinh?.() === false) return;
     (ctx.game.flags.daQuay ??= {})[n.id] = 1;
     choNoi = ctx.render.xin = null;
-    phim.mo('P4', { tu, P: camera.proj(), cham, doan: [{ toi, giay, giu: 2 }, { toi: veNguoi(), giay }] });
+    phim.mo('P4', { tu, P: camera.proj(), cham, doan: [{ toi, giay, giu: 2, ten: n.ten }, { toi: veNguoi(), giay }] });
   };
   // P3 hạ Scrapmaw: đẩy vào thân đang đổ (lõi rơi ngay đó), giữ 1,5 giây, về lại người chơi.
   const moHaBoss = (boss) => {
@@ -190,7 +190,9 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
     coEm.xoa();
     coEm.buoc(0, DT, 1);
     gong.xoa();
-    ctx.events.emit('phim:xong', {});
+    // Bỏ qua: bước này vẫn vẽ khung đang xem, từ bước sau mô phỏng chạy và khung trôi về (troVe).
+    if (r.bo) Object.assign(camera, { x: r.x, z: r.z });
+    ctx.events.emit('phim:xong', { boQua: !!r.bo });
   };
 
   const step = (input) => {
@@ -229,7 +231,7 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
       camera.size = Math.max(camera.size, soCham(ctx, 'PortSize') ?? PORT_CAMERA_SIZE);
       follow.snap(0, 0);
     }
-    else if (jumped) { jumped = false; gong.xoa(); snapToPlayer(); }
+    else if (jumped) { jumped = false; gong.xoa(); phim.huyVe(); snapToPlayer(); }
     else if (ctx.player && where === 'trip') {
       const sung = ctx.gear?.slots?.[ctx.gear.active];
       const tam = sung && !giamChuyenDong() ? weaponStats(ctx, sung)?.EffectiveRange : 0;
@@ -270,7 +272,9 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
       tranhMep(camera, bienCamera(ctx.map)?.mep);
       if ((boss || lx || lz) && xaCo !== null) kepChan(camera, ctx.player, soCham(ctx, 'BossFootUp'), soCham(ctx, 'BossFootDown')); // chân không chui xuống dãy ô dụng cụ
     }
-    if (where !== 'trip') gong.xoa();
+    if (where !== 'trip') { gong.xoa(); phim.huyVe(); }
+    const ve = ctx.player && phim.troVe(camera, DT, ctx.player);
+    if (ve) Object.assign(camera, ve);
     truocCo = camera.size;
     if (where === 'trip' && ctx.player) thuNoiMoi();
     return ctx;
