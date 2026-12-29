@@ -1,0 +1,69 @@
+{
+ "ghi_chu": "GD-178. px ở 962 x 325, hình nét gấp 3, máy tính nhân 1,5.",
+ "net": 3,
+ "hinh": {
+  "file": "ui/buoi-h.webp",
+  "o": 24,
+  "thuTu": [
+   "sang",
+   "chieu",
+   "toi",
+   "chuyen",
+   "ban",
+   "ve",
+   "hong",
+   "bo",
+   "neo"
+  ],
+  "co": {
+   "sang": 22,
+   "chieu": 22,
+   "toi": 22,
+   "chuyen": 16,
+   "ban": 16,
+   "ve": 18,
+   "hong": 18,
+   "bo": 18,
+   "neo": 18
+  },
+  "nghia": {
+   "sang": "buổi Sáng",
+   "chieu": "buổi Chiều",
+   "toi": "buổi Tối",
+   "chuyen": "việc: một chuyến ra ngoài",
+   "ban": "việc: bán hàng",
+   "ve": "đã dùng: về được, đã bán",
+   "hong": "đã dùng: thất bại",
+   "bo": "đã dùng: bỏ qua",
+   "neo": "đã dùng: sửa neo"
+  }
+ },
+ "khung": {
+  "nay": {
+   "file": "ui/buoi-nay.webp",
+   "cat": 45,
+   "vien": 15,
+   "tran": 4,
+   "dung": "ô đang ở, chữ mực #1D2045"
+  },
+  "toi": {
+   "file": "ui/buoi-toi.webp",
+   "cat": 45,
+   "vien": 15,
+   "tran": 4,
+   "dung": "ô chưa tới, hình và chữ #AAB6DC"
+  },
+  "xong": {
+   "file": "ui/buoi-xong.webp",
+   "cat": 45,
+   "vien": 15,
+   "tran": 4,
+   "dung": "ô đã dùng, hình buổi #6F78A8"
+  }
+ },
+ "muiTen": {
+  "file": "ui/buoi-doi.webp",
+  "rong": 90,
+  "cao": 12
+ }
+}
