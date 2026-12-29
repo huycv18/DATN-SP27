@@ -280,6 +280,21 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
   // Phím của màn và công cụ (Tab, M, Esc) đi đúng đường của bàn phím.
   const phim = (code) => { for (const loai of ['keydown', 'keyup']) doc.body.dispatchEvent(new cua.KeyboardEvent(loai, { code, key: code, bubbles: true, cancelable: true })); };
 
+  // Nút Back của Android đi đúng đường Esc. Giữ một mục lịch sử cùng địa chỉ (trang Artifact không cho đổi đường dẫn),
+  // thêm sau cú chạm vì Chrome bỏ qua mục thêm khi người chơi chưa chạm. Ở Home không có gì để đóng thì Back là của trình duyệt.
+  let coMuc = !!cua.history?.state?.novent; // tải lại thì mục cũ còn đó
+  const themMuc = () => {
+    if (coMuc || !cua.history?.pushState) return;
+    try { cua.history.pushState({ novent: 1 }, ''); coMuc = true; } catch { /* khung không cho thì Back giữ như cũ */ }
+  };
+  cua.addEventListener('pointerup', themMuc, true);
+  cua.addEventListener('popstate', () => {
+    coMuc = false;
+    if (!ctx.game && !doc.querySelector?.('.ui-man-lop [data-lui]')) { cua.history.back(); return; }
+    phim('Escape');
+    themMuc();
+  });
+
   // Nút: mỗi ngón gắn với nút nó đặt xuống. giu: gọi khi đặt và khi nhả.
   const nhaDs = [];
   function nut(lop, chu, { bam, giu } = {}) {

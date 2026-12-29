@@ -277,6 +277,25 @@ function dungCham(menu = () => null) {
   return { ...d, ctx, vao, cham, lop, nut: (ten) => tim(lop, ten), doc_: () => vao.read(ctx.camera, ctx.player), xong: () => { globalThis.document = cu; } };
 }
 
+test('nút Back của Android: trong ván đi đúng đường Esc và giữ một mục lịch sử, ở Home trả cho trình duyệt', () => {
+  const t = dungCham();
+  try {
+    const goi = [];
+    t.cua.history = { state: null, pushState: () => goi.push('them'), back: () => goi.push('lui') };
+    t.doc.body.addEventListener('keydown', (e) => goi.push(e.code));
+    const back = () => t.cua.dispatchEvent({ type: 'popstate' });
+    t.ctx.game = { where: 'trip' };
+    t.cua.phat('pointerup', { pointerId: 9 });
+    t.cua.phat('pointerup', { pointerId: 9 });
+    assert.deepEqual(goi.splice(0), ['them'], 'chạm nhiều lần chỉ thêm một mục');
+    back();
+    assert.deepEqual(goi.splice(0), ['Escape', 'them']);
+    t.ctx.game = null;
+    back();
+    assert.deepEqual(goi.splice(0), ['lui'], 'Home không có gì để đóng');
+  } finally { t.xong(); }
+});
+
 test('đa chạm: cần trái, cần phải và Dash cùng lúc, nhả ngón nào mất ngón đó', () => {
   const t = dungCham();
   try {
