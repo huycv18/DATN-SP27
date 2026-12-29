@@ -170,6 +170,7 @@ Số từng hazard ở mục 3.5. Tất cả chờ greybox (TBD-09).
 10. Không con Driftlife nào sinh trong vật cản hay cách vật cản dưới 1 u tính từ mép thân. Marker sát vật cản thì dời sang chỗ thoáng trong 4 u, giữ tag (PROPOSED, `SpawnRules.CreatureObstacleClearance`).
 11. Rải dọc đường bay chính trước: cứ 20 u một chỗ, chưa có nhóm nào gần thì đặt một nhóm lệch đường 3 đến 6,5 u. Số nhóm lấy từ phần của khu, không thêm. Phần còn lại đặt ở marker, ưu tiên chỗ xa các nhóm đã có (PROPOSED, `CreatureRouteSpacing`, `CreatureRouteFillRatio`, `CreatureRouteOffset`, `CreatureSpreadCandidates`).
 12. Quanh trạm: một nhóm Driftmoth luôn ở 12 đến 16 u trước cửa khí, để vừa bay ra là thấy. Loài tấn công cách cửa khí ít nhất 40 u (PROPOSED, `EmberCreatureDistance`, `AttackerMinDistanceFromEmber`).
+13. Càng gần trạm càng ít Driftlife (Lead 2026-12-29, GD-177, số PROPOSED ở `SpawnRules`). Trong 40 u quanh cửa khí chỉ có tối đa hai nhóm Driftmoth, mỗi nhóm không quá 6 con, không loài nào khác. Từ 40 u trở ra tới hết khu Gần, số nhóm tăng dần theo đường thẳng: ở 40 u gần như không có, ở 95 u còn một nửa, tới 150 u thì đủ như cũ. Đặt đủ Driftlife rồi mới bớt, nên khu Giữa, khu Xa, quặng và hòm không đổi. Ban đêm cùng cách. Nhóm Driftmoth trước cửa khí ở ý 12 luôn giữ, để có con mà học bắt.
 
 Khác biệt giữa các chuyến phải đến từ loại nội dung và vị trí. Không tăng mật độ chỉ để kéo dài chuyến: Oxy và Cargo thay nhau làm giới hạn tùy hoạt động (LOCKED D-EXP-67).
 
@@ -655,7 +656,7 @@ Trong Vành đai ngoài, hai tỷ lệ SP-R và SP-D nhân thêm một hệ số
 | Giữa (`Mid`) | 0,8 | 20% | 55,2% | 30% |
 | Xa (`Far`) | 1,05 | 26,25% | 72,45% | 40% |
 
-Tên trường thật có đuôi Near, Mid, Far, ví dụ `DensityMultiplierNear`. Hệ số chỉ áp cho chunk động, không áp cho Ember Mooring và cụm mốc. Ember Mooring luôn giữ 6 SLV-101 và 1 nhóm Driftmoth. Khi chơi 2 người, hệ số co-op ở mục 3.8 nhân thêm vào. Khu Gần và Giữa thưa hơn khu Xa để trả công cho quãng về dài. Khu Gần tối đa 1 đàn Sting Krill mỗi chunk. Mật độ tăng ở đợt 26 theo lời Lead "tăng mật độ và số lượng sinh vật hay tài nguyên" (PROTOTYPE). SP-D tăng lần nữa ở GD-125, tỷ lệ gốc 0,44 thành 0,69, vì Lead chơi thử thấy "Mật độ và số lượng quái cực ít và rất thấp" (PROPOSED). Tài nguyên giữ nguyên.
+Tên trường thật có đuôi Near, Mid, Far, ví dụ `DensityMultiplierNear`. Hệ số chỉ áp cho chunk động, không áp cho Ember Mooring và cụm mốc. Ember Mooring luôn giữ 6 SLV-101 và 1 nhóm Driftmoth. Riêng Driftlife ở khu Gần còn bớt thêm theo quãng cách trạm (mục 2.4 ý 13). Khi chơi 2 người, hệ số co-op ở mục 3.8 nhân thêm vào. Khu Gần và Giữa thưa hơn khu Xa để trả công cho quãng về dài. Khu Gần tối đa 1 đàn Sting Krill mỗi chunk. Mật độ tăng ở đợt 26 theo lời Lead "tăng mật độ và số lượng sinh vật hay tài nguyên" (PROTOTYPE). SP-D tăng lần nữa ở GD-125, tỷ lệ gốc 0,44 thành 0,69, vì Lead chơi thử thấy "Mật độ và số lượng quái cực ít và rất thấp" (PROPOSED). Tài nguyên giữ nguyên.
 
 Tỷ lệ gốc của Vành đai ngoài thấp hơn bản cũ vì với 40% thì Cargo 30 kg đầy sau khoảng 3 phút, trước khi Oxy kịp thành áp lực. Tỷ lệ từng loại node theo loại chunk và từng loài theo khu, cả ban ngày và ban đêm, ở `config/chuong-1/SpawnEntry.csv` (PROPOSED, chép ở mục 3.9).
 
@@ -1303,6 +1304,27 @@ Arc Eel chỉ tăng 11 đến 18% vì loài này cần marker xác có điện, 
 
 Trước GD-125, hàng đầu chỉ 0 đến 2%. Hai hàng dưới là trường hợp xấu, vượt sức chứa của khoang đầu game.
 
+### 8.4 Bớt Driftlife gần trạm, GD-177
+
+Đo trên map ghép thật, 20 map mỗi buổi, trước và sau (2026-12-29, PROPOSED). Khu Gần không còn mốc 70% khung hình có quái, khu Giữa và Xa giữ mốc cũ.
+
+| Trung bình mỗi map | Ngày, trước | Ngày, sau | Đêm, trước | Đêm, sau |
+|---|---|---|---|---|
+| Nhóm nhiều nhất trong 40 u quanh cửa khí | 4 | 2 | 4 | 2 |
+| Số con ở khu Gần, ngoài 40 u | 122 | 46 (38%) | 95 | 38 (40%) |
+| Trong đó loài tấn công | 3,9 | 2,3 | 12,9 | 4,9 |
+| Số con ở khu Giữa | 256 | 256 | 286 | 286 |
+| Khung có quái ở Gần | 80% | 36% | 80% | 35% |
+| Khung có quái ở Giữa | 78% | 78% | 78% | 78% |
+| Khung có quái ở Xa | 81% | 81% | 81% | 81% |
+
+Số con theo quãng cách cửa khí, ban ngày, để thấy tăng dần chứ không bật lên ở ranh khu:
+
+| Quãng (u) | 0 đến 40 | 40 đến 60 | 60 đến 80 | 80 đến 100 | 100 đến 120 | 120 đến 140 | 140 đến 160 |
+|---|---|---|---|---|---|---|---|
+| Trước | 17 | 20 | 33 | 29 | 37 | 31 | 29 |
+| Sau | 10 | 1 | 12 | 13 | 21 | 26 | 29 |
+
 ## 9. Lệch tham chiếu (Dave the Diver)
 
 | Điểm | Dave làm thế nào | Game này | Vì sao |
@@ -1404,3 +1426,4 @@ Nguồn: D-EXP-49, 51, 56, 58, 59, 62, 65. Không cửa, công tắc hay boss n�
 | 2026-12-25 | Station Cinder thêm chín cụm có va chạm giữa phòng ở C2, C3, C5, C7 (6.5). Lối né ở C2 từ y 3 đến 9 còn y 5,4 đến 9. Đường kéo buồng không đổi | Lead chê phòng trống, GDM giao (GD-113) | gd-world |
 | 2026-12-25 | Quái đông gấp 2,2 lần, rải bám đường bay, cách vật cản 1 u, loài tấn công cách trạm 40 u (2.4 ý 10 đến 12, 3.6, 3.9). Đo lại 8.1, 8.2, thêm 8.3 | Lead: "Mật độ và số lượng quái cực ít và rất thấp" (GD-125) | GDM giao, Dev 5 |
 | 2026-12-29 | Thêm chuyến đầu có dẫn, đồ rơi cố định (2.4.1). Bỏ mảnh vỡ trôi ngang ở phút đầu (mục 1) | Lead: đi phiên đầu là đủ đồ sửa neo (GD-166) | gd-world |
+| 2026-12-29 | Bớt Driftlife gần trạm theo quãng cách (2.4 ý 13, 3.6, 8.4) | Lead: "Giảm Drifflife ở gần nơi xuất phát đi" (GD-177) | gd-world |
