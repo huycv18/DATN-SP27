@@ -1,5 +1,5 @@
 """GD-155: hai mảnh nối hai bên tranh Home cho khung tới 3:1, tranh cũ không đổi. python -B -X utf8 keo_home.py
-Nguồn GPT: rong/trai-01.png (tranh cũ dời phải 600 px), rong/phai-02.png (dời trái 600 px, lượt vá lại mép của phai-01.png). Ra anh/tam-concept/nen/nen-home-{trai,phai}.webp, 590 x 941, và rong/thu-*.jpg để soi."""
+Nguồn GPT: rong/trai-01.png (tranh cũ dời phải 600 px), rong/phai-02.png (dời trái 600 px, lượt vá lại mép của phai-01.png). Ra anh/tam-concept/nen/nen-home-{trai,noi-phai}.webp, 590 x 941 và 730 x 941 (mảnh phải chờm 140 px lên tranh cũ), và rong/thu-*.jpg để soi."""
 import sys, numpy as np
 from pathlib import Path
 from PIL import Image
@@ -14,8 +14,18 @@ def noi(g, p, ten):
     m = np.dstack([map_coordinates(g[..., c], [Y, np.broadcast_to(X, Y.shape)], order=1, mode="nearest") for c in range(3)]); lech = gf(p[:, W - 5:].mean(1) - m[:, x0 - 5:x0].mean(1), (14, 0)); m = m[:, x0:]
     print(ten, "nắn", dy.min().round(1), "tới", dy.max().round(1), "chênh tông", np.abs(lech).mean().round(1)); m = m + lech[:, None] * np.exp(-np.arange(R) / 70)[None, :, None]
     xa = np.clip(np.arange(R) / RONG, 0, 1)[None, :, None]; return np.clip(m * (1 - .35 * xa ** 1.5), 0, 255)      # tối thêm ra ngoài, để trạm ở giữa vẫn là chỗ sáng nhất
+CHOM = 140      # mảnh phải chờm lên tranh cũ, vì ở đúng mép có sàn và lan can bị cắt giữa chừng
+def cat(g, p):
+    """Mảnh phải kèm phần chờm: đường cắt đi qua chỗ tranh GPT và tranh cũ giống nhau nhất (quy hoạch động), hai bên hòa 6 px. Tông kéo về tranh cũ dọc đường cắt."""
+    a, b = p[:, W - CHOM:], g[:, W - R - CHOM:W - R]; b = b + np.median(a[:, :50] - b[:, :50], (0, 1)); c = gf(np.abs(a - b).mean(2), 1.2) ** 1.5; c[:, :8] = c[:, -4:] = 1e4; s = c.copy()
+    for y in range(1, H): q = np.pad(s[y - 1], 2, constant_values=1e9); s[y] += np.min([q[i:i + CHOM] + abs(i - 2) * .6 for i in range(5)], 0)
+    x = [int(s[-1].argmin())]
+    for y in range(H - 2, -1, -1): k = range(max(0, x[-1] - 2), min(CHOM, x[-1] + 3)); x.append(min(k, key=lambda i: s[y, i] + abs(i - x[-1]) * .6))
+    x = np.array(x[::-1]); print("đường cắt cách mép", CHOM - x.max(), "tới", CHOM - x.min(), "px, chênh trung bình", c[np.arange(H), x].mean().round(1)); X = np.arange(CHOM + RONG); m = np.concatenate([b, g[:, W - R:W - R + RONG]], 1)
+    l = gf(np.array([(a[y, max(0, i - 6):i + 6] - b[y, max(0, i - 6):i + 6]).mean(0) for y, i in enumerate(x)]), (10, 0)); d = np.maximum(X[None] - x[:, None], 0); m = m + l[:, None] * np.exp(-d / 60)[..., None]; xa = np.clip((X - CHOM) / RONG, 0, 1)[None, :, None]
+    return np.dstack([np.clip(m * (1 - .35 * xa ** 1.5), 0, 255), np.clip((X[None] - x[:, None]) / 6 + .5, 0, 1) * 255])
 if __name__ == "__main__":
-    p = mo(D / "nen-home.png"); f = noi(mo(D / "rong/phai-02.png"), p, "phải")[:, :RONG]; t = noi(mo(D / "rong/trai-01.png")[:, ::-1], p[:, ::-1], "trái")[:, :RONG][:, ::-1]
-    for ten, m in (("trai", t), ("phai", f)): i = Image.fromarray(np.uint8(m)); i.save(RA / f"nen-home-{ten}.webp", quality=88, method=6); print(ten, i.size, (RA / f"nen-home-{ten}.webp").stat().st_size // 1024, "KB", round(i.width * i.height * 4 / 1e6, 1), "MB")
-    n = np.concatenate([mo(RA / "nen-home-trai.webp"), mo(RA / "nen-home.webp"), mo(RA / "nen-home-phai.webp")], 1); o = Image.fromarray(np.uint8(n))
+    p = mo(D / "nen-home.png"); f = cat(mo(D / "rong/phai-02.png"), p); t = noi(mo(D / "rong/trai-01.png")[:, ::-1], p[:, ::-1], "trái")[:, :RONG][:, ::-1]
+    for ten, m in (("trai", t), ("noi-phai", f)): i = Image.fromarray(np.uint8(m)); i.save(RA / f"nen-home-{ten}.webp", quality=88, method=6); print(ten, i.size, (RA / f"nen-home-{ten}.webp").stat().st_size // 1024, "KB", round(i.width * i.height * 4 / 1e6, 1), "MB")
+    o = Image.new("RGBA", (W + 2 * RONG, H)); [o.alpha_composite(Image.open(RA / f"nen-home{k}.webp").convert("RGBA"), (x, 0)) for k, x in (("-trai", 0), ("", RONG), ("-noi-phai", RONG + W - CHOM))]; o = o.convert("RGB")
     for w, h, k in ((962, 325, 2), (2560, 1080, 1)): rg = min(o.width, H * w / h); x = (o.width - rg) / 2; o.crop((round(x), 0, round(x + rg), H)).resize((w * k, h * k), Image.LANCZOS).save(D / f"rong/thu-{w}x{h}.jpg", quality=92)

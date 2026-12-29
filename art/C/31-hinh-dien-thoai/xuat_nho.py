@@ -6,7 +6,7 @@ Tỷ lệ theo nhóm. Điện thoại ngang 390 px cao, vẽ ở 1,5 tới 2 px 
  - Hình rời có mật độ từ 108 trở lên: nửa cỡ, `pxPerU` và `anchorUp` trong bảng chia đôi.
  - Hình rời dưới 108 (Scrapmaw 70 tới 99): giữ nguyên, thu nữa là mờ.
  - Hình phủ nhân vật 3D: nửa cỡ, uv là tỷ lệ nên bảng không đổi.
- - Tranh phủ màn rộng từ 1000 px: nửa cỡ. Chân dung và tranh nhỏ hơn: giữ nguyên, trên điện thoại chúng chiếm tỷ lệ màn to hơn PC.
+ - Tranh phủ màn rộng từ 1000 px: nửa cỡ. Mảnh nối hai bên Home cũng nửa cỡ, cho bằng độ nét tranh giữa. Chân dung và tranh nhỏ hơn: giữ nguyên, trên điện thoại chúng chiếm tỷ lệ màn to hơn PC.
  - Tấm nhiều ô của người chơi (*-2d): ba phần tư, 144 px một ô. Điện thoại vẽ một ô cỡ 130 tới 145 px, nên nửa cỡ thì mờ. Bề rộng phải chia hết cho 8 cột.
  - Danh sách phải giữ nguyên cỡ dù to: GIU_CO bên dưới. Nhóm không xuất: KHONG_XUAT.
 """
@@ -49,7 +49,7 @@ def ke(phong=None):
     if not phong:
         for f, n in DO.nhom().items():
             if f in chia or n in KHONG_XUAT: continue
-            chia[f] = 1 if co(f) else 4 / 3 if f.endswith("-2d.webp") else 2 if n == "Nhân vật" or n == "Tranh màn, chân dung" and Image.open(G / f).width >= 1000 else 1
+            chia[f] = 1 if co(f) else 4 / 3 if f.endswith("-2d.webp") else 2 if n == "Nhân vật" or n == "Tranh màn, chân dung" and (Image.open(G / f).width >= 1000 or "nen-home-trai" in f or "nen-home-noi" in f or f.endswith("nen-home-phai.webp")) else 1
         assert all(giu.values()), ("mẫu trong GIU_CO không khớp hình nào", giu)
     return chia, d
 
