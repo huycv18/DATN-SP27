@@ -84,6 +84,8 @@ def vai_cham(s, o, bam):
     else: bong(s, o, 12, 3)
     d = s.hop(*o, 12, .4); s.phu(s.aa(d - 1.5), KHOI); s.vai(d, "#232A62" if bam else "#2A3170", "#141838", .45); s.vong(d, 1.4, 2., "#CFD6F2"); s.may(d, (o[0] + 14, o[1] + 14, o[2] - 14, o[3] - 14), 5.4, 1, VIEN_NAVY, .9, 8)
 khung("dt-nut-vai-thuong", 17, dung="nút phụ vải chàm: Đóng", chu=CHU)(lambda s, *o: vai_cham(s, o, False)); khung("dt-nut-vai-bam", 17, dung="nút phụ đang chạm", chu=CHU)(lambda s, *o: vai_cham(s, o, True))
+@khung("dt-the-chon", 17, dung="thẻ đang chọn (Tất cả, Chế): vải trắng ngà viền cam, lún 2 px như nút đang chạm", chu=MUC)
+def _(s, *o): o = (o[0], o[1] + 2, o[2], o[3] + 2); d = s.hop(*o, 12, .4); s.phu(s.aa(d - 1.5), KHOI); s.vai(d, NGA, NGA_BONG); s.vong(d, 2.4, 3.6, CAM); s.vong(d, 4.7, 1., MUC); s.may(d, (o[0] + 15, o[1] + 15, o[2] - 15, o[3] - 15), 8, 1, MUC, .5, 8)
 def nut_so(g, khoa):
     s = T(-L, -L, 48 + L, 48 + L, 5); o = (0, 0, 48, 48); bong(s, o, 10, 2.4, a=.55, run=.3); q = s.hop(*o, 10, .3); s.phu(s.aa(q - 1.2), KHOI); s.phu(s.aa(q), "#8F8CA6" if khoa else NAVY, giay=1.6); s.vong(q, 1.2, 1.5, "#C3C0D2" if khoa else VIEN_NAVY); s.may(q, (9, 9, 39, 39), 5, .9, MUC if khoa else VIEN_NAVY, .5 if khoa else .7, 6)
     h = s.chu_nhat(16, 22.2, 32, 25.8); s.phu(s.aa(np.minimum(h, s.chu_nhat(22.2, 16, 25.8, 32)) if g == "cong" else h), "#55536E" if khoa else CHU); return s

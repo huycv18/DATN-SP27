@@ -2,7 +2,7 @@
 
 Art Lead, 2026-12-29. GDM đã duyệt hai hình mẫu. Dành cho Dev 2.
 
-**58 mảnh `greybox-web/anh/ui/dt-*.webp`, 255 KB, cỡ và phần cắt ở `anh/ui/khai-bao-dt.json`.** Ba hình trong `art/C/32-ui-dien-thoai/` (`tui-mo.png`, `hud-bay.png`, `trang-thai.png`) ghép chỉ từ các mảnh này, nên làm đúng bảng là ra đúng hình. Code ghép mẫu: `mau.py` cùng thư mục.
+**59 mảnh `greybox-web/anh/ui/dt-*.webp`, 265 KB, cỡ và phần cắt ở `anh/ui/khai-bao-dt.json`.** Ba hình trong `art/C/32-ui-dien-thoai/` (`tui-mo.png`, `hud-bay.png`, `trang-thai.png`) ghép chỉ từ các mảnh này, nên làm đúng bảng là ra đúng hình. Code ghép mẫu: `mau.py` cùng thư mục.
 
 ## Đọc bảng khai
 
@@ -27,7 +27,8 @@ Mọi số là px màn thật, trừ `cat` là px của file hình. Hình nét g
 | `dt-khung-nap` | đầu bảng: tên màn, Tally, dây đai cân | `#1D2045` |
 | `dt-tam`, `dt-tam-tron` | tấm nền HUD, bản trơn cho dòng chữ cao 26 | `#EAF1FF` |
 | `dt-nut-thuong`, `-bam`, `-khoa` | nút cam | `#1D2045` |
-| `dt-nut-vai-thuong`, `-bam` | nút phụ | `#EAF1FF` |
+| `dt-nut-vai-thuong`, `-bam` | nút phụ, thẻ chưa chọn | `#EAF1FF` |
+| `dt-the-chon` | thẻ đang chọn: Tất cả, Chế. Chữ dời xuống 2 px | `#1D2045` |
 
 Lúc đang chạm (`-bam`), chữ và hình trong nút dời xuống 2 px.
 
@@ -92,6 +93,6 @@ Một khung `dt-nut-*` 128 x 52 cho mọi việc, chỉ đổi hình và chữ. 
 
 ## Lưu ý
 
-- `artifact/gom.mjs` chỉ nhúng hình có tên trong `giaoDien` của `bang-anh.json`. Muốn vào đó thì thêm `ui/khai-bao-dt.json` vào danh sách bảng giao diện trong `tools/gop-anh.mjs`, bỏ `huy-hieu-can-sua` khỏi `CHUA_DUNG`, rồi chạy lại. Nhúng thẳng thì bản gói nặng thêm khoảng 340 KB. Muốn máy tính khỏi tải thì xếp 58 mảnh vào một gói.
+- `artifact/gom.mjs` chỉ nhúng hình có tên trong `giaoDien` của `bang-anh.json`. Muốn vào đó thì thêm `ui/khai-bao-dt.json` vào danh sách bảng giao diện trong `tools/gop-anh.mjs`, bỏ `huy-hieu-can-sua` khỏi `CHUA_DUNG`, rồi chạy lại. Nhúng thẳng thì bản gói nặng thêm khoảng 340 KB. Muốn máy tính khỏi tải thì xếp các mảnh vào một gói.
 - Chưa chạy trong trình duyệt và chưa xem trên điện thoại thật. Phép ghép kiểm bằng Python theo đúng cách `border-image round` lát hình.
 - Hình đổi thì sửa `art/C/32-ui-dien-thoai/manh.py` rồi chạy lại, đừng sửa tay file webp.

@@ -365,6 +365,39 @@
     22
    ]
   },
+  "dt-the-chon": {
+   "file": "ui/dt-the-chon.webp",
+   "anh": [
+    216,
+    216
+   ],
+   "kb": 10.5,
+   "loai": "khung",
+   "tran": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "nho": [
+    34,
+    34
+   ],
+   "dung": "thẻ đang chọn (Tất cả, Chế): vải trắng ngà viền cam, lún 2 px như nút đang chạm",
+   "chu": "#1D2045",
+   "cat": [
+    44,
+    44,
+    44,
+    44
+   ],
+   "vien": [
+    22,
+    22,
+    22,
+    22
+   ]
+  },
   "dt-tru-thuong": {
    "file": "ui/dt-tru-thuong.webp",
    "anh": [
