@@ -163,7 +163,19 @@ test('màn chạm: đánh Scrapmaw size 4,6, chân người nằm giữa hai d�
   const xa = (c) => Math.hypot(c.x - p.x, c.z - p.z);
   gan(xa(boss(8, -8)), 4, 0.05, 'lệch ngang đủ 4 u');
   gan(xa(boss(8, -8, { state: 'p2' })), 1.5, 0.05, 'pha 2 quanh lõi');
-  gan(xa(boss(8, -8, { state: 'p2', core: { x: 40, z: 12 } })), 4, 0.05, 'pha 2 xa lõi');
+  gan(xa(boss(12, -12, { state: 'p2', core: { x: 40, z: 12 } })), 6, 0.05, 'pha 2 xa lõi lệch tối đa 6 u');
+  gan(xa(boss(12, -12)), 4, 0.05, 'pha 1 giữ 4 u');
+  // Lõi lộ thì quanh trụ cũng lệch đủ, hết lộ thì về 1,5 u. Cả hai chiều trôi không quá 60 px thật mỗi giây (190 px ảo).
+  for (const [exposed, dich] of [[false, 1.5], [true, 6], [false, 1.5]]) {
+    t.ctx.boss = { state: 'p2', x: p.x + 12, z: p.z - 12, core: { x: 30, z: 12 }, exposed };
+    for (let i = 0; i < 300; i++) {
+      const truoc = t.ctx.camera.toScreen(p.x, p.z);
+      t.bay(0, 0, 0.02);
+      const nay = t.ctx.camera.toScreen(p.x, p.z);
+      if (i > 100 || dich !== 1.5) assert.ok(Math.hypot(nay.x - truoc.x, nay.y - truoc.y) <= 190 * 0.02 * 1.05, `lộ ${exposed}, bước ${i}: camera giật`);
+    }
+    gan(xa(t.ctx.camera), dich, 0.05, `pha 2 quanh lõi, lộ ${exposed}`);
+  }
   // Trận vừa hết lúc đang kẹp chân: camera trả về từ từ, không nhảy trong một khung.
   boss(8, 8);
   t.ctx.boss = null;
@@ -220,7 +232,7 @@ test('cùng ván cùng phím ra kết quả như nhau ở hai size', async () =>
   datManCham(false);
 });
 
-test('màn chạm: pha 2 Scrapmaw lùi khung 4,6 ra 5,2 một mạch trong 2 giây, đánh lại về 4,6, máy tính giữ 6', async () => {
+test('màn chạm: Scrapmaw đáp xuống rồi mới lùi khung 4,6 ra 5,4 trong 2 giây, đánh lại về 4,6, máy tính giữ 6', async () => {
   const t = await thu(true);
   t.ctx.map = { scene: 'cinder' };
   const boss = (state) => { t.ctx.boss = state && { state, x: 30, z: 12, core: { x: 30, z: 12 } }; };
@@ -231,11 +243,12 @@ test('màn chạm: pha 2 Scrapmaw lùi khung 4,6 ra 5,2 một mạch trong 2 gi�
   gan(chay(8), 4.6, 1e-3);
   co.length = 0;
   boss('transition');
-  gan(chay(1), 4.9, 0.01, 'nửa đường');
-  gan(chay(1), 5.2, 1e-3, 'xong lúc hết chuyển pha');
+  gan(chay(2), 4.6, 1e-3, 'đang rời tổ thì chưa lùi');
   boss('p2');
-  gan(chay(3), 5.2, 1e-3);
-  assert.ok(co.every((s, i) => !i || (s >= co[i - 1] - 1e-9 && s - co[i - 1] < 0.01)), 'chỉ lùi ra, không giật');
+  gan(chay(1), 5.0, 0.01, 'nửa đường');
+  gan(chay(1), 5.4, 1e-3, 'xong sau 2 giây');
+  gan(chay(3), 5.4, 1e-3);
+  assert.ok(co.every((s, i) => !i || (s >= co[i - 1] - 1e-9 && s - co[i - 1] < 0.013)), 'chỉ lùi ra, không giật');
   boss('p1'); // đánh lại
   gan(chay(3), 4.6, 1e-3);
   boss('p2');
@@ -250,7 +263,9 @@ test('màn chạm: pha 2 Scrapmaw lùi khung 4,6 ra 5,2 một mạch trong 2 gi�
   const pc = await thu(false);
   pc.ctx.map = { scene: 'cinder' };
   Object.assign(pc.ctx.player, { x: 30, z: 12 });
-  pc.ctx.boss = { state: 'p2', x: 30, z: 12, core: { x: 30, z: 12 } };
+  pc.ctx.boss = { state: 'p2', x: 42, z: 0, core: { x: 30, z: 12 } };
   pc.bay(0, 0, 8);
   gan(pc.ctx.camera.size, 6, 1e-3);
+  const lech = Math.hypot(pc.ctx.camera.x - 30, pc.ctx.camera.z - 12); // vùng chết 1 u của máy tính ăn bớt
+  assert.ok(lech > 3 && lech <= 4.1, `máy tính giữ lệch tối đa 4 u, được ${lech.toFixed(2)}`);
 });

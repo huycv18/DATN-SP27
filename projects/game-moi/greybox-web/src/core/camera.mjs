@@ -74,15 +74,15 @@ export function createCamera({ x = 0, z = 0, size = BASE_SIZE, smoothTime = 0.25
 
 // GD-156: màn chạm dùng số riêng, đọc ở bảng Camera (greybox-map.json). Số ở đây chỉ là mặc định khi data thiếu.
 const CHAM = {
-  Size: 3.6, StationSize: 4.2, BossSize: 4.6, BossSize2: 5.2, PortSize: 5.4, DeadZone: 0, StationDown: 150,
+  Size: 3.6, StationSize: 4.2, BossSize: 4.6, BossSize2: 5.4, PortSize: 5.4, DeadZone: 0, StationDown: 150,
   // GD-160: camera bám sát người. Không nhìn trước, không trượt theo ngắm, vì tâm nhìn chạy qua lại làm chóng mặt.
   DashSmooth: 0, // làm mượt riêng lúc Dash, đang tắt. Lead còn chóng mặt lúc Dash thì đặt DashSmoothTouch 0.1 ở bảng Camera
   SmoothTime: 0, // khóa thẳng vào người: làm mượt 0,1 giây thì Dash (15 u/s) kéo người trượt trên màn hơn 700 px mỗi giây
   SizeFar: 4.2, SizeSwap: 0.8, // cầm Stasis Gun hay Plasma Rifle thì khung SizeFar, đổi món thì đổi êm trong SizeSwap giây
   BossDrift: 190, // px ảo mỗi giây (chừng 57 px thật ở màn cao 325), trần độ trôi khi lệch về Scrapmaw
   // Trận Scrapmaw (combat-driftlife.md 2.10): chân người cách đáy, cách mép trên chừng này px ảo (72 và 52 px thật ở màn cao 325),
-  // pha 2 đứng quanh lõi phòng trong BossCoreRadius u thì chỉ lệch BossCoreLean u.
-  BossFootDown: 240, BossFootUp: 173, BossCoreRadius: 4.4, BossCoreLean: 1.5,
+  // pha 2 lệch tối đa BossLean2 u, đứng quanh lõi phòng trong BossCoreRadius u thì chỉ lệch BossCoreLean u, trừ lúc lõi Scrapmaw lộ.
+  BossFootDown: 240, BossFootUp: 173, BossLean2: 6, BossCoreRadius: 4.4, BossCoreLean: 1.5,
 };
 /** Số riêng của màn chạm, máy tính trả null nên nơi gọi viết `soCham(...) ?? số máy tính`. */
 export const soCham = (ctx, ten) => (mayManCham() ? param(ctx, `Camera.${ten}Touch`, CHAM[ten]) : null);

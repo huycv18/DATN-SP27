@@ -119,7 +119,7 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
   };
   applyCameraParams();
   let dauTruong = 0; // 0 là khung thường, 1 là khung trận boss, chuyển dần
-  let lui = 0; // màn chạm: 0 khung pha 1, 1 khung pha 2 (2.10), lùi trong 2 giây Scrapmaw rời tổ
+  let lui = 0; // màn chạm: 0 khung pha 1, 1 khung pha 2 (2.10), lùi trong 2 giây sau khi Scrapmaw đáp xuống
 
   const step = (input) => {
     Object.assign(ctx.input, emptyInput(), input);
@@ -151,7 +151,7 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
       const boss = bossDangDanh(ctx);
       dauTruong += ((boss ? 1 : 0) - dauTruong) * Math.min(1, DT / 0.5);
       // Hết trận thì giữ lui để khung thu về một mạch theo dauTruong, thu xong mới xóa.
-      if (boss) lui = Math.max(0, Math.min(1, lui + (boss.state === 'p1' ? -DT : DT) / 2));
+      if (boss) lui = Math.max(0, Math.min(1, lui + (boss.state === 'p2' ? DT : -DT) / 2));
       else if (dauTruong < 0.01) lui = 0;
       const khung1 = soCham(ctx, 'BossSize'); // null là máy tính
       const khung = khung1 === null ? BOSS_CAMERA_SIZE : khung1 + (soCham(ctx, 'BossSize2') - khung1) * lui * lui * (3 - 2 * lui);
@@ -160,9 +160,10 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
       if (xaCo === null) truot = boss ? truotVeBoss(ctx.player, boss) : truotNgam(camera, ctx.player, ctx.input, Number(tam)) ?? truotVeTram(ctx.map, ctx.player);
       else {
         // GD-160: chỉ còn lệch về Scrapmaw và về cửa trạm, cả hai đổi chậm. Lệch boss đi có trần tốc độ, kể cả lúc hết trận.
-        // Pha 2 đứng quanh lõi phòng thì bớt lệch, để thấy đường ra khỏi vùng phóng điện.
-        const gan = boss?.state === 'p2' && Math.hypot(ctx.player.x - boss.core.x, ctx.player.z - boss.core.z) <= soCham(ctx, 'BossCoreRadius');
-        const dich = boss ? truotVeBoss(ctx.player, boss, gan ? soCham(ctx, 'BossCoreLean') : BOSS_LECH) : { x: 0, z: 0 };
+        // Pha 2 đứng quanh lõi phòng thì bớt lệch, để thấy đường ra khỏi vùng phóng điện. Lõi Scrapmaw lộ thì phòng không phóng.
+        const p2 = boss?.state === 'p2';
+        const gan = p2 && !boss.exposed && Math.hypot(ctx.player.x - boss.core.x, ctx.player.z - boss.core.z) <= soCham(ctx, 'BossCoreRadius');
+        const dich = boss ? truotVeBoss(ctx.player, boss, gan ? soCham(ctx, 'BossCoreLean') : p2 ? soCham(ctx, 'BossLean2') : BOSS_LECH) : { x: 0, z: 0 };
         const [ex, ez] = [dich.x - lx, dich.z - lz];
         const P = camera.proj();
         const xa = Math.hypot(P.X(ex, ez), P.Y(ex, ez)) * camera.scale(); // px ảo
