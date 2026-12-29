@@ -163,3 +163,4 @@ Mã lớn nhất đã cấp: GD-129
 | GD-156 | game-moi | Camera gần hơn trên điện thoại, nhân vật to hơn 36%, nhìn trước theo hướng bay. Đề `projects/game-moi/briefs/dot62-camera-dien-thoai.md` | Tech Lead giao Dev 1, gd-combat soát Scrapmaw | GDM soi ba ảnh, Lead xem trên máy | doing (bản 140) |  |
 | GD-157 | game-moi | Bỏ vạch đứt nối nhân vật xuống bóng và mũi tên hướng xuống (`render.mjs`, đoạn vẽ vòng người chơi) | Dev 1 | Lead xem | doing (bản 140) |  |
 | GD-158 | game-moi | Bản đồ phóng bằng hai ngón trên điện thoại, vùng đã mở giữ qua ngày. Đề `projects/game-moi/briefs/dot63-ban-do.md` | Tech Lead giao một Dev | Lead chơi hai ngày liền | doing (bản 141) |  |
+| GD-159 | game-moi | Bảng cheat: nhảy tiến trình, Tally và đồ, vũ khí, lúc bay, trận và Cảng. Đề `projects/game-moi/briefs/dot64-bang-cheat.md` | Tech Lead giao một Dev | GDM soi năm thẻ, Lead dùng thử | doing (bản 141) |  |
