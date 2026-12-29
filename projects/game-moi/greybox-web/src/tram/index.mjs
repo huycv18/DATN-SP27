@@ -139,23 +139,24 @@ export function timDuong(san, a, b) {
   for (let i = truoc[dich]; i >= 0 && i !== dau; i = truoc[i]) o.push(tamO(i));
   o.push(a);
   o.reverse();
-  // Chừa 1 px mỗi bên để đi giữa hai lần xét không lẹm góc.
-  const thong = ([ax, ay], [bx, by]) => {
-    const n = Math.ceil(Math.hypot(bx - ax, by - ay));
-    for (let i = 1; i < n; i++) {
-      const [x, y] = [ax + ((bx - ax) * i) / n, ay + ((by - ay) * i) / n];
-      if (![[-1, -1], [1, -1], [-1, 1], [1, 1]].every(([u, v]) => diDuoc(san, x + u, y + v))) return false;
-    }
-    return true;
-  };
   const ra = [];
   for (let i = 0; i < o.length - 1;) {
     let k = o.length - 1;
-    while (k > i + 1 && !thong(o[i], o[k])) k--;
+    while (k > i + 1 && !thong(san, o[i], o[k])) k--;
     ra.push(o[k]);
     i = k;
   }
   return ra;
+}
+
+/** Đi thẳng được từ a tới b, tức giữa hai điểm không có vách. Chừa 1 px mỗi bên để giữa hai lần xét không lẹm góc. */
+function thong(san, [ax, ay], [bx, by]) {
+  const n = Math.ceil(Math.hypot(bx - ax, by - ay));
+  for (let i = 1; i < n; i++) {
+    const [x, y] = [ax + ((bx - ax) * i) / n, ay + ((by - ay) * i) / n];
+    if (![[-1, -1], [1, -1], [-1, 1], [1, 1]].every(([u, v]) => diDuoc(san, x + u, y + v))) return false;
+  }
+  return true;
 }
 
 // ---- Người ----
@@ -362,7 +363,7 @@ export function toiPhong(ctx, id) {
 export const choNPC = (g, ma) => (g.milestones[NPC[ma].moc] ? NPC[ma][g.rooms[NPC[ma].kh] ? 'cho' : 'buong'] : null);
 
 // Lời nhắc ở chỗ E gần nhất, của phòng hay của người.
-function loiNhac(ctx, p) {
+function loiNhac(ctx, p, san) {
   const g = ctx.game;
   let tot = null;
   let d = TAM;
@@ -374,7 +375,8 @@ function loiNhac(ctx, p) {
   for (const id of Object.keys(NPC)) {
     const cho = viTriNPC(ctx, id);
     const v = cho && xa(p.x, p.y, ...cho);
-    if (cho && v <= d && phongTai(p.x, p.y) === phongTai(...cho)) { d = v; tot = { id, chu: 'Nói chuyện' }; } // không nói xuyên vách
+    // Không nói xuyên vách: cùng phòng, hay ở cửa thì đi thẳng tới nhau được.
+    if (cho && v <= d && (phongTai(p.x, p.y) === phongTai(...cho) || thong(san, [p.x, p.y], cho))) { d = v; tot = { id, chu: 'Nói chuyện' }; }
   }
   return tot;
 }
@@ -452,7 +454,7 @@ export function step(ctx, dt) {
   t.phong = phongTai(p.x, p.y);
   cua(t, ctx, st, dt);
   buocNPC(ctx, st, t, dt);
-  t.prompt = loiNhac(ctx, p);
+  t.prompt = loiNhac(ctx, p, st.san);
   if (input.interact && t.prompt) { noiChuyen(ctx, t.prompt.id); ctx.events.emit('tram:mo', { id: t.prompt.id }); }
 
   st.keo.update(t.x, t.z, dt);

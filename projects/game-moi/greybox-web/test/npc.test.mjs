@@ -6,8 +6,10 @@ import { createCamera } from '../src/core/camera.mjs';
 import { emptyInput } from '../src/core/world.mjs';
 import { napC1 } from '../src/data/chuong-1.mjs';
 import { GOC } from '../src/tram/du-lieu.mjs';
+import { createRng } from '../src/core/rng.mjs';
 
 const DT = 1 / 50;
+Math.random = createRng(182); // lịch và chỗ Ingrid tới là ngẫu nhiên, test cần lần nào cũng như nhau
 const C1 = await napC1();
 const MA = 'NPC-INGRID';
 const game = (sua, moc, them) => ({ where: 'station', phase: 'morning', storage: { items: {} }, rooms: Object.fromEntries(['KH04', 'KH05', 'KH06', 'KH07', 'ENG1'].map((r) => [r, sua.includes(r)])), milestones: moc, items: {}, ...them });
@@ -59,15 +61,34 @@ test('10 phút: đi và về, không ra ngoài sàn, không đứng chắn chỗ
   assert.ok(toi.size >= 2, `chỉ tới ${toi.size} chỗ`);
 });
 
+/** Chỗ sát cạnh q (0,6 u) mà người chơi đứng được và đi thẳng tới được, tức không có vách ở giữa. khac: chỉ lấy chỗ ngoài vòng phòng của q. */
+function satCanh(san, q, khac = false) {
+  const a = tram.tuTranh(...q);
+  for (let h = 0; h < 16; h++) {
+    const b = { x: a.x + 0.6 * Math.cos((h * Math.PI) / 8), z: a.z + 0.6 * Math.sin((h * Math.PI) / 8) };
+    const thang = Array.from({ length: 21 }, (_, k) => tram.sangTranh({ x: a.x + ((b.x - a.x) * k) / 20, z: a.z + ((b.z - a.z) * k) / 20 })).every((t) => tram.diDuoc(san, t.x, t.y));
+    const t = tram.sangTranh(b);
+    if (thang && (!khac || tram.phongTai(t.x, t.y) !== tram.phongTai(...q))) return b;
+  }
+  return null;
+}
+const DUNG_CANH = (ctx, cho) => { Object.assign(ctx.tram, cho, { duong: [] }); buoc(ctx); return [ctx.tram.prompt?.id, ctx.tram.prompt?.chu]; };
+
+test('đứng sát ở cửa, ngoài vòng phòng của Ingrid mà không có vách thì vẫn nói được', () => {
+  const ctx = tao(DU());
+  const san = tram.taoSan(DU(), new Set([MA]));
+  let cho = null;
+  for (let i = 0; i < 300 / DT && !cho; i++) { buoc(ctx); if (u(viTriNPC(ctx, MA), nha()) > 0.5) cho = satCanh(san, viTriNPC(ctx, MA), true); }
+  assert.ok(cho, 'Ingrid không đi ngang cửa nào');
+  assert.deepEqual(DUNG_CANH(ctx, cho), [MA, 'Nói chuyện']);
+});
+
 test('nói chuyện thì đứng lại quay về người chơi, cuối ngày và dấu mục tiêu thì ở chỗ làm', () => {
   const ctx = tao(DU());
   const n = () => viTriNPC(ctx, MA);
   for (let i = 0; i < 300 / DT && u(n(), nha()) < 1.5; i++) buoc(ctx);
   assert.ok(u(n(), nha()) >= 1.5, 'không đi đâu');
-  const p = tram.tuTranh(...n());
-  Object.assign(ctx.tram, { x: p.x + 0.6, z: p.z, duong: [] });
-  buoc(ctx);
-  assert.deepEqual([ctx.tram.prompt?.id, ctx.tram.prompt?.chu], [MA, 'Nói chuyện']);
+  assert.deepEqual(DUNG_CANH(ctx, satCanh(tram.taoSan(DU(), new Set([MA])), n())), [MA, 'Nói chuyện']);
   buoc(ctx, { interact: true });
   const tai = n();
   buoc(ctx, {}, 40);
