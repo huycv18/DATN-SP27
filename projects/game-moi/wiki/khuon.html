@@ -71,6 +71,9 @@ const the = (m) => `<article id="m-${m.ma}">
   <dl>${m.dong.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${chu(v)}</dd></div>`).join('')}</dl>
 </article>`;
 
+const cuon = () => $('#nhom [aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+document.fonts.addEventListener('loadingdone', cuon); // font về sau làm thẻ mục rộng ra
+addEventListener('resize', cuon);
 function ve() {
   const [id, ...ma] = location.hash.slice(1).split('--');
   const tu = chuan($('#tim').value.trim());
@@ -79,7 +82,7 @@ function ve() {
   // Đang tìm thì tìm trên mọi mục.
   const ds = (tu ? DATA : [loai]).map((l) => [l, l.muc.filter((m) => m.tim.includes(tu))]).filter(([, muc]) => muc.length);
   $('#xem').innerHTML = ds.map(([l, muc]) => `<h2>${esc(l.ten)}</h2><div class="luoi">${muc.map(the).join('')}</div>`).join('') || '<p>Không có gì khớp.</p>';
-  $('#nhom [aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  cuon();
   const dich = document.getElementById(`m-${ma.join('--')}`);
   if (dich) { dich.classList.add('chon'); dich.scrollIntoView({ block: 'start' }); } else scrollTo(0, 0);
 }

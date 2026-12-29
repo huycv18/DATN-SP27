@@ -98,7 +98,15 @@ const HOAT_DONG = [
   ['chan-doan', 'Chẩn đoán', 'Sau khi đã từng nén thải và làm mát', 'Nhận việc, xem tín hiệu 6 module và chọn module bất thường.'],
 ];
 
-export function dungDuLieu(c1) {
+// Hazard chưa có trong config/chuong-1, game đọc từ file map.
+export const docMap = () => JSON.parse(readFileSync(join(GAME, 'ban-giao/greybox-web/greybox-map.json'), 'utf8'));
+const HAZARD = [ // [mã, tên, hình, làm gì người chơi, cách né]
+  ['H01', 'Mảnh trôi', 'Khối đá hoặc xác trôi thẳng ngang lối đi. Có vệt bụi phía trước và mũi tên ở mép màn', 'Va trúng thì bị hất ra', 'Đi trước hoặc sau nó, hoặc nấp sau vật lớn'],
+  ['H02', 'Cáp chập', 'Cáp đứt, loé tia lửa nhỏ và rè lên trước khi phóng điện', 'Trúng thì bị choáng', 'Qua lúc điện tắt, hoặc đi vòng. Cáp trong khoang máy tắt khi đánh @BS-1'],
+  ['H03', 'Ống xì', 'Luồng khí, hơi trắng rỉ ra trước khi xì', 'Không mất Oxy, chỉ đẩy lệch hướng', 'Bay xuôi luồng để đi nhanh, hoặc chờ lúc nghỉ'],
+];
+
+export function dungDuLieu(c1, map = docMap()) {
   const P = (bang, dong, truong) => {
     const v = c1.so[bang]?.[dong]?.[truong];
     if (v == null) throw new Error(`ThamSoDon thiếu ${bang} ${dong} ${truong}`);
@@ -269,11 +277,22 @@ export function dungDuLieu(c1) {
     bang('Điện thoại', [['Cầm máy', CACH_CHAM.dau], ...CACH_CHAM.muc, ['Về trạm', `${CACH_CHAM.ve[1]} ${CACH_CHAM.ve[2]}`], ['Bình Oxy', CACH_CHAM.ve[3]]]),
   ];
 
+  // Hazard
+  const hazard = HAZARD.map(([ma, ten, thay, lam, ne]) => {
+    const p = map.HazardProfile.find((x) => x.HazardProfileID === ma);
+    if (!p) throw new Error(`greybox-map.json thiếu ${ma}`);
+    return muc(ma, ten, '', [
+      ['Nhận ra', thay], ['Tác hại', `${p.OxyDamage ? `Mất ${p.OxyDamage} Oxy. ` : ''}${lam}${p.OxyDamage && map.HazardMotion.find((x) => x.HazardProfileID === ma)?.StunDuration ? ` ${so(map.HazardMotion.find((x) => x.HazardProfileID === ma).StunDuration)} giây` : ''}`],
+      ['Báo trước', `${so(p.TelegraphDuration)} giây`], ['Nhịp', p.ActiveDuration ? `Bật ${so(p.ActiveDuration)} giây, nghỉ ${so(p.Cooldown)} giây` : 'Trôi liên tục'], ['Cách né', ne],
+    ]);
+  });
+
   return [
     { id: 'cach-choi', ten: 'Cách chơi', muc: choi },
     { id: 'nhan-vat', ten: 'Nhân vật', muc: nhanVat },
     { id: 'driftlife', ten: 'Driftlife', muc: driftlife },
     { id: 'scrapmaw', ten: 'Scrapmaw', muc: boss },
+    { id: 'hazard', ten: 'Hazard', muc: hazard },
     { id: 'trang-bi', ten: 'Trang bị', muc: trangBi },
     { id: 'vat-pham', ten: 'Vật phẩm', muc: [...vatPham, ...diem] },
     { id: 'hang-ban', ten: 'Hàng bán', muc: hang },
