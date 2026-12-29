@@ -31,7 +31,7 @@ Cột "từ" là khung ngay trước đó. Giây tính theo trần tốc độ �
 
 | Ưu tiên | Lúc | Đổi | Máy tính: từ, tới | Giây vào / ra | Điện thoại: từ, tới | Giây vào / ra |
 |---|---|---|---|---|---|---|
-| 1 | Hạ Scrapmaw | Lại gần, giữ 1,5 giây từ lúc tới nơi | 6 tới 4,6 | 1,4 / 1,2 | 5,4 tới 4,4 | 1,5 / 1,2 |
+| 1 | Hạ Scrapmaw | Lại gần, giữ 1,5 giây từ lúc tới nơi | 6 tới 4,8 | 1,2 / 1,2 | 5,4 tới 4,6 | 1,2 / 1,5 |
 | 1 | Scrapmaw rời tổ sang phase 2 | Lùi ra | 6 tới 6,4 | 2,0 / theo trận | 4,6 tới 5,4 | 2,0 / theo trận |
 | 2 | Nói chuyện với Ingrid, Linh, khách đặc biệt | Lại gần, hai người vào giữa | 5,7 tới 4,8 | 0,9 / 0,9 | 4,2 tới 3,6 | 0,9 / 0,9 |
 | 2 | Lần đầu thấy một khu, Station Cinder, xác tàu lớn | Lùi ra, giữ 2 giây, mỗi nơi một lần | 5,7 tới 7,0 | 1,4 / 1,4 | 3,6 tới 4,8 | 1,8 / 1,8 |
@@ -44,9 +44,9 @@ Khung trước đó khác cột "từ" (ví dụ đang cầm súng) thì tính l
 ### Hạ Scrapmaw: số đo của gd-combat
 
 - Sau khi nó chết, trong phòng không còn gì gây sát thương. 10 trận mã thật, 12 giây sau khi hạ, không lượt trúng nào.
-- Điện thoại dừng ở 4,4: thân gần trọn trong khung 99%. Ở 3,8 chỉ còn 83%.
+- Điện thoại dừng ở 4,6, đừng vào gần hơn 4,4: ở 4,4 thân gần trọn trong khung 99%, ở 3,8 chỉ còn 83%.
 - Giữ phần camera lệch về thân tới hết cảnh. Mã hiện bỏ lệch ngay khi nó chết, làm thân gần trọn còn 78 tới 82%.
-- Thay đoạn tự thu khung lúc hết trận đang có, đừng chồng lên. Khung đi một chiều: 5,4, tới 4,4, giữ, rồi 3,6.
+- Thay đoạn tự thu khung lúc hết trận đang có, đừng chồng lên. Khung đi một chiều: 5,4, tới 4,6, giữ, rồi 3,6.
 - Lần sau không chạy P3 thì dòng này không khóa điều khiển. Oxy vẫn hao, người mới thắng chỉ còn chừng 24 tới 35.
 
 ### Đã bỏ: lại gần khi lộ lõi
@@ -88,7 +88,7 @@ Góc camera của game đã khóa (45, 45, 0), nên không xoay và không ngẩ
 |---|---|---|---|---|
 | P1 | Vào trận Scrapmaw | Từ người chơi, lia dọc một xúc tu lên tới miệng. Giữ yên lúc nó xòe răng gầm. Kéo ra khung trận | 4 | Lần đầu. Đánh lại thì bản 1 giây, chỉ kéo ra |
 | P2 | Scrapmaw rời tổ | Bám theo thân nó bứt khỏi trụ, dừng khi nó đáp xuống | 2,5 | Mỗi trận |
-| P3 | Hạ Scrapmaw | Chậm thời gian, đẩy vào thân đang đổ. Giữ yên. Lia sang lõi rơi ra rồi về người chơi | 4 | Mỗi lần hạ |
+| P3 | Hạ Scrapmaw | Chậm thời gian, đẩy vào thân đang đổ, tới cỡ của dòng Hạ Scrapmaw ở bảng trên. Giữ yên. Lia sang lõi rơi ra rồi về người chơi | 4 | Mỗi lần hạ |
 | P4 | Lần đầu thấy một nơi | Lia tới mốc lớn của nơi đó và kéo ra. Giữ yên. Lia về | 3,5 tới 5 | Mỗi nơi một lần |
 | P5 | Ingrid hoặc Linh tỉnh dậy | Đẩy chậm vào buồng ngủ. Nắp mở, người ngồi dậy. Giữ yên rồi vào lời thoại | 4 | Một lần mỗi người |
 | P6 | Sửa xong một khoang | Kéo ra, đèn bật lần lượt, lia qua máy vừa sửa | 3 | Một lần mỗi khoang |
@@ -119,8 +119,8 @@ Tính từ bảng hình và tranh nền, chưa xem trong game.
 
 | Điều cần biết | Kết quả |
 |---|---|
-| P3 đẩy tới 4,6 trên máy tính có vỡ nét không | Không. Xác Scrapmaw, tấm khớp phase 2 và mảnh neo có 108 px mỗi u, màn cần 118, tức phóng 1,09 lần |
-| P3 tới 4,4 trên điện thoại | Không. Xa hơn khung bay thường 3,6 nên nét hơn lúc đang chơi |
+| P3 đẩy tới 4,8 trên máy tính có vỡ nét không | Không. Xác Scrapmaw, tấm khớp phase 2 và mảnh neo có 108 px mỗi u, màn cần 113, tức phóng 1,04 lần |
+| P3 tới 4,6 trên điện thoại | Không. Xa hơn khung bay thường 3,6 nên nét hơn lúc đang chơi |
 | Cinder có hở nền khi lùi ra không | Không. 300 chỗ đứng, mỗi chỗ thử khung 7,0 máy tính và 5,4 điện thoại, đều kín hình |
 | Bến Ember khi lùi ra 7,0 | Có thể lộ mép cắt bên trái khi người đứng ở z trên 43 (ở khung 5,7 là trên 46). P4 đừng chạy khi còn cách cửa khí dưới 15 u |
 
@@ -128,7 +128,7 @@ Ba chỗ hình có thể hỏng khi lia, Dev 1 để ý lúc dựng:
 
 1. **Hình nạp trễ.** Hình được xin theo chỗ camera đang đứng. Lia tới mốc xa thì phải xin hình ở điểm đến trước ít nhất 1 giây, nạp chưa đủ thì hoãn cảnh.
 2. **Vách và nóc trong Cinder** ẩn theo chỗ người đứng, không theo camera. Lia sang phòng khác thì vách phòng đó hiện lại và che cảnh. Ẩn theo điểm camera nhìn trong lúc chạy cảnh.
-3. **Scrapmaw phase 1 bản 2D** chỉ có 70 px mỗi u, đẩy tới 4,6 sẽ mờ rõ (phóng 1,7 lần). P1 chờ bản 3D là đúng.
+3. **Scrapmaw phase 1 bản 2D** chỉ có 70 px mỗi u, đẩy tới 4,8 sẽ mờ rõ (phóng 1,6 lần). P1 chờ bản 3D là đúng.
 
 ## Làm trước
 
