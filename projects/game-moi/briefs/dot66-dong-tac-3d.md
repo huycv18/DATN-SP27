@@ -1,8 +1,8 @@
-# Đợt 66: bảng động tác 3D của Scrapmaw (GD-163)
+# Bảng động tác 3D của Scrapmaw (GD-163, GD-169)
 
 Người viết: gd-combat, 2026-12-29. Người dùng: Dev dựng mẫu, Art Lead vẽ bảng góc nhìn. Đề: `dot66-driftlife-muot-boss-3d.md` phần B. Luật đòn: `../gdd/he-thong/combat-driftlife.md` 2.12.
 
-Bảng này thay phần hình pha 1 của `dot57-dong-tac-scrapmaw.md`. Pha 2 vẫn theo dot57 cho tới khi Lead xem mẫu. Mọi số ở đây là PROPOSED và chỉ là hình: không đổi thời gian báo, vùng trúng, Oxy, độ bền.
+Lead chốt đổi sang 3D ngày 2026-12-29. Mục 1 tới 12 là phase 1, mục 13 trở đi là phase 2. Bảng này thay `dot57-dong-tac-scrapmaw.md`, bảng đó chỉ còn cho bản 2D dự phòng. Mọi số ở đây là PROPOSED và chỉ là hình: không đổi thời gian báo, vùng trúng, Oxy, độ bền.
 
 ## 1. Vì sao đòn hiện tại trông giả
 
@@ -108,7 +108,7 @@ Xúc tu vung lúc nghỉ không gây sát thương. Nó phải ở sát thân v�
 
 Neo vỡ có thể tới ở bất kỳ giây nào của đòn và hủy đòn đó. Tay chưa phóng thì rụt về trong 0,1 giây. Tay đang bay từ 0,1 giây cuối của lúc báo thì hất lên cao trên 1,2 rồi văng về, không được đập sàn, vì đòn đó không gây sát thương.
 
-Neo thứ ba vỡ thì vào chuyển pha. Mẫu chưa có pha 2, nên đổi sang bản 2D ngay lúc gầm, giấu chỗ đổi sau lớp bụi `boss:phase`.
+Neo thứ ba vỡ thì vào chuyển phase, theo mục 14.
 
 ## 8. Khựng hình và rung
 
@@ -159,31 +159,266 @@ Không số nào của đòn cần đổi để làm mẫu. Cú phóng 0,08 giâ
 3. Trúng đạn, neo vỡ.
 4. Quét càng bản tối thiểu, xúc tu lăn sát sàn.
 
-## 13. Đâm vách và lộ lõi (pha 2, GD-164)
+# Phần hai: phase 2 (GD-169)
 
-Chưa nằm trong mẫu pha 1. Ghi trước để rig pha 2 có đủ khớp. Luật ở `../gdd/he-thong/combat-driftlife.md` 69 tới 69g.
+Từ mục 13 trở đi là phase 2, viết theo `../../../docs/knowledge/indie/dong-tac-3d-7-buoc.md`. Luật ở `../gdd/he-thong/combat-driftlife.md` 2.12, luật 67 tới 72a. Giờ báo, vùng trúng, vùng va chạm không đổi. Mọi số là PROPOSED và chỉ là hình.
 
-**Lấy đà** 1,4 giây, phải khác hẳn cú hãm ngay từ 0,2 giây đầu:
+## 13. Cơ thể và quy ước phase 2
 
-| Giây | Động tác |
+Số đo của Art trong `so-do-pha-2.json`, phóng 1,35 lần để miệng bằng phase 1 (bán kính 1,08 u). Đo trên khối:
+
+| Bộ phận | Số | Hệ quả |
+|---|---|---|
+| Dài thân, từ miệng tới chót đuôi | 8,3 u. Phase 1 dài 17,2 u | Lúc rời tổ thân phải co lại còn một nửa và dày lên (mục 14) |
+| Bán kính thân chỗ to nhất | 1,31 u. Phase 1 là 1,03 | Cùng một con, co ngắn thì mập ra, đúng thể tích |
+| Mũi đầu | Trước tâm 2,7 u | Vùng va chạm chỉ 2 u, nên lúc lao hình phải lùi 0,5 u |
+| Chót đuôi | Sau tâm 4,5 u, cao 4,9 u | Đuôi bắc qua được đỉnh trụ |
+| Càng C1, C2, C3 | Dài 4,05, 3,55, 4,05 u, bắp dày 0,92 u | C1, C2 với tới vách lúc hãm, C3 thì không |
+
+**Trục.** *dọc* dương là về phía mặt nó, *ngang* dương là phía C1, *cao* tính từ sàn. Gốc là tâm thân của mô phỏng. Móng lúc rình: C1 (1,4, 2,6, 0), C2 (2,0, -1,5, 0), C3 (0,1, -2,5, 0).
+
+**Tựa và quăng.** Mỗi bảng ghi rõ từng bộ phận:
+
+- **TỰA**: dùng IK. Móng đứng yên trên sàn hay vách, thân di chuyển quanh nó. Trượt không quá 0,05 u.
+- **quăng**: dùng FK, dẫn từ gốc. Khớp xa trễ hơn khớp gần:
+
+| Chuỗi | Trễ so với gốc |
 |---|---|
-| 0 tới 0,2 | Đầu ngửa, hàm mở 1,2, gầm. Ba càng ép sát thân |
-| 0,2 tới 0,8 | Lùi thẳng ra sau tới khi đủ 4 u đà. Thân cuộn chữ S sâu gấp rưỡi cú hãm, đuôi quấn sát |
-| 0,8 tới 1,4 | Ghìm yên, đầu hạ xuống chĩa đúng vệt, răng khép |
+| Càng: vai, khuỷu, cổ móng, ngón | 0, 0,04, 0,08, 0,11 giây |
+| Đuôi: hông, một phần ba, hai phần ba, chót | 0, 0,06, 0,12, 0,18 giây |
+| Cổ, đầu, hàm | 0, 0,05, 0,08 giây |
+| Gai lưng | 0,05 giây sau chỗ thân mang nó |
 
-**Húc và lộ lõi.** Mốc 0 là lúc mô phỏng tính chạm:
+Lúc nào cũng phải có ít nhất hai chỗ tựa, trừ khi đang lao và đang dội.
 
-| Giây | Thân và đầu | Ngực và lõi | Hiệu ứng |
+**Giới hạn khớp**
+
+| Khớp | Từ | Tới |
+|---|---|---|
+| Thân, mỗi đốt cong | -18 độ | 18 độ |
+| Thân co giãn | 0,85 | 1,1 |
+| Cổ cúi, ngửa | Cúi 40 độ | Ngửa 60 độ |
+| Vai càng, ra trước và ra sau | Sau 70 độ | Trước 100 độ |
+| Khuỷu | 20 độ | 150 độ |
+| Đuôi, mỗi đốt | 25 độ mỗi bên | |
+| Hàm | 0,75 | 1,25 |
+
+**Giờ.** T tính từ lúc bắt đầu báo. Luật 72a cộng tới 0,25 giây vào giờ báo: phần cộng dồn hết vào đoạn lấy đà, các mốc từ lúc ghìm trở đi tính ngược từ lúc hết báo.
+
+**Quay mặt.** Mô phỏng xoay mặt tức thì lúc khóa hướng. Hình quay tới vệt trong 0,35 giây đầu bằng hai bước càng, dù phải quay cả 180 độ. Vệt báo vẫn hiện ngay.
+
+**Đuôi gặp vách hay trụ** thì cong lên hoặc bẻ về phía trống, không xuyên qua.
+
+## 14. Rời tổ (2 giây, miễn sát thương)
+
+Ý chính: vẫn là con rắn đang quấn, nó tháo mình ra khỏi trụ rồi co lại thành con thú. Không đổi khối, không mờ chéo. Ba luật giữ cho nó liền:
+
+1. **Thân đi theo vết của đầu.** Mỗi điểm trên thân đi lại đúng đường đầu đã đi, trễ theo khoảng cách tới đầu. Vòng quấn tự tháo từ trên xuống, không cần diễn riêng.
+2. **Co ngắn thì dày lên.** Dài 17,2 xuống 8,3 u, bán kính 1,03 lên 1,31 u, cùng một lúc. Ngấn da dồn lại dày hơn.
+3. **Đuôi rời trụ sau cùng.** Khúc dưới siết trụ làm điểm tựa để hất đầu đi.
+
+Mô phỏng giữ thân ở tâm trụ tới giây 2,00 rồi đặt sang chỗ cách tâm trụ 3,2 u về phía cửa. Hình phải tới đúng chỗ đó trước giây 2,00.
+
+| Giây | Đầu và thân trên | Khúc dưới và đuôi | Càng và xúc tu | Hiệu ứng |
+|---|---|---|---|---|
+| 0 tới 0,08 | Khựng theo `hold_break` | **TỰA** cả vòng quấn vào trụ | Xúc tu cuối đứt sát neo | Như mục 7 |
+| 0,08 tới 0,35 | Giật về phía đối diện neo vừa đứt 0,3 u | **TỰA** vào trụ, vòng nảy lỏng 6% | Xúc tu cuối quăng về | Không |
+| 0,35 tới 0,75, nén | Đầu rụt xuống phía sau trụ, xa cửa. Hàm khép 0,75 | **TỰA**, siết vào 10% | Ba xúc tu đứt rút vào thân, chỉ còn ba gốc cụt. Gốc phình 1,2 lần rồi xẹp | Trụ kêu, bụi rơi. Bóng bắt đầu loang ở chỗ sắp đáp |
+| 0,75 tới 1,10, tháo | Đầu bật lên qua đỉnh trụ, cao nhất 5 u, vòng sang phía cửa. Thân chạy theo vết | **TỰA** khúc dưới, trượt quanh trụ một phần tư vòng | Càng còn ép dưới bụng | Trụ và ba tấm neo gãy rung |
+| 1,10 tới 1,30, đổ | Đầu lao xuống về phía cửa. Thân bắt đầu co ngắn | Khúc dưới tuột khỏi trụ, rời hẳn ở 1,30 | C2, C1, C3 bung ra lần lượt ở 1,15, 1,20, 1,25, quăng | Đổi tranh trụ sang `CORE_phong` ở 1,30 |
+| 1,30 tới 1,50, đáp | Ngực dằn xuống, lún 0,25 u ở 1,42. Co xong ở 1,50 | Đuôi quăng qua đầu trụ, rơi về sau | C2 chạm sàn 1,30, C1 1,34, C3 1,38, rồi cả ba **TỰA** | Bụi vòng quanh mỗi móng. Đồ trong phòng nảy |
+| 1,50 tới 1,75, vươn | Thân trước dựng 30 độ, cả con to 1,15 lần. Đầu chĩa vào người chơi, hàm 1,25, gầm | Đuôi quất xuống sàn ở 1,55 rồi **TỰA** | **TỰA** C2, C3. C1 giơ cao 3,5 u, quăng | Sóng bụi từ miệng ra |
+| 1,75 tới 2,00, hạ | Về cỡ 1, hạ thấp vào dáng rình | Đuôi nhấc, về vẫy chậm | C1 cắm sàn ở 1,90, **TỰA** cả ba | Bóng thu về cỡ thật |
+
+## 15. Rình (giữa các đòn)
+
+Bay đuổi 2,4 u mỗi giây. Hình là bò sát sàn chứ không trôi: càng bám và kéo thân đi.
+
+| Bộ phận | Động tác | Số |
+|---|---|---|
+| Thân | Hạ thấp, bụng cách sàn 0,25 u, lưng gồ. Nhấp nhô theo mỗi lần một càng kéo | Lên xuống 0,08 u, nghiêng 4 độ về phía càng đang nhấc |
+| Càng | Từng cái một: C2, C1, C3. Hai cái kia luôn **TỰA** | Vòng 0,9 giây: tựa 0,6, nhấc và đưa tới 0,3. Mỗi bước 1,45 u. Cao nhất 0,5 u |
+| Nhịp bước theo quãng đi | Đứng thì không bước, đi nhanh hơn thì vòng ngắn lại. Không chạy theo đồng hồ | Bước dài đúng bằng quãng thân đi trong lúc tựa |
+| Đầu | Bám người chơi, giữ yên trên màn trong khi thân nhấp nhô | Trễ 0,15 giây. Nhanh nhất 240 độ mỗi giây. Nhô không quá 0,03 u |
+| Hàm | Răng nghiến lệch nhau giữa hai vòng | 0,9 tới 1,0, vòng 1,6 giây |
+| Đuôi | Dựng, chót vẽ hình số tám chậm, quăng | Vòng 2,4 giây, ngang 0,9 u, cao 0,4 u |
+| Thở | Phồng từ ngực ra đuôi | Vòng 2 giây, 3%. Lõi còn hai nấc trở xuống thì 1,4 giây, 5% |
+
+Dừng quá 1 giây thì C1 cào sàn tại chỗ: nhấc 0,3 u, kéo về 0,6 u trong 0,35 giây, để lại vệt xước mờ dần.
+
+## 16. Cú hãm (báo 1,25 giây)
+
+Dáng nhận ra: **thân thấp, càng dang, miệng ngậm**. Khác cú đâm ở chỗ không gầm, không lùi.
+
+| T (giây) | Thân | Đầu, hàm | Càng | Đuôi |
+|---|---|---|---|---|
+| 0 tới 0,35, quay | Quay về vệt | Tới trước thân 0,1 giây. Hàm 0,85 | Hai bước xoay, luôn hai cái **TỰA** | Quăng, trễ ra ngoài vòng quay |
+| 0,35 tới 0,95, co | Co 0,88, hạ 0,25 u, hai khúc cong chữ S 14 độ mỗi đốt | Rụt về 0,4 u, cúi 10 độ | **TỰA** cả ba, dang rộng thêm 0,3 u, móng bấu | Cuộn về bên C3 |
+| 0,95 tới 1,15, ghìm | Đứng yên, run 0,03 u | Khóa thẳng vệt, hàm 0,75 | **TỰA** | Đứng yên |
+| 1,15 tới 1,25, đạp | Duỗi ra 1,0, chồm tới 0,3 u | Dẫn trước, hàm mở 1,1 | **TỰA**, duỗi thẳng, rời sàn đúng 1,25. C3 rời sau cùng | Bắt đầu duỗi |
+
+| Lao, giây tính từ hết báo | Động tác |
+|---|---|
+| Suốt đường lao | Thân thẳng 1,08, hình lùi 0,5 u để mũi đầu trùng mép va chạm. Không chỗ nào tựa. Càng dang ngang rồi quăng ra sau. Đuôi lượn sóng, biên 0,35 u, 4 nhịp mỗi giây |
+| Còn 1,7 u tới chỗ dừng, chừng 0,12 giây | C1, C2 vung ra trước. Tính trước chỗ dừng: tâm thân cách vách hay trụ 3,5 u |
+| Chạm | Mô phỏng dừng tức thì. C1, C2 chạm vách ở cao 1,2 và 0,8 u, đúng lúc đó, rồi **TỰA** vào vách. C3 cắm sàn phía sau, **TỰA** |
+| 0 tới 0,15 sau khi dừng | Thân còn trôi tới 0,35 u rồi bị càng đẩy lại. Khuỷu gập từ 30 tới 95 độ. Đầu còn cách vách ít nhất 1 u |
+| 0,15 tới 0,40 | Đuôi văng quá sang bên 40 độ, kéo hông xoay theo. Càng rời vách ở 0,30 |
+
+Hết đường 14 u mà chưa gặp vách, hoặc sượt trụ mà dừng, thì cả ba càng cắm sàn, để ba vệt cào dài 0,8 u. Cú hãm hai hồi 1 giây: thêm 0,6 giây lắc đầu, đầu quay lại người chơi trước rồi thân theo.
+
+## 17. Cú đâm vách (báo 1,4 giây)
+
+Dáng nhận ra: **lùi, dựng cao, gầm**. Mô phỏng lùi thân ngay từ T 0 với 5 u mỗi giây cho tới khi đủ 4 u đà, lâu nhất 0,8 giây. Càng phải bò lùi theo đúng quãng đó.
+
+| T (giây) | Thân | Đầu, hàm | Càng | Đuôi |
+|---|---|---|---|---|
+| 0 tới 0,80, lùi và gầm | Quay về vệt trong 0,35. Dựng ngực 20 độ. Không cần lùi thì đứng tại chỗ dựng 30 độ | Ngửa 35 độ, hàm 1,25 từ 0,15 tới 0,75, gầm | Bò lùi, bước 0,2 giây, luôn hai cái **TỰA**. Móng cào sàn để vệt | Quăng về trước, cụp xuống |
+| 0,80 tới 1,15, cuộn | Hạ hẳn 0,45 u, co 0,85, cong chữ S 18 độ mỗi đốt | Rụt 0,7 u, cúi 20 độ, hàm khép 0,75 | **TỰA** C1, C2 ngang ngực. C3 lùi ra sau làm bàn đạp, **TỰA** | Quấn sát hông |
+| 1,15 tới 1,30, ghìm | Đứng yên hẳn, không run. Im sau tiếng gầm là lúc đáng sợ nhất | Trán chĩa vệt | **TỰA** | Đứng yên |
+| 1,30 tới 1,40, đạp | Duỗi 1,05, chồm 0,3 u | Dẫn trước, trán cúi, răng vẫn khép | C3 đạp cuối cùng, rời sàn 1,40 | Duỗi thẳng |
+
+**Lao:** cả ba càng ép sát thân, khác hẳn cú hãm. Thân thẳng như mũi khoan, lăn 15 độ. Hình lùi 0,5 u.
+
+**Húc.** Mốc 0 là lúc mô phỏng tính chạm. Từ giây này thân dội 2,8 u trong 0,3 giây, lõi lộ 5 giây.
+
+| Giây | Thân | Đầu | Càng, đuôi | Ngực và lõi |
+|---|---|---|---|---|
+| 0 tới 0,08, khựng | Dồn 0,85. Sóng dồn chạy từ cổ xuống hông | **TỰA** trán vào vách, bẹp 12%, không hở. Đường lao xiên thì ngoặt vuông góc với vách | Càng văng ra trước vì đà, quăng. Đuôi vẫn lao tới, nhổng cao | Vỏ nứt theo đường giữa |
+| 0,08 tới 0,30, dội | Bay ngược, cao nhất 0,8 u. Lăn quanh trục dọc 180 độ cho ngực lên trời, theo chiều ngắn hơn về phía camera | Quăng, ngật ra sau 50 độ | Quăng, xòe | Hai mảnh vỏ bật ở 0,12, mở hết ở 0,32 |
+| 0,30 tới 0,55, rơi | Lưng chạm sàn ở 0,34, **TỰA**. Nảy 0,2 u. Gai lưng ngả sang bên | Rơi xuống sàn ở 0,42, sau thân | Càng rơi sau thân: 0,44, 0,48, 0,52. Đuôi đập sàn 0,55 | Lõi thấy trọn từ 0,38 |
+| 0,55 tới 4,50, choáng | **TỰA** lưng. Nghiêng về camera 20 độ | Lắc chậm 12 độ, vòng 1,6 giây | Càng buông, ngón co giật mỗi 0,9 giây. Đuôi giật nhẹ | Lõi đập 1 nhịp mỗi giây, hai giây cuối nhanh dần tới 3 |
+| 4,50 tới 5,00, tỉnh | Co người, lăn về sấp trong 0,35 giây cuối | Ngóc lên, lắc mạnh hai cái | C2 bấu sàn 4,70, C1 4,80, rồi **TỰA** | Vỏ rung, khép dần tới một nửa |
+| 5,00 | Vào đòn khép | Nhìn người chơi | **TỰA** cả ba | Vỏ sập trong 0,15 giây |
+
+- **Ngực và camera.** Từ 0,38 tới 4,50 hướng ngực lệch khỏi hướng về camera không quá 30 độ, dù húc vách nào. Lưng nằm sàn rồi nghiêng 20 độ thì còn lệch 25. Đầu và càng không che quá một phần tư mặt lõi.
+- **Lõi khớp chỗ bắn.** Vùng trúng là vòng 1,6 u quanh tâm thân trên sàn. Tim lõi cao không quá 1,3 u, nếu không người chơi chỉ chuột vào lõi mà đường ngắm lại trượt ra sau. `CAO_LOI` trong `hieu-ung-song.mjs` đang là 0,67, đổi theo chỗ lõi thật.
+- **Húc trụ** thì như trên, trụ rung mạnh gấp đôi. Vướng trụ hay vách khi dội thì dừng sớm, vẫn lăn đủ.
+- **Trúng người** thì không có đoạn này: ba càng cắm sàn hãm tại chỗ, hồi 1 giây như cú hãm hai, vỏ không nứt.
+
+## 18. Lõi rạn một nấc và khép vỏ
+
+Lõi rạn thì vỏ khép ngay, và đòn khép bắt đầu báo ngay bước đó. Vì vậy phần lật về chạy chồng lên 0,35 giây đầu của đòn khép.
+
+| Giây | Lõi và vỏ | Thân, đầu | Càng, đuôi |
 |---|---|---|---|
-| 0 tới 0,08 | Khựng 5 khung, chỉ Scrapmaw. Đầu bẹp vào vách, không hở. Thân dồn ngắn 15%, sóng chạy từ đầu xuống đuôi | Vỏ nứt | Mảnh vách, bụi, tiếng nặng. Không rung màn |
-| 0,08 tới 0,38 | Dội ngược 2,8 u, tới nơi đúng cùng lúc với mô phỏng (0,3 giây) hoặc trễ không quá 0,1 giây. Thân xoay quanh trục dọc và ngửa lên, đầu ngật ra sau | Hai mảnh vỏ bung trong 0,2 giây | Mảnh vỏ văng |
-| 0,38 tới 0,6 | Lưng chạm sàn, nảy một nhịp thấp | Lõi lộ hẳn từ 0,4 | Bụi dưới lưng |
-| 0,6 tới 4,5 | Choáng: đầu lắc chậm, càng buông thõng, đuôi giật nhẹ | Lõi đập nhanh dần | Trúng đạn thì theo GD-165 |
-| 4,5 tới 5,0 | Lắc đầu, càng co lại, thân lật về | Vỏ rung báo sắp khép, lõi vẫn thấy được | Không |
-| 5,0 | Vào đòn khép | Vỏ sập trong 0,15 giây | Tiếng sập |
+| 0 tới 0,05 | Khựng 3 khung, chỉ Scrapmaw. Lõi chớp, vết rạn mới chạy từ chỗ trúng ra mép | Cong bật khỏi sàn 10 độ | Càng co về ngực |
+| 0,05 tới 0,20 | Hai mảnh vỏ sập, mảnh bên trái trước 0,03 giây. Mảnh vỏ vụn văng | Đầu ngửa, rít, hàm 1,2 | C1, C2 che trước ngực |
+| 0,20 tới 0,35 | Khe giữa hai mảnh lọt sáng, càng rạn nhiều càng rộng | Lăn về sấp | C2, C1 bấu sàn, **TỰA**. Đuôi quăng theo |
 
-- **Ngực quay về camera.** Camera nhìn từ phía -X, -Z, chếch 45 độ. Từ 0,4 tới 4,5 giây, hướng ngực lệch khỏi hướng về camera không quá 30 độ, dù nó húc vách nào. Đầu và càng không che quá một phần tư mặt lõi trên màn.
-- **Lõi khớp vùng trúng.** Vùng trúng là vòng 1,6 u quanh tâm thân. Tim lõi trên hình cách tâm đó không quá 0,3 u trên màn.
-- **Rạn một nấc giữa chừng** thì bỏ qua đoạn 4,5 tới 5,0: vỏ sập ngay trong 0,15 giây, thân lật về trong 0,3 giây.
-- **Húc xiên** thì đầu ngoặt vuông góc với vách trong 0,1 giây trước khi dội.
-- **Trúng người** thì không có đoạn này: hãm tại chỗ bằng càng trong 1 giây, vỏ không nứt.
+| Nấc đã rạn | Lõi | Khe vỏ lúc khép | Dáng rình đổi gì |
+|---|---|---|---|
+| 1 | Một vết từ mép vào giữa | 0,05 u | Không |
+| 2 | Ba vết, giao ở giữa | 0,1 u, sáng nhấp nháy | Thở nhanh, đầu thấp hơn 0,2 u. Từ đây có hai cú hãm |
+| 3 | Vỡ mặt, mảnh lơ lửng quanh lõi | 0,18 u, tia sáng lọt ra | C3 lê, nhấc chậm hơn hai càng kia. Thân nghiêng 5 độ |
+
+Hết 5 giây mà chưa rạn nấc nào thì khép theo dòng 4,50 tới 5,00 ở mục 17.
+
+## 19. Đâm càng phase 2 (báo 1 giây)
+
+Luôn dùng C1. Mốc giây, khựng, ghim, rút giữ y như mục 3, chỉ khác chỗ lấy lực: không còn trụ để siết, nên lực đi từ hai càng cắm sàn, qua hông xoay, ra vai C1.
+
+| T (giây) | Thân | C2, C3, đuôi | C1 |
+|---|---|---|---|
+| 0 tới 0,35 | Quay về vệt, hạ 0,15 u | C2 bước lên, C3 bước ra sau, rồi **TỰA** cả hai | Rời sàn |
+| 0,35 tới 0,70, lấy đà | Hông xoay ngược 30 độ, vai C1 kéo ra sau. Đầu vẫn nhìn vệt | **TỰA**. Đuôi đặt xuống sàn làm chỗ tựa thứ ba | Khuỷu ở (-0,7, 1,9, 2,9). Móng ở (0,9, 1,7, 2,1), chĩa vệt. Nếp da dồn ở bắp tay, bắp phình 1,25 lần |
+| 0,70 tới 0,88, ghìm | Đứng yên | **TỰA** | Lùi 0,2 u, run 1,5 độ, ngón chụm |
+| 0,88 tới 1,00, phóng | Hông xoay trả, vượt 15 độ | **TỰA**, C3 duỗi thẳng đẩy sàn | Nếp da bung, tay dài ra và thon từ 0,92 còn 0,6 u |
+| 1,00 tới 1,75 | Như mục 3 | **TỰA** tới hết ghim. Lúc giằng thân bị kéo tới 0,3 u | Cắm, khựng 4 khung, ghim, giằng, rút |
+
+**Với tới đâu.** Vệt dài tới 14 u, nhưng tay chỉ với tới 10,7 u kể từ tâm thân. Trong 4399 cú của sim, người chơi đứng xa nhất 9,9 u, nên móng luôn vượt qua chỗ người đứng.
+
+- Vách gần hơn 10,7 u (60% số cú): móng cắm vách như phase 1.
+- Vách xa hơn: móng cắm sàn ở 10,7 u, từ đó một đường nứt sàn chạy tiếp tới hết vệt, xong ở giây 1,02. Phần vệt không có tay vẫn gây sát thương, đường nứt để người chơi thấy điều đó.
+
+**Trụ nằm trên vệt.** Đây là ca hay gặp, vì nấp sau trụ thì nó đâm càng thay vì lao. Tim vệt cách tâm trụ dưới 1,5 u thì tay vắt qua đỉnh trụ: vồng lên cao 3,3 u ở chỗ trụ, rồi đập xuống sàn phía sau. Chỗ tay phải nằm sàn là từ trước trụ trở vào và từ sau trụ trở ra. Đường vồng tốn thêm chừng 3 u tay nên tay với ngắn đi, phần còn lại của vệt do đường nứt phủ.
+
+## 20. Quét đuôi (báo 1 giây)
+
+Vùng trúng là cả vòng 3,6 u quanh tâm thân, trúng cùng lúc ở 1,02. Đuôi chỉ phủ được một phía, nên cả con quay **200 độ**: đuôi quét nửa sau, C1 và đầu quét nửa trước. Vậy là kín vòng mà không phải quay tít.
+
+| T (giây) | Thân | Chỗ tựa | Đuôi, C1 |
+|---|---|---|---|
+| 0 tới 0,30 | Lật về nếu vừa lộ lõi (mục 18) | C2, C3 | Đuôi về thẳng sau |
+| 0,30 tới 0,75, vặn | Xoay ngược chiều sắp quay 40 độ, hạ 0,3 u. Gai lưng dựng | **TỰA** cả ba | Đuôi quấn sát thân, chót kề hông. C1 bấu sàn |
+| 0,75 tới 0,92, ghìm | Đứng yên, đầu ngoái lại nhìn người chơi | **TỰA** | Chót đuôi run |
+| 0,92 tới 1,12, quét | Quay 200 độ, hông trước, ngực sau 0,04 giây | **TỰA** một mình C2, cắm cách tâm 0,6 u làm trụ xoay. C3 nhấc | Đuôi duỗi ra, chót ở 3,6 u, cao 0,4 u, trễ sau hông 35 độ. C1 xòe, móng ở 3,6 u |
+| 1,12 tới 1,17, khựng | 3 khung | C2, rồi C3 chạm sàn, **TỰA** | Đuôi còn trên sàn |
+| 1,17 tới 1,30 | Xoay thêm 15 độ | **TỰA** C2, C3 | Đuôi trượt trên sàn |
+| 1,30 tới 1,80, thu | Về 0, hạ vào dáng rình | C1 cắm sàn 1,45, **TỰA** cả ba | Đuôi văng quá 30 độ, nhấc lên, thả lỏng |
+
+Bụi và mảnh sàn bật thành vòng tròn ở 3,6 u, chạy theo chót đuôi và móng C1.
+
+## 21. Trúng đạn phase 2
+
+| Trúng vào | Động tác |
+|---|---|
+| Vỏ đang khép, thân, càng | Như mục 6: chỗ trúng rung 0,05 u, tia xám, không ngoảnh đầu |
+| Lõi đang lộ | Chớp trắng theo GD-165. Ngực giật 0,15 u ra xa người bắn trong 0,05 giây, về trong 0,2. Càng và đuôi giật theo, trễ như bảng ở mục 13. Đầu co 10 độ |
+| Tether bắn mỗi 0,8 giây | Mỗi phát một lần giật, biên giảm 40% từ phát thứ ba liền nhau, để không thành co giật |
+
+## 22. Chết (1,5 giây)
+
+Nấc cuối luôn vỡ lúc lõi đang lộ, nên nó thường đang nằm ngửa. Đồ rơi ra ngay ở giây 0, va chạm tắt ngay.
+
+| Giây | Lõi và vỏ | Thân, đầu | Càng, đuôi |
+|---|---|---|---|
+| 0 tới 0,10 | Khựng cả màn 6 khung, theo `hold_death` | Đứng hình | Đứng hình |
+| 0,10 tới 0,30 | Lõi vỡ, tinh thể văng. Hai mảnh vỏ bật rời khỏi ngực | Ưỡn cong hết cỡ, **TỰA** gáy và hông. Hàm 1,25, không tiếng | Càng duỗi thẳng cứng, xòe |
+| 0,30 tới 0,95 | Khoang ngực tắt dần từ giữa ra | Rũ từ đầu tới đuôi: cổ 0,30, ngực 0,45, hông 0,65. Mỗi khúc rơi rồi lún 0,08 u, **TỰA** cả lưng | C1 rơi 0,60, C2 0,68, C3 0,76. Đuôi rơi 0,95 |
+| 0,95 tới 1,50 | Đốm đỏ và khe sáng tắt lần lượt từ đuôi lên | Hơi thở cuối: ngực xẹp 6% từ 1,00 tới 1,35. Hàm trễ xuống 0,9 | Ngón móng duỗi ra ở 1,30, rồi yên |
+
+**Xác** giữ đúng dáng giây 1,50, không đổi khối. Ngực rỗng quay về camera, hạch rơi nằm trên sàn trước ngực, không bị càng hay đuôi che. Xác không chặn người, không chặn đạn.
+
+**Chết khi chưa nằm ngửa**, ví dụ Rifle phá nấc cuối lúc đang dội: đoạn 0,10 tới 0,30 chạy cùng lúc với phần dội còn lại, rồi vào như thường. Bảng cheat hạ thẳng thì thân sụp tại chỗ, lăn nghiêng trong 0,3 giây rồi rũ.
+
+## 23. Khựng hình và rung phase 2
+
+| Lúc | Khựng | Rung vật trong phòng |
+|---|---|---|
+| Đáp sàn lúc rời tổ | 4 khung, chỉ Scrapmaw | Trụ và đồ trong phòng, 0,08 u trong 0,3 giây |
+| Càng chống vách ở cú hãm | 2 khung | Chỗ càng chạm, 0,03 u trong 0,15 giây |
+| Húc vách, húc trụ | 5 khung | Trụ và đồ trong phòng, 0,1 u trong 0,4 giây |
+| Đâm càng, quét đuôi | 4 và 3 khung | 0,05 u trong 0,25 giây |
+| Lõi rạn | 3 khung | Không |
+| Chết | 6 khung cả màn, đã có | Không |
+
+Không rung màn ở bất kỳ đòn nào. Riêng rung lúc đổi phase giữ theo mục 7b của GDD. Bật Giảm chuyển động thì bỏ khựng, run, thở, nhấp nhô, vẫy đuôi. Mọi dáng lấy đà, lao, húc, nằm ngửa vẫn giữ.
+
+## 24. Nối động tác
+
+| Từ | Sang | Cách nối |
+|---|---|---|
+| Hết hồi | Đòn kế | Trộn 0,15 giây. Móng đang tựa thì giữ nguyên chỗ, không trượt theo dáng mới |
+| Cú hãm | Cú đâm | Đầu quay lại người chơi ngay trong 0,40 giây hồi, thân theo sau |
+| Lộ lõi | Đòn khép | Phải sấp và có hai càng tựa trước T 0,35 |
+| Bất kỳ | Chết | Cắt ngay ở giây 0, trộn 0,05 giây |
+
+Bảng xếp theo số lần gặp trong sim, để biết chỗ nối nào phải đẹp nhất: đâm càng sang cú hãm, cú đâm sang đâm càng, cú hãm sang cú đâm, cú hãm sang cú hãm, cú đâm sang quét đuôi, quét đuôi sang cú hãm. Sáu chỗ nối này chiếm gần 90% số lần.
+
+## 25. Phép kiểm phase 2
+
+| # | Phép kiểm | Đạt khi |
+|---|---|---|
+| 1 | Móng đang TỰA, mọi động tác, 60 Hz | Trượt không quá 0,05 u. Riêng C2 lúc quét đuôi không quá 0,15 u |
+| 2 | Số chỗ tựa | Ít nhất hai, trừ lúc lao, dội, đang rơi ở rời tổ, và một lúc quét đuôi |
+| 3 | Khớp nhảy giữa hai khung 60 Hz | Không quá 25 độ. Riêng phóng càng, quét đuôi, húc không quá 45 |
+| 4 | Rời tổ: độ dài thân và thể tích từng khung | Không nhảy quá 5% một khung. Cùng một khối từ đầu tới cuối |
+| 5 | Tâm hình so với tâm mô phỏng | Rời tổ: lệch dưới 0,1 u ở giây 2,00. Các đòn: chỉ lệch đúng quãng lùi và chồm ghi trong bảng |
+| 6 | Cú hãm, 200 cú khắp phòng | Đầu còn cách vách ít nhất 1 u. C1 hoặc C2 chạm vách trong 0,03 giây kể từ lúc dừng |
+| 7 | Húc, 36 hướng, bốn vách và trụ | Trán cách vách không quá 0,05 u ở giây 0 |
+| 8 | Lộ lõi, 36 hướng húc | Hướng ngực lệch camera không quá 30 độ. Lõi hở ít nhất 75%. Tim lõi chiếu xuống sàn nằm trong vòng 1,6 u |
+| 9 | Đâm càng, 36 hướng, ở 20 chỗ đứng | Tay hoặc đường nứt phủ hết vệt lúc 1,02. Không xuyên trụ. Tay không dài quá 10,7 u từ tâm |
+| 10 | Quét đuôi lúc 1,02 tới 1,12 | Đuôi, C1 và đầu cộng lại đi qua đủ 360 độ ở bán kính 3 tới 3,6 u |
+| 11 | Ghìm của bốn đòn, tô đen, cỡ điện thoại | Phân biệt được cú hãm với cú đâm, và cả hai với đâm càng, quét đuôi |
+| 12 | Bật và tắt 3D, cùng chuỗi phím | Oxy, giờ trúng, giờ lộ, độ bền giống hệt |
+
+## 26. Thứ tự làm phase 2
+
+1. Cú đâm vách, húc, nằm ngửa lộ lõi. Đây là cảnh Lead đòi và là lúc người chơi nhìn kỹ nhất.
+2. Rình và cú hãm.
+3. Rời tổ.
+4. Đâm càng, quét đuôi.
+5. Rạn nấc, khép vỏ, chết.
+
+**Hai chỗ cần GDM soi kỹ trong clip:** tay C1 dài gấp hai lần rưỡi khi phóng, và thân co còn một nửa lúc rời tổ. Cả hai đúng thể tích trên giấy, nhưng dễ trông như cao su nếu nếp da không dồn và bung theo.

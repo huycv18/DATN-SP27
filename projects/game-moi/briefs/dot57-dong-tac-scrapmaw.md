@@ -1,6 +1,6 @@
 # Đợt 57: động tác hình của Scrapmaw cho bộ đòn mới (GD-148 gửi GD-149)
 
-Phần pha 1 của bản 3D: xem `dot66-dong-tac-3d.md` (GD-163). Bảng dưới đây vẫn dùng cho bản 2D và cho pha 2.
+Bản 3D, cả hai pha: xem `dot66-dong-tac-3d.md` (GD-169). Bảng dưới đây chỉ còn cho bản 2D dự phòng.
 
 Người viết: gd-combat, 2026-12-29. Người dùng: Art Lead cắt lớp, Dev 1 dựng khớp. Luật và số của đòn: `gdd/he-thong/combat-driftlife.md` 2.12. Bảng này chỉ nói hình cần động thế nào.
 

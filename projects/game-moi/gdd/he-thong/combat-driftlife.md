@@ -448,7 +448,7 @@ Số nằm ở `config/chuong-1/`: `AttackPattern.csv`, `AttackSet.csv`, và cá
 - `ReboundDistance`, `ReboundDuration` của `BS-1-P2` là quãng và giây dội ngược sau khi húc.
 - `RetryTelegraphStep`, `RetryTelegraphMax` của `BS-1` là phần cộng vào thời gian báo sau mỗi lần thua và trần của nó (luật 72a). Hình lấy đà phải chạy theo thời gian báo thật của đòn, không theo số viết sẵn trong mã.
 
-Động tác hình của từng đòn: `briefs/dot57-dong-tac-scrapmaw.md`.
+Động tác hình của từng đòn, bản 3D cả hai pha: `briefs/dot66-dong-tac-3d.md`. Bản 2D dự phòng: `briefs/dot57-dong-tac-scrapmaw.md`.
 
 Cỡ (PROPOSED): pha 1 cao 5,1 u, cả vòng quấn rộng khoảng 5,3 u trên màn. Đây là cỡ hình, vùng va chạm và vùng trúng không đổi. Pha 2 rộng khoảng 6,5 u, cao 6,8 u trên màn, miệng bằng pha 1 (GD-167, Lead chê bản cũ bé hơn pha 1).
 
