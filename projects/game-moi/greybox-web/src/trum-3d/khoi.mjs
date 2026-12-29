@@ -380,7 +380,7 @@ export function taoKhoi(T, k, hv = {}, canh = 24) {
       for (let i = 0; i < LV - 1; i++) for (let j = 0; j < LV - 1; j++) ix.push(o(i, j), o(i + 1, j), o(i, j + 1), o(i, j + 1), o(i + 1, j), o(i + 1, j + 1));
       mep.forEach((m, i) => { const [p, q] = [i, (i + 1) % mep.length].map((e) => dau + LV * LV + e); const [x, y] = [p, q].map((e) => e + mep.length); ix.push(p, q, x, q, y, x); });
     });
-    return than.luoi(dinh, ix, { nen: 'vo' });
+    return than.luoi(dinh, ix, { nen: 'vo', vien: !mayManCham(), bong: false }); // đã có dải mực ôm mép, bóng thân cũng phủ rồi
   };
   const veDom = (dsDom, dsVo) => {
     const [dinh, ix] = [[], []];
@@ -430,7 +430,7 @@ export function taoKhoi(T, k, hv = {}, canh = 24) {
     p.setXYZ(i, p.getX(i) * c, p.getY(i) + 0.02 * Math.sin(q * 11 + 1), p.getZ(i) * c);
   }
   // Khớp cầu sau vành lợi: mặt xoay lệch so với cổ mà không hở và không lòi ống cổ ra miệng.
-  gop(mieng, [[new T.SphereGeometry(r * 0.97, 26, 14, 0, Math.PI * 2, Math.PI * 0.42, Math.PI * 0.58).rotateX(Math.PI / 2).translate(0, 0, -0.18), 'da']], 'dau', { nen: 'da', uv: (g, i) => [g.attributes.uv.getX(i) * 3, g.attributes.uv.getY(i) * 2] });
+  gop(mieng, [[new T.SphereGeometry(r * 0.97, 26, 14, 0, Math.PI * 2, Math.PI * 0.42, Math.PI * 0.58).rotateX(Math.PI / 2).translate(0, 0, -0.18), 'da']], 'dau', { nen: 'da', bong: false, uv: (g, i) => [g.attributes.uv.getX(i) * 3, g.attributes.uv.getY(i) * 2] });
   const gLoi = gop(mieng, [[gMieng.rotateX(Math.PI / 2), (i) => mat[i % mat.length][2]]], 'dau', { nen: 'loi', uv: (g, i) => [(Math.floor(i / mat.length) / MUI) * 5, (i % mat.length) * 0.13] });
   // Răng, móng, gai: ống quanh một đường cong, bán kính giảm thẳng từ gốc tới một điểm. ds: [x, y, z, bán kính], trục three.js.
   const nhon = (ds) => {

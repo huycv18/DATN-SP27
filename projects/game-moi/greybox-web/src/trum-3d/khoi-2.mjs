@@ -1,5 +1,6 @@
 // Đồ gắn thêm của Scrapmaw pha 2 (GD-169): ba càng, gai lưng, gốc xúc tu đứt, vỏ ngực, khoang ngực và lõi pha lê. Thân và miệng dùng lại của pha 1 (khoi.mjs).
 // Món cứng gom theo hoa văn thành vài lưới, shader dời từng món theo ma trận của nó.
+import { mayManCham } from '../data/cai-dat.mjs';
 import { RAD, NO, NHOM, SO2, CHO_THAN, dang2, cong } from './so.mjs';
 
 const CHO_TAY = [0, 0.09, 0.18, 0.27, 0.35, 0.38, 0.41, 0.5, 0.6, 0.67, 0.7, 0.73, 0.82, 0.91, 1]; // các vòng của tay, hai nếp ở 0,38 và 0,7
@@ -123,12 +124,13 @@ export function themPha2({ T, goc, than, taoOng, da, gop, nhon, themLuoi, veVo, 
     return [[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([x, y]) => { const k = khung(v + (x * 0.74 * l * NO) / nghi.dai, a + y * 0.74 * w); const p = k.p.clone().addScaledVector(k.n, 0.14).applyMatrix4(nguoc); return new T.SphereGeometry(0.075, 6, 4).translate(p.x, p.y, p.z); });
   };
   const theoO = (g, i) => [g.attributes.uv.getX(i), g.attributes.uv.getY(i)];
+  const vienNho = mayManCham() ? 0 : 1; // đinh và mấu cụt: ở cỡ điện thoại nét viền chưa tới 2 px
   const vongCo = () => new T.CylinderGeometry(0.3 * NO, 0.31 * NO, 0.28 * NO, 14).rotateX(Math.PI / 2);
   const dinhCo = (i) => new T.SphereGeometry(0.05, 5, 3).translate(Math.cos(i * 1.05) * 0.31 * NO, Math.sin(i * 1.05) * 0.31 * NO, 0);
   cum([...tay.map(() => [vongCo(), 'giap', 'cang']), [canhVo(0, 1), mauCanh, 'vo'], [canhVo(1, 1), mauCanh, 'vo']], 'vo', [CO, CO + 1, CO + 2, CANH, CANH + 1], { uv: theoO });
-  cum([...tay.flatMap(() => [0, 1, 2, 3, 4, 5].map((i) => [dinhCo(i), 'dinh', 'cang'])), ...[0, 1].flatMap((n) => dinhTan(n).map((g) => [g, 'dinh', 'vo']))], null, [...tay.flatMap((_, i) => Array(6).fill(CO + i)), ...Array(4).fill(CANH), ...Array(4).fill(CANH + 1)], { bong: false, vien: 0.45 });
+  cum([...tay.flatMap(() => [0, 1, 2, 3, 4, 5].map((i) => [dinhCo(i), 'dinh', 'cang'])), ...[0, 1].flatMap((n) => dinhTan(n).map((g) => [g, 'dinh', 'vo']))], null, [...tay.flatMap((_, i) => Array(6).fill(CO + i)), ...Array(4).fill(CANH), ...Array(4).fill(CANH + 1)], { bong: false, vien: vienNho * 0.45 });
   const voTrong = cum([[canhVo(0, -1), 'voTrong', 'vo'], [canhVo(1, -1), 'voTrong', 'vo']], 'voTrong', [CANH, CANH + 1], { uv: theoO, bong: false, vien: 0 });
-  cum(SO2.cut.map(() => [new T.LatheGeometry([[0.25, -0.12], [0.2, 0.0], [0.17, 0.1], [0.15, 0.2], [0.11, 0.24], [0.01, 0.17]].map(([x, y]) => new T.Vector2(x * NO * 0.85, y * NO * 0.85)), 9), 'loi', 'than']), 'gan', [CUT, CUT + 1, CUT + 2], { bong: false, uv: (g, i) => [g.attributes.uv.getX(i) * 2, g.attributes.uv.getY(i)] });
+  cum(SO2.cut.map(() => [new T.LatheGeometry([[0.25, -0.12], [0.2, 0.0], [0.17, 0.1], [0.15, 0.2], [0.11, 0.24], [0.01, 0.17]].map(([x, y]) => new T.Vector2(x * NO * 0.85, y * NO * 0.85)), 9), 'loi', 'than']), 'gan', [CUT, CUT + 1, CUT + 2], { bong: false, vien: vienNho, uv: (g, i) => [g.attributes.uv.getX(i) * 2, g.attributes.uv.getY(i)] });
 
   // ---- Khoang ngực: khối cứng ở chỗ khoét. x ngang, y dọc thân, z ra ngoài. ----
   const nguc = new T.Group();

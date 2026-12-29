@@ -266,7 +266,8 @@ export function taoScrapmaw({ T, gl, k }, makeCanvas, hv = {}) {
       const h = nguoi?.hinh;
       const sauNguoi = nguoi ? P.depth(nguoi.x, nguoi.z) : 0;
       let che = false;
-      const xet = (ds, nua) => { for (const q of ds) {
+      const xet = (ds, nua) => { for (let i = 0; i < ds.length; i += ds.length > 12 && i + 3 < ds.length ? 3 : 1) {
+        const q = ds[i];
         const p = cam.toScreen(b.x + q[0], b.z + q[2], q[1]);
         const r = (q[3] + nua) * s;
         if (p.x - r < o.x0) o.x0 = p.x - r; if (p.x + r > o.x1) o.x1 = p.x + r; if (p.y - r < o.y0) o.y0 = p.y - r; if (p.y + r > o.y1) o.y1 = p.y + r;
