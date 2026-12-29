@@ -1,7 +1,7 @@
 // createWorld: trình duyệt và bộ test dùng chung. Không đụng DOM, không fetch, không đồng hồ thật.
 import { createEvents } from './events.mjs';
 import { createRng } from './rng.mjs';
-import { createCamera, createFollow, truotNgam, truotVeTram, bienCamera, tranhMep, soCham, kepChan } from './camera.mjs';
+import { createCamera, createFollow, truotNgam, truotVeTram, bienCamera, tranhMep, soCham, kepChan, createMuotDash } from './camera.mjs';
 import { createGongSuc, dichOMep } from './gong-suc.mjs';
 import { DT } from './loop.mjs';
 import { param } from './params.mjs';
@@ -93,9 +93,11 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
   ctx.events.on('creature:captured', ({ id }) => gong.batDuoc(id));
   let xaHon = null; // màn chạm: 0 là khung thường, 1 là khung súng xa. null thì lấy thẳng theo món đang cầm
   let [lx, lz] = [0, 0]; // màn chạm: phần đang lệch về Scrapmaw
+  const muotDash = createMuotDash();
   const snapToPlayer = () => {
     xaHon = null;
     lx = lz = 0;
+    muotDash.xoa();
     const p = ctx.player;
     if (p) { follow.snap(p.x, p.z, bienCamera(ctx.map)); tranhMep(camera, bienCamera(ctx.map)?.mep); }
     else {
@@ -165,13 +167,14 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
         truot = { x: lx + (ve?.x ?? 0), z: lz + (ve?.z ?? 0) };
       }
       follow.update(ctx.player.x, ctx.player.z, DT, truot, bienCamera(ctx.map));
+      if (xaCo !== null) muotDash.them(camera, ctx.player, DT, soCham(ctx, 'DashSmooth'));
       // Người bị hạ thì trang bị ngừng cập nhật, luồng cũ còn nguyên: chỉ tính lúc còn đang bay.
       const tia = ctx.game && ctx.trip?.state === 'flying' && ctx.gear?.beam?.state !== 'idle' ? ctx.gear?.beam : null;
       const con = tia && ctx.creatures?.find((c) => c.id === tia.targetId);
       gong.buoc(DT, { tia, con, pl: ctx.player, coDich: !!con && dichOMep(camera, ctx.creatures, con.id) });
       gong.dat(camera, { pl: ctx.player, con, bien: bienCamera(ctx.map), giam: giamChuyenDong(), giuTam: xaCo !== null });
       tranhMep(camera, bienCamera(ctx.map)?.mep);
-      if (boss && xaCo !== null) kepChan(camera, ctx.player, soCham(ctx, 'BossFootUp'), soCham(ctx, 'BossFootDown')); // chân không chui xuống dãy ô dụng cụ
+      if ((boss || lx || lz) && xaCo !== null) kepChan(camera, ctx.player, soCham(ctx, 'BossFootUp'), soCham(ctx, 'BossFootDown')); // chân không chui xuống dãy ô dụng cụ
     }
     if (where !== 'trip') gong.xoa();
     return ctx;

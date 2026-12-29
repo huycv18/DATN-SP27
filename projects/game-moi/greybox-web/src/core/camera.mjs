@@ -76,6 +76,7 @@ export function createCamera({ x = 0, z = 0, size = BASE_SIZE, smoothTime = 0.25
 const CHAM = {
   Size: 3.6, StationSize: 4.2, BossSize: 4.2, PortSize: 5.4, DeadZone: 0, StationDown: 150,
   // GD-160: camera bám sát người. Không nhìn trước, không trượt theo ngắm, vì tâm nhìn chạy qua lại làm chóng mặt.
+  DashSmooth: 0, // làm mượt riêng lúc Dash, đang tắt. Lead còn chóng mặt lúc Dash thì đặt DashSmoothTouch 0.1 ở bảng Camera
   SmoothTime: 0, // khóa thẳng vào người: làm mượt 0,1 giây thì Dash (15 u/s) kéo người trượt trên màn hơn 700 px mỗi giây
   SizeFar: 4.2, SizeSwap: 0.8, // cầm Stasis Gun hay Plasma Rifle thì khung SizeFar, đổi món thì đổi êm trong SizeSwap giây
   BossDrift: 190, // px ảo mỗi giây (chừng 57 px thật ở màn cao 325), trần độ trôi khi lệch về Scrapmaw
@@ -111,6 +112,33 @@ export function kepChan(cam, p, tren, duoi) {
   const u = (kep(y, tren, SCREEN_H - duoi) - y) / (PX_U * P.sb * cam.scale()); // dọc theo W
   cam.x += u * P.sa;
   cam.z += u * P.ca;
+}
+
+/** Làm mượt riêng cú Dash: vận tốc camera đuổi dần vận tốc người, nên nền không vọt đi trong một khung. Đuổi kịp thì lại bám cứng.
+ *  tau: giây làm mượt, 0 là tắt. Gọi mỗi bước sau follow.update, cộng phần lệch vào camera. */
+export function createMuotDash() {
+  let c, v, truoc, con, lech;
+  const xoa = () => { c = truoc = null; v = [0, 0]; con = 0; lech = false; };
+  xoa();
+  return {
+    xoa,
+    them(cam, p, dt, tau) {
+      if (!(tau > 0)) return xoa();
+      const nay = [p.x, p.z];
+      const pv = truoc ? [(nay[0] - truoc[0]) / dt, (nay[1] - truoc[1]) / dt] : [0, 0];
+      truoc = nay;
+      con = p.dashing ? 2 : con - 1; // bước cuối của cú Dash thì cờ dashing đã tắt
+      if (!c || (con <= 0 && !lech)) { c = [...nay]; v = pv; return; }
+      for (let i = 0; i < 2; i++) {
+        // Đuổi vận tốc người, cộng phần kéo về chỗ người. Lò xo tắt dần tới hạn (omega = 1/tau), không lắc qua lại.
+        v[i] += (pv[i] - v[i]) * Math.min(1, (2 * dt) / tau) + (nay[i] - c[i]) * (dt / (tau * tau));
+        c[i] += v[i] * dt;
+      }
+      lech = Math.hypot(c[0] - nay[0], c[1] - nay[1]) > 0.02 || Math.hypot(v[0] - pv[0], v[1] - pv[1]) > 0.2;
+      cam.x += c[0] - nay[0];
+      cam.z += c[1] - nay[1];
+    },
+  };
 }
 
 const VE_TRAM = { x: -2, z: 0 }; // u, khung cửa khí Art đã dựng cảnh theo

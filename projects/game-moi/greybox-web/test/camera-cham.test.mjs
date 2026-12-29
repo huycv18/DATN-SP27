@@ -74,10 +74,11 @@ const CA = {
   'Dash liên tiếp': ['TOL-601', (t, i) => ({ moveX: Math.floor(t / 2) % 2 ? -1 : 1, dash: i % 40 === 0 })],
   'bay vòng tròn': ['TOL-601', (t) => ({ moveX: Math.cos(t * 2.1), moveZ: Math.sin(t * 2.1) })],
 };
-async function doLac([sung, phim]) {
+async function doLac([sung, phim], them = {}) {
   datManCham(true);
   const w = await createWorld(DATA, { seed: 3 });
   const c = w.ctx;
+  Object.assign(c.params, them);
   Object.assign(c.map, { blockers: [], solids: [] });
   c.gear = { slots: [sung], active: 0 };
   c.events.emit('player:teleport', { x: c.player.x + 20, z: c.player.z + 20 }); // xa trạm
@@ -117,6 +118,16 @@ test('màn chạm: bốn ca lắc không quá 45 px, trôi không quá 90 px/s, 
   }
 });
 
+test('màn chạm: làm mượt Dash mặc định tắt, bật 0,1 giây thì nền tăng tốc êm hơn, người lệch không quá 45 px', async () => {
+  assert.equal(DATA.Camera[0].DashSmoothTouch, 0);
+  const tat = await doLac(CA['Dash liên tiếp']);
+  const bat = await doLac(CA['Dash liên tiếp'], { 'Camera.DashSmoothTouch': 0.1 });
+  assert.ok(bat.giat[0] < tat.giat[0] / 2, `giật ${bat.giat[0].toFixed(0)}, tắt là ${tat.giat[0].toFixed(0)}`);
+  assert.ok(bat.lac > 5 && bat.lac <= 45, `lắc ${bat.lac.toFixed(0)} px`);
+  const bay = await doLac(CA['bay qua lại'], { 'Camera.DashSmoothTouch': 0.1 });
+  assert.ok(bay.lac < 0.5, `bay thường vẫn bám cứng, lắc ${bay.lac}`);
+});
+
 test('màn chạm: lệch về Scrapmaw trôi không quá 60 px/s, lúc vào trận lẫn lúc hết trận', async () => {
   const t = await thu(true);
   t.ctx.map = { scene: 'cinder' };
@@ -153,6 +164,15 @@ test('màn chạm: đánh Scrapmaw size 4,2, chân người nằm giữa hai d�
   gan(xa(boss(8, -8)), 4, 0.05, 'lệch ngang đủ 4 u');
   gan(xa(boss(8, -8, { state: 'p2' })), 1.5, 0.05, 'pha 2 quanh lõi');
   gan(xa(boss(8, -8, { state: 'p2', core: { x: 40, z: 12 } })), 4, 0.05, 'pha 2 xa lõi');
+  // Trận vừa hết lúc đang kẹp chân: camera trả về từ từ, không nhảy trong một khung.
+  boss(8, 8);
+  t.ctx.boss = null;
+  let truoc = chan();
+  for (let i = 0; i < 100; i++) {
+    t.bay(0, 0, 0.02);
+    assert.ok(Math.abs(chan() - truoc) <= 4, `bước ${i}: chân nhảy ${Math.abs(chan() - truoc).toFixed(0)} px`);
+    truoc = chan();
+  }
 });
 
 test('màn chạm: kéo Tether chỉ phóng khung, không kéo camera khỏi người', () => {
