@@ -7,9 +7,9 @@ import { taoKhoi } from './khoi.mjs';
 
 const RAD = Math.PI / 180;
 const TRAN = 1024; // px, cạnh khung lớn nhất trên điện thoại
-const NET = 4; // px màn, bằng viền của bản 2D, dày hơn nét người (2,2) vì con vật to
+const NET = 0.042; // u: 4 px ở 1920x1080 lúc đánh trùm (cỡ khung 5,7), camera gần thì dày theo như viền của hình 2D
 export const CAO_NEO = 1.3; // u, tâm tấm neo trên vách, đo từ tranh neo 2D trong game
-const KHUNG = { x: 2.9, len: 4.4, xuong: 2.2 }; // u quanh trụ trên màn, đủ thân và đầu ở mọi hướng quay
+const KHUNG = { x: 3.2, len: 4.9, xuong: 2.4 }; // u quanh trụ trên màn, đủ thân và đầu ở mọi hướng quay
 const BONG = 'void main() { vec4 w = modelMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * viewMatrix * vec4(w.x + 0.12 * w.y, 0.01, w.z - 0.12 * w.y, 1.0); }';
 
 /** hv: { da, vo, loi, rang } ảnh hoa văn đã tải (anh/trum-3d/hv-*.webp). */
@@ -40,7 +40,7 @@ export function taoScrapmaw({ T, gl, k }, makeCanvas, hv = {}) {
     Object.assign(ong, { left: (o.x0 - p.x) / s, right: (o.x0 - p.x + W / tl) / s, top: (p.y - o.y0) / s, bottom: (p.y - o.y0 - H / tl) / s });
     ong.updateProjectionMatrix();
     k.datNgat(0);
-    k.datNet(NET / s);
+    k.datNet(NET);
     gl.setViewport(0, 0, W, H);
     gl.setScissor(0, 0, W, H);
     gl.autoClear = false;

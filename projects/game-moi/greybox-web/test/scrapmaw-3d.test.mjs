@@ -37,13 +37,13 @@ test('Khối thô không quá 18 nghìn tam giác kể cả vỏ viền, mặt q
   assert.ok(n <= 18000, `${n}`);
 });
 
-test('Lúc nghỉ thân đi theo 15 mốc của Art, chỉ nở ngang quanh trụ', () => {
-  assert.ok(DAI_THAN > 14.4 && DAI_THAN < 16.5, `${DAI_THAN}`);
+test('Lúc nghỉ thân đi đúng 15 mốc của Art, to hơn 1,15 lần', () => {
+  assert.ok(Math.abs(DAI_THAN - 14.4 * 1.15) < 0.15, `${DAI_THAN}`);
   const duong = duongThan(0, 0);
   for (const m of SO.than) {
     let gan = 9;
-    for (let v = 0; v <= 1; v += 0.002) { const q = duong(v); gan = Math.min(gan, Math.hypot(...[0, 1, 2].map((i) => q[i] - m[i]))); }
-    assert.ok(gan < 0.25, `${m}: ${gan}`);
+    for (let v = 0; v <= 1; v += 0.002) { const q = duong(v); gan = Math.min(gan, Math.hypot(...[0, 1, 2].map((i) => q[i] - 1.15 * m[i]))); }
+    assert.ok(gan < 0.04, `${m}: ${gan}`);
   }
 });
 
