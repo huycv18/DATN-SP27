@@ -1149,11 +1149,9 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   const dropsHere = () => (ctx.drops ?? []).filter((d) => d.scene === (ctx.map?.scene ?? 'wake'));
 
   // Vật vẽ sau người mà phủ lên người trên màn là vật che.
-  function occluders(order, self, cam, pl) {
+  function occluders(order, self, cam, probes) {
     const out = new Set();
     if (!self) return out;
-    // Chân, thân, đỉnh: bị che nửa dưới cũng tính.
-    const probes = [0.1, 0.5, 1].map((h) => cam.toScreen(pl.x, pl.z, h));
     for (let i = order.indexOf(self) + 1; i < order.length; i++) {
       const it = order[i];
       if (!(it.solid || it.trum) || it.h <= 0.5) continue;
@@ -1166,7 +1164,16 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
 
   // Lỗ nhìn xuyên vật che người (GD-113): bán kính px màn ở size 5, tan: mép mờ dần 0,5 u, con: vật che còn lại chừng này ở giữa lỗ.
   const LO = { rx: 270, ry: 189, tan: 54, con: 0.25 };
-  let nenLo = null;
+  const nenLo = []; // một tờ cho mỗi lỗ
+  // Lõi Scrapmaw đang lộ: trụ lõi phòng che nó thì khoét trụ như lúc che người (GD-169). Dò tâm thân, lõi hình 2D (lệch ngang) và lõi hình 3D (cao 2,5 u).
+  function truCheLoi(order, cam) {
+    const b = ctx.boss;
+    if (!b?.exposed) return false;
+    const giua = cam.toScreen(b.x, b.z, 0.5);
+    const [san, k] = [cam.toScreen(b.x, b.z, 0), PX_U * cam.scale()];
+    const probes = [giua, { x: san.x + (trumTrai ? -1.22 : 1.22) * k, y: san.y + 0.52 * k }, cam.toScreen(b.x, b.z, 2.5)];
+    return [...occluders(order, order.find((it) => it.trum), cam, probes)].some((it) => it.id === 'CINDER:CORE');
+  }
   // Đứng ở đâu thì theo ánh sáng nơi đó. Trong Cinder lấy phòng gần nhất, để đứng ở khung cửa không bị hụt sáng.
   const phongSang = (map, p) => (map.zones ?? []).filter((z) => anhSang.noi(z.id)).map((z) => [z.id, Math.hypot(Math.max(z.minX - p.x, 0, p.x - z.maxX), Math.max(z.minZ - p.z, 0, p.z - z.maxZ))]).sort((a, b) => a[1] - b[1])[0]?.[0] ?? null;
   // Ngoài trời: rời bến thì ánh sáng bến nhường dần cho vùng đang bay trong quãng 6 tới 22 u, nên không có chỗ nào nhảy.
@@ -1252,38 +1259,52 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     order.splice(order.indexOf(t), 0, ...vach);
   }
 
-  function drawScene(order, hidden, cam, pl, dt, noiSang) {
+  // Khoét quanh một điểm màn: chép nền trước khi vẽ vật che, vẽ vật đủ, rồi gọi hàm trả về để đắp nền lại qua một mặt nạ tan dần ở mép.
+  function khoet(tam, muc, con, i, k) {
+    const [rx, ry] = [LO.rx * k, LO.ry * k];
+    const [x0, y0, w, h] = [tam.x - rx, tam.y - ry, rx * 2, ry * 2];
+    const tl = canvas.width / SCREEN_W;
+    const nen = (nenLo[i] ??= makeCanvas(2, 2));
+    const [W, H] = [Math.ceil(w * tl), Math.ceil(h * tl)];
+    if (nen.width < W || nen.height < H) { nen.width = Math.max(W, nen.width); nen.height = Math.max(H, nen.height); }
+    const n = nen.getContext('2d');
+    n.globalCompositeOperation = 'source-over';
+    n.clearRect(0, 0, nen.width, nen.height);
+    n.drawImage(canvas, x0 * tl, y0 * tl, W, H, 0, 0, W, H);
+    n.globalCompositeOperation = 'destination-in';
+    n.save();
+    n.scale(W / 2, H / 2);
+    const mat = n.createRadialGradient(1, 1, 0, 1, 1, 1);
+    const ro = (1 - (con ?? LO.con)) * muc;
+    for (const [cho, m] of [[0, 1], [1 - LO.tan / LO.rx, 1], [1 - LO.tan / LO.rx / 2, 0.5], [1, 0]]) mat.addColorStop(cho, `rgba(0,0,0,${(ro * m).toFixed(3)})`); // vật cảnh
+    n.fillStyle = mat;
+    n.fillRect(0, 0, 2, 2);
+    n.restore();
+    return () => g.drawImage(nen, 0, 0, W, H, x0, y0, w, h);
+  }
+
+  // Độ mờ của một lỗ: vào 0,15 giây, ra 0,25 giây.
+  function doMo(khoa, che, dt) {
+    const cu = occlusion.get(khoa) ?? 0;
+    const muc = che ? Math.min(1, cu + dt / 0.15) : Math.max(0, cu - dt / 0.25);
+    if (muc) occlusion.set(khoa, muc); else occlusion.delete(khoa);
+    return muc;
+  }
+
+  function drawScene(order, hidden, cam, pl, dt, noiSang, cheLoi) {
     const center = pl ? cam.toScreen(pl.x, pl.z, 0.5) : null;
+    const loi = ctx.boss ? cam.toScreen(ctx.boss.x, ctx.boss.z, 0.5) : null;
     const k = cam.scale();
     for (const it of order) {
       let fade = it.id ? occlusion.get(it.id) ?? 0 : 0;
-      if (it.solid || it.trum) {
-        fade = hidden.has(it) ? Math.min(1, fade + dt / 0.15) : Math.max(0, fade - dt / 0.25);
-        if (fade) occlusion.set(it.id, fade); else occlusion.delete(it.id);
-      }
-      if (!fade || !center) { if (it.sang) anhSang.chep(cam, noiSang, it.draw, it.sang === 'nguoi' ? pl : null); else it.draw(); continue; }
-      // Khoét quanh người: chép nền trước khi vẽ vật che, vẽ vật đủ, rồi đắp nền lại qua một mặt nạ tan dần ở mép.
-      const [rx, ry] = [LO.rx * k, LO.ry * k];
-      const [x0, y0, w, h] = [center.x - rx, center.y - ry, rx * 2, ry * 2];
-      const tl = canvas.width / SCREEN_W;
-      nenLo ??= makeCanvas(2, 2);
-      const [W, H] = [Math.ceil(w * tl), Math.ceil(h * tl)];
-      if (nenLo.width < W || nenLo.height < H) { nenLo.width = Math.max(W, nenLo.width); nenLo.height = Math.max(H, nenLo.height); }
-      const n = nenLo.getContext('2d');
-      n.globalCompositeOperation = 'source-over';
-      n.clearRect(0, 0, nenLo.width, nenLo.height);
-      n.drawImage(canvas, x0 * tl, y0 * tl, W, H, 0, 0, W, H);
-      n.globalCompositeOperation = 'destination-in';
-      n.save();
-      n.scale(W / 2, H / 2);
-      const mat = n.createRadialGradient(1, 1, 0, 1, 1, 1);
-      const ro = (1 - (it.con ?? LO.con)) * fade;
-      for (const [cho, muc] of [[0, 1], [1 - LO.tan / LO.rx, 1], [1 - LO.tan / LO.rx / 2, 0.5], [1, 0]]) mat.addColorStop(cho, `rgba(0,0,0,${(ro * muc).toFixed(3)})`); // vật cảnh
-      n.fillStyle = mat;
-      n.fillRect(0, 0, 2, 2);
-      n.restore();
+      if (it.solid || it.trum) fade = doMo(it.id, hidden.has(it), dt);
+      const lo = fade && center ? [[center, fade]] : [];
+      const moLoi = it.id === 'CINDER:CORE' ? doMo('LOI', cheLoi, dt) : 0;
+      if (moLoi && loi) lo.push([loi, moLoi]);
+      if (!lo.length) { if (it.sang) anhSang.chep(cam, noiSang, it.draw, it.sang === 'nguoi' ? pl : null); else it.draw(); continue; }
+      const dap = lo.map(([tam, muc], i) => khoet(tam, muc, it.con, i, k));
       if (it.sang) anhSang.chep(cam, noiSang, it.draw); else it.draw();
-      g.drawImage(nenLo, 0, 0, W, H, x0, y0, w, h);
+      for (const d of dap) d();
     }
   }
 
@@ -1606,9 +1627,11 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const order = sortScene(items, P);
       truocVach(order);
       if (trum3) { const [a, b] = [order.indexOf(self), order.findIndex((o) => o.trum)]; if (b >= 0 && a > b) order.splice(b, 0, ...order.splice(a, 1)); } // mẫu 3D tự đặt lại người theo chiều sâu
-      const hidden = occluders(order, self, cam, pl);
+      // Chân, thân, đỉnh: bị che nửa dưới cũng tính.
+      const hidden = occluders(order, self, cam, self ? [0.1, 0.5, 1].map((h) => cam.toScreen(pl.x, pl.z, h)) : []);
       if (trum3 && P.depth(pl.x, pl.z) < P.depth(ctx.boss.x, ctx.boss.z) + 1) for (const o of [...hidden]) if (o.trum) hidden.delete(o); // người ở phía trước thì không khoét
-      anhSang.ghi(noiSang, 'L1', () => drawScene(order, hidden, cam, pl, dt, noiSang));
+      const cheLoi = truCheLoi(order, cam);
+      anhSang.ghi(noiSang, 'L1', () => drawScene(order, hidden, cam, pl, dt, noiSang, cheLoi));
       ngach.noc(g, cam, c.map, pl, dt, SCREEN_W, SCREEN_H, painter, findImage(['keel:roof'], { types: ['floor'] }));
       if (noiSang) {
         const vach = (id) => { const z = phongNay && c.map.zones.find((v) => v.id === id); return z ? [[z.minX, z.minZ], [z.maxX, z.minZ], [z.maxX, z.maxZ], [z.minX, z.maxZ]] : null; };
