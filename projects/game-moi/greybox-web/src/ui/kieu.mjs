@@ -409,7 +409,7 @@ html[data-goiy~="tut.t68"] .ui-hud-met,html[data-goiy~="tut.t68"] .dt .met{outli
 /* GD-185: khung thoại trên điện thoại (ux-ui.md "Khung thoại trên điện thoại"), số là px màn thật. Khung rộng không kéo màn này vào giữa. */
 html.cham .ui-goc.dt-may .ui-man-lop>.ui-thoai{left:0;right:0;--le:max(32px,env(safe-area-inset-left),env(safe-area-inset-right))}
 html.cham .ui-goc.dt-may .ui-thoai .loi{left:calc(var(--le)*var(--px));right:calc(var(--le)*var(--px));top:auto;bottom:calc(8px*var(--px));height:calc(116px*var(--px));padding:0;display:block;border-width:0;border-image-width:calc(16px*var(--px));border-image-outset:calc(2px*var(--px))}
-html.cham .ui-goc.dt-may .ui-thoai .loi p{position:absolute;left:calc(160px*var(--px));right:calc(20px*var(--px));top:calc(34px*var(--px));font-size:calc(17px*var(--px));line-height:calc(24px*var(--px))}
+html.cham .ui-goc.dt-may .ui-thoai .loi p{position:absolute;left:calc(160px*var(--px));right:calc(20px*var(--px));top:calc(34px*var(--px));font-size:calc(17px*var(--px));line-height:calc(24px*var(--px));text-wrap:balance}
 html.cham .ui-goc.dt-may .ui-thoai .loi h2{left:calc(160px*var(--px));right:auto;top:calc(-14px*var(--px));min-width:0;min-height:0;height:calc(28px*var(--px));display:flex;align-items:center;padding:0 calc(14px*var(--px));font-size:calc(15px*var(--px));border-radius:calc(9px*var(--px))}
 html.cham .ui-goc.dt-may .ui-thoai.phai .loi p{left:calc(20px*var(--px));right:calc(160px*var(--px))}
 html.cham .ui-goc.dt-may .ui-thoai.phai .loi h2{left:auto;right:calc(160px*var(--px))}
