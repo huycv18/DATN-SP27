@@ -28,12 +28,12 @@ def da(ra, q=4):
                 if not (-80 < x + ox < N + 80 and -80 < y + oy < N + 80): continue
                 v.polygon([((a + ox) * q, (b + oy - c) * q) for a, b, c in zip(px, py, r)] + [((a + ox) * q, (b + oy + c) * q) for a, b, c in zip(px[::-1], py[::-1], r[::-1])], fill=mau)
     for x, y in rn.uniform(0, N, (26, 2)): net(x, y, rn.uniform(90, 170), rn.uniform(16, 34), tuple(int(c) for c in rgb(m["giua"]) * rn.uniform(.93, 1.07)), rn.uniform(-.06, .06))      # mảng da đậm nhạt nhẹ
-    hang = 27
+    hang = 24
     for i in range(hang):      # hàng so le, có chỗ dày chỗ thưa
         for j in range(7):
-            if rn.random() < .2: continue
-            x, y = (j + rn.uniform(-.35, .35) + (i % 2) / 2) * N / 7, (i + rn.uniform(-.4, .4)) * N / hang; net(x, y, rn.uniform(36, 88), rn.uniform(2.8, 4.8), "#4A3950" if rn.random() < .8 else "#3A2E45", rn.uniform(-.14, .14))
-            if rn.random() < .3: net(x + rn.uniform(-16, 16), y + rn.uniform(7, 10), rn.uniform(16, 34), rn.uniform(2.4, 4), "#564560", rn.uniform(-.14, .14))
+            if rn.random() < .3: continue
+            x, y = (j + rn.uniform(-.35, .35) + (i % 2) / 2) * N / 7, (i + rn.uniform(-.4, .4)) * N / hang; net(x, y, rn.uniform(20, 48), rn.uniform(2.4, 3.9), "#54425A" if rn.random() < .75 else "#43344C", rn.uniform(-.14, .14))
+            if rn.random() < .18: net(x + rn.uniform(-16, 16), y + rn.uniform(7, 10), rn.uniform(16, 34), rn.uniform(2.4, 4), "#564560", rn.uniform(-.14, .14))
     for x, y in rn.uniform(0, N, (34, 2)): net(x, y, rn.uniform(18, 44), rn.uniform(2.6, 4.4), "#94788D", rn.uniform(-.12, .12))
     for x, y in rn.uniform(0, N, (40, 2)): net(x, y, rn.uniform(4, 8), rn.uniform(4, 6), "#4A3950", 0)
     a = np.array(n.resize((N, N), Image.LANCZOS), float); a = np.clip(a + rn.normal(0, 2.2, (N, N, 1)), 0, 255); mep = np.abs(a[:, 0] - a[:, -1]).mean(); assert mep < 14, mep
