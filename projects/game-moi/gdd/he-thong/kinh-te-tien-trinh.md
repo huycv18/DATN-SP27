@@ -24,7 +24,7 @@ Cách đọc nhãn: LOCKED, PROTOTYPE, REFERENCE, PROPOSED, TBD theo [khung game
 | Giá van tiết lưu | 2.000 Tally. Số tham chiếu cũ là 1.850 | PROTOTYPE C1-07, số cũ REFERENCE |
 | Giá Oxy, Cargo, Thruster cấp đầu | 930, 930, 650 Tally, cộng vật liệu | REFERENCE |
 | Giá nâng cấp vũ khí, dụng cụ | 300 đến 500 Tally mỗi món, giá từng món ở mục 3.2 | PROPOSED, trong khoảng 300 đến 600 của gói |
-| Giá bán từng sản phẩm | Cố định theo họ và phẩm cấp. Chương 1: 35 đến 65 Tally cho hàng thường, 20 đến 210 cho hàng Driftlife | LOCKED D-TRADE-30, số PROPOSED |
+| Giá bán từng sản phẩm | Cố định theo họ và phẩm cấp. Chương 1: 35 đến 55 Tally cho món không có Driftlife, 30 đến 220 cho món có Driftlife | LOCKED D-TRADE-30, số PROPOSED |
 | Thứ không bao giờ khóa chương | Số ngày, số phiên bán, Hạng cảng, nâng cấp | LOCKED D-ECO-01, 02 |
 | Thời lượng mục tiêu, một người | Chương 1 từ 90 đến 120 phút, cả game 12 đến 15 giờ | LOCKED D-ECO-04 |
 | Kết quả sim | Chương 1, một người: 94 phút khi chỉ mua van, 125 phút khi mua thêm Oxy và Cargo. Các chương sau chưa có | Phép tính trên mô hình, mục 3.4 |
@@ -76,7 +76,7 @@ Ví dụ: "Mình về với 14 phế liệu và 2 con Driftmoth còn sống. Đ�
 8. **File này là bảng giá duy nhất.** Mọi giá Tally nằm ở mục 3 và ở hai tab Shop, Upgrade. GDD và tab khác ghi tên rồi link về đây.
 9. **Giá bán cố định (LOCKED D-TRADE-30).** Mỗi sản phẩm có một giá theo họ và phẩm cấp. Giá không đổi theo ngày, theo cung cầu, theo loại tàu, theo Hạng cảng hay theo số người chơi.
 10. **Phẩm cấp của hàng sinh học (LOCKED D-C1-13, 14).** Mỗi loài có tối đa bốn cấp: mẫu chết, sống 1 sao, sống 2 sao, sống 3 sao. Mỗi cấp có một giá riêng. HP còn lại lúc bắt quyết định số sao, luật ở [combat-driftlife.md](combat-driftlife.md). Ở chương 1 cả bốn loài MVP có đủ bốn cấp, Arc Eel cần Tether cấp 2 mới bắt sống được (LOCKED D-GDD-02).
-11. **Bán đúng cấp tàu đặt.** Tàu gọi Driftmoth 2 sao thì phải giao đúng 2 sao và nhận đúng giá 2 sao (PROPOSED I-C1-03).
+11. **Bán đúng cấp tàu đặt.** Tàu gọi Lõi lọc khí 2 sao thì phải giao đúng 2 sao và nhận đúng giá 2 sao (PROPOSED I-C1-03).
 12. **Shop (LOCKED K20, D-ST-07, D-ECO-01).** Shop nằm ở Khoang liên lạc, dùng ví chung và stock chung. Shop bán hai nhóm:
     - Linh kiện bắt buộc: hiện ra khi truyện đã mở, luôn còn hàng cho tới khi mua. Không đòi Hạng cảng.
     - Vật tư thường: có giới hạn số lượng mỗi ngày trong game. Danh sách và giá thử của chương 1 ở mục 3.2.
@@ -353,7 +353,7 @@ Mỗi lần thua boss tốn thêm khoảng 4,4 phút (người trung bình) và 
 - Bán tạm chỉ bán được trung bình 2 tối trước khi đủ ba dock, thu khoảng 164 đến 205 Tally. Bán hết cỡ mà không chừa đồ sửa thì trần 5 suất làm Xưởng xong muộn 12 phút, trần 3 suất thì không muộn. Vì vậy trần là 3 suất.
 - Mốc trên tính mở truyện 5 phút và phiên hướng dẫn 1,9 phút, đều là giả định. Muốn sửa neo trước phút 8 thì đoạn mở truyện phải còn khoảng 4 phút.
 - Không nâng cấp nào làm người chơi về đích sớm hơn. Oxy và Cargo cho mỗi chuyến nhiều đồ hơn nhưng tiền mua chúng tốn thêm một phiên. D-C1-19 muốn nâng cấp là lựa chọn có đánh đổi. Hiện mới có cái giá, lợi ích chỉ là chuyến an toàn và dài hơn. Playtest phải hỏi người chơi có thấy đáng mua không.
-- Hàng Driftlife lời hơn hàng thô: Sting Krill 3 sao 7,0 Tally mỗi giây máy, phế liệu và cáp 5,0, Arc Eel 3 sao tới 10,5. Playtest phải xem người chơi có nhồi Arc Eel không. Hàng thô vẫn cần vì vật liệu sửa trạm và vì menu có 4 loại.
+- Món có Driftlife 3 sao lời hơn trên mỗi giây máy: Thuốc tê 8,0 Tally, Pin khởi động tới 13,8, còn Bộ vá vỏ 5,0, Bình đẩy 5,5, Cáp kéo tàu 6,3 (giá bảy món, GD-183). Playtest phải xem người chơi có nhồi Pin không. Món không có Driftlife vẫn cần vì menu có 4 loại.
 - Phần ngoài trời còn thấp vì khi đủ dụng cụ, Cargo 30 kg đầy trước khi hết Oxy ở 56 đến 95% số chuyến bay gần của người trung bình và giỏi. Riêng người mới về sớm vì chừa nhiều Oxy, lúc đầu game chỉ 9% số chuyến đầy túi. Muốn dài hơn thì giảm mật độ thêm hoặc nới Cargo, phải thử trên build trước.
 - Thời lượng nhạy với Ember Mooring. Sáu mảnh phế liệu và một Driftmoth luôn có ở đó mỗi chuyến ([map.md](map.md) mục 4). QA thử bỏ sáu mảnh này thì chương dài thêm khoảng 16 phút. Số này đo trên map trước, chưa đo lại.
 - Co-op 2 người mới sim một phiên bán (1.600 Tally, 11 trên 34 tàu bỏ đi) và chưa sim cả chương. Trận Scrapmaw co-op chưa sim lại với bộ đòn GD-148. Sim cũng chưa tính Stasis Gun, bắt tay, Rifle ngoài trận boss và chuyến đêm.

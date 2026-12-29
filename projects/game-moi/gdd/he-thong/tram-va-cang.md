@@ -620,7 +620,7 @@ Tín hiệu lỗi phải nhìn ra được, không phải đoán mò (PROPOSED I
 - G42 (PROPOSED I-CFG-16, MVP): mỗi dịch vụ có trạng thái rõ là Mời, Đã nhận, Xong, Từ chối, Thất bại. Chỉ Đã nhận mới có thể thành Thất bại.
 - G43 (PROPOSED, MVP): không bấm gì thì tính như từ chối, không phạt.
 - G44 (PROPOSED, MVP): dịch vụ đã nhận mà thất bại mất 2 RP. Tàu nhờ trước khi giao 15%, sau khi giao 25%. Mỗi dịch vụ xong trả 20 Tally. Trọng số ba loại dịch vụ: ra đều nhau (PROPOSED, TBD-26). Ba lần mời đầu tiên của bản lưu lần lượt là Recharging, Hull Repair, Diagnostics để giới thiệu từng loại (PROPOSED).
-- G44b (PROPOSED GD-183, MVP): dịch vụ nhờ sau khi giao đi theo món vừa giao, tần suất không đổi. Bộ vá vỏ, Tấm chắn nhiệt, Cáp kéo tàu thì nhờ Hull Repair. Pin khởi động, Bình đẩy thì nhờ Recharging. Lõi lọc khí thì nhờ Diagnostics. Thuốc tê không kéo theo dịch vụ. Dịch vụ nhờ trước khi giao vẫn chọn đều trong cả ba loại.
+- G44b (PROPOSED GD-183, MVP): dịch vụ nhờ sau khi giao đi theo món vừa giao, mỗi lần giao vẫn 25% như G44. Bộ vá vỏ, Tấm chắn nhiệt, Cáp kéo tàu thì nhờ Hull Repair. Pin khởi động, Bình đẩy thì nhờ Recharging. Lõi lọc khí thì nhờ Diagnostics. Giao Thuốc tê thì tàu không nhờ gì, nên menu có Thuốc tê ít dịch vụ hơn một chút. Ba lần mời đầu tiên của bản lưu vẫn theo thứ tự ở G44, từ lần thứ tư mới theo món. Dịch vụ nhờ trước khi giao vẫn chọn đều trong cả ba loại.
 - G45 (LOCKED D-TRADE-15, MVP): chỉ loại dịch vụ đã mở theo B11 mới xuất hiện.
 
 | Tình huống | Đồng hồ | Tiền hàng | RP | Tàu làm gì |
@@ -873,7 +873,7 @@ Số trong ví dụ là REFERENCE hoặc PROTOTYPE của gói ghép lại để 
 
 Việt chơi một mình. Phiên thường đầu tiên, giai đoạn 1 nên có Waste và Cooling, chưa có dịch vụ.
 
-1. Chuẩn bị. Menu 22 suất, 4 loại: Bộ vá vỏ 8, Cáp kéo tàu 6, Tấm chắn nhiệt 6, Lõi lọc khí 2 sao 2. Kho còn 3 Bộ vá thành phẩm từ trước nên Việt chỉ nạp nguyên liệu cho 19 suất. Việt chừa lại Mảnh vỏ và quặng cho động cơ, không nạp hết.
+1. Chuẩn bị. Menu 22 suất, 4 loại: Bộ vá vỏ 8, Cáp kéo tàu 6, Tấm chắn nhiệt 2 sao 6, Lõi lọc khí 2 sao 2. Kho còn 3 Bộ vá thành phẩm từ trước nên Việt chỉ nạp nguyên liệu cho 19 suất. Việt chừa lại Mảnh vỏ và quặng cho động cơ, không nạp hết.
 2. Giây 5. Loose Bolt vào dock 1, vỏ xì hơi, gọi Bộ vá vỏ. Có hàng tồn nên món ra quầy ngay. Việt giao, còn gần đầy kiên nhẫn, tip cao.
 3. Giây 40. Hai tàu vào gần nhau, gọi Cáp kéo tàu và Tấm chắn nhiệt. Máy chế cáp trước vì đơn cáp tới sớm hơn.
 4. Giây 95. Máy ở mức cảnh báo nhiệt, khay chất thải 70%. Cả 3 dock có tàu. Việt giao xong món trên quầy rồi mới giữ van làm mát 2 giây, máy trở lại tốc độ thường.
@@ -885,10 +885,10 @@ Việt chơi một mình. Phiên thường đầu tiên, giai đoạn 1 nên có
 | Kết toán | Phép tính | Kết quả |
 |---|---|---|
 | Đơn đã nhận | 18 giao xong, 3 hết kiên nhẫn, 1 chưa giao lúc hết giờ | 22 |
-| Tiền hàng | 18 x 65 Tally (giá trung bình mô hình) | 1.170 Tally |
-| Tip | 15% (giả định mô hình) | khoảng 176 Tally |
+| Tiền hàng | 8 Bộ vá x 35, 5 Cáp kéo tàu x 50, 4 Tấm chắn nhiệt x 75, 1 Lõi lọc khí x 50 | 880 Tally |
+| Tip | 15% (giả định mô hình) | 132 Tally |
 | Thành phẩm về kho | 1 Cáp kéo tàu trên quầy, 1 Lõi lọc khí từ job đang chế | 2 |
-| Nguyên liệu mất | 22 - 18 - 2 | 2 suất |
+| Nguyên liệu mất | 22 - 18 - 2, đều là Tấm chắn nhiệt | 2 suất, tức 2 Skitter Ray và 4 Mảnh vỏ |
 | RP | 18 x 2, cộng 10 đơn giao nhanh, trừ 4 x 4 | +30 |
 
 ## Phần C. Sau MVP
