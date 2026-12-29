@@ -96,7 +96,7 @@ Cả bảy qua được ba câu. Mạnh nhất là Cáp kéo tàu, Bộ vá vỏ
 D-TRADE-13 (đã khóa) ghi món được chọn ngẫu nhiên đều trong các loại còn khả dụng, không theo nhóm khách. Thiết kế này giữ nguyên, chỉ thêm một bước chọn hình sau đó:
 
 1. Tàu quay đầu vào dock. Game rút đều một món trong menu còn suất, như nay.
-2. Game chọn một nghề hợp với món đó theo bảng ở mục 1.
+2. Game chọn một nghề hợp với món đó theo bảng ở mục 1. Tikko đang ở dock thì không chọn lại Tikko.
 3. Tàu hiện màu của nghề đó và chỗ hỏng của món đó. Đơn, thẻ và kiên nhẫn vẫn bắt đầu khi tàu cập xong.
 
 Mỗi món vẫn được gọi nhiều như nhau. Người chơi thì thấy "tàu đẽo băng không bao giờ gọi cáp kéo". Vẫn không có dự báo trước phiên (D-TRADE-14).
@@ -111,18 +111,6 @@ Trong khoảng 3 giây tàu trượt vào, nếu suất vừa rút bị tàu kh�
 - **Đã thử ở cỡ thật:** vẽ thô bảy dấu lên hình tàu đang có, thu về khung 962x325 (`thu-dau-hieu-962x325.png`). Cả bảy phân biệt được với nhau và với tàu lành. Hai chỗ phải sửa khi vẽ thật: tia lửa của Bình đẩy quá mỏng, và kính đục màu vàng sẽ chìm trên tàu vàng của Tikko, nên đổi sang nâu xám. Phần chuyển động chưa thử.
 - **Dạy không cần chữ:** thẻ hiện ngay sau dấu hiệu, nên người chơi tự ghép hai thứ sau vài tàu.
 - **Đừng lẫn với dịch vụ:** dịch vụ đi theo món (mục 7.1) và phần lớn chỉ hiện sau khi giao, lúc chỗ hỏng đã lành. Dấu dịch vụ giữ biểu tượng cũ ở mép dock.
-
-### 3.4. Tàu hai dấu hiệu
-
-Để tối nào cũng có con tàu đáng nhìn, từ phiên đủ ba dock thứ ba một số tàu mang hai dấu hiệu. Một cái là gốc, cái kia do nó gây ra. Thẻ đơn cho biết món đúng, nên người chơi không thể kẹt.
-
-| Nhìn thấy | Dễ tưởng là | Thật ra cần | Vì sao |
-|---|---|---|---|
-| Tối đèn, kính mờ đục | Pin khởi động | Lõi lọc khí | Máy nghẹt bụi nên tự tắt |
-| Vỏ thủng xì hơi, mép lỗ còn đỏ | Bộ vá vỏ | Tấm chắn nhiệt | Vá vào thì lại cháy thủng |
-| Trôi nghiêng, dây kéo đứt quấn ở đuôi | Bình đẩy | Cáp kéo tàu | Ống đẩy bị dây kẹt, không phải hết hơi |
-
-Chỉ hiện khi menu có cả hai món của cặp đó. Giao xong thì cả hai dấu đều hết. Làm sau cùng, cắt được.
 
 ## 4. Món, sao và chuyến đi ngày mai
 
@@ -200,8 +188,9 @@ Tỉ lệ là phần trong số nhóm Driftlife của khu, lấy từ `config/ch
 | Cách | Đo trên mô hình | Kết luận |
 |---|---|---|
 | **Thấy chỗ hỏng khi tàu vào, thẻ hiện khi tàu cập** | Không đổi nhịp phiên | **GDM chốt.** Dễ chơi, không đụng luật khóa nào |
-| Giấu tên món, bấm hỏi mới hiện, đoán đúng có thưởng | Người đọc đúng được thêm khoảng 6 tới 9% | Bỏ. Thêm một nút và một trạng thái cho người mới |
+| Giấu tên món, bấm hỏi mới hiện, đoán đúng có thưởng | Người đọc đúng được thêm khoảng 6 tới 9% | Bỏ. Thêm một nút và một trạng thái cho người mới. Máy chế theo thứ tự đơn, nên người chơi giao theo thứ tự tàu đến là gần như luôn đúng, không cần đọc dấu hiệu |
 | Thấy chỗ hỏng từ xa, tự chọn tàu nào vào trước | Tally đổi từ -2 tới +5% | Bỏ. Cuối cùng tàu nào cũng được phục vụ |
+| Tàu mang hai dấu hiệu, phải suy ra cái nào là gốc | Chưa đo | Bỏ. Thẻ đã hiện tên món nên không còn gì để suy, và gd-qa chỉ ra cả ba cặp thử đều suy được ra món khác |
 | Cho máy chế trước khi có đơn | Một người +5 tới 9%, hai người +1 tới 3% | Bỏ. Trái D-TRADE-01 |
 
 ### 5.4. Cùng một phiên, hai người chơi
@@ -221,7 +210,7 @@ Ví dụ minh họa, tính tay theo giây chế ở mục 4 và luật nhiệt h
 | 0:38 | Nhiệt của người mới chạm 100 | Máy đứng khi Bộ vá gần xong. Khoảng 10 giây sau mới tới van | Máy vẫn chạy |
 | 0:48 | | Đang làm mát. Bộ vá ra lúc 0:51, Tấm chắn khoảng 1:04 | Tấm chắn ra quầy, sớm hơn người mới khoảng 15 giây |
 | 1:20 | Một tàu tối đèn nữa vào dock 2 | Máy còn nợ hai món phía trước | Máy làm Pin ngay |
-| 1:30 | Tàu ở dock 1 nhận Bộ vá xong, nhờ hàn giúp | Nhận, trong lúc quầy có hai món | Nhận, vì máy đang bận Pin tới 1:36 |
+| 1:30 | Tàu ở dock 1 nhận Tấm chắn nhiệt xong, nhờ hàn giúp | Nhận, trong lúc quầy có hai món | Nhận, vì máy đang bận Pin tới 1:36 |
 | 2:05 | Tàu tối đèn hết 45 giây kiên nhẫn | Mất đơn Pin, đơn đắt nhất. Tàu lết đi, vẫn tối đèn | Đã giao từ khoảng 1:40 |
 
 Người giỏi không hơn ở chỗ đoán. Họ hơn ở chỗ dùng vài giây biết trước để làm việc khác đúng lúc.
@@ -285,7 +274,9 @@ Vì vậy dịch vụ chỉ đổi **nội dung**, không đổi **số lần**.
 
 - Không gặp, không kéo, hay thả giữa đường đều không sao. Hôm sau tàu vẫn ở chỗ cũ, giống luật buồng ngủ đông.
 - Pim không phải điều kiện của mốc truyện nào.
-- Đơn của Pim là đơn dựng sẵn, như đơn đầu tiên của Tikko. Đây là ngoại lệ một lần, các đơn khác vẫn chọn ngẫu nhiên.
+- Đơn của Pim là đơn dựng sẵn, như đơn đầu tiên của Tikko. Đây là **ngoại lệ một lần của D-TRADE-13**, cần Lead duyệt khi làm. Đơn này chiếm một suất Pin trong menu.
+- Pim nhận Pin mức sao nào cũng được, kể cả từ con đã chết.
+- Kéo về là được cảm ơn và một ít RP ngay, không phải đợi có Pin. Trong kho sẵn một Pin thì đưa thẳng cho Pim được, ngoài giờ bán.
 - Pim đi được là nhờ Arc Eel, con nguy hiểm nhất chương 1. Con đã chết cũng làm pin được, nên người chơi yếu tay vẫn cứu được.
 
 **Chỗ đặt (gd-world đo trên 60 map):** ngay sau cổng Tháp Đôi, cách cửa khí 80 u, kéo về khoảng 27 giây. Đường về không có hazard cắt ngang, hai bên trống ít nhất 3,4 u.
@@ -302,7 +293,7 @@ Vì vậy dịch vụ chỉ đổi **nội dung**, không đổi **số lần**.
 
 **Cách họ tới và quay lại:**
 
-1. Một tối, sau bảng tổng kết, một con tàu lạ cập vào. Cảnh ngắn, không nằm trong giờ bán.
+1. Một tối, sau bảng tổng kết, một con tàu lạ cập vào. Tối nào không bán thì cảnh chạy khi người chơi vào Buồng ngủ đông. Cảnh ngắn, không nằm trong giờ bán.
 2. Họ nói điều mình muốn rồi đi. Công thức hiện ra ở Xưởng, ghim được như mọi công thức.
 3. Món này **chế ở Xưởng**, không qua Fabricator, không vào menu. Làm xong thì nằm trong kho.
 4. Tối nào trong kho có món đó, họ quay lại nhận. Không hẹn ngày, không hạn, không phạt.
@@ -332,13 +323,12 @@ Nói thật trước: theo mô hình, người trung bình xong chương 1 kho�
 | Các tối bán tạm | Tàu kéo xác, tàu Oru đầu tiên không phải Tikko, cùng một chỗ hỏng | Luật đã có |
 | Đủ ba dock, lần 1 | Bốn món làm được ngay (Bộ vá, Cáp, Lọc khí, Chắn nhiệt), năm nếu đã hạ được Arc Eel. Bốn nghề xuất hiện | Mới |
 | Lần 2 | Tàu bắt đầu nhờ lắp giúp sau khi giao | Giai đoạn hoạt động đã có |
-| Lần 3 | Tàu hai dấu hiệu. Bình đẩy và Thuốc tê nếu đã mua Thermal Cutter | Mục 3.4, mốc nâng cấp đã có |
+| Lần 3 | Bình đẩy và Thuốc tê nếu đã mua Thermal Cutter | Mốc nâng cấp đã có |
 | Lần 4 trở đi | Pin khởi động có sao nếu đã có Tether cấp 2 | Mốc nâng cấp đã có |
 
-Hai thứ nhỏ giữ cho những tối sau không giống nhau:
+Một thứ nhỏ giữ cho những tối sau không giống nhau:
 
 - **Khách quen:** tàu từng được chữa quay lại với dấu cũ còn trên thân, ví dụ tấm vá hay lớp da tím ở mũi. Không có luật gì thêm, chỉ để người chơi thấy việc mình làm còn ở đó.
-- **Tàu hai dấu hiệu:** từ phiên thứ ba, ba cặp ở mục 3.4. Hợp truyện: tàu dám đi sâu hơn thì về nát hơn.
 
 ## 10. Món đã loại
 
@@ -385,7 +375,7 @@ Hạn chế: mô hình cho kho đủ hàng, và chưa có luật chỉ một Tik
 | D-C1-12 mỗi loài có nhóm hàng riêng | Không. Mỗi loài đúng một món |
 | D-TRADE-16, D-GDD-04 đủ bảy hoạt động trong chương 1 | Không bỏ hoạt động nào. Dịch vụ nhờ trước khi giao vẫn chọn trong cả ba loại |
 | D-TRADE-19 dịch vụ từ chối được, không phạt | Không đổi |
-| D-EXP-62 kéo vật bằng dây riêng | Không. Tàu của Pim dùng đúng luật này, để sau MVP |
+| D-EXP-62 kéo vật bằng dây riêng | Không. Tàu của Pim dùng đúng luật này, để sau MVP. Đơn dựng sẵn của Pim thì là ngoại lệ của D-TRADE-13, phải xin Lead lúc đó |
 
 Có một chỗ phải sửa chữ, không phải sửa quyết định: `ho-so-nhan-vat.md` đang ghi "không thương nhân nào có sở thích hàng". Thiết kế này vẫn đúng câu đó về luật, nhưng người chơi sẽ thấy ngược lại.
 
@@ -412,6 +402,6 @@ Nguồn đầy đủ ở `nghien-cuu-hang-ban.md`.
 | Chất lượng nên đến từ cách bắt | Mục 4.2 |
 | Khách đặc biệt nói một điều, cần một điều khác. Khó vì một việc cụ thể, không vì số lượng | Chờ hướng VIP, mục 8 |
 | Chưa thấy game bán hàng nào cho nhìn tàu từ ngoài rồi đoán món | Thiết kế không dựa vào việc đoán: thẻ vẫn hiện khi tàu cập, nên không đoán được cũng không sao |
-| Mỗi dấu hiệu chỉ có một đáp án thì thuộc rồi là hết chơi | Dấu hiệu ở đây là phần kể chuyện, không phải câu đố. Ba cặp ở mục 3.4 giữ cho nó còn đáng nhìn |
+| Mỗi dấu hiệu chỉ có một đáp án thì thuộc rồi là hết chơi | Dấu hiệu ở đây là phần kể chuyện, không phải câu đố, nên thuộc rồi vẫn không mất gì. Cái mới đến từ món mở dần và khách quen (mục 9) |
 
 **Bản thử nên làm trước khi vẽ:** bốn dấu hiệu và cảnh chữa tàu, vẽ thô trên hai hình tàu đang có. Hỏi người chơi một câu: có thấy mình vừa sửa được một con tàu không.
