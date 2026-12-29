@@ -16,14 +16,14 @@ void main() {
   vec2 p = vC.xy;
   ${ME_GOC}
   vec3 c = vD > 0.86 ? vec3(0.66, 0.84, 1.0) : vD > 0.62 ? vec3(0.45, 0.67, 0.96) : vD > 0.35 ? vec3(0.31, 0.51, 0.86) : vec3(0.23, 0.4, 0.74); // đậm hơn loiPhaLe của Art vì đèn trụ còn làm chói lên một nấc
-  if (!gl_FrontFacing) c = vec3(0.2, 0.27, 0.45);
+  if (!gl_FrontFacing) c = vec3(0.09, 0.13, 0.27); // lòng viên lộ ra ở chỗ mẻ
   float d = 9.0;
   if (soRan > 0.5) d = min(d, min(doan(p, vec2(-0.03, 0.47), vec2(-0.17, 0.29)), min(doan(p, vec2(-0.17, 0.29), vec2(-0.05, 0.17)), doan(p, vec2(-0.05, 0.17), vec2(-0.15, -0.05)))));
   if (soRan > 1.5) d = min(d, min(doan(p, vec2(-0.05, 0.17), vec2(0.13, 0.05)), doan(p, vec2(0.13, 0.05), vec2(0.07, -0.22))));
   if (soRan > 2.5) d = min(d, min(doan(p, vec2(-0.4, 0.02), vec2(-0.15, -0.05)), min(doan(p, vec2(-0.15, -0.05), vec2(-0.09, -0.28)), doan(p, vec2(0.13, 0.05), vec2(0.4, 0.0)))));
   c *= 1.0 + 0.09 * soRan * nhay;
-  c = mix(vec3(0.114, 0.098, 0.188), c, smoothstep(0.05, 0.058, d));
-  c = mix(mix(vec3(0.35, 0.66, 1.0), vec3(0.93, 0.99, 1.0), nhay), c, smoothstep(0.022, 0.03, d));
+  c = mix(vec3(0.114, 0.098, 0.188), c, smoothstep(0.04, 0.047, d));
+  c = mix(mix(vec3(0.62, 0.87, 1.0), vec3(1.0), nhay), c, smoothstep(0.022, 0.03, d));
   gl_FragColor = vec4(mix(c, vec3(1.0), trang[${NHOM.indexOf('loi')}]), 1.0);
 }`;
 

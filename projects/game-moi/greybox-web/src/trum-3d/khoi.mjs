@@ -65,13 +65,14 @@ const RA = 'varying vec3 vP; varying vec2 vU; varying vec3 vM; varying vec3 vN; 
 const CHUNG = `
 uniform float pha; // 0 là pha 1 quấn trụ, 1 là pha 2 rời trụ
 uniform vec3 truPhong; // trụ lõi phòng so với con vật, pha 1 là (0, 0, 0)
+uniform float denPhong; // 1 là lớp đèn của cảnh đang bật, 0 là máy tắt đèn
 // Đèn trụ (c6-loi: cao 1,5 u, tầm 9,2 u) được anh-sang.mjs cộng sáng lên cả hình đã giữ màu: một vùng bẹt trên sàn, một vùng tròn quanh bóng đèn.
 // Tính lại đúng phần đó rồi trừ sẵn, để da ra màu tím xám của tranh ở mọi chỗ đứng.
 vec3 hamTru(vec3 p) {
   vec2 v = (viewMatrix * vec4(p, 1.0)).xy;
   vec2 a = (v - (viewMatrix * vec4(truPhong, 1.0)).xy) / vec2(6.9, 4.88); vec2 b = (v - (viewMatrix * vec4(truPhong + vec3(0.0, 1.5, 0.0), 1.0)).xy) / 3.68;
   float s = pow(max(0.0, 1.0 - dot(a, a)), 2.0) + pow(max(0.0, 1.0 - dot(b, b)), 2.0);
-  return 1.0 - 0.275 * s * vec3(1.0, 0.69, 0.33);
+  return 1.0 - 0.75 * denPhong * 0.275 * s * vec3(1.0, 0.69, 0.33); // trừ ba phần tư, chừa chút ấm như ảnh đích
 }
 const vec3 LOI = vec3(${LOI.map((v) => v.toFixed(3)).join(', ')});
 float anhLoi(vec3 p, vec3 n, float vong) { vec3 l = LOI - p; float xa = length(l); return max(0.0, dot(n, l / xa) + vong) * clamp(1.75 - xa / ${(1.7 * NO).toFixed(3)}, 0.0, 1.0); }
@@ -188,6 +189,7 @@ export function taoKhoi(T, k, hv = {}, canh = 24) {
   const pha = { value: 0 };
   const truPhong = { value: new T.Vector3() };
   const xin = { value: 0 };
+  const denPhong = { value: 1 };
   const thung = { value: new T.Vector4(0, 0, 0, -1) }; // chỗ da bị khoét cho khoang ngực: tâm, bán kính
   const thungH = { value: new T.Vector3(0, 0, 1) }; // khoang ngực mở về hướng nào
   const hong = { value: new T.Vector4(0, 0, 0, 0.001) }; // tâm và bán kính miệng
@@ -199,7 +201,7 @@ export function taoKhoi(T, k, hv = {}, canh = 24) {
     const anh = hv[ten] ?? null;
     const hinh = new T.Texture(anh);
     Object.assign(hinh, { flipY: false, wrapS: T.RepeatWrapping, wrapT: T.RepeatWrapping, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter, anisotropy: 4, needsUpdate: !!anh });
-    return { hinh: { value: hinh }, coHinh: { value: anh ? 1 : 0 }, nenHinh: { value: new T.Vector3(...(rgb[ten] ?? [1, 1, 1])) }, damHinh: { value: { da: 1, loi: 1.7, vo: 1.3, rang: 1.3 }[ten] ?? 1 }, trang, pha, thung, thungH, hong, hongH, truPhong, xin };
+    return { hinh: { value: hinh }, coHinh: { value: anh ? 1 : 0 }, nenHinh: { value: new T.Vector3(...(rgb[ten] ?? [1, 1, 1])) }, damHinh: { value: { da: 1, loi: 1.7, vo: 1.3, rang: 1.3 }[ten] ?? 1 }, trang, pha, thung, thungH, hong, hongH, truPhong, denPhong, xin };
   })());
   const lamBong = { transparent: true, depthFunc: T.LessDepth };
   const cung = {}; // chất của khối cứng theo hoa văn
@@ -631,6 +633,7 @@ export function taoKhoi(T, k, hv = {}, canh = 24) {
       if (tru) truPhong.value.set(tru[0], 0, -tru[1]);
       return d.hang;
     },
+    set den(v) { denPhong.value = v ? 1 : 0; },
     /** Tâm miệng của dáng vừa đặt, trục game. */
     get tamMieng() { const v = hong.value; return [v.x, v.y, -v.z]; },
     /** Tâm pha lê [x, cao, z] trục game tính từ con vật, null là vỏ đang khép. */

@@ -1,5 +1,5 @@
 // Nối Scrapmaw 3D vào cảnh, chỉ nạp khi địa chỉ trang có ?trum3d=1 (main.mjs). Thiếu WebGL hay thiếu hình thì cảnh vẽ bản 2D như cũ.
-import { giamChuyenDong } from '../data/cai-dat.mjs';
+import { giamChuyenDong, mucDen } from '../data/cai-dat.mjs';
 import { daiTrongPhong } from '../render/tay.mjs';
 import { NO } from './so.mjs';
 import { ROI } from './bang-dong-tac-2.mjs';
@@ -57,6 +57,7 @@ export async function noiTrum3D({ ctx, makeCanvas }) {
       const dt = cu === null ? 0 : Math.max(0, Math.min(0.1, time - cu));
       cu = cu === null || time < cu - 1 ? time : Math.max(cu, time); // nội suy khung có thể lùi giờ một chút, đừng cộng dồn hai lần
       const hinh = cua.hinh;
+      trum.khoi.den = ctx.render.anhSang !== false && mucDen(); // máy tắt đèn thì da không phải bù ánh trụ
       trum.ve(g, cam, b, {
         vach, roi: roiLuc === null ? null : time - roiLuc,
         don, serial, faceDeg: than?.faceDeg ?? 0, mauThan: than?.hp ?? null, mau: Object.fromEntries(Object.entries(neo).map(([id, c]) => [id, c.hp])), player: pl, time, dt, giam: giamChuyenDong(),

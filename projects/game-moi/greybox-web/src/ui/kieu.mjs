@@ -144,7 +144,7 @@ html.cham .ui-chi-dan[data-o=tram]{display:block;white-space:normal;text-align:c
   left:calc((150px + env(safe-area-inset-left))*var(--px));right:calc((300px + env(safe-area-inset-right))*var(--px))}
 html.cham .ui-chi-dan[data-o=bay]{bottom:calc((74px + max(16px,env(safe-area-inset-bottom)))*var(--px))}
 /* Đánh Scrapmaw: camera kẹp người xuống thấp, thanh ở đáy đè lên chân nên đưa lên dưới nhãn tên khu. */
-html.cham .ui-chi-dan[data-o=tran]{top:calc((40px + env(safe-area-inset-top))*var(--px));bottom:auto}
+html.cham .ui-chi-dan[data-o=tran]{top:calc((56px + env(safe-area-inset-top))*var(--px));bottom:auto} /* dưới ô Oxy Cell */
 .ui-kem-icon{display:inline-flex;align-items:center;gap:12px}
 .ui-the .duoi,.ui-the-nut .duoi{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .ui-the .so,.ui-the-nut .so{font-weight:700}
