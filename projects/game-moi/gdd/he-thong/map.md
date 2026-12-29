@@ -197,7 +197,7 @@ Một chuyến ngắn, có dẫn, nhặt đồ trên đường là đủ sửa K
 | 12 | Hòm SLV-104 | 5, 5,5 | 2 RES-101, 2 RES-102, 1 RES-104 |
 
 4. **Nhặt sót vẫn đủ.** Bỏ sót 3 trong 11 chỗ nhặt, kể cả 3 chỗ xấu nhất, vẫn còn 10 RES-101, 4 RES-102, 1 RES-104. Đây là trần cho giá sửa Khoang neo, giá hiện tại 6, 4, 1. Node khoan chỉ để học khoan, giá sửa neo không được cần RES-103.
-5. **Dấu hướng** chỉ tới chỗ chưa nhặt kế tiếp. Đủ đồ sửa neo thì chuyển sang chỉ Recovery Corridor, kể cả khi còn chỗ chưa nhặt. Chưa đủ mà đã hết đường thì chỉ về chỗ sót gần nhất. Oxy còn 50% thì luôn chỉ đường về.
+5. **Dấu hướng** chỉ tới chỗ chưa nhặt kế tiếp. Đủ đồ sửa neo và đã mở hòm đầu (chỗ 10) thì chuyển sang chỉ Recovery Corridor, kể cả khi còn chỗ chưa nhặt. Với giá hiện tại, tới chỗ 7 đã có thể đủ đồ, nên phải chờ hòm đầu để không bỏ qua bài khoan và bài mở hòm. Người chơi muốn về sớm thì vẫn về được. Chưa đủ mà đã hết đường thì chỉ về chỗ sót gần nhất. Oxy còn 50% thì luôn chỉ đường về.
 6. **An toàn.** Không loài tấn công trong 40 u quanh đường, không hazard trong 14 u. Driftmoth của bến vẫn ở đó.
 7. **Vật khác của map giữ nguyên.** Vật của map nằm trùng chỗ trong bảng thì bảng thay vào, không thêm món thứ hai.
 
