@@ -18,7 +18,8 @@ let ma = 0;
 const cho = {}; // chỗ Việt trên ảnh [x, y, bề rộng khung cắt], để cắt ảnh cận cảnh thứ tự che
 // Tâm trụ ở (48, 6). Mỗi cảnh: chỗ Việt đứng, tính từ trụ. Đầu trùm luôn nhìn về Việt.
 const CANH = { 'nhin-truoc': [-2.6, -2.4], 'nhin-trai': [-3.4, 1.0], 'nhin-phai': [2.0, -3.2], 'nhin-sau': [2.6, 2.6], 'viet-truoc-than': [-1.7, -1.7], 'viet-sau-than': [1.9, 1.5], 'viet-trai-than': [-1.75, 1.75], 'viet-phai-than': [2.1, -1.4], 'viet-giua-than-va-xuc-tu': [-0.55, 2.2], 'viet-sau-xuc-tu': [1.0, -3.0] };
-const DAT = `(()=>{
+const dat = (dt) => `(async()=>{
+  const CAM = await import('./src/core/camera.mjs');
   const c = greybox.ctx;
   const V = window.V = { t3: c.render.trum3D, gio: [], dung: false };
   c.render.trum3D = null;
@@ -27,7 +28,17 @@ const DAT = `(()=>{
   const than = c.creatures.find((o) => o.speciesId === 'BS-1' && o.part === 'body');
   for (const o of c.creatures.filter((o) => o.speciesId === 'BS-1')) Object.assign(o, { attack: null, state: 'drift' });
   greybox.world.step = () => { if (!V.dung) c.tick++; }; // đứng hình mô phỏng, chỉ đồng hồ chạy. V.dung: cả đồng hồ cũng do công cụ bấm
-  V.dat = (x, z) => { const p = c.player; Object.assign(p, { x: 48 + x, z: 6 + z, vx: 0, vz: 0, oxygen: 400 }); Object.assign(c.camera, { size: V.size, x: 48 + (V.tam?.[0] ?? x * 0.35 + 0.4), z: 6 + (V.tam?.[1] ?? z * 0.35 + 0.4) }); };
+  // Camera thật của trận sau khi trôi xong (core/world.mjs): cỡ khung và độ lệch về Scrapmaw. V.tam thì đặt tay.
+  const that = () => {
+    const [p, b, m] = [c.player, c.boss, c.camera];
+    m.size = ${dt ? "b.state === 'p2' ? 5.4 : 4.6" : '6'};
+    const [dx, dz] = [(b.x - p.x) / 2, (b.z - p.z) / 2];
+    const k = Math.min(1, (${dt ? "b.state === 'p2' ? 6 : 4" : '4'}) / (Math.hypot(dx, dz) || 1));
+    CAM.createFollow(m).snap(p.x + dx * k, p.z + dz * k, CAM.bienCamera(c.map));
+    CAM.tranhMep(m, CAM.bienCamera(c.map)?.mep);
+    ${dt ? 'CAM.kepChan(m, p, 173, 240);' : ''}
+  };
+  V.dat = (x, z) => { const p = c.player; Object.assign(p, { x: 48 + x, z: 6 + z, vx: 0, vz: 0, oxygen: 400 }); if (V.tam) Object.assign(c.camera, { size: V.size, x: 48 + V.tam[0], z: 6 + V.tam[1] }); else that(); };
   // Đặt đòn ở giây T kể từ lúc báo, đúng dạng mô phỏng đưa ra.
   V.datDon = (ten, goc, T, [bao, danh, thu]) => { than.attack = T < 0 || T >= bao + danh + thu ? null : { name: ten, shape: 'line', telegraph: bao, x: 48, z: 6, dirDeg: goc, range: 12, radius: 0.8, ...(T < bao ? { phase: 'telegraph', t: T } : T < bao + danh ? { phase: 'active', t: T - bao } : { phase: 'recover', t: T - bao - danh }) }; };
   V.doNeo = (id) => { const o = c.creatures.find((q) => q.id === 'BS-1:' + id); c.boss.anchors.find((a) => a.id === id).broken = true; const ds = c.creatures.filter((q) => q !== o); Object.defineProperty(c, 'creatures', { get: () => ds, set() {}, configurable: true }); };
@@ -45,9 +56,9 @@ try {
     await doi('window.greybox?.ctx?.c1', 'trang'); await h.js(TRANG); await doi('greybox.ctx.render?.nhanVat&&greybox.ctx.render.trum3D', 'mẫu 3D', 40);
     await h.js(`T.bay(${JSON.stringify(GIUA)})`); await h.cho(0.6);
     await h.js("(()=>{const c=greybox.ctx;c.events.emit('scene:request',{to:'cinder'});c.events.emit('door:open',{id:'D2'});T.toi(44.4,4.6);return 1})()"); await h.cho(1.2);
-    await h.js(DAT); await h.js(`V.size=${dt ? 3.6 : 5.7};V.dat(${CANH['nhin-truoc']})`); await h.cho(dt ? 7 : 3); // cỡ khung thật trong trận, cầm Plasma Tether
+    await h.js(dat(dt)); await h.js(`V.size=${dt ? 4.6 : 5.7};V.dat(${CANH['nhin-truoc']})`); await h.cho(dt ? 7 : 3); // cỡ khung thật trong trận, cầm Plasma Tether
     if (process.argv[4] === 'p2') {
-      await h.js('V.tam=[-3,0.2];V.pha2();V.quay(225);1'); await h.cho(1);
+      await h.js(`V.tam=${dt ? 'null' : '[-3,0.2]'};V.pha2();V.quay(225);1`); await h.cho(1);
       const anh = async (f) => writeFileSync(join(RA, `${ten}-p2-${f}.png`), await e.chup());
       await anh('2d'); await h.js('V.bat();1');
       for (let i = 0; i < 8; i++) { await h.js(`V.quay(${(225 + i * 45) % 360});1`); await h.cho(1.1); await anh(`rinh-${i}`); }
@@ -56,7 +67,7 @@ try {
       continue;
     }
     if (process.argv[4]?.startsWith('do')) {
-      if (process.argv[4] === 'do2') await h.js('V.tam=[-3,0.2];V.pha2();1');
+      if (process.argv[4] === 'do2') await h.js(`V.tam=${dt ? 'null' : '[-3,0.2]'};V.pha2();1`);
       await h.js("V.phia=(()=>{let i=0;const ds=[[-2.6,-2.4],[-3.4,1],[2,-3.2]];return setInterval(()=>{i+=.02;const c=greybox.ctx.player;c.x=48+3.4*Math.cos(i*.6+3.9);c.z=6+3.4*Math.sin(i*.6+3.9)},16)})();1"); // người đi vòng, đầu trùm quay theo
       for (const cham of [1, 4]) {
         await e.lenh('Emulation.setCPUThrottlingRate', { rate: cham });
@@ -85,8 +96,8 @@ try {
       continue;
     }
     if (process.argv[4] === 'tam') {
-      await h.js(`V.tam=[0.3,0.3];V.bat();V.dat(${CANH['nhin-truoc']});1`); await h.cho(0.6);
-      for (let i = 0; i < 8; i++) { const a = ((225 + i * 45) * Math.PI) / 180; await h.js(`V.dat(${(4.2 * Math.cos(a)).toFixed(2)},${(4.2 * Math.sin(a)).toFixed(2)});1`); await h.cho(1.5); writeFileSync(join(RA, `${ten}-tam-${i}.png`), await e.chup()); }
+      await h.js(`V.tam=${dt ? 'null' : '[0.3,0.3]'};V.bat();V.dat(${CANH['nhin-truoc']});1`); await h.cho(0.6);
+      for (let i = 0; i < 8; i++) { const a = ((225 + i * 45) * Math.PI) / 180; await h.js(`V.dat(${(4.2 * Math.cos(a)).toFixed(2)},${(4.2 * Math.sin(a)).toFixed(2)});1`); await h.cho(1.5); writeFileSync(join(RA, `${ten}-tam-${i}.png`), await e.chup()); if (dt) { await h.js('greybox.ctx.render.trum3D=null;1'); await h.cho(0.3); writeFileSync(join(RA, `${ten}-tam2d-${i}.png`), await e.chup()); await h.js('V.bat();1'); } }
       console.log(ten, 'tám hướng', await h.js('JSON.stringify(__loi.slice(0,3))'));
       continue;
     }

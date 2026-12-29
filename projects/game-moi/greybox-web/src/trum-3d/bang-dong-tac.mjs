@@ -7,7 +7,7 @@ export const VACH = 'VACH';
 /** bao: giây hết báo của bảng, danh: pha Đánh dài bao lâu, het: tay về tới chỗ nghỉ. Trận thật báo dài hơn (luật 72a) thì đoạn đầu tự giãn. */
 export const BANG = {
   scrapmaw_stab: { bao: 1, danh: 0.25, het: 2.05 },
-  scrapmaw_whip: { bao: 1.1, danh: 0.25, het: 2.2 },
+  scrapmaw_whip: { bao: 1.1, danh: 0.25, het: 2.75 },
   scrapmaw_sweep_near: { bao: 1.3, danh: 0.3, het: 2.4 },
 };
 
@@ -73,7 +73,8 @@ export const QUAT = {
   run: { tu: 0.75, toi: 0.95, bien: 0.06 },
   gon: { tu: 1.17, toi: 1.35, bien: 0.15 }, // gợn ngang chạy ra ngọn lúc nằm sàn
   nay: { tu: 1.35, dai: 0.17, cao: 0.32 },
-  ve: { tu: 1.45, dai: 0.5, tre: 0.18 },
+  ve: { tu: 1.45, dai: 0.6, tre: 0.35 }, // co về từng đốt: gốc trước, ngọn kéo lê sau 0,35 giây
+  lui: { tu: 2.2, lech: 55, cho: 1.6, dai: 1.8 }, // co ngắn rồi, từ T tu mới dạt sang cạnh vệt lech độ, ngọn cong lên chực quật, giữ thêm cho giây nữa, rồi mới trôi về phía neo của nó trong dai giây
 };
 
 /** Xúc tu đứt, giây tính từ lúc đứt. bien: biên độ quất, u. gam: đầu ngửa và há miệng, 0 tới 1. */

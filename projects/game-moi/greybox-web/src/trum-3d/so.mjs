@@ -1,13 +1,15 @@
 // Số đo và phép toán của Scrapmaw 3D pha 1 (GD-163). Số của Art: art/C/33-scrapmaw-3d/so-do-pha-1.json.
 // Trục như số đo của Art: X sang phải, Y lên, Z về sau lưng con vật, miệng nhìn -Z, gốc ở chân trụ, đơn vị u. Quay xong thì X, Z trùng trục game.
+import { mayManCham } from '../data/cai-dat.mjs';
+
 export const RAD = Math.PI / 180;
 export const NO = 1.2; // thân và trụ cùng to hơn số của Art 1,2 lần cho bằng bản 2D, vùng va chạm giữ nguyên (GDM, Art)
 /** Nhóm khối, ghi ở thuộc tính nhom của từng đỉnh, để chớp trắng riêng từng bộ phận (dot67 phần B). */
 export const NHOM = ['than', 'duoi', 'dau', 'vo', 'NEO-N', 'NEO-S', 'NEO-E', 'cang', 'loi'];
 
 export const SO = {
-  than: [[-1.0, 0.3, -0.5, 0.06], [-1.3, 0.34, 0.3, 0.2], [-0.85, 0.42, 1.1, 0.34], [0.2, 0.52, 1.42, 0.46], [1.2, 0.6, 0.8, 0.54], [1.42, 0.66, -0.2, 0.58], [0.82, 0.7, -1.16, 0.58], [-0.2, 0.82, -1.38, 0.6], [-1.12, 1.1, -0.88, 0.66], [-1.42, 1.56, 0.1, 0.72], [-1.0, 2.12, 1.02, 0.78], [0.05, 2.7, 1.3, 0.83], [0.38, 3.08, 0.62, 0.85], [0.14, 3.18, -0.05, 0.86], [0.05, 3.2, -0.62, 0.8]],
-  dau: { tam: [0, 3.24, -0.9], ngua: 0.44, r: 0.9, veCamera: 0.7, lech: 0.72 }, // ngua: radian. veCamera: ngoài đòn mặt lệch về camera nhiều nhất chừng này để còn thấy họng. lech: cổ vươn sang một bên trụ, mặt vẫn nhìn đúng hướng
+  than: [[-0.95, 0.72, -0.72, 0.01], [-1.34, 0.56, 0.12, 0.17], [-0.92, 0.46, 1.08, 0.34], [0.2, 0.52, 1.42, 0.46], [1.2, 0.6, 0.8, 0.54], [1.42, 0.66, -0.2, 0.58], [0.82, 0.7, -1.16, 0.58], [-0.2, 0.82, -1.38, 0.6], [-1.12, 1.1, -0.88, 0.66], [-1.42, 1.56, 0.1, 0.72], [-1.0, 2.04, 1.02, 0.78], [0.05, 2.52, 1.3, 0.82], [0.4, 2.86, 0.62, 0.8], [0.15, 2.94, -0.05, 0.76], [0.05, 2.9, -0.65, 0.76]],
+  dau: { tam: [0, 2.88, -1.05], ngua: 0.4, r: 0.9, veCamera: 0.7, lech: 0.72, lechQuay: 1.02 }, // ngua: radian. veCamera: ngoài đòn mặt lệch về camera nhiều nhất chừng này để còn thấy họng. lech: cổ vươn sang một bên trụ, mặt vẫn nhìn đúng hướng. lechQuay: độ vươn đổi bên theo hướng nhìn (lechDau) để cổ luôn ngả về phía camera, đầu thấp và miệng không bị mép trên màn cắt
   hong: { sau: 1.15, dau: 0.78, cuoi: 0.14 },
   // Răng (Lead: phải sắc). Số của Art, tính theo bán kính miệng: to là [góc quanh miệng, dài] từng nanh, rong bề ngang gốc chia dài, troi [tới phần này của chiều dài thì trồi khỏi lợi, chừng này], nhoRa lưng nhô, cup mũi chìm vào họng, moc mũi ngoặt sang bên, dan màu ở chân và mũi. nho: vòng kim, mỗi cây đứng giữa khe hai nanh.
   nanh: { to: [[2, 0.7], [31, 0.54], [60, 0.6], [91, 0.72], [122, 0.52], [150, 0.58], [180, 0.7], [210, 0.55], [238, 0.57], [268, 0.74], [299, 0.54], [330, 0.6]], chan: 0.97, rong: 0.4, troi: [0.16, 0.24], nhoRa: 0.08, cup: -0.34, moc: 0.1, nho: { chan: 0.72, dai: 0.52, rong: 0.2, lui: 0.12, dan: [0.62, 1.3] }, dan: [0.8, 1.18] },
@@ -15,13 +17,15 @@ export const SO = {
   ngan: [0.33, 0.405, 0.48, 0.56, 0.64, 0.715, 0.79, 0.86, 0.925], // chỗ trên thân, 0 là chót đuôi, 1 là miệng
   vo: [[0.53, 35, 0.5, 45], [0.915, -8, 0.48, 58], [0.8, 25, 0.42, 40]], // chỗ trên thân, góc quanh ống (0 là đỉnh, dương ra ngoài trụ), nửa dài u, nửa góc
   dom: [[0.28, 80], [0.36, 70], [0.42, 95], [0.485, 100], [0.565, 80], [0.6, 50], [0.64, 100], [0.69, 70], [0.745, 50], [0.86, 85], [0.895, -80], [0.955, 80], [0.955, -82]],
-  cap: [[[-0.75, 2.9, 1.5], [-0.6, 3.6, 1.1], [-0.3, 4.02, 0.6], [0, 4.08, 0.35]], [[0, 4.08, 0.35], [0.35, 4.0, 0.55], [0.72, 3.6, 0.85], [0.75, 2.8, 1.2]], [[-0.4, 3.55, 0.15], [-0.82, 3.15, 0], [-0.9, 2.65, -0.2], [-0.74, 2.3, -0.35]]],
+  cap: [[[-0.75, 2.73, 1.5], [-0.6, 3.26, 1.1], [-0.3, 3.68, 0.6], [0, 3.74, 0.35]], [[0, 3.74, 0.35], [0.35, 3.66, 0.55], [0.72, 3.26, 0.85], [0.75, 2.65, 1.2]], [[-0.4, 3.22, 0.15], [-0.82, 2.92, 0], [-0.9, 2.54, -0.2], [-0.74, 2.28, -0.35]]],
   xucTu: { r: [[0.62, 0.66], [0.78, 0.55], [1.05, 0.45], [1.5, 0.38], [3, 0.32]], ngon: 0.22, vong: 0.25 }, // vong: giữa đường võng xuống
   // Ngọn xúc tu, tính từ trụ (trục game) và độ cao, đo trên ba tranh tấm neo BS-1_NEO-*_tam trong game: đúng tâm vành giác hút trên màn.
   neo: { 'NEO-N': [0, 6.26, 1.24], 'NEO-E': [8.23, 0, 1.36], 'NEO-S': [0.53, -5.7, 1.3] },
   lech: 60, // độ, đầu quay quá chừng này so với đuôi thì cả thân mới trượt quanh trụ
 };
 export const NGAN_SAU = 0.09;
+/** Cổ vươn lệch khỏi hướng nhìn bao nhiêu radian: nhìn trước và trái thì +0,72, nhìn phải và sau thì -0,72. */
+export const lechDau = (nhin) => -SO.dau.lechQuay * Math.cos(nhin);
 
 export const kep = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 export const mem = (v) => { const t = kep(v); return t * t * (3 - 2 * t); };
@@ -57,8 +61,9 @@ const choNghi = (v) => {
   while (i < s.length - 2 && s[i + 1] < q) i++;
   return tron(ds[i], ds[i + 1], (q - s[i]) / (s[i + 1] - s[i]));
 };
+const DOC = mayManCham() ? 28 : 44; // số khúc dọc thân: máy tính nhìn gần nên phải dày hơn cho khỏi gãy (Art)
 /** [chỗ trên thân, lõm] của từng vòng. */
-export const CHO_THAN = [...Array.from({ length: 29 }, (_, i) => [i / 28, 0]).filter(([v]) => !SO.ngan.some((n) => Math.abs(n - v) < 0.018)), ...SO.ngan.flatMap((v) => [[v - 0.008, 0], [v, 1], [v + 0.008, 0]])].sort((a, b) => a[0] - b[0]);
+export const CHO_THAN = [...Array.from({ length: DOC + 1 }, (_, i) => [i / DOC, 0]).filter(([v]) => !SO.ngan.some((n) => Math.abs(n - v) < 0.5 / DOC)), ...SO.ngan.flatMap((v) => [[v - 0.008, 0], [v, 1], [v + 0.008, 0]])].sort((a, b) => a[0] - b[0]);
 export const NGHI = CHO_THAN.map(([v]) => { const [x, y, z, r, moc] = choNghi(v); return { v, x, y, z, r, k: mem((moc - 6) / 6) }; }); // k: 0 là khúc dưới, 1 là cổ và đầu
 
 /** Dáng thân: gDuoi, gDau hướng của khúc dưới và của đầu (radian). van vặn quanh trụ, siet siết vào trụ, ha nhô lên, nga [x, z] ngả (u ở độ cao 3 u), tho giây của nhịp thở. */

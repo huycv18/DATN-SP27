@@ -1,7 +1,7 @@
 // Động tác Scrapmaw 3D pha 1 (GD-163), theo briefs/dot66-dong-tac-3d.md. Chỉ là hình: đọc đòn của mô phỏng, không ghi gì ngược lại.
 // T là giây từ lúc bắt đầu báo, quy về bảng của brief: hết báo ở 1,00 với Đâm càng, 1,10 với Quật xúc tu, 1,30 với Quét càng.
 // Báo dài hơn (luật 72a) thì chỉ đoạn nhận đích và lấy đà giãn ra. Hết đòn trong mô phỏng thì phần rút tay chạy tiếp bằng đồng hồ riêng.
-import { RAD, SO, dang2, CHO_TU, dayTu, gocXucTu, hangThan, hangTuCang, nhipTho, kep, mem, goc, tron, cong } from './so.mjs';
+import { RAD, SO, dang2, lechDau, CHO_TU, dayTu, gocXucTu, hangThan, hangTuCang, nhipTho, kep, mem, goc, tron, cong } from './so.mjs';
 import { BANG, THAN, DAM, QUET, QUAT, DUT, NGHI, TRUNG, VACH } from './bang-dong-tac.mjs';
 
 export { BANG, THAN };
@@ -70,15 +70,15 @@ export function vongQuet(T) {
 }
 
 // ---- Xúc tu đứt ----
-/** Xúc tu đứt vung chậm quanh thân lúc nghỉ. Trả [dọc, ngang, cao] theo hướng mọc, u từ 0 tới 1. */
-const vungNghi = (u, t, lech) => {
+/** Xúc tu đứt vung chậm quanh thân lúc nghỉ. Trả [dọc, ngang, cao] theo hướng mọc, u từ 0 tới 1. nang: 1 là cong ngọn lên cạnh thân, chực quật nữa. */
+const vungNghi = (u, t, lech, nang = 0) => {
   const { nhip, nhipPhu, ra, ngang, cao } = NGHI.vung;
   const s = Math.sin((t * 2 * Math.PI) / nhip + lech - 0.9 * u); // ngọn trễ sau gốc
   const s2 = Math.sin((t * 2 * Math.PI) / nhipPhu + lech * 2 - 1.2 * u);
-  return [1.5 + ra * Math.sin(u * 1.4), (0.3 + ngang * s) * u * u + 0.4 * s2 * u, cao + 0.5 * Math.sin(Math.PI * u) * (1 + 0.3 * s2) - 0.62 * u];
+  return [1.5 + ra * Math.sin(u * 1.4) * (1 - 0.45 * nang), (0.3 + ngang * (1 - 0.5 * nang) * s) * u * u + 0.4 * s2 * u, cao + 0.5 * Math.sin(Math.PI * u) * (1 + 0.3 * s2) + (2.4 * nang * u - 0.62) * u];
 };
 /** Các vòng lúc Quật: dựng như đuôi bọ cạp rồi dập từ gốc ra ngọn. thap: cuộn phẳng trên sàn vì có xúc tu căng chắn ngang. */
-export function vongQuat(T, D, t, lech, thap = false) {
+export function vongQuat(T, D, t, lech, thap = false, nang = 0) {
   const Q = QUAT;
   const nga = theoMoc(Q.nga, T);
   const us = CHO_TU.map(([v]) => kep(v));
@@ -86,7 +86,7 @@ export function vongQuat(T, D, t, lech, thap = false) {
   const truoc = us.map((u) => {
     let dung = cong(Q.dung, u);
     if (thap) { const a = Q.thap.vong * u; const r = Q.thap.r - 0.55 * u; dung = [Q.thap.tam + r * Math.sin(a) * 0.9, r * (Math.cos(a) - 1) + r, Q.thap.cao + 0.2 * u]; } else dung = [dung[0] - 0.6 * nga * u, dung[1], dung[2] - 0.3 * nga * u * u];
-    return tron(vungNghi(u, t, lech), dung, mem((T - Q.len.tu - Q.len.tre * u) / Q.len.dai));
+    return tron(vungNghi(u, t, lech, nang), dung, mem((T - Q.len.tu - Q.len.tre * u) / Q.len.dai));
   });
   const nam = us.map((u) => [Q.goc + (D - Q.goc) * u, 0, u < 0.16 ? 1.0 + (Q.san - 1.0) * mem(u / 0.16) : Q.san]);
   // Dập: từng đốt xoay từ hướng đang dựng qua phía trên rồi chĩa ra trước, đốt gần gốc xoay trước. Nối các đốt lại nên tay cong đều như roi, không gập ở một chỗ.
@@ -107,7 +107,7 @@ export function vongQuat(T, D, t, lech, thap = false) {
     if (trongKhoang(Q.gon, T)) p = [p[0], p[1] + Q.gon.bien * Math.sin(Math.PI * kep((u - (T - Q.gon.tu) / (Q.gon.toi - Q.gon.tu) + 0.2) / 0.4)) * (1 - 0.7 * u), p[2]];
     if (T > Q.nay.tu) {
       p = [p[0], p[1], p[2] + Q.nay.cao * Math.sin(Math.PI * kep((T - Q.nay.tu) / Q.nay.dai)) * u];
-      p = tron(p, vungNghi(u, t, lech), mem((T - Q.ve.tu - Q.ve.tre * u) / Q.ve.dai)); // co từ gốc, ngọn kéo lê
+      p = tron(p, vungNghi(u, t, lech, 1), mem((T - Q.ve.tu - Q.ve.tre * u) / Q.ve.dai)); // co từ gốc, ngọn kéo lê
     }
     return p;
   });
@@ -197,8 +197,8 @@ export function createDongTac() {
     const ngoanh = tN < 0 || tN > TRUNG.toi + TRUNG.ve ? 0 : ngoanhBen * Math.min(ngoanhTo, chinh ? TRUNG.ngoanhNho : TRUNG.ngoanh) * RAD * (tN < TRUNG.toi ? mem(tN / TRUNG.toi) : 1 - mem((tN - TRUNG.toi) / TRUNG.ve));
     const gam = tuDut < DUT.het ? theoMoc(DUT.gam, tuDut) : 0;
     const mat = nhinNay - SO.dau.veCamera * camNay * Math.sin(nhinNay - HUONG_CAM) + ngoanh;
-    const gDau = nhinNay + SO.dau.lech + Math.PI / 2 + ngoanh * 0.4;
-    gDuoi ??= HUONG_CAM + SO.dau.lech + Math.PI / 2;
+    const gDau = nhinNay + lechDau(nhinNay) + Math.PI / 2 + ngoanh * 0.4;
+    gDuoi ??= HUONG_CAM + lechDau(HUONG_CAM) + Math.PI / 2;
     const lech = goc(gDau - gDuoi);
     const vua = Math.max(-SO.lech * RAD, Math.min(SO.lech * RAD, lech));
     gDuoi += (lech - vua) * (1 - Math.exp(-dt / 0.1));
@@ -241,16 +241,23 @@ export function createDongTac() {
       const lechNhip = a.id.charCodeAt(4) * 1.7;
       const quat = canhTay?.id === a.id ? canhTay : null;
       const goc0 = Math.atan2(uz, ux);
-      let huong = goc0;
+      const nang = n.huongNghi === undefined ? 0 : 1 - mem((time - n.luiLuc) / QUAT.lui.dai);
+      let huong = goc0 + goc((n.huongNghi ?? goc0) - goc0) * nang; // vừa quật xong thì còn vung cạnh thân rồi mới về phía neo của nó
       let ds;
       if (quat) {
         const T = quat.T;
-        const k = mem((T - 0.1) / 0.6) * (1 - mem((T - 1.6) / 0.6)) * (quat.huy === null ? 1 : 1 - mem(quat.huy / 0.4));
-        huong = goc0 + goc(quat.goc - goc0) * k;
+        const k = mem((T - 0.1) / 0.6) * (quat.huy === null ? 1 : 1 - mem(quat.huy / 0.4));
+        huong += goc(quat.goc - huong) * k;
+        if (T > QUAT.ve.tu && quat.huy === null) { // co dọc theo vệt cũ cho ngắn đã, rồi mới dạt sang bên gần camera. Còn dài mà quét ngang thì người chơi tưởng là đòn
+          const ben = Math.cos(quat.goc + 1 - HUONG_CAM) > Math.cos(quat.goc - 1 - HUONG_CAM) ? 1 : -1;
+          huong = quat.goc + ben * QUAT.lui.lech * RAD * mem((T - QUAT.lui.tu) / 0.5);
+          n.huongNghi = huong;
+          n.luiLuc = time + QUAT.lui.cho;
+        }
         const chan = boss.anchors.some((o) => !o.broken && Math.abs(goc(Math.atan2(SO.neo[o.id][1], SO.neo[o.id][0]) - quat.goc)) < 15 * RAD);
-        ds = vongQuat(T, quat.D, time * muc, lechNhip, chan);
-        if (quat.huy !== null) { const kh = mem(quat.huy / 0.35); ds = ds.map((p, i) => { const q = vungNghi(kep(CHO_TU[i][0]), time * muc, lechNhip); const v = tron(p, q, kh); v[2] += 1.2 * Math.sin(Math.PI * kh) * CHO_TU[i][0]; return v; }); } // bị hủy: hất lên rồi mới về, không đập sàn
-      } else ds = CHO_TU.map(([u]) => vungNghi(kep(u), time * muc, lechNhip));
+        ds = vongQuat(T, quat.D, time * muc, lechNhip, chan, nang);
+        if (quat.huy !== null) { const kh = mem(quat.huy / 0.35); ds = ds.map((p, i) => { const q = vungNghi(kep(CHO_TU[i][0]), time * muc, lechNhip, nang); const v = tron(p, q, kh); v[2] += 1.2 * Math.sin(Math.PI * kh) * CHO_TU[i][0]; return v; }); } // bị hủy: hất lên rồi mới về, không đập sàn
+      } else ds = CHO_TU.map(([u]) => vungNghi(kep(u), time * muc, lechNhip, nang));
       const g = gocXucTu(hang, Math.cos(huong), Math.sin(huong));
       const tD = time - n.dut;
       const [c, s] = [Math.cos(huong), Math.sin(huong)];

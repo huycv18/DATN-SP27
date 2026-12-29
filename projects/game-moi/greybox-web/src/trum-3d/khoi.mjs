@@ -1,6 +1,7 @@
 // Khối của Scrapmaw 3D pha 1 (GD-163). Màu và hoa văn của Art: art/C/33-scrapmaw-3d/.
 // Ống mềm (thân, xúc tu, càng) uốn trong shader: máy chỉ tính vài chục vòng mỗi khung, da, vỏ vá, đốm và viền đều bám theo vòng.
 import { themPha2 } from './khoi-2.mjs';
+import { mayManCham } from '../data/cai-dat.mjs';
 import { RAD, NO, NHOM, SO, NGAN_SAU, DAI_THAN, CHO_THAN, CHO_TU, NGHI as NGHI_THAN, hangThan, bienThan, nhipTho, mem, goc as gocKep } from './so.mjs';
 
 const MAU = {
@@ -15,6 +16,8 @@ const MAU = {
   dom: '#8E3E45', // vật cảnh
   domVien: '#3A2233', // vật cảnh
   dinh: '#C9AC98', // vật cảnh
+  giap: '#A2957D', // vật cảnh
+  muc: '#1D1930', // vật cảnh
   cap: '#A47A6A', // vật cảnh
   thit: '#B0606A', // vật cảnh
   khoang: '#3A2F45', // vật cảnh
@@ -342,8 +345,10 @@ export function taoKhoi(T, k, hv = {}, canh = 24) {
   const banO = (v) => { const q = vongCua(v); const i = Math.floor(q); return nghi[i][3] + (nghi[i + 1][3] - nghi[i][3]) * (q - i); };
   let doBam = { dai: DAI_THAN, ban: banO }; // pha 2 thân ngắn và mập hơn
   const bam = (v, a, cao, dx = 0, dy = 0) => [vongCua(v + dx / doBam.dai), a * RAD + dy / doBam.ban(v), cao, 0]; // dx dọc thân, dy quanh ống, u
+  /** Ô vuông -1 tới 1 thành ô góc bo tròn. */
+  const boGoc = (x, y) => [x * Math.sqrt(1 - 0.24 * y * y), y * Math.sqrt(1 - 0.24 * x * x)];
   const veVo = (dsVo) => {
-    const LV = 5;
+    const LV = mayManCham() ? 5 : 9;
     const [dinh, ix] = [[], []];
     dsVo.forEach(([v, a, l, w], n) => {
       const dau = dinh.length;
@@ -354,15 +359,17 @@ export function taoKhoi(T, k, hv = {}, canh = 24) {
       for (let j = LV - 1; j > 0; j--) mep.push([LV - 1, j]);
       for (let i = LV - 1; i > 0; i--) mep.push([i, 0]);
       const [ux, uy] = [[0.24, 0.14], [0.95, 0.42], [0.22, 0.96]][n];
-      const them = (i, j, cao, mau) => {
+      const them = (i, j, cao, mau, ra = 0) => { // ra: lấn ra ngoài mép, u
         const [x, y] = [(i / (LV - 1)) * 2 - 1, (j / (LV - 1)) * 2 - 1];
-        const vat = Math.abs(x) === 1 && Math.abs(y) === 1 ? 0.86 : 1; // góc vát
-        dinh.push({ cho: bam(v, a + y * vat * w, cao, x * vat * l * NO), uv: [(x * vat * l * NO) / 2.5 + ux, (y * vat * w) / 170 + uy], mau, nhom: 'vo' });
+        const [bx, by] = boGoc(x, y);
+        const xa = ra && ra / Math.hypot(bx, by);
+        dinh.push({ cho: bam(v, a + by * w, cao, bx * (l * NO + xa), by * xa), uv: [(bx * l * NO) / 2.5 + ux, (by * w) / 170 + uy], mau, nhom: 'vo' });
       };
-      for (let i = 0; i < LV; i++) for (let j = 0; j < LV; j++) them(i, j, 0.13, 'vo');
-      for (const [i, j] of mep) them(i, j, -0.05, 'voKe');
+      for (let i = 0; i < LV; i++) for (let j = 0; j < LV; j++) them(i, j, 0.13, 'giap');
+      for (const [i, j] of mep) them(i, j, 0.125, 'muc'); // dải mực ôm mép tấm
+      for (const [i, j] of mep) them(i, j, 0.02, 'muc', 0.05);
       for (let i = 0; i < LV - 1; i++) for (let j = 0; j < LV - 1; j++) ix.push(o(i, j), o(i + 1, j), o(i, j + 1), o(i, j + 1), o(i + 1, j), o(i + 1, j + 1));
-      mep.forEach((m, i) => { const [p, q] = [o(...m), o(...mep[(i + 1) % mep.length])]; const [x, y] = [i, (i + 1) % mep.length].map((e) => dau + LV * LV + e); ix.push(p, q, x, q, y, x); });
+      mep.forEach((m, i) => { const [p, q] = [i, (i + 1) % mep.length].map((e) => dau + LV * LV + e); const [x, y] = [p, q].map((e) => e + mep.length); ix.push(p, q, x, q, y, x); });
     });
     return than.luoi(dinh, ix, { nen: 'vo' });
   };
@@ -381,7 +388,7 @@ export function taoKhoi(T, k, hv = {}, canh = 24) {
     for (const [v, a] of dsDom) chom(v, a, 0, 0, 0.08, [[0.135, 0.055, 'dom'], [0.14, 0.05, 'domVien'], [0.185, 0.01, 'domVien']], 12, 'than');
     for (const [v, a, l, w] of dsVo) {
       const rong = w * RAD * doBam.ban(v);
-      for (const [x, y] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) chom(v, a, x * l * NO * 0.7, y * rong * 0.7, 0.21, [[0.06, 0.18, 'dinh'], [0.085, 0.13, 'voKe']], 10, 'vo');
+      for (const [x, y] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) chom(v, a, x * l * NO * 0.7, y * rong * 0.7, 0.21, [[0.05, 0.19, 'dinh'], [0.078, 0.15, 'dinh'], [0.08, 0.15, 'muc'], [0.108, 0.137, 'muc']], 10, 'vo');
       for (let c = 0; c < 4; c++) for (let i = 0; i < 6; i++) { // đường hàn: vạch đứt chạy quanh, cách mép một đoạn
         const [t0, t1] = [-0.78 + i * 0.27, -0.78 + i * 0.27 + 0.17];
         const dau = dinh.length;
@@ -476,8 +483,8 @@ export function taoKhoi(T, k, hv = {}, canh = 24) {
     vanh(nh.to.map(([a], i) => [((a + (nh.to[i + 1]?.[0] ?? nh.to[0][0] + 360)) / 2) * RAD, { ...nh.nho, nho: 0.06, cup: 0.02, moc: 0.05 }]), nh.nho.dan),
   ];
   rieng1.push(...gop(dau, SO.cap.map((ds) => [new T.TubeGeometry(new T.CatmullRomCurve3(ds.map(([x, y, z]) => new T.Vector3(x, y, -z))), 10, 0.075, 7), 'cap']), 'vo', { trong: 0.45, nep: (i) => Math.floor(i / 8) * 1.2 }).userData.luoi); // ống dẫn có gân: mượn nếp của shader
-  rieng1.push(...gop(dau, [[hop([0.3, 0.2, 0.22]).translate(0.02, 4.13, -0.35), 'vo']], 'vo', { nen: 'vo', bong: false, vien: 0.5 }).userData.luoi);
-  rieng1.push(...gop(dau, [0, 1, 2].map((i) => [new T.BoxGeometry(0.26, 0.03, 0.03).translate(0.02, 4.2 - i * 0.075, -0.13), 'domVien']), 'vo', { vien: 0, bong: false }).userData.luoi); // khe thoáng của hộp
+  rieng1.push(...gop(dau, [[hop([0.3, 0.2, 0.22]).translate(0.02, 3.79, -0.35), 'giap']], 'vo', { nen: 'vo', bong: false, vien: 0.5 }).userData.luoi);
+  rieng1.push(...gop(dau, [0, 1, 2].map((i) => [new T.BoxGeometry(0.26, 0.03, 0.03).translate(0.02, 3.86 - i * 0.075, -0.13), 'domVien']), 'vo', { vien: 0, bong: false }).userData.luoi); // khe thoáng của hộp
   { // Ánh lõi hắt lên cằm, tính một lần. Chỉ mặt ngoài của lợi: chiếu vào họng thì họng thành nâu sáng, mất chiều sâu (Art).
     mieng.rotation.set(-SO.dau.ngua, -SO.dau.lech, 0, 'YXZ');
     dau.updateMatrixWorld(true);
@@ -512,7 +519,7 @@ export function taoKhoi(T, k, hv = {}, canh = 24) {
   cang.ong = taoOng(cang.nhom, SO_CANG, { len: true });
   da(cang.ong, Array.from({ length: SO_CANG }, (_, i) => [i, i > 2 && i % 4 === 0 ? 0.6 : 0]), canhTu, { lap: 1, nua: true, nhom: () => 'cang' });
   cang.nhom.add(cang.ban);
-  gop(cang.ban, [[new T.CylinderGeometry(0.42, 0.4, 0.34, 14).rotateX(Math.PI / 2), 'vo']], 'cang', { nen: 'vo' });
+  gop(cang.ban, [[new T.CylinderGeometry(0.42, 0.4, 0.34, 14).rotateX(Math.PI / 2), 'giap']], 'cang', { nen: 'vo' });
   const ngon = [90, 210, 330].map((g) => { const n = new T.Group(); n.rotation.z = (g - 90) * RAD; const c = new T.Group(); c.position.set(0, 0.2, 0.12); n.add(c); gop(c, [[nhon(Array.from({ length: 8 }, (_, i) => { const u = i / 7; return [0, 0.12 * u + 0.55 * u * (1 - u) - 0.16 * u * u, 1.05 * u, 0.2 * (1 - u)]; })), 'rang']], 'cang', { nen: 'rang' }); cang.ban.add(n); return c; });
 
   // Trụ lõi vẽ bằng tranh 2D. Khối ở đây ghi chiều sâu để thân khuất sau trụ cho đúng, và tô bóng của vòng quấn lên tranh.
@@ -550,7 +557,7 @@ export function taoKhoi(T, k, hv = {}, canh = 24) {
   const doiPha = (p) => {
     if (pha.value === p && (p === 0 || pha2)) return;
     pha.value = p;
-    if (p) pha2 ??= themPha2({ T, goc, than, taoOng, da, gop, nhon, themLuoi, veVo, veDom, datDoBam: (o) => { doBam = o; }, vongCua, canhTu, hv, trang, thung, maTran: maTran.value });
+    if (p) pha2 ??= themPha2({ T, goc, than, taoOng, da, gop, nhon, themLuoi, veVo, veDom, boGoc, datDoBam: (o) => { doBam = o; }, vongCua, canhTu, hv, trang, thung, maTran: maTran.value });
     for (const m of rieng1) m.visible = !p;
     pha2?.hien(!!p);
     if (p) { for (const x of Object.values(xucTu)) x.nhom.visible = false; cang.nhom.visible = false; } else thung.value.w = -1;

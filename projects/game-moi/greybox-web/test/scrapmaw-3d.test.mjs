@@ -30,14 +30,14 @@ function chay(name, goc, { bao = BANG[name].bao, dai = 3, vo = ['NEO-N'], huyO =
   return ra;
 }
 
-test('Khối không quá 24 nghìn tam giác kể cả vỏ viền, đỉnh nào cũng có nhóm', () => {
-  for (const canh of [16, 24]) {
+test('Khối không quá 32 nghìn tam giác kể cả vỏ viền, đỉnh nào cũng có nhóm', () => {
+  for (const canh of [16, 32]) {
     const k = taoKhoi(T, taoDoNghe(T), {}, canh);
     k.datThan({ gDau: 0, gDuoi: 0 }, { mat: 0 });
     k.datCang(Array.from({ length: k.SO_CANG }, (_, i) => [1 + i / 4, 0.4, 0, 0.3]), [1, 0, 0]);
     const n = k.tamGiac();
     console.log(`            ${canh} cạnh: ${n} tam giác`);
-    assert.ok(n <= 24000, `${n}`);
+    assert.ok(n <= 32000, `${n}`);
     k.goc.traverse((m) => { const a = m.geometry?.attributes.nhom; for (let i = 0; i < (a?.count ?? 0); i++) assert.ok(a.getX(i) >= 0); });
   }
 });
@@ -223,8 +223,8 @@ test('Răng sắc: thon đều tới một điểm, dài ít nhất 2,5 lần g�
   }
 });
 
-test('Pha 2: cùng ống thân với pha 1, đúng số đo của Art, trộn từ rình sang mở ngực không nhảy, không quá 24 nghìn tam giác', () => {
-  for (const canh of [16, 24]) {
+test('Pha 2: cùng ống thân với pha 1, đúng số đo của Art, trộn từ rình sang mở ngực không nhảy, không quá 32 nghìn tam giác', () => {
+  for (const canh of [16, 32]) {
     const k = taoKhoi(T, taoDoNghe(T), {}, canh);
     k.datThan({ gDau: 0, gDuoi: 0 }, { mat: 0 });
     const vong1 = k.hangThan.length;
@@ -236,14 +236,28 @@ test('Pha 2: cùng ống thân với pha 1, đúng số đo của Art, trộn t�
       assert.ok(d.hang.flat().concat(d.len.flat(), Object.values(d.cang).flat(2)).every(Number.isFinite));
       if (cu) d.hang.forEach((q, j) => { assert.ok(Math.hypot(q[0] - cu.hang[j][0], q[1] - cu.hang[j][1], q[2] - cu.hang[j][2]) < 0.3); assert.ok(d.len[j].reduce((t, v, c) => t + v * cu.len[j][c], 0) > 0.95, `vỏ lật ở vòng ${j}`); });
       cu = d;
-      k.goc.traverse((m) => { const a = m.geometry?.attributes.position; if (a) assert.ok(a.array.every(Number.isFinite), m.name); });
+      k.goc.traverse((m) => { for (const [ten, a] of Object.entries(m.geometry?.attributes ?? {})) assert.ok(a.array.every(Number.isFinite), ten); });
       const n = k.tamGiac();
       if (i === 20) console.log(`            pha 2, ${canh} cạnh: ${n} tam giác`);
-      assert.ok(n <= 24000, `${n}`);
+      assert.ok(n <= 32000, `${n}`);
     }
     assert.ok(Math.abs(dang2().dai - 7.4) < 0.2, `${dang2().dai}`);
     k.datThan({ gDau: 0, gDuoi: 0 }, { mat: 0 }); // quay về pha 1 thì đồ pha 2 phải ẩn
     k.goc.traverseVisible((m) => assert.ok(!m.material?.uniforms?.soRan, 'còn lõi pha 2'));
+  }
+});
+
+test('Quật xong: xúc tu co dọc theo vệt rồi mới dạt sang bên, không quét ngang chỗ người đứng, không nhảy', () => {
+  for (let i = 0; i < 12; i++) {
+    const g = i * 30 * RAD;
+    let cu = null;
+    chay('scrapmaw_whip', g, { dai: 7 }, (t, r) => {
+      if (t < BANG.scrapmaw_whip.bao + 0.3) return;
+      const ds = r.xucTu['NEO-N'].map((q) => LECH(q, g));
+      for (const [doc, ngang, cao] of ds) if (Math.hypot(doc, ngang) > 4.5 && cao < 1.2) assert.ok(Math.abs(ngang) < 0.9, `hướng ${i * 30}, T ${t.toFixed(2)}: cách tâm ${Math.hypot(doc, ngang).toFixed(1)}, lệch vệt ${ngang.toFixed(1)}`);
+      if (cu) ds.forEach((q, j) => assert.ok(xa3(q, cu[j]) < 0.5, `hướng ${i * 30}, T ${t.toFixed(2)}: vòng ${j} nhảy ${xa3(q, cu[j]).toFixed(2)}`));
+      cu = ds;
+    });
   }
 });
 

@@ -42,7 +42,7 @@ export async function noiTrum3D({ ctx, makeCanvas }) {
       const phong = ctx.map.zones?.find((v) => b.x >= v.minX && b.x <= v.maxX && b.z >= v.minZ && b.z <= v.maxZ);
       const neo = Object.fromEntries(con.filter((c) => c.part === 'anchor').map((c) => [c.id.slice(b.id.length + 1), c]));
       const dt = cu === null ? 0 : Math.max(0, Math.min(0.1, time - cu));
-      cu = time;
+      cu = cu === null || time < cu - 1 ? time : Math.max(cu, time); // nội suy khung có thể lùi giờ một chút, đừng cộng dồn hai lần
       const hinh = cua.hinh;
       trum.ve(g, cam, b, {
         don, serial, faceDeg: than?.faceDeg ?? 0, mau: Object.fromEntries(Object.entries(neo).map(([id, c]) => [id, c.hp])), player: pl, time, dt, giam: giamChuyenDong(),

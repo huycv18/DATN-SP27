@@ -14,7 +14,7 @@ const ngau = (i) => { const v = Math.sin(i * 127.1 + 3.7) * 43758.5; return v - 
 /** hv: { da, vo, loi, rang } ảnh hoa văn đã tải (anh/trum-3d/hv-*.webp). */
 export function taoScrapmaw({ T, gl, k }, makeCanvas, hv = {}) {
   const canh = new T.Scene();
-  const khoi = taoKhoi(T, k, hv, mayManCham() ? 16 : 24); // số cạnh quanh thân: ở cỡ điện thoại 16 cạnh đã không thấy gãy (Art)
+  const khoi = taoKhoi(T, k, hv, mayManCham() ? 16 : 32); // số cạnh quanh thân: ở cỡ điện thoại 16 cạnh đã không thấy gãy (Art)
   canh.add(khoi.goc);
   const chan = new T.Mesh(new T.PlaneGeometry(60, 60), khoi.sau); // tấm chắn đứng qua người
   chan.layers.set(2);

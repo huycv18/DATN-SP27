@@ -13,7 +13,7 @@ void main() {
   gl_FragColor = vec4(mix(min(c, 1.0), vec3(1.0), trang[${NHOM.indexOf('loi')}]), 1.0);
 }`;
 
-export function themPha2({ T, goc, than, taoOng, da, gop, nhon, themLuoi, veVo, veDom, datDoBam, vongCua, canhTu, hv, trang, thung, maTran }) {
+export function themPha2({ T, goc, than, taoOng, da, gop, nhon, themLuoi, veVo, veDom, boGoc, datDoBam, vongCua, canhTu, hv, trang, thung, maTran }) {
   const V = (...a) => new T.Vector3(...a);
   const nhom = new T.Group();
   goc.add(nhom);
@@ -72,16 +72,19 @@ export function themPha2({ T, goc, than, taoOng, da, gop, nhon, themLuoi, veVo, 
   cum([...hinhMong.map((g) => [g, 'rang', 'cang']), ...hinhGai.map((g) => [g, 'rang', 'than'])], 'rang', [0, 1, 2, ...hinhGai.map((_, i) => GAI + i)]);
 
   // Hai cánh vỏ ngực: ôm theo da lúc khép, bật quanh mép ngoài. Mặt trong là lưới riêng vì hoa văn khác.
-  const LV = 6;
+  const LV = 7;
+  const mauCanh = (i) => (i < (LV + 1) ** 2 ? 'giap' : 'muc');
+  const rVo = khung(SO2.canh[0][0], 90).r;
   const banLe = SO2.canh.map(([v, a, , w]) => [v, a - Math.sign(a) * w]);
   const canhVo = (n, mat) => { // mat: 1 mặt ngoài kèm mép, -1 mặt trong
     const [v, a, l, w] = SO2.canh[n];
     const nguoc = bang(...((k) => [k.t, k.n, k.b, k.p])(khung(...banLe[n]))).invert();
     const [P, N, UV, ix] = [[], [], [], []];
-    const them = (i, j, cao, nga) => {
+    const them = (i, j, cao, nga, ra = 0) => {
       const [x, y] = [(i / LV) * 2 - 1, (j / LV) * 2 - 1];
-      const vat = Math.abs(x) === 1 && Math.abs(y) === 1 ? 0.86 : 1;
-      const k = khung(v + (x * vat * l * NO) / nghi.dai, a + y * vat * w);
+      const [bx, by] = boGoc(x, y);
+      const xa = ra && ra / Math.hypot(bx, by);
+      const k = khung(v + (bx * (l * NO + xa)) / nghi.dai, a + by * (w + xa / (rVo * RAD)));
       const p = k.p.clone().addScaledVector(k.n, cao).applyMatrix4(nguoc);
       const nn = k.n.clone().multiplyScalar(nga ? 0.35 : mat);
       if (Math.abs(x) === 1) nn.addScaledVector(k.t, 0.9 * x);
@@ -94,8 +97,9 @@ export function themPha2({ T, goc, than, taoOng, da, gop, nhon, themLuoi, veVo, 
     for (let i = 0; i < LV; i++) for (let j = 0; j < LV; j++) ix.push(o[i][j], o[i + 1][j], o[i][j + 1], o[i][j + 1], o[i + 1][j], o[i + 1][j + 1]);
     if (mat > 0) {
       const mep = [...Array.from({ length: LV }, (_, j) => [0, j]), ...Array.from({ length: LV }, (_, i) => [i, LV]), ...Array.from({ length: LV }, (_, j) => [LV, LV - j]), ...Array.from({ length: LV }, (_, i) => [LV - i, 0])];
-      const duoi = mep.map(([i, j]) => them(i, j, 0.03, true));
-      mep.forEach(([i, j], q) => { const r = (q + 1) % mep.length; const [x, y] = [o[i][j], o[mep[r][0]][mep[r][1]]]; ix.push(x, y, duoi[q], y, duoi[r], duoi[q]); });
+      const tren = mep.map(([i, j]) => them(i, j, 0.128, false)); // dải mực ôm mép như giáp pha 1
+      const duoi = mep.map(([i, j]) => them(i, j, 0.02, true, 0.045));
+      mep.forEach((_, q) => { const r = (q + 1) % mep.length; const [x, y] = [tren[q], tren[r]]; ix.push(x, y, duoi[q], y, duoi[r], duoi[q]); });
     }
     const g = new T.BufferGeometry();
     for (const [t, d, c] of [['position', P, 3], ['normal', N, 3], ['uv', UV, 2]]) g.setAttribute(t, new T.Float32BufferAttribute(d, c));
@@ -110,7 +114,7 @@ export function themPha2({ T, goc, than, taoOng, da, gop, nhon, themLuoi, veVo, 
   const theoO = (g, i) => [g.attributes.uv.getX(i), g.attributes.uv.getY(i)];
   const vongCo = () => new T.CylinderGeometry(0.3 * NO, 0.31 * NO, 0.28 * NO, 14).rotateX(Math.PI / 2);
   const dinhCo = (i) => new T.SphereGeometry(0.05, 5, 3).translate(Math.cos(i * 1.05) * 0.31 * NO, Math.sin(i * 1.05) * 0.31 * NO, 0);
-  cum([...tay.map(() => [vongCo(), 'vo', 'cang']), [canhVo(0, 1), 'vo', 'vo'], [canhVo(1, 1), 'vo', 'vo']], 'vo', [CO, CO + 1, CO + 2, CANH, CANH + 1], { uv: theoO });
+  cum([...tay.map(() => [vongCo(), 'giap', 'cang']), [canhVo(0, 1), mauCanh, 'vo'], [canhVo(1, 1), mauCanh, 'vo']], 'vo', [CO, CO + 1, CO + 2, CANH, CANH + 1], { uv: theoO });
   cum([...tay.flatMap(() => [0, 1, 2, 3, 4, 5].map((i) => [dinhCo(i), 'dinh', 'cang'])), ...[0, 1].flatMap((n) => dinhTan(n).map((g) => [g, 'dinh', 'vo']))], null, [...tay.flatMap((_, i) => Array(6).fill(CO + i)), ...Array(4).fill(CANH), ...Array(4).fill(CANH + 1)], { bong: false, vien: 0.45 });
   const voTrong = cum([[canhVo(0, -1), 'voTrong', 'vo'], [canhVo(1, -1), 'voTrong', 'vo']], 'voTrong', [CANH, CANH + 1], { uv: theoO, bong: false, vien: 0 });
   cum(SO2.cut.map(() => [new T.LatheGeometry([[0.25, -0.12], [0.2, 0.0], [0.17, 0.1], [0.15, 0.2], [0.11, 0.24], [0.01, 0.17]].map(([x, y]) => new T.Vector2(x * NO * 0.85, y * NO * 0.85)), 9), 'loi', 'than']), 'gan', [CUT, CUT + 1, CUT + 2], { bong: false, uv: (g, i) => [g.attributes.uv.getX(i) * 2, g.attributes.uv.getY(i)] });
