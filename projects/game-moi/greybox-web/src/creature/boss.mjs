@@ -188,14 +188,18 @@ export function createBoss(ctx, shared) {
     const tru = pillar();
     const lot = (x, y, r) => x - r > z.minX && x + r < z.maxX && y - r > z.minZ && y + r < z.maxZ && Math.hypot(x - c.x, y - c.z) > r + tru;
     const chan = (n) => BOSS.xac.map(([p, q, r]) => (n.guong ? [n.x + q, n.z + p, r] : [n.x + p, n.z + q, r]));
+    const p = ctx.player;
+    const deNguoi = (n) => (p && chan(n).some(([x, y, r]) => Math.hypot(p.x - x, p.z - y) < r + 0.4) ? 1.2 : 0); // đổ trúng chỗ người đứng thì coi như phải trượt thêm chừng này
     let nam = null;
     for (const guong of [false, true]) for (let x = z.minX + 1; x < z.maxX; x += 0.2) for (let y = z.minZ + 1; y < z.maxZ; y += 0.2) {
-      const xa = Math.hypot(x - v.x, y - v.z);
-      if ((!nam || xa < nam.xa) && chan({ x, z: y, guong }).every((o) => lot(...o))) nam = { x, z: y, guong, xa };
+      const n = { x, z: y, guong, xa: Math.hypot(x - v.x, y - v.z) };
+      if (nam && n.xa >= nam.xa) continue;
+      n.xa += deNguoi(n);
+      if ((!nam || n.xa < nam.xa) && chan(n).every((o) => lot(...o))) nam = n;
     }
     nam ??= { x: v.x, z: v.z, guong: false };
     const dat = chan(nam);
-    if (ctx.player) dat.push([ctx.player.x, ctx.player.z, 1.2]); // giáp và lõi không rơi trúng chỗ người đứng
+    if (p) dat.push([p.x, p.z, 1.2]); // giáp và lõi không rơi trúng chỗ người đứng
     const khuat = (q, o, { ngang, sau }) => { const d = (q.x - o.x + q.z - o.z) / Math.SQRT2; return d > 0 && d < sau && Math.abs(q.x - o.x - q.z + o.z) / Math.SQRT2 < ngang; };
     const thay = (q) => !khuat(q, c, BOSS.che.cot) && !khuat(q, nam, BOSS.che.xac); // người chơi phải thấy viên lõi
     const tim = (r, vach, ds, duoc = () => true) => { // chỗ trống đầu tiên cho một vật tròn bán kính r, cách vách ít nhất vach

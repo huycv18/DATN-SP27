@@ -191,7 +191,7 @@ async function phongXac() {
 /** Mọi chỗ tâm thân đứng được ở pha 2 (cách vách 2 u, không trùng cột), bước b u. */
 const choChet = (b, tru) => { const ds = []; for (let x = 42; x <= 54; x += b) for (let z = 2; z <= 10; z += b) if (Math.hypot(x - 48, z - 6) >= 2 + tru) ds.push([x, z]); return ds; };
 
-test('Chết ở đâu trong pha 2 thì xác 3D cũng không chui vách, không giao cột lõi, trượt không quá 3 u', async () => {
+test('Chết ở đâu trong pha 2 thì xác 3D cũng không chui vách, không giao cột lõi, trượt không quá 4 u', async () => {
   const { ctx, giet, tru } = await phongXac();
   const dem = { thuong: 0, guong: 0 }; let xaNhat = 0;
   for (const [x, z] of choChet(1, tru)) {
@@ -210,7 +210,7 @@ test('Chết ở đâu trong pha 2 thì xác 3D cũng không chui vách, không 
     }
   }
   console.log(`            ${JSON.stringify(dem)}, trượt xa nhất ${xaNhat.toFixed(1)} u`);
-  assert.ok(xaNhat < 3, `trượt ${xaNhat.toFixed(1)}`);
+  assert.ok(xaNhat < 4, `trượt ${xaNhat.toFixed(1)}`);
 });
 
 test('Chết ở đâu trong pha 2 thì lõi cũng nằm ngoài cột, không nằm dưới xác, người tới nhặt được', async () => {
