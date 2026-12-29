@@ -151,7 +151,7 @@ Ví dụ: buổi tối bạn muốn bán, bạn bấm Giờ giao thương ở UI
 | UI-36 | Ở: đã thoát an toàn. Làm: xem loot mang về. Về: Tiếp tục. | Tiếp tục |
 | UI-37 | Ở: đã xong chuyến, nhóm còn người ngoài. Làm: theo dõi đồng đội, đổi người đang xem, không tương tác. Về: tự sang trạm khi cả nhóm xong. | Đổi người theo dõi |
 | UI-39 | Ở: cả nhóm vừa xong chuyến, chơi từ 2 người. Làm: xem từng người Thoát hay Thất bại, mang về và mất gì, thấy đồ đã vào kho chung đúng một lần. Về: Tiếp tục. | Tiếp tục |
-| UI-14 | Ở: cảng trước phiên. Làm: chọn loại sản phẩm, phẩm cấp và số lượng tối đa, xem nguyên liệu sẽ nạp. Cảng chạy tạm thì chỉ chọn được Bộ vá vỏ, hàng khác ghi "Sửa xong cảng mới bán được". Về: Quay lại, chưa trừ gì. | Mở bán |
+| UI-14 | Ở: cảng trước phiên. Làm: chọn loại sản phẩm, phẩm cấp và số lượng tối đa, xem nguyên liệu sẽ nạp. Cảng chạy tạm thì chỉ chọn được Bộ vá vỏ (đứng đầu), đầu màn ghi "Cảng còn hỏng, chỉ bán được Bộ vá vỏ" ngoài vùng cuộn, thẻ khác khóa. Về: Quay lại, chưa trừ gì. | Mở bán |
 | UI-40 | Ở: cảng đang bán, thời gian chạy. Làm: lấy thành phẩm, giao đúng loại, bảo trì, phục vụ dịch vụ. Về: hết giờ thì sang báo cáo. | Giao hàng |
 | UI-46 | Ở: UI nhỏ cạnh thiết bị hoặc tàu. Làm: thao tác bảo trì hoặc dịch vụ, có thể từ chối dịch vụ. Về: xong hoặc rời ra. | Làm thao tác |
 | UI-43 | Ở: phiên bán vừa đóng. Làm: xem doanh thu, dịch vụ, uy tín, nguyên liệu mất. Cảng chạy tạm thì bỏ dòng Dịch vụ và Uy tín, thêm ô Tikko bán 1 bình Oxy mỗi tối, kể cả tối đầu, giá Shop 35 Tally, mua hoặc không (khi Shop mở thì bỏ). Về: Tiếp tục. | Tiếp tục |
@@ -328,8 +328,8 @@ Luật Giờ giao thương ở [tram-va-cang.md](tram-va-cang.md), giá và Tall
 | Món chưa chọn, không đủ một suất | Hình món mờ, ô nguyên liệu thiếu viền đỏ, số đỏ, dấu "!", nút + tắt |
 | Món đã chọn, hết để thêm (hết cả tồn) | Ô nguyên liệu đã hết nền xám viền đậm, nút + tắt. Không đỏ, không "!" vì menu vẫn đủ |
 | Menu vượt kho (menu chọn sẵn mà kho đã đổi) | Ô ở Sẽ nạp đỏ, có "!", Mở bán tắt |
-| Menu đủ 4 loại | Đầu màn ghi "Menu 4/4 loại", món loại khác mờ, nút + tắt |
-| Cảng chạy tạm | Đầu màn ghi "Menu tối đa {n} suất", đủ suất thì mọi nút + tắt, món chưa mở khóa mờ. Dòng "Còn thiếu {n} {vật liệu} để {việc}" giữ ở Sẽ nạp (G85) |
+| Menu đủ 4 loại | Đầu màn ghi "Menu 4/4 loại". Thẻ món loại khác khóa: ổ khóa kèm "Đủ 4 loại", giữ tên và giá |
+| Cảng chạy tạm | Bộ vá vỏ đứng đầu. Dòng đầu màn "Cảng còn hỏng, chỉ bán được Bộ vá vỏ", ngoài vùng cuộn. Thẻ món khác khóa: ổ khóa kèm "Sửa xong cảng", giữ tên và giá. Đủ suất tối đa thì nút + tắt. Máy tính không vẽ ba "Ô trống", chỉ còn một ô khi Menu chưa có món. Dòng "Còn thiếu {n} {vật liệu} để {việc}" giữ ở Sẽ nạp (G85) |
 | Phiên hướng dẫn | Một thẻ Bộ vá vỏ, số lượng 1, không có − +. Mở bán luôn bật vì Tikko mang theo nếu kho thiếu |
 | Fabricator lúc bán | Hình món đang chế (không kèm nguyên liệu), vạch tiến độ, nhiệt, chất thải, hàng chờ bằng hình món 28 px trở lên. Không có trạng thái thiếu vì đã nạp đủ |
 

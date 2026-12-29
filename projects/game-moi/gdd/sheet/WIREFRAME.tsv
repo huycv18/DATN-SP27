@@ -191,7 +191,7 @@ Thành phẩm có sẵn được dùng trước.
 Luôn hiện cảnh báo: nguyên liệu nạp mà không dùng sẽ mất.
 Mở bán xác nhận lại bằng hộp xác nhận.
 Không dự báo số tàu.
-Cảng chạy tạm thì chỉ chọn được Bộ vá vỏ, hàng khác ghi ""Sửa xong cảng mới bán được"".
+Cảng chạy tạm thì chỉ chọn được Bộ vá vỏ (đứng đầu), đầu màn ghi ""Cảng còn hỏng, chỉ bán được Bộ vá vỏ"" ngoài vùng cuộn, thẻ khác khóa.
 Nút chính: Mở bán.
 Vào từ: Chọn hoạt động buổi tối, Trạm Station Ember (cảng). Ra tới: HUD cảng, Chọn hoạt động buổi tối.
 Hình ở cột Ref 1 là bản cũ, không làm mẫu.
