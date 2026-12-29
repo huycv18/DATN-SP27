@@ -7,21 +7,23 @@ import { taoKhoi } from './khoi.mjs';
 
 const RAD = Math.PI / 180;
 const TRAN = 1024; // px, cạnh khung lớn nhất trên điện thoại
-const NET = 3; // px màn, dày hơn nét người (2,2) vì con vật to
+const NET = 4; // px màn, bằng viền của bản 2D, dày hơn nét người (2,2) vì con vật to
 export const CAO_NEO = 1.3; // u, tâm tấm neo trên vách, đo từ tranh neo 2D trong game
 const KHUNG = { x: 2.9, len: 4.4, xuong: 2.2 }; // u quanh trụ trên màn, đủ thân và đầu ở mọi hướng quay
 const BONG = 'void main() { vec4 w = modelMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * viewMatrix * vec4(w.x + 0.12 * w.y, 0.01, w.z - 0.12 * w.y, 1.0); }';
 
-export function taoScrapmaw({ T, gl, k }, makeCanvas) {
+/** hv: { da, vo, loi, rang } ảnh hoa văn đã tải (anh/trum-3d/hv-*.webp). */
+export function taoScrapmaw({ T, gl, k }, makeCanvas, hv = {}) {
   const canh = new T.Scene();
-  const khoi = taoKhoi(T, k);
+  const khoi = taoKhoi(T, k, hv);
   canh.add(khoi.goc);
   const chan = new T.Mesh(new T.PlaneGeometry(60, 60), khoi.sau); // tấm chắn đứng qua người
   chan.layers.set(2);
   canh.add(chan);
   const bong = new T.ShaderMaterial({ vertexShader: BONG, fragmentShader: 'void main() { gl_FragColor = vec4(0.02, 0.02, 0.06, 0.38); }', transparent: true, depthFunc: T.LessDepth });
   const ong = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 60);
-  const tam = makeCanvas(2, 2);
+  const tam = makeCanvas(2, 2); // hình người đã xóa chỗ bị che
+  const ra = makeCanvas(2, 2); // hình con vật của khung này. Lớp đèn của cảnh nhớ lại hình để dùng sau, nên không đưa thẳng canvas WebGL
   const lop = (n) => { ong.layers.set(n); gl.render(canh, ong); };
 
   /** Vẽ phần trong khung o (px màn) ra góc dưới trái của canvas chung, rồi đặt lên g. nguoi: chỉ phần gần hơn người, dùng để xóa. */
@@ -52,10 +54,16 @@ export function taoScrapmaw({ T, gl, k }, makeCanvas) {
       canh.overrideMaterial = bong;
       lop(0);
       canh.overrideMaterial = null;
+      lop(3); // bóng của vòng quấn trên tranh trụ
     }
     lop(0);
     gl.autoClear = true;
-    g.drawImage(cv, 0, cv.height - H, W, H, o.x0, o.y0, W / tl, H / tl);
+    if (nguoi) { g.drawImage(cv, 0, cv.height - H, W, H, o.x0, o.y0, W / tl, H / tl); return; }
+    if (ra.width < W || ra.height < H) { ra.width = Math.max(ra.width, W); ra.height = Math.max(ra.height, H); }
+    const c = ra.getContext('2d');
+    c.globalCompositeOperation = 'copy';
+    c.drawImage(cv, 0, cv.height - H, W, H, 0, 0, W, H);
+    g.drawImage(ra, 0, 0, W, H, o.x0, o.y0, W / tl, H / tl);
   }
 
   return {
