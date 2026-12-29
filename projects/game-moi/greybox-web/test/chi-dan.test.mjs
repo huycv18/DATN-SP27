@@ -131,6 +131,17 @@ test('T31: thanh Oxy nhận mức hiện tại và phần một lần Dash lấy
   assert.deepEqual([r.phim.oxy, r.phim.mat], [0.65, 0.08]);
 });
 
+test('T23: vòng ở quầy có hàng, cầm lên thì chuyển sang dock của tàu đặt món đó', () => {
+  const ctx = gia();
+  Object.assign(ctx.game, { where: 'port', day: 1, milestones: {} });
+  ctx.trade = { hand: null, counter: [null, 'a'], orders: [{ id: 'o1', key: 'a' }], docks: [{ ship: null }, { ship: { orderId: 'o1' } }],
+    layout: { counter: [{ x: 1, z: 1 }, { x: 2, z: 2 }], docks: [{ x: 8, z: 8 }, { x: 9, z: 9 }] } };
+  const cd = createChiDan(ctx);
+  assert.deepEqual(cd.goi(null, 0).dich, { x: 2, z: 2, r: 1 });
+  Object.assign(ctx.trade, { hand: 'a', counter: [null, null] });
+  assert.deepEqual(cd.goi(null, 0.1).dich, { x: 9, z: 9, r: 1.6 });
+});
+
 // ctx giả vừa đủ cho phần chỉ dẫn đọc.
 function gia(them = {}) {
   const nghe = {};

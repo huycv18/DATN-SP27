@@ -38,6 +38,14 @@ const cacCho = (s) => s.map.chuyenDau.map((id) => s.map.nodes.find((n) => n.id =
 // Đủ đồ sửa neo, và ở chuyến đầu thì đã mở hòm đầu để không bỏ qua bài khoan và bài mở hòm (map.md 2.4.1 mục 5).
 const duVe = (s) => duSua(s) && (!s.map.chuyenDau || !!cacCho(s).find((n) => n.kind === 'Container')?.done);
 
+/** T23: tay không thì vòng ở quầy có hàng, cầm hàng thì vòng chuyển sang dock của tàu đặt món đó. */
+function vongCang(s) {
+  const t = s.ctx.trade;
+  const i = t.hand ? t.docks?.findIndex((d) => t.orders?.find((o) => o.id === d.ship?.orderId)?.key === t.hand) : t.counter?.findIndex(Boolean);
+  const cho = t.layout?.[t.hand ? 'docks' : 'counter'][i];
+  return cho ? { x: cho.x, z: cho.z, r: t.hand ? 1.6 : 1 } : null;
+}
+
 /** Dấu hướng chuyến đầu: chỗ chưa nhặt kế tiếp, hết đường thì chỗ sót gần nhất, đủ đồ hay nửa Oxy thì hành lang. */
 function dauChuyenDau(s) {
   const ds = cacCho(s);
@@ -93,7 +101,7 @@ export const BUOC = [
   { id: 'tut.t66', khi: (s) => man('menu')(s) && duDock(s), xong: (s) => s.g.where === 'port' },
   { id: 'tut.t22', giay: GIAY_DOC, khi: (s) => s.g.where === 'port' && !s.man && s.g.day > s.g.milestones?.['C1.8'] && // đơn đầu không hết giờ
      (s.ctx.trade?.docks ?? []).some((d) => d.ship?.state === 'waiting') },
-  { id: 'tut.t23', khi: (s) => cang(s) && (!!s.ctx.trade?.counter?.some(Boolean) || !!s.ctx.trade?.hand), xong: (s) => s.ctx.trade?.stats?.done > 0 },
+  { id: 'tut.t23', khi: (s) => cang(s) && (!!s.ctx.trade?.counter?.some(Boolean) || !!s.ctx.trade?.hand), dich: vongCang, xong: (s) => s.ctx.trade?.stats?.done > 0 },
   { id: 'tut.t26', khi: (s) => man('baocao')(s) && duDock(s), xong: (s) => s.man !== 'baocao' && s.lucBuoc['tut.t26'] > 0 },
   // Tối đầu: Tikko chìa bình Oxy rồi đưa hình vẽ. Linh đã về thì không có hai câu này (cot-truyen.md, Bản lưu cũ).
   { id: 'tut.t64', giay: GIAY_DOC, khi: (s) => man('baocao')(s) && !duDock(s) && !s.g.milestones?.['C1.6'], xong: (s) => s.lucBuoc['tut.t64'] > 0 && (s.man !== 'baocao' || s.g.lastTrade?.oxy > 0) }, // mua rồi thì thôi mời

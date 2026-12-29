@@ -19,6 +19,7 @@ import { lopChung } from '../ui/lop.mjs';
 import { baoDong } from '../ui/bo.mjs';
 import { createChiDan, dangDanhBoss } from './chi-dan.mjs';
 import { taoThanh, veDich, laMayTinh } from '../ui/chi-dan.mjs';
+import { portCamera } from '../render/cang.mjs';
 import { oHud } from '../render/nhan.mjs';
 import * as game from '../game/index.mjs';
 import { xuatChuyen, tenFile, ghiHoiHuong } from '../metrics/index.mjs';
@@ -572,7 +573,8 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
   ctx.render.addOverlay((g, _, view) => {
     const mo = goiY() && !trang.che && !trang.cheat ? chiDan.goi(trang.man?.loai ?? (trang.banDoMo ? 'bando' : null), performance.now() / 1000, laMayTinh(nhapDang())) : null;
     thanh?.capNhat(mo, trang.man ? (trang.man.loai === 'tram' ? 'tram' : 'man') : ctx.game?.where === 'port' ? 'cang' : dangDanhBoss(ctx) ? 'tran' : 'bay', nhapDang());
-    if (mo?.dich && !trang.man && !ctx.phim?.dang()) veDich(g, view.camera, view.player, mo.dich, mo.nhay, view.time, giamChuyenDong(), oHud(ctx.render.canvas));
+    const oCang = ctx.game?.where === 'port'; // cảnh cảng vẽ bằng máy quay riêng, người là người trong cảng
+    if (mo?.dich && !trang.man && !ctx.phim?.dang()) veDich(g, oCang ? portCamera(view.camera) : view.camera, oCang ? ctx.trade.player : view.player, mo.dich, mo.nhay, view.time, giamChuyenDong(), oHud(ctx.render.canvas));
   });
 
   ctx.render.addOverlay((g) => {
