@@ -34,7 +34,7 @@ const RUNS = {
 export const emptyInput = () => ({
   moveX: 0, moveZ: 0, aimX: 0, aimZ: 0, aimActive: false,
   dash: false, interact: false, decline: false, // vừa bấm (decline: từ chối dịch vụ ở cảng)
-  brake: false, interactHeld: false, recallHeld: false, useOxygenHeld: false, // đang giữ
+  runHeld: false, brake: false, interactHeld: false, recallHeld: false, useOxygenHeld: false, // đang giữ
   fire: false, fireHeld: false, // chuột trái: vừa nhấn, đang giữ
   slot: 0, slotStep: 0, // đổi ô trang bị: phím 1 đến 4 (0 là không đổi), con lăn -1, 0, 1
 });
