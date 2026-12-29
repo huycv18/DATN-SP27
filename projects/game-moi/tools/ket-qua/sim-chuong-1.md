@@ -4,7 +4,7 @@ Chạy bằng `sim/chuong-1.mjs`, 200 lần mỗi dòng, seed 2212. Số đọc 
 
 ## 1. Kiểm tĩnh
 
-Không lỗi (ID, enum, tham chiếu, kg, bắt được và tới được 3 sao, vật liệu trước dụng cụ, mua rồi bán lại, ngưỡng nhiệt, tầm và đạn Plasma Rifle).
+- LỖI Rifle: rifle_lv2 phá lõi trong một cửa sổ
 
 ## 2. Nhu cầu vật liệu bắt buộc
 
