@@ -2,7 +2,7 @@
 
 Art Lead, 2026-12-29. GDM đã duyệt hai hình mẫu. Dành cho Dev 2.
 
-**59 mảnh `greybox-web/anh/ui/dt-*.webp`, 265 KB, cỡ và phần cắt ở `anh/ui/khai-bao-dt.json`.** Ba hình trong `art/C/32-ui-dien-thoai/` (`tui-mo.png`, `hud-bay.png`, `trang-thai.png`) ghép chỉ từ các mảnh này, nên làm đúng bảng là ra đúng hình. Code ghép mẫu: `mau.py` cùng thư mục.
+**61 mảnh `greybox-web/anh/ui/dt-*.webp`, 284 KB, cỡ và phần cắt ở `anh/ui/khai-bao-dt.json`.** Ba hình trong `art/C/32-ui-dien-thoai/` (`tui-mo.png`, `hud-bay.png`, `trang-thai.png`) ghép chỉ từ các mảnh này, nên làm đúng bảng là ra đúng hình. Code ghép mẫu: `mau.py` cùng thư mục.
 
 ## Đọc bảng khai
 
@@ -34,14 +34,14 @@ Lúc đang chạm (`-bam`), chữ và hình trong nút dời xuống 2 px.
 
 ### Thẻ ngang cho Shop và Xưởng, cao 56
 
-Dùng `dt-khung-nap`, đang chọn thì `dt-the-chon`. Không dùng `dt-khung-hong`: nẹp cam chiếm mất 12 px, tên hai dòng bị đè. Hình mẫu: `art/C/32-ui-dien-thoai/the-ngang.png`, hàng trên là cách bỏ, hai hàng dưới là cách dùng.
+Dùng `dt-the-ngang`, đang chọn thì `dt-the-ngang-chon` (chữ và hình dời xuống 2 px). Hai mảnh này chỉ có chỉ khâu ở hai cạnh bên, nên tên hai dòng không chạm chỉ. Hình mẫu: `art/C/32-ui-dien-thoai/the-ngang.png`.
 
 | Phần | Số |
 |---|---|
-| Thẻ | 194 x 56, hở ngang 12, hở dọc 8 |
+| Thẻ | 194 x 56 ở 962, 156 x 56 ở 844. Hở ngang 12, hở dọc 8 |
 | Hình món | 44, tâm cách mép trái 30 |
 | Chữ | cỡ 14, từ x 58. Tên đậm 700, giá hoặc đủ thiếu đậm 600, thiếu thì `#B3261E` |
-| Tên hai dòng | vẫn đủ chỗ cho dòng giá, dòng cách nhau 15 px |
+| Tên hai dòng | vẫn đủ chỗ cho dòng giá, dòng cách nhau 14 px |
 
 ## Túi đồ mở, vị trí ở 962 x 325
 

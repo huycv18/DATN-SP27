@@ -398,6 +398,72 @@
     22
    ]
   },
+  "dt-the-ngang": {
+   "file": "ui/dt-the-ngang.webp",
+   "anh": [
+    212,
+    212
+   ],
+   "kb": 9.6,
+   "loai": "khung",
+   "tran": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "nho": [
+    32,
+    32
+   ],
+   "dung": "thẻ ngang cao 56 ở Shop, Xưởng",
+   "chu": "#1D2045",
+   "cat": [
+    42,
+    42,
+    42,
+    42
+   ],
+   "vien": [
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  "dt-the-ngang-chon": {
+   "file": "ui/dt-the-ngang-chon.webp",
+   "anh": [
+    212,
+    212
+   ],
+   "kb": 9.5,
+   "loai": "khung",
+   "tran": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "nho": [
+    32,
+    32
+   ],
+   "dung": "thẻ ngang đang chọn, lún 2 px",
+   "chu": "#1D2045",
+   "cat": [
+    42,
+    42,
+    42,
+    42
+   ],
+   "vien": [
+    21,
+    21,
+    21,
+    21
+   ]
+  },
   "dt-tru-thuong": {
    "file": "ui/dt-tru-thuong.webp",
    "anh": [
