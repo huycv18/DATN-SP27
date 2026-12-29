@@ -560,8 +560,7 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
   // Thẻ ở cửa nằm trên đầu người đang đứng ở cửa, không đè lên họ.
   const oCua = (id) => { const p = sangTranh(t.diemCua[id]); const [x, y] = tren(p.x, p.y); return [x, y - (CAO + 14) * s - 24]; };
   const DAU_PHONG = { hong: ['tram-hong', '✕'], duoc: ['tram-sua-duoc', '✓'], khoa: ['tram-khoa', '■'] };
-  // Phòng đang đứng đặt bảng trước, bảng khác tránh nó.
-  for (const o of [...(mo?.o ?? [])].sort((a, b) => (b.id === t.phong) - (a.id === t.phong))) {
+  for (const o of mo?.o ?? []) {
     const P = PHONG[o.id];
     if (!P) continue;
     const [trong, tro, quaCua] = [t.phong === o.id, t.tro === o.id, benKia === o.id];
@@ -582,27 +581,14 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
     }
     if (o.dau && !trong && !mot) dau(g, DAU_PHONG[o.dau][0], ...tren(...HUY_HIEU[P.kh]), 48, DAU_PHONG[o.dau][1]);
     let [bx, by] = quaCua ? oCua(o.id) : tren(...P.bang);
-    // Trong phòng có cảnh tách lớp thì bảng tên nằm trên mép vách sau, không đè lên đồ.
-    if (trong && tachLop && cap) {
-      // Ghim một chỗ: giữa nóc phòng đang đứng. Khuất dưới HUD thì trượt theo mép, không nhảy sang bên.
-      const vong = VONG[P.kh];
-      [bx, by] = tren(vong.reduce((s0, v) => s0 + v[0], 0) / vong.length, Math.min(...vong.map((v) => v[1])));
-      by = Math.max(HUD.duoiNut + 20, by - 24);
-      if (by < HUD.duoiThe + 20) bx = Math.min(bx, HUD.theX - 100);
-      bx = Math.max(150, bx);
-    } else if (trong && tachLop) {
-      // Mép đó khuất dưới dải nút thì bảng sang bên trái phòng.
-      const vach = ds.filter((d) => ['san', 'L1'].includes(d.entry.room.lop)).map((d) => d.box);
-      by = Math.min(by, (Math.min(...vach.map((b) => b.y0)) - oy0) * kz + SCREEN_H / 2 - 24);
-      if (by < HUD.duoiNut + 20) bx = Math.max(150, (Math.min(...vach.map((b) => b.x0)) - ox0) * kz + SCREEN_W / 2 - 40);
-    }
     // Phòng mục tiêu ở ngoài khung thì bảng tên và mũi tên nằm ở mép màn phía đó.
     if (chiNoc && !trong) { bx = Math.max(200, Math.min(SCREEN_W - 200, bx)); by = Math.min(SCREEN_H - 140, by); }
     // Bảng tên đè lên người hay lời nhắc thì đưa lên trên lời nhắc, trên đó là HUD thì đưa xuống dưới chân.
     by = Math.max(HUD.duoiNut + 20, by);
-    if (((trong && !cap) || quaCua) && Math.abs(bx - cx) < 240 && by > dinh - 76 && by < cy + 20) by = dinh - 76 < HUD.duoiNut + 20 ? cy + 44 : dinh - 76;
-    if (trong || tro || chiNoc || quaCua) {
-      const them = o.dau === 'duoc' ? 'Sửa được' : o.dau && (tro || trong) ? o.ghiChu : null; // phòng chạy rồi thì chỉ còn tên
+    if (quaCua && Math.abs(bx - cx) < 240 && by > dinh - 76 && by < cy + 20) by = dinh - 76 < HUD.duoiNut + 20 ? cy + 44 : dinh - 76;
+    // GD-182: đã vào phòng thì không treo tên phòng đó nữa, bảng che đầu người làm việc trong phòng.
+    if (!trong && (tro || chiNoc || quaCua)) {
+      const them = o.dau === 'duoc' ? 'Sửa được' : o.dau && tro ? o.ghiChu : null; // phòng chạy rồi thì chỉ còn tên
       by = theChu(g, bx, by, [o.ten, them].filter(Boolean), chiNoc && !trong ? MUI : 0, quaCua ? than : null);
       bang.at(-1).id = o.id;
       // Phòng hỏng: thêm dấu hỏng đang dùng trên bảng tên ở cửa.
