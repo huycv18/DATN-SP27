@@ -86,7 +86,10 @@ function ve() {
   const dich = document.getElementById(`m-${ma.join('--')}`);
   if (dich) { dich.classList.add('chon'); dich.scrollIntoView({ block: 'start' }); } else scrollTo(0, 0);
 }
-addEventListener('hashchange', () => { $('#tim').value = ''; ve(); });
+const boTim = () => { $('#tim').value = ''; ve(); };
+addEventListener('hashchange', boTim);
+// Bấm đúng mục đang mở thì hash không đổi, vẫn phải thoát tìm kiếm.
+$('#nhom').addEventListener('click', (e) => { if (e.target.closest('a')?.hash === location.hash) boTim(); });
 $('#tim').addEventListener('input', ve);
 $('#xem').addEventListener('click', (e) => {
   const b = e.target.closest('[data-anh]');

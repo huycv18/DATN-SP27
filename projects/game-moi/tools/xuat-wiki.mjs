@@ -102,7 +102,7 @@ const HOAT_DONG = [
 export const docMap = () => JSON.parse(readFileSync(join(GAME, 'ban-giao/greybox-web/greybox-map.json'), 'utf8'));
 const HAZARD = [ // [mã, tên, hình, làm gì người chơi, cách né]
   ['H01', 'Mảnh trôi', 'Khối đá hoặc xác trôi thẳng ngang lối đi. Có vệt bụi phía trước và mũi tên ở mép màn', 'Va trúng thì bị hất ra', 'Đi trước hoặc sau nó, hoặc nấp sau vật lớn'],
-  ['H02', 'Cáp chập', 'Cáp đứt, loé tia lửa nhỏ và rè lên trước khi phóng điện', 'Trúng thì bị choáng', 'Qua lúc điện tắt, hoặc đi vòng. Cáp trong khoang máy tắt khi đánh @BS-1'],
+  ['H02', 'Cáp chập', 'Cáp đứt, loé tia lửa nhỏ và rè lên trước khi phóng điện', 'Trúng thì bị choáng', 'Qua lúc điện tắt, hoặc đi vòng. Cáp trong khoang máy tắt trong trận Scrapmaw'],
   ['H03', 'Ống xì', 'Luồng khí, hơi trắng rỉ ra trước khi xì', 'Không mất Oxy, chỉ đẩy lệch hướng', 'Bay xuôi luồng để đi nhanh, hoặc chờ lúc nghỉ'],
 ];
 
@@ -216,7 +216,7 @@ export function dungDuLieu(c1, map = docMap()) {
     if (tc) ra.push(`Xưởng: ${nguyen(tc.RecipeID)}`);
     const shop = c1.ShopEntry.find((s) => s.ItemID === ma);
     if (shop) ra.push(`Shop, ${tien(shop.PriceAmount)}${shop.DailyStockLimit ? `, tối đa ${shop.DailyStockLimit} mỗi ngày` : ''}`);
-    if (ma === 'SMP-191') ra.push('@BS-1');
+    if (ma === 'SMP-191') ra.push('Hạ Scrapmaw');
     return ra.join('. ');
   };
   const vatPham = c1.ItemDefinition.filter((i) => !/^(SMP-11|LIV-)/.test(i.ItemDefinitionID)).map((i) => {
