@@ -96,7 +96,7 @@ Ví dụ một ngày: buổi sáng bay ra dải Gần nhặt phế liệu và b�
 ## 5. Luật khung
 
 ### Expedition
-- K1 (LOCKED D-EXP-03, 04): Oxy vừa là thời gian chuyến đi vừa là sinh lực. Oxy hao đều và bị trừ khi trúng đòn hoặc vào môi trường xấu. Không có HP, stamina hay nhiệt của người chơi. Oxy chỉ hồi từ bình mang theo, Emergency Oxygen Cache hữu hạn trên map và đồng đội chia. Đứng yên không hồi.
+- K1 (LOCKED D-EXP-03, 04): Oxy vừa là thời gian chuyến đi vừa là sinh lực. Ở ngoài không gian, càng xa trạm Oxy hao càng nhanh, trong map nhánh thì hao đều (Lead chốt 2026-12-29, GD-179, từ bản 148). Oxy còn bị trừ khi trúng đòn hoặc vào môi trường xấu. Không có HP, stamina hay nhiệt của người chơi. Oxy chỉ hồi từ bình mang theo, Emergency Oxygen Cache hữu hạn trên map và đồng đội chia. Đứng yên không hồi.
 - K2 (LOCKED D-EXP-06, 07): chơi một mình, Oxy về 0 là thất bại ngay. Co-op, Oxy về 0 thì vào trạng thái ngạt để đồng đội cứu hoặc tự tới vùng thoát. Thất bại thì chọn giữ đúng 1 đơn vị vật phẩm, mất phần loot thường còn lại. Không mất trang bị đã sở hữu, nâng cấp, kho, Tally, ghi chép truyện. Vật nhiệm vụ luôn có đường lấy lại.
 - K3 (LOCKED D-EXP-02, 18, 41A, 42): Cargo giới hạn duy nhất bằng kg. Tài nguyên, mẫu chết và mẫu sống dùng chung Cargo. Túi đầy không làm chậm và không tăng hao Oxy. Lưới hiển thị không phải giới hạn số ô, đề xuất 6 x 4 có cuộn (PROPOSED).
 - K4 (LOCKED D-EXP-08, 45, 58): chỉ thoát ở Recovery Corridor dọc rìa gần của bãi vỡ hoặc ở Recall Beacon. Không thoát từ vị trí bất kỳ. Mỗi người trong nhóm được thoát ở lối khác nhau.

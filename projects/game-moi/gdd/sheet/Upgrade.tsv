@@ -6,7 +6,7 @@ STT	Task	Sub Task	Short Description	Ref	Phiên bản
 		Chương 1	Mỗi track có đúng một nâng cấp đáng kể, không tính mốc mua món		MVP
 		Không bắt buộc	Không nâng cấp nào là điều kiện để đánh boss, mua van hay qua chương. Chưa mua thì chương sau vẫn mua được với giá cũ		MVP
 2	Bình Oxy	Loại	Chỉ là số, dùng chung cả nhóm: ở ngoài lâu hơn và chịu được thêm đòn	kinh-te-tien-trinh.md mục 3.2, nguoi-choi.md	MVP
-		Cấp 1	Oxy 330 lên 450 (tham chiếu). 930 Tally (tham chiếu) và vật liệu. Chương 1		MVP
+		Cấp 1	Oxy 360 lên 480 (từ bản 148, trước là 330 lên 450). 930 Tally (tham chiếu) và vật liệu. Chương 1		MVP
 		Cấp 2	Oxy 600 (thử nghiệm). Giá và vật liệu chưa có. Sau MVP		Sau MVP
 		Cấp 3	Oxy 780 (thử nghiệm). Giá và vật liệu chưa có. Sau MVP		Sau MVP
 		Cấp 4	Oxy 1.000 (thử nghiệm). Giá và vật liệu chưa có. Sau MVP		Sau MVP
@@ -19,7 +19,7 @@ STT	Task	Sub Task	Short Description	Ref	Phiên bản
 		Cấp 1	Tốc độ tối đa 4,8 lên 5,2 u/s, gia tốc 18 lên 20, hồi chiêu Dash 1,2 xuống 1,1 giây (tham chiếu). 650 Tally (tham chiếu) và vật liệu. Chương 1		MVP
 		Cấp sau	Chỉ số, giá và vật liệu chưa có. Sau MVP		Sau MVP
 5	Suit	Loại	Dùng chung cả nhóm: chịu môi trường và hazard tốt hơn. Không phải vé vào vùng, thiếu cấp vẫn vào được	kinh-te-tien-trinh.md mục 3.2, nguoi-choi.md	MVP
-		Cấp 1	Giảm 10% Oxy mất vì đòn và hazard (đề xuất). 600 Tally (đề xuất) và vật liệu: 3 Tấm thép nén, 1 Nước tinh khiết. Chương 1		MVP
+		Cấp 1	Giảm 10% Oxy mất vì đòn và hazard, từ bản 148 bớt thêm một nửa phần Oxy hao thêm do đi xa (đề xuất). 600 Tally (đề xuất) và vật liệu: 3 Tấm thép nén, 1 Nước tinh khiết. Chương 1		MVP
 		Cấp sau	Chỉ số, giá và vật liệu chưa có. Sau MVP		Sau MVP
 6	Plasma Tether	Loại	Mở khả năng, của từng người: bắt được loài kháng cự mạnh hơn	kinh-te-tien-trinh.md mục 3.2, combat-driftlife.md	MVP
 		Cấp 2	Sát thương giữ 3, lực bắt 15 lên 25, tầm 7 lên 8 u, giữ ngắm nhanh hơn 5% (thử nghiệm). 450 Tally (đề xuất) và vật liệu. Bắt được Arc Eel. Chương 1		MVP

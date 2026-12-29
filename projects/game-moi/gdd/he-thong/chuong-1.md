@@ -78,7 +78,7 @@ Hai nhánh sau khi Linh về chạy song song. Người chơi tự chọn kiếm
 | Plasma Rifle | Combat | Blueprint, nhiệm vụ, khám phá |
 
 - Danh sách và cách mở: LOCKED D-C1-15, D-C1-16. Blueprint đặt trong Station Cinder (LOCKED D-GDD-09).
-- Mỗi track có một nâng cấp đáng kể trong chương 1 (LOCKED D-C1-17). Mốc tham chiếu: Oxy 330 lên 450, Cargo 30 lên 40 kg.
+- Mỗi track có một nâng cấp đáng kể trong chương 1 (LOCKED D-C1-17). Mốc: Oxy 360 lên 480 từ bản 148 (GD-179, trước là 330 lên 450), Cargo 30 lên 40 kg.
 - Vật liệu sửa neo và Xưởng phải lấy được bằng tay, Drill và container (LOCKED D-C1-16).
 - Chi tiết: [vat-pham.md](vat-pham.md), [nguoi-choi.md](nguoi-choi.md).
 

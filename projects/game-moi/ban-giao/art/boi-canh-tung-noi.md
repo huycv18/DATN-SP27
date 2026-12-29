@@ -548,27 +548,27 @@ Lead 2026-12-25: đi xa phải thấy tối hơn, bụi dày hơn, cảnh khác 
 
 Vùng ghi quãng bay tới giữa vùng. Theo khu, nửa số chỗ nằm trong: Gần 77 u, Giữa 246 u, Xa 434 u.
 
-**Số đang chạy, ở `config/chuong-1/SpaceMood.csv` và `SpaceZoneTint.csv`** (PROPOSED, commit `9107068`). Giữa hai mốc thì nội suy thẳng, ngoài hai đầu thì giữ nguyên. Ba mốc màu lấy từ brief, đặt đúng giữa mỗi khu:
+**Số từ bản 148, sẽ vào `config/chuong-1/SpaceMood.csv`** (Lead đồng ý 2026-12-29, GD-179, bản 147 còn dùng số cũ). Giữa hai mốc thì nội suy thẳng, ngoài hai đầu thì giữ nguyên. Ba mốc màu lấy từ brief, đặt đúng giữa mỗi khu:
 
 | Khoảng cách (u) | 60 | 250 | 435 |
 |---|---|---|---|
-| Nền, trên màn | `#3A4A9C` | `#232A63` | `#121A40` |
-| Nền, dưới màn | `#27336F` | `#171B47` | `#0A0F2A` |
+| Nền, trên màn | `#3A4A9C` | `#303B88` | `#182250` |
+| Nền, dưới màn | `#27336F` | `#20296A` | `#0E1538` |
 | Sao, so với mức gốc | 100% | 35% | 8% |
 | Tinh vân, độ đậm | 80%, tím sáng | 45%, tím sẫm | 30%, lục lam rất tối |
 | Bụi DEC-035, độ đậm sau vật, ngang người, trước người | 8, 2,5, 0% | 16, 5, 2,5% | 28, 7, 4% |
-| Tối mép màn | 0% | 20% | 30% |
-| Đêm, nhân độ sáng nền | 0,6 | 0,75 | 0,85 |
+| Tối mép màn | 0% | 10% | 26% |
+| Đêm, nhân độ sáng nền | 0,4 | 0,5 | 0,6 |
 | Sương L2, số trong config | 0% | 5% | 12% |
-| Sương L3, số trong config | 15% | 20% | 28% |
+| Sương L3, số trong config | 15% | 17% | 28% |
 | Sương L4, số trong config | 45% | 45% | 50% |
-| Sương thật trên L3, vì sương L2 phủ chồng lên | 15% | 24% | 37% |
-| Sương thật trên L4, vì sương L2 và L3 phủ chồng lên | 53% | 58% | 68% |
-| Nhân tối lớp sâu, `DepthDarkPercent`, áp lên L2 | 0% | 22% | 22% |
-| Nhân tối thật trên L3, L4 và nền trời, vì áp hai lần | 0% | 39% | 39% |
-| Vật cản và cảnh L1 tối đi, theo chỗ đứng của vật | 0% | 20% | 26% |
+| Sương thật trên L3, vì sương L2 phủ chồng lên | 15% | 21% | 37% |
+| Sương thật trên L4, vì sương L2 và L3 phủ chồng lên | 53% | 57% | 68% |
+| Nhân tối lớp sâu, `DepthDarkPercent`, áp lên L2 | 0% | 6% | 13% |
+| Nhân tối thật trên L3, L4 và nền trời, vì áp hai lần | 0% | 12% | 24% |
+| Vật cản và cảnh L1 tối đi, theo chỗ đứng của vật | 0% | 8% | 18% |
 
-- Đêm ở khu Xa giữ 85%, đúng sàn "không tối hơn 15%" của brief.
+- Đêm nhân 0,4 ở gần trạm và 0,6 ở khu Xa, để ban đêm gần trạm vẫn tối hơn ban ngày ở cuối khu Xa.
 - **Sâu và xa thể hiện bằng tối, không bằng màn xám** (GDM 2026-12-25). Bụi là những vệt mềm nằm xiên, giữa hai vệt nhìn thấy cảnh trong.
 - Bụi trước người ở khu Xa không vượt 8%, và mờ hẳn trong 1,5 u quanh người chơi, để không che đòn đánh.
 - Sương của L2, L3, L4 pha về màu nền tại chỗ đó. Nền tối đi thì lớp sâu tự chìm theo.

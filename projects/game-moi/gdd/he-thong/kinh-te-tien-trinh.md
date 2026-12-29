@@ -94,7 +94,7 @@ Ví dụ: "Mình về với 14 phế liệu và 2 con Driftmoth còn sống. Đ�
 20. **Cargo lớn dần (LOCKED D-EXP-42).** Cấp càng cao thì mỗi lần nâng cộng càng nhiều kg. Không có nâng cấp số ô hiển thị, và Toolbelt luôn là 4 ô.
 21. **Không ép mua (LOCKED D-C1-19, PROPOSED I-C1-14).** Không nâng cấp nào là điều kiện của boss, van hay qua chương. Vùng đã mở thì vào được dù trang bị yếu, đổi lại rủi ro cao hơn. Node cứng vẫn cần đúng bậc dụng cụ, luật ở [vat-pham.md](vat-pham.md).
 
-Ví dụ: "Việt nâng Mining Drill của mình thì Drill của Niamh không đổi. Còn khi cả nhóm mua Oxy 450 thì chuyến sau ai cũng có 450."
+Ví dụ: "Việt nâng Mining Drill của mình thì Drill của Niamh không đổi. Còn khi cả nhóm mua Oxy 480 thì chuyến sau ai cũng có 480."
 
 ### 2.4 Tiến trình và qua chương
 
@@ -149,10 +149,10 @@ Thứ tự cuối phiên bán: Fabricator làm xong sản phẩm đang chế, t�
 
 | ID | Track | Của ai | Giá trị trước và sau | Loại | Tally | Vật liệu | Nhãn giá |
 |---|---|---|---|---|---|---|---|
-| UPG-OXY-1 | Oxy | Cả nhóm | 330 lên 450 Oxy (REFERENCE) | Chỉ là số: ở ngoài lâu hơn, chịu thêm đòn | 930 | Có | REFERENCE |
+| UPG-OXY-1 | Oxy | Cả nhóm | 360 lên 480 Oxy từ bản 148 (LOCKED, GD-179, trước là 330 lên 450) | Chỉ là số: ở ngoài lâu hơn, chịu thêm đòn | 930 | Có | REFERENCE |
 | UPG-BAG-1 | Cargo | Cả nhóm | 30 lên 40 kg (PROTOTYPE) | Chỉ là số: mang về nhiều hơn | 930 | Có | REFERENCE |
 | UPG-THR-1 | Thruster | Cả nhóm | Tốc độ 4,8 lên 5,2 u/s, gia tốc giữ 18, hồi Dash 1,2 xuống 1,1 giây (REFERENCE) | Chỉ là số: chuyến gọn hơn, né dễ hơn | 650 | Có | REFERENCE |
-| UPG-ENV-1 | Suit | Cả nhóm | Giảm sát thương vào Oxy 0% lên 10% (PROPOSED, bản cũ 5%) | Chỉ là số: chịu hazard và đòn tốt hơn, không phải vé vào vùng | 600 | Có | PROPOSED |
+| UPG-ENV-1 | Suit | Cả nhóm | Giảm sát thương vào Oxy 0% lên 10% (PROPOSED, bản cũ 5%). Từ bản 148 bớt thêm một nửa phần Oxy hao thêm do đi xa (PROPOSED, GD-179) | Chỉ là số: món mua sau bình Oxy, hợp người hay đi xa. Không phải vé vào vùng | 600 | Có | PROPOSED |
 | UPG-THC-1 | Thermal Cutter | Từng người | Chưa có lên bậc 1 | Mở khả năng: khai thác được băng | 150 | Có | PROPOSED |
 | UPG-SVC-1 | Salvage Cutter | Từng người | Chưa có lên bậc 1 | Mở khả năng: cắt được xác gắn cứng | 150 | Có | PROPOSED |
 | UPG-STA-1 | Stasis Gun | Từng người | Chưa có lên bậc 1, cần BPR-111 | Mở khả năng: làm tê liệt | 250 | Có | PROPOSED |
@@ -403,7 +403,7 @@ Giá trị tham chiếu của các cấp sau chương 1, để thấy đường 
 
 | Track | Cấp 0 | Cấp 1 | Cấp 2 | Cấp 3 | Cấp 4 | Nhãn |
 |---|---|---|---|---|---|---|
-| Oxy | 330 | 450 | 600 | 780 | 1.000 | Cấp 0 và 1 REFERENCE, còn lại PROTOTYPE |
+| Oxy, từ bản 148 | 360 | 480 | 600 | 780 | 1.000 | Cấp 0 và 1 LOCKED (GD-179), còn lại PROTOTYPE |
 | Cargo (kg) | 30 | 40 | 55 | 75 | 100 | PROTOTYPE |
 | Mức tăng Cargo (kg) | | +10 | +15 | +20 | +25 | Tính từ hàng trên, khớp D-EXP-42 |
 

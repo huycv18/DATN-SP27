@@ -1,0 +1,110 @@
+diff --git a/projects/game-moi/ban-giao/greybox-web/greybox-map.json b/projects/game-moi/ban-giao/greybox-web/greybox-map.json
+index 321c221..a758096 100644
+--- a/projects/game-moi/ban-giao/greybox-web/greybox-map.json
++++ b/projects/game-moi/ban-giao/greybox-web/greybox-map.json
+@@ -1426,7 +1426,7 @@
+     {"PlayerMovementID": "thruster_lv0", "BodyRadius": 0.4, "BodyHeight": 1, "ReverseAccelerationMultiplier": 1.5, "StuckEjectTime": 2}
+   ],
+   "OxygenProfile": [
+-    {"OxygenProfileID": "oxy_lv0", "OxygenCapacity": 330, "BaseConsumption": 1, "EnvironmentProfileID": "ENV-E0", "WarningProfileID": "oxywarn", "PassiveRegen": 0, "SeparatePlayerHP": false, "SeparateStamina": false, "CargoConsumptionMultiplier": 1, "SoloZeroOxyFailure": true}
++    {"OxygenProfileID": "oxy_lv0", "OxygenCapacity": 360, "BaseConsumption": 1, "EnvironmentProfileID": "ENV-E0", "WarningProfileID": "oxywarn", "PassiveRegen": 0, "SeparatePlayerHP": false, "SeparateStamina": false, "CargoConsumptionMultiplier": 1, "SoloZeroOxyFailure": true}
+   ],
+   "OxyWarningProfile": [
+     {"OxyWarningProfileID": "oxywarn", "LowThreshold": 0.5, "CriticalThreshold": 0.25, "EmergencyThreshold": 0.1, "WarningSFX": null, "EstimatedReturnOxy": false}
+diff --git a/projects/game-moi/config/Chapter-1-Balance-Overlay.csv b/projects/game-moi/config/Chapter-1-Balance-Overlay.csv
+index 5809d7f..d6cd8ec 100644
+--- a/projects/game-moi/config/Chapter-1-Balance-Overlay.csv
++++ b/projects/game-moi/config/Chapter-1-Balance-Overlay.csv
+@@ -3,7 +3,7 @@ Expedition,Thời lượng một chuyến Chapter 1,4–6,phút,LOCKED_TARGET,D-
+ Campaign,Thời lượng Chapter 1 solo,90–120,phút,LOCKED_TARGET,D-ECO-04,"Mục tiêu trải nghiệm, đo playtest."
+ Campaign,Thời lượng toàn game solo,12–15,giờ,LOCKED_TARGET,D-ECO-04,Mục tiêu xuyên 5 chapter.
+ Campaign,Tỷ trọng Expedition / Station và Trade,60 / 40,%,LOCKED_TARGET,R01-LOOP,"Định hướng, không ép quota."
+-Expedition,Oxy ban đầu / nâng một cấp,330 / 450,đơn vị Oxy,REFERENCE,GDD / Master ReferenceValues,"Không thêm HP người chơi. Thời lượng thực phụ thuộc sink, combat và di chuyển."
++Expedition,Oxy ban đầu / nâng một cấp,360 / 480,đơn vị Oxy,LOCKED,Lead 2026-12-29 GD-179,"Không thêm HP người chơi. Thời lượng thực phụ thuộc sink, combat và di chuyển."
+ Expedition,Cargo ban đầu / nâng một cấp,30 / 40,kg,PROTOTYPE,CFG-05 / D-C1-17,Kg giới hạn duy nhất.
+ Map,Khung chunk prototype,4 × 3,chunk,PROTOTYPE,I-C1-01,Không phải số lượng production.
+ Driftlife,Driftmoth HP,10,HP,REFERENCE,GDD / Master,Rà soát cơ chế bắt và sát thương mới.
+diff --git a/projects/game-moi/config/ReferenceValues.csv b/projects/game-moi/config/ReferenceValues.csv
+index 3b36394..9a29f85 100644
+--- a/projects/game-moi/config/ReferenceValues.csv
++++ b/projects/game-moi/config/ReferenceValues.csv
+@@ -1,6 +1,6 @@
+ ﻿Table,RowID,Field,Value,Status,Source,Note
+-OxygenProfile,oxy_lv0,OxygenCapacity,330,REFERENCE,GDD gốc / CFG-02/05,"330/450 từ GDD gốc; các cấp sau baseline tổng hợp, chưa cân bằng."
+-OxygenProfile,oxy_lv1,OxygenCapacity,450,REFERENCE,GDD gốc / CFG-02/05,"330/450 từ GDD gốc; các cấp sau baseline tổng hợp, chưa cân bằng."
++OxygenProfile,oxy_lv0,OxygenCapacity,360,LOCKED,Lead 2026-12-29 GD-179,"GDD gốc 330"
++OxygenProfile,oxy_lv1,OxygenCapacity,480,LOCKED,Lead 2026-12-29 GD-179,"GDD gốc 450"
+ OxygenProfile,oxy_lv2,OxygenCapacity,600,PROTOTYPE,CFG-02/05 — baseline đề xuất,"330/450 từ GDD gốc; các cấp sau baseline tổng hợp, chưa cân bằng."
+ OxygenProfile,oxy_lv3,OxygenCapacity,780,PROTOTYPE,CFG-02/05 — baseline đề xuất,"330/450 từ GDD gốc; các cấp sau baseline tổng hợp, chưa cân bằng."
+ OxygenProfile,oxy_lv4,OxygenCapacity,1000,PROTOTYPE,CFG-02/05 — baseline đề xuất,"330/450 từ GDD gốc; các cấp sau baseline tổng hợp, chưa cân bằng."
+diff --git a/projects/game-moi/config/chuong-1/OxygenDistance.csv b/projects/game-moi/config/chuong-1/OxygenDistance.csv
+new file mode 100644
+index 0000000..b5c3eec
+--- /dev/null
++++ b/projects/game-moi/config/chuong-1/OxygenDistance.csv
+@@ -0,0 +1,4 @@
++OxygenDistanceID,Distance,ConsumptionMultiplier,Status,Note
++OXD-1,80,1,LOCKED,GD-179. Gần hơn mốc này cũng là 1
++OXD-2,240,1.1,LOCKED,
++OXD-3,480,1.25,LOCKED,Xa hơn mốc này giữ 1.25
+diff --git a/projects/game-moi/config/chuong-1/README.md b/projects/game-moi/config/chuong-1/README.md
+index 3088013..c8eed87 100644
+--- a/projects/game-moi/config/chuong-1/README.md
++++ b/projects/game-moi/config/chuong-1/README.md
+@@ -35,6 +35,7 @@ Số để dựng và chơi thử chương 1. Mỗi dòng có cột Status: LOCK
+ | `TradeProduct.csv` | Giá, giây chế, nhiệt, chất thải | `PriceBase`, `PriceDead`, `PriceStar1` đến `PriceStar3`: thay `PriceProfileID` |
+ | `UpgradeLevel.csv`, `ShopEntry.csv` | Giá nâng cấp, hàng Shop | `PriceAmount`, `TargetID`, `Effect` |
+ | `ThamSoDon.csv` | Tham số bảng một hàng, dạng dài: Table, RowID, Field, Value | `VulnerableDurationA`, `VulnerableDurationB`, `AttackInterval`, `OxyDamage`, `BaitInterval`, `PartCount`, `HitboxRadius` của boss, `MaxTipRatio` (25% giá, thay số Tally cố định của `MaxTipPerOrder`), `ServiceDuration` (chỉ cho sim) |
++| `OxygenDistance.csv` | Hệ số nhân hao Oxy nền theo quãng cách thẳng tới cửa khí Ember (u). Giữa hai mốc nối thẳng, ngoài hai đầu giữ nguyên. Map nhánh luôn là 1. Luật ở nguoi-choi.md 2.2 | bảng mới (GD-179), chưa vào registry |
+ | `PlayerBehavior.csv` | Hồ sơ người chơi giả định của sim. Không đưa vào game | |
+ 
+ ### Quy ước của các bảng Driftlife và Scrapmaw
+diff --git a/projects/game-moi/config/chuong-1/SpaceMood.csv b/projects/game-moi/config/chuong-1/SpaceMood.csv
+index cf897a3..9f5d479 100644
+--- a/projects/game-moi/config/chuong-1/SpaceMood.csv
++++ b/projects/game-moi/config/chuong-1/SpaceMood.csv
+@@ -1,4 +1,4 @@
+ SpaceMoodID,Distance,SkyTop,SkyBottom,StarPercent,NebulaColor,NebulaPercent,DustColor,DustBackPercent,DustMidPercent,DustFrontPercent,VignettePercent,NightFactor,FogL2Percent,FogL3Percent,FogL4Percent,SceneryDarkPercent,DepthDarkPercent,Status,Note
+-MOOD-NEAR,60,#3A4A9C,#27336F,100,#7A62D8,80,#D6DCFF,8,2.5,0,0,0.6,0,15,45,0,0,PROPOSED,Gần nhà: sáng và nhiều sao
+-MOOD-MID,250,#232A63,#171B47,35,#4A3A86,45,#8E9BC4,16,5,2.5,20,0.75,5,20,45,20,22,PROPOSED,Khu Giữa: lớp sâu tối hơn và bụi thành vệt
+-MOOD-FAR,435,#121A40,#0A0F2A,8,#1F5F6B,30,#7C93AE,28,7,4,30,0.85,12,28,50,26,22,PROPOSED,Khu Xa: gần đen và vệt bụi dày
++MOOD-NEAR,60,#3A4A9C,#27336F,100,#7A62D8,80,#D6DCFF,8,2.5,0,0,0.4,0,15,45,0,0,PROPOSED,Gần nhà: sáng và nhiều sao
++MOOD-MID,250,#303B88,#20296A,35,#4A3A86,45,#8E9BC4,16,5,2.5,10,0.5,5,17,45,8,6,PROPOSED,Khu Giữa: lớp sâu tối hơn và bụi thành vệt
++MOOD-FAR,435,#182250,#0E1538,8,#1F5F6B,30,#7C93AE,28,7,4,26,0.6,12,28,50,18,13,PROPOSED,Khu Xa: gần đen và vệt bụi dày
+diff --git a/projects/game-moi/config/chuong-1/ThamSoDon.csv b/projects/game-moi/config/chuong-1/ThamSoDon.csv
+index 8004ea7..ff4da54 100644
+--- a/projects/game-moi/config/chuong-1/ThamSoDon.csv
++++ b/projects/game-moi/config/chuong-1/ThamSoDon.csv
+@@ -1,12 +1,15 @@
+ Table,RowID,Field,Value,Status,Note
+-OxygenProfile,oxy_lv0,OxygenCapacity,330,REFERENCE,
+-OxygenProfile,oxy_lv1,OxygenCapacity,450,REFERENCE,
++OxygenProfile,oxy_lv0,OxygenCapacity,360,LOCKED,GD-179. Trước là 330
++OxygenProfile,oxy_lv1,OxygenCapacity,480,LOCKED,GD-179. Trước là 450
+ OxygenProfile,oxy_lv0,BaseConsumption,1,REFERENCE,
+ CargoStats,cargo_lv0,CapacityKg,30,PROTOTYPE,
+ CargoStats,cargo_lv1,CapacityKg,40,PROTOTYPE,
+ PlayerMovement,thruster_lv0,MaxMoveSpeed,4.8,PROTOTYPE,Lead giảm 20% ngày 2026-12-25. Trước là 6
+ PlayerMovement,thruster_lv1,MaxMoveSpeed,5.2,PROTOTYPE,Lead giảm 20% ngày 2026-12-25. Trước là 6.5
+ SuitStats,suit_lv1,CombatOxyDamageMultiplier,0.9,PROPOSED,
++SuitStats,suit_lv1,DistanceOxyReduction,0.5,PROPOSED,GD-179. Phần hao thêm do đi xa được bớt. 0 là không bớt
++OxygenHudRule,c1,OneMarkMultiplier,1.1,PROPOSED,GD-179. Tổng hệ số hao từ mức này thì HUD hiện một dấu
++OxygenHudRule,c1,TwoMarkMultiplier,1.2,PROPOSED,GD-179. Từ mức này thì hiện hai dấu
+ OxygenConsumable,CON-101,RestoreAmount,40,REFERENCE,
+ OxygenConsumable,CON-101,MaxCarryPerTrip,2,REFERENCE,
+ OxygenCache,cache_c1,RestoreAmount,60,PROTOTYPE,
+diff --git a/projects/game-moi/config/chuong-1/UpgradeLevel.csv b/projects/game-moi/config/chuong-1/UpgradeLevel.csv
+index 14ca552..89a469a 100644
+--- a/projects/game-moi/config/chuong-1/UpgradeLevel.csv
++++ b/projects/game-moi/config/chuong-1/UpgradeLevel.csv
+@@ -1,8 +1,8 @@
+ UpgradeLevelID,TargetID,FromLevel,ToLevel,CostRecipeID,PriceAmount,Effect,Status,Note
+-UPG-OXY-1,Oxygen,0,1,UPG-OXY-1,930,330 lên 450 Oxy,REFERENCE,
++UPG-OXY-1,Oxygen,0,1,UPG-OXY-1,930,360 lên 480 Oxy,LOCKED,GD-179. Trước là 330 lên 450
+ UPG-BAG-1,Cargo,0,1,UPG-BAG-1,930,30 lên 40 kg,REFERENCE,
+ UPG-THR-1,Thruster,0,1,UPG-THR-1,650,4.8 lên 5.2 u/s và Dash hồi 1.1 giây,REFERENCE,
+-UPG-ENV-1,Suit,0,1,UPG-ENV-1,600,Đòn và hazard trừ ít hơn 10% Oxy,PROPOSED,Bản cũ 5%
++UPG-ENV-1,Suit,0,1,UPG-ENV-1,600,Đòn và hazard trừ ít hơn 10% Oxy. Bay xa hao thêm ít hơn một nửa,PROPOSED,Bản cũ 5%
+ UPG-THC-1,TOL-605,0,1,RCP-211,150,Khai thác được băng,PROPOSED,Bậc 0 là chưa có món. Mua được sau phiên bán đầu
+ UPG-SVC-1,TOL-606,0,1,RCP-212,150,Cắt được xác gắn cứng,PROPOSED,
+ UPG-STA-1,TOL-602,0,1,RCP-213,250,Tê liệt 3 giây và 6 đạn,PROPOSED,Cần bản thiết kế BPR-111

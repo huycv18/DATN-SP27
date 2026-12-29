@@ -23,6 +23,7 @@ MVP có một dải là Vành đai ngoài, chia ba khu Gần, Giữa, Xa, và m�
 | Cụm mốc lớn | 5 cụm: 1 ở Gần, 2 ở Giữa, 2 ở Xa. Đứng cố định (mục 2.14) | PROPOSED |
 | Lối thoát | Recovery Corridor dọc rìa gần, hoặc Recall Beacon | LOCKED D-EXP-08, D-EXP-45, D-EXP-58 |
 | Bản đồ | Minimap, World Map, Fog of War chỉ trên UI | LOCKED D-EXP-49 |
+| Càng xa trạm | Oxy hao nhanh hơn, tối hơn (mục 3.2) | LOCKED, Lead 2026-12-29 (GD-179), từ bản 148 |
 | Hazard | Luôn có đường né và có cơ hội đi kèm | LOCKED D-EXP-52, D-EXP-53 |
 | Hazard MVP | Mảnh trôi, Cáp chập, Ống xì | PROPOSED I-C1-02 |
 | Chuyến đầu | Map chọn sẵn, đồ rơi cố định đủ sửa Khoang neo, áp cho tới khi sửa xong (mục 2.4.1) | PROPOSED (GD-166) |
@@ -589,6 +590,19 @@ Cách dựng camera ở [ky-thuat.md](ky-thuat.md) mục 2.6.
 | degraded | 2,5 | Suit thiếu 1 cấp (Sau MVP) | REFERENCE |
 | severe | 4 | Suit thiếu từ 2 cấp (Sau MVP) | REFERENCE |
 
+**Càng xa trạm càng khắc nghiệt** (LOCKED, Lead 2026-12-29, GD-179, từ bản 148). Một biến là quãng cách thẳng tới cửa khí Ember (0, 36), kéo cùng lúc ba thứ:
+
+| Thứ | Thay đổi | Nơi giữ luật |
+|---|---|---|
+| Oxy | Hao nền nhân 1 tới 80 u, 1,1 ở 240 u, 1,25 từ 480 u, giữa hai mốc nối thẳng | [nguoi-choi.md](nguoi-choi.md) 2.2 ý 2b |
+| Độ tối | Nền và vật rắn tối dần đều theo `SpaceMood` | [do-sau-thi-giac.md](do-sau-thi-giac.md) 5.1 |
+| Áp lực | Không có chỉ số riêng. Mép màn tối dần, tiếng thở và nhạc nền dày dần theo đúng hệ số Oxy (PROPOSED, chưa có mẫu) | File này |
+
+- Hệ số này nhân chồng với `BaseOxyMultiplier` ở bảng trên. Trong Station Cinder và mọi map nhánh luôn là 1.
+- Khu Xa không khóa bằng nâng cấp: vẫn bay tới được, chỉ ở được ít hơn.
+- Ô xa nhất của Vành đai ngoài cách cửa khí 475 u, nên hệ số cao nhất thực tế là 1,247. Các dải sau MVP giữ 1,25 cho tới khi làm chương 2.
+- Các bảng đo ở mục 8 chạy trước luật này, với bình 330 và 450.
+
 Dung lượng Oxy, mức hao và Cargo ở [nguoi-choi.md](nguoi-choi.md) mục 3. Đường cong giảm hao theo cấp Suit là TBD.
 
 ### 3.3 Loại chunk và marker
@@ -819,7 +833,7 @@ Mọi số trong mục này là PROPOSED, đo bằng script trên `ban-giao/art/
 | Lưới ô 40 x 24 u | 12 cột x 14 hàng, hàng dưới cùng bắt đầu ở y = -120. Dùng 144 ô: 67 ô ghép chunk, 61 ô dựng tay ở mép, hẻm và ngách, 14 ô cụm mốc, 2 ô cố định |
 | Cạnh viền thẳng dài nhất | 72 u, là mép hành lang. Mức tối đa 80 u |
 | Cửa khí tới điểm xa nhất | 560 u, 93 giây |
-| Oxy 330 còn lại sau khi tới đó rồi về hành lang | 143 |
+| Oxy 330 còn lại sau khi tới đó rồi về hành lang, đo trước GD-179 | 143 |
 | Khe nhỏ nhất trong lòng map | 3 u |
 | Ranh Gần và Giữa | Cổng Tháp Đôi và đầu tây Hẻm Đôi Thân |
 | Ranh Giữa và Xa | Đầu đông Cổ Gãy và đầu đông Khe Đuôi |
@@ -1473,3 +1487,4 @@ Nguồn: D-EXP-49, 51, 56, 58, 59, 62, 65. Không cửa, công tắc hay boss n�
 | 2026-12-29 | Bớt Driftlife gần trạm theo quãng cách (2.4 ý 13, 3.6, 8.4) | Lead: "Giảm Drifflife ở gần nơi xuất phát đi" (GD-177) | gd-world |
 | 2026-12-29 | Map đổi theo ngày thay vì theo chuyến, thêm mục 2.9.1. `MinCount` lên 8 SLV-102 và 10 SLV-104 cho cả ngày. Vòng sáng thứ hai của chuyến đầu chỉ để dẫn đường | Lead: "Map sẽ làm mới sau 1 ngày chứ không phải là phiên" (GD-176), bỏ phanh (GD-172) | gd-world |
 | 2026-12-29 | Đo lại GD-176 trên bản vá của Dev: 200 ngày giống hệt ba buổi, 1500 ngày đủ mức tối thiểu (2.4 ý 5). Thêm luật tăng `BAN_GAME` (6.1) | Tech Lead nhờ | gd-world |
+| 2026-12-29 | GD-179, từ bản 148: Oxy hao và độ tối theo quãng cách trạm (3.2) | Lead đồng ý | gd-world |

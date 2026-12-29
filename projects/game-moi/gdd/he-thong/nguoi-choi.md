@@ -13,7 +13,7 @@ Nhãn trong file: LOCKED, PROTOTYPE, REFERENCE, PROPOSED, TBD như `../00-khung-
 | Mục | Hiện hành | Nhãn, nguồn |
 |---|---|---|
 | Sinh lực | Chỉ có Oxy, không HP, stamina, nhiệt | LOCKED D-EXP-03 |
-| Oxy ban đầu và sau một nâng cấp | 330 và 450, hao nền 1 điểm/giây | REFERENCE, ReferenceValues |
+| Oxy ban đầu và sau một nâng cấp | 360 và 480 từ bản 148 (trước đó 330 và 450). Hao nền 1 điểm/giây, nhân theo quãng cách trạm (2.2) | LOCKED, Lead 2026-12-29 (GD-179) |
 | Di chuyển | Quán tính có trợ lực, thả tay là tự hãm, không có nút phanh, ngắm độc lập | LOCKED D-EXP-01, bỏ phanh LOCKED (Lead 2026-12-29) |
 | Tốc độ, gia tốc, giảm tốc | 4,8 u/s, 18, 16 u/s2 | Tốc độ PROTOTYPE, Lead giảm 20% ngày 2026-12-25, gia tốc REFERENCE (06 mục 2), giảm tốc 16 PROPOSED (GD-172) |
 | Dash | 15 u/s trong 0,22 giây, tốn 4 Oxy, hồi 1,2 giây, miễn sát thương ở đầu | LOCKED D-EXP-23 (miễn sát thương), số REFERENCE |
@@ -78,6 +78,17 @@ Ví dụ: "Con Arc Eel lao tới, tôi Dash ngang, trượt qua đúng lúc răn
 
 1. Oxy là thanh duy nhất của người chơi ngoài không gian, mỗi người một thanh riêng. Không có HP, stamina hay nhiệt (LOCKED D-EXP-03).
 2. Hao nền 1 điểm mỗi giây suốt thời gian ở ngoài, kể cả đứng yên, đang hãm, khai thác hay giữ phím (REFERENCE `BaseConsumption`). Đang đứng ở trạm thì không hao.
+2b. **Càng xa trạm hao càng nhanh** (LOCKED, Lead 2026-12-29, GD-179, từ bản 148). Hao nền nhân hệ số theo quãng cách thẳng tới cửa khí Ember, áp cả lúc đi và lúc về:
+
+| Quãng cách (u) | Tới 80 | 160 | 240 | 320 | 400 | Từ 480 |
+|---|---|---|---|---|---|---|
+| Hệ số | 1 | 1,05 | 1,1 | 1,15 | 1,2 | 1,25 |
+
+   - Mốc gốc là 80, 240 và 480 u, giữa hai mốc nối thẳng nên không nhảy bậc ở ranh khu. Trong Station Cinder và mọi map nhánh, hệ số luôn là 1.
+   - Chỉ nhân hao nền. Không nhân Oxy mất vì đòn, hazard hay Dash. Kéo vật và môi trường xấu nhân chồng lên hệ số này.
+   - Suit cấp 1 bớt một nửa phần hao thêm: 1,25 còn 1,125, 1,1 còn 1,05 (PROPOSED).
+   - HUD báo bằng dấu cạnh số mét, tính trên tổng hệ số thật sau khi Suit bớt, gồm cả kéo vật và môi trường: từ 1,1 một dấu, từ 1,2 hai dấu. Chưa có Suit thì là từ 240 u và 400 u. Có Suit cấp 1 thì một dấu từ 400 u và không có hai dấu nếu chỉ do đi xa. Dấu báo và luật này phải bật cùng một bản.
+   - Ví dụ: đứng ở 400 u hai phút thì mất 144 Oxy, ở cạnh trạm mất 120.
 3. Hao môi trường: vùng môi trường xấu nhân hao nền. Hệ số tham chiếu: thường 1, xuống cấp 2,5, khắc nghiệt 4 (REFERENCE, `EnvironmentProfile`). Suit giảm hệ số này bao nhiêu là TBD (`SuitStats.EnvironmentResistanceProfileID`, TBD-19). Vùng đã mở luôn vào được, trang bị thấp chỉ làm đắt (LOCKED D-EXP-46). Một sự kiện không bị tính hai lần.
 4. Cộng thêm theo hành động: Dash trừ 4 Oxy. Kéo vật nhân hao (mục 2.5). Trúng đòn hoặc chạm hazard trừ thẳng số Oxy của đòn đó sau khi Suit giảm. Số sát thương do `combat-driftlife.md` và `map.md` đặt. Phản ứng trúng đòn khác nhau theo loại đòn (LOCKED D-EXP-24, chi tiết TBD-14).
 5. Oxy không âm và không vượt dung lượng.
@@ -233,11 +244,12 @@ Vật kéo ở trong điểm tiếp nhận khi người cuối thoát thì tính
 
 | Trục | Bậc 0 | Bậc 1 | Bậc 2 | Bậc 3 | Bậc 4 |
 |---|---|---|---|---|---|
-| Oxy (dung lượng) | 330 REFERENCE | 450 REFERENCE | 600 PROTOTYPE | 780 PROTOTYPE | 1000 PROTOTYPE |
+| Oxy (dung lượng), từ bản 148 | 360 LOCKED (GD-179, trước là 330) | 480 LOCKED (GD-179, trước là 450) | 600 PROTOTYPE | 780 PROTOTYPE | 1000 PROTOTYPE |
 | Cargo (kg) | 30 PROTOTYPE | 40 PROTOTYPE | 55 PROTOTYPE | 75 PROTOTYPE | 100 PROTOTYPE |
 | Thruster: tốc độ, gia tốc | 4,8 u/s PROTOTYPE, 18 REFERENCE | 5,2 PROTOTYPE, 18 REFERENCE | 5,6, 22 REFERENCE cũ | 6,0, 24 REFERENCE cũ | Không có |
 | Thruster: hồi Dash | 1,2 giây REFERENCE | 1,1 giây REFERENCE | 1,0 giây REFERENCE cũ | 0,9 giây REFERENCE cũ | Không có |
 | Thruster: Oxy mỗi Dash | 4 REFERENCE | 4 REFERENCE cũ | 3,5 REFERENCE cũ | 3 REFERENCE cũ | Không có |
+| Suit: bớt phần hao thêm do đi xa, từ bản 148 | 0% | 50% PROPOSED (GD-179) | Đặt khi làm chương 2 | Đặt khi làm chương 3 | Không có |
 | Suit: giảm sát thương vào Oxy | 0% REFERENCE cũ | 10% PROPOSED (bản cũ 5%) | Đặt lại khi làm chương 2 (bản cũ 10%) | Đặt lại khi làm chương 3 (bản cũ 15%) | Không có |
 
 - Bậc 2 trở lên là Sau MVP. Nhãn "cũ" nghĩa là giữ từ GDD trước 22/12, chưa kiểm với luật mới (TBD-19).
@@ -344,8 +356,11 @@ Số cuối nằm ở Master Config (CFG-02, CFG-05). Bảng này là số khở
 
 | Bảng config | Trường | Khởi điểm | Nhãn |
 |---|---|---|---|
-| OxygenProfile | OxygenCapacity bậc 0 đến 4 | 330, 450, 600, 780, 1000 | REFERENCE (bậc 0, 1), PROTOTYPE (2 đến 4) |
+| OxygenProfile | OxygenCapacity bậc 0 đến 4 | 360, 480, 600, 780, 1000. Bản 147 trở về trước bậc 0 và 1 là 330, 450 | LOCKED (bậc 0, 1, GD-179), PROTOTYPE (2 đến 4) |
 | OxygenProfile | BaseConsumption | 1 điểm/giây | REFERENCE |
+| OxygenDistance | Distance, ConsumptionMultiplier | 80 u: 1. 240 u: 1,1. 480 u: 1,25. Từ bản 148 | LOCKED (GD-179) |
+| SuitStats cấp 1 | DistanceOxyReduction | 0,5. Từ bản 148 | PROPOSED (GD-179) |
+| OxygenHudRule | OneMarkMultiplier, TwoMarkMultiplier | 1,1 và 1,2. Từ bản 148 | PROPOSED (GD-179) |
 | OxygenProfile | PassiveRegen, CargoConsumptionMultiplier | 0, 1 | LOCKED |
 | EnvironmentProfile | Hệ số thường, xuống cấp, khắc nghiệt | 1, 2,5, 4 | REFERENCE |
 | OxyWarningProfile | Low, Critical, Emergency | 0,5, 0,25, 0,1 | PROTOTYPE |
@@ -580,3 +595,4 @@ Số người đổi mật độ, HP, Capture Resistance, boss và số tàu b�
 | 2026-12-24 | Camera size 5,7 (PROPOSED): công thức ngắm, tốc độ trên màn (2.7b, mục 5). Dáng đã dựng ghi ở `ho-so-nhan-vat.md` mục 7 | Lead thấy nhân vật nhỏ ở 6,5 | gd-tech |
 | 2026-12-25 | GD-116: cầm hai tay, Plasma Rifle mỗi lần nhấn một phát (2.4.2). Tốc độ bay và Dash không đổi | Lead chốt dáng bảy vũ khí | gd-combat |
 | 2026-12-29 | GD-172: bỏ phanh (nút, Space, LT, trạng thái). Thả tay tự hãm 16 u/s2 (từ 12), có động tác hãm. Tiêu chí dừng đúng chỗ đổi thành thả tay, cách đích 0,7 u | Lead 2026-12-29, đợt 74 | gd-character |
+| 2026-12-29 | GD-179, từ bản 148: Oxy hao theo quãng cách trạm (2.2 ý 2b), bình 360 và 480, Suit cấp 1 bớt một nửa phần hao thêm, ngưỡng dấu báo trên HUD | Lead đồng ý, `production/reports/2026-12-29-gd179-oxy-va-do-toi.md` | gd-world |

@@ -180,26 +180,36 @@ Ba mức đi kèm (PROPOSED):
 
 Lead 2026-12-25: đi xa phải thấy tối hơn, bụi dày hơn, như lặn sâu. Số ở `config/chuong-1/SpaceMood.csv` và `SpaceZoneTint.csv` (PROPOSED, đã chạy trên bản web). Thang đo là khoảng cách thẳng tới cửa khí Ember. Giữa hai mốc nội suy thẳng, ngoài hai đầu giữ nguyên.
 
+Bảng dưới là số **từ bản 148** (Lead đồng ý 2026-12-29, GD-179). Khu Giữa sáng hơn bản 147 để độ tối dốc đều từ gần tới xa, thay vì tối hết ngay ở khu Giữa. Đêm gần trạm tối hơn để đêm vẫn tối hơn ban ngày ở cuối khu Xa. Số bản 147 nằm trong `config/chuong-1/SpaceMood.csv` cho tới khi bản 148 đổi cùng lượt với mã.
+
 | Khoảng cách (u) | 60 | 250 | 435 |
 |---|---|---|---|
-| Nền, trên màn | `#3A4A9C` | `#232A63` | `#121A40` |
-| Nền, dưới màn | `#27336F` | `#171B47` | `#0A0F2A` |
+| Nền, trên màn | `#3A4A9C` | `#303B88` | `#182250` |
+| Nền, dưới màn | `#27336F` | `#20296A` | `#0E1538` |
 | Sao | 100% | 35% | 8% |
 | Tinh vân | 80% | 45% | 30% |
 | Bụi sau vật, ngang người, trước người | 8, 2,5, 0% | 16, 5, 2,5% | 28, 7, 4% |
-| Tối mép màn | 0% | 20% | 30% |
-| Đêm, nhân độ sáng nền | 0,6 | 0,75 | 0,85 |
+| Tối mép màn | 0% | 10% | 26% |
+| Đêm, nhân độ sáng nền | 0,4 | 0,5 | 0,6 |
 | Sương L2, số trong config | 0% | 5% | 12% |
-| Sương L3, số trong config | 15% | 20% | 28% |
+| Sương L3, số trong config | 15% | 17% | 28% |
 | Sương L4, số trong config | 45% | 45% | 50% |
-| Sương thật trên L3, vì sương L2 phủ chồng lên | 15% | 24% | 37% |
-| Sương thật trên L4, vì sương L2 và L3 phủ chồng lên | 53% | 58% | 68% |
-| Nhân tối lớp sâu, `DepthDarkPercent`, áp lên L2 | 0% | 22% | 22% |
-| Nhân tối thật trên L3, L4 và nền trời, vì áp hai lần | 0% | 39% | 39% |
-| Vật cản và cảnh L1 tối đi, theo chỗ đứng của vật | 0% | 20% | 26% |
+| Sương thật trên L3, vì sương L2 phủ chồng lên | 15% | 21% | 37% |
+| Sương thật trên L4, vì sương L2 và L3 phủ chồng lên | 53% | 57% | 68% |
+| Nhân tối lớp sâu, `DepthDarkPercent`, áp lên L2 | 0% | 6% | 13% |
+| Nhân tối thật trên L3, L4 và nền trời, vì áp hai lần | 0% | 12% | 24% |
+| Vật cản và cảnh L1 tối đi, theo chỗ đứng của vật | 0% | 8% | 18% |
 
 - **Sâu và xa thể hiện bằng tối, không bằng màn xám** (GDM 2026-12-25). Bụi là những vệt mềm nằm xiên, giữa hai vệt nhìn thấy cảnh trong.
 - Chỉ nền và cảnh tối đi. Người, vật nhặt, sinh vật, hazard, báo đòn và giao diện giữ độ sáng. Tầm nhìn và độ khó không đổi.
+- Độ sáng trung bình của khung hình, đo trên bản web, thang 0 đến 255. Đích là ban ngày giảm dần, và 460 u ban ngày không tối hơn 38 u ban đêm:
+
+| Quãng cách (u) | 38 | 95 | 155 | 230 | 320 | 400 | 460 |
+|---|---|---|---|---|---|---|---|
+| Ngày, bản 147 | 41 | 42 | 30 | 23 | 22 | 26 | 21 |
+| Ngày, bản 148 | 41 | 43 | 34 | 31 | 29 | 31 | 25 |
+| Đêm, bản 148 | 24 | 31 | 24 | 21 | 22 | 28 | 20 |
+
 - Bụi trước người chừa tròn 1,5 u quanh người chơi.
 - Tám vùng có màu phụ trộn 10 đến 20% vào nền, bảng ở `ban-giao/art/boi-canh-tung-noi.md` mục 4.1.
 - Station Cinder không dùng bảng này, giữ sương 15, 45, 75%.

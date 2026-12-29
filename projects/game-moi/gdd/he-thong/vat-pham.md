@@ -414,7 +414,7 @@ Cỡ hình theo cạnh dài (PROPOSED): SLV-101 0,7 u, SLV-102 1,5 u, SLV-103 1,
 
 Cột vật liệu chỉ ghi vật liệu, Tally ở [kinh-te-tien-trinh.md](kinh-te-tien-trinh.md). Track Oxy, Cargo, Thruster, Suit dùng chung cả nhóm và bắt đầu ở cấp 0. Track trang bị là của riêng từng người và bắt đầu ở cấp 1. Vật liệu của chương 1 là PROPOSED, các chương sau là REFERENCE chuyển từ bảng cũ hoặc TBD.
 
-UPG-ENV-1 (Suit cấp 1) là mốc chương 1 (LOCKED D-C1-17). Tác dụng: giảm 10% Oxy mất do đòn, hazard và môi trường (PROPOSED). Nguyên liệu chỉ lấy ở Vành đai ngoài: 3 COM-101, 1 COM-105, thêm 600 Tally (PROPOSED).
+UPG-ENV-1 (Suit cấp 1) là mốc chương 1 (LOCKED D-C1-17). Tác dụng: giảm 10% Oxy mất do đòn, hazard và môi trường (PROPOSED). Từ bản 148 bớt thêm một nửa phần Oxy hao thêm do đi xa (PROPOSED, GD-179, luật ở [nguoi-choi.md](nguoi-choi.md) 2.2). Nguyên liệu chỉ lấy ở Vành đai ngoài: 3 COM-101, 1 COM-105, thêm 600 Tally (PROPOSED).
 
 <!--B:UPG-->
 | Nâng cấp | Track | Cấp đạt tới | Đầu vào (vật liệu) | Mở ở | Nhãn |

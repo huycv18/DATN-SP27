@@ -25,7 +25,8 @@ Cập nhật lần cuối: 2026-12-23, theo gói bàn giao 22/12 (GD-SRC-01). B�
 | Phút mỗi chuyến, chương 1 và chương 5 | 4 đến 6 và 10 đến 12 | LOCKED | D-EXP-66 |
 | Thời lượng chương 1 và cả game, Solo | 1,5 đến 2 giờ và 12 đến 15 giờ | LOCKED | D-ECO-04 |
 | Tỷ lệ thất bại, cẩn thận và tham | Dưới 5% và 15 đến 40% | LOCKED | D-EXP-68 |
-| Oxy ban đầu, sau nâng cấp chương 1 | 330 và 450 | REFERENCE | `config/Chapter-1-Balance-Overlay.csv` |
+| Oxy ban đầu, sau nâng cấp chương 1 | 360 và 480 từ bản 148. Bản 147 là 330 và 450 | LOCKED | Lead 2026-12-29, GD-179 |
+| Hệ số hao Oxy theo quãng cách trạm, từ bản 148 | 1 tới 80 u, 1,1 ở 240 u, 1,25 ở 480 u, trong map nhánh luôn 1 | LOCKED | Lead 2026-12-29, GD-179 |
 | Cargo ban đầu, sau nâng cấp chương 1 | 30 và 40 kg | PROTOTYPE | Như trên |
 | Thời gian chờ cứu khi ngạt | 12 giây | REFERENCE | `nguoi-choi.md` |
 | Toolbelt | 4 ô: 1 Plasma Tether, 3 tự chọn | LOCKED | D-EXP-40 |

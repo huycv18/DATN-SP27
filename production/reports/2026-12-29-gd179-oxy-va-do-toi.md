@@ -112,8 +112,22 @@ Vì vậy chọn mức Nhẹ, và không bật luật khi chưa có dấu báo.
 
 ## Chưa đo
 
-Chuyến đêm, co-op, chơi thật. Trận Scrapmaw trong sim chưa cộng 30 Oxy của bình mới nên có thể dễ hơn số ở đây. Độ tối chưa đo ở chất lượng hình cao và trên điện thoại.
+Chuyến đêm, co-op, chơi thật. Trận Scrapmaw trong sim cả chương chưa cộng 30 Oxy của bình mới, đo riêng ở mục 6. Độ tối chưa đo ở chất lượng hình cao và trên điện thoại.
 
 ## Cần Lead gật
 
 Đổi K1, đang LOCKED ở D-EXP-03 ("Oxy hao đều"), theo năm ý ở mục Đề xuất.
+
+## 6. Trận Scrapmaw khi bình to thêm 30 (đo bổ sung)
+
+800 chuỗi mỗi ô, chỉ Tether cấp 1, không mang bình Oxy nhỏ. Mỗi ô ghi phần thắng ngay lần đầu, rồi số lần đánh ở mức giữa.
+
+| Hồ sơ | Ghé nhặt đồ, 255 Oxy | Thêm 30, 285 | Bay thẳng, 292 Oxy | Thêm 30, 322 |
+|---|---|---|---|---|
+| Mới | 1%, 5 lần | 6%, 3 lần | 8%, 3 lần | 22%, 2 lần |
+| Trung bình | 36%, 2 lần | 60%, 1 lần | 66%, 1 lần | 84%, 1 lần |
+| Giỏi | 92%, 1 lần | 97%, 1 lần | 98%, 1 lần | 100%, 1 lần |
+
+- Dễ hơn rõ, không chỉ "một chút" như mục Chưa đo từng ghi. Người mới bớt hai lần thua, và không còn ai chưa thắng sau 8 lần (trước là 12% ở mức 255).
+- Người trung bình bay thẳng vượt đích 60 tới 80% thắng lần đầu mà gd-combat đặt cho mốc này.
+- Quãng tới Station Cinder chỉ cách trạm khoảng 100 u, nên luật hao theo quãng gần như không lấy lại phần Oxy thêm này.
