@@ -331,6 +331,7 @@ function chuTat(ctx) {
   const cua = (map?.doors ?? []).find((d) => !d.open && cachHop(d, p.x, p.z) <= 1.5);
   if (!cua) return null;
   if (cua.mo !== undefined) return null; // đang mở
+  if (['p1', 'transition', 'p2'].includes(ctx.boss?.state)) return null; // đang đánh boss thì nhãn cửa đè lên con boss
   if (cua.socket && ctx.game) return 'Cửa khóa nguồn, kích ở trụ bên cạnh';
   return cua.testKey && !ctx.game ? `Cửa đóng (bản thử: phím ${cua.testKey})` : 'Cửa đóng';
 }

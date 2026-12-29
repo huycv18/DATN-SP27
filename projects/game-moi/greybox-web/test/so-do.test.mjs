@@ -593,6 +593,9 @@ test('HUD: nhắc cổng và buồng, báo Beacon chưa bật, cửa đóng, bu�
   assert.equal(nhac(null), 'Beacon chưa bật');
   Object.assign(p, { x: 30, z: 11 });
   assert.equal(nhac(null), 'Cửa đóng (bản thử: phím 1)');
+  g.ctx.boss = { state: 'p2' };
+  assert.equal(nhac(null), null, 'đang đánh boss thì không nhắc cửa');
+  g.ctx.boss = null;
   g.ctx.tow = { attachedId: 'POD-LINH', pods: [{ id: 'POD-INGRID', delivered: true }, { id: 'POD-LINH', delivered: false }] };
   assert.deepEqual(moHinhHud(g.ctx).buong, ['Đang kéo buồng: tốc độ x0,625, Oxy x1,25, không Dash', 'Buồng đã về Bến kéo: 1/2']);
 });
