@@ -192,6 +192,10 @@ export function chayTrinhChieu({ ctx, renderer, images, canvas, makeCanvas, cua 
     const phong = giua(1.07, 1.01, em(t / giay));
     const dat = (img, x, y, w, k, dy = 0) => { if (img) g.drawImage(img, SCREEN_W / 2 + (x - SCREEN_W / 2) * k, SCREEN_H / 2 + (y - SCREEN_H / 2) * k + dy, w * k, (w * k * img.height) / img.width); };
     dat(anhMan('nen-mo-dau'), le(), 0, RONG_CHUAN, phong); // tranh 16:9 giữ giữa, hai bên là nền trời
+    if (SCREEN_W / SCREEN_H > 1.78) { // GD-155: hai mảnh nối, cùng tâm và tỉ lệ phóng với tranh giữa
+      dat(anhMan('nen-home-trai'), le() - 677.5, 0, 677.5, phong);
+      dat(anhMan('nen-home-phai'), le() + RONG_CHUAN, 0, 677.5, phong);
+    }
     for (const [ma, x, y, w, nhip, pha] of NGUOI) dat(anhMan(ma), le() + x, y, w, 1 + (phong - 1) * 2, 9 * Math.sin((gio * Math.PI * 2) / nhip + pha));
     g.fillStyle = MAU.dust;
     for (let i = 0; i < 46; i++) { // bụi trôi, chỗ và cỡ cố định theo số thứ tự

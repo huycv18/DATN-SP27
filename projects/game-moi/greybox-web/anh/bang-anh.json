@@ -33772,6 +33772,112 @@
     556
    ]
   },
+  "KH07-giao-thuong|ngoai|021|Nối bên trái": {
+   "type": "room",
+   "file": "canh/KH07-giao-thuong-rong/trai.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2158,
+    749
+   ],
+   "room": "KH07-giao-thuong",
+   "lop": "ngoai",
+   "mon": 21,
+   "px": [
+    910,
+    1498
+   ],
+   "rongHon": 1.78
+  },
+  "KH07-giao-thuong|ngoai|022|Nối bên phải": {
+   "type": "room",
+   "file": "canh/KH07-giao-thuong-rong/phai.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -1248,
+    749
+   ],
+   "room": "KH07-giao-thuong",
+   "lop": "ngoai",
+   "mon": 22,
+   "px": [
+    910,
+    1498
+   ],
+   "rongHon": 1.78
+  },
+  "BEN-EMBER|san|200|Nối mép trái": {
+   "type": "room",
+   "file": "canh/BEN-EMBER-rong/trai.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    4833,
+    1075
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 200,
+   "px": [
+    453,
+    1305
+   ],
+   "rongHon": 1.78
+  },
+  "BEN-EMBER|san|201|Khe dưới mái vòm": {
+   "type": "room",
+   "file": "canh/BEN-EMBER-rong/khe.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    4380,
+    1260
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 201,
+   "px": [
+    950,
+    1110
+   ],
+   "rongHon": 1.78
+  },
+  "BEN-EMBER|san|202|Mái vòm trái và thân tàu": {
+   "type": "room",
+   "file": "canh/BEN-EMBER-rong/phu.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    4833,
+    2235
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 202,
+   "px": [
+    613,
+    1230
+   ],
+   "rongHon": 1.78,
+   "sau": "BEN-EMBER|san|066|Khoang trạm sau 4"
+  },
   "BS-1_tay": {
    "type": "sprite",
    "file": "sinh-vat/BS-1-tay.webp",
@@ -35504,6 +35610,15 @@
    "KH13-hong|sang|001|Dải LED sót (chớp 3)",
    "KH13-hong|sang|000|Màn bơm nhiễu (chớp 5)"
   ],
+  "tram:KH07-giao-thuong:rong": [
+   "KH07-giao-thuong|ngoai|021|Nối bên trái",
+   "KH07-giao-thuong|ngoai|022|Nối bên phải"
+  ],
+  "canh:wake:rong": [
+   "BEN-EMBER|san|200|Nối mép trái",
+   "BEN-EMBER|san|201|Khe dưới mái vòm",
+   "BEN-EMBER|san|202|Mái vòm trái và thân tàu"
+  ],
   "SLV-101": [
    "SLV-101"
   ],
@@ -35704,6 +35819,8 @@
   "linh:cuoi_nguong": "tam-concept/chan-dung/linh_cuoi_nguong.webp",
   "tikko:binh_thuong": "tam-concept/E/tikko_tau.webp",
   "nen-mo-dau": "tam-concept/nen/nen-home.webp",
+  "nen-home-trai": "tam-concept/nen/nen-home-trai.webp",
+  "nen-home-phai": "tam-concept/nen/nen-home-phai.webp",
   "nen-home-viet": "tam-concept/nen/nen-home-viet.webp",
   "nen-home-niamh": "tam-concept/nen/nen-home-niamh.webp",
   "nen-home-mei": "tam-concept/nen/nen-home-mei.webp",

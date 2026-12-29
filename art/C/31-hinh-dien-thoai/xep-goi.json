@@ -13,6 +13,7 @@
   "tram-may": ["canh/KH13-*"],
   "tram-cang": ["canh/KH07-*", "tam-concept/E/*"],
   "ben": ["canh/BEN-EMBER/*", "tam-concept/A/ENV-12*", "tam-concept/A/ENV-13*", "tam-concept/A/ENV-14*", "tam-concept/A/ENV-15*"],
+  "ben-rong": ["canh/BEN-EMBER-rong/*"],
   "cinder-ngoai": ["canh/CINDER-NGOAI/*", "tam-concept/A/ENV-18*", "tam-concept/A/ENV-19*"],
   "cinder-1": ["canh/C1/*", "canh/C2/*"],
   "cinder-2": ["canh/C3/*", "canh/C5/*"],

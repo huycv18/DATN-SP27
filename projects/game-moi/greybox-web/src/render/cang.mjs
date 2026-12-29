@@ -12,7 +12,7 @@ import { holdRing, AMBER, BAD } from './bat.mjs';
 import { hinhMon, veChuCang } from './cang-hud.mjs';
 import { anhVat } from '../ui/hinh-vat.mjs';
 import { veNguoi, giuNguoi, coModel, mauNguoi } from './nguoi.mjs';
-import { khungHinh, tanMep } from './canh.mjs';
+import { khungHinh } from './canh.mjs';
 import { dan } from './ghep-hinh.mjs';
 import { vatCua, vatTron } from './anh-sang.mjs';
 import { giamChuyenDong, mucDen } from '../data/cai-dat.mjs';
@@ -118,12 +118,7 @@ export function drawPort(g, baseCam, ctx, time, { lot = null, vach = null, dat =
   const noiSang = co ? anhSang?.chon(CANH_CANG, 'port', time, { cam }) : null;
   if (noiSang) noiSang.den = noiSang.den.filter((d) => coTau(d.id));
   const giuSang = (draw, nguoi = null) => { if (noiSang) anhSang.chep(cam, noiSang, draw, nguoi); else draw(); }; // người, tàu, hàng không bị tối theo phòng
-  if (co) {
-    [...lop('ngoai'), ...lop('san')].forEach(veTam);
-    const [k, ox] = [cam.scale(), P.X(cam.x, cam.z)];
-    const nen = [...lop('ngoai'), ...lop('san')].map((d) => d.box);
-    if (nen.length) tanMep(g, (Math.min(...nen.map((b) => b.x0)) - ox) * k + SCREEN_W / 2, (Math.max(...nen.map((b) => b.x1)) - ox) * k + SCREEN_W / 2);
-  }
+  if (co) [...lop('ngoai'), ...lop('san')].forEach(veTam);
   else floor(g, cam, layout.half, lot);
   // Hai vách xa (+X, +Z) cao 1,4 u, hai vách gần 0,4 u cho dễ nhìn, chừa cửa ở ba dock. Vách gần vẽ sau cùng.
   const { u: U, v: V } = layout.half;

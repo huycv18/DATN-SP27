@@ -48,8 +48,16 @@ export function hinhMan(khoa, lop) {
 /** Tranh nền phủ cả màn, nằm sau mọi panel. viTri: object-position của Art, giữ phần chính khi khung đổi tỷ lệ. */
 export function nenTranh(khoa, viTri) {
   const e = hinhMan(khoa, 'ui-nen-tranh');
-  if (e) e.style.objectPosition = viTri;
-  return e;
+  if (!e) return e;
+  e.style.objectPosition = viTri;
+  if (khoa !== 'nen-mo-dau' || !man['nen-home-trai']) return e;
+  // GD-155: hai mảnh nối Home cho khung rộng. CSS chỉ tải hình khi .rong nên 16:9 không nạp.
+  const boc = document.createElement('span');
+  const noi = document.createElement('i');
+  boc.style.display = 'contents';
+  noi.className = 'ui-nen-noi';
+  boc.append(noi, e);
+  return boc;
 }
 const KHOANG = { giua: 'nen-mo-dau', ngu: 'KH01', cuakhi: 'KH02', kho: 'KH03', ENG1: 'KH13' };
 /** Vùng của một khoang trên tranh trạm, null khi bảng hình chưa có. */

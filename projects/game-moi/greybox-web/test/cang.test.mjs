@@ -62,7 +62,8 @@ function chuTrenCanh(ctx, the = []) {
 
 test('cảnh cảng của Art: vẽ đủ tấm đúng thứ tự, thay hết khối cũ, đèn cửa neo chỉ sáng ở dock có tàu, món nằm đúng BO_CUC (GD-123)', () => {
   const bang = JSON.parse(readFileSync(new URL('../anh/bang-anh.json', import.meta.url), 'utf8'));
-  const rec = Object.entries(bang.images ?? bang).filter(([ten]) => ten.startsWith(`${CANH_CANG}|`));
+  const rec = Object.entries(bang.images).filter(([ten, r]) => ten.startsWith(`${CANH_CANG}|`) && !r.rongHon); // bộ 16:9 vẽ
+  assert.equal(bang.use[`tram:${CANH_CANG}:rong`].filter((ten) => bang.images[ten].rongHon).length, 2, 'thiếu mảnh nối Cảng (GD-155)');
   const canh = rec.map(([name, r]) => ({ name, img: { width: 100, height: 100, name }, pxPerU: r.pxPerU, room: { at: r.at, anchor: r.anchor, lop: r.lop, foot: r.foot, h: r.h } }));
   assert.ok(canh.length >= 20, `thiếu tấm: ${canh.length}`);
   const ctx = tao();

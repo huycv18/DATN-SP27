@@ -17,7 +17,8 @@ const icons = {};
 for (const p of ['khai-bao-D1.json', 'khai-bao-L2.json', 'khai-bao-troi.json', 'tam-concept/A/khai-bao-A.json', 'tam-concept/B/khai-bao-B.json', 'tam-concept/C/khai-bao-C.json',
   'tam-concept/D/khai-bao-D.json', 'tam-concept/D/khai-bao-D-scrapmaw.json', 'tam-concept/D/khai-bao-D-buong.json', 'tam-concept/D/khai-bao-D-ember.json', 'tam-concept/chan-dung/khai-bao-chan-dung.json',
   'tam-concept/E/45/khai-bao-E.json', 'tam-concept/E/khai-bao-NPC.json', 'tam-concept/nen/khai-bao-nen.json',
-  ...(existsSync(join(ANH, 'canh')) ? readdirSync(join(ANH, 'canh')).filter((t) => t.endsWith('.json')).sort().map((t) => `canh/${t}`) : [])]) { // canh/: xuất từ file cảnh PhotoCraft, đè lên hình phòng cũ
+  ...(existsSync(join(ANH, 'canh')) ? readdirSync(join(ANH, 'canh')).filter((t) => t.endsWith('.json')).sort().map((t) => `canh/${t}`) : []),
+  'canh/KH07-giao-thuong-rong/bang.json', 'canh/BEN-EMBER-rong/bang.json']) { // canh/: xuất từ file cảnh PhotoCraft, đè lên. Thư mục *-rong: mảnh nối khung rộng (GD-155) hình phòng cũ
   if (!existsSync(join(ANH, p))) continue;
   const d = doc(p);
   for (const [ten, { nguon, ...o }] of Object.entries(d.images ?? {})) {

@@ -269,7 +269,7 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm, makeCanvas: t
       khoHinh = images;
       const ds = images?.all?.(ten) ?? [];
       if (!ds.length) return null;
-      const khoa = `${ten}|${images.version}|${P.yawDeg}|${P.pitchDeg}`;
+      const khoa = `${ten}|${images.version}|${SCREEN_W}|${P.yawDeg}|${P.pitchDeg}`; // đổi tỉ lệ thì mảnh nối vào hay ra ngay
       if (nho?.khoa !== khoa) nho = { khoa, thay: new Set(ds.flatMap((e) => e.room.thay ?? [])), ...chiaLop(ds.map((entry) => ({ entry, box: khungHinh(entry, P) }))) };
       return nho;
     },

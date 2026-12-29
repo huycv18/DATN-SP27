@@ -1,6 +1,6 @@
 // Ảnh thử thay khối (KIEN-TRUC, mục "Gắn ảnh thử"). Ảnh chỉ đổi hình: mô phỏng không đọc file này.
 // Phần này không vẽ: đọc bảng anh/bang-anh.json, chọn hình cho từng vật, tính khung và ma trận.
-import { DEFAULT_PROJECTION } from '../core/camera.mjs';
+import { DEFAULT_PROJECTION, SCREEN_W, SCREEN_H } from '../core/camera.mjs';
 import { createRng, hashSeed } from '../core/rng.mjs';
 import { nong } from './nong.mjs';
 
@@ -54,7 +54,7 @@ export function readImage(raw) {
   const diem = (p) => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite);
   if (row.type === 'room') {
     if (!diem(raw.at) || !diem(raw.anchor) || !raw.room || (raw.foot && !raw.foot.every(diem))) return null;
-    row.room = { id: raw.room, at: raw.at, anchor: raw.anchor, foot: raw.foot ?? null, h: positive(raw.h) ?? 1, shared: raw.shared ?? null, show: raw.show ?? null, door: raw.door ?? null, lop: raw.lop ?? null, tam: diem(raw.tam) ? raw.tam : null, chop: positive(raw.chop), thay: Array.isArray(raw.thay) ? raw.thay : null, mon: raw.mon ?? null, nhip: Array.isArray(raw.nhip) && raw.nhip.length === 3 && raw.nhip[2] > 0 ? raw.nhip : null, quay: Array.isArray(raw.quay) && raw.quay[0] > 0 ? raw.quay : null };
+    row.room = { id: raw.room, at: raw.at, anchor: raw.anchor, foot: raw.foot ?? null, h: positive(raw.h) ?? 1, shared: raw.shared ?? null, show: raw.show ?? null, door: raw.door ?? null, lop: raw.lop ?? null, tam: diem(raw.tam) ? raw.tam : null, chop: positive(raw.chop), thay: Array.isArray(raw.thay) ? raw.thay : null, mon: raw.mon ?? null, nhip: Array.isArray(raw.nhip) && raw.nhip.length === 3 && raw.nhip[2] > 0 ? raw.nhip : null, quay: Array.isArray(raw.quay) && raw.quay[0] > 0 ? raw.quay : null, rongHon: positive(raw.rongHon), sau: raw.sau ?? null };
   }
   if (row.type === 'room' && diem(raw.px) && raw.px.every((v) => v > 0)) row.px = raw.px;
   if (cells.length) row.cells = cells;
@@ -71,6 +71,17 @@ export function createImageStore({ load: taiFile, noi = null, warn = (text) => c
   let formula = null;
   let version = 0;
   const listOf = (key) => (use[key] ?? []).map((name) => images.get(name)).filter(Boolean);
+  // GD-155: mảnh nối cho khung rộng khai ở khóa `<khóa>:rong`, chỉ trả khi khung rộng hơn rongHon nên 16:9 không nạp.
+  // Chỗ vẽ: ngay sau lớp ghi ở `sau`. Không ghi thì mảnh sàn lót dưới tranh cũ, mảnh ngoài vách đè lên viền tranh cũ.
+  const kemRong = (key) => {
+    const ds = listOf(key);
+    for (const e of listOf(`${key}:rong`)) {
+      if (!(SCREEN_W / SCREEN_H > e.room.rongHon)) continue;
+      const i = e.room.sau ? ds.findIndex((d) => d.name === e.room.sau) + 1 : e.room.lop === 'san' ? ds.findIndex((d) => d.room?.id === e.room.id) : ds.length;
+      ds.splice(i < 0 ? ds.length : i, 0, e);
+    }
+    return ds;
+  };
   // Có hình đúng trạng thái thì lấy, không thì lấy hình thường.
   const byState = (list, state) => {
     const exact = state ? list.filter((e) => e.state === state) : [];
@@ -190,8 +201,8 @@ export function createImageStore({ load: taiFile, noi = null, warn = (text) => c
     goc: (key) => listOf(key).map((e) => e.tho).filter(Boolean),
     /** Mọi hình khai cho một khóa, để rải chi tiết. */
     all(key) {
-      if (key.startsWith(TRUOC_CUA)) for (const e of listOf('canh:wake')) if (e.room.id === BEN) e.img; // chạm vào là bắt đầu giải nén
-      return listOf(key);
+      if (key.startsWith(TRUOC_CUA)) for (const e of kemRong('canh:wake')) if (e.room.id === BEN) e.img; // chạm vào là bắt đầu giải nén
+      return kemRong(key);
     },
     get size() { return images.size; },
     get version() { return version; },

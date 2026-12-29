@@ -99,7 +99,8 @@ export function truotVeTram(map, p) {
 
 // Tâm camera dừng ở biên cảnh để màn hình luôn kín hình (Lead 2026-12-25, số ở boi-canh-tung-noi.md 1.1). Người đi tiếp ra mép màn.
 // GD-152: tranh sàn bến Ember cắt thẳng ở mép trái (px tranh 108 px một u, anh/bang-anh.json, đoạn cắt từ y0 tới y1).
-const MEP_BEN = { x: -4533, y0: -2177, y1: 223 };
+// Khung rộng có mảnh nối GD-155 nên mép lùi từ -4533 ra -4833.
+const MEP_BEN = { x: -4833, y0: -2177, y1: 223 };
 /** Khung rộng hơn 16:9 thì đẩy camera ngang màn cho khỏi lộ mép cắt, giữ nguyên chiều dọc. 16:9 đứng đúng chỗ cũ. */
 export function tranhMep(cam, mep) {
   if (!mep || SCREEN_W <= RONG_CHUAN) return;

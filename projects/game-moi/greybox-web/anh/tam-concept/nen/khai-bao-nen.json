@@ -12,6 +12,16 @@
    ],
    "nguon": "art/C/18-ui/nen-home/nen-home.png (ảnh AI, concept)"
   },
+  "nen-home-trai": {
+   "type": "background",
+   "file": "tam-concept/nen/nen-home-trai.webp",
+   "nguon": "art/C/18-ui/nen-home (GD-155, ART-89)"
+  },
+  "nen-home-phai": {
+   "type": "background",
+   "file": "tam-concept/nen/nen-home-phai.webp",
+   "nguon": "art/C/18-ui/nen-home (GD-155, ART-89)"
+  },
   "nen-ket-chuong": {
    "type": "background",
    "file": "tam-concept/nen/nen-ket-chuong.webp",
