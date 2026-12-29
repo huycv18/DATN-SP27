@@ -246,3 +246,24 @@ test('Cú đổ chờ camera P3 tới nơi, không quá 1 giây. Giảm chuyển
   assert.ok(Math.abs(nga(9) - ngay - 1) < 0.06, `chờ mãi: ${nga(9).toFixed(2)}`);
   assert.ok(Math.abs(nga(9, true) - ngay) < 0.06);
 });
+
+test('Xác phải nằm xa thì trùm bước hai bước trước khi đổ: lúc đổ trượt không quá 2 u, móng đang cắm không lê', () => {
+  const d = createDongTac2();
+  const b = { x: 52, z: 2, cracks: 3, core: { x: 48, z: 6 }, xac: { x: 53.6, z: 5.4, guong: false, giap: [{ x: 49.9, z: 4.7 }, { x: 52.9, z: 1.7 }] } };
+  const tam = (r) => r.dang.hang[Math.round(r.dang.hang.length * 0.62)];
+  let truoc = null; let cu = null; let cuoi = null; const buoc = new Set(); let le = 0;
+  for (let t = 0; t < 5; t += DT) {
+    const r = d.capNhat({ boss: { ...b, state: t < 1 ? 'p2' : 'dead' }, faceDeg: 225, mauThan: 10, player: { x: 52, z: 5 }, D: () => 6, time: t, dt: DT, giuDo: t - 1 < 0.6, dangQuay: true });
+    const T = t - 1;
+    if (T > 0.45 && T < 1.2) for (const m of ['C1', 'C2']) {
+      if (r.chan[m].kieu === 'buoc') buoc.add(m);
+      if (cu && T > 0.5 && r.chan[m].kieu === 'tua' && cu[m]?.kieu === 'tua') le = Math.max(le, xa3(r.chan[m].p, cu[m].p));
+    }
+    cu = Object.fromEntries(TEN.map((m) => [m, { kieu: r.chan[m].kieu, p: [...r.chan[m].p] }]));
+    if (T >= 1.2 && !truoc) truoc = [...tam(r)];
+    cuoi = tam(r);
+  }
+  assert.deepEqual([...buoc].sort(), ['C1', 'C2']);
+  assert.ok(le < 0.02, `móng cắm lê ${le.toFixed(2)}`);
+  assert.ok(Math.hypot(cuoi[0] - truoc[0], cuoi[2] - truoc[2]) < 2.6, `lúc đổ còn trượt ${Math.hypot(cuoi[0] - truoc[0], cuoi[2] - truoc[2]).toFixed(1)}`);
+});
