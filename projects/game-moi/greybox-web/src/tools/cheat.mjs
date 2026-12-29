@@ -287,7 +287,7 @@ export function cacThe(ctx, chon = 0, bat = {}) {
     { id: 'xong', chu: ke ? `Xong nhiệm vụ này: tới ${ke.ten}` : 'Đã hết chương', moc: ke?.mau, lyDo: ke ? null : 'Không còn mốc' },
     ...MOC_NHAY.map((m) => ({ id: `moc:${m.mau}`, chu: m.ten, moc: m.mau, lyDo: null })),
     nut('pha', 'Sang pha kế', (v) => { v.phase = v.phase === 'morning' ? 'afternoon' : v.phase === 'afternoon' ? 'evening' : 'sleep'; }, tram ?? (g.phase === 'sleep' ? 'Đến giờ ngủ' : null)),
-    nut('ngay', 'Sang ngày kế', (v) => { v.day += 1; v.phase = 'morning'; v.shopStock = {}; v.lastResult = null; }, tram),
+    nut('ngay', 'Sang ngày kế', (v) => { v.day += 1; v.mapNgay = {}; v.phase = 'morning'; v.shopStock = {}; v.lastResult = null; }, tram),
   ];
 
   const ds = monChonDuoc(ctx);

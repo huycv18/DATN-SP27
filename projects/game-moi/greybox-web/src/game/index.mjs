@@ -8,6 +8,7 @@ import { planMenu, productName, stageOf } from '../trade/menu.mjs';
 
 export { KHOANG, MOC, LOAI, TRANG_BI };
 export const PHIEN_BAN = 1;
+export const BAN_GAME = 1; // Tách khỏi định dạng lưu vì bản mới có thể đổi cách rải đồ.
 export const KHOA_LUU = 'novent.choi';
 export const TEN_PHA = { morning: 'Sáng', afternoon: 'Chiều', evening: 'Tối', sleep: 'Ngủ' };
 const PHA_SAU = { morning: 'afternoon', afternoon: 'evening', evening: 'sleep', sleep: 'sleep' };
@@ -26,7 +27,7 @@ export const khoTrinhDuyet = (luu) => ({ doc: () => luu.getItem(KHOA_LUU), ghi: 
 
 export const trangThaiMoi = (saveSeed = 1) => ({
   version: PHIEN_BAN, saveSeed: saveSeed >>> 0, day: 1, phase: 'morning', where: 'station', tripIndex: 0, tally: 0, rp: 0, hangCaoNhat: 1, lastTrade: null,
-  storage: { items: {}, specimens: [] },
+  storage: { items: {}, specimens: [] }, mapNgay: {},
   rooms: { KH04: false, KH05: false, KH06: false, KH07: false, ENG1: false },
   milestones: { 'C1.1': 1 },
   blueprints: [], equipment: { 'TOL-601': 1, 'TOL-604': 1 },
@@ -52,6 +53,7 @@ export function docBanLuu(chu) {
     if (v !== null && loai(g[k]) !== loai(v)) throw new Error(`trường ${k} sai dạng`);
   }
   if (loai(g.storage.items) !== 'object' || loai(g.storage.specimens) !== 'array') throw new Error('kho sai dạng');
+  if (g.mapNgay.day !== g.day || g.mapNgay.seed !== seedChuyen(g.saveSeed, g.day, g.rooms.KH04) || g.mapNgay.ban !== BAN_GAME) g.mapNgay = {};
   return g;
 }
 
@@ -79,7 +81,7 @@ function xong(ctx, them = {}) {
   luu(ctx);
   ctx.events.emit('game:changed', {});
   const g = ctx.game;
-  if (g?.where === 'station') ctx.events.emit('map:soan', { seed: seedChuyen(g.saveSeed, g.tripIndex + 1) }); // dựng sẵn map chuyến kế
+  if (g?.where === 'station') ctx.events.emit('map:soan', { seed: seedChuyen(g.saveSeed, g.day, g.rooms.KH04) }); // dựng sẵn map chuyến kế
   return { ok: true, ...them };
 }
 const tu = (lyDo, them = {}) => ({ ok: false, lyDo, ...them });
@@ -374,10 +376,12 @@ export function ngu(ctx) {
   if (!k.ok) return k;
   const g = ctx.game;
   g.day += 1;
+  g.mapNgay = {};
   g.phase = 'morning';
   g.shopStock = {};
   g.lastResult = null;
-  delete g.flags.notice;
+  if (g.rooms.KH04) g.flags.notice = 'Sau một đêm, bãi vỡ đã trôi khác đi.';
+  else delete g.flags.notice;
   return xong(ctx);
 }
 
@@ -386,9 +390,9 @@ export function ngu(ctx) {
 // Chuyến đầu của mọi lượt chơi mới dùng một map chọn sẵn, đủ chỗ học từng thao tác (demo-d4.md bước 9). Đổi bộ ghép hay chỗ đặt quái thì dò lại bằng tools/do-seed-dau.mjs,
 // rồi chạy choi.test và trang-bi.test: có map đủ đồ mà người máy vẫn về tay không.
 export const SEED_DAU = 47;
-export function seedChuyen(saveSeed, tripIndex) {
-  if (tripIndex === 1) return SEED_DAU;
-  let h = (saveSeed ^ Math.imul(tripIndex, 0x9e3779b1)) >>> 0;
+export function seedChuyen(saveSeed, ngay, daSuaNeo) {
+  if (!daSuaNeo) return SEED_DAU;
+  let h = (saveSeed ^ Math.imul(ngay, 0x9e3779b1)) >>> 0;
   h = Math.imul(h ^ (h >>> 16), 0x85ebca6b) >>> 0;
   return (h ^ (h >>> 13)) >>> 0;
 }
@@ -411,7 +415,7 @@ export function xuatPhat(ctx) {
   try {
     apSo(ctx, binh);
     ctx.events.emit('game:launch', { night: k.night });
-    ctx.events.emit('map:request', { layout: 'seed', seed: seedChuyen(g.saveSeed, g.tripIndex) });
+    ctx.events.emit('map:request', { layout: 'seed', seed: seedChuyen(g.saveSeed, g.day, g.rooms.KH04) });
   } finally {
     p.dangXuat = false;
   }
@@ -439,6 +443,7 @@ function ketThuc(ctx, outcome, exitKind, cargo) {
   const kq = { outcome, exitKind, stacks, specimens, rescued: [], tripIndex: g.tripIndex, day: g.day, phase: g.phase };
 
   if (outcome === 'extracted') {
+    if (g.rooms.KH04) ctx.events.emit('map:ghi-ngay', {});
     for (const s of stacks) nhanDo(g, s.itemId, s.qty);
     for (const m of specimens) nhanMau(g, m);
     // Mẫu sống ba sao đầu tiên về trạm: Ingrid khen, khi cô đã ở trạm.

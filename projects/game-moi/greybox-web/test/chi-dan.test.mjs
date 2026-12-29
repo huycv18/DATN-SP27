@@ -149,8 +149,8 @@ test('cảnh báo chiếm thanh, câu cũ quay lại sau', () => {
 
 test('chuyến đầu của lượt chơi mới dùng map chọn sẵn, chuyến sau theo lượt chơi', async () => {
   const { seedChuyen, SEED_DAU } = await import('../src/game/index.mjs');
-  assert.deepEqual([seedChuyen(5, 1), seedChuyen(99, 1)], [SEED_DAU, SEED_DAU]);
-  assert.notEqual(seedChuyen(5, 2), seedChuyen(99, 2));
+  assert.deepEqual([seedChuyen(5, 1, false), seedChuyen(99, 1, false)], [SEED_DAU, SEED_DAU]);
+  assert.notEqual(seedChuyen(5, 2, true), seedChuyen(99, 2, true));
 });
 
 test('Khoang neo còn hỏng: chuyến nào cũng là map chuyến đầu với đồ cố định, sửa xong thì map theo lượt chơi', async () => {
@@ -158,7 +158,7 @@ test('Khoang neo còn hỏng: chuyến nào cũng là map chuyến đầu với 
   const { ctx } = await createWorld({ ...docJson('../ban-giao/greybox-web/greybox-map.json'), MapShape: docJson('../ban-giao/greybox-web/map-dang-a.json') }, { seed: 1 });
   assert.equal(game.choiMoi(ctx, { seed: 5 }).ok, true);
   const bay = (seed) => { ctx.events.emit('map:request', { layout: 'seed', seed, phase: 'Morning' }); return ctx.map; };
-  const m = bay(game.seedChuyen(5, 2));
+  const m = bay(game.seedChuyen(5, 2, true));
   assert.equal(m.seed, game.SEED_DAU);
   assert.equal(m.chuyenDau.length, ctx.c1.FirstTripNode.length);
   const cho = m.chuyenDau.map((id) => m.nodes.find((n) => n.id === id));
@@ -168,8 +168,8 @@ test('Khoang neo còn hỏng: chuyến nào cũng là map chuyến đầu với 
   for (const n of cho) for (const l of n.loot) tong[l.itemId] = (tong[l.itemId] ?? 0) + l.qty;
   for (const i of game.kiemSua(ctx, 'KH04').inputs) assert.ok(tong[i.itemId] >= i.qty, i.itemId);
   ctx.game.rooms.KH04 = true;
-  const sau = bay(game.seedChuyen(5, 2));
-  assert.deepEqual([sau.seed, sau.chuyenDau], [game.seedChuyen(5, 2), undefined]);
+  const sau = bay(game.seedChuyen(5, 2, true));
+  assert.deepEqual([sau.seed, sau.chuyenDau], [game.seedChuyen(5, 2, true), undefined]);
 });
 
 test('dấu hướng chuyến đầu: chỗ kế tiếp, đủ đồ nhưng chưa mở hòm thì chưa chỉ về, mở rồi thì chỉ hành lang', () => {

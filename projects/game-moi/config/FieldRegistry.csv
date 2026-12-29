@@ -225,7 +225,7 @@ CFG-03,MapLayout,MaxAdjacentHighRiskChunks,,int,chunk,True,1,>=0,integer,PROTOTY
 CFG-03,MapLayout,MaxRepeatedDynamicChunkRatio,,decimal,ratio,True,0.5,0..1,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,06 §7; CFG-03,Kiểm đa dạng.,,0.5,True
 CFG-03,MapLayout,MaxGenerationAttempts,,int,lần,True,40,>=1,integer,REFERENCE,True,NONE,NONE,,06 §7; CFG-03,Sau đó fallback hợp lệ.,,40,True
 CFG-03,MapLayout,FallbackLayoutAssetID,,asset,—,True,,reachable layout,—,TBD,True,NONE,NONE,,06 §7; CFG-03,Map fallback.,,,False
-CFG-03,MapLayout,SeedStrategy,,enum:WorldDayTrip,—,True,WorldDayTrip,enum,—,PROTOTYPE,True,NONE,NONE,,06 §7; CFG-03,Seed ổn định host.,WorldDayTrip,"""WorldDayTrip""",True
+CFG-03,MapLayout,SeedStrategy,,enum:WorldDay,—,True,WorldDay,enum,—,PROTOTYPE,True,NONE,NONE,,06 §7; CFG-03,Seed ổn định host.,WorldDay,"""WorldDay""",True
 CFG-03,MapLayout,AnchorIDs,FK,refs:Landmark,—,True,[],required anchors exist,—,SCHEMA,True,NONE,NONE,Landmark,06 §7; CFG-03,Điểm cố định.,,[],True
 CFG-03,NavigationProfile,NavigationProfileID,PK,id,—,True,,"ID duy nhất, immutable; ^[A-Za-z][A-Za-z0-9_:-]*$",—,SCHEMA,True,NONE,NONE,,D-EXP-49; CFG-03,Định danh ổn định của hàng. Không tái sử dụng ID đã xóa.,,,False
 CFG-03,NavigationProfile,MinimapEnabled,,bool,—,True,true,true,—,LOCKED,False,NONE,NONE,,D-EXP-49; CFG-03,Minimap.,,true,True

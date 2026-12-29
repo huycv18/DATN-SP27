@@ -44,7 +44,7 @@ function reset(ctx, state) {
     if (cap !== null) ammo[id] = cap; // nạp đầy đầu chuyến
   }
   ctx.gear = { slots, active: 0, cooldown: 0, ammo, beam: { state: 'idle', targetId: null, progress: 0, grace: 0, graceMax: 0 }, mining: { nodeId: null }, dich: null, notice: null, feedback: [], tick: 0 };
-  ctx.drops = [];
+  ctx.drops = (ctx.roiDauChuyen ?? []).map((d) => ({ ...d, id: `drop:${++state.dropSeq}`, troi: 0 }));
   emptyCargo(ctx, ctx.params['CargoStats.CapacityKg'] ?? Infinity);
 }
 
@@ -337,7 +337,7 @@ function onNodeDone(ctx, { nodeId }) {
   }
   for (const { itemId, qty } of node.loot || []) {
     const left = node.kind === 'Loose' ? qty - addStack(ctx, itemId, qty) : qty;
-    if (left > 0) addDrop(ctx, state, node.x, node.z, { stack: { itemId, qty: left } });
+    if (left > 0) addDrop(ctx, state, node.x, node.z, { nguon: node.id, stack: { itemId, qty: left } });
     if (left > 0 && node.kind === 'Loose') note(ctx, state, 'đầy kg');
   }
 }

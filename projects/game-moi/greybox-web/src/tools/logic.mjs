@@ -274,8 +274,11 @@ export function vatTrenBanDo(ctx, thay = new Set()) {
       ra.push({ loai: n.kind, ten: n.name, chuThich: n.note, x: (n.path[0][0] + cuoi[0]) / 2, z: (n.path[0][1] + cuoi[1]) / 2 });
     }
     (map.pockets ?? []).forEach((n, i) => {
-      if (thay.has(n.id)) ra.push({ loai: n.open ? 'PocketOpen' : 'PocketClosed', ten: n.name, chuThich: n.note, so: i + 1, x: (n.rooms[0] ?? n.mouths[0]).x, z: (n.rooms[0] ?? n.mouths[0]).z });
+      if (n.known || thay.has(n.id)) ra.push({ loai: n.open ? 'PocketOpen' : 'PocketClosed', ten: n.name, chuThich: n.note, so: i + 1, x: (n.rooms[0] ?? n.mouths[0]).x, z: (n.rooms[0] ?? n.mouths[0]).z });
     });
+  }
+  for (const n of map.nodes ?? []) {
+    if (n.known && !n.done) ra.push({ loai: n.kind, id: n.id, x: n.x, z: n.z });
   }
   for (const b of map.beacons ?? []) if (b.known || ctx.trip?.beaconsFound?.includes(b.id)) ra.push({ loai: 'RecallBeacon', id: b.id, x: b.x, z: b.z, ...(b.active === false && { bat: false }) });
   if (ctx.player) ra.push({ loai: 'Player', x: ctx.player.x, z: ctx.player.z, faceX: ctx.player.faceX, faceZ: ctx.player.faceZ });

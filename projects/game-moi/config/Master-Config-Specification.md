@@ -622,7 +622,7 @@ Anchored procedural map / branch map handcrafted. **PK:** `MapLayoutID` · **Ngu
 | MaxRepeatedDynamicChunkRatio | — | decimal | ratio | Yes | 0.5 | 0..1 | PROTOTYPE | Yes / NONE | Kiểm đa dạng. [06 §7; CFG-03] |
 | MaxGenerationAttempts | — | int | lần | Yes | 20 | >=1 | REFERENCE | Yes / NONE | Sau đó fallback hợp lệ. [06 §7; CFG-03] |
 | FallbackLayoutAssetID | — | asset | — | Yes | — | reachable layout | TBD | Yes / NONE | Map fallback. [06 §7; CFG-03] |
-| SeedStrategy | — | enum:WorldDayTrip | — | Yes | WorldDayTrip | enum | PROTOTYPE | Yes / NONE | Seed ổn định host. [06 §7; CFG-03] |
+| SeedStrategy | — | enum:WorldDay | — | Yes | WorldDay | enum | PROTOTYPE | Yes / NONE | Seed ổn định host. [06 §7; CFG-03] |
 | AnchorIDs | FK | refs:Landmark | — | Yes | [] | required anchors exist | SCHEMA | Yes / NONE | Điểm cố định. [06 §7; CFG-03] |
 
 

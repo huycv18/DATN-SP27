@@ -66,15 +66,19 @@ const boxNode = (ctx, prop, contentId, root) => {
   return node;
 };
 
-// Loot của Scrapmaw (2.12 mục 71): bảng LT-191 và SMP-191, nhặt tay. BOX-C6 mở được sau trận (map.md 6.5).
-// protectedOnly: boss đã hạ từ chuyến trước, chỉ đặt lại SMP-191 nếu chưa đem về được (2.11 mục 64).
-export function addBossLoot(ctx, map, x, z, { protectedOnly = false } = {}) {
-  const root = createRng(hashSeed(map.seed ?? 0, 'loot-boss'));
+function themHomBoss(map, ctx, root) {
   const box = map.props.find((p) => p.id === 'BOX-C6');
   if (box) {
     map.nodes.push(boxNode(ctx, box, 'SLV-112', root));
     map.props = map.props.filter((p) => p !== box);
   }
+}
+
+// Loot của Scrapmaw (2.12 mục 71): bảng LT-191 và SMP-191, nhặt tay. BOX-C6 mở được sau trận (map.md 6.5).
+// protectedOnly: boss đã hạ từ chuyến trước, chỉ đặt lại SMP-191 nếu chưa đem về được (2.11 mục 64).
+export function addBossLoot(ctx, map, x, z, { protectedOnly = false } = {}) {
+  const root = createRng(hashSeed(map.seed ?? 0, 'loot-boss'));
+  themHomBoss(map, ctx, root);
   const have = (ctx.game?.storage?.items?.['SMP-191'] ?? 0) > 0 || !!ctx.game?.rooms?.ENG1;
   if ((protectedOnly && have) || map.nodes.some((n) => n.id === 'BS-1:LOOT')) return;
   // Hạch là vật nhiệm vụ: đã đem về thì bỏ khỏi loot, chưa thì luôn có đúng một.
@@ -106,6 +110,7 @@ export function addPlayContent(ctx, scenes) {
   for (const map of Object.values(scenes)) for (const p of map.portals) Object.assign(p, { locked: false, lockedText: null });
   const cinder = scenes.cinder;
   if (!cinder) return;
+  if (ctx.game.flags?.bossDown) themHomBoss(cinder, ctx, createRng(hashSeed(cinder.seed ?? 0, 'loot-boss')));
   for (const prop of cinder.props) {
     const box = CINDER_BOXES[prop.id];
     if (!box) continue;

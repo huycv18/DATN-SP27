@@ -73,7 +73,7 @@ function spawnGroup(ctx, st, root, point) {
     const spec = specOf(tablesOf(ctx), point.contentId);
     const profile = profileOf(tablesOf(ctx), point.contentId);
     const group = root.fork(point.id);
-    for (let i = 0; i < (point.count ?? 1); i++) {
+    for (let i = point.mat ?? 0; i < (point.count ?? 1); i++) {
       const rng = group.fork(String(i));
       const radius = profile.stats.body;
       const toa = Math.max(TUNE.scatter, spec.spacing * Math.sqrt(point.count ?? 1) * 0.6); // đàn đông thì rải rộng hơn
@@ -90,7 +90,7 @@ function spawnGroup(ctx, st, root, point) {
       at ??= { x: point.x, z: point.z };
       const { minKg, maxKg, hp } = profile.stats;
       agents.push({
-        spec, ...profile, rng, home: { ...at }, anchor: { x: point.x, z: point.z },
+        point, spec, ...profile, rng, home: { ...at }, anchor: { x: point.x, z: point.z },
         mode: 'idle', time: 0, wanderTime: 0, goal: null, ready: {}, serial: 0, attack: null,
         seen: 0, far: 0, unseen: 0, side: rng() < 0.5 ? -1 : 1, phia: 0, lech: 0, doLai: 0, ket: 0, moc: null, duong: null, dich: null, doiPhia: false, jerk: 0, twist: 0, stasisLeft: 0, wakeLeft: 0, held: false,
         hitLeft: 0, slow: 1, // giây còn khựng vì trúng đòn, hệ số tốc độ của bước này
@@ -179,6 +179,7 @@ export function init(ctx) {
     if (a) fn(a, list);
   };
   const remove = (a, list) => {
+    a.point.mat = (a.point.mat ?? 0) + 1;
     list.splice(list.indexOf(a), 1);
     publish(ctx, st);
   };

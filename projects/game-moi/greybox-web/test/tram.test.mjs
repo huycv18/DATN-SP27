@@ -200,12 +200,12 @@ test('xuất phát: đặt số theo cấp đồ, seed cố định theo chuyế
     assert.deepEqual([p['OxygenProfile.OxygenCapacity'], p['CargoStats.CapacityKg'], p['PlayerMovement.MaxMoveSpeed'], p['DashProfile.DashCooldown'],
       p['GreyboxRules.StartOxygenConsumableCount']], [450, 30, 5.2, 1.1, 1]);
     assert.equal(g.storage.items['CON-101'], undefined);
-    assert.deepEqual(su('map:request'), [{ layout: 'seed', seed: game.seedChuyen(7, 1) }]);
+    assert.deepEqual(su('map:request'), [{ layout: 'seed', seed: game.seedChuyen(7, 1, false) }]);
     assert.deepEqual(su('game:launch'), [{ night: false }]);
     assert.deepEqual(su('portal:lock'), [{ id: 'cinder-enter', locked: true, text: 'Cần sửa Khoang neo' }]);
-    assert.notEqual(game.seedChuyen(7, 1), game.seedChuyen(7, 2));
-    assert.equal(game.seedChuyen(7, 1), game.seedChuyen(8, 1), 'chuyến đầu của người mới dùng map chọn sẵn');
-    assert.notEqual(game.seedChuyen(7, 2), game.seedChuyen(8, 2));
+    assert.notEqual(game.seedChuyen(7, 1, false), game.seedChuyen(7, 2, true));
+    assert.equal(game.seedChuyen(7, 1, false), game.seedChuyen(8, 1, false), 'chuyến đầu của người mới dùng map chọn sẵn');
+    assert.notEqual(game.seedChuyen(7, 2, true), game.seedChuyen(8, 2, true));
     assert.equal(game.xuatPhat(ctx).ok, false, 'đang ở ngoài');
     assert.equal(game.sua(ctx, 'KH04').lyDo, 'Đang ở ngoài trạm');
     // Về màn mở đầu: số trở lại như Bay thử.

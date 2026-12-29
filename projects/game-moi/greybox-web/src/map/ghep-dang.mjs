@@ -341,6 +341,8 @@ function* thu(db, coDinh, base, r, phase) {
 
   yield;
 
+  // Đàn ngày và đàn đêm bốc số lần khác nhau. Phần đặt sau dùng luồng riêng để quặng và mốc nhìn giống nhau cả ngày (GD-176).
+  const rSau = createRng(dong.reduce((h, n) => (Math.imul(h, 31) + Math.round(n.x * 100) + Math.round(n.z * 100)) >>> 0, 7));
   // ---- Driftlife ----
   const inPhase = (e) => !e.AllowedPhaseIDs?.length || e.AllowedPhaseIDs.includes(phase);
   const size = (id) => { const t = db.CreatureToken.find((k) => k.CreatureTokenID === id); return t.GroupMin + r.int(t.GroupMax - t.GroupMin + 1); };
@@ -434,7 +436,31 @@ function* thu(db, coDinh, base, r, phase) {
   for (const p of S.Pockets.filter((v) => open.has(v.PocketID))) {
     for (let i = nodes.filter((n) => n.scope === p.PocketID).length; i > 0; i--) {
       const list = dong.filter((n) => n.depth === p.DepthTag);
-      if (list.length) dong.splice(dong.indexOf(pick(r, list)), 1);
+      if (list.length) dong.splice(dong.indexOf(pick(rSau, list)), 1);
+    }
+  }
+
+  // Bù sau khi dời phần thưởng vào ngách để đủ vật liệu sửa khoang trong ngày.
+  const { DepthTags, MinCount } = rules.RequiredNodes;
+  const ganTram = (n) => DepthTags.includes(khu(n.x, n.z));
+  const dem = (id) => [...nodes, ...dong].filter((n) => ganTram(n) && n.contentId === id).length;
+  const toiThieu = (id) => MinCount.find((m) => m.ContentID === id)?.Count ?? 0;
+  for (const { ContentID: id, Count } of MinCount) {
+    if (dem(id) >= Count) continue;
+    const loai = db.SpawnEntry.filter((e) => e.ContentID === id && e.Weight > 0)
+      .flatMap((e) => db.SpawnEntryScope.filter((s) => s.SpawnEntryID === e.SpawnEntryID).map((s) => s.ChunkType));
+    const hop = o.filter((c) => loai.includes(c.type));
+    while (dem(id) < Count) {
+      const du = dong.filter((n) => ganTram(n) && n.contentId !== id && dem(n.contentId) > toiThieu(n.contentId));
+      const doi = du.find((n) => hop.some((c) => n.id.startsWith(c.ma + ':')));
+      if (doi) {
+        doi.contentId = id;
+        continue;
+      }
+      const trong = hop.filter((c) => !dong.some((n) => n.id.startsWith(c.ma + ':')))
+        .flatMap((c) => c.res).find((m) => DepthTags.includes(khu(...m.at)) && xaHet(m.at, rules.CacheResourceMinDistance));
+      if (!trong || !du.length) return null;
+      Object.assign(du[0], { id: trong.id, x: trong.at[0], z: trong.at[1], contentId: id });
     }
   }
 
@@ -443,10 +469,10 @@ function* thu(db, coDinh, base, r, phase) {
   const mau = (db.SightMark ?? []).filter((s) => !db.ChunkDefinition.find((c) => c.ChunkDefinitionID === s.ChunkID)?.MirrorOf);
   for (const c of o) {
     if (c.depth === 'Far' || !mau.length) continue;
-    const v = pick(r, mau);
+    const v = pick(rSau, mau);
     // Thử chỗ gd-world đặt trước, khối khác che thì lấy điểm trống bất kỳ của ô.
     const rieng = c.chunk && db.SightMark.find((s) => s.ChunkID === c.chunk.def.ChunkDefinitionID);
-    const at = [...(rieng ? [c.chunk.dat(rieng.LocalPosition)] : []), ...shuffle(r, [...c.res, ...c.cre]).map((m) => m.at)]
+    const at = [...(rieng ? [c.chunk.dat(rieng.LocalPosition)] : []), ...shuffle(rSau, [...c.res, ...c.cre]).map((m) => m.at)]
       .find(([x, z]) => trongVien(vien, x, z) && ganVien(vien, x, z).d > 3 && [0, 1.5, 3, 4.5].every((k) => thoang(x - k, z - k, 1.5)));
     if (!at) continue;
     const [x, z] = at;

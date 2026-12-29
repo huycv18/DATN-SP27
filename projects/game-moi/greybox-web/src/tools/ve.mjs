@@ -356,6 +356,13 @@ function veBanDo(g, ctx, trang, id, tam, p = TRON_MAP) {
       if (dat(g, 'dau:map-cua', t, id === 'minimap' ? 36 : 48)) continue;
       g.fillStyle = mau;
       g.fillRect(t.x - 6, t.y - 6, 12, 12);
+    } else if (v.loai === 'Container' || v.loai === 'Node') {
+      const t = chuyen(v.x, v.z);
+      g.fillStyle = v.loai === 'Container' ? MAU.kgCamSang : MAU.kgTuiSang;
+      if (v.loai === 'Container') g.fillRect(t.x - 4, t.y - 4, 8, 8);
+      else {
+        g.beginPath(); g.arc(t.x, t.y, 4, 0, Math.PI * 2); g.fill();
+      }
     } else if (v.loai === 'RecallBeacon') {
       const t = chuyen(v.x, v.z);
       if (dat(g, v.bat === false ? 'dau:map-beacon-tat' : 'dau:map-beacon-bat', t, id === 'minimap' ? 40 : 56)) continue;

@@ -76,7 +76,7 @@
       "MaxRepeatedDynamicChunkRatio": 0.5,
       "MaxGenerationAttempts": 40,
       "FallbackLayoutAssetID": null,
-      "SeedStrategy": "WorldDayTrip",
+      "SeedStrategy": "WorldDay",
       "AnchorIDs": ["LM-CORRIDOR", "LM-AIRLOCK", "LM-MOORING", "LM-CINDER"]
     },
     {
@@ -94,7 +94,7 @@
       "MaxRepeatedDynamicChunkRatio": 0.5,
       "MaxGenerationAttempts": 1,
       "FallbackLayoutAssetID": null,
-      "SeedStrategy": "WorldDayTrip",
+      "SeedStrategy": "WorldDay",
       "AnchorIDs": []
     }
   ],

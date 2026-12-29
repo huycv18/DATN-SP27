@@ -8,7 +8,7 @@ import { CALM_KEY, rimData, syncEdge, xoaRia } from './ria.mjs';
 import { ghepBoCuc, raiNoiDung } from './ghep.mjs';
 import { readParam } from './params.mjs';
 import { addPlayContent, datChuyenDau } from './loot.mjs';
-import { SEED_DAU } from '../game/index.mjs';
+import { BAN_GAME, SEED_DAU } from '../game/index.mjs';
 
 const LAYOUTS = new Set(['fallback', 'seed', 'cinder']);
 
@@ -57,7 +57,9 @@ function refreshBeacons(map) {
 
 // Đưa một cảnh về lúc bắt đầu chuyến.
 function resetScene(map) {
-  for (const n of map.nodes) n.done = false;
+  for (const n of map.nodes) { n.done = false; n.known = false; }
+  for (const d of map.creatures ?? []) d.mat = 0;
+  for (const p of map.pockets ?? []) p.known = false;
   for (const b of map.beacons) b.known = false;
   for (const c of map.caches) c.used = false;
   for (const d of map.doors) { d.open = false; delete d.mo; }
@@ -75,6 +77,57 @@ function copyFlags(from, to) {
   }
 }
 
+function apNgay(ctx, map, ngay, pha) {
+  const { lay = [], thay = [], roi = {}, doDang = {} } = ngay[map.scene] ?? {};
+  const nodes = new Map(map.nodes.map((n) => [n.id, n]));
+  for (const n of map.nodes) {
+    n.done = lay.includes(n.id);
+    n.known = !n.done && thay.includes(n.id);
+    for (const [itemId, qty, x, z] of doDang[n.id] ?? []) {
+      ctx.roiDauChuyen.push({ scene: map.scene, nguon: n.id, x, z, stack: { itemId, qty } });
+    }
+  }
+  for (const [itemId, mon] of Object.entries(roi)) {
+    for (const [nguon, qty, x, z] of mon) {
+      const n = nodes.get(nguon);
+      if (!n) continue;
+      n.done = true;
+      n.known = false;
+      ctx.roiDauChuyen.push({ scene: map.scene, nguon, x, z, stack: { itemId, qty } });
+    }
+  }
+  for (const c of map.caches) c.used = lay.includes(c.id);
+  for (const b of map.beacons) b.known = thay.includes(b.id);
+  for (const p of map.pockets ?? []) p.known = thay.includes(p.id);
+  for (const d of map.creatures ?? []) d.mat = ngay[pha]?.[map.scene]?.[d.id] ?? 0;
+}
+
+function ghiNgay(ctx, scenes, pha) {
+  const ngay = ctx.game.mapNgay;
+  const dan = ngay[pha] = {};
+  const tron = (v) => Math.round(v * 100) / 100;
+  for (const map of Object.values(scenes)) {
+    const lay = [...map.nodes.filter((n) => n.done && n.id !== 'BS-1:LOOT'), ...map.caches.filter((c) => c.used)];
+    const thay = [...map.nodes.filter((n) => !n.done), ...map.beacons, ...(map.pockets ?? [])];
+    const daLay = new Set(lay.map((n) => n.id));
+    const conRoi = new Set();
+    const roi = {};
+    const doDang = {};
+    for (const { scene, nguon, stack, x, z } of ctx.drops ?? []) {
+      if (scene !== map.scene || !nguon || nguon === 'BS-1:LOOT') continue;
+      if (daLay.has(nguon)) {
+        conRoi.add(nguon);
+        (roi[stack.itemId] ??= []).push([nguon, stack.qty, tron(x), tron(z)]);
+      } else {
+        (doDang[nguon] ??= []).push([stack.itemId, stack.qty, tron(x), tron(z)]);
+      }
+    }
+    // Nguồn còn đồ rơi đã có mã trong roi nên chỉ ghi các nguồn hết đồ vào lay.
+    ngay[map.scene] = { lay: [...daLay].filter((id) => !conRoi.has(id)), thay: thay.filter((n) => n.known).map((n) => n.id), roi, doDang };
+    dan[map.scene] = Object.fromEntries((map.creatures ?? []).filter((d) => d.mat).map((d) => [d.id, d.mat]));
+  }
+}
+
 export function init(ctx) {
   const db = loadMapData(ctx.data);
   let selected;
@@ -86,12 +139,21 @@ export function init(ctx) {
     const enter = db.CinderEntrance[0];
     return { x: enter.ReturnPosition[0], z: enter.ReturnPosition[1], facingDeg: enter.ReturnFacingDeg };
   };
+  const phaDan = () => selected.phase === 'NightExpedition' ? 'dem' : 'ngay';
   const startScene = () => (selected.layout === 'cinder' ? 'cinder' : 'wake');
   // Khoang neo còn hỏng thì chuyến nào cũng là map chuyến đầu, cùng bộ đồ (map.md 2.4.1).
   const seedDung = (seed) => (ctx.game && !ctx.game.rooms.KH04 ? SEED_DAU : Number(seed) >>> 0);
   const themDoChoi = (cac) => {
     addPlayContent(ctx, cac);
     if (!ctx.game.rooms.KH04 && cac.wake.seed === SEED_DAU) datChuyenDau(ctx, db, cac.wake);
+  };
+  const napNgay = () => {
+    ctx.roiDauChuyen = [];
+    if (ctx.game?.rooms.KH04 && selected.layout === 'seed') {
+      const ngay = ctx.game.mapNgay ?? {};
+      if (ngay.day !== ctx.game.day || ngay.seed !== selected.seed || ngay.ban !== BAN_GAME) ctx.game.mapNgay = {};
+      for (const map of Object.values(scenes)) apNgay(ctx, map, ctx.game.mapNgay, phaDan());
+    }
   };
   const select = (next) => {
     selected = next;
@@ -104,6 +166,7 @@ export function init(ctx) {
     scenes = { wake, ...(hasCinder(db) && { cinder: buildCinder(db, wake) }) };
     playContent = !!ctx.game;
     if (playContent) themDoChoi(scenes);
+    napNgay();
     ctx.map = scenes[startScene()];
     syncEdge(ctx, scenes.wake);
   };
@@ -115,6 +178,10 @@ export function init(ctx) {
 
   select({ layout: 'fallback', seed: null });
 
+  ctx.events.on('map:ghi-ngay', () => {
+    Object.assign(ctx.game.mapNgay, { day: ctx.game.day, seed: selected.seed, ban: BAN_GAME });
+    ghiNgay(ctx, scenes, phaDan());
+  });
   ctx.events.on('node:done', ({ nodeId }) => mark('nodes', nodeId, 'done'));
   ctx.events.on('beacon:found', ({ beaconId }) => mark('beacons', beaconId, 'known'));
   ctx.events.on('oxygen:restore', ({ source, id }) => {
@@ -149,6 +216,7 @@ export function init(ctx) {
   // Làm lại chuyến: cùng map đang chọn, từ cảnh bắt đầu. Chạy trước hazard và player vì map init trước.
   ctx.events.on('trip:reset', () => {
     for (const map of Object.values(scenes)) resetScene(map);
+    napNgay();
     xoaRia(ctx);
     ctx.map = scenes[startScene()];
   });
@@ -217,6 +285,17 @@ export function init(ctx) {
 
 /** Cửa vừa kích nguồn: d.mo là số giây đã qua. Hai cánh trượt được nửa thì hết chặn (map.md, D1). */
 export function step(ctx, dt) {
+  if (ctx.game?.where === 'trip' && ctx.game.rooms.KH04 && ctx.player) {
+    const { x, z } = ctx.player;
+    const r = ctx.params?.['NavigationProfile.RevealRadius'];
+    for (const n of ctx.map.nodes) {
+      if (!n.done && !n.known && n.kind !== 'Loose' && Math.hypot(n.x - x, n.z - z) <= r) n.known = true;
+    }
+    const tam = ctx.data.MapPlace?.find((v) => v.MapPlaceID === 'POCKET-MOUTH')?.DiscoveryRadius;
+    for (const p of ctx.map.pockets ?? []) {
+      if (!p.known && p.mouths.some((m) => Math.hypot(m.x - x, m.z - z) <= tam)) p.known = true;
+    }
+  }
   const so = ctx.c1?.so?.PowerSocket?.c1;
   for (const d of ctx.map?.doors ?? []) {
     if (d.mo === undefined || truotCua(d, so) >= 1) continue;
