@@ -5,6 +5,28 @@ import { MAN } from '../src/ui/danh-sach.mjs';
 import * as kho from '../src/ui/man/kho.mjs';
 import { napC1 } from '../src/data/chuong-1.mjs';
 
+test('GD-178: góc kim và câu đổi buổi chỉ theo lần đổi trong ngày', async () => {
+  const { dongHo, capNhatTram } = await import('../src/tram/hud.mjs');
+  const sang = { ngay: 2, pha: 'morning' };
+  const chieu = { ngay: 2, pha: 'afternoon' };
+  const toi = { ngay: 2, pha: 'evening' };
+  const xem = (mo, cu, giam) => {
+    const { mui, tu, goc, bao } = dongHo(mo, cu, giam);
+    return [mui, tu, goc, bao];
+  };
+  assert.deepEqual(xem(sang), [1, -60, -60, null]);
+  assert.deepEqual(xem(chieu, sang), [2, -60, 60, 'Buổi chiều']);
+  assert.deepEqual(xem(toi, chieu), [3, 60, 180, 'Buổi tối']);
+  assert.deepEqual(xem(toi, sang), [3, -60, 180, 'Buổi tối']);
+  assert.deepEqual(xem(toi, sang, true), [3, 180, 180, 'Buổi tối']);
+  assert.deepEqual(xem(toi, toi), [3, 180, 180, null]);
+  assert.deepEqual(xem({ ...toi, pha: 'sleep' }, toi), [3, 180, 180, null]);
+  assert.deepEqual(xem({ ...sang, ngay: 3 }, toi), [1, -60, -60, null]);
+  for (const where of ['trip', 'port']) assert.equal(capNhatTram({ game: { where } }, sang), false);
+  const gom = readFileSync(new URL('../artifact/gom.mjs', import.meta.url), 'utf8');
+  for (const duoi of ['webp', 'json']) assert.ok(gom.includes(`ui/dong-ho-buoi.${duoi}`));
+});
+
 const GOC = new URL('../src/ui/', import.meta.url);
 const tep = (thu = GOC) => readdirSync(thu, { withFileTypes: true })
   .flatMap((d) => (d.isDirectory() ? tep(new URL(`${d.name}/`, thu)) : [new URL(d.name, thu)]));
@@ -67,6 +89,19 @@ test('HUD: chỉ hiện lúc bay, báo đồ vừa nhặt gộp loại trong 3 g
   assert.equal(mo.canhBao, 'Oxy thấp');
   assert.equal(mo.hoi, 'Còn hồi được 110 Oxy');
   assert.equal(mo.khu, 'Vành đai ngoài, khu Gần');
+  ctx.map.spawn = { x: 3, z: 4.4 };
+  const met = () => moHinhHudUi(ctx, trang, 0, nho).met;
+  assert.equal(met(), '5 m');
+  ctx.tow = { attachedId: 'p' };
+  assert.equal(met(), '5 m ›');
+  ctx.tow = null;
+  ctx.params['EnvironmentProfile.BaseOxyMultiplier'] = 1.1;
+  assert.equal(met(), '5 m ›');
+  ctx.map.scene = 'cinder';
+  assert.equal(met(), '›');
+  ctx.params['EnvironmentProfile.BaseOxyMultiplier'] = 1;
+  assert.equal(met(), '');
+  for (const u of tep()) assert.doesNotMatch(readFileSync(u, 'utf8'), /Hao nhanh/);
   assert.deepEqual(mo.nhat, []);
 
   ctx.cargo.stacks = [{ itemId: 'x', qty: 2, unitKg: 0.5 }];
@@ -113,7 +148,8 @@ test('HUD: tối đa ba thông báo một lúc, việc gấp đứng trước', 
   const { mau } = await import('../src/ui/hud.mjs');
   const mo = mau['Đầy đủ'];
   assert.deepEqual([mo.canhBao, mo.thieuDash, mo.baoLoi], ['Oxy thấp', true, 'chưa đủ yếu']);
-  assert.deepEqual([mo.haoNhanh, mo.dong, mo.nhat, mo.nhan, mo.khu, mo.moMucTieu], [false, [], [], null, null, false]);
+  assert.deepEqual([mo.haoNhanh, mo.dong, mo.nhat, mo.nhan, mo.khu, mo.moMucTieu], [true, [], [], null, null, false]);
+  assert.equal(mo.met, '120 m ›');
   assert.ok(mo.binh, 'bình Oxy là phần cố định, không tính vào ba thông báo');
 });
 

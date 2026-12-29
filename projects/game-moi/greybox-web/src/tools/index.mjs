@@ -260,7 +260,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
   // Cargo và lúc đi trong trạm không dừng thời gian (ux-ui.md 2.14), mọi màn khác thì dừng.
   const capNhatDung = () => { ctx.debug.paused = trang.che || !!trang.cheat || !!trang.dangMo || (trang.man !== null && !['cargo', 'tram'].includes(trang.man.loai)); };
   const lop = doc === globalThis.document ? lopChung(man) : null; // cùng lớp với HUD. Test dùng document giả thì không dựng
-  if (lop) Object.assign(viec, { cheMo: lop.che, dai: lop.dai, quaNgay: (o) => lop.quaNgay({ ...o, tinh: giamChuyenDong(), phat: (mo) => ctx.events.emit('game:sleep', { mo }) }) });
+  if (lop) Object.assign(viec, { cheMo: lop.che, quaNgay: (o) => lop.quaNgay({ ...o, tinh: giamChuyenDong(), phat: (mo) => ctx.events.emit('game:sleep', { mo }) }) });
   const lamChung = hanhDong(ctx, trang, viec);
   let manCu = null; // màn hay bảng đang che, đổi thì báo (tiếng mở, đóng bảng)
   const veLop = () => {

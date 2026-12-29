@@ -16,6 +16,14 @@ export const MANH_DT = [
   'dt-h-nhat', 'dt-h-bat', 'dt-h-mo', 'dt-h-keo', 'dt-h-nguon', 'dt-h-ve', 'dt-h-cong',
 ];
 
+export const DONG_HO_DT = `
+.ui-goc.dt-may .ui-tram .ten{position:absolute;left:calc((max(32px,env(safe-area-inset-left)) + 2px)*var(--px));top:calc((env(safe-area-inset-top) - 4px)*var(--px));margin:0}
+.ui-goc.dt-may .ui-tram .ten h1{display:none}
+.ui-goc.dt-may .dong-ho{--co:var(--px)}
+.ui-goc.dt-may .ui-tram .ui-dau{left:0;top:0;height:calc(48px*var(--px));right:calc(max(32px,env(safe-area-inset-right))*var(--px))}
+.ui-goc.dt-may .ui-tram .ui-dau .ui-dam{font-size:calc(16px*var(--px))}
+`;
+
 let xong = null;
 /** Gọi ở lần dùng đầu, lúc đó bảng hình (và gói nhẹ) đã sẵn. */
 export function napManhDt(doc = document) {

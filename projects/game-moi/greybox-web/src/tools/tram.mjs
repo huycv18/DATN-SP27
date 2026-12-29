@@ -90,8 +90,7 @@ function moTram(ctx) {
   });
   // Vật liệu còn thiếu của phòng đang là mục tiêu.
   const thieu = phong ? dongVatLieu(ctx, game.kiemSua(ctx, phong).inputs) : [];
-  const pha = `Ngày ${g.day}, pha ${TEN_PHA[g.phase]}`;
-  return { tieuDe: `Station Ember - ${pha}`, pha, tally: g.tally, daSua: khoangDaSua(ctx), nhiemVu: cau, baoMoc: g.flags.notice ?? null, loiLuu: game.loiLuu(ctx) ?? null, thieu, o };
+  return { tieuDe: `Station Ember - Ngày ${g.day}, pha ${TEN_PHA[g.phase]}`, ngay: g.day, pha: g.phase, tally: g.tally, daSua: khoangDaSua(ctx), nhiemVu: cau, baoMoc: g.flags.notice ?? null, loiLuu: game.loiLuu(ctx) ?? null, thieu, o };
 }
 
 // ---- UI-11 ----
@@ -103,7 +102,7 @@ function moCuaKhi(ctx, ui) {
   const chon = oDangChon(ctx, ui);
   const toiDa = game.binhToiDa(ctx);
   return {
-    phu: g.phase === 'evening' ? 'Chuyến đêm' : 'Chuẩn bị chuyến ngoài bãi vỡ',
+    phu: ({ morning: 'Chuyến sáng', afternoon: 'Chuyến chiều', evening: 'Chuyến đêm' })[g.phase] ?? 'Đến giờ ngủ',
     xuatPhat: { chu: g.phase === 'evening' ? 'Đi đêm' : 'Sẵn sàng', ok: k.ok, lyDo: k.ok ? null : k.lyDo },
     boDo: {
       oxy: ctx.c1.so.OxygenProfile[`oxy_lv${g.suit.oxygen}`].OxygenCapacity,
@@ -507,8 +506,7 @@ export function hanhDong(ctx, ui, viec) {
     },
     boQua() {
       if (ui.dangMo) return null;
-      const cu = TEN_PHA[ctx.game.phase];
-      return lam(() => game.boQua(ctx), () => viec.dai?.(`${cu} → ${TEN_PHA[ctx.game.phase]}`));
+      return lam(() => game.boQua(ctx));
     },
     // Tạm dừng
     tiepTucChoi: () => doi({ tamDung: false, hoiBo: false }),

@@ -503,6 +503,13 @@ test('màn trạm: mục tiêu, nút tắt có lý do, sửa Khoang neo, xuất 
   const { xem, lam, ui } = man(ctx);
   assert.equal(xem().loai, 'tram');
   assert.match(xem().mo.tieuDe, /Ngày 1, pha Sáng/);
+  ui.phong = 'cuakhi';
+  for (const [phase, phu] of [['morning', 'Chuyến sáng'], ['afternoon', 'Chuyến chiều'], ['evening', 'Chuyến đêm']]) {
+    ctx.game.phase = phase;
+    assert.equal(xem().mo.phu, phu);
+  }
+  ctx.game.phase = 'morning';
+  ui.phong = null;
   assert.deepEqual(xem().mo.o.filter((o) => o.mucTieu).map((o) => o.id), ['KH04']);
   ctx.game.storage.items['RES-101'] = 3;
   assert.deepEqual(xem().mo.o.filter((o) => o.mucTieu).map((o) => o.id), ['cuakhi'], 'thiếu vật liệu thì mũi tên chỉ ra Cửa khí, khớp lời chỉ dẫn');

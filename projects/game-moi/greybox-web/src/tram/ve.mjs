@@ -7,7 +7,7 @@ import { tam } from '../render/bat.mjs';
 import { MAU, MAU_HUD, phongCanvas } from '../ui/mau.mjs';
 import { VIEN } from '../nhan-vat/mau.mjs';
 import { anhMan } from '../ui/hinh-vat.mjs';
-import { giamChuyenDong, giamNhapNhay, mucDen, nhanVat, NHAN_VAT } from '../data/cai-dat.mjs';
+import { mayManCham, giamChuyenDong, giamNhapNhay, mucDen, nhanVat, NHAN_VAT } from '../data/cai-dat.mjs';
 import { nhanPhim } from '../data/nhan-phim.mjs';
 import { chonDong, dangLuc, khungHinh, lechXe, tanMep } from '../render/canh.mjs';
 import { dan } from '../render/ghep-hinh.mjs';
@@ -18,7 +18,7 @@ import { CO_TRANH, PX_U_TRANH, PHONG, NPC, sangTranh, tuTranh, tranhDaSua, choNP
 
 const CAO = PX_U_TRANH; // px tranh từ chân tới đỉnh đầu
 // Vùng HUD trạm, px màn: dải nút ở trên cùng, thẻ mục tiêu ở góc trên phải.
-const HUD = { duoiNut: 108, get theX() { return SCREEN_W - 590; }, duoiThe: 404 };
+const HUD = { get duoiNut() { return mayManCham() ? 78 * SCREEN_H / (globalThis.innerHeight || SCREEN_H) : 135; }, get theX() { return SCREEN_W - 590; }, duoiThe: 404 };
 const XE = 9; // số dải khi màn hình cũ xé ngang
 const MUI = 64; // chỗ cho mũi tên mục tiêu ở trên bảng tên
 

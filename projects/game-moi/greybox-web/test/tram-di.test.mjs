@@ -282,8 +282,8 @@ test('đường chân: ngoài hai đầu thì lấy đầu gần hơn', () => {
 });
 
 test('bảng tên không nằm dưới dải nút và thẻ mục tiêu, mép Xưởng không khuất sau vách Buồng ngủ đông', () => {
-  assert.equal(tranhHud(20, 900), 128);
-  assert.equal(tranhHud(20, 900, 64), 192, 'chừa chỗ cho mũi tên');
+  assert.equal(tranhHud(20, 900), 155);
+  assert.equal(tranhHud(20, 900, 64), 219, 'chừa chỗ cho mũi tên');
   assert.equal(tranhHud(200, 1500), 424, 'bên phải thì xuống dưới thẻ mục tiêu');
   assert.equal(tranhHud(600, 1500), 600);
   for (const g of [game(), DU()]) {

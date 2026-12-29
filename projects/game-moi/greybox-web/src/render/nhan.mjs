@@ -12,7 +12,7 @@ export const pxMay = (cua = globalThis) => Math.max(SCREEN_H / (cua.innerHeight 
 export const coDoc = (co) => (mayManCham() ? Math.max(co, 14 * pxMay()) : co);
 
 /** Các ô HUD đang che cảnh, px khung. Đo từ phần tử thật nên theo đúng máy, chỉ gọi khi có thứ cần tránh. */
-const O_HUD = '.dt-o,.dt button,.dt-can,.dt .oxy,.dt-muc,.dt-bao div,.ui-chi-dan,.ui-hud-the,.ui-hud-cot,.ui-hud-cargo,.ui-hud-so,.ui-hud-map,.ui-hud-slot';
+const O_HUD = '.dt-o,.dt button,.dt-can,.dt .oxy,.dt .met,.dt-muc,.dt-bao div,.ui-chi-dan,.ui-hud-the,.ui-hud-cot,.ui-hud-cargo,.ui-hud-met,.ui-hud-so,.ui-hud-map,.ui-hud-slot';
 let hudCu = { luc: -Infinity, o: [] };
 export function oHud(canvas) {
   if (typeof document === 'undefined' || !canvas?.getBoundingClientRect) return [];
@@ -34,7 +34,7 @@ export const mepTren = (le) => (mayManCham() ? Math.max(le, 38 * pxMay()) : le);
 export function neHud(x, y, rong, co) {
   if (!mayManCham() || y < 0) return y;
   const px = pxMay();
-  const chan = x - rong / 2 < 250 * px || x + rong / 2 > SCREEN_W - 190 * px; // bề rộng hai cụm ở ui/cham.mjs
+  const chan = x - rong / 2 < 402 * px || x + rong / 2 > SCREEN_W - 190 * px; // bề rộng hai cụm ở ui/cham.mjs
   return Math.max(y, (chan ? 90 * px : mepTren(0)) + co);
 }
 

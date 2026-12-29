@@ -50,11 +50,11 @@ function trongTui(ctx) {
 const chiOxy = (mo) => (!mo.banDo ? mo : {
   ...mo,
   o: null, moCargo: false, moTen: false, moMucTieu: false, nghi: false, kg: null, kgMax: null, day: false, khu: null, binh: null, hoi: null, thieuDash: false, dong: [], nhat: [], ketThuc: null,
-  nhan: null, baoLoi: null, ria: null, ngay: null, mucTieu: null, canh: null, khungMap: null,
+  met: null, nhan: null, baoLoi: null, ria: null, ngay: null, mucTieu: null, canh: null, khungMap: null,
 });
 
 // Tối đa ba thông báo một lúc (GDM 2026-12-24), việc gấp đứng trước. Oxy, Cargo, bình, ô dụng cụ là phần cố định, không tính.
-const BAO = [['canhBao', null], ['thieuDash', false], ['baoLoi', null], ['ria', null], ['haoNhanh', false], ['dong', []], ['nhat', []], ['nhan', null], ['khu', null], ['moMucTieu', false]];
+const BAO = [['canhBao', null], ['thieuDash', false], ['baoLoi', null], ['ria', null], ['dong', []], ['nhat', []], ['nhan', null], ['khu', null], ['moMucTieu', false]];
 const TOI_DA_BAO = 3;
 function chonBao(mo) {
   let con = TOI_DA_BAO;
@@ -95,11 +95,15 @@ export function moHinhHudUi(ctx, trang = {}, giay = 0, nho = {}) {
 
   const binhConHoi = ctx.player.bottleLeft ?? null;
   const k = ctx.data?.MapDisplay ? khungBanDo(ctx, 'minimap') : null;
+  const haoNhanh = !!ctx.tow?.attachedId || (ctx.params['EnvironmentProfile.BaseOxyMultiplier'] ?? 1) > 1;
+  const cua = ctx.map.scene === 'cinder' ? null : ctx.map.spawn;
+  const xa = cua ? `${Math.round(Math.hypot(ctx.player.x - cua.x, ctx.player.z - cua.z))} m` : '';
+  const met = [xa, haoNhanh && '›'].filter(Boolean).join(' ');
   return chonBao(chiOxy({
     oxy: h.oxy, oxyMax: h.oxyMax,
     muc: h.muc, canhBao: CANH_BAO[h.muc] ?? null,
     nhay: Math.round(doNhay(h.muc, giay - (trang.lucCham ?? -99), ctx.params) * 10) / 10,
-    haoNhanh: !!ctx.tow?.attachedId || (ctx.params['EnvironmentProfile.BaseOxyMultiplier'] ?? 1) > 1,
+    haoNhanh, met,
     binh: h.binh > 0 ? `Bình x${h.binh} (giữ G)` : null,
     hoi: h.binh > 0 && binhConHoi !== null ? (binhConHoi > 0.5 ? `Còn hồi được ${Math.floor(binhConHoi)} Oxy` : 'Đã hồi tối đa chuyến này') : null,
     kg: h.kg, kgMax: h.kgMax ?? null,
@@ -146,7 +150,7 @@ export function taoHud() {
   const binh = el('div');
   const hoi = el('div', 'phu');
   const theBinh = el('div', 'ui-hud-the ui-hud-binh ui-tam', [hinhDungCu('binh'), el('div', null, [binh, hoi])]);
-  const hao = el('span', 'hao', '›› Hao nhanh');
+  const met = el('div', 'ui-hud-met');
   const soOxy = el('b');
   const toiDa = el('span');
   const khoiSo = el('div', 'ui-hud-so', [soOxy, toiDa]);
@@ -161,8 +165,8 @@ export function taoHud() {
     el('div', 'dau-cargo', [hinhDungCu('tui'), el('span', 'kg', [soKg, kgToiDa]), nhanDay]), thanhKg,
   ]);
   const nhat = el('div', 'ui-hud-nhat');
-  const tren = el('div', 'ui-hud-bao-oxy', [canhBao, hao, dash, theBinh]);
-  const duoiTrai = el('div', 'ui-hud-duoi-trai', [theCargo, khoiSo]);
+  const tren = el('div', 'ui-hud-bao-oxy', [canhBao, dash, theBinh]);
+  const duoiTrai = el('div', 'ui-hud-duoi-trai', [khoiSo, met, theCargo]);
 
   const khungMap = el('div', 'ui-hud-map');
   const ngay = el('div', 'phu');
@@ -216,7 +220,8 @@ export function taoHud() {
     cot.classList.toggle('thieu-dash', !!mo.thieuDash);
     chu(soOxy, String(mo.oxy));
     chu(toiDa, `/${mo.oxyMax}`);
-    hao.hidden = !mo.haoNhanh;
+    met.hidden = !mo.met;
+    chu(met, mo.met);
     chu(binh, mo.binh);
     chu(hoi, mo.hoi);
     theBinh.hidden = !mo.binh;
@@ -309,7 +314,7 @@ export function capNhatHud(ctx, trang, giay) {
 
 // Dữ liệu giả cho xem-ui.html.
 const GOC = {
-  oxy: 287, oxyMax: 330, muc: 0, canhBao: null, nhay: 0, haoNhanh: false, binh: null, hoi: null, kg: 0, kgMax: 30, day: false,
+  met: '120 m', oxy: 287, oxyMax: 330, muc: 0, canhBao: null, nhay: 0, haoNhanh: false, binh: null, hoi: null, kg: 0, kgMax: 30, day: false,
   thieuDash: false, dong: [], ngay: 'Ngày 2, sáng', mucTieu: 'Sửa Khoang neo', baoLoi: null, nhan: null, ria: { chu: 'Rìa: mở (F4)', canhBao: null },
   khu: null, nhat: [], ketThuc: null, banDo: false, canh: { y: 266 }, moCargo: true, moTen: true, moMucTieu: true, nghi: false,
   o: [
@@ -320,7 +325,7 @@ const GOC = {
 export const mau = {
   'Đầu chuyến': { ...GOC, khu: KHU.Near },
   'Đầy đủ': chonBao({
-    ...GOC, oxy: 82, muc: 25, canhBao: CANH_BAO[25], nhay: 0.8, haoNhanh: true, binh: 'Bình x2 (giữ G)', hoi: 'Còn hồi được 110 Oxy',
+    ...GOC, met: '120 m ›', oxy: 82, muc: 25, canhBao: CANH_BAO[25], nhay: 0.8, haoNhanh: true, binh: 'Bình x2 (giữ G)', hoi: 'Còn hồi được 110 Oxy',
     kg: 18.4, thieuDash: true, dong: ['Đang kéo buồng: tốc độ x0,6, Oxy x1,5, không Dash', 'Buồng đã về Bến kéo: 1/3'],
     mucTieu: 'Lắp động cơ, còn thiếu: Lõi đẩy 0/1, Van tiết lưu 1/2, Tấm thép nén 4/8', baoLoi: 'chưa đủ yếu', nhan: 'Đã đánh dấu: bắt đầu về',
     ria: { chu: 'Rìa: mở (F4)', canhBao: 'Bay nhanh: có thể vượt rìa', cuon: 'Tới rìa: đang bị cuốn vào' },

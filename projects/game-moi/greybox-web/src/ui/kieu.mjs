@@ -220,10 +220,10 @@ html.cham .ui-chi-dan[data-o=tran]{top:calc((40px + env(safe-area-inset-top))*va
 .ui-qua-ngay.tinh .cu{display:none}
 .ui-qua-ngay.tinh .moi{transform:none;opacity:1;transition:none}
 .ui-qua-ngay .luu{min-height:100px;text-align:center;font-size:30px;font-weight:600}
-.ui-dai-pha{position:absolute;left:0;right:0;top:50%;z-index:50;transform:translateY(-50%);padding:26px;text-align:center;pointer-events:none;background:var(--ui-nen);color:var(--ui-chu);font-size:42px;font-weight:700}
-.ui-goc.vua-day .ui-tram .ten .ui-phu{animation:ui-nhip .8s 2}
+.ui-dai-pha{position:absolute;left:0;right:0;top:50%;z-index:50;transform:translateY(-50%);text-align:center;pointer-events:none;color:var(--ui-chu);font-size:42px;font-weight:700;text-shadow:0 0 8px var(--ui-hud-lot)}
+html.cham .ui-dai-pha{font-size:calc(22px*var(--px))}
 @keyframes ui-toi-dan{from{opacity:0}}
-.ui-goc.cho-hinh,.ui-goc.doi-buoi .ui-man-lop{opacity:0;pointer-events:none}
+.ui-goc.cho-hinh{opacity:0;pointer-events:none}
 .ui-goc [hidden]{display:none!important}
 .ui-hud-man{position:absolute;inset:0;font-family:${PHONG_HUD};font-variant-numeric:tabular-nums;color:var(--ui-hud-chu)}
 /* Thẻ trên cảnh: khung navy nhỏ của Art. */
@@ -246,7 +246,7 @@ html.cham .ui-chi-dan[data-o=tran]{top:calc((40px + env(safe-area-inset-top))*va
 .ui-hud-cot.muc10::before{background-image:url(anh/ui/oxy-vo-nguy.webp)}
 .ui-hud-cot.thieu-dash{outline:4px solid var(--ui-hud-mat);outline-offset:14px;border-radius:12px}
 .ui-hud-bao-oxy{position:absolute;left:96px;bottom:444px;display:flex;flex-direction:column-reverse;align-items:flex-start;gap:12px}
-.ui-hud-bao-oxy .hao{color:var(--ui-hud-chu-y);font-weight:600;text-shadow:0 0 8px var(--ui-hud-lot),0 0 4px var(--ui-hud-lot)}
+.ui-hud-met{font-size:45px;line-height:1.1;font-weight:700}
 /* Một miếng nền cho cả số Oxy và Cargo, để không lẫn với vật phía sau. */
 .ui-hud-duoi-trai{position:absolute;left:184px;bottom:50px;width:276px;min-height:164px;padding:10px 14px 6px 22px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;${vien('nen-so', 28, 16)}}
 .ui-hud-so{display:flex;align-items:baseline;gap:8px}
@@ -342,7 +342,15 @@ html.cham .ui-chi-dan[data-o=tran]{top:calc((40px + env(safe-area-inset-top))*va
 .ui-tram .ui-dau{position:absolute;left:58px;right:58px;top:32px;height:64px}
 .ui-tram .ui-dau .ui-phai{gap:12px}
 .ui-tram .ui-dau .ui-phai>.ui-dam{display:flex;align-items:center;align-self:stretch;padding:0 20px;background:var(--ui-panel);border:2px solid var(--ui-vien);border-radius:12px;white-space:nowrap}
-.ui-tram .ui-dau .ten{display:flex;align-items:center;gap:24px;margin-left:-22px;padding:4px 26px;${vien('nen-so', 28, 16)}}
+.ui-tram .ui-dau .ten{display:flex;align-items:center;gap:12px;margin-left:-44.8px}
+.dong-ho{--co:1.6px;position:relative;width:calc(76*var(--co));height:calc(76*var(--co))}
+.dong-ho i{position:absolute;inset:0;background:var(--hinh) 0 0/600% 100% no-repeat}
+.dong-ho .mui{background-position:var(--mui) 0}
+.dong-ho .kim{background-position:80% 0}
+.dong-ho .bien{background-position:100% 0;top:calc(34*var(--co));bottom:calc(-34*var(--co))}
+.dong-ho b{position:absolute;top:calc(62*var(--co));width:100%;text-align:center;color:var(--ui-hud-chu);font-size:calc(13*var(--co));line-height:calc(20*var(--co));font-weight:700}
+.dong-ho b.dai{font-size:calc(12*var(--co))}
+.ui-goc:has(.chi-dong-ho:not([hidden])) .dong-ho::after{content:'↑';position:absolute;top:calc(84*var(--co));width:100%;text-align:center;color:var(--ui-amber);font-size:calc(24*var(--co));line-height:1}
 .ui-loi-luu{position:absolute;left:58px;top:104px;padding:8px 16px;font-weight:600;background:var(--ui-panel);background-clip:padding-box;border-radius:14px;${vien('dai-canh-bao', 20, 6)}}
 .ui-the-muc-tieu{position:absolute;right:58px;top:116px;width:518px;gap:8px;padding:20px 24px;${vien('khung-phu-nho', 28, 6)}}
 .ui-the-muc-tieu h2{font-size:26px;line-height:1.25}

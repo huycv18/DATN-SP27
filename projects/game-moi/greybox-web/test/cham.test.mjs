@@ -277,6 +277,53 @@ function dungCham(menu = () => null) {
   return { ...d, ctx, vao, cham, lop, nut: (ten) => tim(lop, ten), doc_: () => vao.read(ctx.camera, ctx.player), xong: () => { globalThis.document = cu; } };
 }
 
+test('GD-178, GD-179: khung HUD 962 x 325', async () => {
+  const { DONG_HO_DT } = await import('../src/ui/manh-dt.mjs');
+  const { KIEU } = await import('../src/ui/kieu.mjs');
+  const css = readFileSync(new URL('../src/ui/cham.mjs', import.meta.url), 'utf8');
+  const khung = (ten) => {
+    const dong = css.split(`${ten}{`)[1].split('}')[0];
+    const so = (k) => Number(dong.match(new RegExp(`${k}:[^;]*?(\\d+)px`))[1]);
+    const x = 32 + (dong.includes('left:var(--ml)') ? 0 : so('left'));
+    const y = so('top');
+    return [x, y, x + so('width'), y + so('height')];
+  };
+  const tach = ([x, y, r, b], [u, v, p, q]) => assert.ok(r <= u || p <= x || b <= v || q <= y);
+  const met = khung('.dt .met');
+  assert.deepEqual(met, [242, 5, 346, 45]);
+  for (const ten of ['.dt .oxy', '.dt .binh', '.dt-muc']) tach(met, khung(ten));
+  const px = 325 / 1080;
+  const map = 962 - (96 + 300) * px - 11;
+  const dung = map - 56;
+  tach(met, [map, 54 * px - 8, map + 300 * px + 22, 266 * px + 8]);
+  tach(met, [dung - 66, 8, dung - 10, 56]);
+  for (const x of [92, 870]) tach(met, [x - 66, 237 - 66, x + 66, 237 + 66]);
+  assert.match(DONG_HO_DT, /32px.*\+ 2px/);
+  assert.match(DONG_HO_DT, /top:calc\(\(env\(safe-area-inset-top\) - 4px/);
+  assert.match(KIEU, /width:calc\(76\*var\(--co\)\)/);
+  const ho = [34, 0, 110, 78];
+  const muc = 962 - (900 + 58) * px;
+  tach(ho, [muc, 116 * px, 962 - 58 * px, 404 * px]);
+  tach(ho, [muc - 64, 0, 930, 48]); // Tally và nút Cheat sát bên trái
+  tach(ho, [26, 171, 158, 303]);
+});
+
+test('GD-179: số mét và dấu hao Oxy trên màn chạm', () => {
+  const t = dungCham();
+  try {
+    t.ctx.map.spawn = { x: 13, z: 14 };
+    t.cham.capNhat(0);
+    assert.equal(t.nut('met').textContent, '5 m');
+    t.ctx.tow = { attachedId: 'p' };
+    t.ctx.map.scene = 'cinder';
+    t.cham.capNhat(1);
+    assert.equal(t.nut('met').textContent, '›');
+    t.ctx.tow = null;
+    t.cham.capNhat(2);
+    assert.ok(t.nut('met').hidden);
+  } finally { t.xong(); }
+});
+
 test('nút Back của Android: trong ván đi đúng đường Esc và giữ một mục lịch sử, ở Home trả cho trình duyệt', () => {
   const t = dungCham();
   try {

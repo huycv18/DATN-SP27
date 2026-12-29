@@ -32,6 +32,7 @@ export function taoThanh() {
     if (!mo?.ma) { cu = ''; return; }
     e.dataset.o = o;
     e.classList.toggle('canh', mo.canh);
+    e.classList.toggle('chi-dong-ho', mo.ma === 'tut.t67');
     const trang = e.ownerDocument;
     const manCham = !!trang?.documentElement?.classList.contains('cham');
     const dungCham = (kieu ?? (manCham ? 'cham' : 'phim')) === 'cham';

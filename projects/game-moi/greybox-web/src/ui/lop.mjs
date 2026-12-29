@@ -235,12 +235,11 @@ export function taoLop(khung, { doc = document, cua = window, vao = null } = {})
     async dai(chu) {
       const e = el('div', 'ui-dai-pha', chu);
       e.setAttribute('role', 'status');
-      phimChuyen = () => {};
-      goc.classList.add('doi-buoi');
+      const tat = () => e.remove();
       goc.append(e);
-      await ngu(1000);
-      phimChuyen = null;
-      goc.classList.remove('doi-buoi');
+      cua.addEventListener('pointerdown', tat, { capture: true, once: true });
+      await ngu(1200);
+      cua.removeEventListener('pointerdown', tat, true);
       e.remove();
     },
     // Dòng báo (bo.baoDong) nổi trên mọi màn, chỉ giữ dòng mới nhất. Dòng đăng cùng lượt với việc đổi màn thì đi theo màn mới.

@@ -1,6 +1,7 @@
 // Chữ chỉ dẫn người mới (ban-giao/greybox-web/demo-d4.md mục 6). Mã tut.* chép nguyên văn từ strings/strings.tsv, test so lại.
 // {tên} là phím, đổi thành ô phím lúc vẽ.
 export const CHU = {
+  'tut.t67': 'Hôm nay bay được 2 chuyến trước khi tối',
   'tut.t01': '{move} đi tới điểm sáng',
   'tut.t02': 'Mục tiêu ở góc phải, {notebook} Sổ tay',
   'tut.t03': 'Chọn đồ ở Cửa khí rồi Sẵn sàng',

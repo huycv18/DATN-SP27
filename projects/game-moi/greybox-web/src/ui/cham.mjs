@@ -1,7 +1,7 @@
 // GD-151: điều khiển và HUD cho màn chạm (ux/dien-thoai.md mục 1, 2). Tính bằng px thật của máy, không phóng theo khung 1920.
 // Chỉ main.mjs nạp file này khi là màn chạm. Cần và nút ghi vào nguồn ảo của core/input.mjs, luật chơi không đổi.
 import { el } from './bo.mjs';
-import { napManhDt } from './manh-dt.mjs';
+import { napManhDt, DONG_HO_DT } from './manh-dt.mjs';
 import { SCREEN_W } from '../core/camera.mjs';
 import { toanManHinhBiChan, xinToanManHinh } from './khung.mjs';
 import { hinhVat, hinhMa } from './hinh-vat.mjs';
@@ -173,6 +173,8 @@ ${khung('.dt .tu-choi', 'dt-nut-vai-thuong', 44, '22px')}
 .dt .oxy{position:absolute;left:var(--ml);top:calc(var(--t) + 7px);width:206px;height:41px;font-size:14px;line-height:22px;white-space:nowrap}
 ${hop('.dt .oxy', 'dt-oxy-vo-du', '-3px')}
 .dt .oxy.nguy::before{background-image:var(--dt-oxy-vo-nguy)}
+.dt .met{position:absolute;left:calc(var(--ml) + 210px);top:calc(var(--t) + 5px);width:104px;height:40px;line-height:40px;text-align:center;font-size:16px;font-weight:700}
+${hop('.dt .met', 'dt-tam-tron', '0')}
 .dt .oxy i{position:absolute;left:44px;top:24.6px;height:8px;background:var(--dt-oxy-khi-du) left top/140px 8px no-repeat}
 .dt .oxy.vua i{background-image:var(--dt-oxy-khi-thap)}
 .dt .oxy.nguy i{background-image:var(--dt-oxy-khi-nguy)}
@@ -205,7 +207,7 @@ ${hop('.dt .kg', 'dt-nut-tui-thuong', '-5px')}
 .dt .kg .tam-giac{left:47px;top:-6px;width:18px;height:17px;background:var(--dt-day) 0 0/100% 100%;display:none}
 .dt .kg.day .tam-giac{display:block}
 .dt .kg span{left:0;right:0;top:42px;line-height:17px;font-weight:700;text-align:center;white-space:nowrap}
-.dt .binh{left:calc(var(--ml) + 214px);top:calc(var(--t) + 4px);width:48px;height:48px;padding:0}
+.dt .binh{left:calc(var(--ml) + 322px);top:calc(var(--t) + 4px);width:48px;height:48px;padding:0}
 .dt .binh img{position:absolute;left:8px;top:6px;width:32px;height:32px;object-fit:contain}
 /* Số đạn và số bình nằm trong nhãn ở góc phải dưới, như số lượng trong túi. */
 .dt :is(.dt-o,.binh) b{position:absolute;box-sizing:border-box;right:-1px;bottom:-1px;height:17px;min-width:17px;padding:0 4px;font-size:14px;line-height:17px;font-weight:800;text-align:center;color:var(--ui-muc);${vien('dt-nhan', 16, '8px', '2px')}}
@@ -232,7 +234,7 @@ ${Object.entries(HINH_TRAM).map(([ten, d], i) => `.dt-tram button:nth-child(${i 
 .dt-muc.mo{height:auto;min-height:48px;padding-bottom:12px}
 .dt-muc.mo::before{height:auto;bottom:5px}
 .dt-muc.mo span{white-space:normal;line-height:17px}
-.dt-bao{position:absolute;left:50%;top:calc(var(--t) + 8px);transform:translateX(-50%);width:max-content;max-width:min(46vw,360px);display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.dt-bao{position:absolute;left:54%;top:calc(var(--t) + 8px);transform:translateX(-50%);width:max-content;max-width:min(24vw,360px);display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
 .dt-bao div{position:relative;z-index:0;padding:3px 10px}
 .dt-bao div::before{content:'';position:absolute;z-index:-1;inset:0;border:0 solid transparent;border-image:var(--dt-tam-tron) 34 fill / 13px / 5px round}
 .dt-bao .canh{color:var(--ui-hud-chu-y);font-size:16px}
@@ -242,6 +244,7 @@ ${Object.entries(HINH_TRAM).map(([ten, d], i) => `.dt-tram button:nth-child(${i 
 .dt-xoay{display:none;position:fixed;inset:0;place-items:center;pointer-events:auto;background:var(--ui-nen);font-size:18px}
 @media (orientation:portrait){.dt-xoay{display:grid}}
 /* HUD bay và hàng nút đầu trạm của PC nhường chỗ cho bản px thật. */
+${DONG_HO_DT}
 .ui-goc.dt-may .ui-hud-man:not(.ui-tram):not(.ban-do):not(.ui-cang)>:not(.ui-hud-vien):not(.ui-hud-goc),.ui-goc.dt-may .ui-tram .ui-phai .ui-nut{display:none}
 /* Cảng không có bản px thật: giữ HUD trong khung 1920, chữ và nút phóng theo --nut-cham, dời khỏi cần, Tạm dừng và nút việc. */
 .ui-goc.dt-may .ui-cang>*,.ui-goc.dt-may .ui-cang .dau-bang,.ui-goc.dt-may .ui-cang .mon b{font-size:calc(var(--nut-cham)*.27)}
@@ -354,6 +357,7 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
 
   const oDs = [1, 2, 3, 4].map((so) => nut(null, '', { bam: () => input.chonO(so) }));
   const hop = el('div', 'dt-o', oDs);
+  const met = el('div', 'met');
   const oxyDay = el('i');
   const oxyCo = el('b');
   const oxyTran = el('small');
@@ -377,7 +381,7 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
   const veCan = () => { const e = el('div', 'dt-can', el('i')); e.num = e.firstChild; return e; };
   const can = { trai: veCan(), phai: veCan() };
   can.phai.classList.add('phai');
-  const lop = el('div', 'dt dt-anh', [can.trai, can.phai, oxy, kg, binh, dungLai, banDo, tram, mucTieu, bao, hop, dash, chayNut, nutViec, tuChoi]);
+  const lop = el('div', 'dt dt-anh', [can.trai, can.phai, oxy, met, kg, binh, dungLai, banDo, tram, mucTieu, bao, hop, dash, chayNut, nutViec, tuChoi]);
   const xoay = el('div', 'dt-xoay', 'Xoay ngang máy để chơi');
   // World Map bản PC chỉ đóng bằng phím. Gửi Esc: phím M bị ô phím "M" trên chính màn đó nuốt mất (lop.mjs).
   const dongBanDo = nut('dong-ban-do', 'Đóng bản đồ', { bam: () => phim('Escape') });
@@ -504,7 +508,7 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
       for (const e of [can.phai, dash]) an_(e, !bay);
 
       const mo = bay ? moHinhHudUi(ctx, {}, giay, nho) : null;
-      if (!mo) for (const e of [oxy, kg, binh, mucTieu, bao, hop, banDo]) an_(e, true);
+      if (!mo) for (const e of [oxy, met, kg, binh, mucTieu, bao, hop, banDo]) an_(e, true);
       else for (const e of [oxy, bao]) an_(e, false);
       an_(tram, o !== 'station' || !ctx.game);
       an_(dungLai, !ctx.game || o === 'station');
@@ -526,6 +530,8 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
       if (oxyDay.style.width !== rongKhi) oxyDay.style.width = rongKhi;
       oxy.classList.toggle('nguy', p <= 0.1);
       oxy.classList.toggle('vua', p > 0.1 && p <= 0.5);
+      an_(met, !mo.met);
+      chu(met, mo.met);
       chu(oxyCo, String(mo.oxy));
       chu(oxyTran, `/${mo.oxyMax}`);
       an_(kg, mo.kgMax === null);
@@ -545,7 +551,7 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
       }
       an_(mucTieu, !mo.mucTieu);
       chu(mucChu, mo.mucTieu);
-      const dong = [['canh', mo.canhBao], ['', mo.haoNhanh ? '›› Hao nhanh' : null], ['', mo.thieuDash ? '✕ Không đủ Oxy để Dash' : null],
+      const dong = [['canh', mo.canhBao], ['', mo.thieuDash ? '✕ Không đủ Oxy để Dash' : null],
         ['', mo.baoLoi], ['', mo.ria?.canhBao], ['', mo.ria?.cuon], ...mo.dong.map((s) => ['', s]), ...mo.nhat.map((s) => ['', s]), ['', mo.khu], ['', mo.ketThuc]].filter(([, s]) => s);
       const chuoi = JSON.stringify(dong);
       if (chuoi !== baoCu) { baoCu = chuoi; bao.replaceChildren(...dong.map(([c, s]) => el('div', c, s))); }
