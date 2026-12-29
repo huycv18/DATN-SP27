@@ -6,6 +6,7 @@ import { daNeo, goiY, datCaiDat, giamChuyenDong, mucAm } from '../../data/cai-da
 import { nenTranh } from '../hinh-vat.mjs';
 import { laFocus } from './chung.mjs';
 import { laDtMay } from '../man-dt.mjs';
+import { napManhDt } from '../manh-dt.mjs';
 import { CHO_CHAM, dauTiep } from './thoai.mjs';
 
 export const id = 'tinh-day';
@@ -57,6 +58,7 @@ export function dung(mo, lam = {}) {
   Object.assign(e.style, { position: 'absolute', inset: '0', display: 'flex', flexDirection: 'column', alignItems: 'center', background: 'var(--ui-nen)', pointerEvents: 'auto', isolation: 'isolate' });
   const dt = laDtMay();
   if (dt) {
+    e.classList.add('dt-anh'); napManhDt(); // nút cùng khung dt-nut-* với các nút điện thoại
     Object.assign(chu.style, { fontSize: 'calc(17px * var(--px))', lineHeight: 'calc(24px * var(--px))', minHeight: 'calc(48px * var(--px))', padding: '0 calc(max(32px, env(safe-area-inset-left), env(safe-area-inset-right)) * var(--px))' });
     Object.assign(dai.style, { maxHeight: '40%', position: 'relative', padding: 'calc(8px * var(--px)) 0 calc(20px * var(--px))' });
     Object.assign(nutHang.style, { position: 'absolute', flexDirection: 'row-reverse', gap: 'calc(8px * var(--px))', top: 'calc(max(8px, env(safe-area-inset-top)) * var(--px))', right: 'calc(max(32px, env(safe-area-inset-right)) * var(--px))' });

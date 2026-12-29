@@ -6,6 +6,7 @@ import { el, nut } from '../bo.mjs';
 import { CANH } from '../../data/thoai.mjs';
 import { chanDung } from '../hinh-vat.mjs';
 import { laDtMay } from '../man-dt.mjs';
+import { napManhDt } from '../manh-dt.mjs';
 import { giamChuyenDong } from '../../data/cai-dat.mjs';
 import { laFocus } from './chung.mjs';
 
@@ -30,6 +31,7 @@ export function dung(mo, lam = {}) {
   ]);
   const khongMat = !mat || mat.className.includes('thieu'); // điện thoại không vẽ bóng người, lời lấy hết bề ngang
   const e = el('div', `ui-thoai${/^(Việt|Niamh)$/.test(mo.ten) ? ' phai' : ''}${khongMat ? ' khong-mat' : ''}`, [el('div', 'toi'), mat, loi, dt && bo]);
+  if (dt) { e.classList.add('dt-anh'); napManhDt(); } // Bỏ qua cùng khung dt-nut-* với các nút điện thoại
   let hienLuc = 0;
   e.addEventListener('click', (v) => { if (!tiep.disabled && !v.target.closest('button') && !(dt && performance.now() - hienLuc < CHO_CHAM)) lam.tiepCanh?.(); });
   const hien = () => {
