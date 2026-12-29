@@ -421,7 +421,7 @@ Số nằm ở `config/chuong-1/`: `AttackPattern.csv`, `AttackSet.csv`, và cá
 
 Động tác hình của từng đòn: `briefs/dot57-dong-tac-scrapmaw.md`.
 
-Cỡ (PROPOSED): pha 1 cao 4,24 u, cả vòng quấn rộng 5 u. Đây là cỡ hình, vùng va chạm và vùng trúng không đổi. Pha 2 dài 6 u, để miệng không nhỏ hẳn đi khi nó rời tổ. Phòng 16 x 12 u, nên prototype phải kiểm nó xoay và lao quanh lõi phòng không kẹt.
+Cỡ (PROPOSED): pha 1 cao 5,1 u, cả vòng quấn rộng khoảng 5,3 u trên màn. Đây là cỡ hình, vùng va chạm và vùng trúng không đổi. Pha 2 dài 6 u, để miệng không nhỏ hẳn đi khi nó rời tổ. Phòng 16 x 12 u, nên prototype phải kiểm nó xoay và lao quanh lõi phòng không kẹt.
 
 Camera trong trận (PROPOSED): cỡ khung lùi từ 5,7 ra 6 và lệch về phía Scrapmaw, tối đa 4 u, để thấy trọn thân nó mà người chơi không ra mép màn. Hết trận thì về khung thường. Trên điện thoại cỡ khung trong trận là 4,6 với cách đặt riêng, ở mục 2.10.
 
