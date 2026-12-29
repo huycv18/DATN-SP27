@@ -49,10 +49,10 @@ Người viết: gd-combat, 2026-12-29. Người dùng: Art Lead cắt lớp, De
 
 | Đòn | Lấy đà (báo trước) | Đánh | Thu |
 |---|---|---|---|
-| Cú hãm, vàng | 1,0 giây. Thân và đuôi co chữ S, ba càng gập sát thân, đầu chĩa đúng vệt, hàm mở | Tới 1 giây. Thân duỗi thẳng như `BS-1_p2_attack`, đuôi lượn trễ phía sau. Còn 1,5 u thì ba càng phóng ra chống vào vách hoặc trụ, đầu khựng lại, không chạm | 0,4 giây ở cú một, 1 giây ở cú hai. Thân trượt quay đầu |
-| Đâm vách, vàng | 1,1 giây. Gầm, thu người sâu hơn hẳn cú hãm, lùi ra sau lấy đà tới 4 u trong 0,8 giây đầu, 0,3 giây cuối ghìm yên | Như cú hãm nhưng càng ép sát thân, không chống. Đầu húc sát vách hoặc trụ, không hở. Đường lao xiên thì đầu ngoặt vào vách trong 0,1 giây | Húc trúng: thân dồn lại, dội ngược 2,8 u trong 0,3 giây, vỏ nứt bung, choáng váng suốt 5 giây. Bản 2D dùng dáng mở vỏ `BS-1_p2_open`, rồi lắc đầu, sập vỏ. Trúng người: hãm ngay tại chỗ trong 1 giây, vỏ không mở |
+| Cú hãm, vàng | 1,25 giây. Thân và đuôi co chữ S, ba càng gập sát thân, đầu chĩa đúng vệt, hàm mở | Tới 1 giây. Thân duỗi thẳng như `BS-1_p2_attack`, đuôi lượn trễ phía sau. Còn 1,5 u thì ba càng phóng ra chống vào vách hoặc trụ, đầu khựng lại, không chạm | 0,4 giây ở cú một, 1 giây ở cú hai. Thân trượt quay đầu |
+| Đâm vách, vàng | 1,4 giây. Gầm, thu người sâu hơn hẳn cú hãm, lùi ra sau lấy đà tới 4 u trong 0,8 giây đầu, phần còn lại ghìm yên | Như cú hãm nhưng càng ép sát thân, không chống. Đầu húc sát vách hoặc trụ, không hở. Đường lao xiên thì đầu ngoặt vào vách trong 0,1 giây | Húc trúng: thân dồn lại, dội ngược 2,8 u trong 0,3 giây, vỏ nứt bung, choáng váng suốt 5 giây. Bản 2D dùng dáng mở vỏ `BS-1_p2_open`, rồi lắc đầu, sập vỏ. Trúng người: hãm ngay tại chỗ trong 1 giây, vỏ không mở |
 | Đâm càng, vàng | 1,0 giây. P2-C1 kéo về sau vai, hai càng kia xòe giữ thân | 0,25 giây. Càng đó phóng dọc vệt bằng đốt lặp | 0,5 giây. Rút từ gốc |
-| Quét đuôi, đỏ | 1,0 giây. Thân cuộn lại, đuôi quấn sát người, gai lưng dựng | 0,3 giây. Cả thân xoay một vòng quanh tâm, đuôi duỗi ra tới 3 u | 0,5 giây. Đuôi văng quá đà rồi thả lỏng |
+| Quét đuôi, đỏ | 1,0 giây. Thân cuộn lại, đuôi quấn sát người, gai lưng dựng | 0,3 giây. Cả thân xoay một vòng quanh tâm, đuôi duỗi ra tới 3,6 u | 0,5 giây. Đuôi văng quá đà rồi thả lỏng |
 
 Lõi năng lượng phòng phóng điện là đòn của trụ, không ảnh hưởng tới Scrapmaw (GD-164), không cần động tác mới.
 

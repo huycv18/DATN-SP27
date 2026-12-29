@@ -163,13 +163,13 @@ Không số nào của đòn cần đổi để làm mẫu. Cú phóng 0,08 giâ
 
 Chưa nằm trong mẫu pha 1. Ghi trước để rig pha 2 có đủ khớp. Luật ở `../gdd/he-thong/combat-driftlife.md` 69 tới 69g.
 
-**Lấy đà** 1,1 giây, phải khác hẳn cú hãm ngay từ 0,2 giây đầu:
+**Lấy đà** 1,4 giây, phải khác hẳn cú hãm ngay từ 0,2 giây đầu:
 
 | Giây | Động tác |
 |---|---|
 | 0 tới 0,2 | Đầu ngửa, hàm mở 1,2, gầm. Ba càng ép sát thân |
 | 0,2 tới 0,8 | Lùi thẳng ra sau tới khi đủ 4 u đà. Thân cuộn chữ S sâu gấp rưỡi cú hãm, đuôi quấn sát |
-| 0,8 tới 1,1 | Ghìm yên, đầu hạ xuống chĩa đúng vệt, răng khép |
+| 0,8 tới 1,4 | Ghìm yên, đầu hạ xuống chĩa đúng vệt, răng khép |
 
 **Húc và lộ lõi.** Mốc 0 là lúc mô phỏng tính chạm:
 
@@ -183,7 +183,7 @@ Chưa nằm trong mẫu pha 1. Ghi trước để rig pha 2 có đủ khớp. Lu
 | 5,0 | Vào đòn khép | Vỏ sập trong 0,15 giây | Tiếng sập |
 
 - **Ngực quay về camera.** Camera nhìn từ phía -X, -Z, chếch 45 độ. Từ 0,4 tới 4,5 giây, hướng ngực lệch khỏi hướng về camera không quá 30 độ, dù nó húc vách nào. Đầu và càng không che quá một phần tư mặt lõi trên màn.
-- **Lõi khớp vùng trúng.** Vùng trúng là vòng 1 u quanh tâm thân. Tim lõi trên hình cách tâm đó không quá 0,3 u trên màn.
+- **Lõi khớp vùng trúng.** Vùng trúng là vòng 1,6 u quanh tâm thân. Tim lõi trên hình cách tâm đó không quá 0,3 u trên màn.
 - **Rạn một nấc giữa chừng** thì bỏ qua đoạn 4,5 tới 5,0: vỏ sập ngay trong 0,15 giây, thân lật về trong 0,3 giây.
 - **Húc xiên** thì đầu ngoặt vuông góc với vách trong 0,1 giây trước khi dội.
 - **Trúng người** thì không có đoạn này: hãm tại chỗ bằng càng trong 1 giây, vỏ không nứt.

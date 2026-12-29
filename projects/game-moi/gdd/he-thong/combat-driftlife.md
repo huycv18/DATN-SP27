@@ -324,6 +324,18 @@ Theo đề `briefs/dot65-camera-va-di-chay.md` phần A: camera khóa thẳng v�
 
 Tính trên 47.190 thế đứng ngẫu nhiên: người đứng yên, đang bay, hoặc vừa Dash. Lúc thân Scrapmaw ở ngoài màn thì vệt báo vẫn chạy qua người chơi và có mũi tên của luật 54. Chân người chơi không lần nào nằm dưới dãy ô trang bị. Lõi phòng phóng điện: dưới 0,1% thế đứng, khi người chơi vừa bay hoặc Dash vào vùng, thì chỗ né gần nhất hiện chậm tới 0,3 giây, nhưng lúc nào cũng thấy ngay một chỗ né khác xa hơn không quá 1,8 u. Bản 141 còn dùng khung 5, cũng đạt.
 
+**Pha 2 dùng khung riêng 5,2** (PROPOSED, GD-167). Bảng trên đo với thân pha 2 cũ. Hình mới rộng 6,5 u, ở khung 4,6 thì hay bị cắt mép. Đo lúc báo đòn, chỉ các đòn pha 2, từ 1500 thế đứng mỗi đòn (dòng 5,2 là 4000):
+
+| Khung | Thấy trọn miệng | Phần hình thấy được, nửa số lần | Một phần mười số lần tệ nhất | Bề ngang hình so với pha 1 ở khung 4,6 |
+|---|---|---|---|---|
+| 4,6 | 90% | 92% | Dưới 53% | 125% |
+| 5 | 93% | 98% | Dưới 59% | 115% |
+| 5,2 | 94% | 100% | Dưới 62% | 111% |
+| 5,4 | 95% | 100% | Dưới 66% | 106% |
+| 5,8 | 97% | 100% | Dưới 72% | 99% |
+
+Từ 5,8 trở lên thì pha 2 trông lại nhỏ hơn pha 1, nên không lùi xa hơn 5,4. Ở mọi cỡ, người chơi và ít nhất một chỗ né luôn trong khung ngay lúc báo. Miệng còn khuất chủ yếu ở cú lao thứ hai, khi nó vừa dừng ở đầu kia phòng, lúc đó đã có mũi tên của luật 54. Khung đổi từ 4,6 sang 5,2 sau khi Scrapmaw đáp xuống, đừng lùi trong lúc nó đang vươn ra vì sẽ làm mất cảm giác nó lớn lên. Trên máy tính khung 6 giữ nguyên.
+
 ### 2.11 Luật chung của boss
 
 58. **Mỗi boss một cơ chế lõi riêng**, kết hợp combat, trang bị, di chuyển và Dash (LOCKED D-EXP-29). Boss chỉ có ở map nhánh (K7), mỗi chương một boss (REFERENCE).
@@ -368,11 +380,11 @@ stateDiagram-v2
 68b. **Scrapmaw đánh theo lượt** (PROPOSED, GD-148). Một lượt có đòn mở, rồi các đòn nối, ở pha 2 có thêm đòn khép sau khi vỏ khép. Đòn mở và đòn khép lấy đòn đầu tiên hợp tầm trong bộ, đọc từ trái sang. Đòn nối đánh hết theo thứ tự. Lượt mới bắt đầu khi đủ nhịp tính từ đầu lượt trước, lượt chưa xong thì chờ xong. Không có đòn nào hợp thì pha 1 chờ, pha 2 bay tiếp tới khi có.
 68c. **Mỗi neo vỡ thì lượt dài thêm một cú quật** (PROPOSED). Xúc tu vừa đứt thành thứ nó quật người chơi. Lúc neo vỡ, đòn đang ra bị hủy và Scrapmaw gầm 1,5 giây, không đánh. Đó là nhịp thở thưởng cho người vừa phá được neo.
 68d. **Đòn của Scrapmaw khóa hướng ngay từ đầu Báo trước**, trừ đòn quét càng (PROPOSED). Vệt báo hiện ở đâu thì đòn rơi đúng ở đó, nên đứng yên là trúng, rời vệt là thoát. Đây là ngoại lệ của luật 11, đi cùng luật 62b.
-68e. **Nấp sau trụ lõi phòng thì Scrapmaw không lao** (PROPOSED), nó đâm càng qua trụ rồi bay vòng. Nấp sau trụ là khi trên đường lao nó sẽ húc trụ trước lúc chạm tới người. Húc trụ là khi tâm đường lao lệch tâm trụ dưới 1,7 u, lệch nhiều hơn thì thân trượt theo mép trụ. Muốn nó húc trụ để lộ lõi, người chơi phải đứng giữa nó và trụ rồi né, không nấp mà ăn sẵn được.
+68e. **Nấp sau trụ lõi phòng thì Scrapmaw không lao** (PROPOSED), nó đâm càng qua trụ rồi bay vòng. Nấp sau trụ là khi trên đường lao nó sẽ húc trụ trước lúc chạm tới người. Húc trụ là khi tâm đường lao lệch tâm trụ dưới 2 u (bán kính trụ cộng nửa bán kính thân), lệch nhiều hơn thì thân trượt theo mép trụ. Muốn nó húc trụ để lộ lõi, người chơi phải đứng giữa nó và trụ rồi né, không nấp mà ăn sẵn được.
 69. **Lõi chỉ lộ khi Scrapmaw lao đầu vào vách phòng** (LOCKED, Lead chốt 2026-12-29) **hoặc vào trụ lõi phòng** (PROPOSED, GDM). Không còn cách nào khác. Người chơi chỉ cần học một câu: dụ nó đâm vào vật cứng rồi bắn lõi. Luật 69a, 69c tới 69g dưới đây là PROPOSED (GD-164).
 69a. **Hai loại cú lao** (PROPOSED). Mỗi lượt có một hoặc hai **cú hãm**, rồi một **cú đâm vách** ở cuối. Lõi còn từ nửa trở xuống thì hai cú hãm.
    - *Cú hãm* không bao giờ chạm vách hay húc trụ: nó chống càng dừng lại khi đầu còn cách vách hoặc trụ 1,5 u, đo dọc đường lao. Càng chống tới tận vách hoặc trụ, nên người đứng kẹt ở giữa vẫn trúng. Không có câu này thì ép sát tường là né được mọi cú hãm.
-   - *Cú đâm vách* chạy hết đà tới vách hoặc trụ. Lấy đà 1,1 giây thay vì 1 giây, có gầm. Đường lao ngắn hơn 4 u thì trong lúc lấy đà nó lùi thẳng ra sau với tốc độ 5 u/s cho đủ 4 u, vướng trụ hay vách thì dừng lùi.
+   - *Cú đâm vách* chạy hết đà tới vách hoặc trụ. Lấy đà 1,4 giây thay vì 1,25 giây, có gầm. Đường lao ngắn hơn 4 u thì trong lúc lấy đà nó lùi thẳng ra sau với tốc độ 5 u/s cho đủ 4 u, vướng trụ hay vách thì dừng lùi.
 69c. **Húc trúng là lộ, không húc là không lộ** (PROPOSED). Đầu chạm vách hoặc trụ thì cú lao hết ngay và lõi lộ 5 giây tính từ lúc chạm, rồi vỏ khép và nó ra đòn khép. Đồ gắn sát vách, như bàn máy, tính là vách. Cú đâm trúng người chơi thì nó hãm ngay trước khi chạm, không lộ. Người chơi đang được miễn sát thương vì vừa trúng cú trước thì vẫn tính là trúng, chỉ không mất Oxy. Dash lách qua thì không tính là trúng, nó chạy tiếp tới vách.
 69d. **Cú đâm chỉ ra khi đầu đường có vật cứng** (PROPOSED). Xét lúc khóa hướng. Đầu đường lọt vào cửa D2, vốn rộng 6 u và không có vách, thì nó đổi thành cú hãm rồi ngắm lại, nhiều nhất hai lần mỗi lượt. Lần thứ ba vẫn là cửa thì nó nhắm vào khung cửa gần người hơn, tâm thân vào trong mép cửa 0,7 u.
 69e. **Cú lao nhắm vào chỗ thân nó tới được gần người chơi nhất** (PROPOSED). Người ép sát vách thì đường lao chạy dọc theo vách, không cắm vào vách ngay trước mũi.
@@ -382,7 +394,7 @@ stateDiagram-v2
 70. **Một điều kiện thắng duy nhất: lõi vỡ** (LOCKED D-C1-10). Không có cách kết khác.
 71. **Loot**: SMP-191 Hạch thủ lĩnh Vành đai ngoài, là vật nhiệm vụ cần cho động cơ giai đoạn 1 (LOCKED D-C1-03), được bảo vệ theo luật 64. Loot thường của Scrapmaw: 6 RES-101 và 2 RES-104 (PROPOSED).
 72. **Không có tổn thất ngoài Oxy khi thua**: ngạt hoặc hết Oxy trong phòng xử theo K2 như mọi nơi.
-72a. **Thua rồi thì lần sau Scrapmaw báo đòn lâu hơn một chút** (PROPOSED, GD-164). Mỗi lần thua cộng 0,05 giây vào thời gian báo của mọi đòn trong trận, kể cả lõi phòng phóng điện, tối đa 0,2 giây sau bốn lần thua. Không đổi sát thương, độ bền, thời gian lộ lõi hay nhịp lượt.
+72a. **Thua rồi thì lần sau Scrapmaw báo đòn lâu hơn một chút** (PROPOSED, GD-164). Mỗi lần thua cộng 0,05 giây vào thời gian báo của mọi đòn trong trận, kể cả lõi phòng phóng điện, tối đa 0,25 giây sau năm lần thua. Không đổi sát thương, độ bền, thời gian lộ lõi hay nhịp lượt.
    - *Tính là thua*: chuyến hỏng vì hết Oxy hoặc ngạt trong lúc trận đang diễn ra, từ pha 1 tới pha 2. Bỏ ra khỏi phòng cho trận reset, tắt game giữa chừng, hay dùng bảng cheat thì không tính.
    - Số lần thua lưu theo bản lưu, đọc một lần lúc trận bắt đầu, không đổi giữa trận. Chơi 2 người thì lấy của bản lưu chủ phòng. Hạ được Scrapmaw thì thôi dùng, vì nó không sống lại.
    - Không hiện gì ra màn, không có dòng nào nhắc.
@@ -396,10 +408,10 @@ Ví dụ: người chơi vào phòng, thấy ba xúc tu căng từ thân Scrapma
 | Đâm càng (mới) | 1 và 2 | Đường thẳng 12 u từ thân ra, rộng 1,6 u, khi người đứng từ 4 u trở ra. Với tới mọi góc phòng | 9 | 1,0 | 0,25 | Vàng | Bay ngang ra khỏi vệt, chừng 1,2 u |
 | Quét càng | 1 | Nón 120 độ, 4 u, khi người đứng trong 4 u | 11 | 1,3 | 0,3 | Đỏ | Bay lùi ra khỏi 4 u |
 | Quật xúc tu (mới) | 1 | Đường thẳng 12 u, rộng 1,6 u, nhắm vào chỗ người vừa né tới | 7 | 1,1 | 0,25 | Vàng | Né tiếp, đừng dừng lại ngắm sau cú né đầu |
-| Lao băng phòng, cú hãm một | 2 | Thẳng 14 u, 14 u/s, rộng 2,8 u theo thân. Dừng trước vách hoặc trụ 1,5 u, càng chống tới nơi | 9 | 1,0 | Tới hết đường, hoặc trước vách hay trụ | Vàng | Bay ngang chừng 1,8 u. Ép sát vách không thoát |
-| Lao băng phòng, cú hãm hai | 2, lõi còn từ nửa trở xuống | Như trên, nhắm lại từ chỗ nó vừa dừng | 9 | 1,0 | Như trên | Vàng | Bay ngang ngay khi nó quay đầu |
-| Đâm vách (mới) | 2 | Thẳng tới vách hoặc trụ, dài nhất 17 u, 14 u/s, rộng 2,8 u. Lùi lấy đà cho đủ 4 u | 9 | 1,1, có gầm | Tới khi húc hoặc trúng người | Vàng | Đứng quay lưng về phía vách trống hoặc trụ, bay ngang khi nó phóng. Nó húc thì lõi lộ 5 giây |
-| Quét đuôi (mới) | 2 | Vòng 3 u quanh thân, khi người đứng trong 3,4 u lúc vỏ khép | 11 | 1,0 | 0,3 | Đỏ | Bay ra trước khi vỏ khép |
+| Lao băng phòng, cú hãm một | 2 | Thẳng 14 u, 14 u/s, rộng 4 u theo thân. Dừng trước vách hoặc trụ 1,5 u, càng chống tới nơi | 9 | 1,25 | Tới hết đường, hoặc trước vách hay trụ | Vàng | Bay ngang chừng 2,4 u. Ép sát vách không thoát |
+| Lao băng phòng, cú hãm hai | 2, lõi còn từ nửa trở xuống | Như trên, nhắm lại từ chỗ nó vừa dừng | 9 | 1,25 | Như trên | Vàng | Bay ngang ngay khi nó quay đầu |
+| Đâm vách (mới) | 2 | Thẳng tới vách hoặc trụ, dài nhất 17 u, 14 u/s, rộng 4 u. Lùi lấy đà cho đủ 4 u | 9 | 1,4, có gầm | Tới khi húc hoặc trúng người | Vàng | Đứng quay lưng về phía vách trống hoặc trụ, bay ngang khi nó phóng. Nó húc thì lõi lộ 5 giây |
+| Quét đuôi (mới) | 2 | Vòng 3,6 u quanh tâm thân, khi người đứng trong 4 u lúc vỏ khép | 11 | 1,0 | 0,3 | Đỏ | Bay ra trước khi vỏ khép |
 | Lõi năng lượng phòng phóng điện | 2 | Vòng 4 u quanh tâm phòng | 8 | 1,3 | 0,3 | Đỏ | Bay ra khỏi vòng. Không ảnh hưởng tới Scrapmaw |
 
 Bỏ đòn gọi 2 Sting Krill (PROPOSED). Bảng cũ đã ghi có thể bỏ. Krill lao cũng báo vệt vàng, chồng lên vệt của đòn đâm thì không đọc được nữa.
@@ -426,9 +438,23 @@ Số nằm ở `config/chuong-1/`: `AttackPattern.csv`, `AttackSet.csv`, và cá
 
 Động tác hình của từng đòn: `briefs/dot57-dong-tac-scrapmaw.md`.
 
-Cỡ (PROPOSED): pha 1 cao 5,1 u, cả vòng quấn rộng khoảng 5,3 u trên màn. Đây là cỡ hình, vùng va chạm và vùng trúng không đổi. Pha 2 dài 6 u, để miệng không nhỏ hẳn đi khi nó rời tổ. Phòng 16 x 12 u, nên prototype phải kiểm nó xoay và lao quanh lõi phòng không kẹt.
+Cỡ (PROPOSED): pha 1 cao 5,1 u, cả vòng quấn rộng khoảng 5,3 u trên màn. Đây là cỡ hình, vùng va chạm và vùng trúng không đổi. Pha 2 rộng khoảng 6,5 u, cao 6,8 u trên màn, miệng bằng pha 1 (GD-167, Lead chê bản cũ bé hơn pha 1).
 
-Camera trong trận (PROPOSED): cỡ khung lùi từ 5,7 ra 6 và lệch về phía Scrapmaw, tối đa 4 u, để thấy trọn thân nó mà người chơi không ra mép màn. Hết trận thì về khung thường. Trên điện thoại cỡ khung trong trận là 4,6 với cách đặt riêng, ở mục 2.10.
+**Vùng va chạm pha 2** (PROPOSED, GD-167) to theo hình nhưng không theo hết. Đứng ngoài vệt báo là an toàn, dù hình càng hay đuôi có phủ qua:
+
+| Số | Trước | Nay |
+|---|---|---|
+| Bán kính thân | 1,4 u | 2 u |
+| Bề rộng vệt lao | 2,8 u | 4 u |
+| Bán kính trúng lõi khi lộ | 1 u | 1,6 u |
+| Quét đuôi, bán kính vòng | 3 u | 3,6 u |
+| Khoảng thôi áp sát người | 3 u | 3,6 u |
+| Chỗ đáp khi rời tổ, tính từ tâm trụ về phía cửa | 2,6 u | 3,2 u |
+| Khoảng hãm, khoảng dội, đà tối thiểu | 1,5, 2,8, 4 u | Giữ nguyên |
+
+Không to hơn 2 u được: lối giữa trụ lõi phòng và vách chỉ còn trống 0,8 u, từ 2,1 u trở lên bắt đầu có cú đâm vướng trụ mà không lộ lõi. Thử trên mã game ở bán kính 2 u: 612 ô, mỗi ô hai lần, ô nào cũng dụ được cú húc, lâu nhất 30 giây. Bay ngẫu nhiên 20 phút trận thì nó không đứng kẹt lần nào, thân không lún vào vách hay trụ. Vệt lao rộng thêm nên phải bay xa thêm 0,6 u để né, bù bằng thời gian báo của ba cú lao.
+
+Camera trong trận (PROPOSED): cỡ khung lùi từ 5,7 ra 6 và lệch về phía Scrapmaw, tối đa 4 u, để thấy trọn thân nó mà người chơi không ra mép màn. Hết trận thì về khung thường. Trên điện thoại cỡ khung là 4,6 ở pha 1 và 5,2 ở pha 2, với cách đặt riêng ở mục 2.10.
 
 Số thử của trận (PROPOSED): mỗi xúc tu 27, lõi 72 chia bốn nấc, reset sau 10 giây không còn ai trong phòng. Tether cấp 1 gây 3 mỗi phát mỗi 0,8 giây, nên một xúc tu đứt sau 9 phát trúng và lõi vỡ sau 24 phát trúng, mỗi nấc 6 phát. HP cũ 600 cần 200 phát trúng, dài hơn nhiều mục tiêu 1,5 đến 2 phút (PROPOSED), nên đã bỏ. Scrapmaw miễn nhiễm Tê liệt để Stasis Gun không bỏ qua được cơ chế lộ lõi.
 
@@ -436,71 +462,71 @@ Sim trận (`sim/scrapmaw.mjs`, 1500 chuỗi mỗi hồ sơ, bản in đủ ở 
 
 | Hồ sơ | Vũ khí | Oxy lúc vào phòng | Thắng lần 1 | Lần 2, trong số còn thử | Lần 3, trong số còn thử | Thắng ở lần thứ, P50 | P90 | Phút trận thắng P50 | P90 | Phút pha 1 P50 | Cú trúng mỗi trận thắng P50 | Cú trúng mỗi trận thua P50 | Oxy còn khi thắng P50 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Mới | Tether | 292 | 2% | 32% | 61% | 3 | 4 | 1,9 | 2,1 | 0,5 | 7 | 15 | 31 |
-| Trung bình | Tether | 292 | 78% | 96% | 100% | 1 | 2 | 1,7 | 1,9 | 0,5 | 5 | 9 | 52 |
-| Giỏi | Tether | 292 | 100% | - | - | 1 | 1 | 1,4 | 1,7 | 0,5 | 2 | - | 113 |
-| Mới | Tether và Rifle cấp 1 | 292 | 53% | 94% | 100% | 1 | 2 | 1,3 | 1,5 | 0,5 | 11 | 19 | 67 |
-| Trung bình | Tether và Rifle cấp 1 | 292 | 100% | 100% | - | 1 | 1 | 1,2 | 1,4 | 0,5 | 5 | 8 | 115 |
-| Giỏi | Tether và Rifle cấp 1 | 292 | 100% | - | - | 1 | 1 | 1,1 | 1,2 | 0,5 | 1 | - | 152 |
-| Mới | Tether | 255 | 0% | 11% | 27% | 4 | 6 | 1,8 | 2,0 | 0,5 | 4 | 10 | 21 |
-| Trung bình | Tether | 255 | 48% | 74% | 86% | 2 | 3 | 1,7 | 1,8 | 0,5 | 4 | 7 | 32 |
-| Giỏi | Tether | 255 | 99% | 100% | - | 1 | 1 | 1,4 | 1,7 | 0,5 | 2 | 4 | 77 |
-| Mới | Tether và Rifle cấp 1 | 255 | 36% | 81% | 93% | 2 | 3 | 1,3 | 1,5 | 0,5 | 9 | 16 | 47 |
-| Trung bình | Tether và Rifle cấp 1 | 255 | 98% | 100% | - | 1 | 1 | 1,2 | 1,4 | 0,5 | 5 | 9 | 79 |
-| Giỏi | Tether và Rifle cấp 1 | 255 | 100% | - | - | 1 | 1 | 1,1 | 1,2 | 0,5 | 1 | - | 115 |
+| Mới | Tether | 292 | 9% | 36% | 59% | 3 | 4 | 1,9 | 2,1 | 0,5 | 6 | 12 | 28 |
+| Trung bình | Tether | 292 | 77% | 89% | 95% | 1 | 2 | 1,8 | 2,0 | 0,5 | 5 | 8 | 47 |
+| Giỏi | Tether | 292 | 100% | 100% | - | 1 | 1 | 1,5 | 1,8 | 0,5 | 2 | 6 | 99 |
+| Mới | Tether và Rifle cấp 1 | 292 | 80% | 95% | 88% | 1 | 2 | 1,4 | 1,6 | 0,5 | 10 | 15 | 67 |
+| Trung bình | Tether và Rifle cấp 1 | 292 | 100% | 100% | - | 1 | 1 | 1,2 | 1,4 | 0,5 | 4 | 11 | 114 |
+| Giỏi | Tether và Rifle cấp 1 | 292 | 100% | - | - | 1 | 1 | 1,1 | 1,3 | 0,5 | 2 | - | 139 |
+| Mới | Tether | 255 | 1% | 10% | 21% | 4 | 7 | 1,9 | 2,1 | 0,5 | 4 | 8 | 18 |
+| Trung bình | Tether | 255 | 43% | 67% | 67% | 2 | 3 | 1,7 | 1,9 | 0,5 | 3 | 6 | 28 |
+| Giỏi | Tether | 255 | 96% | 92% | 100% | 1 | 1 | 1,5 | 1,8 | 0,5 | 2 | 5 | 63 |
+| Mới | Tether và Rifle cấp 1 | 255 | 59% | 87% | 97% | 1 | 2 | 1,3 | 1,5 | 0,5 | 9 | 13 | 43 |
+| Trung bình | Tether và Rifle cấp 1 | 255 | 97% | 95% | 100% | 1 | 1 | 1,2 | 1,4 | 0,5 | 4 | 8 | 77 |
+| Giỏi | Tether và Rifle cấp 1 | 255 | 100% | - | - | 1 | 1 | 1,1 | 1,3 | 0,5 | 2 | - | 102 |
 
 Cùng sim, vào phòng còn 255 Oxy, khi đổi điều kiện, chỉ dùng Tether trừ chỗ ghi khác:
 
 | Điều kiện | Hồ sơ | Thắng lần 1 | Thắng ở lần thứ, P50 | P90 |
 |---|---|---|---|---|
-| Mang 2 Oxy Cell | Mới | 11% | 2 | 3 |
-| Mang 2 Oxy Cell và bình Oxy cấp 1 | Mới | 61% | 1 | 2 |
-| Bình Oxy cấp 1 | Mới | 26% | 2 | 2 |
+| Mang 2 Oxy Cell | Mới | 33% | 2 | 3 |
+| Mang 2 Oxy Cell và bình Oxy cấp 1 | Mới | 91% | 1 | 1 |
+| Bình Oxy cấp 1 | Mới | 58% | 1 | 2 |
 | Mang 2 Oxy Cell | Trung bình | 94% | 1 | 1 |
-| Dash bằng một nửa | Trung bình | 43% | 2 | 2 |
-| Hai cáp chập vẫn bật | Trung bình | 28% | 2 | 4 |
-| Đứng ôm sát Scrapmaw cả trận | Trung bình | 45% | 2 | 3 |
-| Đứng ôm sát Scrapmaw cả trận | Giỏi | 98% | 1 | 1 |
-| Phản ứng chậm thêm 0,1 giây | Trung bình | 18% | 2 | 4 |
-| Phản ứng nhanh hơn 0,1 giây | Trung bình | 71% | 1 | 2 |
-| Đọc hụt nhiều hơn 25% | Trung bình | 31% | 2 | 3 |
-| Đọc hụt ít hơn 25% | Trung bình | 66% | 1 | 2 |
+| Dash bằng một nửa | Trung bình | 54% | 1 | 2 |
+| Hai cáp chập vẫn bật | Trung bình | 25% | 2 | 5 |
+| Đứng ôm sát Scrapmaw cả trận | Trung bình | 44% | 2 | 3 |
+| Đứng ôm sát Scrapmaw cả trận | Giỏi | 97% | 1 | 1 |
+| Phản ứng chậm thêm 0,1 giây | Trung bình | 24% | 2 | 4 |
+| Phản ứng nhanh hơn 0,1 giây | Trung bình | 55% | 1 | 3 |
+| Đọc hụt nhiều hơn 25% | Trung bình | 35% | 2 | 3 |
+| Đọc hụt ít hơn 25% | Trung bình | 55% | 1 | 3 |
 
 **Oxy của trận** gồm ba phần: thở 1 mỗi giây, Dash 4 mỗi cú, và trúng đòn. Hai cáp chập đã tắt (luật 66c). Lúc cáp còn bật, bot chỉ Tether trong game thật, vào phòng 255 Oxy ở tám chỗ đứng, tốn 2,1 đến 3,1 Oxy mỗi giây, thắng 7 trên 8 lượt trong 70 đến 99 giây, riêng cáp lấy 12 đến 48 Oxy mỗi trận vì bot không biết né cáp. Khi cáp đã tắt và xúc tu còn 21, script né bằng chuột phím của Dev 3 vào phòng 292 Oxy, thắng cả ba trận trong 70 đến 83 giây, còn 146 đến 169 Oxy. Đây là mốc trên cho người chơi giỏi: cùng điều kiện, hồ sơ giỏi trong sim mất 93 giây ở P50, 76 giây ở P10. Với xúc tu 27, bot vào phòng 330 Oxy thắng trong 86 giây, còn 156 Oxy, mới đo một trận.
 
-**Có dụ được cú đâm từ mọi chỗ không** (sim GD-164): có. Người chơi giữ một chỗ trong pha 2, chỉ rời ra để né rồi quay lại. Cả 688 ô 0,5 u đều có cú đâm, một nửa số ô trong 9 giây, 90% số ô trong 15 giây, lâu nhất 40 giây. Ba ô ngay miệng cửa D2 không bao giờ dụ được nếu thiếu câu nhắm vào khung cửa ở luật 69d. Trong trận thường của người trung bình, 74% số lần Scrapmaw định đâm là húc vách, 4% húc trụ, 9% trúng người, 7% bỏ vì người nấp sau trụ, 6% ngắm lại vì đầu đường là cửa.
+**Có dụ được cú đâm từ mọi chỗ không** (sim GD-167): có. Người chơi giữ một chỗ trong pha 2, chỉ rời ra để né rồi quay lại. Cả 688 ô 0,5 u đều có cú đâm, một nửa số ô trong 5 giây, 90% số ô trong 17 giây, lâu nhất 41 giây. Ba ô ngay miệng cửa D2 không bao giờ dụ được nếu thiếu câu nhắm vào khung cửa ở luật 69d. Trong trận thường của người trung bình, 79% số lần Scrapmaw định đâm là húc vách, 6% trúng người, 10% bỏ vì người nấp sau trụ, 4% ngắm lại vì đầu đường là cửa. Húc trụ gần như không tự xảy ra, chỉ có khi người chơi cố ý dụ.
 
-**Đứng sát trụ cả trận có dễ hơn không** (sim GD-164): không. Người chơi luôn đứng giữa Scrapmaw và trụ thì 60 tới 70% số lần lộ lõi là do húc trụ, nhưng tỷ lệ thắng lần đầu gần như cách chơi thường:
+**Đứng sát trụ cả trận có dễ hơn không** (sim GD-167): không, còn khó hơn. Người chơi luôn đứng giữa Scrapmaw và trụ thì nửa tới ba phần tư số lần lộ lõi là do húc trụ, nhưng thân to hơn nên chỗ né ở đó chật:
 
 | Hồ sơ | Oxy lúc vào phòng | Thắng lần 1, chơi thường | Thắng lần 1, sát trụ | Lần lộ lõi do đâm trụ, chơi thường | Sát trụ | Cú trúng mỗi trận P50, chơi thường | Sát trụ |
 |---|---|---|---|---|---|---|---|
-| Mới | 292 | 2% | 5% | 3% | 66% | 17 | 17 |
-| Mới | 255 | 0% | 1% | 3% | 66% | 15 | 15 |
-| Trung bình | 292 | 78% | 75% | 6% | 61% | 6 | 7 |
-| Trung bình | 255 | 48% | 48% | 5% | 59% | 6 | 7 |
-| Giỏi | 292 | 100% | 100% | 6% | 71% | 2 | 3 |
-| Giỏi | 255 | 99% | 97% | 6% | 71% | 2 | 3 |
+| Mới | 292 | 9% | 1% | 0% | 51% | 14 | 16 |
+| Mới | 255 | 1% | 0% | 0% | 48% | 12 | 14 |
+| Trung bình | 292 | 77% | 51% | 0% | 66% | 6 | 8 |
+| Trung bình | 255 | 43% | 24% | 0% | 65% | 6 | 7 |
+| Giỏi | 292 | 100% | 96% | 0% | 77% | 2 | 3 |
+| Giỏi | 255 | 96% | 87% | 0% | 76% | 2 | 3 |
 
 Hai thứ giữ cho lối này không trội: đứng đó vẫn phải né từng cú, và lõi phòng phóng điện đúng vùng đó. Nếu chơi thật thấy trội, cách chặn đề xuất là cho lõi phòng phóng điện ngay sau khi lõi Scrapmaw khép ở gần trụ.
 
 Lõi lộ 5 giây, trừ 0,4 giây kịp ngắm, thì Tether cấp 1 bắn được 6 phát là 18 sát thương, đúng một nấc lõi. Rifle cấp 1 cần 2 phát cho một nấc, cấp 2 cần 1 phát. Cấp nào cũng phải qua ít nhất 4 lần lộ lõi mới vỡ. Có Rifle thì trận còn khoảng 1,2 phút, ngắn hơn đích, coi là phần thưởng của trang bị (PROPOSED). Tether vẫn không thừa: chỉ Tether cắt được ba xúc tu, và Tether một mình vẫn thắng.
 
-Trận thua của người trung bình là do hết Oxy sau chừng 7 tới 9 cú trúng, cú nặng nhất 11 Oxy, không có cú nào hạ ngay. Hơn nửa số Oxy mất là do thở và Dash. Oxy lúc vào phòng quyết định nhiều: có ghé nhặt đồ, còn 255, thì người trung bình thắng ngay lần đầu 48% số lượt, bay thẳng tới, còn 292, thì 78%. Người mới chỉ có Tether, không mang bình, thắng ở khoảng lần thứ ba khi còn 292, lần thứ tư khi còn 255. Còn 255 mà mang 2 Oxy Cell thì lần thứ hai. Trận 2 người chưa đo lại với bộ đòn này.
+Trận thua của người trung bình là do hết Oxy sau chừng 6 tới 8 cú trúng, cú nặng nhất 11 Oxy, không có cú nào hạ ngay. Hơn nửa số Oxy mất là do thở và Dash. Oxy lúc vào phòng quyết định nhiều: có ghé nhặt đồ, còn 255, thì người trung bình thắng ngay lần đầu 43% số lượt, bay thẳng tới, còn 292, thì 77%. Người mới chỉ có Tether, không mang bình, thắng ở khoảng lần thứ ba khi còn 292, lần thứ tư khi còn 255. Còn 255 mà mang 2 Oxy Cell thì lần thứ hai. Trận 2 người chưa đo lại với bộ đòn này.
 
-**Vì sao cần luật 72a** (sim GD-164). Không có nó thì người mới vào phòng còn 255 Oxy cần chừng 11 lần, và 45% chưa thắng sau 12 lần:
+**Vì sao cần luật 72a** (sim GD-167). Không có nó thì người mới vào phòng còn 255 Oxy cần chừng 9 lần, và 34% chưa thắng sau 12 lần:
 
 | Hồ sơ | Oxy lúc vào phòng | Cộng thời gian báo | Thắng ở lần thứ, P50 | P90 | Chưa thắng sau 12 lần |
 |---|---|---|---|---|---|
-| Mới | 292 | Không | 4 | 11 | 5,4% |
+| Mới | 292 | Không | 3 | 7 | 1,4% |
 | Mới | 292 | Có | 3 | 4 | 0,0% |
-| Mới | 255 | Không | 11 | hơn 12 | 45,4% |
-| Mới | 255 | Có | 4 | 6 | 0,0% |
+| Mới | 255 | Không | 9 | hơn 12 | 33,8% |
+| Mới | 255 | Có | 4 | 7 | 0,6% |
 | Trung bình | 292 | Không | 1 | 2 | 0,0% |
 | Trung bình | 292 | Có | 1 | 2 | 0,0% |
-| Trung bình | 255 | Không | 2 | 3 | 0,0% |
+| Trung bình | 255 | Không | 2 | 4 | 0,0% |
 | Trung bình | 255 | Có | 2 | 3 | 0,0% |
 
-Đã thử cả lộ lõi lâu hơn và nhịp lượt chậm hơn. Nhịp chậm hơn gần như không giúp, vì ở pha 2 một lượt vốn đã dài hơn nhịp. Lộ lâu hơn có giúp, nhưng phải thêm tới 1,5 giây mới đủ, người chơi dễ nhận ra. Thêm 0,05 giây báo đòn là 3 khung hình ở 60 Hz, trúng đúng chỗ người mới thua là phản ứng không kịp. Sim cả chương (200 lượt mỗi dòng): số lần đánh ở P50 của người mới từ 10 tới 12 xuống 4, P90 từ 32 xuống 7, tỷ lệ xong chương từ 94 tới 96% lên 100%.
+Đã thử cả lộ lõi lâu hơn và nhịp lượt chậm hơn. Nhịp chậm hơn gần như không giúp, vì ở pha 2 một lượt vốn đã dài hơn nhịp. Lộ lâu hơn có giúp, nhưng phải thêm tới 1,5 giây mới đủ, người chơi dễ nhận ra. Thêm 0,05 giây báo đòn là 3 khung hình ở 60 Hz, trúng đúng chỗ người mới thua là phản ứng không kịp. Sim cả chương lúc đặt luật, với thân pha 2 cũ (200 lượt mỗi dòng): số lần đánh ở P50 của người mới từ 10 tới 12 xuống 4, P90 từ 32 xuống 7, tỷ lệ xong chương từ 94 tới 96% lên 100%.
 
 ### 2.13 The Wardens (Sau MVP, REFERENCE)
 
@@ -935,6 +961,7 @@ Dữ kiện Dave the Diver từ `docs/knowledge/indie/06-dave-the-diver-cau-truc
 
 | Ngày | Thay đổi | Lý do | Ai |
 |---|---|---|---|
+| 2026-12-29 | Mục 2.12: vùng va chạm pha 2 to theo hình mới, bán kính thân 1,4 thành 2 u, vệt lao 4 u, lõi 1,6 u, quét đuôi 3,6 u. Báo cú hãm 1,0 thành 1,25 giây, cú đâm 1,1 thành 1,4. Trần luật 72a 0,2 thành 0,25 giây. Mục 2.10: khung điện thoại pha 2 là 5,2. Chạy lại sim | Lead chê pha 2 bé, không đáng sợ bằng pha 1 (GD-167) | gd-combat |
 | 2026-12-29 | Luật 72a: mỗi lần thua Scrapmaw thì lần sau báo đòn lâu hơn 0,05 giây, tối đa 0,2. Chạy lại bảng sim, lần đánh đầu không đổi | Sim chương cho người mới 9 tới 12 lần đánh, 4 tới 7% kẹt chương. GDM đặt đích không quá 5 lần và dưới 1% kẹt (GD-164) | gd-combat |
 | 2026-12-29 | Mục 2.12: húc trụ lõi phòng cũng lộ lõi, cú hãm dừng trước cả trụ, luật 68e xét theo việc húc trụ trước khi tới người. Thêm luật 69g dội ngược và ngửa lên. Lấy đà cú đâm 1,2 thành 1,1 giây để giữ độ khó. Cỡ hình pha 1 từ 3 thành 4,24 u | GDM bổ sung GD-164, Art Lead đo đầu che lõi, cỡ theo hình trong game và khối 3D | gd-combat |
 | 2026-12-29 | Mục 2.12: Scrapmaw chỉ lộ lõi khi lao đầu vào vách. Viết lại luật 68e, 69, thêm 69a, 69c tới 69f. Bỏ cửa sổ B (điện lõi phòng). Cú đầu hãm trước vách 1,5 u, cú cuối đâm vách, lấy đà 1,2 giây, lộ 4,8 thành 5 giây. Chạy lại sim | Lead chơi bản 143, chê boss tự mở lõi (GD-164) | gd-combat |
