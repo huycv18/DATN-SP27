@@ -56,7 +56,7 @@ function theoTienDo(ctx) {
   const sua = khoangCanSua(g);
   if (sua && sua !== 'ENG1') return viec('Sửa Khoang liên lạc và Cảng', ra(`Ra ngoài kiếm đồ sửa ${KHOANG[sua].ten}`));
   // Đủ phòng mà chưa bán đơn nào (bản lưu cũ, hoặc bỏ qua mọi tối): chờ tối, Tikko ghé.
-  if (!m['C1.8']) return { viec: 'Chờ tới pha Tối rồi mở phiên hướng dẫn cho Tikko', ...(g.phase === 'afternoon' ? { cau: 'Ngủ một giấc ngắn chờ cảng mở', dich: 'ngu' } : ra('Ra ngoài được. Tối về giao đơn cho Tikko')) };
+  if (!m['C1.8']) return { viec: 'Chờ tới pha Tối rồi mở phiên hướng dẫn cho Tikko', ...(g.phase === 'afternoon' ? { cau: 'Bỏ qua pha ở Buồng ngủ để chờ tới tối', dich: 'ngu' } : ra('Ra ngoài được. Tối về giao đơn cho Tikko')) };
   return viec(g.rooms.ENG1 ? 'Động cơ giai đoạn 1 đã lắp. Hết chương 1' : lapDongCo(ctx), banToi || g.where === 'trip' ? null : sauCung(ctx));
 }
 

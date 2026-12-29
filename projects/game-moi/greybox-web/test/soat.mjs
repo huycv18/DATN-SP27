@@ -99,7 +99,7 @@ export async function diSan(seed, { soat, chuyen, soDan = 6, ban = 150, cho = 50
   game.choiMoi(ctx, { seed, kho: game.khoBoNho() });
   const nguoi = taoNguoiChoi(bot, game, {});
   const g = ctx.game;
-  g.milestones['C1.8'] = 1; // mở đêm
+  Object.assign(g.milestones, { 'C1.5': 1, 'C1.6': 1, 'C1.8': 1 }); // mở đêm (đơn đầu, Xưởng) và cửa D2 (đơn đầu, Linh)
   g.rooms.KH04 = true; // mở cổng Cinder
   const hut = []; // chỗ người máy không làm được
   const day = () => { ctx.player.oxygen = ctx.player.oxygenMax; };

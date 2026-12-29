@@ -21,7 +21,7 @@ const conSauNac = (n) => BOSS_MAU - (n * BOSS_MAU) / NAC.CrackStages;
 
 // Chỉ map và creature. game giả đặt ctx.game, người là một điểm do test điều khiển.
 async function world({ seed = null, game = true } = {}) {
-  const setup = { init: (ctx) => { if (game) { ctx.game = { where: 'trip' }; ctx.c1 = c1; } else ctx.game = null; } };
+  const setup = { init: (ctx) => { if (game) { ctx.game = { where: 'trip', rooms: { KH04: true }, flags: {} }; ctx.c1 = c1; } else ctx.game = null; } };
   const mods = { params: setup, map, ...(MODULE_ORDER.includes('creature') && { creature }) };
   const { ctx, step } = await createWorld(data, { modules: mods });
   const manual = !mods.creature;

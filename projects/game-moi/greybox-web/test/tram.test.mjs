@@ -340,7 +340,7 @@ test('mục tiêu ở trạm theo giờ trong ngày: tối chưa có việc thì
   la('Vào Cinder, kéo buồng Linh về', 'cuakhi');
   Object.assign(g.milestones, { 'C1.6': 1 }); Object.assign(g.rooms, { KH06: true, KH07: true });
   g.phase = 'afternoon';
-  la('Ngủ một giấc ngắn chờ cảng mở', 'ngu');
+  la('Bỏ qua pha ở Buồng ngủ để chờ tới tối', 'ngu');
   g.phase = 'evening';
   la('Ra cảng, giao đơn đầu cho Tikko', 'KH07');
   g.milestones['C1.8'] = 1;
