@@ -1,6 +1,6 @@
 # Ba hình cho phần mở đầu (GD-166)
 
-Có hình cho cảnh sửa neo xong, tờ Tikko vẽ trong Sổ tay và bong bóng của Tikko lúc chưa ai dịch. Xem trước: `art/C/34-mo-dau/to-canh-neo.png` và `to-bong.png`. Hình chưa nối vào game.
+Có hình cho cảnh sửa neo xong, tờ Tikko vẽ trong Sổ tay và bong bóng của Tikko lúc chưa ai dịch. Xem trước: `art/C/34-mo-dau/to-canh-neo.png` và `to-bong.png`. GDM duyệt 2026-12-29, Dev nối được.
 
 | Hình | File trong `greybox-web/anh/` | Cỡ | Nơi dùng |
 |---|---|---|---|
@@ -17,10 +17,11 @@ Dài 8,8 giây. `neo-canh.json` ghi sẵn thứ tự lớp, tọa độ và mố
 | 0 tới 2,2 | Bãi vỡ lướt qua cửa sổ, trạm đang xoay |
 | 1,8 tới 2,2 | Móng neo phóng ra, cắm vào xác tàu. Màn rung, đèn phòng nháy |
 | 2,2 tới 3,9 | Dây căng, bãi vỡ chậm lại, giật nhẹ rồi đứng yên |
-| 3,9 tới 5,0 | Trời tối |
+| 3,9 tới 5,0 | Trời tối. Từ 4,5 giây có một đốm sáng nhỏ ngoài xa bay ngang sang phải |
 | 5,2 tới 5,6 | Đèn dock chớp hai lần rồi sáng. Trên vách có ba đèn báo, một sáng, hai tắt |
-| 5,9 tới 7,5 | Tàu Tikko trờ tới, mũi tàu chạm vòng neo |
-| 7,7 | Bong bóng bật ra |
+| 5,8 tới 6,15 | Đốm sáng khựng lại rồi đổi hướng về phía đèn dock |
+| 6,15 tới 7,75 | Đốm sáng lớn dần thành tàu Tikko, mũi tàu chạm vòng neo |
+| 7,9 | Bong bóng bật ra |
 
 - Ba lớp nền lấy lại từ `anh/splash/`: `ngu-dong-xa`, `nhin-tren-gan`, `ngu-dong-giua`. Bản điện thoại phải nạp được ba file này.
 - Quầng đèn và lớp tối vẽ bằng mã, số nằm trong bảng.
@@ -30,7 +31,7 @@ Dài 8,8 giây. `neo-canh.json` ghi sẵn thứ tự lớp, tọa độ và mố
 
 ## Tờ Tikko vẽ
 
-Nhìn lần đầu giống lò xo quấn quanh cái đèn, trên đầu có bánh răng. Nghe Linh nói xong thì nhận ra Scrapmaw cuộn quanh lõi, vòng gai là miệng. Có cánh cửa, chữ Oru và Tikko tự vẽ mình: bốn tay, đội hộp. Không ghi chú thích giải nghĩa cạnh hình.
+Nhìn lần đầu giống lò xo quấn quanh cái đèn, trên đầu có bánh răng. Nghe Linh nói xong thì nhận ra Scrapmaw cuộn quanh lõi, vòng gai là miệng. Ba nét tím nối ra ba ô vuông là ba chỗ nó bám, thoại của Ingrid nhắc tới. Có cánh cửa, chữ Oru và Tikko tự vẽ mình: bốn tay, đội hộp. Không ghi chú thích giải nghĩa cạnh hình.
 
 ## Bong bóng
 

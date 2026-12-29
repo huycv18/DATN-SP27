@@ -17,13 +17,14 @@ BANG = dict(
         dict(ten="mong", o="mong", xoay=-17, chuoi=[-142, 8], x=[[0, 980], [1.8, 980], [2.2, 1612, "nhanh"], [3.3, 1372, "cham"], [3.6, 1400, "mem"], [3.9, 1392, "mem"]], y=[[0, 760], [1.8, 760], [2.2, 476, "nhanh"], [3.3, 490, "cham"]], ghiChu="chuoi: chỗ dây nối vào, tính từ tâm hình lúc chưa xoay. Từ 2,2 giây móng dính vào xác tàu, cùng độ dời với lớp xa"),
         dict(ten="dock", o="dock", x=[[0, 462]], y=[[0, 446]], ghiChu="gắn với trạm nên đứng yên"),
         dict(ten="toiNgoai", mau="#0A0820", a=[[0, 0], [3.9, 0], [5.0, .5, "mem"]], vung="cuaSo"),
-        dict(ten="tau", o="tau", x=[[0, 2000], [5.9, 2000], [7.5, 848, "cham"]], y=[[0, 452], [5.9, 452], [7.5, 484, "mem"]], nhun=[3, 2.4], ghiChu="nhun: biên độ px, chu kỳ giây"),
+        dict(ten="dom", mau="#FFE2A8", r=[7, 60], x=[[0, 960], [4.5, 960], [5.8, 1530, "deu"], [6.15, 1560, "cham"], [7.75, 848, "mem"]], y=[[0, 330], [4.5, 330], [5.8, 312, "deu"], [6.15, 312], [7.75, 484, "mem"]], a=[[0, 0], [4.5, 0], [4.8, .75, "deu"], [5.8, .75], [6.05, 1, "mem"], [6.6, .9, "deu"], [7.1, 0, "deu"]], ghiChu="đốm sáng ngoài xa bay ngang sang phải, khựng lại khi thấy đèn dock, rồi quay đầu. Quầng cộng màu, đi trùng đường với tàu"),
+        dict(ten="tau", o="tau", x=[[0, 1560], [6.15, 1560], [7.75, 848, "mem"]], y=[[0, 312], [6.15, 312], [7.75, 484, "mem"]], phong=[[0, 0], [6.15, 0], [6.16, .04, "deu"], [7.75, 1, "mem"]], nhun=[3, 2.4], ghiChu="lớn dần từ đốm sáng. phong: cỡ, gốc ở tâm hình. nhun: biên độ px, chu kỳ giây"),
         dict(ten="den", quang=[608, 333], mau="#FFB45A", r=[30, 420], a=[[0, 0], [5.2, 0], [5.24, .9, "deu"], [5.3, .15, "deu"], [5.42, 1, "deu"], [5.5, .5, "deu"], [5.62, 1, "deu"]], ghiChu="quầng sáng cộng màu ở đèn dock. r: lõi trắng ấm và vầng ngoài"),
         dict(ten="phong", hinh="splash/ngu-dong-giua.webp", x=[[0, 0]]),
         dict(ten="denBao", o=["denTat", "denBat"], x=[936, 1000, 1064], y=666, bat=[1, 0, 0], tuGiay=5.42, ghiChu="ba đèn báo trên vách, mỗi đèn một dock: đèn đầu bật cùng đèn dock, hai đèn sau còn tối"),
         dict(ten="toiTrong", mau="#120C2C", a=[[0, 0], [2.22, 0], [2.26, .5, "deu"], [2.34, .1, "deu"], [2.46, .4, "deu"], [2.6, 0, "deu"], [3.9, 0], [5.1, .4, "mem"]], vung="phong", ghiChu="nháy một nhịp lúc neo cắm, rồi tối khi đêm xuống"),
         dict(ten="hatVao", quang=[620, 560], mau="#FF9A3C", r=[0, 760], a="den*0.45", ghiChu="ánh đèn dock hắt vào phòng qua cửa sổ, cộng màu, lên trên mọi thứ"),
-        dict(ten="bong", hinh="ui/bong-tikko.webp", oBong="ghe", x=[[0, 790]], y=[[0, 412]], phong=[[0, 0], [7.7, 0], [7.92, 1.68, "nhanh"], [8.06, 1.5, "mem"]], ghiChu="x, y là chót đuôi, cũng là gốc phóng"),
+        dict(ten="bong", hinh="ui/bong-tikko.webp", oBong="ghe", x=[[0, 790]], y=[[0, 412]], phong=[[0, 0], [7.9, 0], [8.12, 1.68, "nhanh"], [8.26, 1.5, "mem"]], ghiChu="x, y là chót đuôi, cũng là gốc phóng"),
     ],
     mayQuay=dict(phong=[[0, 1.3], [3.9, 1.3], [5.6, 1.12, "mem"], [7.9, 1.34, "mem"]], nhinX=[[0, 1000], [5.6, 1000], [7.9, 830, "mem"]], nhinY=[[0, 448]], rung=dict(luc=2.2, bien=16, tat=.75, nhip=.055), ghiChu="phong 1 là bề ngang 1920 của tờ vừa khít bề ngang màn. Màn dẹt hơn 16:9 thì bề ngang giữ nguyên, bề đứng cắt đều hai phía quanh nhinY"),
     giamChuyenDong="vẽ thẳng khung cuối, không chạy phim", boQua="bấm là nhảy tới khung cuối, bấm lần nữa mới đóng")
@@ -57,7 +58,7 @@ def gt(m, t):
         return a[1]
     return v
 def quang(co, x, y, r0, r1, mau, a):
-    X, Y = np.meshgrid(np.arange(0, co[0], 4), np.arange(0, co[1], 4)); d = np.hypot(X - x, Y - y); v = np.clip(1 - d / r1, 0, 1) ** 2.4 * .75 + (np.clip(1 - d / r0, 0, 1) ** .7 if r0 else 0); c = np.array([int(mau[i:i + 2], 16) for i in (1, 3, 5)]) / 255; w = np.clip(1 - d / r0, 0, 1)[..., None] * .6 if r0 else 0; return Image.fromarray(np.clip(v[..., None] * (c + (1 - c) * w) * 255 * a, 0, 255).astype("uint8")).resize(co, Image.BILINEAR)
+    X, Y = np.meshgrid(np.arange(0, co[0], 4) + 2, np.arange(0, co[1], 4) + 2); d = np.hypot(X - x, Y - y); v = np.clip(1 - d / r1, 0, 1) ** 2.4 * .75 + (np.clip(1 - d / r0, 0, 1) ** .7 if r0 else 0); c = np.array([int(mau[i:i + 2], 16) for i in (1, 3, 5)]) / 255; w = np.clip(1 - d / r0, 0, 1)[..., None] * .6 if r0 else 0; return Image.fromarray(np.clip(v[..., None] * (c + (1 - c) * w) * 255 * a, 0, 255).astype("uint8")).resize(co, Image.BILINEAR)
 def khung(t, B, H, ra=(960, 540)):
     W, Hh = B["khung"]; o = Image.new("RGB", (W, Hh), "#15102A"); L = {l["ten"]: l for l in B["lop"]}; a_den = gt(L["den"]["a"], t); N = B["tam"]["net"]; to = H["neo"]
     def mon(k): x, y, w, h = B["tam"]["o"][k]; i = to.crop((x, y, x + w, y + h)); return i.convert("RGBa").resize((round(w / N), round(h / N)), Image.LANCZOS).convert("RGBA")
@@ -75,8 +76,11 @@ def khung(t, B, H, ra=(960, 540)):
         elif n == "denBao":
             for x, b in zip(l["x"], l["bat"]): i = mon(l["o"][int(b and t >= l["tuGiay"])]); o.paste(i, (round(x - i.width / 2), round(l["y"] - i.height / 2)), i)
         elif "o" in l:
-            i = mon(l["o"]); i = i.rotate(-l["xoay"], Image.BICUBIC, expand=True) if "xoay" in l else i; x, y = gt(l["x"], t), gt(l["y"], t); y += l["nhun"][0] * np.sin(2 * np.pi * t / l["nhun"][1]) if "nhun" in l else 0
+            f = gt(l.get("phong", 1), t)
+            if f < .02: continue
+            i = mon(l["o"]); i = i if f == 1 else i.resize((max(1, round(i.width * f)), max(1, round(i.height * f))), Image.LANCZOS); i = i.rotate(-l["xoay"], Image.BICUBIC, expand=True) if "xoay" in l else i; x, y = gt(l["x"], t), gt(l["y"], t); y += l["nhun"][0] * np.sin(2 * np.pi * t / l["nhun"][1]) if "nhun" in l else 0
             if x - i.width / 2 < W and y - i.height / 2 < 700: o.paste(i, (round(x - i.width / 2), round(y - i.height / 2)), i)
+        elif n == "dom": a = gt(l["a"], t); o = ImageChops.screen(o, quang(o.size, gt(l["x"], t), gt(l["y"], t), *l["r"], l["mau"], a)) if a > .01 else o
         elif "quang" in l: a = a_den * .45 if isinstance(l["a"], str) else a_den; o = ImageChops.screen(o, quang(o.size, *l["quang"], *l["r"], l["mau"], a)) if a > .01 else o
         elif "mau" in l:
             a = gt(l["a"], t)
@@ -92,6 +96,6 @@ def phim(ra):
     H = dict(xa=xa, xaL=ImageOps.mirror(xa), vun=mo("splash/nhin-tren-gan.webp").convert("RGBA"), phong=ph, matPhong=ph.getchannel("A"), neo=mo("ui/tranh/neo-canh.webp").convert("RGBA"), bong=b.crop((0, k, 480, k + 264)))
     ds = [khung(i / 15, B, H) for i in range(int(B["dai"] * 15) + 1)]; ds[0].save(ra / "neo.webp", save_all=True, append_images=ds[1:] + [ds[-1]] * 20, duration=67, loop=0, quality=72, method=3)
     s = Image.new("RGB", (4 * 484, 2 * 306), "#14152c"); d = ImageDraw.Draw(s); F = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", 18)
-    for n, t in enumerate((.6, 1.95, 2.27, 3.5, 5.0, 5.7, 6.7, 8.8)): x, y = (n % 4) * 484, (n // 4) * 306; s.paste(ds[min(round(t * 15), len(ds) - 1)].resize((480, 270), Image.LANCZOS), (x, y + 30)); d.text((x + 6, y + 4), f"{t:.1f} giây".replace(".", ","), "#FFFFFF", F)
-    s.save(ra / "neo-to.png"); khung(B["dai"], B, H, (1920, 1080)).save(ra / "neo-cuoi.png"); khung(2.27, B, H, (1920, 1080)).save(ra / "neo-cam.png"); khung(B["dai"], B, H, (962, 325)).save(ra / "neo-dt.png"); print(len(ds), "khung", (ra / "neo.webp").stat().st_size // 1024, "KB")
+    for n, t in enumerate((1.0, 2.27, 3.5, 5.0, 5.7, 6.2, 7.0, 8.8)): x, y = (n % 4) * 484, (n // 4) * 306; s.paste(ds[min(round(t * 15), len(ds) - 1)].resize((480, 270), Image.LANCZOS), (x, y + 30)); d.text((x + 6, y + 4), f"{t:.1f} giây".replace(".", ","), "#FFFFFF", F)
+    s.save(ra / "neo-to.png"); khung(B["dai"], B, H, (1920, 1080)).save(ra / "neo-cuoi.png"); khung(6.1, B, H, (1920, 1080)).save(ra / "neo-cam.png"); khung(B["dai"], B, H, (962, 325)).save(ra / "neo-dt.png"); print(len(ds), "khung", (ra / "neo.webp").stat().st_size // 1024, "KB")
 if __name__ == "__main__": dict(tam=tam, phim=phim)[sys.argv[1]](sys.argv[2])
