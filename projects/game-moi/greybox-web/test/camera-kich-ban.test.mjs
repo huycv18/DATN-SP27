@@ -121,3 +121,58 @@ test('P3: giây đầu không nhận bỏ qua, sau đó bấm mới thì về nh
   datManCham(false);
   datMayCham(false);
 });
+
+async function toiGanMoc(cham) {
+  datManCham(cham);
+  datMayCham(cham);
+  const w = await createWorld(DATA, { modules: { player: { init(ctx) { ctx.player = { x: 40, z: 36, vx: 0, vz: 0, oxygen: 400, oxygenMax: 480 }; }, step() {} } } });
+  w.ctx.params = { ...w.ctx.params, 'Camera.Size': 5.7, 'OxyWarningProfile.LowThreshold': DATA.OxyWarningProfile[0].LowThreshold };
+  w.ctx.game = { where: 'trip', flags: {} };
+  w.ctx.map = { scene: 'wake', landmarks: [{ id: 'LM-AIRLOCK', x: 0, z: 36 }, { id: 'LM-CINDER', x: 100, z: 56 }], places: [{ id: 'PS-KEELPASS', kind: 'Passage', path: [[172, 88]] }, { id: 'LM-TWINSPIRE', kind: 'Landmark', path: [[80, 24], [80, 48]] }] };
+  for (let i = 0; i < 100; i++) w.step({});
+  return { w, c: w.ctx.camera, p: w.ctx.player };
+}
+
+test('P4: hoãn khi đang bị đuổi, thiếu Oxy hay hình chưa về; yên thì lia, lùi ra, về; mỗi nơi một lần', async () => {
+  for (const cham of [true, false]) {
+    const { w, c, p } = await toiGanMoc(cham);
+    const chay = (giay) => { for (let i = 0; i < giay * 50; i++) w.step({}); };
+    Object.assign(p, { x: 68, z: 36 }); // cách Tháp Đôi 12 u
+    w.ctx.creatures = [{ duoi: true, hp: 1, x: 70, z: 36 }];
+    chay(3);
+    assert.equal(w.ctx.phim.dang(), null, 'đang bị đuổi');
+    w.ctx.creatures = [];
+    p.oxygen = 100;
+    chay(3);
+    assert.equal(w.ctx.phim.dang(), null, 'Oxy cảnh báo');
+    p.oxygen = 400;
+    let san = false;
+    w.ctx.render.sanHinh = () => san;
+    chay(3);
+    assert.equal(w.ctx.phim.dang(), null, 'hình chưa về');
+    assert.ok(w.ctx.render.xin, 'phải xin hình ở điểm đến');
+    san = true;
+    w.step({});
+    assert.equal(w.ctx.phim.dang(), 'P4');
+    let cu = { x: c.x, z: c.z, size: c.size }, nhanh = 0, lia = 0, rong = 0, xaNhat = 0;
+    for (let i = 0; i < 500 && w.ctx.phim.dang(); i++) {
+      w.step({});
+      const P = c.proj();
+      nhanh = Math.max(nhanh, Math.abs(c.size - cu.size) / DT);
+      lia = Math.max(lia, (Math.hypot(P.X(c.x - cu.x, c.z - cu.z), P.Y(c.x - cu.x, c.z - cu.z)) * BASE_SIZE) / c.size / SCREEN_W / DT);
+      rong = Math.max(rong, c.size);
+      xaNhat = Math.max(xaNhat, c.x - 68);
+      cu = { x: c.x, z: c.z, size: c.size };
+    }
+    assert.ok(Math.abs(rong - (cham ? 4.8 : 7)) < 0.01, `lùi ra tới ${rong}`);
+    assert.ok(xaNhat > 3, `lia về phía mốc chỉ ${xaNhat.toFixed(1)} u`);
+    assert.ok(nhanh <= TRAN_CO[cham ? 'cham' : 'may'] + 1e-3, `${nhanh.toFixed(2)} cỡ/s`);
+    assert.ok(lia <= TRAN_LIA * 1.02, `lia ${lia.toFixed(2)} màn/s`);
+    assert.equal(w.ctx.game.flags.daQuay['LM-TWINSPIRE'], 1);
+    chay(70);
+    assert.equal(w.ctx.phim.dang(), null, 'quay lại lần hai');
+    assert.ok(Math.abs(c.size - (cham ? 3.6 : 5.7)) < 0.02, `khung sau cảnh ${c.size}`);
+  }
+  datManCham(false);
+  datMayCham(false);
+});

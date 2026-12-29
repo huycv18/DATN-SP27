@@ -11,7 +11,7 @@ import { timDuong } from '../src/creature/duong.mjs';
 const DT = 0.02;
 const data = { ...docJson('../ban-giao/greybox-web/greybox-map.json'), MapShape: docJson('../ban-giao/greybox-web/map-dang-a.json'), MapNames: docJson('../ban-giao/art/map-dang-a-ten.json') };
 const c1 = await napC1();
-const { ctx, step } = await createWorld(data, { modules: { params: { init: (c) => { c.game = { where: 'trip', rooms: { KH04: true }, flags: {} }; c.c1 = c1; } }, map, creature } });
+const { ctx, step } = await createWorld(data, { modules: { params: { init: (c) => { c.game = { where: 'trip', rooms: { KH04: true }, flags: {} }; c.c1 = c1; c.render.sanHinh = () => false; } }, map, creature } }); // sanHinh false: không chạy cảnh quay P4, nó đứng mô phỏng giữa phép đo
 const LOAI = { 'DL-G01': 0.4, 'DL-G02': 0.5, 'DL-G04': 0.35, 'DL-G05': 0.7 };
 const VAT = {
   'đá': (s) => s.shape === 'circle' && s.r >= 1.5,

@@ -2,7 +2,8 @@
 import { createEvents } from './events.mjs';
 import { createRng } from './rng.mjs';
 import { createCamera, createFollow, truotNgam, truotVeTram, bienCamera, tranhMep, soCham, kepChan, createMuotDash, createCoEm, TRAN_CO } from './camera.mjs';
-import { createCanhPhim } from './canh-phim.mjs';
+import { createCanhPhim, giayToiThieu } from './canh-phim.mjs';
+import { noiMoi } from './noi-moi.mjs';
 import { createGongSuc, dichOMep } from './gong-suc.mjs';
 import { DT } from './loop.mjs';
 import { param } from './params.mjs';
@@ -132,18 +133,44 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
     const sung = ctx.gear?.slots?.[ctx.gear.active];
     return camera.userSize ?? (soCham(ctx, 'SizeFar') !== null && (sung === STASIS || sung === RIFLE) ? soCham(ctx, 'SizeFar') : camera.size);
   };
+  /** Khung lúc trả tay lái: đúng trên người. */
+  const veNguoi = () => {
+    const b = bienCamera(ctx.map);
+    const kep = (v, a = -Infinity, c = Infinity) => Math.max(a, Math.min(c, v));
+    return { x: kep(ctx.player.x, b?.minX, b?.maxX), z: kep(ctx.player.z, b?.minZ, b?.maxZ), size: coThuong() };
+  };
+  // P4 lần đầu thấy một nơi: lia về phía mốc, lùi ra, giữ 2 giây, về. Xin hình ở điểm đến trước ít nhất 1 giây.
+  const CACH_PHIM = 60; // s, hai cảnh cách nhau ít nhất chừng này
+  let choNoi = null; // { id, giay } đang chờ hình
+  let phimLuc = -Infinity;
+  const thuNoiMoi = () => {
+    const n = camera.userSize || giamChuyenDong() || ctx.tick * DT - phimLuc < CACH_PHIM ? null : noiMoi(ctx);
+    ctx.render.xin = null;
+    if (!n) { choNoi = null; return; }
+    if (choNoi?.id !== n.id) choNoi = { id: n.id, giay: 0 };
+    const cham = soCham(ctx, 'BossSize') !== null;
+    const giay = cham ? 1.8 : 1.4;
+    const tu = { x: camera.x, z: camera.z, size: camera.size };
+    const size = Math.max(coThuong(), cham ? 4.8 : 7);
+    // Mốc xa quá thì lia một phần đường, không kéo dài cảnh: khung lùi ra đã thấy phần còn lại.
+    const k = Math.min(1, giay / giayToiThieu(tu, { x: n.x, z: n.z, size }, camera.proj(), cham));
+    const toi = { x: tu.x + (n.x - tu.x) * k, z: tu.z + (n.z - tu.z) * k, size };
+    ctx.render.xin = toi;
+    choNoi.giay += DT;
+    if (choNoi.giay < 1 || ctx.render.sanHinh?.() === false) return;
+    (ctx.game.flags.daQuay ??= {})[n.id] = 1;
+    choNoi = ctx.render.xin = null;
+    phim.mo('P4', { tu, P: camera.proj(), cham, doan: [{ toi, giay, giu: 2 }, { toi: veNguoi(), giay }] });
+  };
   // P3 hạ Scrapmaw: đẩy vào thân đang đổ (lõi rơi ngay đó), giữ 1,5 giây, về lại người chơi.
   const moHaBoss = (boss) => {
     const cham = soCham(ctx, 'BossSize') !== null;
-    const p = ctx.player;
-    const b = bienCamera(ctx.map);
-    const kep = (v, a = -Infinity, c = Infinity) => Math.max(a, Math.min(c, v));
     const size = cham ? 4.6 : 4.8;
     phim.mo('P3', {
       tu: { x: camera.x, z: camera.z, size: truocCo }, P: camera.proj(), cham, khongBoQua: 1, chamLai: { giay: 0.6, con: 0.4 },
       doan: [
         { toi: { x: boss.x, z: boss.z, size }, giay: 1.2, giu: 1.5 },
-        { toi: { x: kep(p.x, b?.minX, b?.maxX), z: kep(p.z, b?.minZ, b?.maxZ), size: coThuong() }, giay: cham ? 1.5 : 1.2 },
+        { toi: veNguoi(), giay: cham ? 1.5 : 1.2 },
       ],
     });
   };
@@ -155,6 +182,7 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
     Object.assign(camera, { x: r.x, z: r.z, size: r.size });
     truocCo = r.size;
     if (!r.xong) return;
+    phimLuc = ctx.tick * DT;
     // Trả lại camera lúc chơi: đứng đúng trên người, hết lệch và hết khung trận.
     follow.snap(ctx.player.x, ctx.player.z, bienCamera(ctx.map));
     lx = lz = dauTruong = lui = 0;
@@ -170,7 +198,7 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
     ctx.tick++;
     if (phim.dang()) {
       // Trùm được đánh lại giữa cảnh (nút thử) hay đã rời chuyến bay thì bỏ cảnh.
-      if ((ctx.game?.where ?? 'trip') === 'trip' && ctx.player && ctx.boss?.state === 'dead') { buocPhim(); return ctx; }
+      if ((ctx.game?.where ?? 'trip') === 'trip' && ctx.player && (phim.dang() !== 'P3' || ctx.boss?.state === 'dead')) { buocPhim(); return ctx; }
       phim.xoa();
     }
     applyCameraParams();
@@ -244,6 +272,7 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
     }
     if (where !== 'trip') gong.xoa();
     truocCo = camera.size;
+    if (where === 'trip' && ctx.player) thuNoiMoi();
     return ctx;
   };
 

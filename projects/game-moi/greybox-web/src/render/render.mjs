@@ -750,7 +750,10 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     const troiCua = (ho, id, x, z) => ({ dx: 0, sx: 1, sy: 1, uon: 0, pha: 0, ...dapDenh.cua(ho, id, x, z, time) });
     const [XIN_X, XIN_Y] = [P.X(cam.x, cam.z), P.Y(cam.x, cam.z)];
     const [RONG_X, RONG_Y] = [SCREEN_W / 2 / cam.scale() + 550, SCREEN_H / 2 / cam.scale() + 550]; // px, xa bằng khoảng nạp trước của tranh nền
-    const sapVao = (b, bot = 0) => b.x1 > XIN_X - RONG_X + bot && b.x0 < XIN_X + RONG_X - bot && b.y1 > XIN_Y - RONG_Y + bot && b.y0 < XIN_Y + RONG_Y - bot;
+    const den = ctx.render.xin; // GD-184: camera sắp lia tới đó thì vật quanh đó cũng là sắp vào
+    const [DEN_X, DEN_Y] = den ? [P.X(den.x, den.z), P.Y(den.x, den.z)] : [XIN_X, XIN_Y];
+    const quanh = (b, x, y, bot) => b.x1 > x - RONG_X + bot && b.x0 < x + RONG_X - bot && b.y1 > y - RONG_Y + bot && b.y0 < y + RONG_Y - bot;
+    const sapVao = (b, bot = 0) => quanh(b, XIN_X, XIN_Y, bot) || quanh(b, DEN_X, DEN_Y, bot);
     const night = nightLevel(ctx);
     // Chỉ vật rắn đi qua đây mới pha màu đêm, cả khối lẫn ảnh.
     const dim = (draw, muc = night) => (muc ? () => { painter.night = muc; painter.vat = night > 0; draw(); painter.night = 0; painter.vat = false; } : draw);
@@ -1418,6 +1421,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
 
   const covers = (v, p) => p.x > v.left && p.x < v.left + v.w && p.y > v.top && p.y < v.top + v.h;
 
+  ctx.render.sanHinh = () => nong.dangCho() === 0; // GD-184: cảnh quay chờ hình ở điểm đến
   return {
     draw(view) {
       const cam = view.camera;

@@ -160,6 +160,7 @@ export function setMode(a, mode, time = 0) {
   if (a.mode !== mode) Object.assign(a, { ket: 0, moc: null, duong: null, doLai: 0 });
   a.mode = mode;
   a.time = time;
+  if (a.view) a.view.duoi = mode === 'engage' || mode === 'alert'; // camera hoãn cảnh quay khi còn con đuổi (GD-184)
 }
 
 function startAttack(a, def) {

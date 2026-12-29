@@ -1,6 +1,6 @@
 // Lớp bối cảnh xuất từ file cảnh PhotoCraft (tools/canh/xuat.mjs, GD-113), phần không xếp cùng vật đứng: tiền cảnh, ánh sáng, lớp sâu.
 // Sàn và L1 đi chung đường với hình phòng cũ. Chỉ là hình.
-import { SCREEN_W, SCREEN_H, PX_U } from '../core/camera.mjs';
+import { SCREEN_W, SCREEN_H, PX_U, BASE_SIZE } from '../core/camera.mjs';
 import { PX_PER_U, basePoint } from './anh.mjs';
 import { profilesOf, soanDecor } from './lop.mjs';
 import { mayCham, mucDen } from '../data/cai-dat.mjs';
@@ -247,6 +247,8 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm, makeCanvas: t
         v.canvas.width = v.canvas.height = 0;
       }
       amTruoc(cam, ds, P);
+      const den = ctx.render?.xin; // GD-184: camera sắp lia tới đó, xin hình trước
+      if (den) amTruoc({ ...cam, x: den.x, z: den.z, scale: () => BASE_SIZE / den.size }, ds, P);
       duoc = calm() ? new Set() : chonDong(ds, [P.X(cam.x, cam.z), P.Y(cam.x, cam.z)], thay);
     },
     /** Một món ở Sàn hay L1. */
