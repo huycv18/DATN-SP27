@@ -35,7 +35,16 @@ async function trang(kho) {
   const g = new Proxy({ clip: () => cat++ }, { get: (o, k) => (k in o ? o[k] : () => ({ data: [], width: 1, addColorStop() {} })), set: () => true });
   const nghe = {};
   const luu = { 'novent.choi': kho.doc() };
-  const phanTu = () => ({ style: {}, dataset: {}, value: '', append() {}, replaceChildren() {}, addEventListener() {}, remove() {}, getContext: () => g });
+  // Mỗi canvas ghi lại ô đã tô (kèm màu) và khung vật cản đã cắt, để so hình thật vẽ ra chứ không chỉ mảng dữ liệu (GD-170).
+  const tam = [];
+  const veRieng = () => {
+    const ghi = { to: new Map(), cat: new Set() };
+    const c = new Proxy(ghi, { get: (o, k) => (k === 'fillRect' ? (i, j, w, h) => { if (w === 1 && h === 1) o.to.set(`${i},${j}`, o.fillStyle); }
+      : k === 'rect' ? (x, y, w, h) => { if (w === h) o.cat.add(`${x / w},${y / h}`); } : k in o ? o[k] : g[k]), set: (o, k, v) => { o[k] = v; return true; } });
+    tam.push(ghi);
+    return c;
+  };
+  const phanTu = () => { let c; return { style: {}, dataset: {}, value: '', append() {}, replaceChildren() {}, addEventListener() {}, remove() {}, getContext: () => (c ??= veRieng()) }; };
   const cua = {
     addEventListener: (ten, fn) => (nghe[ten] ??= []).push(fn),
     localStorage: { getItem: (k) => (k === 'novent.choi' ? kho.doc() : null), setItem: (k, v) => { if (k === 'novent.choi') kho.ghi(v); } },
@@ -46,7 +55,7 @@ async function trang(kho) {
   const t = tools.init(ctx, { document: { createElement: phanTu, querySelector: phanTu, body: phanTu(), defaultView: cua }, toCanvas: (e) => ({ x: e.clientX, y: e.clientY }) });
   const ve = () => overlays.forEach((fn) => fn(g, ctx, { camera: ctx.camera, player: ctx.player, time: 0 }));
   return {
-    ctx, t, step, ve, soCat: () => cat,
+    ctx, t, step, ve, soCat: () => cat, tam,
     phat: (ten, e = {}) => (nghe[ten] ?? []).forEach((fn) => fn({ type: ten, preventDefault() {}, stopImmediatePropagation() {}, ...e })),
     // Đứng ở (x, z) rồi vẽ một khung: mở sương quanh đó.
     mo: (x, z) => { Object.assign(ctx.player, { x, z }); ve(); },
@@ -68,7 +77,7 @@ test('mở một vùng, về, xuất phát lại: ô còn biết, chưa tính l�
   a.xuat();
   a.ve();
   const su = a.t.trang.suong;
-  assert.equal(daMo(su, ...XA), false, 'vật cản ô cũ không được vẽ lại');
+  assert.equal(daMo(su, ...XA), false, 'ô cũ chưa tính là tới gần trong chuyến này');
   assert.equal(daMo({ ...su, da: su.cu }, ...XA), true, 'ô cũ phải còn');
 
   // Chuyến đang dở: mở thêm chỗ khác rồi đóng tab (pagehide), không kịp hết chuyến.
@@ -84,6 +93,29 @@ test('mở một vùng, về, xuất phát lại: ô còn biết, chưa tính l�
   b.xuat();
   b.ve();
   for (const o of [XA, [300, 100]]) assert.equal(daMo({ ...b.t.trang.suong, da: b.t.trang.suong.cu }, ...o), true, String(o));
+});
+
+test('ô mở chuyến trước vẽ ra sáng y ô mới mở, địa hình hiện đủ (GD-170)', async () => {
+  const kho = game.khoBoNho();
+  const a = await trang(kho);
+  game.choiMoi(a.ctx, { seed: 5, kho });
+  a.xuat();
+  for (let x = 30; x <= 210; x += 15) for (const z of [20, 45, 70]) a.mo(x, z);
+  a.bo();
+  a.xuat();
+  a.mo(...XA);
+  const su = a.t.trang.suong;
+  const anh = a.t.trang.anh.getContext('2d');
+  const mau = (k) => anh.to.get(`${k % su.nx},${Math.floor(k / su.nx)}`);
+  const trongAnh = (dk) => [...su.da.keys()].filter((k) => dk(k) && mau(k) !== undefined);
+  const [moi, cu] = [trongAnh((k) => su.da[k]), trongAnh((k) => !su.da[k] && su.cu[k])];
+  assert.ok(moi.length > 100 && cu.length > 1000, `${moi.length} ô mới, ${cu.length} ô cũ`);
+  assert.deepEqual([...new Set([...moi, ...cu].map(mau))], [mau(moi[0])], 'một mức sáng');
+  const vatCu = [...a.t.trang.anhVat.minimap.canvas.getContext('2d').cat].filter((o) => {
+    const [i, j] = o.split(',').map(Number);
+    return su.cu[j * su.nx + i] && !su.da[j * su.nx + i];
+  });
+  assert.ok(vatCu.length > 0, 'vật cản hiện ở ô cũ');
 });
 
 test('thế giới mới thì trống; phần bản đồ hỏng thì bỏ riêng, không mất ván', async () => {

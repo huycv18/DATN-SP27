@@ -45,7 +45,6 @@ export const MAU_CANVAS = {
   muc: '#0A1321',                 // nét đậm của lời nhắc và hiệu ứng (render/nhac.mjs INK)
   nenBanDo: '#0E1030',            // nền World Map, ngoài viền map
   suong: 'rgba(52,60,116,0.86)',  // sương phủ chỗ chưa tới trong lòng map, sáng hơn nền ngoài viền
-  suongCu: 'rgba(112,122,192,0.42)', // chỗ chỉ biết từ chuyến trước: sương mỏng trên tranh (GD-158)
 };
 
 // HUD lúc bay (ban-giao/ui-clean-slate/hud-expedition). Màn trạm, cảng, menu vẫn dùng MAU. CSS: --ui-hud-<tên>.

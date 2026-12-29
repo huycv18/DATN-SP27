@@ -136,18 +136,15 @@ function tamSuong(trang, k, chuyen) {
   const [nen, cum, mep] = ['dau:suong-nen', 'dau:suong-cum', 'dau:suong-mep'].map(anhMan);
   if (!nen || !cum || !mep) return null;
   // Điểm đã mở, px trong khung. Station Ember luôn có một vòng trống.
-  // Phần tử thứ tư: ô gộp đã thấy trong chuyến này (không thì chỉ biết từ chuyến trước, GD-158).
-  const mo = [[...MAY.nha, 1]];
-  const co = new Map();
+  const mo = [[...MAY.nha]];
+  const co = new Set();
   for (let n = 0; n < su.da.length; n++) {
     if (!su.da[n] && !su.cu?.[n]) continue;
     const [i, j] = [Math.floor((n % su.nx) / O_MO), Math.floor(Math.floor(n / su.nx) / O_MO)];
-    const cu = co.get(j * 10000 + i);
-    if (cu) { cu[3] ||= su.da[n]; continue; }
+    if (co.has(j * 10000 + i)) continue;
+    co.add(j * 10000 + i);
     const p = chuyen(su.minX + (i + 0.5) * O_MO, su.minZ + (j + 0.5) * O_MO);
-    const moi = [p.x - k.x, p.y - k.y, 0, su.da[n]];
-    co.set(j * 10000 + i, moi);
-    mo.push(moi);
+    mo.push([p.x - k.x, p.y - k.y, 0]);
   }
   const r = createRng(hashSeed(56, 'suong'));
   const cumMep = [];
@@ -181,24 +178,6 @@ function tamSuong(trang, k, chuyen) {
   for (const q of cumMep) {
     if (q.d > MAY.chua + MAY.mep) continue;
     c.save(); c.translate(q.px, q.py); c.rotate(Math.atan2(q.m[1] - q.py, q.m[0] - q.px)); c.drawImage(mep, -28, -28, 56, 56); c.restore();
-  }
-  // Chỗ chỉ biết từ chuyến trước: sương mỏng, cùng bán kính gỡ sương nên mép không lộ từng ô.
-  if (mo.some((m) => !m[3])) {
-    const mong = trang.canvasMoi(k.w, k.h);
-    const m2 = mong.getContext('2d');
-    const to = (moi) => {
-      m2.beginPath();
-      for (const [x, y, rong, nay] of mo) if (!!nay === moi) { m2.moveTo(x + rong + MAY.chua + 56, y); m2.arc(x, y, rong + MAY.chua + 56, 0, Math.PI * 2); }
-      m2.fill();
-    };
-    m2.fillStyle = MAU_CANVAS.suongCu;
-    to(false);
-    m2.globalCompositeOperation = 'destination-out';
-    m2.fillStyle = MAU_CANVAS.muc;
-    to(true);
-    c.globalCompositeOperation = 'destination-over';
-    c.globalAlpha = 1;
-    c.drawImage(mong, 0, 0);
   }
   trang.tamSuong = { su, lan: su.lan, luc: gio, canvas };
   return canvas;

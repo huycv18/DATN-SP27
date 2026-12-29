@@ -81,8 +81,8 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
   const canvasMoi = (w, h) => Object.assign(doc.createElement('canvas'), { width: w, height: h });
   trang.canvasMoi = canvasMoi;
 
-  // Chép một ô 1 u đã mở sương sang ảnh đang hiện. Ô mở chuyến này sáng, ô chỉ biết từ chuyến trước mờ hơn (GD-158).
-  function moO(k, moi = true) {
+  // Chép một ô 1 u đã mở sương sang ảnh đang hiện. Ô đã mở ở chuyến nào cũng sáng như nhau, địa hình theo map đang bay (GD-170).
+  function moO(k) {
     const su = trang.suong;
     const i = k % su.nx;
     const j = Math.floor(k / su.nx);
@@ -93,12 +93,11 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
     const z = su.minZ + j + 0.5;
     if (su.vien ? trongVien(su.vien, x, z) : !o || (x >= o.Min[0] && x <= o.Max[0] && z >= o.Min[1] && z <= o.Max[1])) {
       g.clearRect(i, j, 1, 1);
-      // Trên tranh của Art thì ô cũ phủ một lớp sương mỏng, map trơn thì sáng nhạt hơn.
-      g.fillStyle = moi ? 'rgba(255,255,255,0.12)' : su.vien ? 'rgba(112,122,192,0.65)' : 'rgba(255,255,255,0.05)';
+      g.fillStyle = 'rgba(255,255,255,0.12)';
       g.fillRect(i, j, 1, 1);
     }
     trang.daMo.getContext('2d').fillRect(i, j, 1, 1);
-    if (moi || trongCinder(ctx.map)) for (const v of Object.values(trang.anhVat)) veO(v, k);
+    for (const v of Object.values(trang.anhVat)) veO(v, k);
   }
 
   // Vật cản trong một ô vừa mở, vẽ thẳng và cắt theo ô.
@@ -132,8 +131,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
   function lamAnhVat(id) {
     const su = trang.suong;
     const v = trang.anhVat[id] = { canvas: canvasMoi(su.nx * DO_PHAN_GIAI, su.nz * DO_PHAN_GIAI), theoO: oCuaVat(vatBanDo(ctx.map, khungBanDo(ctx, id).coNhoNhat), su) };
-    // Vật cản ngoài trời đổi chỗ mỗi chuyến nên chỉ vẽ ở ô đã thấy chuyến này. Cinder dựng tay, giữ hết.
-    su.da.forEach((mo, k) => { if (mo || (trongCinder(ctx.map) && su.cu[k])) veO(v, k); });
+    su.da.forEach((mo, k) => { if (mo || su.cu[k]) veO(v, k); });
   }
 
   // Dựng lại ảnh các ô đã mở. Gọi khi đổi map hay đổi số bản đồ.
@@ -144,7 +142,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
     trang.tamSuong = null;
     for (const { canvas } of Object.values(trang.anhVat ?? {})) canvas.width = canvas.height = 0; // 14 MB mỗi tấm, đợi trình duyệt tự dọn thì còn nằm lại cả phút
     trang.anhVat = {};
-    su.da.forEach((mo, k) => { if (mo || su.cu[k]) moO(k, !!mo); });
+    su.da.forEach((mo, k) => { if (mo || su.cu[k]) moO(k); });
     lamAnhVat('minimap');
     if (trang.banDoMo) lamAnhVat('world_map');
   }
