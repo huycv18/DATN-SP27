@@ -5,13 +5,13 @@ import sys, pathlib, itertools
 D = pathlib.Path(__file__).resolve().parent; sys.dont_write_bytecode = True; sys.path.insert(0, str(D.parent / "34-mo-dau"))
 import numpy as np, bong
 from PIL import Image, ImageDraw, ImageFont
-from scipy.ndimage import gaussian_filter, label, mean, sum as tong
+from scipy.ndimage import gaussian_filter, label, mean, sum as tong, center_of_mass, maximum_filter
 ANH = D.parents[2] / "projects/game-moi/greybox-web/anh"; PH = str(ANH.parent / "phong/montserrat.woff")
 MA = {"CGO-101": "Phế liệu", "CGO-102": "Cáp", "CGO-103": "Quặng", "CGO-104": "Băng", "CGO-109": "Đồ Trái Đất", "CGO-113": "Nước tinh khiết", "CGO-151": "Driftmoth", "CGO-152": "Skitter Ray", "CGO-153": "Sting Krill", "CGO-154": "Arc Eel"}
 def cat():
-    c = np.asarray(Image.open(D / "goc/hang.webp").convert("RGB"), "f4"); nen = np.median(c[:20].reshape(-1, 3), 0); q = gaussian_filter(np.abs(c - nen).sum(2), .8); v, n = label(q < 24); i = np.arange(1, n + 1); bo = np.isin(v, i[(tong(np.ones_like(q), v, i) > 60) & (mean(q, v, i) < 12)]); vat, n2 = label(~bo); j = np.arange(1, n2 + 1); bo |= np.isin(vat, j[tong(np.ones_like(q), vat, j) < 300]); a = np.clip(gaussian_filter((~bo).astype("f4"), 1.1) * 3 - 1.9, 0, 1); im = Image.fromarray(np.dstack([c, a * 255]).astype("uint8")); W, H = im.size; r = {}
+    c = np.asarray(Image.open(D / "goc/hang.webp").convert("RGB"), "f4"); nen = np.median(c[:20].reshape(-1, 3), 0); q = gaussian_filter(np.abs(c - nen).sum(2), .8); v, n = label(q < 24); i = np.arange(1, n + 1); bo = np.isin(v, i[(tong(np.ones_like(q), v, i) > 60) & (mean(q, v, i) < 12)]); vat, n2 = label(~bo); j = np.arange(1, n2 + 1); bo |= np.isin(vat, j[tong(np.ones_like(q), vat, j) < 300]); a = np.clip(gaussian_filter((~bo).astype("f4"), 1.1) * 3 - 1.9, 0, 1); H, W = v.shape; vat, n2 = label(~bo); tam = center_of_mass(~bo, vat, np.arange(1, n2 + 1)); o_ = np.array([-1] + [int(y // (H / 2)) * 5 + int(x // (W / 5)) for y, x in tam]); r = {}      # món nào thuộc ô nào tính theo tâm, vì bánh răng thò qua vạch ô
     for k, m in enumerate(MA):
-        x, y = k % 5 * W // 5, k // 5 * H // 2; t = im.crop((x, y, x + W // 5, y + H // 2)); t = t.crop(t.getchannel("A").point(lambda z: 255 if z > 60 else 0).getbbox()); f = 122 * 4 / max(t.size); t = t.convert("RGBa").resize((round(t.width * f), round(t.height * f)), Image.LANCZOS); o = Image.new("RGBa", (512, 512)); o.paste(t, ((512 - t.width) // 2, (512 - t.height) // 2)); r[m] = o.convert("RGBA")
+        m_ = np.clip(gaussian_filter(maximum_filter((o_[vat] == k).astype("f4"), 5), .6), 0, 1); t = Image.fromarray(np.dstack([c, a * m_ * 255]).astype("uint8")); t = t.crop(t.getchannel("A").point(lambda z: 255 if z > 60 else 0).getbbox()); f = 122 * 4 / max(t.size); t = t.convert("RGBa").resize((round(t.width * f), round(t.height * f)), Image.LANCZOS); o = Image.new("RGBa", (512, 512)); o.paste(t, ((512 - t.width) // 2, (512 - t.height) // 2)); r[m] = o.convert("RGBA")
     return r
 nho = lambda i, c: i.convert("RGBa").resize((c, c), Image.LANCZOS).convert("RGBA")
 def den(i): b = Image.new("RGBA", i.size, "#000000"); b.putalpha(i.getchannel("A")); return b
