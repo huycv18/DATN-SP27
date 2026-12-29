@@ -462,7 +462,7 @@ Có một chỗ phải sửa chữ, không phải sửa quyết định: `ho-so-
 | gd-economy | Cân lại giá để Tally mỗi phiên lệch không quá 10% so với 1.168 tới 1.189. `lapMenu()` trong sim chỉ đọc nguyên liệu đầu tiên của công thức, phải sửa trước khi đo |
 | gd-items | Đổi công thức, tên, mã CGO. Công thức Lõi đẩy, tỉ lệ rơi đồ Trái Đất |
 | gd-ux | Bỏ chữ "Hàng ...", ghim món bán, ghi "còn cần cho động cơ" ở màn chuẩn bị |
-| gd-story | Bốn nghề, lời Fizzo. Soát giúp: Fizzo dùng đồ loài người ngay trong bãi vỡ thì có vướng lệnh cấm không |
+| gd-story | Bốn nghề, lời Fizzo. Đã soát: dùng đồ loài người trong bãi vỡ không vướng lệnh cấm, tên lửa chỉ bay trong bãi, và trước hết chương 3 không ai nghi ngờ Solace |
 | gd-combat | Xem lý do sinh học của Driftmoth và Skitter Ray |
 | Dev | Món có Driftlife đang bỏ qua nguyên liệu thứ hai (`trade/menu.mjs`, hàm `craftable` và `planMenu`). Chọn món lúc tàu quay đầu vào dock. Lớp chỗ hỏng và cảnh chữa |
 | Art | Sau cùng, theo mục 6 |
