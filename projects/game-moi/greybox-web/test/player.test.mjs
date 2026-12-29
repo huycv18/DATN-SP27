@@ -92,6 +92,18 @@ test('GD-172: bấm hướng mới thì ngắt hãm, trôi chậm và bị luồ
   assert.equal(gio.player.mode, 'flying', 'đang trong luồng');
 });
 
+test('GD-172: đang bị luồng hay cú đẩy thì thả tay giảm tốc Deceleration, không hãm 16', () => {
+  const luong = [{ id: 'g', pushMode: 'flow', phase: 'active', shape: 'box', startX: 0, x: 100, z: 100, w: 1000, d: 1000, rotDeg: 0, pushX: 2, pushZ: 0 }];
+  for (const [ten, hazards, day] of [['luồng', luong, false], ['cú đẩy', [], true]]) {
+    const ctx = tao({ hazards });
+    chay(ctx, 50, sang);
+    if (day) { phat(ctx, { pushX: 0, pushZ: 2, pushTime: 2 }); chay(ctx, 1, sang); }
+    const v = ctx.player.vx;
+    chay(ctx, 1);
+    gan(v - ctx.player.vx, SO['PlayerMovement.Deceleration'] * DT, 1e-6, ten);
+  }
+});
+
 test('ca 3: đạt 6 u/s ở 0,333 s, đảo chiều về 0 sau 0,222 s và đi thêm 0,67 u', () => {
   const ctx = tao();
   chay(ctx, 16, sang);

@@ -43,6 +43,9 @@ function reset(ctx) {
   resetTow(ctx);
 }
 
+// Lực ngoài đang đưa đi: luồng, cú đẩy, dòng cuốn ở rìa. Lúc tính bước mới thì đọc của bước trước, lệch một bước không thấy được.
+const coLucNgoai = (ctx, state) => !!(state.flow.x || state.flow.z || state.push.x || state.push.z || ctx.rimFlow?.active);
+
 function stopMotion(state) {
   Object.assign(state, { self: ZERO(), flow: ZERO(), push: ZERO(), dash: ZERO(), rim: ZERO(), pushTicks: 0, dashTicks: 0, tha: false, ham: false, coBay: false });
 }
@@ -205,14 +208,14 @@ function move(ctx, state, p, dt, stunned) {
   if (state.dashTicks) {
     selfAvg = { ...state.dash };
   } else {
-    // GD-172: buông phím bay là tự hãm, giảm tốc riêng. Choáng, luồng, cú đẩy, giật súng giữ Deceleration.
+    // GD-172: buông phím bay là tự hãm, giảm tốc riêng. Choáng, giật súng, đang bị lực ngoài thì giữ Deceleration.
     if (moving || stunned) state.tha = state.ham = false;
     else if (state.coBay) {
       state.tha = true;
       state.ham = Math.hypot(state.self.x, state.self.z) >= TOC_HAM; // trôi chậm lúc buông thì không diễn
     }
     state.coBay = moving;
-    const r = steer(state.self, keys, state.tha ? { ...p, decel: p.brake } : p, dt);
+    const r = steer(state.self, keys, state.tha && !coLucNgoai(ctx, state) ? { ...p, decel: p.brake } : p, dt);
     state.self = r.end;
     if (!state.self.x && !state.self.z) state.tha = state.ham = false;
     selfAvg = r.avg;
@@ -381,8 +384,7 @@ function publish(ctx, state, p, dt, reeling) {
   me.mode = reeling || state.stunTicks || state.hitStunTicks ? 'stunned'
     : state.dashTicks ? 'dashing'
       : state.hold ? 'holding'
-        // Đang bị luồng, cú đẩy hay dòng rìa đưa đi thì không diễn hãm.
-        : state.ham && !state.flow.x && !state.flow.z && !state.push.x && !state.push.z && !ctx.rimFlow?.active ? 'braking' : 'flying';
+        : state.ham && !coLucNgoai(ctx, state) ? 'braking' : 'flying'; // đang bị lực ngoài đưa đi thì không diễn hãm
 }
 
 export function step(ctx, dt) {

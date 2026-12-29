@@ -17,7 +17,8 @@ export function moHinh(ctx) {
   ];
   // Thẻ có mục tiêu chương được chọn sẵn: đơn hướng dẫn trước, sau đó là bán hàng. Khóa thì lấy thẻ mở đầu tiên.
   const chon = ds.find((d) => !d.lyDo)?.ma ?? null;
-  return { phu: `Ngày ${g.day}, ${game.TEN_PHA[g.phase]}. Tally ${g.tally}`, the: ds.map((d) => ({ ...d, chinh: d.ma === chon })) };
+  // Cảng chạy tạm: vẫn mở được màn sửa Cảng từ đây, ban ngày thì ô Cảng mở thẳng.
+  return { sua: !g.rooms.KH07, phu: `Ngày ${g.day}, ${game.TEN_PHA[g.phase]}. Tally ${g.tally}`, the: ds.map((d) => ({ ...d, chinh: d.ma === chon })) };
 }
 
 // Chuẩn bị bán giữ phong = 'buoitoi' để Quay lại ở UI-14 về đúng màn này.
@@ -27,6 +28,7 @@ export const thaoTac = ({ ctx, doi }) => ({
     dem: () => doi({ phong: 'cuakhi' }),
     ngu: () => doi({ phong: 'ngu' }),
   },
+  suaCang: () => doi({ phong: 'khoang:KH07' }),
 });
 
 const TRANH = { ban: 'toi-giao-thuong', dem: 'toi-di-dem', ngu: 'toi-ngu' };
@@ -35,7 +37,10 @@ export function dung(mo, lam = {}) {
   return man({
     ten: 'Tối nay làm gì?',
     phu: mo.phu,
-    phai: nut({ chu: 'Quay lại', phim: 'Esc', lui: true, lam: lam.dong }),
+    phai: [
+      mo.sua && nut({ chu: 'Sửa Cảng', khoa: 'sua-cang', lam: lam.suaCang }),
+      nut({ chu: 'Quay lại', phim: 'Esc', lui: true, lam: lam.dong }),
+    ],
     than: mo.the.map((t) => {
       const e = theLon({ ten: t.ten, chu: t.viec.join('. '), hinh: hinhMan(TRANH[t.ma]), chon: t.chinh, lyDo: t.lyDo, lam: lam.toi?.[t.ma], khoa: t.ma });
       if (t.chinh) e.dataset.focus = '1';

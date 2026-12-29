@@ -7,6 +7,7 @@ import { KHOA_CAI_DAT, napCaiDat, datCaiDat, coGiaoDien, giamChuyenDong } from '
 import { cssCoGiaoDien } from '../src/ui/man/cai-dat.mjs';
 import { createWorld } from '../src/core/world.mjs';
 import * as game from '../src/game/index.mjs';
+import * as buoiToi from '../src/ui/man/buoi-toi.mjs';
 import { stageOf } from '../src/trade/menu.mjs';
 import { mucTieu } from '../src/game/muc-tieu.mjs';
 import { napC1, docCsv } from '../src/data/chuong-1.mjs';
@@ -1059,6 +1060,26 @@ test('GD-166: cảng tạm mở từ Khoang neo, động cơ chờ đủ cảng,
   g.lastTrade = { tam: true };
   g.rooms.KH06 = true;
   assert.equal(game.kiemMuaTikko(ctx), null, 'Shop mở thì mua ở Shop (G86)');
+});
+
+test('GD-166: mới sửa một trong KH06, KH07 và đủ đồ sửa khoang còn lại thì tối đó vẫn bán tạm, vẫn sửa được', async () => {
+  for (const [xong, con] of [['KH06', 'KH07'], ['KH07', 'KH06']]) {
+    for (const daGiao of [false, true]) {
+      const ten = `xong ${xong}, ${daGiao ? 'đã' : 'chưa'} giao đơn đầu`;
+      const { ctx, g } = await moi();
+      Object.assign(g.rooms, { KH04: true, KH05: true, [xong]: true });
+      g.milestones['C1.6'] = 1; // KH06, KH07 chỉ sửa được sau khi cứu Linh
+      if (daGiao) g.milestones['C1.8'] = 1;
+      g.phase = 'evening';
+      for (const i of game.kiemSua(ctx, con).inputs) g.storage.items[i.itemId] = i.qty;
+      assert.equal(game.kiemSua(ctx, con).ok, true, ten);
+      // KH07 đã xong thì ô Cảng vào thẳng màn tối, còn hỏng thì phải qua vaoCangTam.
+      assert.equal(g.rooms.KH07 || game.vaoCangTam(ctx), true, ten);
+      assert.equal(game.kiemMoPhien(ctx).ok, true, ten);
+      assert.equal(stageOf(ctx), daGiao ? 'tam' : 'tutorial', ten);
+      assert.equal(buoiToi.moHinh(ctx).sua, con === 'KH07', ten);
+    }
+  }
 });
 
 test('GD-166: bản lưu cũ đã bán, đã sửa neo mà chưa bán, Linh đã về mà chưa bán đều chơi tiếp được', async () => {

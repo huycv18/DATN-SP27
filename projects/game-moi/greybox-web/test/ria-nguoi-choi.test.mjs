@@ -301,3 +301,18 @@ test('đổi CalmWidth khi đang ở ngoài: thu dải thì bị cuốn vào, n�
   for (let i = 0; i < 1 / DT; i++) step({ moveX: 1 });
   gan(tocPhim(ctx), ctx.params['PlayerMovement.MaxMoveSpeed'], 1e-6);
 });
+
+test('GD-172: trong dòng cuốn mà thả tay thì giảm tốc Deceleration, không hãm 16', async () => {
+  const { ctx, step } = await tao();
+  toi(ctx, giua(ctx.map.rim), ctx.map.rim.base.minZ + 3);
+  let v = 0;
+  // Bay ra cho tới khi dòng cuốn đủ lực, để phần lực ngoài không đổi giữa hai bước đo.
+  const du = () => ctx.rimFlow.active && ctx.rimFlow.speed >= ctx.map.rim.push - 1e-9;
+  for (let i = 0; i < 20 / DT && !du(); i++) step({ moveZ: -1 });
+  assert.ok(du(), 'dòng cuốn chưa đủ lực');
+  v = ctx.player.vz;
+  step({});
+  step({});
+  // Bước đầu còn đọc lực của bước trước, nên đo hai bước. Dòng đã đủ lực nên chỉ phần tự bay đổi.
+  gan(Math.abs(ctx.player.vz - v), 2 * ctx.params['PlayerMovement.Deceleration'] * DT, 1e-6);
+});

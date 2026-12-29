@@ -532,8 +532,8 @@ export function kiemMoPhien(ctx) {
   return { ok: true };
 }
 
-// Cảng hỏng vẫn bán được một dock. Đủ đồ sửa Cảng thì ô Cảng ưu tiên mở màn sửa.
-export const vaoCangTam = (ctx) => !ctx.game.rooms.KH07 && kiemMoPhien(ctx).ok && !kiemSua(ctx, 'KH07').ok;
+// Cảng hỏng vẫn bán được một dock (G1, G79). Buổi tối ô Cảng vào màn chọn, nút sửa Cảng nằm ngay trong đó.
+export const vaoCangTam = (ctx) => !ctx.game.rooms.KH07 && kiemMoPhien(ctx).ok;
 
 // G86: hết phiên tạm, Tikko bán bình Oxy ngay ở màn báo cáo, giá Shop. null là không có mục này (Shop mở thì mua ở Shop).
 export function kiemMuaTikko(ctx) {
