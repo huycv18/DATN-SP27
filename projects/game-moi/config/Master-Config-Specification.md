@@ -425,7 +425,7 @@ Oxy hợp nhất: thời gian và sinh mạng. **PK:** `OxygenProfileID` · **Ng
 | Field | Key | Type | Unit | Req | Default | Allowed | Status | Edit / Scope | Ý nghĩa & nguồn |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | OxygenProfileID | PK | id | — | Yes | — | ID duy nhất, immutable; ^[A-Za-z][A-Za-z0-9_:-]*$ | SCHEMA | Yes / NONE | Định danh ổn định của hàng. Không tái sử dụng ID đã xóa. [D-EXP-03–06; 06 §2; CFG-02] |
-| OxygenCapacity | — | decimal | Oxy | Yes | 330 | >0 | REFERENCE | Yes / NONE | Dung lượng theo level. [D-EXP-03–06; 06 §2; CFG-02] |
+| OxygenCapacity | — | decimal | Oxy | Yes | 360 | >0 | REFERENCE | Yes / NONE | Dung lượng theo level. [D-EXP-03–06; 06 §2; CFG-02] |
 | BaseConsumption | — | decimal | Oxy/s | Yes | 1 | >0 | REFERENCE | Yes / NONE | Hao nền. [D-EXP-03–06; 06 §2; CFG-02] |
 | EnvironmentProfileID | FK | ref:EnvironmentProfile | — | No | null | existing | SCHEMA | Yes / NONE | Hệ số vùng. [D-EXP-03–06; 06 §2; CFG-02] |
 | WarningProfileID | FK | ref:OxyWarningProfile | — | Yes | — | existing | SCHEMA | Yes / NONE | Ngưỡng cảnh báo. [D-EXP-03–06; 06 §2; CFG-02] |
@@ -434,6 +434,17 @@ Oxy hợp nhất: thời gian và sinh mạng. **PK:** `OxygenProfileID` · **Ng
 | SeparateStamina | — | bool | — | Yes | false | false | LOCKED | No / NONE | Không stamina. [D-EXP-03] |
 | CargoConsumptionMultiplier | — | decimal | ratio | Yes | 1 | =1 | LOCKED | No / NONE | Không hao Oxy do tải. [D-EXP-02] |
 | SoloZeroOxyFailure | — | bool | — | Yes | true | true | LOCKED | No / NONE | Solo 0 Oxy thất bại. [D-EXP-06] |
+
+
+#### OxygenDistance
+
+Hao Oxy nhanh dần khi đi xa trạm, nội suy giữa các mốc. **PK:** `OxygenDistanceID` · **Nguồn:** Lead 2026-12-29 GD-179 · **Scope:** SYSTEM_FOUNDATION.
+
+| Field | Key | Type | Unit | Req | Default | Allowed | Status | Edit / Scope | Ý nghĩa & nguồn |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| OxygenDistanceID | PK | id | — | Yes | — | ID duy nhất, immutable; ^[A-Za-z][A-Za-z0-9_:-]*$ | SCHEMA | Yes / NONE | Định danh ổn định của hàng. Không tái sử dụng ID đã xóa. [Lead 2026-12-29 GD-179] |
+| Distance | — | decimal | u | Yes | — | >=0 và tăng dần theo hàng | LOCKED | Yes / NONE | Quãng cách tới trạm của mốc. Gần hơn mốc đầu thì lấy mốc đầu; xa hơn mốc cuối thì giữ mốc cuối. [Lead 2026-12-29 GD-179] |
+| ConsumptionMultiplier | — | decimal | ratio | Yes | 1 | >=1 | LOCKED | Yes / NONE | Hệ số hao Oxy tại mốc. [Lead 2026-12-29 GD-179] |
 
 
 #### PlayerMovement
@@ -1517,6 +1528,7 @@ Profile bậc Suit, không cấm zone mở chỉ vì suit thấp. **PK:** `SuitS
 | CombatOxyDamageMultiplier | — | decimal | ratio | Yes | 1 | >=0 | PROTOTYPE | Yes / NONE | Chống combat. [D-EXP-46/63; CFG-05] |
 | KnockbackResistance | — | decimal | ratio | Yes | 0 | 0..1 | PROTOTYPE | Yes / NONE | Kháng đẩy. [D-EXP-46/63; CFG-05] |
 | CompatibleEnvironmentTags | — | strings | — | Yes | [] | descriptive/recommended | SCHEMA | Yes / NONE | Môi trường phù hợp. [D-EXP-46/63; CFG-05] |
+| DistanceOxyReduction | — | decimal | ratio | Yes | 0 | 0..1 | PROTOTYPE | Yes / NONE | Phần hao thêm do đi xa được bớt. 0 là không bớt. [Lead 2026-12-29 GD-179] |
 
 
 #### UpgradeLevel
@@ -2785,8 +2797,8 @@ Mỗi row dưới đây là một cell fixture, **không phải row hoàn chỉn
 
 | Table | Row ID | Field | Value | Status | Source | Note |
 | --- | --- | --- | --- | --- | --- | --- |
-| OxygenProfile | oxy_lv0 | OxygenCapacity | 330 | REFERENCE | GDD gốc / CFG-02/05 | 330/450 từ GDD gốc; các cấp sau baseline tổng hợp, chưa cân bằng. |
-| OxygenProfile | oxy_lv1 | OxygenCapacity | 450 | REFERENCE | GDD gốc / CFG-02/05 | 330/450 từ GDD gốc; các cấp sau baseline tổng hợp, chưa cân bằng. |
+| OxygenProfile | oxy_lv0 | OxygenCapacity | 360 | LOCKED | Lead 2026-12-29 GD-179 | GDD gốc 330 |
+| OxygenProfile | oxy_lv1 | OxygenCapacity | 480 | LOCKED | Lead 2026-12-29 GD-179 | GDD gốc 450 |
 | OxygenProfile | oxy_lv2 | OxygenCapacity | 600 | PROTOTYPE | CFG-02/05 — baseline đề xuất | 330/450 từ GDD gốc; các cấp sau baseline tổng hợp, chưa cân bằng. |
 | OxygenProfile | oxy_lv3 | OxygenCapacity | 780 | PROTOTYPE | CFG-02/05 — baseline đề xuất | 330/450 từ GDD gốc; các cấp sau baseline tổng hợp, chưa cân bằng. |
 | OxygenProfile | oxy_lv4 | OxygenCapacity | 1000 | PROTOTYPE | CFG-02/05 — baseline đề xuất | 330/450 từ GDD gốc; các cấp sau baseline tổng hợp, chưa cân bằng. |

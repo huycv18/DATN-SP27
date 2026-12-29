@@ -13,6 +13,7 @@ CFG-02,OxyWarningProfile,OxyWarningProfileID,"Cảnh báo theo ngưỡng, không
 CFG-02,OxygenCache,OxygenCacheID,Cache hữu hạn ngoài map,D-EXP-04; CFG-02,CONFIG,BASE,SYSTEM_FOUNDATION,5
 CFG-02,OxygenConsumable,OxygenConsumableID,"Bình mang theo, tham chiếu item",06 §2; CFG-02,CONFIG,BASE,SYSTEM_FOUNDATION,7
 CFG-02,OxygenProfile,OxygenProfileID,Oxy hợp nhất: thời gian và sinh mạng,D-EXP-03–06; 06 §2; CFG-02,CONFIG,BASE,SYSTEM_FOUNDATION,10
+CFG-02,OxygenDistance,OxygenDistanceID,Hệ số hao Oxy theo quãng cách tới trạm,Lead 2026-12-29 GD-179,CONFIG,BASE,SYSTEM_FOUNDATION,3
 CFG-02,PlayerMovement,PlayerMovementID,"Bay isometric assisted inertia, aim độc lập",D-EXP-01/02; 06 §2; CFG-02,CONFIG,BASE,SYSTEM_FOUNDATION,11
 CFG-02,PlayerRescueProfile,PlayerRescueProfileID,Co-op suffocation và share liên tục,D-EXP-06/56–60; CFG-02,CONFIG,BASE,SYSTEM_FOUNDATION,11
 CFG-02,TowProfile,TowProfileID,"Tether vật lý cho mission object, không phải Plasma Tether capture",D-EXP-62; CFG-02,CONFIG,BASE,SYSTEM_FOUNDATION,14
@@ -70,7 +71,7 @@ CFG-05,LootTable,LootTableID,"Bảng loot, group chứa các kiểu roll",CFG-05
 CFG-05,QuestProtection,QuestProtectionID,"Physical quest items recoverable, journal persistent",D-EXP-07/32; CFG-05,CONFIG,BASE,SYSTEM_FOUNDATION,8
 CFG-05,RecipeDefinition,RecipeDefinitionID,Công thức instant Workshop / one-unit Fabricator,D-ST-03/04; D-TRADE-01/02/07; CFG-05,CONFIG,BASE,SYSTEM_FOUNDATION,14
 CFG-05,RecipeOutput,RecipeOutputID,"Typed outputs, không giả item equipment",CFG-05,CONFIG,BASE,SYSTEM_FOUNDATION,9
-CFG-05,SuitStats,SuitStatsID,"Profile bậc Suit, không cấm zone mở chỉ vì suit thấp",D-EXP-46/63; CFG-05,CONFIG,BASE,SYSTEM_FOUNDATION,7
+CFG-05,SuitStats,SuitStatsID,"Profile bậc Suit, không cấm zone mở chỉ vì suit thấp",D-EXP-46/63; CFG-05,CONFIG,BASE,SYSTEM_FOUNDATION,8
 CFG-05,UpgradeLevel,UpgradeLevelID,Chi phí exact level từ recipe; stat absolute per level,D-EXP-44/63/64; CFG-05,CONFIG,BASE,SYSTEM_FOUNDATION,11
 CFG-05,UpgradeTrack,UpgradeTrackID,Linear theo trục shared/personal,D-EXP-42–44/63; CFG-05,CONFIG,BASE,SYSTEM_FOUNDATION,7
 CFG-06,DailyRules,DailyRulesID,Shared transitions; no global real-time timer,R02; D-EXP-56/65; D-ST-06/07,CONFIG,BASE,SYSTEM_FOUNDATION,7

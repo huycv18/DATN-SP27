@@ -111,7 +111,7 @@ CFG-02,OxygenConsumable,MaxCarryPerTrip,,int,unit,True,2,>=0,integer,REFERENCE,T
 CFG-02,OxygenConsumable,TotalRestoreCapRatio,,decimal,ratio,True,0.25,0..1,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,06 §2; CFG-02,Giới hạn tổng hồi bằng bình mang theo trong chuyến.,,0.25,True
 CFG-02,OxygenConsumable,UsableWhenSuffocating,,bool,—,True,false,false,—,LOCKED,False,NONE,NONE,,D-EXP-06,Không dùng khi ngạt.,,false,True
 CFG-02,OxygenProfile,OxygenProfileID,PK,id,—,True,,"ID duy nhất, immutable; ^[A-Za-z][A-Za-z0-9_:-]*$",—,SCHEMA,True,NONE,NONE,,D-EXP-03–06; 06 §2; CFG-02,Định danh ổn định của hàng. Không tái sử dụng ID đã xóa.,,,False
-CFG-02,OxygenProfile,OxygenCapacity,,decimal,Oxy,True,330,>0,decimal finite (schema sets precision),REFERENCE,True,NONE,NONE,,D-EXP-03–06; 06 §2; CFG-02,Dung lượng theo level.,,330.0,True
+CFG-02,OxygenProfile,OxygenCapacity,,decimal,Oxy,True,360,>0,decimal finite (schema sets precision),REFERENCE,True,NONE,NONE,,D-EXP-03–06; 06 §2; CFG-02,Dung lượng theo level.,,360.0,True
 CFG-02,OxygenProfile,BaseConsumption,,decimal,Oxy/s,True,1,>0,decimal finite (schema sets precision),REFERENCE,True,NONE,NONE,,D-EXP-03–06; 06 §2; CFG-02,Hao nền.,,1.0,True
 CFG-02,OxygenProfile,EnvironmentProfileID,FK,ref:EnvironmentProfile,—,False,null,existing,—,SCHEMA,True,NONE,NONE,EnvironmentProfile,D-EXP-03–06; 06 §2; CFG-02,Hệ số vùng.,,null,True
 CFG-02,OxygenProfile,WarningProfileID,FK,ref:OxyWarningProfile,—,True,,existing,—,SCHEMA,True,NONE,NONE,OxyWarningProfile,D-EXP-03–06; 06 §2; CFG-02,Ngưỡng cảnh báo.,,,False
@@ -120,6 +120,9 @@ CFG-02,OxygenProfile,SeparatePlayerHP,,bool,—,True,false,false,—,LOCKED,Fals
 CFG-02,OxygenProfile,SeparateStamina,,bool,—,True,false,false,—,LOCKED,False,NONE,NONE,,D-EXP-03,Không stamina.,,false,True
 CFG-02,OxygenProfile,CargoConsumptionMultiplier,,decimal,ratio,True,1,=1,decimal finite (schema sets precision),LOCKED,False,NONE,NONE,,D-EXP-02,Không hao Oxy do tải.,,1.0,True
 CFG-02,OxygenProfile,SoloZeroOxyFailure,,bool,—,True,true,true,—,LOCKED,False,NONE,NONE,,D-EXP-06,Solo 0 Oxy thất bại.,,true,True
+CFG-02,OxygenDistance,OxygenDistanceID,PK,id,—,True,,"ID duy nhất, immutable; ^[A-Za-z][A-Za-z0-9_:-]*$",—,SCHEMA,True,NONE,NONE,,Lead 2026-12-29 GD-179,Định danh ổn định của hàng. Không tái sử dụng ID đã xóa.,,,False
+CFG-02,OxygenDistance,Distance,,decimal,u,True,,>=0 và tăng dần theo hàng,decimal finite (schema sets precision),LOCKED,True,NONE,NONE,,Lead 2026-12-29 GD-179,Quãng cách tới trạm của mốc. Gần hơn mốc đầu thì lấy mốc đầu; xa hơn mốc cuối thì giữ mốc cuối.,,,False
+CFG-02,OxygenDistance,ConsumptionMultiplier,,decimal,ratio,True,1,>=1,decimal finite (schema sets precision),LOCKED,True,NONE,NONE,,Lead 2026-12-29 GD-179,Hệ số hao Oxy tại mốc.,,1.0,True
 CFG-02,PlayerMovement,PlayerMovementID,PK,id,—,True,,"ID duy nhất, immutable; ^[A-Za-z][A-Za-z0-9_:-]*$",—,SCHEMA,True,NONE,NONE,,D-EXP-01/02; 06 §2; CFG-02,Định danh ổn định của hàng. Không tái sử dụng ID đã xóa.,,,False
 CFG-02,PlayerMovement,MaxMoveSpeed,,decimal,u/s,True,4.8,>0,decimal finite (schema sets precision),PROTOTYPE,True,Chapter,REPLACE (ADD/MULTIPLY only via explicit whitelist),,D-EXP-01/02; 06 §2; CFG-02,Tốc độ bay tối đa.,,4.8,True
 CFG-02,PlayerMovement,Acceleration,,decimal,u/s²,True,18,>0,decimal finite (schema sets precision),REFERENCE,True,Chapter,REPLACE (ADD/MULTIPLY only via explicit whitelist),,D-EXP-01/02; 06 §2; CFG-02,Gia tốc.,,18.0,True
@@ -744,6 +747,7 @@ CFG-05,SuitStats,HazardOxyDamageMultiplier,,decimal,ratio,True,1,>=0,decimal fin
 CFG-05,SuitStats,CombatOxyDamageMultiplier,,decimal,ratio,True,1,>=0,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,D-EXP-46/63; CFG-05,Chống combat.,,1.0,True
 CFG-05,SuitStats,KnockbackResistance,,decimal,ratio,True,0,0..1,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,D-EXP-46/63; CFG-05,Kháng đẩy.,,0.0,True
 CFG-05,SuitStats,CompatibleEnvironmentTags,,strings,—,True,[],descriptive/recommended,—,SCHEMA,True,NONE,NONE,,D-EXP-46/63; CFG-05,Môi trường phù hợp.,,[],True
+CFG-05,SuitStats,DistanceOxyReduction,,decimal,ratio,True,0,0..1,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,Lead 2026-12-29 GD-179,Phần hao thêm do đi xa được bớt. 0 là không bớt.,,0.0,True
 CFG-05,UpgradeLevel,UpgradeLevelID,PK,id,—,True,,"ID duy nhất, immutable; ^[A-Za-z][A-Za-z0-9_:-]*$",—,SCHEMA,True,NONE,NONE,,D-EXP-44/63/64; CFG-05,Định danh ổn định của hàng. Không tái sử dụng ID đã xóa.,,,False
 CFG-05,UpgradeLevel,UpgradeTrackID,FK,ref:UpgradeTrack,—,True,,existing,—,SCHEMA,True,NONE,NONE,UpgradeTrack,D-EXP-44/63/64; CFG-05,Trục.,,,False
 CFG-05,UpgradeLevel,FromLevel,,int,tier,True,,>=0,integer,SCHEMA,True,NONE,NONE,,D-EXP-44/63/64; CFG-05,Cấp hiện tại.,,,False
