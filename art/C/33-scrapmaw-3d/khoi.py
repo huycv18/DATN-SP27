@@ -46,22 +46,25 @@ def cong(m, n):
 dv = lambda v: v / (np.linalg.norm(v, axis=-1, keepdims=True) + 1e-9)
 
 class May:
+    """Đám điểm trên mặt khối. Giữ số gọn và dựng từng khúc để đỉnh RAM dưới 1 GB (GDM, 2026-12-29)."""
     def __init__(s): s.p, s.n, s.c = [], [], []
-    def them(s, p, n, c): s.p.append(p.reshape(-1, 3)); s.n.append(n.reshape(-1, 3)); s.c.append(np.broadcast_to(c, p.shape).reshape(-1, 3))
-    def ong(s, m, mau, to=None, day=.0035, bit=True, ben=False):
+    def them(s, p, n, c): s.p.append(p.reshape(-1, 3).astype("f4")); s.n.append(n.reshape(-1, 3).astype("f2")); s.c.append(np.broadcast_to(c, p.shape).reshape(-1, 3).astype("f2"))
+    def ong(s, m, mau, to=None, day=.006, bit=True, ben=False):
         _, dai = cong(m, 9); q, dai = cong(m, max(8, int(dai * 2.6 / day))); r = np.maximum(q[:, 3], .004); t = dv(np.gradient(q[:, :3], axis=0)); g = np.linspace(-np.pi, np.pi, int(2 * np.pi * r.max() / day) + 8, endpoint=False)
         len_ = np.array([0, 1., 0]) - t * t[:, 1:2]; doc = np.abs(t[:, 1]) > .97; len_[doc] = np.array([0, 0, -1.]) - t[doc] * -t[doc, 2:3]; len_ = dv(len_); ngoai = np.cross(len_, t); xa = q[:, [0, 2]]; dau = np.sign((ngoai[:, [0, 2]] * xa).sum(1)); dau[dau == 0] = 1; dau = dau * 0 + 1 if ben else dau; ngoai = ngoai * dau[:, None]
-        n = len_[:, None] * np.cos(g)[None, :, None] + ngoai[:, None] * np.sin(g)[None, :, None]; p = q[:, None, :3] + n * r[:, None, None]; c = np.broadcast_to(mau, p.shape).copy(); u = np.linspace(0, 1, len(q))
-        if to: to(c, u, g, dai, r, p, n)
-        s.them(p, n, c)
+        u = np.linspace(0, 1, len(q)); s.rTo = r.max(); vong = lambda i: len_[i, None] * np.cos(g)[None, :, None] + ngoai[i, None] * np.sin(g)[None, :, None]
+        for i in range(0, len(q), 256):
+            k = slice(i, i + 256); n = vong(k); p = q[k, None, :3] + n * r[k, None, None]; c = np.broadcast_to(mau, p.shape).copy()
+            if to: to(c, u[k], g, dai, r[k], p, n)
+            s.them(p, n, c)
         if bit:
             for i, h in ((0, -1), (-1, 1))[:1 if bit == "duoi" else 2]:
-                k = np.linspace(0, 1, int(r[i] / day) + 2)[None, :, None]; ph = n[i][:, None]; s.them(q[i, :3] + ph * k * r[i], np.broadcast_to(t[i] * h, (len(g), k.shape[1], 3)), mau * .8)
+                k = np.linspace(0, 1, int(r[i] / day) + 2)[None, :, None]; ph = vong([i])[0][:, None]; s.them(q[i, :3] + ph * k * r[i], np.broadcast_to(t[i] * h, (len(g), k.shape[1], 3)), mau * .8)
         return q, t, dai
-    def dia(s, tam, r0, r1, n, mau, day=.004):
+    def dia(s, tam, r0, r1, n, mau, day=.006):
         n = dv(np.array(n, float)); a = dv(np.cross(n, [0, 1., .01])); b = np.cross(n, a); g = np.linspace(0, 2 * np.pi, int(6.3 * r1 / day), endpoint=False)[:, None, None]; k = np.linspace(r0, r1, int((r1 - r0) / day) + 2)[None, :, None]
         p = np.array(tam) + (a * np.cos(g) + b * np.sin(g)) * k; s.them(p, np.broadcast_to(n, p.shape), mau)
-    def tru(s, r, y0, y1, mau, day=.004, to=None):
+    def tru(s, r, y0, y1, mau, day=.006, to=None):
         g = np.linspace(0, 2 * np.pi, int(6.3 * r / day), endpoint=False)[None, :]; y = np.linspace(y0, y1, int((y1 - y0) / day) + 2)[:, None]; n = np.stack(np.broadcast_arrays(np.cos(g), 0 * y, np.sin(g)), -1); p = n * r; p[..., 1] = y; c = np.broadcast_to(mau, p.shape).copy()
         if to is not None: c[to(np.broadcast_to(g, p.shape[:2]), np.broadcast_to(y, p.shape[:2]))] = KIM
         s.them(p, n, c); s.dia((0, y1, 0), 0, r, (0, 1, 0), KIM)
@@ -85,12 +88,12 @@ def mieng(m, tam, h, r):
     h = dv(h); o1 = dv(np.cross([0, 1., 0], h)); o2 = np.cross(h, o1)
     vong = lambda R, tien, g: tam + h * tien + (o1 * np.cos(g) + o2 * np.sin(g)) * R
     m.ong([(*vong(r * .92, .06, g), .17) for g in np.linspace(0, 2 * np.pi, 25)], HONG, bit=False)
-    H = HONG_SAU; g = np.linspace(0, 2 * np.pi, 1400, endpoint=False)[None, :, None]; k = np.linspace(0, 1, 420)[:, None, None]; R = r * (H["dau"] + .06 + (H["cuoi"] - H["dau"] - .06) * k ** .7); ra = o1 * np.cos(g) + o2 * np.sin(g)
-    c = HONG * .8 * (1 - k ** .35) + HONG_TOI * k ** .35 * (1 - .6 * k); c = c * np.where(np.abs((k * 7 + .15 * np.sin(g * 5)) % 1 - .5) < .08, .6, 1.); m.them(tam + h * (.1 - k * H["sau"] * r) + ra * R, np.broadcast_to(-ra * .8 + h * .6, (420, 1400, 3)), np.broadcast_to(c, (420, 1400, 3)))
+    H = HONG_SAU; g = np.linspace(0, 2 * np.pi, 1000, endpoint=False)[None, :, None]; k = np.linspace(0, 1, 300)[:, None, None]; R = r * (H["dau"] + .06 + (H["cuoi"] - H["dau"] - .06) * k ** .7); ra = o1 * np.cos(g) + o2 * np.sin(g)
+    c = HONG * .8 * (1 - k ** .35) + HONG_TOI * k ** .35 * (1 - .6 * k); c = c * np.where(np.abs((k * 7 + .15 * np.sin(g * 5)) % 1 - .5) < .08, .6, 1.); m.them(tam + h * (.1 - k * H["sau"] * r) + ra * R, np.broadcast_to(-ra * .8 + h * .6, (300, 1000, 3)), np.broadcast_to(c, (300, 1000, 3)))
     m.dia(tam + h * (.12 - H["sau"] * r), 0, r * .2, h, HONG_TOI * .4)
     R, lui, b = H["goLoi"]; m.ong([(*vong(r * R, .1 - lui, g), b) for g in np.linspace(0, 2 * np.pi, 25)], HONG * .7, bit=False)
     for so, R, dai, lui, bk in (H["rangTo"], H["rangNho"]):
-        for g in np.linspace(0, 2 * np.pi, so, endpoint=False) + (.26 if lui else 0): m.ong([(*vong(r * R, .08 - lui, g), bk), (*vong(r * R - dai * .35, .27 - lui, g), bk * .85), (*vong(r * R - dai * .8, .3 - lui, g), bk * .5), (*vong(r * R - dai, .2 - lui, g), .01)], RANG * (.8 if lui else 1), day=.005, bit=False)
+        for g in np.linspace(0, 2 * np.pi, so, endpoint=False) + (.26 if lui else 0): m.ong([(*vong(r * R, .08 - lui, g), bk), (*vong(r * R - dai * .35, .27 - lui, g), bk * .85), (*vong(r * R - dai * .8, .3 - lui, g), bk * .5), (*vong(r * R - dai, .2 - lui, g), .01)], RANG * (.8 if lui else 1), day=.007, bit=False)
 
 def dung(xoay=0., nga=0., xt=1.35):
     m = May(); th = [list(t) for t in THAN]; h = np.array(DAU["huong"], float)
@@ -108,7 +111,7 @@ def dung(xoay=0., nga=0., xt=1.35):
     # ba xúc tu, cắt ngắn trong bảng góc
     for k, g0 in GOC_XT.items():
         g0, n0 = np.array(g0), np.array(NEO[k]); v = n0 - g0; L = np.linalg.norm(v); f = min(1, xt / L); r0 = R_THAN_XT[k]; het = min(xt, L); q = [(-.05, r0 * .9), (.2, r0 * .96), (.45, (r0 + .5) / 2)] + [(s, r) for s, r in R_XT if s < het]; q.append((het, np.interp(het, *zip(*[(min(a, L), b) for a, b in R_XT]))))
-        cu = lambda c, u, g, dai, r, p, n: xep(c, np.meshgrid(g, u)[1] * dai - .05, np.meshgrid(g, u)[0], p, n, NGAN_XT, None, True); m.ong([(*(g0 + v / L * s), r) for s, r in q], DA, cu, day=.005)
+        cu = lambda c, u, g, dai, r, p, n: xep(c, np.meshgrid(g, u)[1] * dai - .05, np.meshgrid(g, u)[0], p, n, NGAN_XT, None, True); m.ong([(*(g0 + v / L * s), r) for s, r in q], DA, cu, day=.007)
         if f == 1 and TAM_THO: m.dia(n0 - v / L * .02, 0, .62, -v / L, VO); m.dia(n0 - v / L * .06, .2, .42, -v / L, np.array([190., 215, 245]))
     return m
 
@@ -122,12 +125,21 @@ def dung2():
         k = np.array(c); m.ong(c[:4], DA); a = dv(k[4, :3] - k[3, :3]); m.ong([(*(k[3, :3] - a * .14), .31), (*(k[3, :3] + a * .14), .3)], VO); g = k[3, :3] + a * .1; tay = dv(k[3, :3] - k[2, :3]); m.ong([(*g, .25), (*(g + tay * .38), .17), tuple(c[4])], RANG)
     return m
 
+def quet(m, chieu, W, H):
+    """Vẽ từng phần vào bộ đệm sâu. Trả độ sâu, chỗ, pháp tuyến, màu, số thứ tự phần của từng điểm ảnh."""
+    Z = np.full(H * W, 99., "f4"); P, N, C = (np.zeros((H * W, 3), "f4") for _ in range(3)); Q = np.full(H * W, -1, "i4"); tam = np.empty(H * W, "i4")
+    for so, (p, n, c) in enumerate(zip(m.p, m.n, m.c)):
+        x, y, z = chieu(p); i, j = np.round(x).astype("i4"), np.round(y).astype("i4"); ok = np.nonzero((i >= 0) & (i < W) & (j >= 0) & (j < H))[0]; o = ok[np.argsort(-z[ok])]; k = j[o] * W + i[o]; tam.fill(-1); tam[k] = o; k = np.nonzero(tam >= 0)[0]; o = tam[k]; g = z[o] < Z[k]; k, o = k[g], o[g]; Z[k], P[k], N[k], C[k], Q[k] = z[o], p[o], n[o], c[o], so
+    for buoc in (1, W):      # lưới thưa hơn điểm ảnh: điểm hở lấy điểm gần camera hơn ở ngay cạnh
+        k = np.nonzero(Z[:-buoc] < Z[buoc:] - .05)[0]; k = k[(k % W < W - 1) | (buoc > 1)]
+        for a in (Z, P, N, C, Q): a[k + buoc] = a[k]
+    return Z, P, N, C, Q
+
 def chup(m, xoay, cui, w=6., h=5., giua=2.1, px=PX, xa=0.):
     """xoay: camera đi quanh trục đứng (0 trước, 90 bên phải màn, 180 sau). cui: 0 ngang, 90 từ trên xuống."""
-    p, n, c = (np.concatenate(v) for v in (m.p, m.n, m.c)); a, b = np.radians(xoay), np.radians(cui); q = lambda v: (v[:, 0] * np.cos(a) + v[:, 2] * np.sin(a), v[:, 1], -v[:, 0] * np.sin(a) + v[:, 2] * np.cos(a))
-    x, y, z = q(p - np.array([0, 0, xa])); nx, ny, nz = q(n); sy, sz = y * np.cos(b) + z * np.sin(b), z * np.cos(b) - y * np.sin(b); my, mz = ny * np.cos(b) + nz * np.sin(b), nz * np.cos(b) - ny * np.sin(b); W, H = int(w * px), int(h * px)
-    i = np.round(W / 2 + x * px).astype(int); j = np.round(H / 2 - (sy - giua * np.cos(b)) * px).astype(int); ok = (i >= 0) & (i < W) & (j >= 0) & (j < H); k = (j * W + i)[ok]; o = np.argsort(-sz[ok], kind="stable"); k = k[o]
-    s = np.clip(-.55 * nx + .62 * my - .56 * mz, -1, 1)[ok][o]; mau = c[ok][o] * np.where(s > .12, 1.05, .72)[:, None]; a_ = np.full((H * W, 3), (157, 179, 154.)); zz = np.full(H * W, 99.); a_[k] = mau; zz[k] = sz[ok][o]; zz = zz.reshape(H, W); a_ = a_.reshape(H, W, 3)
+    a, b = np.radians(xoay), np.radians(cui); W, H = int(w * px), int(h * px); q = lambda v: (v[:, 0] * np.cos(a) + v[:, 2] * np.sin(a), v[:, 1], -v[:, 0] * np.sin(a) + v[:, 2] * np.cos(a))
+    def chieu(p): x, y, z = q(p - np.float32([0, 0, xa])); return W / 2 + x * px, H / 2 - (y * np.cos(b) + z * np.sin(b) - giua * np.cos(b)) * px, z * np.cos(b) - y * np.sin(b)
+    zz, _, n, c, _ = quet(m, chieu, W, H); nx, ny, nz = q(n); s = -.55 * nx + .62 * (ny * np.cos(b) + nz * np.sin(b)) - .56 * (nz * np.cos(b) - ny * np.sin(b)); a_ = np.where((zz < 90)[:, None], c * np.where(s > .12, 1.05, .72)[:, None], (157, 179, 154.)).reshape(H, W, 3); zz = zz.reshape(H, W)
     e = np.zeros((H, W), bool)      # nét ở chỗ đứt độ sâu
     for ax in (0, 1): d = np.abs(np.diff(zz, axis=ax)) > .09; e[(slice(None, -1), slice(None))[::1 if ax == 0 else -1]] |= d
     for _ in range(1): e[1:] |= e[:-1]; e[:, 1:] |= e[:, :-1]
@@ -139,6 +151,6 @@ if __name__ == "__main__":
     for t, (x, c) in GOC.items(): chup(m, x, c).save(ra / f"khoi-{t}.png")
     chup(dung(xoay=25), 0, 45).save(ra / "khoi-game.png"); chup(dung(xoay=25, xt=99), 0, 45, 15, 10, px=90).save(ra / "khoi-canh.png")
     m2 = dung2(); [chup(m2, x, c, 6.4, 6.4, 2.1, xa=.65).save(ra / f"khoi2-{t}.png") for t, (x, c) in GOC.items()]; chup(m2, -25, 45, 6.4, 6.4, 2.1, xa=.65).save(ra / "khoi2-game.png")
-    q, dai = cong(THAN, 25); y = np.concatenate(m.p)[:, 1]
-    json.dump(dict(ghi_chu=__doc__, thanDai=round(float(dai), 2), than=THAN, dau=DAU, tru=TRU, neo=NEO, gocXucTu=GOC_XT, rThanChoMoc=R_THAN_XT, rXucTu=R_XT, nganXucTu=NGAN_XT, ngan=NGAN, nep=NEP, hong=HONG_SAU, voThan=VO_THAN, domThan=DOM_THAN), open(D / "so-do-pha-1.json", "w", encoding="utf8", newline="\n"), ensure_ascii=False, indent=1); print("thân dài", round(float(dai), 2), "cao", round(float(y.max()), 2))
+    q, dai = cong(THAN, 25); y = max(v[:, 1].max() for v in m.p)
+    json.dump(dict(ghi_chu=__doc__, thanDai=round(float(dai), 2), than=THAN, dau=DAU, tru=TRU, neo=NEO, gocXucTu=GOC_XT, rThanChoMoc=R_THAN_XT, rXucTu=R_XT, nganXucTu=NGAN_XT, ngan=NGAN, nep=NEP, hong=HONG_SAU, voThan=VO_THAN, domThan=DOM_THAN), open(D / "so-do-pha-1.json", "w", encoding="utf8", newline="\n"), ensure_ascii=False, indent=1); print("thân dài", round(float(dai), 2), "cao", round(float(y), 2))
     json.dump(dict(ghi_chu=__doc__, thanDai=round(float(cong(THAN2, 9)[1]), 2), than=THAN2, dau=DAU2, cang=CANG2, voThan=VO2, domThan=DOM2, gai=GAI2, gocDut=CUT2), open(D / "so-do-pha-2.json", "w", encoding="utf8", newline="\n"), ensure_ascii=False, indent=1); print("pha 2 thân dài", round(float(cong(THAN2, 9)[1]), 2))
