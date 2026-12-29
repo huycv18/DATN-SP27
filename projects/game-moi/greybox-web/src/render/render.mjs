@@ -11,7 +11,7 @@ import { PX_PER_U, basePoint, fitScale, spriteBox, boxTrims, mirrored } from './
 import { createPainter } from './dan.mjs';
 import { createStreaks } from './bui.mjs';
 import { isCinder, cinderFloor, drawFloor, drawPortals, drawRope, PROP_SHAPES, UNKNOWN_PROP, SOLID_PROP_COLOR } from './cinder.mjs';
-import { hazardKind, stripPoly, drawHazardFloor, drawHazardOutline, createArrows } from './hazard.mjs';
+import { hazardKind, stripPoly, drawHazardFloor, drawHazardOutline, createArrows, conDich } from './hazard.mjs';
 import {
   attacksOf, trangLoi, drawAttackFill, drawAttackOutline, drawCoreRange, creatureHeight, drawCreature, drawCreatureMarks, createTenLoai,
   drawAnchorChains, drawDrop, drawDropLabel, drawNodeWear,
@@ -1613,7 +1613,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       for (const h of hzGan) drawHazardOutline(g, cam, h, time, itNhay());
       const lead = param(ctx, 'HazardMotion.H01.EdgeArrowLeadTime', 1);
       arrows.draw(g, cam, hazards, pl, SCREEN_W, SCREEN_H, lead, dt, ctx.game && !view.trinhChieu ? ctx.creatures : [], () => oHud(ctx.render.canvas),
-        ctx.game && !view.trinhChieu && ctx.gear?.dich ? ctx.creatures.find((v) => v.id === ctx.gear.dich && v.hp > 0) : null);
+        ctx.game && !view.trinhChieu ? conDich(ctx.creatures ?? [], ctx.gear?.dich) : null);
       if (pl && !view.trinhChieu && (hidden.size || l0.list.some((v) => covers(v, chest)))) playerOutline(cam, pl);
       nhac(g, cam, ctx, !!(ctx.boss && findImage(['BS-1'], { state: 'p1' })));
 

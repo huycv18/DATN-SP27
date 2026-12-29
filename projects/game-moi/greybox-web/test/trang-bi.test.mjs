@@ -5,7 +5,7 @@ import * as gear from '../src/gear/index.mjs';
 import * as player from '../src/player/index.mjs';
 import { createCamera, datRong, RONG_CHUAN } from '../src/core/camera.mjs';
 import { datManCham } from '../src/data/cai-dat.mjs';
-import { createArrows } from '../src/render/hazard.mjs';
+import { createArrows, conDich } from '../src/render/hazard.mjs';
 import { thayTrenMan } from '../src/render/nhan.mjs';
 import { dungBang } from '../src/params/index.mjs';
 
@@ -726,9 +726,9 @@ function banThu(creatures, u, { o = 3, map = {}, ngam = true } = {}) {
   const luc = ctx.creatures.map((c) => ({ ...c }));
   chay(ctx, 1, { fire: true, aimActive: ngam, aimX: 100 + u.x * 8, aimZ: 100 + u.z * 8 });
   const trung = [...truoc].filter(([id, hp]) => (ctx.creatures.find((c) => c.id === id)?.hp ?? 0) < hp).map(([id]) => id);
-  const dich = luc.find((c) => c.id === ctx.gear.dich) ?? null;
+  const dich = conDich(luc, ctx.gear.dich);
   const ve = createArrows().draw(gCam, ctx.camera, [], ctx.player, RONG_DT, CAO, 1, DT, luc, () => HUD_DT, dich);
-  return { ctx, trung, dich: ctx.gear.dich, ve };
+  return { ctx, trung, dich: ctx.gear.dich?.id ?? null, ve };
 }
 const LEN = { x: Math.SQRT1_2, z: Math.SQRT1_2 };
 const XUONG = { x: -Math.SQRT1_2, z: -Math.SQRT1_2 };
@@ -755,6 +755,22 @@ test('dấu đích: màn chạm ngắm thẳng lên và xuống, Rifle trúng co
   const { ctx } = banThu([o11('eel', LEN)], LEN);
   chay(ctx, 1, { aimActive: false });
   assert.equal(ctx.gear.dich, null);
+  // Đang chờ nhịp bắn thì dấu vẫn hiện, hết đạn thì không.
+  chay(ctx, 1);
+  const nham = { aimX: 100 + LEN.x * 8, aimZ: 100 + LEN.z * 8 };
+  chay(ctx, 1, nham);
+  assert.ok(ctx.gear.cooldown > 0 && ctx.gear.dich?.id === 'eel');
+  ctx.gear.ammo['TOL-603'] = 0;
+  chay(ctx, 1, nham);
+  assert.equal(ctx.gear.dich, null);
+}));
+
+test('dấu đích: xúc tu Scrapmaw xét chỗ đường ngắm chạm, không xét chân neo', () => dienThoai(() => {
+  // Chân neo ở 10 u phía trên màn (khuất), đầu kia ở ngay cạnh người.
+  const neo = { id: 'neo', speciesId: 'BS-1', part: 'anchor', hp: 100, maxHp: 100, radius: 0.5, state: 'drift', x: 100 + LEN.x * 10, z: 100 + LEN.z * 10, den: { x: 103, z: 100 } };
+  const gan = banThu([{ ...neo }], { x: 1, z: 0 });
+  assert.deepEqual([gan.dich, gan.ve], ['neo', []], 'chỗ ngắm còn thấy');
+  assert.deepEqual(banThu([{ ...neo }], LEN).ve, ['dich:neo'], 'ngắm vào đoạn khuất');
 }));
 
 test('dấu đích: quét mọi hướng và quãng, Rifle không trúng con khuất nào mà thiếu dấu, có dấu thì trúng', () => dienThoai(() => {

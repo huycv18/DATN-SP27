@@ -130,6 +130,14 @@ function firstHit(ctx, range, chiThay = false) {
   return best && !blocked(ctx.map, me.x, me.z, u.x, u.z, bestT) ? best : null;
 }
 
+// Xúc tu dài, chân neo ở sát vách: dấu đích xét chỗ đường ngắm chạm vào nó. Con khác thì xét điểm chân, lấy lúc vẽ.
+function choNgam(ctx, c) {
+  if (!c.den) return null;
+  const [me, u] = [ctx.player, aim(ctx)];
+  const t = chamThan(c, me.x, me.z, u.x, u.z);
+  return { x: me.x + u.x * t, z: me.z + u.z * t };
+}
+
 function damage(ctx, state, id, amount, source) {
   const target = creature(ctx, id);
   if (target?.speciesId === BOSS_SPECIES && target.part === 'body' && !ctx.boss?.exposed) note(ctx, state, ctx.boss?.state === 'p2' ? 'vỏ cứng, chờ lõi lộ ra' : 'vỏ cứng, phá xúc tu trước');
@@ -386,7 +394,7 @@ export function step(ctx, dt) {
   const stats = id && !TOOL_NAMES[id] && weaponStats(ctx, id);
   const coDau = mayManCham() && ctx.input.aimActive;
   const hit = stats ? firstHit(ctx, Number(stats.EffectiveRange), id === RIFLE && !coDau) : null;
-  ctx.gear.dich = coDau ? hit?.id ?? null : null;
+  ctx.gear.dich = coDau && hit && ctx.gear.ammo[id] !== 0 ? { id: hit.id, ...choNgam(ctx, hit) } : null;
   if (!reeling) use(ctx, state, id, dt, hit);
   else state.mine = { nodeId: null, ticks: 0 };
   updateBeam(ctx, state, dt, stunned);

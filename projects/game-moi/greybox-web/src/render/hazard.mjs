@@ -202,7 +202,13 @@ function epMep(p, screenW, screenH, o) {
   return tranhO({ x: kep(p.x, screenW), y: kep(p.y, screenH) }, o, screenW, screenH);
 }
 
-/** Con đang bị ngắm trúng mà điểm chân ở ngoài khung hay dưới HUD thì trả chỗ đặt dấu { x, y } (combat-driftlife.md 2.10).
+/** Con đang bị ngắm trúng (ctx.gear.dich), đặt ở điểm cần xét: chỗ ngắm trên xúc tu, hoặc điểm chân. */
+export function conDich(creatures, dich) {
+  const c = dich && creatures.find((v) => v.id === dich.id && v.hp > 0);
+  return c ? { ...c, ...dich } : null;
+}
+
+/** Con đang bị ngắm trúng mà điểm cần xét ở ngoài khung hay dưới HUD thì trả chỗ đặt dấu { x, y } (combat-driftlife.md 2.10).
  * mui: ô của các mũi tên báo đòn đã đặt, dấu nhường chỗ. canh: chỗ mũi tên của chính con này, dấu đứng cạnh nó. */
 export function dauDich(cam, c, screenW, screenH, hud = [], mui = [], canh = null) {
   const p = cam.toScreen(c.x, c.z);
