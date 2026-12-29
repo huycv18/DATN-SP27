@@ -1,5 +1,5 @@
 // GD-163: chụp mẫu Scrapmaw 3D trong Khoang máy thật, cạnh Việt và cạnh bản 2D, ở 962 x 325 và 1920 x 1080, rồi đo thời gian vẽ.
-//   node projects/game-moi/tools/chup-man/scrapmaw-3d.mjs <thư mục ra> [pc|dt] [do|clip:<đòn>:<2d|3d>]     clip: quay một đòn từng khung 30 hình mỗi giây. do: không chụp, đo thời gian khung khi không có trùm, bản 2D, bản 3D, máy thường và giả chậm 4 lần. Mỗi lượt mở một Edge, tự tắt sau 90 giây. Máy đang nặng thì chạy từng cỡ màn
+//   node projects/game-moi/tools/chup-man/scrapmaw-3d.mjs <thư mục ra> [pc|dt] [do|tam|clip:<đòn>:<2d|3d>]     tam: đầu quay tám hướng. clip: quay một đòn từng khung 30 hình mỗi giây. do: không chụp, đo thời gian khung khi không có trùm, bản 2D, bản 3D, máy thường và giả chậm 4 lần. Mỗi lượt mở một Edge, tự tắt sau 90 giây. Máy đang nặng thì chạy từng cỡ màn
 // Mở trang với ?trum3d=1, bật tắt mẫu bằng ctx.render.trum3D để chụp bản 2D và 3D cùng một chỗ.
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -72,6 +72,12 @@ try {
       console.log(ten, process.argv[4], n, 'khung', await h.js('JSON.stringify(__loi.slice(0,3))'));
       continue;
     }
+    if (process.argv[4] === 'tam') {
+      await h.js(`V.tam=[0.3,0.3];V.bat();V.dat(${CANH['nhin-truoc']});1`); await h.cho(0.6);
+      for (let i = 0; i < 8; i++) { const a = ((225 + i * 45) * Math.PI) / 180; await h.js(`V.dat(${(4.2 * Math.cos(a)).toFixed(2)},${(4.2 * Math.sin(a)).toFixed(2)});1`); await h.cho(1.5); writeFileSync(join(RA, `${ten}-tam-${i}.png`), await e.chup()); }
+      console.log(ten, 'tám hướng', await h.js('JSON.stringify(__loi.slice(0,3))'));
+      continue;
+    }
     const chup = async (f) => writeFileSync(join(RA, `${ten}-${f}.png`), await e.chup());
     for (const f of ['nhin-truoc', 'nhin-trai', 'nhin-phai', 'nhin-sau']) { await h.js(`V.dat(${CANH[f]});1`); await h.cho(0.8); await chup(`2d-${f}`); }
     await h.js(`V.dat(${CANH['nhin-truoc']});1`); await h.cho(0.2); await h.js('V.bat();1'); // thân bắt đầu từ dáng nghỉ await h.cho(0.8);
@@ -80,6 +86,6 @@ try {
       if (f.startsWith('viet')) (cho[ten] ??= {})[f] = (await h.js('(()=>{const c=greybox.ctx,q=c.camera.toScreen(c.player.x,c.player.z,0.5),k=document.querySelector("canvas").getBoundingClientRect().height*devicePixelRatio/1080;return [q.x*k,q.y*k,640*k].map(Math.round)})()'));
     }
   }
-  writeFileSync(join(RA, `cho-${Object.keys(cho).join('-')}.json`), JSON.stringify(cho));
+  if (Object.keys(cho).length) writeFileSync(join(RA, `cho-${Object.keys(cho).join('-')}.json`), JSON.stringify(cho));
 } catch (l) { console.log('LỖI', l.message, await h.js('JSON.stringify(window.__loi)').catch(() => '')); ma = 1; } finally { await t.dong(); }
 process.exit(ma);

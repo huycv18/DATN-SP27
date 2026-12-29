@@ -7,8 +7,8 @@ export const NHOM = ['than', 'duoi', 'dau', 'vo', 'NEO-N', 'NEO-S', 'NEO-E', 'ca
 
 export const SO = {
   than: [[-1.0, 0.3, -0.5, 0.06], [-1.3, 0.34, 0.3, 0.2], [-0.85, 0.42, 1.1, 0.34], [0.2, 0.52, 1.42, 0.46], [1.2, 0.6, 0.8, 0.54], [1.42, 0.66, -0.2, 0.58], [0.82, 0.7, -1.16, 0.58], [-0.2, 0.82, -1.38, 0.6], [-1.12, 1.1, -0.88, 0.66], [-1.42, 1.56, 0.1, 0.72], [-1.0, 2.12, 1.02, 0.78], [0.05, 2.7, 1.3, 0.83], [0.38, 3.08, 0.62, 0.85], [0.14, 3.18, -0.05, 0.86], [0.05, 3.2, -0.62, 0.8]],
-  dau: { tam: [0, 3.24, -0.9], ngua: 0.44, r: 0.9, veCamera: 0.42, lech: 0.72 }, // ngua: radian. veCamera: ngoài đòn mặt lệch về camera nhiều nhất chừng này để còn thấy họng. lech: cổ vươn sang một bên trụ, mặt vẫn nhìn đúng hướng
-  hong: { sau: 1.15, dau: 0.78, cuoi: 0.14, rangTo: [10, 0.86, 0.35, 0.105], rangNho: [8, 0.63, 0.27, 0.072, 0.24] }, // số cái, cách tâm (phần của bán kính), dài u, nửa bề ngang u, lùi vào họng u. Răng nhỏ mọc từ gờ lợi trong họng
+  dau: { tam: [0, 3.24, -0.9], ngua: 0.44, r: 0.9, veCamera: 0.7, lech: 0.72 }, // ngua: radian. veCamera: ngoài đòn mặt lệch về camera nhiều nhất chừng này để còn thấy họng. lech: cổ vươn sang một bên trụ, mặt vẫn nhìn đúng hướng
+  hong: { sau: 1.15, dau: 0.78, cuoi: 0.14, rangTo: [11, 0.93, 0.4, 0.17], rangNho: [8, 0.65, 0.27, 0.095, 0.22] }, // số cái, cách tâm (phần của bán kính), dài u, nửa bề ngang u, lùi vào họng u. Răng nhỏ mọc từ gờ lợi trong họng
   tru: [[1.2, 0], [1.2, 0.35], [0.9, 0.35], [0.9, 0.65], [0.74, 0.65], [0.74, 1.49], [0.87, 1.49], [0.87, 1.62], [0.74, 1.62], [0.74, 2.32], [0.87, 2.32], [0.87, 2.45], [0.01, 2.45]],
   ngan: [0.33, 0.405, 0.48, 0.56, 0.64, 0.715, 0.79, 0.86, 0.925], // chỗ trên thân, 0 là chót đuôi, 1 là miệng
   vo: [[0.53, 35, 0.5, 45], [0.915, -8, 0.48, 58], [0.8, 25, 0.42, 40]], // chỗ trên thân, góc quanh ống (0 là đỉnh, dương ra ngoài trụ), nửa dài u, nửa góc
@@ -57,7 +57,7 @@ const choNghi = (v) => {
 };
 /** [chỗ trên thân, lõm] của từng vòng. */
 export const CHO_THAN = [...Array.from({ length: 29 }, (_, i) => [i / 28, 0]).filter(([v]) => !SO.ngan.some((n) => Math.abs(n - v) < 0.018)), ...SO.ngan.flatMap((v) => [[v - 0.008, 0], [v, 1], [v + 0.008, 0]])].sort((a, b) => a[0] - b[0]);
-const NGHI = CHO_THAN.map(([v]) => { const [x, y, z, r, moc] = choNghi(v); return { v, x, y, z, r, k: mem((moc - 6) / 6) }; }); // k: 0 là khúc dưới, 1 là cổ và đầu
+export const NGHI = CHO_THAN.map(([v]) => { const [x, y, z, r, moc] = choNghi(v); return { v, x, y, z, r, k: mem((moc - 6) / 6) }; }); // k: 0 là khúc dưới, 1 là cổ và đầu
 
 /** Dáng thân: gDuoi, gDau hướng của khúc dưới và của đầu (radian). van vặn quanh trụ, siet siết vào trụ, ha nhô lên, nga [x, z] ngả (u ở độ cao 3 u), tho giây của nhịp thở. */
 export function bienThan({ gDau, gDuoi, van = 0, siet = 0, ha = 0, nga = [0, 0], tho = null }) {

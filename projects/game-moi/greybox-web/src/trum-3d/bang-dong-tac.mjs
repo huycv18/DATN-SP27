@@ -66,7 +66,7 @@ export const QUAT = {
   thap: { tam: 2.7, r: 1.15, vong: 5.4, cao: 0.5 },
   nga: [[0.75, 0], [0.95, 1]], // ngả thêm ra sau lúc ghìm
   len: { tu: 0.2, dai: 0.5, tre: 0.12 }, // dựng lên
-  dap: { tu: 0.965, dai: 0.075, tre: 0.055, vong: 1.5 }, // dập xuống, vong: ngọn đi vòng trên cao bao nhiêu u
+  dap: { tu: 0.94, dai: 0.1, tre: 0.06, vong: 0.9 }, // dập xuống: mỗi đốt xoay trong 0,1 giây, ngọn bắt đầu sau gốc 0,06 giây nên cả tay cùng uốn. vong: đốt xoay qua phía trên nhiều hay ít
   run: { tu: 0.75, toi: 0.95, bien: 0.06 },
   gon: { tu: 1.17, toi: 1.35, bien: 0.15 }, // gợn ngang chạy ra ngọn lúc nằm sàn
   nay: { tu: 1.35, dai: 0.17, cao: 0.32 },

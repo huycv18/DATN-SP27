@@ -81,20 +81,32 @@ const vungNghi = (u, t, lech) => {
 export function vongQuat(T, D, t, lech, thap = false) {
   const Q = QUAT;
   const nga = theoMoc(Q.nga, T);
-  return CHO_TU.map(([v]) => {
-    const u = kep(v);
-    const nghi = vungNghi(u, t, lech);
+  const us = CHO_TU.map(([v]) => kep(v));
+  // Dáng trước khi dập: từ vung chậm dựng lên thành đuôi bọ cạp, gốc đi trước.
+  const truoc = us.map((u) => {
     let dung = cong(Q.dung, u);
     if (thap) { const a = Q.thap.vong * u; const r = Q.thap.r - 0.55 * u; dung = [Q.thap.tam + r * Math.sin(a) * 0.9, r * (Math.cos(a) - 1) + r, Q.thap.cao + 0.2 * u]; } else dung = [dung[0] - 0.6 * nga * u, dung[1], dung[2] - 0.3 * nga * u * u];
-    const nam = [Q.goc + (D - Q.goc) * u, 0, u < 0.16 ? 1.0 + (Q.san - 1.0) * mem(u / 0.16) : Q.san];
-    const k1 = mem((T - Q.len.tu - Q.len.tre * u) / Q.len.dai);
-    const k2 = kep((T - Q.dap.tu - Q.dap.tre * u) / Q.dap.dai) ** 1.5;
-    let p = tron(tron(nghi, dung, k1), nam, k2);
-    if (k2 > 0 && k2 < 1 && !thap) p[2] += Q.dap.vong * Math.sin(Math.PI * k2) * u; // vòng qua trên đầu
-    if (trongKhoang(Q.run, T)) p[1] += Q.run.bien * u * Math.sin(T * 200);
-    if (trongKhoang(Q.gon, T)) p[1] += Q.gon.bien * Math.sin(Math.PI * kep((u - (T - Q.gon.tu) / (Q.gon.toi - Q.gon.tu) + 0.2) / 0.4)) * (1 - 0.7 * u);
+    return tron(vungNghi(u, t, lech), dung, mem((T - Q.len.tu - Q.len.tre * u) / Q.len.dai));
+  });
+  const nam = us.map((u) => [Q.goc + (D - Q.goc) * u, 0, u < 0.16 ? 1.0 + (Q.san - 1.0) * mem(u / 0.16) : Q.san]);
+  // Dập: từng đốt xoay từ hướng đang dựng qua phía trên rồi chĩa ra trước, đốt gần gốc xoay trước. Nối các đốt lại nên tay cong đều như roi, không gập ở một chỗ.
+  const k2 = us.map((u) => mem((T - Q.dap.tu - Q.dap.tre * u) / Q.dap.dai));
+  const dap = [tron(truoc[0], nam[0], k2[0])];
+  for (let i = 1; i < us.length; i++) {
+    const [a, b] = [truoc, nam].map((ds) => ds[i].map((v, c) => v - ds[i - 1][c]));
+    const [la, lb] = [Math.hypot(...a), Math.hypot(...b)];
+    const k = k2[i];
+    const len = thap ? 0 : Q.dap.vong * Math.sin(Math.PI * k);
+    const d = a.map((v, c) => (v / (la || 1)) * (1 - k) + (b[c] / (lb || 1)) * k + (c === 2 ? len : 0));
+    const l = (la + (lb - la) * k) / (Math.hypot(...d) || 1);
+    dap.push(dap[i - 1].map((v, c) => v + d[c] * l));
+  }
+  return us.map((u, i) => {
+    let p = k2[i] >= 1 && k2.every((k) => k >= 1) ? nam[i] : k2[i] <= 0 && k2[0] <= 0 ? truoc[i] : [dap[i][0], dap[i][1], Math.max(Q.san, dap[i][2])];
+    if (trongKhoang(Q.run, T)) p = [p[0], p[1] + Q.run.bien * u * Math.sin(T * 200), p[2]];
+    if (trongKhoang(Q.gon, T)) p = [p[0], p[1] + Q.gon.bien * Math.sin(Math.PI * kep((u - (T - Q.gon.tu) / (Q.gon.toi - Q.gon.tu) + 0.2) / 0.4)) * (1 - 0.7 * u), p[2]];
     if (T > Q.nay.tu) {
-      p[2] += Q.nay.cao * Math.sin(Math.PI * kep((T - Q.nay.tu) / Q.nay.dai)) * u;
+      p = [p[0], p[1], p[2] + Q.nay.cao * Math.sin(Math.PI * kep((T - Q.nay.tu) / Q.nay.dai)) * u];
       p = tron(p, vungNghi(u, t, lech), mem((T - Q.ve.tu - Q.ve.tre * u) / Q.ve.dai)); // co từ gốc, ngọn kéo lê
     }
     return p;

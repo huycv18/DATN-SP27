@@ -1,6 +1,6 @@
 // Khối của Scrapmaw 3D pha 1 (GD-163). Màu và hoa văn của Art: art/C/33-scrapmaw-3d/.
 // Ống mềm (thân, xúc tu, càng) uốn trong shader: máy chỉ tính vài chục vòng mỗi khung, da, vỏ vá, đốm và viền đều bám theo vòng.
-import { RAD, NO, NHOM, SO, NGAN_SAU, DAI_THAN, CHO_THAN, CHO_TU, hangThan, bienThan, nhipTho, goc as gocKep } from './so.mjs';
+import { RAD, NO, NHOM, SO, NGAN_SAU, DAI_THAN, CHO_THAN, CHO_TU, NGHI as NGHI_THAN, hangThan, bienThan, nhipTho, mem, goc as gocKep } from './so.mjs';
 
 const MAU = {
   da: '#725C72', // vật cảnh
@@ -32,7 +32,7 @@ void main() {
   float d = dot(normalize(vN), normalize(vec3(-0.5, 0.55, 0.67)));
   float ho = 1.0 - smoothstep(0.5, 0.75, vT);
   c *= mix(vec3(1.0), vec3(1.14, 1.08, 1.03), smoothstep(0.55, 0.58, d) * ho);
-  c *= mix(vec3(1.0), vec3(1.2, 1.17, 1.12), smoothstep(0.93, 0.95, d) * step(vT, 0.12));
+  c *= mix(vec3(1.0), vec3(1.25, 1.23, 1.19), smoothstep(0.76, 0.86, d) * step(vT, 0.12)); // vệt sáng rộng dọc lưng ống cho thân tròn
   c *= mix(vec3(0.7, 0.6, 0.7), vec3(1.0), smoothstep(0.2, 0.24, d - vT * 0.7));
   c *= mix(vec3(0.72, 0.66, 0.74), vec3(1.0), smoothstep(-0.3, -0.26, d)); // gầm tối thêm một nấc
   float nep = abs(fract(vS + 0.1 * sin(vU.x * 12.566)) - 0.5) * 2.0;
@@ -373,14 +373,14 @@ export function taoKhoi(T, k, hv = {}, canh = 24) {
   const nanh = (dai, day) => {
     const [DOC, VONG] = [6, 10];
     const [P, N, ix] = [[], [], []];
-    const cong2 = (t) => [0.16 * dai * Math.sin(Math.PI * t * 0.9) - 0.1 * dai * t, dai * t * (1 - 0.1 * t), dai * (0.85 * t - 1.0 * t * t)]; // cong vào tâm và ngoặt nhẹ sang bên như móng
+    const cong2 = (t) => [0.12 * dai * Math.sin(Math.PI * t * 0.9) - 0.08 * dai * t, dai * (t - 0.16) * (1 - 0.08 * t), dai * (0.95 * t - 1.35 * t * t)]; // chân cắm trong lợi, phình ra trước rồi ngọn cong hẳn về phía họng
     for (let i = 0; i <= DOC; i++) {
       const t = i / DOC;
       const [a, b] = [cong2(Math.max(0, t - 0.02)), cong2(Math.min(1, t + 0.02))];
       const d = new T.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]).normalize();
       const ngang = new T.Vector3(1, 0, 0).addScaledVector(d, -d.x).normalize();
       const sau = new T.Vector3().crossVectors(d, ngang);
-      const ban = day * Math.max(0, 1 - t ** 1.35) ** 0.7 * (1 + 0.25 * Math.sin(Math.PI * Math.min(1, t * 1.5))); // gốc phình rồi thon
+      const ban = day * Math.max(0, 1 - t ** 1.15) ** 0.82 * (1 + 0.12 * Math.sin(Math.PI * Math.min(1, t * 1.5))); // gốc phình rồi thon
       const c = cong2(t);
       for (let j = 0; j < VONG; j++) {
         const g = (j / VONG) * Math.PI * 2;
@@ -397,7 +397,7 @@ export function taoKhoi(T, k, hv = {}, canh = 24) {
     g.setIndex(ix);
     return g;
   };
-  const vanh = ([so, tam, dai, day, lui = 0]) => Array.from({ length: so }, (_, i) => [nanh(dai, day).rotateZ(Math.PI).translate(0, tam * r, 0.17 - lui).rotateZ(((i + (lui ? 0.5 : 0)) / so) * Math.PI * 2), 'rang']);
+  const vanh = ([so, tam, dai, day, lui = 0]) => Array.from({ length: so }, (_, i) => [nanh(dai, day).rotateZ(Math.PI).translate(0, tam * r, 0.14 - lui).rotateZ(((i + (lui ? 0.5 : 0)) / so) * Math.PI * 2), 'rang']);
   const rang = [vanh(h.rangTo), vanh(h.rangNho)].map((ds, i) => { const g = new T.Group(); gop(g, ds, 'dau', { nen: 'rang', bong: false, toi: i ? 0.35 : 0 }); mieng.add(g); return g; }); // hai vòng riêng để co bóp, vòng trong tối hơn một nấc
   gop(dau, SO.cap.map((ds) => [new T.TubeGeometry(new T.CatmullRomCurve3(ds.map(([x, y, z]) => new T.Vector3(x, y, -z))), 10, 0.075, 7), 'cap']), 'vo', { trong: 0.45, nep: (i) => Math.floor(i / 8) * 1.2 }); // ống dẫn có gân: mượn nếp của shader
   gop(dau, [[hop([0.3, 0.2, 0.22]).translate(0.02, 4.13, -0.35), 'vo']], 'vo', { nen: 'vo', bong: false, vien: 0.5 });
@@ -442,15 +442,25 @@ export function taoKhoi(T, k, hv = {}, canh = 24) {
   // Trụ lõi vẽ bằng tranh 2D. Khối ở đây ghi chiều sâu để thân khuất sau trụ cho đúng, và tô bóng của vòng quấn lên tranh.
   const sau = new T.MeshBasicMaterial({ colorWrite: false, side: T.DoubleSide });
   const gTru = new T.LatheGeometry([...SO.tru.slice(0, 5), [0.74, 0.86], [0.74, 1.07], [0.74, 1.28], ...SO.tru.slice(5, 10), [0.74, 1.85], [0.74, 2.08], ...SO.tru.slice(10)].sort((a, b) => a[1] - b[1] || b[0] - a[0]).map(([x, y]) => new T.Vector2(x * NO, y * NO)), 16);
-  themLuoi(goc, gTru, sau, 1);
+  themLuoi(goc, gTru, sau, 1).renderOrder = -1;
   themLuoi(goc, gTru, new T.ShaderMaterial({ vertexShader: DINH_BONG_TRU, fragmentShader: 'varying float vT; void main() { float a = 0.72 * smoothstep(0.35, 0.85, vT); gl_FragColor = vec4(vec3(0.09, 0.04, 0.09) * a, a); }', uniforms: { Q: quanh }, transparent: true, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor, depthFunc: T.LessEqualDepth, depthWrite: false }), 3);
 
   const DAU = { x: SO.dau.tam[0] * NO, y: SO.dau.tam[1] * NO, z: SO.dau.tam[2] * NO, r: 1, k: 1, v: 1 };
   return {
-    goc, xucTu, cang, sau, trang: trang.value, hangThan: null,
+    goc, xucTu, cang, sau, trang: trang.value, hangThan: null, dau, mieng,
     /** dang: xem bienThan. mat: hướng miệng nhìn (radian, hệ game, đã gồm phần lệch về camera). cui: chúi xuống, radian. ham: [vành răng to, vành răng nhỏ] tỉ lệ khép mở. */
     datThan(dang, { mat: huong, cui = 0, ham = [1, 1] }) {
       const hang = hangThan(dang);
+      const [mx, my, mz] = bienThan(dang)(DAU);
+      const ngua = SO.dau.ngua - cui;
+      const [hx, hy, hz] = [Math.cos(huong) * Math.cos(ngua), Math.sin(ngua), Math.sin(huong) * Math.cos(ngua)];
+      for (let i = hang.length - 6; i < hang.length; i++) { // ngọn cổ chụm về lưng miệng theo đúng hướng miệng, dừng sau vành lợi
+        const { v } = NGHI_THAN[i];
+        const w = mem((v - 0.86) / 0.14);
+        const lui = 0.5 * NO + (1 - v) * DAI_THAN;
+        const q = hang[i];
+        for (const [c, dich] of [[0, mx - hx * lui], [1, my - hy * lui], [2, mz - hz * lui]]) q[c] += (dich - q[c]) * w;
+      }
       this.hangThan = hang;
       than.dat(hang);
       const buoc = (CHO_THAN.length - 4) / (SO_QUANH - 1);

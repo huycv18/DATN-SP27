@@ -20,11 +20,26 @@ export function taoScrapmaw({ T, gl, k }, makeCanvas, hv = {}) {
   chan.layers.set(2);
   canh.add(chan);
   const ong = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 60);
+  const cum = [0, 1, 2].map((k) => { // ba cụm bụi mờ mép, vẽ sẵn một lần
+    const c = makeCanvas(96, 96);
+    const g = c.getContext('2d');
+    for (let i = 0; i < 6; i++) {
+      const [a, r] = [i * 1.05 + k * 2, i ? 13 + 9 * ngau(i + k * 7) : 24];
+      const [x, y] = [48 + (i ? Math.cos(a) * 19 : 0), 50 + (i ? Math.sin(a) * 13 : 0)];
+      const n = g.createRadialGradient(x - r * 0.25, y - r * 0.35, 0, x, y, r);
+      for (const [o, m] of [[0, 'rgba(214,192,186,0.95)'], [0.55, 'rgba(168,142,148,0.8)'], [1, 'rgba(120,98,112,0)']]) n.addColorStop(o, m); // vật cảnh
+      g.fillStyle = n;
+      g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+    }
+    return c;
+  });
   const tam = makeCanvas(2, 2); // hình người đã xóa chỗ bị che
   const ra = makeCanvas(2, 2); // hình con vật của khung này. Lớp đèn của cảnh nhớ lại hình để dùng sau, nên không đưa thẳng canvas WebGL
   const dongTac = createDongTac();
   const gio = { dung: 0, ve: 0, chep: 0 }; // ms của khung vừa vẽ: tính hình, gọi WebGL, chép sang canvas
-  const lop = (n) => { ong.layers.set(n); gl.render(canh, ong); };
+  // Một lượt vẽ cho mọi lớp: khối đặc trước (trụ và tấm chắn chỉ ghi chiều sâu nên xếp đầu), bóng trong suốt three.js tự vẽ sau.
+  const veLop = (...ds) => { ong.layers.disableAll(); for (const n of ds) ong.layers.enable(n); gl.render(canh, ong); };
+  chan.renderOrder = -1;
   const nam = (n) => n.z < -3; // tấm nam ở vách gần camera nhất, vẽ sau cùng
   let cu = null;
 
@@ -48,16 +63,11 @@ export function taoScrapmaw({ T, gl, k }, makeCanvas, hv = {}) {
     gl.setScissor(0, 0, W, H);
     gl.autoClear = false;
     gl.clear();
-    lop(1); // trụ lõi, chỉ chiều sâu
     if (nguoi) {
       chan.rotation.set(0, -yaw, 0);
       chan.position.set(nguoi.x - b.x, 0, b.z - nguoi.z);
-      lop(2);
-    } else {
-      lop(4); // bóng trên sàn
-      lop(3); // bóng của vòng quấn trên tranh trụ
-    }
-    lop(0);
+      veLop(0, 1, 2);
+    } else veLop(0, 1, 3, 4); // 3: bóng của vòng quấn trên tranh trụ, 4: bóng trên sàn
     gl.autoClear = true;
     const t1 = performance.now();
     gio.ve += t1 - t0;
@@ -78,27 +88,23 @@ export function taoScrapmaw({ T, gl, k }, makeCanvas, hv = {}) {
     for (const c of cham) {
       const [ux, uz] = [Math.cos(c.goc), Math.sin(c.goc)];
       const quat = c.kieu === 'scrapmaw_whip';
-      const so = Math.round((c.D - 2.4) / 0.55);
+      const so = Math.round((c.D - 2.4) / 0.3);
       for (let i = 0; i < so * 2; i++) {
+        if (ngau(i + 90) < 0.34) continue; // chỗ thưa chỗ dày
         const ben = i % 2 ? 1 : -1;
-        const d = 2.6 + ((i >> 1) + ngau(i)) * 0.55;
-        const t = time - c.luc + (quat ? 0.06 * (1 - (d - 2.6) / (c.D - 2.6)) : 0);
-        const dai = 0.45 + 0.3 * ngau(i + 9);
+        const d = 2.6 + ((i >> 1) + 1.6 * ngau(i)) * 0.3;
+        const t = time - c.luc + (quat ? 0.06 * (1 - (d - 2.6) / (c.D - 2.6)) : 0) - 0.02 * ngau(i + 12);
+        const to = 0.5 + 1.1 * ngau(i + 2) ** 2; // phần lớn nhỏ, vài cụm to
+        const dai = 0.35 + 0.45 * to * ngau(i + 9) + 0.12;
         if (t < 0 || t > dai) continue;
         const u = t / dai;
-        const ng = ben * (0.45 + 0.55 * (1 - (1 - u) ** 3) * (0.7 + 0.6 * ngau(i + 5)));
+        const ng = ben * (0.4 + (0.35 + 0.75 * ngau(i + 5)) * (1 - (1 - u) ** 3));
         const x = c.x + ux * d - uz * ng; const z = c.z + uz * d + ux * ng;
         if ((cam.proj().depth(x - c.x - ux * d, z - c.z - uz * d) > 0) !== sau) continue; // mép xa nằm dưới tay, mép gần nằm trên
-        const p = cam.toScreen(x, z, 0.15 + 0.5 * u);
-        g.globalAlpha = Math.min(1, 1.5 * (1 - u));
-        g.fillStyle = i % 3 ? '#A58C92' : '#C9B2AE'; // vật cảnh
-        g.strokeStyle = '#4A3A4C'; // vật cảnh
-        g.lineWidth = 0.025 * s * (1 - u);
-        g.beginPath(); // cụm bụi ba múi, nở ra rồi nhỏ dần
-        const to = (0.1 + 0.3 * Math.sin(Math.PI * Math.min(1, 0.25 + 0.75 * u))) * s * (0.7 + 0.5 * ngau(i + 2));
-        for (let j = 0; j < 3; j++) { const a = j * 2.1 + i; const [mx, my] = [p.x + Math.cos(a) * to * 0.55, p.y + Math.sin(a) * to * 0.4]; g.moveTo(mx + to * 0.6, my); g.arc(mx, my, to * 0.6, 0, 7); }
-        g.stroke();
-        g.fill();
+        const p = cam.toScreen(x, z, 0.1 + (0.25 + 0.6 * ngau(i + 21)) * u);
+        const canhBui = (0.45 + 0.85 * (1 - (1 - u) ** 2)) * to * s;
+        g.globalAlpha = 0.9 * Math.min(1, u * 25) * (1 - u) ** 0.8;
+        g.drawImage(cum[i % 3], p.x - canhBui / 2, p.y - canhBui / 2, canhBui, canhBui * 0.86);
       }
       if (sau) continue;
       for (let i = 0; i < 11; i++) { // mảnh vách văng ngược về phòng

@@ -95,7 +95,7 @@ test('Neo vỡ giữa lúc báo: tay hất lên, không đập sàn', () => {
   }
 });
 
-test('Lúc ra đòn miệng nhìn đúng vệt, ngoài đòn chỉ lệch về camera không quá 25 độ', () => {
+test('Lúc ra đòn miệng nhìn đúng vệt, ngoài đòn chỉ lệch về camera không quá 41 độ', () => {
   const nguoi = { x: 51, z: 3 };
   const g = Math.atan2(-3, 3);
   chay('scrapmaw_stab', g, { player: nguoi, dai: 1.2 }, (t, r) => {
@@ -168,6 +168,47 @@ test('Không đốt nào nhảy trong một khung, kể cả lúc vào và ra đ
     do_(`Quật ${g}`, (f) => chay('scrapmaw_whip', g * RAD, {}, f), [[0.9, 1.14], [1.4, 2.2]]);
     do_(`Quét ${g}`, (f) => chay('scrapmaw_sweep_near', g * RAD, {}, f), [[1.22, 1.62]]);
     do_(`Đứt lúc 0,6 ${g}`, (f) => chay('scrapmaw_stab', g * RAD, { huyO: 0.6 }, f), [[0.58, 1.75]]);
+  }
+});
+
+test('Lúc quật tay cong đều: ít nhất ba đốt cùng uốn, không chỗ nào gập quá 50 độ trên 0,6 u, ngọn chạm sàn sau cùng', () => {
+  for (let T0 = 0.95; T0 <= 1.1; T0 += 1 / 120) for (const D0 of [6.3, 8, 10]) {
+    const ds = vongQuat(T0, D0, 0, 0);
+    // Chia lại đều 0,6 u để đốt dày đốt thưa không làm lệch số.
+    const deu = [ds[0]];
+    for (const q of ds) { let c = deu.at(-1); while (xa3(c, q) >= 0.6) { const k = 0.6 / xa3(c, q); c = c.map((v, i) => v + (q[i] - v) * k); deu.push(c); } }
+    const goc = [];
+    for (let i = 2; i < deu.length; i++) { const [a, b] = [deu[i - 1].map((v, c) => v - deu[i - 2][c]), deu[i].map((v, c) => v - deu[i - 1][c])]; goc.push(Math.acos(Math.max(-1, Math.min(1, (a[0] * b[0] + a[1] * b[1] + a[2] * b[2]) / 0.36))) / RAD); }
+    const [lon, tong] = [Math.max(...goc), goc.reduce((a, b) => a + b, 0)];
+    assert.ok(lon < 50, `T ${T0.toFixed(3)}, vách ${D0}: gập ${lon.toFixed(0)} độ ở một chỗ`);
+    if (tong > 60) assert.ok(goc.filter((v) => v > tong * 0.06).length >= 3, `T ${T0.toFixed(3)}: chỉ vài đốt uốn`);
+  }
+  const cham = [8, 16, 24, 31].map((i) => { for (let T0 = 0.95; ; T0 += 0.002) if (vongQuat(T0, 8, 0, 0)[i][2] < 0.45) return T0; });
+  assert.ok(cham.every((v, i) => !i || v >= cham[i - 1]) && cham.at(-1) <= 1.105, `${cham.map((v) => v.toFixed(3))}`);
+});
+
+test('Đầu quay đủ 360 độ, mỗi nấc 15 độ: không khối nào của con vật nằm trước vành miệng', () => {
+  const k = taoKhoi(T, taoDoNghe(T), {}, 24);
+  const p = new T.Vector3();
+  for (let a = 0; a < 360; a += 15) {
+    const d = createDongTac();
+    let r;
+    for (let i = 0; i < 180; i++) r = d.capNhat({ boss: trum(), mau: MAU, player: { x: 48 + 4 * Math.cos(a * RAD), z: 6 + 4 * Math.sin(a * RAD) }, D, time: i * DT, dt: DT });
+    k.datThan(r.dang, r);
+    k.goc.updateMatrixWorld(true);
+    const nguoc = k.mieng.matrixWorld.clone().invert();
+    const ban = SO.dau.r; // hệ của miệng chưa phóng
+    const xet = (x, y, z, ten) => { p.set(x, y, z).applyMatrix4(nguoc); assert.ok(!(p.z > 0.12 && p.z < 1.6 && Math.hypot(p.x, p.y) < ban), `hướng ${a}: ${ten} nằm trước miệng ${p.z.toFixed(2)}, cách tâm ${Math.hypot(p.x, p.y).toFixed(2)}`); };
+    // Da thân: điểm quanh mỗi vòng, dựng như shader.
+    k.hangThan.forEach((q, i, ds) => {
+      const [m, n] = [ds[Math.max(0, i - 1)], ds[Math.min(ds.length - 1, i + 1)]];
+      const t = new T.Vector3(n[0] - m[0], n[1] - m[1], -(n[2] - m[2])).normalize();
+      const len = new T.Vector3(0, 1, 0).addScaledVector(t, -t.y).normalize();
+      const ng = new T.Vector3().crossVectors(len, t);
+      for (let j = 0; j < 16; j++) { const [c, s] = [Math.cos(j * Math.PI / 8) * q[3], Math.sin(j * Math.PI / 8) * q[3]]; xet(q[0] + len.x * c + ng.x * s, q[1] + len.y * c + ng.y * s, -q[2] + len.z * c + ng.z * s, `thân vòng ${i}`); }
+    });
+    for (const [id, ds] of Object.entries(r.xucTu)) for (const q of ds) xet(q[0], q[1], -q[2], id);
+    k.dau.children.forEach((m, i) => { const g = m.geometry; if (!g) return; const v = new T.Vector3(); for (let j = 0; j < g.attributes.position.count; j++) { v.fromBufferAttribute(g.attributes.position, j).applyMatrix4(m.matrixWorld); xet(v.x, v.y, v.z, `đồ trên gáy ${i}`); } });
   }
 });
 
