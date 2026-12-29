@@ -372,17 +372,17 @@ const BANG = { get x() { return (mayManCham() ? 320 : 480) + le(); }, day: 1026,
 function bangMay(g, m) {
   const { may } = m;
   const mau = may.xau ? NGUY : may.canh ? CANH : MAU.chu;
-  const h = (m.nhiet ? 4 : 2) * BANG.dong + 18 + (may.dang ? 80 : 0);
+  const h = (m.nhiet ? 4 : 2) * BANG.dong + 18 + (may.dang ? 44 : 0);
   const { x, rong: w } = BANG;
   let y = BANG.day - h + 25;
   nen(g, x, BANG.day - h, w, h);
   const phai = x + w - 20;
   chu(g, 'Fabricator', x + 20, y, { dam: 700, vien: false });
   chu(g, may.chu[0], phai, y, { dam: 700, canh: 'right', mau, vien: false });
-  if (may.dang) { // HCH-13: hình món đang chế và vạch tiến độ
-    veMon(g, x + w / 2, y + 44, 20, may.dang.key);
-    thanhNgang(g, x + 20, y + 76, w - 40, may.dang.tienDo, MAU.chu);
-    y += 80;
+  if (may.dang) { // HCH-13: hình món đang chế và vạch tiến độ, một hàng để bảng không che khay chất thải
+    veMon(g, x + 42, y + 36, 16, may.dang.key);
+    thanhNgang(g, x + 72, y + 30, w - 92, may.dang.tienDo, MAU.chu);
+    y += 44;
   }
   for (const [ten, v] of m.nhiet ? [['Nhiệt', m.nhiet], ['Chất thải', m.thai]] : []) {
     y += BANG.dong;

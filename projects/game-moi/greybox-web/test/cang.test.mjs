@@ -100,7 +100,7 @@ test('cảnh cảng: đủ chỗ làm việc, thẻ đơn có tên tàu, tên m�
   Object.assign(t, { waste: 100 }).fab.blocked = ['khay chất thải đầy'];
   const kq = chuTrenCanh(ctx);
   assert.equal(kq.filter((r) => /Khay đầy/.test(r.s)).length, 1);
-  for (const s of ['Fabricator', 'Nhiệt', 'Chất thải', 'Chờ chế', '100/100']) { const r = kq.find((c) => c.s === s); assert.ok(r && r.x >= 286 && r.y > 800 && r.y < 1026, s); }
+  for (const s of ['Fabricator', 'Nhiệt', 'Chất thải', 'Chờ chế', '100/100']) { const r = kq.find((c) => c.s === s); assert.ok(r && r.x >= 286 && r.y > 830 && r.y < 1026, s); }
   assert.ok(chu.some((s) => /^Dock \d: (Loose Bolt|Tàu vội)$/.test(s)));
   assert.ok(chu.some((s) => /^\d+ giây$/.test(s)));
   assert.deepEqual(chu.filter((s) => MA.test(s)), []);
