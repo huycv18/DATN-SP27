@@ -195,6 +195,7 @@ export function createBoss(ctx, shared) {
     }
     nam ??= { x: v.x, z: v.z, guong: false };
     const dat = chan(nam);
+    if (ctx.player) dat.push([ctx.player.x, ctx.player.z, 0.5]); // giáp và lõi không rơi trúng chỗ người đứng
     const tim = (r, vach, ds) => { // chỗ trống đầu tiên cho một vật tròn bán kính r, cách vách ít nhất vach
       for (const [lech, xa] of ds) {
         const a = ((lech - 135) * Math.PI) / 180; // 0 độ là về phía camera
