@@ -179,3 +179,29 @@ test('nhac-may: đặt nốt đúng giờ, lớp đang đóng không tốn nút,
     Object.assign(NHAC_CU, goc);
   }
 });
+
+test('bài chặng 3: lớp mở theo cảnh, mở bán vào đầu ô nhịp, vào Cinder lặng 4 giây, Oxy thấp thì rút', async () => {
+  for (const ten of ['boss', 'cang', 'cinder', 'menu']) {
+    const b = BAI[ten];
+    for (const ds of Object.values(b.lop)) for (const e of ds) assert.ok(e[0] >= 0 && e[0] < b.dai && NHAC_CU[e[1]], `${ten} ${e}`);
+  }
+  assert.deepEqual(Object.keys(BAI.boss.lop), ['nen', 'neo1', 'neo2', 'neo3', 'loi']);
+  const g = dayDung();
+  g.n.cap({ bai: 'tram' });
+  await cho();
+  g.chay(2, { bai: 'tram' });
+  g.chay(0.5, { bai: 'cang', lop: { tau1: 0 } });
+  assert.equal(g.bai.length, 1, 'chờ đầu ô nhịp kế');
+  g.chay(3, { bai: 'cang', lop: { tau1: 0, tau2: 0, tau3: 0 } });
+  assert.deepEqual(g.cuoi().lop, { nen: 1, tau1: 0, tau2: 0, tau3: 0 });
+  g.chay(1, { bai: 'ngoai', khu: 'Near' });
+  const truoc = g.bai.length;
+  g.chay(SO.VAO_CINDER - 0.5, { bai: 'cinder' });
+  assert.equal(g.bai.length, truoc);
+  g.chay(1, { bai: 'cinder' });
+  assert.equal(g.bai.length, truoc + 1);
+  g.chay(0.5, { bai: 'boss', lop: { neo1: 1, neo2: 0, neo3: 0, loi: 0 } });
+  assert.deepEqual(g.cuoi().lop, { nen: 1, neo1: 1, neo2: 0, neo3: 0, loi: 0 });
+  g.chay(0.5, { bai: 'boss', con: 0.05, lop: { neo1: 1 } });
+  assert.equal(g.cuoi().lop.nen, 0.12);
+});
