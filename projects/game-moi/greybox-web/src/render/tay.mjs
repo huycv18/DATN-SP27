@@ -1,7 +1,7 @@
 // Tay vươn của Scrapmaw (GD-149): Đâm càng và Quật xúc tu dài tới 12 u, ghép từ đốt ống lặp nên không kéo giãn hình.
 // Ống và đầu đứt cắt từ tranh neo BS-1:NEO-N, móng là c1Mong của tấm khớp pha 2.
 export const DON_TAY = { scrapmaw_stab: 'tay-mong', scrapmaw_whip: 'tay-dut' };
-const RUT = 2.6; // u, độ dài lúc thò ra lấy đà
+const RUT = 3.4; // u, độ dài lúc thò ra lấy đà
 
 /** Độ dài tay (u) theo pha của đòn: thò ra lấy đà, phóng hết vệt trong 0,08 giây rồi ghim, thu về trong 0,35 giây. */
 export function daiTay({ name, phase, t, range }) {

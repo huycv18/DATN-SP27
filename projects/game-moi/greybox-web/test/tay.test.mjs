@@ -5,7 +5,7 @@ import { daiTay, daiTrongPhong, veTay } from '../src/render/tay.mjs';
 test('tay Scrapmaw: chỉ hai đòn có tay, phóng hết vệt rồi thu về', () => {
   const don = (phase, t, name = 'scrapmaw_stab') => daiTay({ name, phase, t, range: 12 });
   assert.equal(don('active', 0.2, 'scrapmaw_tail'), 0);
-  assert.equal(don('telegraph', 0.9), 2.6);
+  assert.equal(don('telegraph', 0.9), 3.4);
   assert.equal(daiTrongPhong(12, { minX: 40, maxX: 56, minZ: 0, maxZ: 12 }, 48, 6, Math.PI), 8);
   assert.equal(don('active', 0.08), 12);
   assert.equal(don('recover', 0.35), 0);
