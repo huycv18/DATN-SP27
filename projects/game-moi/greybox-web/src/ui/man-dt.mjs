@@ -27,13 +27,16 @@ ${M} .luoi[data-cuon=kho]{column-gap:5px}
 /* Thẻ ngang: đệm 5 để khung cuộn không cắt viền. */
 ${M} .ngang{left:calc(var(--ml) + 12px);right:calc(var(--mr) + 267px);top:49px;bottom:calc(var(--mb) + 64px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:56px;gap:8px 12px;align-content:start;padding:5px;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;overscroll-behavior:contain;pointer-events:auto}
 ${M} .ng{position:relative;z-index:0;height:56px;color:var(--ui-muc);text-align:left}
-${M} .ng::before{content:'';position:absolute;inset:0;z-index:-1;${vien('dt-khung-nap', 42, '21px', '5px')}}
-${M} .ng.chon::before{${vien('dt-the-chon', 44, '22px', '5px')}}
+${M} .ng::before{content:'';position:absolute;inset:0;z-index:-1;${vien('dt-the-ngang', 42, '21px', '5px')}}
+${M} .ng.chon::before{${vien('dt-the-ngang-chon', 42, '21px', '5px')}}
 ${M} .ng :is(img,.hinh-chung){left:8px;top:6px;width:44px;height:44px}
 ${M} .ng.mo :is(img,.hinh-chung){opacity:.45}
-${M} .ng .chu{left:58px;right:6px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;font-size:14px;line-height:15px}
+/* Mảnh đang chọn lún 2 px, hình và chữ lún theo. */
+${M} .ng.chon :is(img,.hinh-chung){top:8px}
+${M} .ng.chon .chu{top:2px;bottom:-2px}
+${M} .ng .chu{left:58px;right:6px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;font-size:14px;line-height:14px}
 ${M} .ng .chu *{position:static}
-${M} .ng .chu b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:700}
+${M} .ng .chu b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding-bottom:3px;margin-bottom:-3px;font-weight:700}
 ${M} .ng .chu span{font-weight:600;white-space:nowrap}
 ${M} .ng .chu .thieu{color:var(--ui-thieu-trang)}
 ${M} .luoi .o{position:relative;width:56px;height:56px}
