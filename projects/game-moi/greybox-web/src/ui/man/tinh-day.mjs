@@ -21,8 +21,6 @@ export function dung(mo, lam = {}) {
   Object.assign(buong.style, tranh ? { height: '560px' } : { display: 'flex', gap: '64px' }); // có tranh thì chừa chỗ cho hình ở giữa
   const boQua = laFocus(nut({ chu: 'Bỏ qua', phim: 'Esc', lui: true, lam: lam.boCanh, khoa: 'bo-qua' }));
   const radio = el('div', 'ui-phu', (mo.radio ?? []).map((d) => el('div', null, `${d.ten}: ${d.cau}`)));
-  // Màn thấp thì khung chữ đè lên tranh, nên lót nền cho dễ đọc.
-  if (mo.radio?.length) Object.assign(radio.style, { background: 'var(--ui-nen)', padding: '8px 20px', borderRadius: '10px', position: 'relative' });
   // Người chơi lại (máy từng sửa xong Khoang neo) tắt được gợi ý ngay từ cảnh đầu (ux-ui.md 2.10).
   const tat = daNeo() && goiY() ? nut({ chu: 'Tắt gợi ý', lui: true, lam: () => { datCaiDat({ goiY: false }); tat.remove(); }, khoa: 'tat-goi-y' }) : null;
   const e = el('div', null, [tranh, buong, radio, boQua, tat]);

@@ -37,7 +37,8 @@ function acGia() {
   };
   return ac;
 }
-const MA_CANH = [...new Set([...Object.values(CANH).flat(), ...Object.values(BONG_BONG)].map((d) => d.ma))];
+const GIU_FILE = ['VO_LIN_05', 'VO_LIN_07']; // đã thu, mạch mới không phát, vẫn giữ trong gói (cot-truyen.md)
+const MA_CANH = [...new Set([...Object.values(CANH).flat(), ...Object.values(BONG_BONG)].map((d) => d.ma).concat(GIU_FILE))];
 const MA_GIONG = [...MA_CANH, ...Object.values(NHOM).flat()];
 const giongGia = { am: MA_GIONG.map((ten) => ({ ten, file: [{ am: btoa(ten) }] })) }; // giải nén giả trả lại đúng mã
 const xaHang = () => new Promise((xong) => setImmediate(xong));
@@ -484,9 +485,9 @@ test('nút giao diện: bấm, xác nhận, quay lại, rê chuột. Nút tắt 
 });
 
 // ---- Giọng đọc (GD-128) ----
-test('gói giọng: mỗi mã trong thoai.mjs và mỗi câu ngắn đều có tiếng, đủ 49 câu, dưới 1,5 MB', () => {
+test('gói giọng: mỗi mã trong thoai.mjs và mỗi câu ngắn đều có tiếng, đủ 42 câu, dưới 1,5 MB', () => {
   const goi = docJson('am-thanh/bo-giong.json');
-  assert.equal(MA_CANH.length, 29);
+  assert.equal(MA_CANH.length, 22);
   assert.deepEqual(goi.am.map((a) => a.ten).sort(), [...MA_GIONG].sort());
   assert.ok(JSON.stringify(goi).length < 1.5e6);
   for (const a of goi.am) assert.ok(a.file[0].dai > 0.3 && a.file[0].am.startsWith('T2dnU'), `${a.ten} phải là Ogg`);
@@ -505,20 +506,20 @@ async function boGiong({ cam } = {}) {
 
 test('giọng: câu trong cảnh đọc lần lượt, bấm qua thì im, kể cả đang giải nén', async () => {
   const { g, may, het } = await boGiong();
-  g.canh(['VO_EMB_08', 'VO_EMB_09']);
+  g.canh(['VO_EMB_01', 'VO_EMB_02']);
   await xaHang();
-  g.canh(['VO_EMB_08', 'VO_EMB_09']);
-  assert.deepEqual(may.doc, ['VO_EMB_08'], 'câu sau chờ câu trước xong');
+  g.canh(['VO_EMB_01', 'VO_EMB_02']);
+  assert.deepEqual(may.doc, ['VO_EMB_01'], 'câu sau chờ câu trước xong');
   het();
-  g.canh(['VO_EMB_08', 'VO_EMB_09']);
+  g.canh(['VO_EMB_01', 'VO_EMB_02']);
   await xaHang();
-  assert.deepEqual(may.doc, ['VO_EMB_08', 'VO_EMB_09']);
+  assert.deepEqual(may.doc, ['VO_EMB_01', 'VO_EMB_02']);
   const truoc = may.dung;
-  g.canh(['VO_ING_12']);
+  g.canh(['VO_ING_01']);
   assert.equal(may.dung, truoc + 1);
   g.canh([]); // bấm qua trước khi giải nén xong
   await xaHang();
-  assert.deepEqual(may.doc, ['VO_EMB_08', 'VO_EMB_09'], 'câu đã bấm qua thì không đọc');
+  assert.deepEqual(may.doc, ['VO_EMB_01', 'VO_EMB_02'], 'câu đã bấm qua thì không đọc');
   assert.equal(may.dang, false);
 });
 
@@ -539,16 +540,16 @@ test('giọng: không chồng nhau, cùng nhóm cách 20 giây, Oxy sắp cạn 
   het();
   assert.equal(g.ngan('monXong'), true);
   await xaHang();
-  g.canh(['VO_ING_12']);
+  g.canh(['VO_ING_01']);
   await xaHang();
-  assert.equal(may.doc.at(-1), 'VO_ING_12');
+  assert.equal(may.doc.at(-1), 'VO_ING_01');
   t.gio = 3 * CACH_NHOM;
   assert.equal(g.ngan('oxyCan'), false, 'Oxy không cắt câu trong cảnh');
 });
 
 test('giọng: thanh Giọng nói về 0 thì không đọc, không hạ tiếng khác', async () => {
   const { g, may } = await boGiong({ cam: true });
-  g.canh(['VO_ING_12']);
+  g.canh(['VO_ING_01']);
   g.ngan('oxyCan');
   await xaHang();
   assert.deepEqual(may.doc, []);
@@ -560,8 +561,8 @@ test('giọng nối với game: màn thoại, Oxy, cảng', async () => {
   g.cuaSo.document.querySelector = () => man && { dataset: { giong: man } };
   const nghe = async () => { g.buoc(); await xaHang(); g.buoc(); const x = g.ac.nguon.filter((n) => n.buffer?.ma && !n.dung && !n.xong); for (const n of x) { n.xong = true; n.het(); } return x.map((n) => n.buffer.ma); };
   await nghe(); // khung đầu trong game: tải giọng
-  man = 'VO_ING_12';
-  assert.deepEqual(await nghe(), ['VO_ING_12']);
+  man = 'VO_ING_01';
+  assert.deepEqual(await nghe(), ['VO_ING_01']);
   man = null;
   g.buoc(); // màn thoại đóng
   g.ctx.events.emit('oxygen:warning', { level: 25 });

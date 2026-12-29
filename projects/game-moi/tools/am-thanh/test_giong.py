@@ -6,7 +6,6 @@ from scipy.io import wavfile
 
 import giong as g
 
-g.GOC_THAT = g.GOC  # phần dưới trỏ GOC sang thư mục tạm
 vai, cau = g.doc_kich_ban()
 assert len(vai) == 5 and len(cau) == 42 and not g.BO & {c['Mã'] for c in cau}
 assert all(c['Giọng'] in {v['Giọng'] for v in vai} and c['Lọc'] in ('Có', 'Không') for c in cau)
@@ -98,9 +97,4 @@ else:
         y = v.gian(t, toc)
         assert abs(v.np.argmax(abs(v.np.fft.rfft(y))) * g.SR / len(y) - 200) < 4 and abs(len(y) * toc / g.SR - 1) < .12
     assert len(v.rut_lang(v.np.concatenate([t, 0 * t, t]))) < 2.3 * g.SR
-    moi = g.GOC_THAT / 'ban-giao' / 'long-tieng' / 'kich-ban-thu-gd175.md'
-    ten2 = v.bang_doc(moi)
-    cau2 = [c for c in g.bang(moi.read_text(encoding='utf-8')) if c.get('Mã', '').startswith('VO_')]
-    assert len(cau2) == 24 and {c['Giọng'] for c in cau2} <= set(v.VAI) and all(c['Lọc'] in ('Có', 'Không') for c in cau2)
-    assert ten2['Cradle'] == 'crây đồ' and not [c for c in cau2 if any(t in v.chu_doc(c, ten2) for t in ten2)]
     print('ĐẠT doc_vieneu')
