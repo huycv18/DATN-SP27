@@ -2,7 +2,7 @@
 import { test, assert, docJson, busGia, khoaNgauNhien } from './khung.mjs';
 import * as params from '../src/params/index.mjs';
 import { readFileSync } from 'node:fs';
-import { CANH, NOI, cauNoi, canhCua } from '../src/data/thoai.mjs';
+import { CANH, NOI, cauNoi, canhCua, GHI_CHU_TIKKO } from '../src/data/thoai.mjs';
 import { giayCau } from '../src/ui/man/tinh-day.mjs';
 import { KHOA_CAI_DAT, napCaiDat, datCaiDat, coGiaoDien, giamChuyenDong } from '../src/data/cai-dat.mjs';
 import { cssCoGiaoDien } from '../src/ui/man/cai-dat.mjs';
@@ -1139,6 +1139,8 @@ test('Sổ tay: hình vẽ của Tikko có từ đơn đầu, Linh đọc thì t
   assert.equal(coDong(['C1.1', 'C1.2']), null, 'chưa giao đơn đầu');
   assert.deepEqual(coDong(['C1.1', 'C1.2', 'C1.8']), ['ui/tranh/ve-tikko.webp', 0]);
   assert.deepEqual(coDong(['C1.1', 'C1.2', 'C1.8', 'C1.4', 'C1.6']), ['ui/tranh/ve-tikko.webp', 1], 'Linh về sau đơn đầu');
+  const bang = readFileSync(new URL('../../strings/strings.tsv', import.meta.url), 'utf8').split(/\r?\n/).map((d) => d.split('\t'));
+  assert.equal(GHI_CHU_TIKKO, bang.find(([ma]) => ma === 'notebook.ve_tikko')?.[1]);
   assert.equal(coDong(['C1.1', 'C1.2', 'C1.4', 'C1.6', 'C1.8']), null, 'bản lưu cũ: Linh về trước đơn đầu');
   assert.ok(lam);
 });

@@ -8,7 +8,7 @@ import * as manCaiDat from '../ui/man/cai-dat.mjs';
 import { nhanVat, mayManCham } from '../data/cai-dat.mjs';
 import * as manTinhDay from '../ui/man/tinh-day.mjs';
 import * as manThoai from '../ui/man/thoai.mjs';
-import { CANH, NOI, cauNoi, canhCua, THE_CHUONG_1 } from '../data/thoai.mjs';
+import { GHI_CHU_TIKKO, CANH, NOI, cauNoi, canhCua, THE_CHUONG_1 } from '../data/thoai.mjs';
 import * as manNeo from '../ui/man/neo.mjs';
 import { KET, THUA, CACH_CHAM, BAT_YEU } from '../data/chi-dan.mjs';
 import * as game from '../game/index.mjs';
@@ -258,7 +258,7 @@ function moSoTay(ctx, ui) {
   } else {
     // Tờ Tikko vẽ xem lại được từ lúc giao đơn đầu (C1.8). Cứu Linh trước đơn đầu (bản lưu cũ) thì không có tờ này (cot-truyen.md, C1.10).
     const moc = Object.keys(g.milestones), coHinh = g.milestones['C1.8'] && !(g.milestones['C1.6'] && moc.indexOf('C1.6') < moc.indexOf('C1.8'));
-    const veTikko = { id: 've-tikko', ten: 'Hình vẽ của Tikko', hinh: 'ui/tranh/ve-tikko.webp', noi: g.milestones['C1.6'] ? ['Linh dịch: trong xác Cinder có con vật quấn quanh lõi sáng. Tàu Oru gọi nó là Con Ôm Sáng.'] : [] };
+    const veTikko = { id: 've-tikko', ten: 'Hình vẽ của Tikko', hinh: 'ui/tranh/ve-tikko.webp', noi: g.milestones['C1.6'] ? [GHI_CHU_TIKKO] : [] };
     ds = [{ id: 'nay', ten: 'Mục tiêu hiện tại', noi: [mucTieu(ctx).viec] }, ...(coHinh ? [veTikko] : []),
       ...Object.keys(g.milestones).filter((m) => MOC[m]).sort().map((m) => ({ id: m, ten: MOC[m], xong: true, noi: [`Đạt vào ngày ${g.milestones[m]}`] }))];
   }

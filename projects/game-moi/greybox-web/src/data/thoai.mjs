@@ -9,6 +9,8 @@ const MAT = {
 };
 const c = (ma, ten, cau) => ({ ma, ten, cau, mat: MAT[ma] });
 // Khóa là mã mốc. Ngoài ra: 'UI-05' cảnh tỉnh dậy, 'sua-KH05' lúc nộp đủ vật liệu Xưởng, 'khen-mau' mẫu sống ba sao đầu tiên.
+// Câu dưới tờ hình vẽ trong Sổ tay, hiện sau khi Linh dịch (strings.tsv notebook.ve_tikko).
+export const GHI_CHU_TIKKO = 'Linh đọc được: trong xác Cinder có Scrapmaw ôm cái lõi.';
 export const CANH = {
   'UI-05': [ // giay (độ dài bản thu) chỉ thêm khi câu có giọng, không có thì phụ đề theo độ dài chữ. lang: khoảng im sau câu
     c('VO_EMB_08', 'Trạm Ember', 'Buồng ngủ đông đã mở. Chào mừng trở lại.'),
