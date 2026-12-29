@@ -508,7 +508,7 @@ def menu():
     return {t: (b, b.xong(3.0, 80, 3000)) for t, b in L.items()}
 
 
-CHANG_3 = {'boss': (boss, -21), 'cang': (cang, -20)}  # LUFS khi bật đủ lớp, như hai bài cũ
+CHANG_3 = {'boss': (boss, -21), 'cang': (cang, -20), 'cinder': (cinder, -23)}  # LUFS khi bật đủ lớp, như hai bài cũ
 
 
 # ---- Chuẩn mức và ghi ----
