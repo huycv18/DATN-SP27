@@ -147,14 +147,14 @@ ${hop('.dt-can i', 'dt-num-bay-nghi', '-4px -4px -6px')}
 .dt-can.keo::before{background-image:var(--dt-de-giu)} /* không dùng .dung: trùng nút Tạm dừng, cần bị bóp còn 48 px */
 .dt-can.keo i::before{background-image:var(--dt-num-bay-giu)}
 .dt-can.phai.keo i::before{background-image:var(--dt-num-ngam-giu)}
-.dt .dash,.dt .phanh{width:56px;height:56px;margin:0 -28px -28px 0;padding-top:34px;line-height:17px}
+.dt .dash,.dt .phanh{width:64px;height:56px;margin:0 -32px -28px 0;padding-top:34px;line-height:17px}
 .dt .dash{right:calc(var(--mr) + 149px);bottom:calc(var(--mb) + 35px)}
 .dt .phanh{right:calc(var(--mr) + 141px);bottom:calc(var(--mb) + 107px)}
 ${hop('.dt .phanh', 'dt-phanh', '-5px')}
 ${hop('.dt .dash', 'dt-dash', '-5px')}
 .dt .dash.khoa::before{background-image:var(--dt-dash-khoa)}
 .dt .viec,.dt .tu-choi{right:calc(var(--mr) + 4px);width:128px;height:52px;color:var(--ui-muc);font-weight:800;font-size:16px;line-height:16px;text-align:center}
-.dt .viec{bottom:calc(var(--mb) + 143px)}
+.dt button.viec{bottom:calc(var(--mb) + 143px);color:var(--ui-muc)} /* button.: :is(.dt-o button) ở trên mạnh hơn .dt .viec */
 .dt .tu-choi{bottom:calc(var(--mb) + 203px);color:var(--ui-chu)}
 ${khung('.dt .viec', 'dt-nut-thuong', 44, '22px')}
 ${khung('.dt .tu-choi', 'dt-nut-vai-thuong', 44, '22px')}
@@ -220,10 +220,10 @@ ${khung('.dt .dung', 'dt-tam', 38, '19px')}
 .dt-tram button::before{content:'';width:26px;height:26px;background:currentColor;-webkit-mask:var(--hinh) center/contain no-repeat;mask:var(--hinh) center/contain no-repeat}
 ${Object.entries(HINH_TRAM).map(([ten, d], i) => `.dt-tram button:nth-child(${i + 1}){--hinh:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='${d}'/%3E%3C/svg%3E")}`).join('\n')}
 .dt .dong-ban-do{right:calc(var(--r) + 8px);bottom:calc(var(--b) + 8px);padding:0 12px}
-.dt-muc{position:absolute;left:calc(var(--ml) + 12px);top:calc(var(--t) + 48px);height:48px;max-width:200px;padding:11px 11px 0 29px;line-height:14px;z-index:0;pointer-events:auto}
+.dt-muc{position:absolute;left:calc(var(--ml) + 12px);top:calc(var(--t) + 48px);height:48px;max-width:250px;padding:9px 11px 0 29px;line-height:18px;z-index:0;pointer-events:auto}
 .dt-muc::before{content:'';position:absolute;z-index:-1;left:0;right:0;top:5px;height:26px;border:0 solid transparent;border-image:var(--dt-tam-tron) 34 fill / 13px / 5px round;pointer-events:none}
 .dt-muc::after{content:'';position:absolute;left:6px;top:9px;width:18px;height:18px;background:var(--huy-hieu-can-sua) center/contain no-repeat}
-.dt-muc span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:14px}
+.dt-muc span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:18px}
 .dt-muc.mo{height:auto;min-height:48px;padding-bottom:12px}
 .dt-muc.mo::before{height:auto;bottom:5px}
 .dt-muc.mo span{white-space:normal;line-height:17px}
@@ -233,7 +233,7 @@ ${Object.entries(HINH_TRAM).map(([ten, d], i) => `.dt-tram button:nth-child(${i 
 .dt-bao .canh{color:var(--ui-hud-chu-y);font-size:16px}
 /* Túi đồ mở (GD-154): còn cần trái, Oxy, mục tiêu, cảnh báo. Phần còn lại nhường cho bảng. */
 .dt.tui :is(.dt-can.phai,.dash,.phanh,.viec,.tu-choi,.dt-o,.map,.dung,.kg,.binh){display:none!important}
-.dt.tui .dt-bao{left:calc((100% - 150px) / 2);max-width:calc(100% - 660px);min-width:180px}
+.dt.tui .dt-bao{left:var(--ml);top:calc(var(--t) + 100px);transform:none;align-items:flex-start;text-align:left;max-width:min(360px,calc(100% - 520px - var(--ml)))}
 .dt-xoay{display:none;position:fixed;inset:0;place-items:center;pointer-events:auto;background:var(--ui-nen);font-size:18px}
 @media (orientation:portrait){.dt-xoay{display:grid}}
 /* HUD bay và hàng nút đầu trạm của PC nhường chỗ cho bản px thật. */

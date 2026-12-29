@@ -1,7 +1,7 @@
 // HUD, bản đồ, công cụ trên màn. Trang gọi init() sau createWorld. Test và phát lại không nạp file này.
 //   init(ctx, { document, canvas, toCanvas })   toCanvas(event) trả tọa độ màn 1920 x 1080
 // Mọi lần vẽ đi qua ctx.render.addOverlay. Phím công cụ tự nghe ở đây, không vào mô phỏng.
-import { napCaiDat, coGiaoDien, giamChuyenDong, goiY } from '../data/cai-dat.mjs';
+import { napCaiDat, coGiaoDien, giamChuyenDong, goiY, mayManCham } from '../data/cai-dat.mjs';
 import { apCoGiaoDien } from '../ui/man/cai-dat.mjs';
 import { trongVien } from '../map/vien.mjs';
 import { SCREEN_W, SCREEN_H } from '../core/camera.mjs';
@@ -495,7 +495,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
     if (ctx.game?.where === 'station' && !trang.banDoMo) { if (trang.man?.loai === 'tram') capNhatTram(ctx, trang.man.mo, lamChung); return; }
     veCongCu(g, ctx, trang);
     if (trang.banDoMo) veWorldMap(g, ctx, trang);
-    else if (!trang.man || trang.man.loai === 'cargo') veMinimap(g, ctx, trang); // Tạm dừng thì ẩn hết HUD
+    else if (!trang.man || (trang.man.loai === 'cargo' && !mayManCham())) veMinimap(g, ctx, trang); // Tạm dừng thì ẩn hết HUD, túi trên điện thoại che chỗ bản đồ
     // Đồ trong túi đổi lúc Cargo đang mở (bắt được, nhặt). Lớp phủ chỉ vẽ lại khi mô hình đổi.
     if (trang.cargo) viec.ve();
     // Màn đầy đang mở thì HUD ẩn. World Map và Cargo vẫn bay nên giữ HUD.

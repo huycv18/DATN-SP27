@@ -62,10 +62,12 @@ ${G} .mau-chet .chet{left:0;top:0}
 ${G} .con{left:4px;right:4px;bottom:123px;text-align:center}
 ${G} .con.khoa{color:var(--ui-thieu-trang);font-weight:700}
 ${G} .tru,${G} .cong{bottom:69px;width:48px;height:48px}
-${G} .tru{left:8px;background:var(--dt-tru-thuong) center/58px 58px no-repeat}
-${G} .cong{left:100px;background:var(--dt-cong-thuong) center/58px 58px no-repeat}
-${G} .tru:disabled{background-image:var(--dt-tru-khoa)}
-${G} .cong:disabled{background-image:var(--dt-cong-khoa)}
+${G} .tru{left:8px}
+${G} .cong{left:100px}
+${G} .tru::before,${G} .cong::before{content:'';position:absolute;inset:-5px;background:var(--dt-tru-thuong) 0 0/100% 100%}
+${G} .cong::before{background-image:var(--dt-cong-thuong)}
+${G} .tru:disabled::before{background-image:var(--dt-tru-khoa)}
+${G} .cong:disabled::before{background-image:var(--dt-cong-khoa)}
 ${G} .so{left:0;right:0;bottom:81px;text-align:center;font-size:24px;line-height:24px;font-weight:800}
 ${G} .tha{left:5px;bottom:7px;width:149px;height:54px;z-index:0;display:flex;align-items:center;justify-content:center;gap:14px;font-size:20px;font-weight:800}
 ${G} .tha::before{content:'';position:absolute;inset:0;z-index:-1;${vien('dt-nut-thuong', 44, '22px', '5px')}}
