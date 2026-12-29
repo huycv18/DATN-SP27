@@ -222,7 +222,7 @@ test('Chết ở đâu trong pha 2 thì lõi cũng nằm ngoài cột, không n�
   for (const [x, z] of choChet(0.5, tru)) {
     const n = giet(x, z);
     const { xac } = ctx.boss;
-    assert.ok([n, ...xac.giap].every((q) => Math.hypot(q.x - ctx.player.x, q.z - ctx.player.z) > 0.9), `chết ở ${x}, ${z}: giáp hay lõi rơi trúng người`);
+    assert.ok([n, ...xac.giap].every((q) => Math.hypot(q.x - ctx.player.x, q.z - ctx.player.z) > 1.6), `chết ở ${x}, ${z}: giáp hay lõi rơi trúng người`);
     assert.ok(Math.hypot(n.x - 48, n.z - 6) > tru + 0.4, `chết ở ${x}, ${z}: lõi dính cột`);
     assert.ok(toi.has(`${Math.round(n.x / o)},${Math.round(n.z / o)}`), `chết ở ${x}, ${z}: không tới được lõi ở ${n.x.toFixed(1)}, ${n.z.toFixed(1)}`);
     assert.ok(BOSS.xac.every(([p, q, r]) => Math.hypot(n.x - xac.x - (xac.guong ? q : p), n.z - xac.z - (xac.guong ? p : q)) > r + 0.4) && xac.giap.every((g) => Math.hypot(g.x - n.x, g.z - n.z) > 1), `chết ở ${x}, ${z}: lõi nằm dưới xác`);
