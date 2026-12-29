@@ -324,17 +324,29 @@ Theo đề `briefs/dot65-camera-va-di-chay.md` phần A: camera khóa thẳng v�
 
 Tính trên 47.190 thế đứng ngẫu nhiên: người đứng yên, đang bay, hoặc vừa Dash. Lúc thân Scrapmaw ở ngoài màn thì vệt báo vẫn chạy qua người chơi và có mũi tên của luật 54. Chân người chơi không lần nào nằm dưới dãy ô trang bị. Lõi phòng phóng điện: dưới 0,1% thế đứng, khi người chơi vừa bay hoặc Dash vào vùng, thì chỗ né gần nhất hiện chậm tới 0,3 giây, nhưng lúc nào cũng thấy ngay một chỗ né khác xa hơn không quá 1,8 u. Bản 141 còn dùng khung 5, cũng đạt.
 
-**Pha 2 dùng khung riêng 5,2** (PROPOSED, GD-167). Bảng trên đo với thân pha 2 cũ. Hình mới rộng 6,5 u, ở khung 4,6 thì hay bị cắt mép. Đo lúc báo đòn, chỉ các đòn pha 2, từ 1500 thế đứng mỗi đòn (dòng 5,2 là 4000):
+**Pha 2 dùng khung riêng 5,4, lệch tối đa 6 u** (PROPOSED, GD-167). Bảng trên đo với thân pha 2 cũ. Hình mới rộng 6,5 u, ở khung 4,6 thì người chơi né ra góc xa là Scrapmaw tụt khỏi mép dưới. Chỉ cho màn chạm, máy tính giữ khung 6:
 
-| Khung | Thấy trọn miệng | Phần hình thấy được, nửa số lần | Một phần mười số lần tệ nhất | Bề ngang hình so với pha 1 ở khung 4,6 |
-|---|---|---|---|---|
-| 4,6 | 90% | 92% | Dưới 53% | 125% |
-| 5 | 93% | 98% | Dưới 59% | 115% |
-| 5,2 | 94% | 100% | Dưới 62% | 111% |
-| 5,4 | 95% | 100% | Dưới 66% | 106% |
-| 5,8 | 97% | 100% | Dưới 72% | 99% |
+1. Cỡ khung 5,4. Không lùi xa hơn: từ 5,8 trở lên thì pha 2 trông lại nhỏ hơn pha 1 (ở khung 4,6), và người chơi nhỏ hơn bản 139 (khung 5,7).
+2. Tâm nhìn vẫn nằm giữa người chơi và Scrapmaw, nhưng lệch được tới 6 u thay vì 4 u.
+3. Lúc lõi lộ thì bỏ giới hạn 1,5 u quanh lõi phòng, vì phòng không phóng điện lúc đó. Hết lộ thì về như cũ.
+4. Trần trôi 60 px thật mỗi giây của phần lệch, và khoảng giữ chân khỏi mép, không đổi.
+5. Đổi từ 4,6 sang 5,4 sau khi Scrapmaw đáp xuống, đừng lùi trong lúc nó đang vươn ra vì sẽ làm mất cảm giác nó lớn lên.
 
-Từ 5,8 trở lên thì pha 2 trông lại nhỏ hơn pha 1, nên không lùi xa hơn 5,4. Ở mọi cỡ, người chơi và ít nhất một chỗ né luôn trong khung ngay lúc báo. Miệng còn khuất chủ yếu ở cú lao thứ hai, khi nó vừa dừng ở đầu kia phòng, lúc đó đã có mũi tên của luật 54. Khung đổi từ 4,6 sang 5,2 sau khi Scrapmaw đáp xuống, đừng lùi trong lúc nó đang vươn ra vì sẽ làm mất cảm giác nó lớn lên. Trên máy tính khung 6 giữ nguyên.
+Đo bằng mã camera thật, chỉ ở pha 2:
+
+| Tình huống | Thấy gì | Khung 4,6 lệch 4 | Khung 5,4 lệch 6 |
+|---|---|---|---|
+| Đang báo đòn, thế đứng ngẫu nhiên | Trọn miệng | 90% | 96% |
+| Như trên | Người chơi và một chỗ né | 100% | 100% |
+| Lõi lộ, người chơi vào bắn như trong sim | Trọn lõi | 98 tới 100% | 100% |
+| Lõi lộ, người chơi cố chạy ra góc xa nhất, 2 giây đầu | Trọn lõi | 86% | 92% |
+| Như trên, 3 giây sau | Trọn lõi | 53% | 56% |
+| Như trên, 3 giây sau | Ít nhất nửa thân | 63% | 82% |
+
+Chạy hẳn ra góc xa thì không khung nào giữ được cả hai: phòng rộng hơn màn, mà trần trôi thì phải giữ. Lúc đó người chơi cách nó hơn 7 u, Tether cũng không tới. Hai dấu dưới đây lo phần còn khuất:
+
+- **Đòn từ ngoài màn**: mũi tên mép màn của luật 54, đã có.
+- **Dấu lõi** (PROPOSED, chưa có trong mã): lõi đang lộ mà tim lõi ở ngoài màn, cách mép dưới 0,9 u, hoặc nằm dưới dãy ô trang bị, thì hiện một dấu lõi sáng ở mép màn theo hướng nó, tránh các ô HUD. Dấu đập theo nhịp lõi, một giây cuối đập nhanh. Thấy lại lõi thì tắt ngay. Không ghi số, không ghi giây. Đang ngắm vào Scrapmaw mà có cả dấu đích của luật 37c thì chỉ hiện dấu lõi.
 
 ### 2.11 Luật chung của boss
 
@@ -426,7 +438,7 @@ Bỏ đòn gọi 2 Sting Krill (PROPOSED). Bảng cũ đã ghi có thể bỏ. K
 | Pha 2, lõi còn trên nửa | Một cú hãm, một cú đâm vách, lộ lõi, rồi Quét đuôi hoặc Đâm càng | 5 | Né, dụ nó đâm vách, áp vào bắn lõi, rút ra trước khi vỏ khép |
 | Pha 2, lõi còn từ nửa trở xuống | Hai cú hãm, một cú đâm vách, lộ lõi, rồi Quét đuôi hoặc Đâm càng | 5 | Như trên, phải né thêm một cú mới được bắn |
 
-Số nằm ở `config/chuong-1/`: `AttackPattern.csv`, `AttackSet.csv`, và các dòng `BS-1-P1-N3`, `BS-1-P1-N2`, `BS-1-P1-N1`, `BS-1-P2-LOI`, `BS-1-P2-LOI-NUA`, `BS-1-XT`, `BS-1-LOI-NAC` của `ThamSoDon.csv`. Mã đọc thẳng các hàng này từ `f74c1e23`. Luật 69 tới 69g có trong mã từ `b7f58b5f`, gd-qa đã chấm đạt (GD-164). Luật 72a có số trong config, mã Dev 3 đang viết:
+Số nằm ở `config/chuong-1/`: `AttackPattern.csv`, `AttackSet.csv`, và các dòng `BS-1-P1-N3`, `BS-1-P1-N2`, `BS-1-P1-N1`, `BS-1-P2-LOI`, `BS-1-P2-LOI-NUA`, `BS-1-XT`, `BS-1-LOI-NAC` của `ThamSoDon.csv`. Mã đọc thẳng các hàng này từ `f74c1e23`. Luật 69 tới 69g có trong mã từ `b7f58b5f`, luật 72a từ `fc7fc1d0` và `b68bf5ec`, gd-qa đã chấm đạt (GD-164). Thân pha 2 to có trong mã từ `10b85177`:
 
 - `AttackType` `Line` là vùng đứng yên dài `AttackLength` tính từ mép thân, rộng `AttackWidth`, thân không di chuyển, vật cản và trụ không chặn.
 - `AvailableAttackSetID` là đòn mở, `FollowUpAttackSetID` là đòn nối, `ClosingAttackSetID` là đòn khép.
@@ -454,7 +466,7 @@ Cỡ (PROPOSED): pha 1 cao 5,1 u, cả vòng quấn rộng khoảng 5,3 u trên 
 
 Không to hơn 2 u được: lối giữa trụ lõi phòng và vách chỉ còn trống 0,8 u, từ 2,1 u trở lên bắt đầu có cú đâm vướng trụ mà không lộ lõi. Thử trên mã game ở bán kính 2 u: 612 ô, mỗi ô hai lần, ô nào cũng dụ được cú húc, lâu nhất 30 giây. Bay ngẫu nhiên 20 phút trận thì nó không đứng kẹt lần nào, thân không lún vào vách hay trụ. Vệt lao rộng thêm nên phải bay xa thêm 0,6 u để né, bù bằng thời gian báo của ba cú lao.
 
-Camera trong trận (PROPOSED): cỡ khung lùi từ 5,7 ra 6 và lệch về phía Scrapmaw, tối đa 4 u, để thấy trọn thân nó mà người chơi không ra mép màn. Hết trận thì về khung thường. Trên điện thoại cỡ khung là 4,6 ở pha 1 và 5,2 ở pha 2, với cách đặt riêng ở mục 2.10.
+Camera trong trận (PROPOSED): cỡ khung lùi từ 5,7 ra 6 và lệch về phía Scrapmaw, tối đa 4 u, để thấy trọn thân nó mà người chơi không ra mép màn. Hết trận thì về khung thường. Trên điện thoại cỡ khung là 4,6 ở pha 1 và 5,4 ở pha 2, với cách đặt riêng ở mục 2.10.
 
 Số thử của trận (PROPOSED): mỗi xúc tu 27, lõi 72 chia bốn nấc, reset sau 10 giây không còn ai trong phòng. Tether cấp 1 gây 3 mỗi phát mỗi 0,8 giây, nên một xúc tu đứt sau 9 phát trúng và lõi vỡ sau 24 phát trúng, mỗi nấc 6 phát. HP cũ 600 cần 200 phát trúng, dài hơn nhiều mục tiêu 1,5 đến 2 phút (PROPOSED), nên đã bỏ. Scrapmaw miễn nhiễm Tê liệt để Stasis Gun không bỏ qua được cơ chế lộ lõi.
 
@@ -961,7 +973,7 @@ Dữ kiện Dave the Diver từ `docs/knowledge/indie/06-dave-the-diver-cau-truc
 
 | Ngày | Thay đổi | Lý do | Ai |
 |---|---|---|---|
-| 2026-12-29 | Mục 2.12: vùng va chạm pha 2 to theo hình mới, bán kính thân 1,4 thành 2 u, vệt lao 4 u, lõi 1,6 u, quét đuôi 3,6 u. Báo cú hãm 1,0 thành 1,25 giây, cú đâm 1,1 thành 1,4. Trần luật 72a 0,2 thành 0,25 giây. Mục 2.10: khung điện thoại pha 2 là 5,2. Chạy lại sim | Lead chê pha 2 bé, không đáng sợ bằng pha 1 (GD-167) | gd-combat |
+| 2026-12-29 | Mục 2.12: vùng va chạm pha 2 to theo hình mới, bán kính thân 1,4 thành 2 u, vệt lao 4 u, lõi 1,6 u, quét đuôi 3,6 u. Báo cú hãm 1,0 thành 1,25 giây, cú đâm 1,1 thành 1,4. Trần luật 72a 0,2 thành 0,25 giây. Mục 2.10: khung điện thoại pha 2 là 5,4, lệch tối đa 6 u, thêm dấu lõi. Chạy lại sim | Lead chê pha 2 bé, không đáng sợ bằng pha 1 (GD-167) | gd-combat |
 | 2026-12-29 | Luật 72a: mỗi lần thua Scrapmaw thì lần sau báo đòn lâu hơn 0,05 giây, tối đa 0,2. Chạy lại bảng sim, lần đánh đầu không đổi | Sim chương cho người mới 9 tới 12 lần đánh, 4 tới 7% kẹt chương. GDM đặt đích không quá 5 lần và dưới 1% kẹt (GD-164) | gd-combat |
 | 2026-12-29 | Mục 2.12: húc trụ lõi phòng cũng lộ lõi, cú hãm dừng trước cả trụ, luật 68e xét theo việc húc trụ trước khi tới người. Thêm luật 69g dội ngược và ngửa lên. Lấy đà cú đâm 1,2 thành 1,1 giây để giữ độ khó. Cỡ hình pha 1 từ 3 thành 4,24 u | GDM bổ sung GD-164, Art Lead đo đầu che lõi, cỡ theo hình trong game và khối 3D | gd-combat |
 | 2026-12-29 | Mục 2.12: Scrapmaw chỉ lộ lõi khi lao đầu vào vách. Viết lại luật 68e, 69, thêm 69a, 69c tới 69f. Bỏ cửa sổ B (điện lõi phòng). Cú đầu hãm trước vách 1,5 u, cú cuối đâm vách, lấy đà 1,2 giây, lộ 4,8 thành 5 giây. Chạy lại sim | Lead chơi bản 143, chê boss tự mở lõi (GD-164) | gd-combat |
