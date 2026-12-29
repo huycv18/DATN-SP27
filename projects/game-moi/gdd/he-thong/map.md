@@ -309,7 +309,7 @@ Lead 2026-12-29: "Map sẽ làm mới sau 1 ngày chứ không phải là phiên
 5. **Đồ trong hòm cố định theo seed.** Mở buổi sáng hay buổi chiều đều ra như nhau, thua rồi mở lại cũng vậy.
 6. **Co-op.** Cả nhóm dùng chung một danh sách đã lấy. Ít nhất một người về được trạm thì mọi thứ nhóm đã lấy trong chuyến tính là đã lấy. Cả nhóm thua thì map về như lúc xuất phát.
 7. **Khoang neo còn hỏng** thì không áp mục này: mọi chuyến dùng map chuyến đầu, luôn đủ đồ (mục 2.4.1).
-8. **Báo cho người chơi.** Sáng ra có một dòng ngắn: "Đêm qua bãi vỡ đã trôi khác đi."
+8. **Báo cho người chơi.** Sáng ra có một dòng ngắn: "Sau một đêm, bãi vỡ đã trôi khác đi."
 9. **Không kẹt.** Đo 200 seed: khu Gần và Giữa của một ngày luôn đủ vật liệu cho Xưởng, cho Khoang liên lạc, hoặc cho Cảng, tính từng khoang. Bán lỡ hay tiêu lỡ thì ngày sau có lại.
 
 Ví dụ: sáng ngày 3 người chơi mở hai hòm ở Tháp Đôi và khoan bốn node, rồi về. Chiều quay lại, hai hòm và bốn node đó đã trống nên phải bay xa hơn. Chuyến chiều thua giữa đường sau khi mở thêm một hòm ở Bãi Tàu Vỡ. Đêm đó hòm này lại còn nguyên, còn hai hòm buổi sáng thì vẫn trống.
@@ -907,7 +907,24 @@ Miệng ngách rộng 8 đến 10 u.
 
 - Mỗi chunk là một prefab. Marker là điểm đặt sẵn, không va chạm. Trường dữ liệu theo CFG-03 (mục 3.10).
 - Lưu theo thế giới: số ngày và seed của ngày, danh sách đã lấy trong ngày, mốc cố định đã biết, trạng thái map nhánh (cửa, boss, vật đã lấy, buồng đã cứu). Vùng đã khám phá trên bản đồ giữ qua chuyến và qua ngày (Lead 2026-12-29, GD-158). Địa hình của ngày hiện ở mọi ô đã mở. Container, quặng và Beacon hiện khi đã tới gần, giữ dấu tới hết ngày (GD-170, GD-176).
-- Danh sách đã lấy trong ngày gồm: mã node, hòm, món rời, Oxygen Cache đã lấy, đồ rơi còn nằm lại theo mã nguồn, số con đã mất của từng đàn ngày và đàn đêm, dấu đã thấy trên bản đồ. Dưới 10 KB. Chỉ ghi khi chuyến kết thúc mà có người về được, xóa khi ngủ. Ván cũ không có danh sách này thì coi như chưa lấy gì.
+- Danh sách đã lấy trong ngày (GD-176, luật ở mục 2.9.1), dưới 10 KB. Mã đọc từ map vừa dựng, không đặt mã mới:
+
+| Thứ | Mã lưu, ví dụ | Lưu gì | Dùng chung cho |
+|---|---|---|---|
+| Quặng, phế liệu rời, hòm ngoài trời | Mã node: `TN-001`, `11-13:T12` | Đã lấy | Sáng, chiều, đêm |
+| Hòm thường trong Station Cinder | Mã vật: `BOX-C2` | Đã mở | Sáng, chiều, đêm |
+| Đồ rơi từ node hay hòm chưa nhặt hết | Mã của node hay hòm đó, không dùng `drop:n` vì số này đếm lại mỗi chuyến | Từng `ItemID` và số còn lại | Sáng, chiều, đêm |
+| Oxygen Cache | Mã điểm: `CACHE-2` | Đã dùng | Sáng, chiều, đêm |
+| Driftlife ban ngày | Mã đàn, tức `groupId`: `EMBER:C1`, không lưu theo từng con `EMBER:C1:3` | Số con đã bắt hay đã hạ | Sáng, chiều |
+| Driftlife ban đêm | Mã đàn, để ở danh sách riêng | Số con đã bắt hay đã hạ | Đêm |
+| Dấu đã thấy trên bản đồ | Mã node, hòm, Beacon `BC-1`, ngách `NG-1` | Đã thấy | Sáng, chiều, đêm |
+
+- Đàn ngày và đàn đêm phải để hai danh sách. Cùng một mã có ở cả hai buổi nhưng là hai đàn khác nhau.
+- Mã trong The Wake và Station Cinder để riêng theo cảnh.
+- Luôn dựng map đủ rồi mới đánh dấu đã lấy. Bỏ vật ra trước khi dựng thì các vật sau đổi chỗ, đổi mã.
+- Danh sách ghi kèm số ngày, seed và `LayoutHash`. Khác một trong ba thì coi như chưa lấy gì. Nhờ vậy bản game mới đổi map giữa ngày không làm mất nhầm đồ. Mã không còn trên map thì bỏ qua, không báo lỗi.
+- Chỉ ghi khi chuyến kết thúc mà có người về được. Xóa khi ngủ. Ván cũ không có danh sách này thì coi như chưa lấy gì.
+- Không nằm trong danh sách này vì nhớ mãi: cửa, boss, buồng, vật truyện, loot của Scrapmaw (`BS-1:LOOT`), Blueprint đã học.
 - Host chọn nội dung và giữ trạng thái node, container, hazard. Đồng bộ ở [ky-thuat.md](ky-thuat.md) mục 2.2.
 - Khám phá là một lớp dữ liệu chung của nhóm, gộp từ mọi người chơi.
 
