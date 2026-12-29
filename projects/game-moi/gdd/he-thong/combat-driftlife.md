@@ -296,12 +296,14 @@ Theo đề `briefs/dot65-camera-va-di-chay.md` phần A: camera khóa thẳng v�
 
 **Dấu đích ở mép màn** (PROPOSED, GDM chọn 2026-12-29), chỉ cho màn chạm. Bù phần tầm bị khuất mà camera không động:
 
-1. **Hiện khi nào**: đang ngắm, và con đầu tiên mà đường ngắm chạm trong tầm món đang cầm có điểm chân ở ngoài khung hoặc nằm dưới HUD. Vật cản chặn đường ngắm thì không hiện. Thôi ngắm, hoặc đường ngắm rời con đó, thì tắt ngay.
+1. **Hiện khi nào**: đang ngắm, và con đầu tiên mà đường ngắm chạm trong tầm món đang cầm có điểm chân ở ngoài khung hoặc nằm dưới HUD. Riêng xúc tu của Scrapmaw thì xét chỗ đường ngắm chạm trên xúc tu, không xét chân neo. Vật cản chặn đường ngắm thì không hiện. Thôi ngắm, hoặc đường ngắm rời con đó, thì tắt ngay. Hết đạn thì không hiện. Đang chờ nhịp bắn thì vẫn hiện, để dấu không nháy.
 2. **Mỗi lúc một dấu**, đúng con sẽ trúng nếu bắn lúc này. Không dò con khác quanh đó.
-3. **Hình**: hình loài, đặt ở mép màn theo hướng con vật, tránh các ô HUD. Không ghi khoảng cách, không ghi tên.
+3. **Hình**: hình loài, đặt ở mép màn theo hướng con vật, tránh các ô HUD. Không ghi khoảng cách, không ghi tên. Loài chưa có hình, như Scrapmaw, thì chỉ có vòng ngắm và chấm giữa.
 4. **Không lẫn với mũi tên báo đòn** (luật 54). Mũi tên nghĩa là "nó đánh mình", dấu này nghĩa là "mình bắn được nó", nên khác hình và khác màu. Một con vừa ra đòn vừa bị ngắm thì hiện cả hai, đứng cạnh nhau, mũi tên giữ chỗ trước.
-5. **Có dấu thì trúng đủ tầm**: Plasma Rifle trúng tới 11 u ở mọi hướng. Chưa có dấu thì vẫn chặn như luật 37c.
+5. **Có dấu thì trúng đủ tầm**: Plasma Rifle trúng tới 11 u ở mọi hướng. Bắn mà không ngắm thì không có dấu, và vẫn chặn con ngoài khung như trên máy tính.
 6. **Plasma Tether và Stasis Gun cũng hiện dấu**. Hai món này vốn đã trúng con chưa thấy, nên dấu chỉ để người chơi biết, không đổi tầm. Dụng cụ khai thác không có dấu.
+
+Đã có trong mã từ `51997151`. Kiểm bằng 40.000 cảnh ngẫu nhiên có một tới năm con, có vật cản: 4.236 phát trúng con khuất đều có dấu, dấu luôn đúng con bị trúng, không dấu nào thừa hay đè HUD. Còn hai chỗ chưa theo luật, đã báo Dev 5: hết đạn vẫn hiện dấu, và xúc tu Scrapmaw đang xét theo chân neo nên 12% số thế ngắm hiện dấu dù chỗ ngắm vẫn thấy trên màn.
 
 **Scrapmaw, khung 4,2: đạt** (PROPOSED). Tính bằng mã thật `38eb2fd4`. "Đạt" là lúc báo đòn thì người chơi ở trong khung và thấy ngay ít nhất một chỗ né. Cách đặt camera trong trận, chỉ cho màn chạm:
 
@@ -886,6 +888,7 @@ Dữ kiện Dave the Diver từ `docs/knowledge/indie/06-dave-the-diver-cau-truc
 
 | Ngày | Thay đổi | Lý do | Ai |
 |---|---|---|---|
+| 2026-12-29 | Dấu đích: kiểm mã đạt, thêm luật cho xúc tu Scrapmaw, lúc hết đạn và loài chưa có hình | Dev 5 xong mã `51997151` và hỏi ba điểm (GD-160) | gd-combat |
 | 2026-12-29 | Soát trận Scrapmaw khung 4,2 trên mã thật, đạt. Cập nhật bảng thấy thân | Dev 1 xong mã `38eb2fd4` (GD-156) | gd-combat |
 | 2026-12-29 | Soát camera điện thoại trên mã thật của bản 141, đạt | Dev 1 xong mã `6b53b218` (GD-160) | gd-combat |
 | 2026-12-29 | Luật 37c viết lại, thêm luật dấu đích ở mép màn cho màn chạm, đóng Q12 | GDM chọn cách bù tầm Plasma Rifle, Lead muốn bớt chi tiết thừa nên không ghi khoảng cách (GD-160) | gd-combat |
