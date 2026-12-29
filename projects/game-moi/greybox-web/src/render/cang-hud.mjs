@@ -8,7 +8,7 @@ import { SO_TAM } from '../trade/so-tam.mjs';
 import { viTriDiem, vungSang } from '../trade/dich-vu.mjs';
 import * as thoai from '../data/thoai.mjs';
 import { CO, MAU, phongCanvas } from '../ui/mau.mjs';
-import { anhVat, anhMan, maMau } from '../ui/hinh-vat.mjs';
+import { anhVat, anhMan, maMau, urlHinh } from '../ui/hinh-vat.mjs';
 import { isNear, pxMay, coDoc } from './nhan.mjs';
 
 const NGUY = MAU.nguy;
@@ -83,6 +83,17 @@ function loiTikko(t) {
   return cau && t.stage === 'tutorial' && t.stats.delivered && i >= 0 ? { i, ten: cau.ten, cau: cau.cau } : null;
 }
 
+// Bong bóng hình của Tikko (ban-giao/art/mo-dau.md), ô xếp dọc theo o, đuôi ở góc dưới trái. Chưa có Linh thì tàu không có chữ (G51b).
+export const BONG_HINH = { file: 'ui/bong-tikko.webp', o: ['ghe', 'xin', 'cho', 'tra', 'oxy', 've', 'chao'], rong: 240, cao: 132, net: 2, duoi: [30, 127] };
+
+function bongCua(t, s, don) {
+  if (s.state === 'docking') return 'ghe';
+  if (s.state === 'waiting') return don && nac(don.patience / don.patienceMax) === 1 ? 'cho' : 'xin';
+  if (s.state === 'done') return 'tra';
+  if (!s.daGiao) return 'chao';
+  return t.stage === 'tutorial' ? 've' : 'tra'; // đơn đầu: đưa tờ hình vẽ rồi đi
+}
+
 export function moHinhVat(ctx) {
   const t = ctx.trade;
   const coBaoTri = !cangHong(t.stage);
@@ -99,6 +110,7 @@ export function moHinhVat(ctx) {
     const daVa = diem?.filter((d) => d.xong).length;
     return {
       i, ten: TAU[s.type] ?? 'Tàu lạ', dangDung: s.state === 'waiting' || s.state === 'done',
+      bong: ctx.game?.milestones?.['C1.6'] ? null : bongCua(t, s, don),
       don: don ? { ...mon(ctx, don.key), giay: Math.ceil(don.patience), ti: Math.max(0, don.patience / don.patienceMax) } : null,
       dichVu: hien ? {
         loai: dv.kind, ten: DICH_VU[dv.kind], sai: dv.wait > 0,
@@ -557,6 +569,13 @@ function bongBong(g, x, y, m) {
   dong.forEach((s, i) => chu(g, s, x + 16, y + 52 + i * CAO_CHU));
 }
 
+let hinhBong = null;
+function anhBong() {
+  if (typeof Image === 'undefined') return null;
+  if (!hinhBong) { const i = (hinhBong = new Image()); urlHinh(BONG_HINH.file).then((u) => { i.src = u; }); }
+  return hinhBong.complete && hinhBong.naturalWidth ? hinhBong : null;
+}
+
 const trongMan = (x, w) => kep(x, LE_X, SCREEN_W - LE_X - w);
 const trongCao = (y, h) => kep(y, LE_Y, 1080 - LE_Y - h);
 const trongDt = (y, h) => kep(y, 8, SCREEN_H - 8 - h); // màn thấp: thẻ được sát mép hơn
@@ -666,6 +685,17 @@ export function veChuCang(g, cam, ctx, tauO) {
     if (dt) phong(g, trongMan(m.loi.i ? s.x + dx : s.x - 221 - THE_DON * f, THE_DON * f), 50 * px, f, (x, y) => bongBong(g, x, y, m.loi));
     else bongBong(g, trongMan(s.x + dx, THE_DON), trongCao(s.y + dy, 132), m.loi);
   }
+
+  // Bong bóng hình: chót đuôi ngay trên tàu, lệch trái để không đè thẻ đơn bên phải.
+  const anh = m.tau.some((tau) => tau?.bong) && anhBong();
+  if (anh) m.tau.forEach((tau, i) => {
+    if (!tau?.bong) return;
+    const { o, rong, cao, net, duoi } = BONG_HINH;
+    const w = dt ? Math.max(rong, 120 * px) : rong; // điện thoại: rộng ít nhất 120 px thật
+    const ti = w / rong, s = at(tauO[i], 1);
+    g.drawImage(anh, 0, o.indexOf(tau.bong) * cao * net, rong * net, cao * net,
+      trongMan(s.x - 70 - duoi[0] * ti, w), trongDt(s.y - duoi[1] * ti, cao * ti), w, cao * ti);
+  });
 
   if (m.the) {
     const o = m.the.cho === 'dock' ? at(layout.docks[m.the.i]) : at(layout[m.the.cho]);

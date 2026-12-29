@@ -156,6 +156,7 @@ function deliver(ctx, st, dock) {
   dropOrder(t, order);
   bump(t.sold, order.key);
   ship.orderId = null;
+  ship.daGiao = true; // Cảng chọn bong bóng chào hay cảm ơn (cang-hud.mjs)
   ship.state = 'done';
   ctx.events.emit('trade:served', { dock: ship.dock, left });
   // Dịch vụ trước giao đã nhận thì thành dịch vụ sau giao, có đồng hồ riêng.

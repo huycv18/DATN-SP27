@@ -12,7 +12,7 @@ import { createCamera, datRong, RONG_CHUAN } from '../src/core/camera.mjs';
 import { createInput } from '../src/core/input.mjs';
 import { drawPort, shipSpot, promptSpot, CANH_CANG } from '../src/render/cang.mjs';
 import { datCaiDat, datManCham } from '../src/data/cai-dat.mjs';
-import { moHinhVat, hangDoiMay, nac, HINH, DICH_VU, datBangDt, maTrong } from '../src/render/cang-hud.mjs';
+import { moHinhVat, hangDoiMay, nac, HINH, DICH_VU, datBangDt, maTrong, BONG_HINH } from '../src/render/cang-hud.mjs';
 import * as cang from '../src/ui/man/cang.mjs';
 import * as chuanBi from '../src/ui/man/chuan-bi-ban.mjs';
 import * as buoiToi from '../src/ui/man/buoi-toi.mjs';
@@ -466,6 +466,35 @@ else test(TEN_LOI, () => {
   mo(thuong, THUONG);
   giao(thuong);
   assert.equal(moHinhVat(thuong).loi, null);
+});
+
+test('GD-166: chưa có Linh thì tàu dùng bong bóng hình theo lúc, có Linh thì thôi', () => {
+  const ctx = tao({ huongDan: true });
+  const t = mo(ctx, [{ key: SO_TAM.tutorialProduct, qty: 1 }]);
+  const bong = () => moHinhVat(ctx).tau.find(Boolean)?.bong;
+  cho(ctx, () => t.docks.some((d) => d.ship));
+  assert.equal(bong(), 'ghe');
+  cho(ctx, () => t.orders.length > 0);
+  assert.equal(bong(), 'xin');
+  const don = t.orders[0];
+  don.patience = don.patienceMax * 0.2;
+  assert.equal(bong(), 'cho');
+  t.hand = don.key;
+  dungO(ctx, t.layout.docks[don.dock]);
+  chay(ctx, 1, { interact: true, interactHeld: true });
+  assert.equal(bong(), 'tra');
+  cho(ctx, () => t.docks[don.dock].ship?.state === 'undocking');
+  assert.equal(bong(), 've');
+  t.docks[don.dock].ship.daGiao = false;
+  assert.equal(bong(), 'chao', 'đi mà chưa mua được');
+  ctx.game.milestones['C1.6'] = 1;
+  assert.equal(bong(), null);
+});
+
+test('GD-166: số ô bong bóng khớp bảng của Art', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const b = JSON.parse(await readFile(new URL('../anh/ui/bong-tikko.json', import.meta.url)));
+  assert.deepEqual({ ...BONG_HINH }, { file: b.file, o: b.o, rong: b.rong, cao: b.cao, net: b.net, duoi: b.duoi });
 });
 
 test('cộng đèn sau cùng: phần người khuất sau quầy không bị giữ lại, đèn mặt quầy không in hình người', async () => {
