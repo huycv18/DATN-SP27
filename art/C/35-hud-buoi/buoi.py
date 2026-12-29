@@ -39,24 +39,24 @@ def to_soi(H, KH, mt, ra):
     ti = dict(sang="Sáng", chieu="Chiều", toi="Tối"); XANH = "#8FE0B0"; CAMN = "#FF9A5A"
     def dan(o, t, x, y, co_, mau): i = H[t].resize((round(O * K * co_ / 22 if HINH[t][1] == 22 else O * K * co_ / HINH[t][1]),) * 2, Image.LANCZOS); m = Image.new("RGBA", i.size, mau); m.putalpha(i.getchannel("A")); o.alpha_composite(m, (round(x * K - i.width / 2), round(y * K - i.height / 2)))
     def dai(ngay, o3, dong):
-        o = Image.new("RGBA", (330 * K, 92 * K)); d = ImageDraw.Draw(o); x = 58; rong = [96 if a[1] == "nay" else 68 for a in o3]; w = 58 + sum(rong) + 4 * 2 + 6
+        o = Image.new("RGBA", (330 * K, 92 * K)); d = ImageDraw.Draw(o); x = 58; rong = [100 if a[1] == "nay" else 68 for a in o3]; w = 58 + sum(rong) + 4 * 2 + 6
         khung_tam = lambda x0, y0, w_, h_: o.alpha_composite(keo(tam, (w_ + 10) * K, (h_ + 10) * K, [17 * K] * 4), (x0 * K, y0 * K))
         khung_tam(0, 0, w, 52); d.text((5 * K + 29 * K, 5 * K + 14 * K), "Ngày", "#AAB6DC", F(13, 500), "mm"); d.text((34 * K, 40 * K), str(ngay), "#EAF1FF", F(22, 800), "mm")
         for (b, tt, *v), r in zip(o3, rong):
             h = 48 if tt == "nay" else 42; y = 26 - h / 2; q = gian(KH[tt], r, h); o.alpha_composite(q, (round((x + 5 - 4) * K), round((y + 5 - 4) * K))); X, Y = x + 5, y + 5; m = MUC if tt == "nay" else "#AAB6DC"
-            if tt == "nay": dan(o, b, X + 18, Y + 15.5, 22, m); d.text(((X + 60) * K, (Y + 15) * K), ti[b], m, F(17, 800), "mm"); l = d.textlength(v[1], F(13, 700)) / K; k = 16.5 if v[0] else 0; x1 = X + r / 2 - (l + k) / 2; v[0] and dan(o, v[0], x1 + 7, Y + 34.5, 15 if v[0] == "chuyen" else 14, m); d.text(((x1 + k) * K, (Y + 34.5) * K), v[1], m, F(13, 700), "lm")
+            if tt == "nay": dan(o, b, X + 18, Y + 15.5, 22, m); d.text(((X + 62) * K, (Y + 15) * K), ti[b], m, F(17, 800), "mm"); l = d.textlength(v[1], F(13, 700)) / K; k = 18 if v[0] else 0; x1 = X + r / 2 - (l + k) / 2; v[0] and dan(o, v[0], x1 + 7, Y + 34.5, 16, m); d.text(((x1 + k) * K, (Y + 34.5) * K), v[1], m, F(13, 700), "lm")
             elif tt == "toi": ds = [b] + v[0]; k = len(ds); [dan(o, t, X + r / 2 + (j - (k - 1) / 2) * 21, Y + 13.5, 18 if t == b else 16, m) for j, t in enumerate(ds)]; d.text(((X + r / 2) * K, (Y + 31.5) * K), ti[b], m, F(13, 600), "mm")
             else: mm = {"ve": XANH, "hong": CAMN, "bo": "#C6CDEB", "neo": XANH}[v[0]]; dan(o, b, X + r / 2 - 12, Y + 13.5, 17, "#6F78A8"); dan(o, v[0], X + r / 2 + 11, Y + 13.5, 18, mm); d.text(((X + r / 2) * K, (Y + 31.5) * K), v[1], mm, F(13, 600), "mm")
             x += r + 4
         l = round(d.textlength(dong, F(13, 700)) / K) + 18; khung_tam(0, 57, l, 24); d.text((14 * K, (5 + 57 + 12) * K), dong, "#EAF1FF", F(13, 700), "lm"); return o
-    ds = [dai(1, [("sang", "nay", "chuyen", "1 chuyến"), ("chieu", "toi", ["neo"]), ("toi", "toi", ["ban"])], "Còn 1 chuyến, rồi sửa neo"), dai(2, [("sang", "nay", "chuyen", "1 chuyến"), ("chieu", "toi", ["chuyen"]), ("toi", "toi", ["ban"])], "Còn 2 chuyến trước khi tối"),
-        dai(2, [("sang", "xong", "ve", "Đã về"), ("chieu", "nay", "chuyen", "1 chuyến"), ("toi", "toi", ["ban"])], "Còn 1 chuyến trước khi tối"), dai(9, [("sang", "xong", "hong", "Thất bại"), ("chieu", "xong", "bo", "Bỏ qua"), ("toi", "nay", None, "Bán, đi đêm")], "Tối: bán hàng hoặc đi đêm"),
-        dai(9, [("sang", "nay", "chuyen", "1 chuyến"), ("chieu", "toi", ["chuyen"]), ("toi", "toi", ["ban", "chuyen"])], "Còn 2 chuyến trước khi tối"), dai(1, [("sang", "xong", "ve", "Đã về"), ("chieu", "xong", "neo", "Sửa neo"), ("toi", "nay", "ban", "Bán hàng")], "Tối: Tikko ghé cảng")]
-    o = Image.new("RGB", (330 * K * 2, 92 * K * 3 + 420), "#3A3350")
-    for n, i in enumerate(ds): o.paste(i, ((n % 2) * 330 * K, (n // 2) * 92 * K), i); m = i.resize((330, 92), Image.LANCZOS); o.paste(m, (10 + (n % 3) * 335, 92 * K * 3 + 210 + (n // 3) * 100), m)
+    ds = [dai(1, [("sang", "xong", "ve", "Đã về"), ("chieu", "nay", "neo", "Sửa neo"), ("toi", "toi", ["ban"])], "Chiều nay: sửa Khoang neo"), dai(2, [("sang", "nay", "chuyen", "Ra ngoài"), ("chieu", "toi", ["chuyen"]), ("toi", "toi", ["ban"])], "Còn 2 chuyến trước khi tối"),
+        dai(2, [("sang", "xong", "ve", "Đã về"), ("chieu", "nay", "chuyen", "Ra ngoài"), ("toi", "toi", ["ban"])], "Còn 1 chuyến trước khi tối"), dai(9, [("sang", "xong", "hong", "Thất bại"), ("chieu", "xong", "bo", "Bỏ qua"), ("toi", "nay", None, "Bán, đi đêm")], "Tối: bán hàng hoặc đi đêm"),
+        dai(9, [("sang", "nay", "chuyen", "Ra ngoài"), ("chieu", "toi", ["chuyen"]), ("toi", "toi", ["ban", "chuyen"])], "Còn 2 chuyến trước khi tối"), dai(1, [("sang", "xong", "ve", "Đã về"), ("chieu", "xong", "neo", "Sửa neo"), ("toi", "nay", "ban", "Bán hàng")], "Tối: Tikko ghé cảng"), dai(4, [("sang", "xong", "ve", "Đã về"), ("chieu", "xong", "ve", "Đã về"), ("toi", "xong", "ve", "Đã bán")], "Hết ngày. Về Buồng ngủ đông")]
+    o = Image.new("RGB", (330 * K * 2, 92 * K * 4 + 520), "#3A3350")
+    for n, i in enumerate(ds): o.paste(i, ((n % 2) * 330 * K, (n // 2) * 92 * K), i); m = i.resize((330, 92), Image.LANCZOS); o.paste(m, (10 + (n % 3) * 335, 92 * K * 4 + 210 + (n // 3) * 100), m)
     dd = ImageDraw.Draw(o); x = 20
-    for t in HINH: dan2 = H[t].resize((108, 108), Image.LANCZOS); m = Image.new("RGBA", dan2.size, "#EAF1FF"); m.putalpha(dan2.getchannel("A")); o.paste(m, (x, 92 * K * 3 + 10), m); m = H[t].resize((O, O), Image.LANCZOS); w_ = Image.new("RGBA", m.size, "#EAF1FF"); w_.putalpha(m.getchannel("A")); o.paste(w_, (x + 42, 92 * K * 3 + 130), w_); x += 125
-    o.paste(mt, (x + 20, 92 * K * 3 + 40), mt); dd.text((1040, 92 * K * 3 + 220), "1:1 trên điện thoại", "#FFFFFF", F(8, 600)); o.save(ra)
+    for t in HINH: dan2 = H[t].resize((108, 108), Image.LANCZOS); m = Image.new("RGBA", dan2.size, "#EAF1FF"); m.putalpha(dan2.getchannel("A")); o.paste(m, (x, 92 * K * 4 + 10), m); m = H[t].resize((O, O), Image.LANCZOS); w_ = Image.new("RGBA", m.size, "#EAF1FF"); w_.putalpha(m.getchannel("A")); o.paste(w_, (x + 42, 92 * K * 4 + 130), w_); x += 125
+    o.paste(mt, (x + 20, 92 * K * 4 + 40), mt); dd.text((1040, 92 * K * 4 + 220), "1:1 trên điện thoại", "#FFFFFF", F(8, 600)); o.save(ra)
 
 if __name__ == "__main__":
     ra = ANH / "ui"; H = {k: hinh(v[0]) for k, v in HINH.items()}; KH = {k: khung_(k) for k in KHUNG}; mt = mui_ten(); c = O * K; to = Image.new("RGBA", (c * len(H), c)); [to.paste(i, (n * c, 0)) for n, i in enumerate(H.values())]

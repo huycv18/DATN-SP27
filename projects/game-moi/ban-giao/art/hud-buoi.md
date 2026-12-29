@@ -1,6 +1,6 @@
 # Hình dải buổi trong ngày (GD-178)
 
-Đủ hình cho dải Sáng, Chiều, Tối và ô buổi lúc bay, vào bản 147. Xem trước: `art/C/35-hud-buoi/to-buoi.png`, hàng dưới là cỡ thật trên điện thoại. Luật và chỗ đặt theo `ux-ui.md`, mục "Buổi trong ngày".
+Đủ hình cho dải Sáng, Chiều, Tối và ô buổi lúc bay, vào bản 147. gd-ux và GDM duyệt 2026-12-29. Xem trước: `art/C/35-hud-buoi/to-buoi.png`, hàng dưới là cỡ thật trên điện thoại. Luật và chỗ đặt theo `ux-ui.md`, mục "Buổi trong ngày".
 
 Số ghi theo px ở 962 x 325, máy tính nhân 1,6. Hình nét gấp 3. Bảng máy đọc: `greybox-web/anh/ui/buoi.json`.
 
@@ -29,6 +29,6 @@ Khung dài, tấm dòng chữ và ô buổi lúc bay dùng lại `dt-tam-tron.we
 
 - Thứ tự hình trong `buoi-h`: sang, chieu, toi, chuyen, ban, ve, hong, bo, neo.
 - Cỡ trong danh sách là cỡ nét, ô có lề. Hình buổi 22 px thì đặt ô 24 px.
-- Ở ô đang ở, hình quầy cạnh chữ "Bán hàng" thu còn 14 px. Để 16 px thì chạm viền cam.
+- Ô đang ở rộng 100 px, hình việc bên trong 16 px.
 - Hình một màu không có viền mực, vì phải đổi màu trên cả nền kem lẫn nền chàm. Nét hơi run để cùng bộ với HUD.
 - Bản máy tính chưa nạp `dt-tam-tron`, Dev thêm vào lúc nối.
