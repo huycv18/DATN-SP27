@@ -276,9 +276,9 @@ Hai loài Sau MVP cần thêm dấu hướng vẽ phẳng quanh chân: mặt gư
 
 #### Camera gần trên điện thoại (GD-156, GD-160)
 
-Theo đề `briefs/dot65-camera-va-di-chay.md` phần A: camera bám sát người, không nhìn trước, không trượt theo ngắm. Khung 3,6, cầm Stasis Gun hoặc Plasma Rifle thì 4,2, đổi êm trong 0,8 giây khi đổi món. Tính ngày 2026-12-29 ở khung 962 x 325. Phần camera dựng lại theo đề, phải chạy lại khi mã của bản 141 xong. Chưa thử trên máy thật.
+Theo đề `briefs/dot65-camera-va-di-chay.md` phần A: camera khóa thẳng vào người, không nhìn trước, không trượt theo ngắm. Khung 3,6, cầm Stasis Gun hoặc Plasma Rifle thì 4,2, đổi êm trong 0,8 giây khi đổi món. Tính ngày 2026-12-29 ở khung 962 x 325, camera chạy bằng mã của bản 141 (`6b53b218`). Chưa thử trên máy thật.
 
-**Bị đánh từ ngoài màn: đạt** (PROPOSED). 2.560 lượt trúng đòn của Arc Eel và Sting Krill, ở hai cỡ khung và lúc đang đổi cỡ: không lượt nào con vật khuất màn hay khuất HUD mà thiếu mũi tên của luật 54. Người ở giữa màn nên không còn cảnh mũi tên nằm ngược phía con vật. Driftmoth và Skitter Ray không có đòn.
+**Bị đánh từ ngoài màn: đạt** (PROPOSED). 24.872 lượt trúng đòn của Arc Eel và Sting Krill, ở hai cỡ khung, lúc đang đổi món, đang giữ luồng Tether, bật Giảm chuyển động, và ở mép cảnh nơi camera dừng lại: không lượt nào con vật khuất màn hay khuất HUD mà thiếu mũi tên của luật 54. Người ở giữa màn nên mũi tên luôn cùng phía với con vật, trừ góc phòng Cinder (2% thời gian con vật khuất). Driftmoth và Skitter Ray không có đòn.
 
 **Tầm bắn thật khi ngắm thẳng lên hoặc xuống.** Đo bằng mã bắn thật của bản web, tính từ tâm người tới tâm con vật. Ngắm ngang thì món nào cũng thấy và trúng đủ tầm.
 
@@ -303,7 +303,7 @@ Theo đề `briefs/dot65-camera-va-di-chay.md` phần A: camera bám sát ngư�
 5. **Có dấu thì trúng đủ tầm**: Plasma Rifle trúng tới 11 u ở mọi hướng. Chưa có dấu thì vẫn chặn như luật 37c.
 6. **Plasma Tether và Stasis Gun cũng hiện dấu**. Hai món này vốn đã trúng con chưa thấy, nên dấu chỉ để người chơi biết, không đổi tầm. Dụng cụ khai thác không có dấu.
 
-**Scrapmaw, khung 4,2: đạt** (PROPOSED). "Đạt" là lúc báo đòn thì người chơi ở trong khung và thấy ngay ít nhất một chỗ né. Cách đặt camera trong trận, chỉ cho màn chạm:
+**Scrapmaw: đạt ở khung 5 của bản 141, và ở khung 4,2 dự tính cho bản 142** (PROPOSED). Bản 141 chạy khung 5 với điểm 2 dưới đây, chưa có điểm 3 và mức 1,5 u: 23.561 thế đứng trên mã thật, đòn nào cũng thấy ngay chỗ né, chân người chơi nằm dưới dãy ô trang bị 0,2% số thế đứng. Số ở khung 4,2 còn tính trên bản dựng lại. "Đạt" là lúc báo đòn thì người chơi ở trong khung và thấy ngay ít nhất một chỗ né. Cách đặt camera trong trận, chỉ cho màn chạm:
 
 1. Lệch về phía Scrapmaw tối đa 4 u. Pha 2, khi người chơi đứng trong 4,4 u quanh lõi phòng thì tối đa 1,5 u, để thấy đường ra khỏi vùng phóng điện.
 2. Phần lệch trôi không quá 60 px thật mỗi giây.
@@ -886,6 +886,7 @@ Dữ kiện Dave the Diver từ `docs/knowledge/indie/06-dave-the-diver-cau-truc
 
 | Ngày | Thay đổi | Lý do | Ai |
 |---|---|---|---|
+| 2026-12-29 | Soát camera điện thoại trên mã thật của bản 141, đạt | Dev 1 xong mã `6b53b218` (GD-160) | gd-combat |
 | 2026-12-29 | Luật 37c viết lại, thêm luật dấu đích ở mép màn cho màn chạm, đóng Q12 | GDM chọn cách bù tầm Plasma Rifle, Lead muốn bớt chi tiết thừa nên không ghi khoảng cách (GD-160) | gd-combat |
 | 2026-12-29 | Camera trên điện thoại bỏ nhìn trước và bỏ trượt theo ngắm, trận Scrapmaw khung 4,2. Thêm bảng tầm bắn thật và đề xuất dấu đích ở mép màn cho Rifle | Lead chóng mặt ở bản 140 (GD-160) | gd-combat |
 | 2026-12-29 | Camera trên điện thoại: soát lại ở size 3,6, trận Scrapmaw từ 5 xuống 3,6 kèm ba thay đổi cách đặt camera. Không đổi số đòn | Lead muốn nhân vật to hơn, GDM giao (GD-156) | gd-combat |
