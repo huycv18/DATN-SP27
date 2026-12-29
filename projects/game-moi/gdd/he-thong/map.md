@@ -416,7 +416,8 @@ Thứ gì hiện lúc nào:
 | Đồng đội | Luôn hiện, kể cả ở vùng chưa mở sương | Không áp dụng | LOCKED |
 | Ember Mooring | Từ đầu | Có | LOCKED |
 | Lối vào Station Cinder | Khi truyện nhắc tới hoặc khi đã nhìn thấy | Có | LOCKED, điều kiện nhắc tới là PROPOSED |
-| Địa hình, xác tàu, lối vòng | Khi bay tới gần | Không, map mới thì sương phủ lại | LOCKED |
+| Vùng đã mở sương | Khi bay tới | Có, giữ mãi trong ván, sáng như lúc vừa mở | LOCKED, Lead 2026-12-29 (GD-170) |
+| Địa hình, xác tàu, lối vòng | Ở mọi ô đã mở, theo map của chuyến đang bay | Ô mở thì giữ, hình đổi theo map mới | PROPOSED, GD-170 |
 | Recall Beacon | Khi vào bán kính phát hiện | Không, Beacon đổi vị trí | LOCKED |
 | POI đặc biệt | Khi đã phát hiện | Không | LOCKED |
 | Ngách đang mở | Khi đã tới cách miệng ngách 8 u. Có dấu nhỏ trên Minimap | Không, ngách nào mở đổi mỗi chuyến | PROPOSED |
@@ -878,7 +879,7 @@ Miệng ngách rộng 8 đến 10 u.
 ### 6.1 Dữ liệu và lưu
 
 - Mỗi chunk là một prefab. Marker là điểm đặt sẵn, không va chạm. Trường dữ liệu theo CFG-03 (mục 3.10).
-- Lưu theo thế giới: seed của chuyến đang chạy, mốc cố định đã biết, trạng thái map nhánh (cửa, boss, vật đã lấy, buồng đã cứu). Vùng đã khám phá trên bản đồ giữ qua chuyến và qua ngày (Lead 2026-12-29, GD-158). Vật cản, container và Beacon ở Vành đai ngoài đổi mỗi chuyến nên chỉ hiện ở ô đã thấy trong chuyến đang bay.
+- Lưu theo thế giới: seed của chuyến đang chạy, mốc cố định đã biết, trạng thái map nhánh (cửa, boss, vật đã lấy, buồng đã cứu). Vùng đã khám phá trên bản đồ giữ qua chuyến và qua ngày (Lead 2026-12-29, GD-158). Địa hình của chuyến đang bay hiện ở mọi ô đã mở. Container, quặng và Beacon đổi chỗ mỗi chuyến nên chỉ hiện khi đã tới gần trong chuyến đó (GD-170).
 - Host chọn nội dung và giữ trạng thái node, container, hazard. Đồng bộ ở [ky-thuat.md](ky-thuat.md) mục 2.2.
 - Khám phá là một lớp dữ liệu chung của nhóm, gộp từ mọi người chơi.
 
