@@ -433,3 +433,28 @@ VO_LIN_27	Có đường qua Rạn vụn rồi.	80	UI-53
 NOI_ING_05	Tôi xem sơ đồ rồi. Nó bám bằng mấy cái neo. Bứt neo trước đã.	80	UI-53
 NOI_LIN_05	Trong tiếng rè có một đoạn cứ lặp lại. Chưa rõ là gì.	80	UI-53
 NOI_LIN_06	Tối nay mình bán gì ta? Thấy gì ngon thì tha về giùm.	80	UI-53
+tut.t67	Hôm nay bay được 2 chuyến trước khi tối	40	T67
+lbl.day.left2	Còn 2 chuyến trước khi tối	30	HTR-02
+lbl.day.left1	Còn 1 chuyến trước khi tối	30	HTR-02
+lbl.day.eve	Tối: mở cảng bán hàng	30	HTR-02
+lbl.day.eve_night	Tối: bán hàng hoặc đi đêm	30	HTR-02
+lbl.day.over	Hết ngày. Về Buồng ngủ đông	30	HTR-02
+lbl.day.d1_morning	Còn 1 chuyến, rồi sửa neo	30	HTR-02
+lbl.day.d1_noon	Chiều nay: sửa Khoang neo	30	HTR-02
+lbl.day.d1_eve	Tối: Tikko ghé cảng	30	HTR-02
+lbl.cell.trip	1 chuyến	10	HTR-02
+lbl.cell.sell	Bán hàng	10	HTR-02
+lbl.cell.sell_night	Bán, đi đêm	12	HTR-02
+lbl.used.back	Đã về	10	HTR-02
+lbl.used.sold	Đã bán	10	HTR-02
+lbl.used.fail	Thất bại	10	HTR-02
+lbl.used.skip	Bỏ qua	10	HTR-02
+lbl.used.repair	Sửa neo	10	HTR-02
+toast.phase.noon	Sang chiều. Còn 1 chuyến trước khi tối	40	HTR-02
+toast.phase.eve	Trời tối. Ra cảng mở bán	40	HTR-02
+toast.phase.eve_night	Trời tối. Bán hàng hoặc đi đêm	40	HTR-02
+lbl.gate.morning	Chuyến sáng. Về là sang chiều	36	UI-11
+lbl.gate.noon	Chuyến chiều. Về là trời tối	36	UI-11
+lbl.gate.night	Chuyến đêm. Về là hết ngày	36	UI-11
+lbl.gate.d1	Chuyến sáng. Về rồi sửa Khoang neo	36	UI-11
+lbl.gate.fail	Thất bại cũng mất buổi	30	UI-11
