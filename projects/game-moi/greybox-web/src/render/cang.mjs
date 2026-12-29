@@ -4,7 +4,7 @@
 import { so, toWorld, toScreen, parseKey } from '../trade/menu.mjs';
 import { HUONG_DOCK as OUT, SO_TAM } from '../trade/so-tam.mjs';
 import { viTriDiem } from '../trade/dich-vu.mjs';
-import { createCamera } from '../core/camera.mjs';
+import { createCamera, SCREEN_W } from '../core/camera.mjs';
 import { footprint } from './hinh.mjs';
 import { path, screenPoly, prism, cylinder, ring } from './khoi.mjs';
 import { shade, MAU } from './mau.mjs';
@@ -110,7 +110,7 @@ export function drawPort(g, baseCam, ctx, time, { lot = null, vach = null, dat =
   const co = tam.length > 0;
   const veLen = (v, { entry, box: b }) => {
     const k = cam.scale();
-    dan(v, entry.img, (b.x0 - P.X(cam.x, cam.z)) * k + 960, (b.y0 - P.Y(cam.x, cam.z)) * k + 540, (b.x1 - b.x0) * k, (b.y1 - b.y0) * k);
+    dan(v, entry.img, (b.x0 - P.X(cam.x, cam.z)) * k + SCREEN_W / 2, (b.y0 - P.Y(cam.x, cam.z)) * k + 540, (b.x1 - b.x0) * k, (b.y1 - b.y0) * k);
   };
   const veTam = (d) => veLen(g, d);
   // Đèn cửa neo chỉ sáng khi dock đó có tàu.

@@ -1,7 +1,7 @@
 // Màn trình chiếu đồ án (GD-117, briefs/dot33-trinh-chieu.md). Mở Demo với ?trinh-chieu=1 thì chạy lặp các cảnh,
 // dùng thẳng phần vẽ và hình của game. Không nạp src/tools nên không có HUD, menu hay bản lưu nào bị ghi.
 // Bấm phím hay chuột: nạp lại trang vào Home để chơi. Bỏ không 60 giây: nạp lại trang về đây.
-import { createCamera, SCREEN_W, SCREEN_H } from './core/camera.mjs';
+import { createCamera, SCREEN_W, SCREEN_H, RONG_CHUAN, le } from './core/camera.mjs';
 import { DT } from './core/loop.mjs';
 import { trangThaiMoi } from './game/index.mjs';
 import { step as sinhVat } from './creature/index.mjs';
@@ -191,8 +191,8 @@ export function chayTrinhChieu({ ctx, renderer, images, canvas, makeCanvas, cua 
     g.fillRect(0, 0, SCREEN_W, SCREEN_H);
     const phong = giua(1.07, 1.01, em(t / giay));
     const dat = (img, x, y, w, k, dy = 0) => { if (img) g.drawImage(img, SCREEN_W / 2 + (x - SCREEN_W / 2) * k, SCREEN_H / 2 + (y - SCREEN_H / 2) * k + dy, w * k, (w * k * img.height) / img.width); };
-    dat(anhMan('nen-mo-dau'), 0, 0, SCREEN_W, phong);
-    for (const [ma, x, y, w, nhip, pha] of NGUOI) dat(anhMan(ma), x, y, w, 1 + (phong - 1) * 2, 9 * Math.sin((gio * Math.PI * 2) / nhip + pha));
+    dat(anhMan('nen-mo-dau'), le(), 0, RONG_CHUAN, phong); // tranh 16:9 giữ giữa, hai bên là nền trời
+    for (const [ma, x, y, w, nhip, pha] of NGUOI) dat(anhMan(ma), le() + x, y, w, 1 + (phong - 1) * 2, 9 * Math.sin((gio * Math.PI * 2) / nhip + pha));
     g.fillStyle = MAU.dust;
     for (let i = 0; i < 46; i++) { // bụi trôi, chỗ và cỡ cố định theo số thứ tự
       const [a, b, c] = [(i * 0.618) % 1, (i * 0.755) % 1, (i * 0.57) % 1];

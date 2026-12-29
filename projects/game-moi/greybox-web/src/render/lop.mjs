@@ -236,7 +236,7 @@ export function layerReach(margin, profile, size = 5) {
 
 // Lớp nền của map chuyến kế, rải dần lúc còn ở trạm: map -> { khoa, viec }.
 const soan = new WeakMap();
-const khoaSo = (params) => JSON.stringify(Object.entries(params ?? {}).filter(([k]) => /^Layer(VisualProfile|Coverage)\./.test(k)));
+const khoaSo = (params) => SCREEN_W + JSON.stringify(Object.entries(params ?? {}).filter(([k]) => /^Layer(VisualProfile|Coverage)\./.test(k)));
 
 /** Rải trước một lát, trả true khi còn. */
 export function soanDecor(data, map, rng, params) {

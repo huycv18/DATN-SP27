@@ -4,6 +4,7 @@
 import { napCaiDat, coGiaoDien, giamChuyenDong, goiY } from '../data/cai-dat.mjs';
 import { apCoGiaoDien } from '../ui/man/cai-dat.mjs';
 import { trongVien } from '../map/vien.mjs';
+import { SCREEN_W, SCREEN_H } from '../core/camera.mjs';
 import { cacVung } from '../ui/hinh-vat.mjs';
 import { laDev } from '../data/dev.mjs';
 import { trongCinder, taoSuong, moSuong, bienCanh, bienSuong, vatBanDo, oCuaVat, khungBanDo, mauBanDo, docMapChon, cuaTheoPhim, diaDanhMoi, diaDanhDaBiet, xoayBanDo, tamWorldMap, TRON_MAP, giuTrongMap, phongQuanh, phongNay, khoaPhong } from './logic.mjs';
@@ -37,7 +38,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
   const man = canvas ?? ctx.render.canvas ?? doc.querySelector('canvas');
   const sangMan = toCanvas ?? ctx.render.toCanvas ?? ((e) => {
     const r = man.getBoundingClientRect();
-    return { x: ((e.clientX - r.left) / r.width) * 1920, y: ((e.clientY - r.top) / r.height) * 1080 };
+    return { x: ((e.clientX - r.left) / r.width) * SCREEN_W, y: ((e.clientY - r.top) / r.height) * SCREEN_H };
   });
 
   const trang = {
@@ -482,11 +483,11 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
     if (trang.che) {
       g.save();
       g.fillStyle = '#05070d';
-      g.fillRect(0, 0, 1920, 1080);
+      g.fillRect(0, 0, SCREEN_W, SCREEN_H);
       g.fillStyle = '#fff';
       g.font = '700 40px system-ui, sans-serif';
       g.textAlign = 'center';
-      g.fillText('Trạm ở hướng nào?  (H để bay tiếp)', 960, 540);
+      g.fillText('Trạm ở hướng nào?  (H để bay tiếp)', SCREEN_W / 2, SCREEN_H / 2);
       g.restore();
       return;
     }

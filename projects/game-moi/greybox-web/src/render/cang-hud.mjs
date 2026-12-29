@@ -1,6 +1,7 @@
 // Chữ, thẻ và thanh bám theo vật trong cảng: HCH-05, 06, 11, 13 đến 18 và thẻ tại chỗ UI-46 (ux-ui.md 2.7, 2.14).
 // moHinhVat là hàm thuần, chỉ đọc ctx.trade. veChuCang vẽ mô hình đó. Phần HUD ở mép màn: src/ui/man/cang.mjs.
 import { nhanPhim } from '../data/nhan-phim.mjs';
+import { SCREEN_W } from '../core/camera.mjs';
 import { so, price, productName, parseKey } from '../trade/menu.mjs';
 import { SO_TAM } from '../trade/so-tam.mjs';
 import { viTriDiem, vungSang } from '../trade/dich-vu.mjs';
@@ -470,7 +471,7 @@ function bongBong(g, x, y, m) {
   dong.forEach((s, i) => chu(g, s, x + 16, y + 52 + i * CAO_CHU));
 }
 
-const trongMan = (x, w) => kep(x, LE_X, 1920 - LE_X - w);
+const trongMan = (x, w) => kep(x, LE_X, SCREEN_W - LE_X - w);
 const trongCao = (y, h) => kep(y, LE_Y, 1080 - LE_Y - h);
 
 /** tauO: chỗ tàu đậu { x, z } theo thứ tự dock, do cang.mjs tính. */

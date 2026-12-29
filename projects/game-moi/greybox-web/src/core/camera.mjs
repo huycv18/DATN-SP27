@@ -1,6 +1,10 @@
 // Camera orthographic, góc xoay và góc nghiêng chỉnh được. Thuần tính toán, không đụng DOM.
-export const SCREEN_W = 1920;
+export const RONG_CHUAN = 1920; // khung 16:9: gốc tranh trạm, bố cục màn đầy và các luật tính theo mép màn
 export const SCREEN_H = 1080;
+export let SCREEN_W = RONG_CHUAN; // bề rộng khung thật, đổi theo màn hình (GD-152, ui/khung.mjs). Chiều cao giữ nguyên.
+export const datRong = (w) => { SCREEN_W = w; };
+/** Phần dôi ra mỗi bên so với khung 16:9 ở giữa. */
+export const le = () => (SCREEN_W - RONG_CHUAN) / 2;
 export const BASE_SIZE = 5;
 export const YAW = 45;
 export const PITCH = 45;
@@ -75,7 +79,7 @@ export function truotNgam(camera, p, input, tam) {
   const d = Math.hypot(dx, dz);
   if (!d) return null;
   // Phần của nửa màn mà một điểm lệch tâm (px) đã đi: 1 là chạm mép.
-  const phan = (x, y) => Math.max(Math.abs(x) / (SCREEN_W / 2), Math.abs(y) / (SCREEN_H / 2));
+  const phan = (x, y) => Math.max(Math.abs(x) / (RONG_CHUAN / 2), Math.abs(y) / (SCREEN_H / 2)); // khung 16:9 ở giữa: tỉ lệ màn không đổi cách trượt
   const P = camera.proj();
   const mep = 1 / (camera.scale() * phan(P.X(dx / d, dz / d), P.Y(dx / d, dz / d))); // u, từ người tới mép màn theo hướng ngắm
   const can = Math.min(TRUOT, Math.max(0, tam + QUA_TAM - mep));

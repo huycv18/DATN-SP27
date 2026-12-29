@@ -3,6 +3,7 @@
 import { el, veLaiPhim } from './bo.mjs';
 import { KIEU } from './kieu.mjs';
 import { CO } from './mau.mjs';
+import { SCREEN_W } from '../core/camera.mjs';
 import { noiTayCam } from './tay-cam.mjs';
 
 // data-ngoai: bấm chuột hay phím tắt được nhưng mũi tên không đi tới (thanh đáy, cột nhóm).
@@ -42,9 +43,12 @@ export function taoLop(khung, { doc = document, cua = window, vao = null } = {})
   function canh() {
     const r = khung.getBoundingClientRect();
     if (!vao) Object.assign(goc.style, { left: `${r.left}px`, top: `${r.top}px` });
-    goc.style.transform = `scale(${r.width / CO.rong})`;
+    // Khung giao diện rộng theo khung game, cao giữ 1080: HUD bám mép thật, màn đầy tự vào giữa (kieu.mjs .rong).
+    goc.style.setProperty('--ui-co-rong', `${SCREEN_W}px`);
+    goc.classList.toggle('rong', SCREEN_W > CO.rong);
+    goc.style.transform = `scale(${r.width / SCREEN_W})`;
     // Cỡ 48 px màn thật tính theo px của khung 1920, cho nút trên màn chạm (ui/cham.mjs). Bản PC không dùng.
-    goc.style.setProperty('--nut-cham', `${Math.ceil((48 * CO.rong) / (r.width || CO.rong))}px`);
+    goc.style.setProperty('--nut-cham', `${Math.ceil((48 * SCREEN_W) / (r.width || SCREEN_W))}px`);
   }
   canh();
   cua.addEventListener('resize', canh);

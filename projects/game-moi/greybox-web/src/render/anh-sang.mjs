@@ -10,7 +10,8 @@ import { pointInPoly } from './hinh.mjs';
 import { nong } from './nong.mjs';
 
 const NHO = 4; // thu nhỏ bản đồ sáng
-const [W, H] = [SCREEN_W / NHO, SCREEN_H / NHO];
+let W = SCREEN_W / NHO; // khung đổi bề rộng thì moKho dựng lại (GD-152)
+const H = SCREEN_H / NHO;
 const NAC = 5; // số nấc nhạt dần của một bóng
 const CHUYEN = 0.9; // giây, đi giữa nơi có ánh sáng và nơi chưa có
 const NANG = [190, 205, 255]; // vật cảnh: màu nắng
@@ -111,7 +112,11 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
     banNho.set(anh, c);
     return c;
   }
-  const moKho = () => { kho ??= { m: tam(), d: tam(), s: tam(), v: null }; };
+  const moKho = () => {
+    W = SCREEN_W / NHO;
+    if (kho && kho.m.c.width !== Math.floor(W)) kho = null;
+    kho ??= { m: tam(), d: tam(), s: tam(), v: null };
+  };
   let tt = { canh: null, luc: 0, w: new Map(), sua: null }; // nơi nào đang chiếu bao nhiêu phần, lần sửa phòng vừa xong
   const chapCu = new Map(); // đèn -> đợt chập đã báo tia lửa
   const moc = []; // giờ của các lần sáng tối trong một giây vừa qua

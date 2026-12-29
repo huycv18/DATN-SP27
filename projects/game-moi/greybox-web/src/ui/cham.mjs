@@ -1,6 +1,8 @@
 // GD-151: điều khiển và HUD cho màn chạm (ux/dien-thoai.md mục 1, 2). Tính bằng px thật của máy, không phóng theo khung 1920.
 // Chỉ main.mjs nạp file này khi là màn chạm. Cần và nút ghi vào nguồn ảo của core/input.mjs, luật chơi không đổi.
 import { el } from './bo.mjs';
+import { SCREEN_W } from '../core/camera.mjs';
+import { toanManHinhBiChan, xinToanManHinh } from './khung.mjs';
 import { hinhVat } from './hinh-vat.mjs';
 import { bienCss, PHONG } from './mau.mjs';
 import { KHUNG_NUT_PHU } from './kieu.mjs';
@@ -186,7 +188,7 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
   cua.addEventListener('pointerup', (e) => {
     if (daXin || e.pointerType !== 'touch') return;
     daXin = true;
-    doc.documentElement.requestFullscreen?.()?.catch?.(() => {});
+    if (!toanManHinhBiChan(doc)) xinToanManHinh(true, doc);
   }, true);
   cua.addEventListener('click', (e) => e.target.closest?.('.ui-the-muc-tieu,.dt-muc')?.classList.toggle('mo'));
   const [trai, phai, nutE] = [input.nguon(), input.nguon(), input.nguon()];
@@ -367,7 +369,7 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
       dungLai.hidden = !ctx.game || o === 'station';
       const r = canvas.getBoundingClientRect();
       const k = mo && ctx.data?.MapDisplay ? khungBanDo(ctx, 'minimap') : null;
-      const ti = r.width / 1920;
+      const ti = r.width / SCREEN_W;
       if (k) Object.assign(banDo.style, { left: `${r.left + k.x * ti}px`, top: `${r.top + k.y * ti}px`, width: `${k.w * ti}px`, height: `${k.h * ti}px` });
       banDo.hidden = !k;
       const mepMap = k ? r.left + k.x * ti : r.right;

@@ -18,7 +18,7 @@ import { CO_TRANH, PX_U_TRANH, PHONG, NPC, sangTranh, tuTranh, tranhDaSua, choNP
 
 const CAO = PX_U_TRANH; // px tranh từ chân tới đỉnh đầu
 // Vùng HUD trạm, px màn: dải nút ở trên cùng, thẻ mục tiêu ở góc trên phải.
-const HUD = { duoiNut: 108, theX: 1330, duoiThe: 404 };
+const HUD = { duoiNut: 108, get theX() { return SCREEN_W - 590; }, duoiThe: 404 };
 const XE = 9; // số dải khi màn hình cũ xé ngang
 const MUI = 64; // chỗ cho mũi tên mục tiêu ở trên bảng tên
 

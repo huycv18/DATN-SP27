@@ -1,6 +1,6 @@
 // Đi lại trong Station Ember (briefs/dot27-di-trong-tram.md, ux-tung-man.md U1.3).
 // Trạm có mặt phẳng XZ riêng, gốc ở điểm GOC của tranh. Tranh vẽ đúng phép chiếu 45, 45 của game, 55 px cho 1 u (DECISIONS.md 2026-12-25).
-import { createCamera, createFollow, SCREEN_W, SCREEN_H } from '../core/camera.mjs';
+import { createCamera, createFollow, SCREEN_W, SCREEN_H, RONG_CHUAN, le } from '../core/camera.mjs';
 import { param } from '../core/params.mjs';
 import { so } from '../trade/menu.mjs';
 import { giamChuyenDong, mayManCham } from '../data/cai-dat.mjs';
@@ -11,9 +11,9 @@ export const CO_TRANH = SCREEN_H / 2 / PX_U_TRANH; // cỡ khung mà 1 px tranh 
 const TAM = 83 / PX_U_TRANH; // u, đứng cách chỗ E chừng này (83 px tranh, U1.3) thì hiện lời nhắc
 const CHUA_HUD = 100; // px màn: khung được lên quá mép trên của tranh chừng này, để phòng trên cùng không nằm dưới HUD
 const tranh = createCamera({ size: CO_TRANH });
-const [LX, LY] = [GOC[0] - SCREEN_W / 2, GOC[1] - SCREEN_H / 2];
-export const sangTranh = (p) => { const s = tranh.toScreen(p.x, p.z); return { x: s.x + LX, y: s.y + LY }; };
-export const tuTranh = (x, y) => tranh.toWorld(x - LX, y - LY);
+const [LX, LY] = [GOC[0] - RONG_CHUAN / 2, GOC[1] - SCREEN_H / 2]; // px tranh, gốc theo khung 16:9
+export const sangTranh = (p) => { const s = tranh.toScreen(p.x, p.z); return { x: s.x - le() + LX, y: s.y + LY }; };
+export const tuTranh = (x, y) => tranh.toWorld(x - LX + le(), y - LY);
 // U1.3 ghi điểm theo tranh 1920 x 1080 có gốc ở giữa. Tranh nới mép thì điểm dời theo gốc.
 const diem = (x, y) => [x + LX, y + LY];
 

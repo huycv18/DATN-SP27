@@ -1,6 +1,6 @@
 // Vẽ một khung: nền trời, L4, L3, bóng, L2, bóng, sàn L1, vật đứng L1, L0, lớp đè.
 // Chỉ đọc ctx. Không ghi nhánh nào ngoài ctx.render.
-import { PX_U, DEFAULT_PROJECTION, SCREEN_W, SCREEN_H } from '../core/camera.mjs';
+import { PX_U, DEFAULT_PROJECTION, SCREEN_W, SCREEN_H, RONG_CHUAN } from '../core/camera.mjs';
 import { param } from '../core/params.mjs';
 import { MAU, shade } from './mau.mjs';
 import { footprint, screenBox, sortScene, shadowParams, lookDistance, blendReceiver, pointInPoly, hull, shadowPoint, receiverUnder, matNhan, BONG_TAU } from './hinh.mjs';
@@ -263,7 +263,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
 
   const stars = (() => {
     const r = ctx.rng.fork('sky');
-    return Array.from({ length: 220 }, () => [r() * SCREEN_W * 1.6, r() * SCREEN_H * 1.6, r() < 0.15 ? 3 : 2]);
+    return Array.from({ length: 220 }, () => [r() * RONG_CHUAN * 1.6, r() * SCREEN_H * 1.6, r() < 0.15 ? 3 : 2]);
   })();
   const occlusion = new Map(); // id vật che -> độ mờ 0..1
   const l0Admit = new Map(); // id mảnh L0 đang thấy -> được vẽ hay không
@@ -534,15 +534,16 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const b = ctx.map?.bounds;
       const [mx, my] = b ? basePoint((b.minX + b.maxX) / 2, (b.minZ + b.maxZ) / 2, 0, P) : [0, 0];
       const [cx, cy] = basePoint(cam.x, cam.z, 0, P);
-      const w = Math.max(entry.img.width, SCREEN_W);
-      const h = Math.max(entry.img.height, SCREEN_H);
+      const [w0, h0] = [Math.max(entry.img.width, RONG_CHUAN), Math.max(entry.img.height, SCREEN_H)];
+      const to = Math.max(1, SCREEN_W / w0); // khung rộng hơn hình thì phóng đều cả hai chiều, không kéo méo
+      const [w, h] = [w0 * to, h0 * to];
       const clamp = (v, lo) => Math.min(0, Math.max(lo, v));
       g.drawImage(entry.img, clamp(SCREEN_W / 2 + (mx - cx) * f - w / 2, SCREEN_W - w), clamp(SCREEN_H / 2 + (my - cy) * f - h / 2, SCREEN_H - h), w, h);
       return;
     }
     g.fillStyle = MAU.star;
     for (const [x, y, size] of stars) {
-      const sx = (((x - ox) % W) + W) % W - SCREEN_W * 0.3;
+      const sx = ((((x * SCREEN_W) / RONG_CHUAN - ox) % W) + W) % W - SCREEN_W * 0.3; // sao rải cho 16:9, giãn theo khung
       const sy = (((y - oy) % H) + H) % H - SCREEN_H * 0.3;
       if (sx >= 0 && sx < SCREEN_W && sy >= 0 && sy < SCREEN_H) g.fillRect(sx, sy, size, size);
     }

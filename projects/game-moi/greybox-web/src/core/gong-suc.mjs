@@ -1,6 +1,6 @@
 // Camera gồng sức khi Plasma Tether kéo con vật (GD-131, dot44-gong-suc.md). Chỉ là hình: không đổi thời gian bắt, tầm, tỉ lệ.
 // Mỗi bước cỡ khung được đặt lại từ đầu rồi mới nhân phần phóng, nên không bao giờ dồn sai số hay kẹt ở cỡ đang phóng.
-import { SCREEN_W, SCREEN_H } from './camera.mjs';
+import { SCREEN_W, SCREEN_H, RONG_CHUAN } from './camera.mjs';
 
 export const GONG = {
   nhich: 0.02, nhichGiay: 0.08, // vừa trúng
@@ -65,7 +65,7 @@ export function createGongSuc() {
         if (!v) continue;
         const p = cam.toScreen(v.x, v.z);
         const le = 108 * cam.scale();
-        xa = Math.max(xa, (Math.abs(p.x - SCREEN_W / 2) + le) / (SCREEN_W / 2), (Math.abs(p.y - SCREEN_H / 2) + le) / (SCREEN_H / 2));
+        xa = Math.max(xa, (Math.abs(p.x - SCREEN_W / 2) + le) / (RONG_CHUAN / 2), (Math.abs(p.y - SCREEN_H / 2) + le) / (SCREEN_H / 2));
       }
       const phong = Math.min(s.phong * (giam ? 0.5 : 1), xa ? Math.max(0, GONG.khung / xa - 1) : Infinity);
       cam.size /= 1 + phong;
@@ -86,7 +86,7 @@ export function dichOMep(cam, creatures, tru) {
   return (creatures ?? []).some((c) => {
     if (!c.attack || c.id === tru) return false;
     const p = cam.toScreen(c.x, c.z);
-    const xa = Math.max(Math.abs(p.x / (SCREEN_W / 2) - 1), Math.abs(p.y / (SCREEN_H / 2) - 1));
+    const xa = Math.max(Math.abs(p.x - SCREEN_W / 2) / (RONG_CHUAN / 2), Math.abs(p.y / (SCREEN_H / 2) - 1));
     return xa > 0.6 && xa < 1.4;
   });
 }

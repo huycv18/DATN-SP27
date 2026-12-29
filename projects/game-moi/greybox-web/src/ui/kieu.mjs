@@ -146,6 +146,21 @@ export const KIEU = `${NAP_PHONG}
 .ui-goc:has(.ui-tram:not([hidden])) .ui-bao{top:120px}
 .ui-trong{color:var(--ui-chu-phu);padding:48px;text-align:center}
 
+/* GD-152: khung rộng hơn 16:9. HUD bám mép khung thật. Màn đầy, Cảng và bản đồ giữ bố cục 16:9 ở giữa, chỉ nền phủ ra hai bên. */
+.ui-goc.rong{--ria:calc((var(--ui-co-rong) - 1920px) / 2)}
+.ui-goc.rong .ui-man-lop>:not([data-bay]),.ui-goc.rong .ui-cang,.ui-goc.rong .ui-hud-man.ban-do{left:var(--ria);right:var(--ria)}
+.ui-goc.rong .ui-man-lop>:not([data-bay]){isolation:isolate}
+.ui-goc.rong .ui-man,.ui-goc.rong .ui-hop-nen,.ui-goc.rong .ui-man-lop>.ui-tam-dung,.ui-goc.rong .ui-man-lop>.ui-mo-dau{background:none}
+.ui-goc.rong .ui-man::before,.ui-goc.rong .ui-hop-nen::before,.ui-goc.rong .ui-tam-dung::before,.ui-goc.rong .ui-mo-dau::before{content:'';position:absolute;inset:0 calc(-1 * var(--ria));z-index:-1;background:var(--ui-nen-mo)}
+.ui-goc.rong .ui-mo-dau::before{background:var(--ui-nen);z-index:-2}
+.ui-goc.rong .ui-tam-dung::before{background:radial-gradient(34% 70% at 50% 50%,color-mix(in srgb,var(--ui-hud-lot) 85%,transparent),color-mix(in srgb,var(--ui-hud-lot) 60%,transparent) 70%,color-mix(in srgb,var(--ui-hud-lot) 30%,transparent))}
+.ui-goc.rong .ui-man-lop .phu-toi,.ui-goc.rong .ui-man-lop .toi,.ui-goc.rong .ui-cai-dat::after{left:calc(-1 * var(--ria));right:calc(-1 * var(--ria))}
+.ui-goc.rong .ui-thanh-day{left:calc(-1 * var(--ria));right:calc(-1 * var(--ria));padding-inline:calc(120px + var(--ria))}
+/* Tranh 16:9 phủ theo chiều cao, hai bên tối dần. */
+.ui-goc.rong .ui-man-lop .ui-nen-tranh,.ui-goc.rong .ui-man-lop .ui-tranh-tram{-webkit-mask-image:linear-gradient(90deg,transparent,var(--ui-muc) 9%,var(--ui-muc) 91%,transparent);mask-image:linear-gradient(90deg,transparent,var(--ui-muc) 9%,var(--ui-muc) 91%,transparent)}
+.ui-goc.rong .ui-cargo{left:calc(1204px + 2 * var(--ria))}
+.ui-goc .ui-dong-chinh.mo{opacity:.5}
+
 .ui-che{position:absolute;inset:0;z-index:50;display:grid;place-items:center;pointer-events:auto;background:var(--ui-nen);color:var(--ui-chu);font-size:42px;font-weight:600;transition:opacity .2s}
 .ui-che.mo{opacity:0;pointer-events:none}
 .ui-qua-ngay{position:absolute;inset:0;z-index:50;display:grid;place-content:center;justify-items:center;gap:28px;pointer-events:auto;background:var(--ui-nen);color:var(--ui-chu);transition:opacity .8s;animation:ui-toi-dan .6s}

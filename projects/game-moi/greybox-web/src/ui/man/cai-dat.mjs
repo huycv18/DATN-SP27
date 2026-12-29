@@ -3,7 +3,8 @@
 import { el, thanhDay, phimDay, phim, dongChinh } from '../bo.mjs';
 import { bienCss, CO } from '../mau.mjs';
 import { nenTranh } from '../hinh-vat.mjs';
-import { CO_GIAO_DIEN, DO_SANG, MAC_DINH, datCaiDat, doSang, heSoSang, chatLuong, tuChonMuc, coGiaoDien, giuHayBam, dieuKhienCham, goiY, giamChuyenDong, giamNhapNhay, mucAm, tocDo } from '../../data/cai-dat.mjs';
+import { CO_GIAO_DIEN, DO_SANG, MAC_DINH, datCaiDat, doSang, heSoSang, chatLuong, tuChonMuc, coGiaoDien, giuHayBam, dieuKhienCham, goiY, giamChuyenDong, giamNhapNhay, mucAm, tocDo, tiLe, TI_LE } from '../../data/cai-dat.mjs';
+import { toanManHinhBiChan, xinToanManHinh } from '../khung.mjs';
 import { phimTach, veLai, laFocus } from './chung.mjs';
 
 export const id = 'cai-dat';
@@ -30,13 +31,17 @@ const TAT_BAT = [[false, 'Tắt'], [true, 'Bật']];
 const dat = (khoa) => (v) => datCaiDat({ [khoa]: v });
 const thanhAm = (id, khoa, nhom, ten, ta) => ({ id, ten, ta, gia: () => mucAm()[nhom], md: MAC_DINH[khoa], keo: { min: 0, max: 100, buoc: 10, chu: (v) => `${v}%` }, dat: dat(khoa) });
 const toanManHinh = () => !!document.fullscreenElement;
+const TI_LE_CHON = TI_LE.map((v) => [v, v === 'tu' ? 'Tự động' : v]);
 
 // co: mục chỉ hiện khi trình duyệt làm được. md: giá trị của phím R.
 const TRANG = [
   { ten: 'Hình ảnh', muc: [
-    { id: 'toan', ten: 'Toàn màn hình', co: () => document.fullscreenEnabled, gia: toanManHinh, md: false, ds: TAT_BAT,
-      dat: (bat) => (bat ? document.documentElement.requestFullscreen() : document.exitFullscreen())?.catch?.(() => {}),
-      ta: 'Phủ game kín màn hình. Tắt để chơi trong cửa sổ.' },
+    { id: 'ti-le', ten: 'Tỉ lệ khung hình', gia: tiLe, md: MAC_DINH.tiLe, ds: TI_LE_CHON,
+      dat: (v) => { datCaiDat({ tiLe: v }); window.dispatchEvent(new Event('resize')); }, // main.mjs và lớp giao diện cùng nghe
+      ta: 'Tự động thì cảnh phủ kín màn hình. Chọn tỉ lệ cố định thì có thể có dải đen.' },
+    { id: 'toan', ten: 'Chế độ màn hình', gia: toanManHinh, md: false, ds: [[true, 'Toàn màn hình'], [false, 'Cửa sổ']], mo: () => toanManHinhBiChan(),
+      dat: (bat) => xinToanManHinh(bat),
+      get ta() { return this.mo() ? 'Ứng dụng đang mở game không cho phủ kín màn hình.' : 'Toàn màn hình thì ẩn thanh của trình duyệt.'; } },
     { id: 'sang', ten: 'Độ sáng', gia: doSang, md: MAC_DINH.doSang, keo: { ...DO_SANG, chu: (v) => `${v}%` }, dat: dat('doSang'),
       ta: 'Kéo tới khi vừa đủ nhìn thấy cảnh phía sau.' },
     { id: 'chat', ten: 'Chất lượng hình', gia: () => (tuChonMuc() ? chatLuong() : 'tu'), md: 'tu', ds: [['tu', 'Tự động'], ['nhe', 'Nhẹ máy'], ['vua', 'Cân bằng'], ['dep', 'Đẹp nhất']], dat: (v) => datCaiDat(v === 'tu' ? { chatLuong: MAC_DINH.chatLuong, chatTay: false } : { chatLuong: v }),
@@ -92,6 +97,7 @@ export function dung(mo, lam = {}) {
       giai.textContent = m.ta;
     };
     b.chon = chon;
+    if (m.mo) b.classList.toggle('mo', m.mo());
     b.addEventListener('focus', chon);
     b.addEventListener('mouseenter', () => { b.focus({ preventScroll: true }); chon(); }); // cửa sổ mất focus thì sự kiện focus không tới
     return b;
@@ -125,7 +131,14 @@ export function dung(mo, lam = {}) {
     veLai(goc, dung({}, lam));
   }
   // Toàn màn hình đổi xong mới có sự kiện, kể cả khi thoát bằng Esc của trình duyệt.
-  const theoManHinh = () => { if (goc.isConnected) hang[0].capNhat(); else document.removeEventListener('fullscreenchange', theoManHinh); };
+  const theoManHinh = () => {
+    if (!goc.isConnected) { document.removeEventListener('fullscreenchange', theoManHinh); return; }
+    const i = muc.findIndex((m) => m.id === 'toan');
+    if (i < 0) return;
+    hang[i].capNhat();
+    hang[i].classList.toggle('mo', muc[i].mo());
+    if (dang.m === muc[i]) giai.textContent = muc[i].ta;
+  };
   document.addEventListener('fullscreenchange', theoManHinh);
   return goc;
 }

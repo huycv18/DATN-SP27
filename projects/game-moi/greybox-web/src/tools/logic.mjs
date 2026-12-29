@@ -3,6 +3,7 @@
 // Bản đồ chỉ vẽ từ vatTrenBanDo(), HUD chỉ vẽ từ moHinhHud(): muốn thêm thứ gì lên màn thì phải qua hai hàm này.
 
 import { giamChuyenDong } from '../data/cai-dat.mjs';
+import { SCREEN_W, le } from '../core/camera.mjs';
 import { nhiemVu, TEN_PHA, TRANG_BI } from '../game/index.mjs';
 import { khungVien } from '../map/vien.mjs';
 
@@ -116,15 +117,15 @@ export function khungBanDo(ctx, id) {
   const [w, h] = d.PanelSize;
   const giua = d.Anchor !== 'TopRight';
   // Đang đánh Scrapmaw thì Minimap còn nửa cỡ, để không che neo và dây điện (Art 2026-12-24).
-  if (id === 'minimap' && ['p1', 'transition', 'p2'].includes(ctx.boss?.state)) return { ...khungBanDo({ ...ctx, boss: null }, id), x: 1920 - d.Margin[0] - w / 2, w: w / 2, h: h / 2, tiLe: d.PixelPerU.map((v) => v / 2) };
+  if (id === 'minimap' && ['p1', 'transition', 'p2'].includes(ctx.boss?.state)) return { ...khungBanDo({ ...ctx, boss: null }, id), x: SCREEN_W - d.Margin[0] - w / 2, w: w / 2, h: h / 2, tiLe: d.PixelPerU.map((v) => v / 2) };
   return {
-    x: giua ? (1920 - w) / 2 : 1920 - d.Margin[0] - w,
+    x: giua ? (SCREEN_W - w) / 2 : SCREEN_W - d.Margin[0] - w,
     y: giua ? (1080 - h) / 2 : d.Margin[1],
     w, h, tiLe: d.PixelPerU,
     doDuc: ctx.params[`MapDisplay.${id}.BackgroundOpacity`],
     coNhoNhat: ctx.params[`MapDisplay.${id}.MinObstacleSize`],
     ...(id === 'world_map' && { x: WORLD_MAP_X, y: WORLD_MAP_Y }),
-    ...(id === 'world_map' && ctx.map?.rim?.vien && KHUNG_TRANH),
+    ...(id === 'world_map' && ctx.map?.rim?.vien && { ...KHUNG_TRANH, x: KHUNG_TRANH.x + le() }),
   };
 }
 
