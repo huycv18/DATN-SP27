@@ -123,7 +123,7 @@ export function createDongTac2() {
   const veThan = (w, b, g) => { const [c, s] = [Math.cos(g), Math.sin(g)]; const [x, z] = [w[0] - b.x, w[2] - b.z]; return [x * c + z * s, w[1], z * c - x * s]; };
 
   /** vach: { x, z } chỗ vừa húc (sự kiện boss:vach), chỉ cần ở khung lõi bắt đầu lộ. roi: giây của cảnh rời tổ, null là không. */
-  function capNhat({ boss, don: don_, faceDeg, mauThan = null, player, D, time, dt, giam = false, vach = null, roi = null, pha = boss.state }) {
+  function capNhat({ boss, don: don_, faceDeg, mauThan = null, player, D, time, dt, giam = false, vach = null, roi = null, giuDo = false, pha = boss.state }) {
     const muc = giam ? 0 : 1;
     const tamThan = { x: boss.x, z: boss.z };
     if (truoc && Math.hypot(boss.x - truoc.x, boss.z - truoc.z) > 2) { truoc = null; toc = [0, 0]; }
@@ -136,7 +136,7 @@ export function createDongTac2() {
     if (mauThan !== null) mauCu = mauThan;
     if (boss.exposed && !lo) { const g0 = huong ?? faceDeg * RAD; lo = { ...tamThan, g0, g: vach ? Math.atan2(vach.z - boss.z, vach.x - boss.x) : g0, luc: time }; khep = null; hamLuc = null; }
     if (!boss.exposed && lo && pha !== 'dead') { khep = { luc: time, mo, vo, ran: (boss.cracks ?? 0) > nacCu }; lo = null; }
-    if (pha === 'dead' && !chet) { chet = { luc: time, mo, vo, g: huong ?? faceDeg * RAD, doi: doiCu }; lo = null; for (const t of TEN) if (chan[t]) chan[t].kieu = chan[t].kieu === 'tua' ? 'tua' : 'do'; }
+    if (pha === 'dead' && !chet) { chet = { luc: time, mo, vo, g: huong ?? faceDeg * RAD, doi: doiCu, giu: 0 }; lo = null; for (const t of TEN) if (chan[t]) chan[t].kieu = chan[t].kieu === 'tua' ? 'tua' : 'do'; }
     if (pha !== 'dead') { nacCu = boss.cracks ?? 0; chet = null; }
     if (khep && time - khep.luc > 0.6) khep = null;
     if (dang && dang.name.startsWith('scrapmaw_charge') && donCu?.phase === 'active' && dang.phase === 'recover') hamLuc = { luc: time, dai: dang.name !== 'scrapmaw_charge_long' }, TEN.forEach((t) => { if (chan[t]) chan[t].chong = false; }); // cú đâm vách mà trúng người thì cũng hãm lại như vậy
@@ -207,11 +207,15 @@ export function createDongTac2() {
     } else if (pha !== 'dead') moc = [mo * Math.exp(-dt / 0.08), vo * Math.exp(-dt / 0.05)];
     let tC = 0;
     if (chet) {
+      const { tu, dai, lac, nhip } = CHET.giu;
+      const cho = Math.min(dai - chet.giu, time - chet.luc - tu); // giây phải khựng thêm ở khung này
+      if (giuDo && !giam && cho > 0) { chet.luc += cho; chet.giu += cho; }
       tC = Math.min(CHET.het, time - chet.luc);
       for (const k of ['ngua', 'dau', 'lan', 'ha', 'ham', 'rang', 'phong', 'thang', 'nang', 'ngang']) dich[k] = theoMoc(CHET[k], tC);
+      dich.lan += lac * Math.sin(chet.giu * TAU * nhip) * (1 - theoMoc(CHET.xac, tC));
       const len = Math.max(chet.mo, mem((tC - 0.05) / 0.25)); // chưa ngồi xong thì ngồi nốt trong lúc ưỡn
       moc = [len, theoMoc(CHET.vo, tC) * Math.max(chet.vo, mem(tC / 0.2))];
-      gDich = HUONG_CAM + 0.35 * kep(goc(chet.g - HUONG_CAM), -LO.ngucCam * RAD, LO.ngucCam * RAD); // ngực rỗng quay về camera
+      gDich = HUONG_CAM; // ngực rỗng quay về camera, xác luôn cùng một hướng nên chỗ nằm tính trước được (BOSS.xac)
       tau = 0.03;
     }
     if (!dang && !lo && !chet && roi === null && !hamLuc) { // rình: thở, đuôi vẽ hình số tám, thân nhấp nhô theo bước
@@ -245,13 +249,16 @@ export function createDongTac2() {
     for (let i = 3, tr = goiDuoi; i >= 0; i--) { duoi[i] += (tr - duoi[i]) * (1 - Math.exp(-dt / tre)); tr = duoi[i]; }
 
     const than = thanTheo(P, mo, duoi);
+    const phiaXac = boss.xac?.guong ? -1 : 1; // đầu xác đổ về bên C1 hay bên kia
+    const tayXac = (t) => (phiaXac < 0 ? { C1: 'C2', C2: 'C1', C3: 'C3' }[t] : t);
     if (chet) { // đổ vào dáng xác
       const [w, wDau] = [theoMoc(CHET.xac, tC), theoMoc(CHET.dauGuc, tC)];
-      than.m = than.m.map((q, i) => { const k = i > 6 ? wDau : w; return [...tron(q.slice(0, 3), XAC.than[i], k), q[3]]; });
-      than.dau = tron(than.dau, XAC.dau, wDau);
+      const soi = ([x, y, z]) => [x * phiaXac, y, z];
+      than.m = than.m.map((q, i) => { const k = i > 6 ? wDau : w; return [...tron(q.slice(0, 3), soi(XAC.than[i]), k), q[3]]; });
+      than.dau = tron(than.dau, soi(XAC.dau), wDau);
       than.ngua += (XAC.ngua * RAD - than.ngua) * wDau;
-      than.ben = don(tron(than.ben, XAC.ben, w));
-      for (const t of TEN) than.vai[t] = tron(than.vai[t], XAC.vai[t], w);
+      than.ben = don(tron(than.ben, XAC.ben.map((v2) => v2 * phiaXac), w));
+      for (const t of TEN) than.vai[t] = tron(than.vai[t], soi(XAC.vai[tayXac(t)]), w);
     }
     if (chet) doi = tron(chet.doi, boss.xac ? [boss.xac.x - boss.x, boss.xac.z - boss.z] : [0, 0], theoMoc(CHET.xac, tC)); // đổ vào chỗ đủ rộng, không chui vách
     doiCu = doi;
@@ -265,7 +272,8 @@ export function createDongTac2() {
     for (const t of TEN) lenh[t] = { k: 'di' };
     const nhanh = Math.abs(quay) > 2 || roi !== null;
     let tayRieng = null; // C1 lúc đâm càng
-    if (chet) for (const t of TEN) lenh[t] = { k: 'do', l: theoMoc(CHET.tay[t], tC), tau: 0.05 };
+    const buongTay = (t) => { const l = CHET.tay[tayXac(t)].at(-1)[1]; return [l[0], l[1] * phiaXac, l[2]]; };
+    if (chet) for (const t of TEN) { const ds = CHET.tay[t]; lenh[t] = { k: 'do', l: theoMoc([...ds.slice(0, -1), [ds.at(-1)[0], buongTay(t), 'm']], tC), tau: 0.05 }; }
     else if (lo) {
       const h = time - lo.luc;
       const con = boss.exposedTime ?? 9;
@@ -356,7 +364,7 @@ export function createDongTac2() {
     const cang = {};
     for (const t of TEN) {
       const M = veThan(chan[t].p, b0, g);
-      const buong = chet && tC > 0.5 ? CHET.tay[t].at(-1)[1] : null; // móng nằm xuôi theo tay trên sàn
+      const buong = chet && tC > 0.7 ? buongTay(t) : null; // móng nằm xuôi theo tay trên sàn
       const h = buong ? don([buong[1], -0.3, -buong[0]]) : chan[t].vach ? don([0.05, -0.15, -1]) : lo || chet ? don(tron(GOC_TAY[t].huong, don(tru3(GOC2[1].cang[t][4].slice(0, 3), GOC2[1].cang[t][3].slice(0, 3))), mo)) : GOC_TAY[t].huong;
       chan[t].h = don(tron(chan[t].h, h, 1 - Math.exp(-dt / 0.06)));
       cang[t] = tayTheo(t, than.vai[t], M, chan[t].h);
@@ -373,9 +381,9 @@ export function createDongTac2() {
     }
     while (cham.length && time - cham[0].luc > 1.4) cham.shift();
     if (nhin === null) nhin = mat;
-    if (chet) nhin = mat + XAC.quay * RAD * theoMoc(CHET.dauGuc, tC);
+    if (chet) nhin = mat + phiaXac * XAC.quay * RAD * theoMoc(CHET.dauGuc, tC);
     if (dang?.name === 'scrapmaw_tail' && T > 0.4 && T < 0.92 && player) nhin = mat + kep(goc(Math.atan2(player.z - boss.z, player.x - boss.x) - mat), -0.7, 0.7);
-    if (chet) XAC.giap.forEach((q, i) => { cang[`giap${i}`] = [[...q, 1.1]]; });
+    if (chet) XAC.giap.forEach((q, i) => { const o = boss.xac?.giap[i]; cang[`giap${i}`] = [[...(o ? veThan([o.x, 0.4, o.z], b0, g) : q), 1.1]]; });
     const d = dungDang2({ ...than, cang, g, doi, phong: P.phong, tho: giam || chet ? null : time * ((boss.cracks ?? 0) >= 2 ? 1.4 : 1), sauTho: (boss.cracks ?? 0) >= 2 ? 0.05 : 0.03 });
     const nhanhLoi = Math.min(3, [0.8, 1.4, 2.1, 3][Math.min(3, boss.cracks ?? 0)] * ((boss.exposedTime ?? 9) < 2 ? 1.5 : 1)); // lần mỗi giây, rạn càng nhiều nháy càng nhanh. Không quá 3 để khỏi hại mắt
     phaLoi = (phaLoi + nhanhLoi * dt) % 1; // cộng dồn để đổi nhịp không giật

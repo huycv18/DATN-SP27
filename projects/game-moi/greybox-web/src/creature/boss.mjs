@@ -181,6 +181,34 @@ export function createBoss(ctx, shared) {
     b.next = 1;
   }
 
+  // Chỗ xác nằm: gần chỗ chết nhất mà không chui vách, không giao cột lõi, đầu đổ sang bên nào cũng được (guong).
+  // Rồi tới chỗ hai cánh giáp văng ra và chỗ viên lõi lăn tới, không cái nào đè cái nào.
+  function choNam(v) {
+    const { zone: z, core: c } = room;
+    const tru = pillar();
+    const lot = (x, y, r) => x - r > z.minX && x + r < z.maxX && y - r > z.minZ && y + r < z.maxZ && Math.hypot(x - c.x, y - c.z) > r + tru;
+    const chan = (n) => BOSS.xac.map(([p, q, r]) => (n.guong ? [n.x + q, n.z + p, r] : [n.x + p, n.z + q, r]));
+    let nam = null;
+    for (const guong of [false, true]) for (let x = z.minX + 1; x < z.maxX; x += 0.2) for (let y = z.minZ + 1; y < z.maxZ; y += 0.2) {
+      const xa = Math.hypot(x - v.x, y - v.z);
+      if ((!nam || xa < nam.xa) && chan({ x, z: y, guong }).every((o) => lot(...o))) nam = { x, z: y, guong, xa };
+    }
+    nam ??= { x: v.x, z: v.z, guong: false };
+    const dat = chan(nam);
+    const tim = (r, ds) => { // chỗ trống đầu tiên cho một vật tròn bán kính r
+      for (const [lech, xa] of ds) {
+        const a = ((lech - 135) * Math.PI) / 180; // 0 độ là về phía camera
+        const q = { x: nam.x + Math.cos(a) * xa, z: nam.z + Math.sin(a) * xa };
+        if (lot(q.x, q.z, r) && isFree(ctx.map, q.x, q.z, 0.5) && dat.every(([x, y, s]) => Math.hypot(q.x - x, q.z - y) > r + s)) { dat.push([q.x, q.z, r]); return q; }
+      }
+      return null;
+    };
+    const quanh = (goc, xa) => xa.flatMap((d) => goc.map((g) => [g, d]));
+    const loi = tim(0.5, quanh([0, 15, -15, 30, -30, 50, -50, 75, -75, 110, -110, 145, -145, 180], [3.4, 3.8, 4.3, 5, 6])) ?? { x: v.x, z: v.z };
+    const giap = [1, -1].map((ben) => tim(0.85, quanh([70, 90, 50, 110, 130, 150, 30].map((g) => g * ben), [2.6, 3, 3.4, 3.9, 4.4, 5])) ?? { x: nam.x, z: nam.z });
+    return { x: nam.x, z: nam.z, guong: nam.guong, loi, giap: giap.sort((p, q) => p.x - p.z - q.x + q.z) }; // cánh bên trái màn trước
+  }
+
   function die() {
     const v = b.body.view;
     b.state = 'dead';
@@ -190,16 +218,8 @@ export function createBoss(ctx, shared) {
     b.core.view.attack = null;
     b.exposed = 0;
     ctx.events.emit('boss:down', { id: ID });
-    const z = room.zone;
-    const m = BOSS.xac;
-    b.xac = { x: Math.max(z.minX + m.x0, Math.min(z.maxX - m.x1, v.x)), z: Math.max(z.minZ + m.z0, Math.min(z.maxZ - m.z1, v.z)) };
-    const c = room.core;
-    const dz = b.xac.z - c.z; // nằm sát trụ quá thì né sang bên, khỏi xuyên trụ
-    if (Math.hypot(b.xac.x - c.x, dz) < 3) b.xac.x = c.x + (v.x < c.x ? -1 : 1) * Math.sqrt(9 - dz * dz);
-    // Lõi lăn ra sàn về phía camera, cách xác một khoảng để thấy mà nhặt. Bí chỗ thì nằm ngay tại thân.
-    const cho = [-8, 20, -55, 50, -90, 90].map((lech) => ((lech - 135) * Math.PI) / 180).map((a) => ({ x: b.xac.x + Math.cos(a) * 3.7, z: b.xac.z + Math.sin(a) * 3.7 }))
-      .find((q) => q.x > room.zone.minX + 1.2 && q.x < room.zone.maxX - 1.2 && q.z > room.zone.minZ + 1.2 && q.z < room.zone.maxZ - 1.2 && isFree(ctx.map, q.x, q.z, 0.5) && Math.hypot(q.x - c.x, q.z - c.z) > pillar() + 0.5);
-    addBossLoot(ctx, ctx.map, cho?.x ?? v.x, cho?.z ?? v.z);
+    b.xac = choNam(v);
+    addBossLoot(ctx, ctx.map, b.xac.loi.x, b.xac.loi.z);
   }
 
   // Hủy đòn đang ra và cả lượt.

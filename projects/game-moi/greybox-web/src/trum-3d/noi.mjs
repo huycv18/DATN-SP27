@@ -59,6 +59,7 @@ export async function noiTrum3D({ ctx, makeCanvas }) {
       const hinh = cua.hinh;
       trum.khoi.den = ctx.render.anhSang !== false && mucDen(); // máy tắt đèn thì da không phải bù ánh trụ
       trum.ve(g, cam, b, {
+        giuDo: ctx.phim?.dang() === 'P3' && ctx.phim.toiNoi?.() === false, // camera còn đang lia tới
         vach, roi: roiLuc === null ? null : time - roiLuc,
         don, serial, faceDeg: than?.faceDeg ?? 0, mauThan: than?.hp ?? null, mau: Object.fromEntries(Object.entries(neo).map(([id, c]) => [id, c.hp])), player: pl, time, dt, giam: giamChuyenDong(),
         D: (goc, dx = 0) => daiTrongPhong(b.state === 'p2' ? 14 : 12, phong, b.x + dx, b.z, goc),

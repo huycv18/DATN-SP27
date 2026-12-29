@@ -8,6 +8,7 @@ import { createDongTac2 } from '../src/trum-3d/dong-tac-2.mjs';
 import { HUONG_CAM } from '../src/trum-3d/dong-tac.mjs';
 import { RAD, goc, CHO_THAN } from '../src/trum-3d/so.mjs';
 import { isFree } from '../src/creature/geometry.mjs';
+import { BOSS } from '../src/creature/so-tam.mjs';
 import { daiTrongPhong } from '../src/render/tay.mjs';
 
 const DT = 0.02;
@@ -171,26 +172,71 @@ test('Chết: húc hướng nào thì ngực rỗng cũng quay về camera, thâ
   }
 });
 
-test('Hạ Scrapmaw ở nhiều chỗ trong phòng: lõi rơi ra sàn, cách tâm xác 3,7 u, trong phòng và không dính trụ', async () => {
-  for (const [x, z] of [42, 44, 46, 48, 50, 52, 54].flatMap((a) => [2, 4, 6, 8, 10].map((b) => [a, b])).filter(([a, b]) => Math.hypot(a - 48, b - 6) > 2.9)) {
-    const setup = { init: (ctx) => { ctx.game = { where: 'trip', flags: {}, storage: { items: {} }, rooms: {} }; ctx.c1 = c1; } };
-    const { ctx, step } = await createWorld(data, { modules: { params: setup, map, creature } });
-    ctx.events.emit('scene:request', { to: 'cinder' });
-    ctx.events.emit('door:open', { id: 'D2' });
-    ctx.player = { x: 48, z: 3, radius: 0.4, invulnerable: true };
-    step({});
-    for (const id of ['BS-1:NEO-N', 'BS-1:NEO-S', 'BS-1:NEO-E']) ctx.events.emit('creature:damage', { id, amount: 99, source: 'TOL-601' });
-    for (let i = 0; i < 101; i++) step({});
+/** Một phòng Cinder có trùm ở pha 2. giet(x, z): đặt trùm chết ở đó, trả viên lõi. */
+async function phongXac() {
+  const setup = { init: (ctx) => { ctx.game = { where: 'trip', flags: {}, storage: { items: {} }, rooms: {} }; ctx.c1 = c1; } };
+  const { ctx, step } = await createWorld(data, { modules: { params: setup, map, creature } });
+  ctx.events.emit('scene:request', { to: 'cinder' });
+  ctx.player = { x: 48, z: 3, radius: 0.4, invulnerable: true };
+  step({});
+  const giet = (x, z) => {
+    ctx.events.emit('boss:cheat', { lam: 'lai' });
+    ctx.map.nodes = ctx.map.nodes.filter((n) => n.id !== 'BS-1:LOOT');
     Object.assign(ctx.creatures.find((c) => c.id === 'BS-1'), { x, z });
     ctx.events.emit('boss:cheat', { lam: 'ha' });
-    const n = ctx.map.nodes.find((o) => o.id === 'BS-1:LOOT');
-    const xac = ctx.boss.xac;
-    assert.ok(Math.abs(Math.hypot(n.x - xac.x, n.z - xac.z) - 3.7) < 0.01, `chết ở ${x}, ${z}: lõi ở ${n.x.toFixed(1)}, ${n.z.toFixed(1)}`);
+    return ctx.map.nodes.find((n) => n.id === 'BS-1:LOOT');
+  };
+  return { ctx, giet, tru: ctx.map.solids.find((s) => s.id === 'CINDER:CORE').r };
+}
+/** Mọi chỗ tâm thân đứng được ở pha 2 (cách vách 2 u, không trùng cột), bước b u. */
+const choChet = (b, tru) => { const ds = []; for (let x = 42; x <= 54; x += b) for (let z = 2; z <= 10; z += b) if (Math.hypot(x - 48, z - 6) >= 2 + tru) ds.push([x, z]); return ds; };
+
+test('Chết ở đâu trong pha 2 thì xác 3D cũng không chui vách, không giao cột lõi, trượt không quá 3 u', async () => {
+  const { ctx, giet, tru } = await phongXac();
+  const dem = { thuong: 0, guong: 0 }; let xaNhat = 0;
+  for (const [x, z] of choChet(1, tru)) {
+    giet(x, z);
+    const b = ctx.boss;
+    dem[b.xac.guong ? 'guong' : 'thuong']++;
+    xaNhat = Math.max(xaNhat, Math.hypot(b.xac.x - x, b.xac.z - z));
     const d = createDongTac2();
     let r;
-    for (let t = 0; t < 4; t += DT) r = d.capNhat({ boss: t < 1 ? { ...ctx.boss, state: 'p2', cracks: 3 } : ctx.boss, faceDeg: 45, mauThan: 10, player: ctx.player, D: () => 6, time: t, dt: DT });
-    for (const q of [...r.dang.hang, [...r.dang.dau, 1.1]]) assert.ok(x + q[0] - q[3] > 39.9 && x + q[0] + q[3] < 56.1 && z + q[2] - q[3] > -0.1 && z + q[2] + q[3] < 12.1, `chết ở ${x}, ${z}: xác chui vách ở ${(x + q[0]).toFixed(1)}, ${(z + q[2]).toFixed(1)}`);
-    assert.ok(n.x > 40.5 && n.x < 55.5 && n.z > 0.5 && n.z < 11.5 && Math.hypot(n.x - 48, n.z - 6) > 1.7, `chết ở ${x}, ${z}: lõi dính trụ hay ra mép`);
-    assert.ok(isFree(ctx.map, n.x, n.z, 0.4), `chết ở ${x}, ${z}: người không đứng được chỗ lõi`);
+    for (let t = 0; t < 4; t += DT) r = d.capNhat({ boss: t < 1 ? { ...b, state: 'p2', cracks: 3 } : b, faceDeg: (x * 40 + z * 70) % 360, mauThan: 10, player: ctx.player, D: () => 6, time: t, dt: DT });
+    const giap = b.xac.giap.map((q) => [q.x - x, 0.4, q.z - z, 0.8]);
+    for (const q of [...r.dang.hang, [...r.dang.dau, 1], ...TEN.map((t) => r.dang.cang[t][3]), ...giap]) {
+      const [px, pz] = [x + q[0], z + q[2]];
+      assert.ok(px - q[3] > 39.9 && px + q[3] < 56.1 && pz - q[3] > -0.1 && pz + q[3] < 12.1, `chết ở ${x}, ${z}: xác chui vách ở ${px.toFixed(1)}, ${pz.toFixed(1)}`);
+      assert.ok(Math.hypot(px - 48, pz - 6) > tru + q[3] - 0.1, `chết ở ${x}, ${z}: xác giao cột ở ${px.toFixed(1)}, ${pz.toFixed(1)}`);
+    }
   }
+  console.log(`            ${JSON.stringify(dem)}, trượt xa nhất ${xaNhat.toFixed(1)} u`);
+  assert.ok(xaNhat < 3, `trượt ${xaNhat.toFixed(1)}`);
+});
+
+test('Chết ở đâu trong pha 2 thì lõi cũng nằm ngoài cột, không nằm dưới xác, người tới nhặt được', async () => {
+  const { ctx, giet, tru } = await phongXac();
+  const o = 0.25;
+  const toi = new Set(['164,24']); // ô người đứng được, loang từ cửa D2 (41, 6)
+  for (const k of toi) { const [i, j] = k.split(',').map(Number); for (const [a, b] of [[i + 1, j], [i - 1, j], [i, j + 1], [i, j - 1]]) if (a * o > 40.4 && a * o < 55.6 && b * o > 0.4 && b * o < 11.6 && isFree(ctx.map, a * o, b * o, 0.4)) toi.add(`${a},${b}`); }
+  assert.ok(toi.size > 1500, `vùng đi được chỉ có ${toi.size} ô`);
+  for (const [x, z] of choChet(0.5, tru)) {
+    const n = giet(x, z);
+    const { xac } = ctx.boss;
+    assert.ok(Math.hypot(n.x - 48, n.z - 6) > tru + 0.4, `chết ở ${x}, ${z}: lõi dính cột`);
+    assert.ok(toi.has(`${Math.round(n.x / o)},${Math.round(n.z / o)}`), `chết ở ${x}, ${z}: không tới được lõi ở ${n.x.toFixed(1)}, ${n.z.toFixed(1)}`);
+    assert.ok(BOSS.xac.every(([p, q, r]) => Math.hypot(n.x - xac.x - (xac.guong ? q : p), n.z - xac.z - (xac.guong ? p : q)) > r + 0.4) && xac.giap.every((g) => Math.hypot(g.x - n.x, g.z - n.z) > 1), `chết ở ${x}, ${z}: lõi nằm dưới xác`);
+  }
+});
+
+test('Cú đổ chờ camera P3 tới nơi, không quá 1 giây. Giảm chuyển động hay bỏ qua cảnh thì đổ ngay', () => {
+  const nga = (cho, giam = false) => { // giây từ lúc chết tới lúc ngực chạm thấp
+    const d = createDongTac2(); const b = { x: 44, z: 6, cracks: 3, core: { x: 48, z: 6 } };
+    for (let t = 0; t < 6; t += DT) { const r = d.capNhat({ boss: { ...b, state: t < 1 ? 'p2' : 'dead' }, faceDeg: 0, mauThan: 10, player: { x: 46, z: 4 }, D: () => 6, time: t, dt: DT, giam, giuDo: t - 1 < cho }); if (t > 1 && r.dang.dau[1] < 1.1) return t - 1; }
+    return 99;
+  };
+  const ngay = nga(0);
+  assert.ok(ngay > 1 && ngay < 1.6, `đổ ngay mất ${ngay.toFixed(2)}`);
+  assert.ok(Math.abs(nga(1.2) - ngay - 0.78) < 0.06, `chờ 1,2 giây: ${nga(1.2).toFixed(2)}`); // khựng từ giây 0,42
+  assert.ok(Math.abs(nga(9) - ngay - 1) < 0.06, `chờ mãi: ${nga(9).toFixed(2)}`);
+  assert.ok(Math.abs(nga(9, true) - ngay) < 0.06);
 });

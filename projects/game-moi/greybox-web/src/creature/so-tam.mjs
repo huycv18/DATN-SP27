@@ -13,6 +13,7 @@ export const BOSS = {
   nestRadius: 1.8,     // TẠM: thân quấn quanh lõi phòng
   anchorInset: 0.5,    // TẠM: neo lùi vào trong phòng để bắn trúng được
   chaseStop: 3.6,      // TẠM: tới gần chừng này thì thôi áp sát
-  xac: { x0: 3.9, x1: 4.7, z0: 4.1, z1: 3.9 }, // u, xác nằm bẹt cần chừng này chỗ về bốn phía, trùm chết sát vách thì trượt vào lòng phòng (GD-169)
+  // Dấu chân của xác nằm bẹt quay ngực về camera (GD-169): [lệch x, lệch z, bán kính] u, khớp XAC ở trum-3d/bang-dong-tac-2.mjs. Dáng soi gương thì đổi chỗ x và z.
+  xac: [[-0.5, 3.6, 0.3], [-0.9, 2.7, 0.65], [-0.7, 1.5, 0.95], [-0.2, 0.5, 1.2], [0.5, -0.4, 1.25], [1.1, -1.4, 1.15], [1, -2.7, 1.15], [-1.2, -2.1, 0.4], [-2.8, 0.4, 0.5], [1.7, 1.1, 0.5]],
   coreDelay: 8,        // TẠM: phòng chờ bấy lâu sau khi vào pha 2 mới phóng lần đầu
 };
