@@ -7,10 +7,10 @@ from PIL import Image, ImageDraw
 from scipy.ndimage import gaussian_filter, label, mean, sum as tong, center_of_mass, maximum_filter
 from cat_hang import nho, den, chu, ANH
 MON = {"va": "Bộ vá vỏ", "cap": "Cáp kéo tàu", "loc": "Lõi lọc khí", "nhiet": "Tấm chắn nhiệt", "pin": "Pin khởi động", "day": "Bình đẩy", "te": "Thuốc tê"}
-def cat(f, hang, ten, co=None):
-    """Tách từng vật khỏi nền xanh. hang: số ô mỗi hàng, vật thuộc ô nào tính theo tâm. co: cạnh vuông (đặt giữa), None thì giữ nguyên cỡ tờ."""
+def cat(f, hang, ten, co=None, lo=60):
+    """Tách từng vật khỏi nền xanh. hang: số ô mỗi hàng, vật thuộc ô nào tính theo tâm. co: cạnh vuông (đặt giữa), None thì giữ nguyên cỡ tờ. lo: lỗ nền nhỏ nhất còn đục, px."""
     c = np.asarray(Image.open(D / "goc" / f).convert("RGB"), "f4"); nen = np.median(c[:16].reshape(-1, 3), 0); q = gaussian_filter(np.abs(c - nen).sum(2), .8); v, n = label(q < 24); i = np.arange(1, n + 1); mot = np.ones_like(q)
-    bo = np.isin(v, i[(tong(mot, v, i) > 60) & (mean(q, v, i) < 12)]); vat, n2 = label(~bo); j = np.arange(1, n2 + 1); bo |= np.isin(vat, j[tong(mot, vat, j) < 300]); a = np.clip(gaussian_filter((~bo).astype("f4"), 1.1) * 3 - 1.9, 0, 1); H, W = v.shape; dau = np.cumsum([0] + hang)
+    bo = np.isin(v, i[(tong(mot, v, i) > lo) & (mean(q, v, i) < (12 if lo > 20 else 20))]); vat, n2 = label(~bo); j = np.arange(1, n2 + 1); bo |= np.isin(vat, j[tong(mot, vat, j) < 300]); a = np.clip(gaussian_filter((~bo).astype("f4"), 1.1) * 3 - 1.9, 0, 1); H, W = v.shape; dau = np.cumsum([0] + hang)
     o_ = np.array([-1] + [int(dau[r := int(y // (H / len(hang)))] + x // (W / hang[r])) for y, x in center_of_mass(~bo, vat, j)]); ra = {}
     for k, t in enumerate(ten):
         m = np.clip(gaussian_filter(maximum_filter((o_[vat] == k).astype("f4"), 5), .6), 0, 1); i = Image.fromarray(np.dstack([c, a * m * 255]).astype("uint8")); i = i.crop(i.getchannel("A").point(lambda z: 255 if z > 60 else 0).getbbox())

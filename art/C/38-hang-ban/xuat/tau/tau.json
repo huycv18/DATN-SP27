@@ -1,0 +1,20 @@
+{
+ "ghi_chu": "GD-183. px của hình tàu trong tam-concept/E/45. Khung lớp rong x cao, góc trên trái hình tàu nằm ở (tauX, tauY) của khung. Bản _doc: lật ngang cả khung và tàu. cap: lớp vẽ sau tàu, còn lại vẽ trước.",
+ "rong": 460,
+ "cao": 372,
+ "tauX": 72,
+ "tauY": 104,
+ "tau": [
+  "TA01",
+  "TA02"
+ ],
+ "mon": [
+  "va",
+  "cap",
+  "loc",
+  "nhiet",
+  "pin",
+  "day",
+  "te"
+ ]
+}
