@@ -1,6 +1,7 @@
 // UI-19 Sổ tay: mục, danh sách, nội dung.
 import { el, man, panel, hang } from '../bo.mjs';
 import { urlHinh } from '../hinh-vat.mjs';
+import { laDtMay, dungSoTay } from '../man-dt.mjs';
 import { laFocus, nutDong } from './chung.mjs';
 
 export const id = 'so-tay';
@@ -17,6 +18,7 @@ const hinhSo = (f) => {
 };
 
 export function dung(mo, lam = {}) {
+  if (laDtMay()) return dungSoTay(mo, lam, mo.hinh && hinhSo(mo.hinh));
   return man({
     ten: 'Sổ tay',
     phai: laFocus(nutDong(lam.dong)),

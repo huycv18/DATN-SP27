@@ -143,6 +143,21 @@ ${M} .md{right:calc(var(--mr) + 16px);bottom:calc(var(--mb) + 8px);width:236px;h
 /* Đang kéo Độ sáng: mọi thứ mờ đi để thấy cảnh phía sau, trừ hàng đang kéo. */
 ${M}.soi{background:transparent}
 ${M}.soi>:not(.tam,.ui-nen-tranh),${M}.soi .tam::before,${M}.soi .hang:not(.dang-keo){opacity:.25}
+/* Sổ tay (3e). */
+${M}.so-tay{--ds:260px}
+@media (max-width:899px){${M}.so-tay{--ds:220px}}
+${M}.so-tay .nap{right:calc(var(--mr) + 4px)}
+${M}.so-tay .tam{right:auto;width:var(--ds)}
+${M}.so-tay .hang{width:100%;text-align:left}
+${M}.so-tay .dau{position:static;width:24px;height:24px;margin:0}
+${M}.so-tay .hang-chip{right:calc(var(--mr) + 140px)}
+${M}.so-tay .dong{right:calc(var(--mr) + 12px)}
+${M} .trang-so{left:calc(var(--ml) + var(--ds) + 22px);right:calc(var(--mr) + 14px);top:46px;bottom:calc(var(--mb) + 67px);background:var(--ui-trang);border-radius:10px}
+${M} .trang-so .cuon{display:flex;flex-direction:column;gap:4px;padding:6px 12px;font-size:14px;line-height:18px}
+${M} .trang-so b{position:static;font-size:16px;font-weight:800;line-height:20px}
+${M} .trang-so .hinh-so{position:relative;flex:1;min-height:120px}
+${M} :is(.hinh-so,.phong-so) img{inset:0;height:100%!important;filter:none}
+${M} .phong-so{inset:0;background:var(--ui-trang)}
 /* Tạm dừng (3d). */
 ${M} .khung-dung{left:calc(50% - 160px);width:320px;top:calc(50% - 138px);height:290px;${vien('dt-khung-bat', 66, '33px', '5px')}}
 ${M} .nap-dung{left:calc(50% - 98px);width:196px;top:calc(50% - 156px);height:36px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;${vien('dt-khung-nap', 42, '21px', '5px')}}
@@ -330,6 +345,33 @@ export function dungCaiDat({ muc, trang, cacTrang, nen, he }, lam = {}) {
   };
   globalThis.document?.addEventListener?.('fullscreenchange', theoManHinh);
   return goiCaiDat;
+}
+
+export function dungSoTay(mo, lam, hinh) {
+  const muc = mo.muc.map((m) => ({ ...m, khoa: `muc:${m.id}`, lam: () => lam.chonMuc?.(m.id) }));
+  const ds = el('div', 'cuon', mo.ds.map((d) => nutM(`hang${d.chon ? ' chon' : ''}`, `dong:${d.id}`, [
+    el('span', 'ten-hang', d.ten), d.xong && el('i', 'dau dat'),
+  ], () => lam.chonDong?.(d.id))));
+  ds.dataset.cuon = `so-tay:${muc.find((m) => m.chon)?.id}`;
+  const chon = mo.ds.find((d) => d.chon);
+  const trang = el('div', 'cuon', [el('b', null, chon?.ten), mo.noiDung.map((c) => el('p', null, c))]);
+  trang.dataset.cuon = `noi-dung:${chon?.id}`;
+  const e = goc([el('i', 'bat'), dau('Sổ tay'), el('div', 'tam', ds), el('div', 'trang-so', trang), chip(muc), dong(lam.dong)]);
+  e.classList.add('so-tay');
+  if (hinh) {
+    const phong = () => {
+      const to = nutM('phong-so', 'thu-hinh', hinh.cloneNode(), () => { to.remove(); nut.focus(); });
+      to.dataset.xacNhan = '1';
+      to.dataset.lui = '1';
+      to.setAttribute('aria-label', 'Thu hình');
+      e.append(to);
+      to.focus();
+    };
+    const nut = nutM('hinh-so', 'phong-hinh', hinh, phong);
+    nut.setAttribute('aria-label', 'Phóng to hình');
+    trang.append(nut);
+  }
+  return e;
 }
 
 /** Tạm dừng (3d): một cột bốn nút giữa màn, hỏi bỏ chuyến dùng hộp hỏi chung. */

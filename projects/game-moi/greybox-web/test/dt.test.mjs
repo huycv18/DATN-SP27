@@ -6,6 +6,70 @@ import { KIEU_TUI, chiChamTrenNut } from '../src/ui/tui.mjs';
 import { hinhViec } from '../src/ui/cham.mjs';
 import { dongShop, dongXuong } from '../src/ui/man-dt.mjs';
 import { giaKe, giaTai } from '../src/ui/bo.mjs';
+import * as soTay from '../src/ui/man/so-tay.mjs';
+
+test('Sổ tay 962 x 325: đọc lời Linh trước hình, chạm đổi mục và dòng, phóng hình, đóng, giữ ba cột PC', async () => {
+  const cu = globalThis.document;
+  const nghe = new Map();
+  let cham = true;
+  let css;
+  const tao = (the) => ({
+    the, nodeType: 1, con: [], style: {}, dataset: {}, classList: { add() {} },
+    append(...ds) { this.con.push(...ds); },
+    addEventListener(t, f) { nghe.set(`${this.dataset.khoa}:${t}`, f); },
+    setAttribute() {}, focus() {}, cloneNode() { return tao(the); },
+    remove() { this.daThu = true; },
+  });
+  globalThis.document = {
+    createElement: tao, querySelector: () => cham, getElementById: () => css,
+    head: { append(e) { if (e.id === 'dt-man-kieu') css = e.con[0]; } },
+  };
+  try {
+    const cau = 'Linh đọc được: trong xác Cinder có Scrapmaw ôm cái lõi.';
+    const mo = {
+      ...soTay.mau['Mục tiêu'], hinh: 'ui/tranh/ve-tikko.webp', noiDung: [cau],
+      ds: [{ id: 've-tikko', ten: 'Hình vẽ của Tikko', chon: true }, soTay.mau['Mục tiêu'].ds[1]],
+    };
+    const daChon = [];
+    const man = soTay.dung(mo, {
+      chonMuc: (id) => daChon.push(id), chonDong: (id) => daChon.push(id), dong: () => daChon.push('đóng'),
+    });
+    const chamNut = (khoa) => {
+      nghe.get(`${khoa}:pointerdown`)();
+      nghe.get(`${khoa}:pointerup`)();
+    };
+    const [ten, chu, hinh] = man.con.find((e) => e.className === 'trang-so').con[0].con;
+    assert.equal(ten.con[0], 'Hình vẽ của Tikko');
+    assert.equal(chu.con[0], cau);
+    assert.equal(hinh.dataset.khoa, 'phong-hinh');
+    assert.match(css, /trang-so \.cuon\{[^}]*gap:4px;padding:6px 12px;font-size:14px;line-height:18px/);
+    assert.match(css, /trang-so b\{[^}]*font-size:16px;[^}]*line-height:20px/);
+    assert.match(css, /trang-so\{[^}]*top:46px;bottom:calc\(var\(--mb\) \+ 67px\)/);
+    assert.match(css, /hinh-so\{[^}]*min-height:120px/);
+    assert.ok(46 + 2 * 6 + 20 + 2 * 18 + 2 * 4 + 120 <= 325 - 16 - 67);
+    assert.match(css, /\.dong\{[^}]*width:120px;height:54px/);
+    assert.match(css, /so-tay \.dong\{right:calc\(var\(--mr\) \+ 12px\)/);
+    assert.equal(962 - 32 - 12 - 120, 798);
+    chamNut('phong-hinh');
+    const to = man.con.at(-1);
+    assert.equal(to.className, 'phong-so');
+    chamNut('thu-hinh');
+    assert.ok(to.daThu);
+    chamNut('muc:cachchoi');
+    chamNut('dong:a');
+    chamNut('dong');
+    assert.deepEqual(daChon, ['cachchoi', 'a', 'đóng']);
+    assert.equal(soTay.dung(soTay.mau['Cách chơi']).con[3].con[0].con.length, 2);
+    cham = false;
+    const pc = soTay.dung(mo);
+    assert.equal(pc.className, 'ui-man');
+    assert.deepEqual(pc.con[1].con.map((e) => e.con.at(-1).dataset.cuon), ['muc', 'danh-sach', 'noi-dung']);
+    assert.equal(pc.con[1].con[2].con.at(-1).con[0].the, 'img');
+    await Promise.resolve();
+  } finally {
+    if (cu === undefined) delete globalThis.document; else globalThis.document = cu;
+  }
+});
 
 test('mảnh nào khai trong MANH_DT cũng có file, mảnh nào CSS túi gọi cũng được khai', () => {
   for (const t of MANH_DT) assert.ok(existsSync(new URL(`../anh/ui/${t}.webp`, import.meta.url)), t);
