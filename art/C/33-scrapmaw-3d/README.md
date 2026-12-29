@@ -58,7 +58,7 @@ Số nằm ở `SANG` trong `anh_phong.py`, màu nhân theo đỏ, lục, lam.
 
 ## Phase 2 (GD-169)
 
-Số ở `so-do-pha-2.json`. **Nhân mọi số với `phong` (1,2)**, bằng phase 1. Nhìn từ camera game, dáng rình ra 6,0 x 6,7 u, dáng mở ngực ra 7,0 x 6,7 u. Đuôi và móng trong `pha-2-bon-goc.png` là bản cũ, đuôi thẳng, móng ngắn. Hai chỗ đó theo số và theo ảnh đích.
+Số ở `so-do-pha-2.json`. **Nhân mọi số với `phong` (1,2)**, bằng phase 1. Nhìn từ camera game, dáng rình ra 6,0 x 6,7 u, dáng mở ngực ra 7,0 x 6,9 u. Miệng bán kính 1,08 u, bằng phase 1, thân chỗ to nhất 1,3 u, dài 7,4 u. Đuôi và móng trong `pha-2-bon-goc.png` là bản cũ, đuôi thẳng, móng ngắn. Hai chỗ đó theo số và theo ảnh đích.
 
 | Trường | Nghĩa |
 |---|---|
