@@ -1,5 +1,5 @@
 // GD-163: chụp mẫu Scrapmaw 3D trong Khoang máy thật, cạnh Việt và cạnh bản 2D, ở 962 x 325 và 1920 x 1080, rồi đo thời gian vẽ.
-//   node projects/game-moi/tools/chup-man/scrapmaw-3d.mjs <thư mục ra> [pc|dt] [do|do2|tam|p2|clip:<đòn>:<2d|3d>]     tam: đầu quay tám hướng. p2: pha 2, dáng rình tám hướng và dáng mở ngực. do2: như do, ở pha 2. clip: quay một đòn từng khung 30 hình mỗi giây. do: không chụp, đo thời gian khung khi không có trùm, bản 2D, bản 3D, máy thường và giả chậm 4 lần. Mỗi lượt mở một Edge, tự tắt sau 90 giây. Máy đang nặng thì chạy từng cỡ màn
+//   node projects/game-moi/tools/chup-man/scrapmaw-3d.mjs <thư mục ra> [pc|dt] [do|do2|tam|p2|clip:<đòn>:<2d|3d>|tran:<bỏ qua giây>:<số khung>[:<số bước mỗi khung, 4>]]     tran: trận thật từ lúc vỡ neo cuối, 12,5 khung mỗi giây, camera thật, người né vệt và bắn lõi. tam: đầu quay tám hướng. p2: pha 2, dáng rình tám hướng và dáng mở ngực. do2: như do, ở pha 2. clip: quay một đòn từng khung 30 hình mỗi giây. do: không chụp, đo thời gian khung khi không có trùm, bản 2D, bản 3D, máy thường và giả chậm 4 lần. Mỗi lượt mở một Edge, tự tắt sau 90 giây. Máy đang nặng thì chạy từng cỡ màn
 // Mở trang với ?trum3d=1, bật tắt mẫu bằng ctx.render.trum3D để chụp bản 2D và 3D cùng một chỗ.
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -27,6 +27,7 @@ const dat = (dt) => `(async()=>{
   V.t3.ve = (...a) => { ve(...a); V.gio.push({ ...V.t3.trum.gio }); };
   const than = c.creatures.find((o) => o.speciesId === 'BS-1' && o.part === 'body');
   for (const o of c.creatures.filter((o) => o.speciesId === 'BS-1')) Object.assign(o, { attack: null, state: 'drift' });
+  const step0 = greybox.world.step.bind(greybox.world);
   greybox.world.step = () => { if (!V.dung) c.tick++; }; // đứng hình mô phỏng, chỉ đồng hồ chạy. V.dung: cả đồng hồ cũng do công cụ bấm
   // Camera thật của trận sau khi trôi xong (core/world.mjs): cỡ khung và độ lệch về Scrapmaw. V.tam thì đặt tay.
   const that = () => {
@@ -44,6 +45,26 @@ const dat = (dt) => `(async()=>{
   V.doNeo = (id) => { const o = c.creatures.find((q) => q.id === 'BS-1:' + id); c.boss.anchors.find((a) => a.id === id).broken = true; const ds = c.creatures.filter((q) => q !== o); Object.defineProperty(c, 'creatures', { get: () => ds, set() {}, configurable: true }); };
   V.pha2 = () => { c.boss.state = 'p2'; for (const a of c.boss.anchors) a.broken = true; Object.assign(than, { x: 44.8, z: 6, radius: 2 }); Object.assign(c.boss, { x: 44.8, z: 6, radius: 2, exposed: false, cracks: 0 }); const ds = c.creatures.filter((q) => q.part !== 'anchor'); Object.defineProperty(c, 'creatures', { get: () => ds, set() {}, configurable: true }); };
   V.quay = (a) => { than.faceDeg = a; const g = a * Math.PI / 180; V.dat(-3.2 + 4.2 * Math.cos(g), 4.2 * Math.sin(g)); };
+  // Trận thật chạy từng bước. Người đứng một chỗ, tới pha lao thì né ngang khỏi vệt, lõi lộ hơn một giây thì bắn.
+  V.tran = (n) => {
+    const p = c.player;
+    for (let i = 0; i < n; i++) {
+      V.buoc = (V.buoc ?? 0) + 1;
+      const b = c.boss; const q = c.creatures.find((o) => o.id === 'BS-1'); const a = q?.attack;
+      if (V.buoc === 20) for (const id of ['N', 'E', 'S']) c.events.emit('creature:damage', { id: 'BS-1:NEO-' + id, amount: 99, source: 'TOL-601' });
+      V.cho ??= [43.2, 3.4];
+      if (V.buoc % 170 === 0) V.cho = [[43.2, 3.4], [44, 9.5], [52.5, 3], [47, 2.2]][(V.buoc / 170) % 4];
+      let [x, z] = V.cho;
+      if (a?.shape === 'line' && (a.phase !== 'telegraph' || a.t > a.telegraph - 0.4)) { const g = a.dirDeg * Math.PI / 180; const l = (z - a.z) * Math.cos(g) - (x - a.x) * Math.sin(g); if (Math.abs(l) < 3) { const k = (l >= 0 ? 3 : -3) - l; x -= Math.sin(g) * k; z += Math.cos(g) * k; } }
+      x = Math.max(40.7, Math.min(55.3, x)); z = Math.max(0.7, Math.min(11.3, z));
+      const d = Math.hypot(x - p.x, z - p.z) || 1; const s = Math.min(d, 0.18);
+      Object.assign(p, { x: p.x + (x - p.x) / d * s, z: p.z + (z - p.z) / d * s, vx: 0, vz: 0, oxygen: 400 });
+      if (b.exposed && b.exposedTime < 3.6 && V.buoc - (V.ban ?? 0) > 40) { V.ban = V.buoc; c.events.emit('creature:damage', { id: 'BS-1', amount: 8, source: 'TOL-601' }); }
+      step0({});
+    }
+    const q = c.creatures.find((o) => o.id === 'BS-1'); const a = q?.attack;
+    return (V.buoc * 0.02).toFixed(2) + ' ' + c.boss.state + (c.boss.exposed ? ' lộ ' + c.boss.exposedTime.toFixed(1) : '') + (a ? ' ' + a.name.slice(9) + ' ' + a.phase + ' ' + a.t.toFixed(2) : '') + ' rạn ' + c.boss.cracks;
+  };
   V.bat = () => { c.render.trum3D = V.t3; };
   V.shader = () => { const { gl } = c.render.nhanVat.doNghe; const x = gl.getContext(); return gl.info.programs.filter((p) => !x.getProgramParameter(p.program, x.LINK_STATUS)).map((p) => p.name + ' ' + x.getShaderInfoLog(p.vertexShader) + x.getShaderInfoLog(p.fragmentShader)); }; // shader hỏng thì lưới biến mất mà không báo
   return 1;
@@ -94,6 +115,19 @@ try {
         writeFileSync(join(RA, `${ten}-${don}-${ban}-${String(i).padStart(3, '0')}.png`), await e.chup());
       }
       console.log(ten, process.argv[4], n, 'khung', await h.js('JSON.stringify([...__loi,...V.shader()].slice(0,3))'));
+      continue;
+    }
+    if (process.argv[4]?.startsWith('tran')) {
+      const [, boQua, n, moi = 4] = process.argv[4].split(':').map(Number);
+      await h.js('V.dung=true;greybox.world.step=()=>{};V.bat();T.toi(43.2,3.4);1'); await h.cho(0.6);
+      const nhat = [];
+      if (boQua) for (let i = 0; i < boQua * 5; i++) await h.js('(async()=>{V.tran(10);await new Promise((r)=>requestAnimationFrame(r));return 1})()'); // vẫn vẽ để động tác chạy theo
+      for (let i = 0; i < n; i++) {
+        nhat.push(await h.js('(async()=>{const s=[];for(let k=0;k<' + moi + ';k++){s[0]=V.tran(1);await new Promise((r)=>requestAnimationFrame(r))}return s[0]})()'));
+        writeFileSync(join(RA, `${ten}-tran-${String(i).padStart(3, '0')}.png`), await e.chup());
+        writeFileSync(join(RA, `${ten}-tran.txt`), nhat.join('\n'));
+      }
+      console.log(ten, 'trận', n, 'khung', await h.js('JSON.stringify([...__loi,...V.shader()].slice(0,3))'));
       continue;
     }
     if (process.argv[4] === 'tam') {

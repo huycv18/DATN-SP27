@@ -139,7 +139,7 @@ export function createDongTac() {
    * boss: ctx.boss. don: đòn của thân (cr.attack) hoặc null, serial: số lần ra đòn. mau: { id neo: hp }. player { x, z }. D: hàm (góc) -> u tới vách.
    * time giây, dt giây. giam: giảm chuyển động. trungO: { id: cách gốc bao nhiêu u } nếu biết chỗ trúng.
    */
-  function capNhat({ boss, don = null, serial = null, mau = {}, player, D, time, dt, giam = false, trungO = {} }) {
+  function capNhat({ boss, don = null, serial = null, mau = {}, player, D, time, dt, giam = false, trungO = {}, roi = null }) { // roi: giây từ lúc neo cuối vỡ, nén mình trước khi tháo khỏi trụ
     const veNguoi = Math.atan2(player.z - boss.z, player.x - boss.x);
     // ---- Neo: trúng, đứt ----
     for (const a of boss.anchors) {
@@ -212,10 +212,12 @@ export function createDongTac() {
     const huongLao = chinh ? chinh.goc : nhinNay;
     const giat = tuDut < 0.3 ? -0.25 * Math.sin(Math.PI * kep(tuDut / 0.3)) : 0;
     const tho = giam ? null : time;
-    const dang = { gDau: gDuoi + goc(gDau - gDuoi), gDuoi, van: than.van * RAD + (tuDut < 0.5 ? 20 * RAD * Math.sin(Math.PI * kep(tuDut / 0.5)) : 0), siet: than.siet, ha: than.ha, nga: [Math.cos(huongLao) * (than.lao + giat), Math.sin(huongLao) * (than.lao + giat)], tho };
+    const nen = roi === null ? 0 : mem((roi - 0.35) / 0.35);
+    const dang = { gDau: gDuoi + goc(gDau - gDuoi), gDuoi, van: than.van * RAD + (tuDut < 0.5 ? 20 * RAD * Math.sin(Math.PI * kep(tuDut / 0.5)) : 0), siet: than.siet + 0.1 * nen, ha: than.ha - 0.35 * nen, nga: [Math.cos(huongLao) * (than.lao + giat) * (1 - nen) + 0.7 * nen, Math.sin(huongLao) * (than.lao + giat) * (1 - nen)], tho };
     const hang = hangThan(dang);
     const cui = (than.cui - DUT.nguaGam * gam) * RAD;
     const [ham, xoe] = [than.ham + DUT.haGam * gam, (than.rang + DUT.xoeGam * gam) * RAD];
+    const rut = roi === null ? 1 : 1 - mem((roi - 0.35) / 0.36); // ba xúc tu đứt rút vào thân
 
     // ---- Xúc tu ----
     const xucTu = {};
@@ -284,8 +286,8 @@ export function createDongTac() {
           p = tron(tron(cang, vang, mem((tD - DUT.khung - DUT.bat.tre * u) / DUT.bat.dai)), p, mem((tD - 1.1) / 0.4));
         }
         const kg = mem(u / 0.12); // gốc luôn dính thân
-        const q = tron([g[0], g[1], g[2]], p, kg);
-        return [q[0], Math.max(0.3, q[1]), q[2], dayTu(u * L, L, g[3], 0.3) * (1 - 0.88 * mem((u - 0.68) / 0.32))]; // ngọn đứt vuốt thon về một điểm
+        const q = tron([g[0], g[1], g[2]], p, kg * rut);
+        return [q[0], Math.max(0.3, q[1]), q[2], dayTu(u * L, L, g[3], 0.3) * (1 - 0.88 * mem((u - 0.68) / 0.32)) * (0.25 + 0.75 * rut)]; // ngọn đứt vuốt thon về một điểm
       });
     }
 
@@ -305,6 +307,7 @@ export function createDongTac() {
         cang = { hang: hangTay, huong, chum: t.name === 'scrapmaw_stab' ? theoMoc(DAM.chum, t.T) : 0.2 };
       }
     }
+    if (rut < 0.02) for (const id of Object.keys(xucTu)) xucTu[id] = null;
     const trang = Object.fromEntries(Object.entries(neoCu).map(([id, n]) => [id, mucChop(time - n.chop) * (giam ? 0.5 : 1)]));
     return { dang, mat, cui, ham, xoe, hang, xucTu, cang, trang, cham, rungTam: giam || tuCham > 0.25 ? 0 : 0.05 * (1 - tuCham / 0.25) * Math.sin(time * 70), tay };
   }

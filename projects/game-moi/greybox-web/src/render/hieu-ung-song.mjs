@@ -141,7 +141,7 @@ export function createHieuUngSong(ctx, vfx, { calm, hinh = () => null, makeCanva
     }
     if (chetCho && (chetCho.con -= dt) <= 0) { const { o } = chetCho; chetCho = null; vfx.phat('boss:death', 'BS-1', 'Core', { ...o, x: p.x, z: p.z }, o); }
     for (const f of v.fx) {
-      const o = !f.neo && ['hurt', 'death'].includes(f.kind) ? choLoi(f, b) : { x: f.x, z: f.z, h: f.neo ? CAO_NEO : CAO_LOI };
+      const o = !f.neo && ['hurt', 'death'].includes(f.kind) ? ctx.render?.trum3D?.loi ?? choLoi(f, b) : { x: f.x, z: f.z, h: f.neo ? CAO_NEO : CAO_LOI };
       if (f.kind === 'death') { chetCho = { o, con: GIAY_LOI_VO }; xacCho = GIAY_CHET; continue; } // mảnh bung lúc lõi vỡ
       vfx.phat(`boss:${f.kind}`, 'BS-1', f.neo ? 'Anchor' : 'Core', { ...o, x: p.x, z: p.z }, o, f.kind === 'break' ? { img: khucDut() } : undefined); // tia văng về phía người bắn
     }
@@ -150,7 +150,7 @@ export function createHieuUngSong(ctx, vfx, { calm, hinh = () => null, makeCanva
     if (phaBoss && phaBoss !== b.state && ['transition', 'p2'].includes(b.state)) vfx.phat('boss:phase', 'BS-1', b.state === 'p2' ? 'Free' : 'Roar', san);
     phaBoss = b.state;
     if (b.state === 'transition') vfx.giu(g, 'boss:roar', 'BS-1', null, san, san, dt);
-    const o = choLoi(b, b);
+    const o = ctx.render?.trum3D?.loi ?? choLoi(b, b);
     // Lõi lộ: vỏ bật ra, lõi đập nhanh dần trước khi khép.
     const con = b.state === 'p2' && b.exposed ? b.exposedTime ?? 0 : 0;
     if (con > 0) {

@@ -341,6 +341,7 @@ export function taoKhoi(T, k, hv = {}, canh = 24) {
   };
 
   const goc = new T.Group();
+  const doGay = []; // hộp và cáp trên gáy, rụng lúc rời tổ
   const rieng1 = []; // lưới chỉ có ở pha 1: vỏ vá, đốm, cáp, trụ
 
   // ---- Thân ----
@@ -489,9 +490,9 @@ export function taoKhoi(T, k, hv = {}, canh = 24) {
     vanh(nh.to.map(([a, dai]) => [a * RAD, { chan: nh.chan, dai, rong: nh.rong, troi: nh.troi[1], nho: nh.nhoRa, cup: nh.cup, moc: nh.moc }]), nh.dan),
     vanh(nh.to.map(([a], i) => [((a + (nh.to[i + 1]?.[0] ?? nh.to[0][0] + 360)) / 2) * RAD, { ...nh.nho, nho: 0.06, cup: 0.02, moc: 0.05 }]), nh.nho.dan),
   ];
-  rieng1.push(...gop(dau, SO.cap.map((ds) => [new T.TubeGeometry(new T.CatmullRomCurve3(ds.map(([x, y, z]) => new T.Vector3(x, y, -z))), 10, 0.075, 7), 'cap']), 'vo', { trong: 0.45, nep: (i) => Math.floor(i / 8) * 1.2 }).userData.luoi); // ống dẫn có gân: mượn nếp của shader
-  rieng1.push(...gop(dau, [[hop([0.3, 0.2, 0.22]).translate(0.02, 3.79, -0.35), 'giap']], 'vo', { nen: 'vo', bong: false, vien: 0.5 }).userData.luoi);
-  rieng1.push(...gop(dau, [0, 1, 2].map((i) => [new T.BoxGeometry(0.26, 0.03, 0.03).translate(0.02, 3.86 - i * 0.075, -0.13), 'domVien']), 'vo', { vien: 0, bong: false }).userData.luoi); // khe thoáng của hộp
+  doGay.push(...gop(dau, SO.cap.map((ds) => [new T.TubeGeometry(new T.CatmullRomCurve3(ds.map(([x, y, z]) => new T.Vector3(x, y, -z))), 10, 0.075, 7), 'cap']), 'vo', { trong: 0.45, nep: (i) => Math.floor(i / 8) * 1.2 }).userData.luoi); // ống dẫn có gân: mượn nếp của shader
+  doGay.push(...gop(dau, [[hop([0.3, 0.2, 0.22]).translate(0.02, 3.79, -0.35), 'giap']], 'vo', { nen: 'vo', bong: false, vien: 0.5 }).userData.luoi);
+  doGay.push(...gop(dau, [0, 1, 2].map((i) => [new T.BoxGeometry(0.26, 0.03, 0.03).translate(0.02, 3.86 - i * 0.075, -0.13), 'domVien']), 'vo', { vien: 0, bong: false }).userData.luoi); // khe thoáng của hộp
   { // Ánh lõi hắt lên cằm, tính một lần. Chỉ mặt ngoài của lợi: chiếu vào họng thì họng thành nâu sáng, mất chiều sâu (Art).
     mieng.rotation.set(-SO.dau.ngua, -SO.dau.lech, 0, 'YXZ');
     dau.updateMatrixWorld(true);
@@ -535,9 +536,10 @@ export function taoKhoi(T, k, hv = {}, canh = 24) {
   const NGOAI_HONG = 'uniform vec4 hong; uniform vec3 hongH; varying vec3 vP; bool trongHong() { vec3 v = vP - hong.xyz; float d = -dot(v, hongH); return d > -0.35 * hong.w && d < 1.5 * hong.w && length(v + hongH * d) < 1.02 * hong.w; }';
   const sauTru = new T.ShaderMaterial({ vertexShader: 'varying vec3 vP; void main() { vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }', fragmentShader: `${NGOAI_HONG} void main() { if (trongHong()) discard; gl_FragColor = vec4(0.0); }`, uniforms: { hong, hongH }, colorWrite: false, side: T.DoubleSide });
   const gTru = new T.LatheGeometry([...SO.tru.slice(0, 5), [0.74, 0.86], [0.74, 1.07], [0.74, 1.28], ...SO.tru.slice(5, 10), [0.74, 1.85], [0.74, 2.08], ...SO.tru.slice(10)].sort((a, b) => a[1] - b[1] || b[0] - a[0]).map(([x, y]) => new T.Vector2(x * NO, y * NO)), 16);
-  rieng1.push(themLuoi(goc, gTru, sauTru, 1));
-  rieng1.at(-1).renderOrder = -1;
-  rieng1.push(themLuoi(goc, gTru, new T.ShaderMaterial({ vertexShader: DINH_BONG_TRU, fragmentShader: 'varying float vT; void main() { float a = 0.72 * smoothstep(0.35, 0.85, vT); gl_FragColor = vec4(vec3(0.09, 0.04, 0.09) * a, a); }', uniforms: { Q: quanh }, transparent: true, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor, depthFunc: T.LessEqualDepth, depthWrite: false }), 3));
+  const luoiTru = []; // khối trụ chỉ ghi chiều sâu và bóng của vòng quấn trên tranh trụ
+  luoiTru.push(themLuoi(goc, gTru, sauTru, 1));
+  luoiTru.at(-1).renderOrder = -1;
+  luoiTru.push(themLuoi(goc, gTru, new T.ShaderMaterial({ vertexShader: DINH_BONG_TRU, fragmentShader: 'varying float vT; void main() { float a = 0.72 * smoothstep(0.35, 0.85, vT); gl_FragColor = vec4(vec3(0.09, 0.04, 0.09) * a, a); }', uniforms: { Q: quanh }, transparent: true, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor, depthFunc: T.LessEqualDepth, depthWrite: false }), 3));
 
   const LEN_TROI = CHO_THAN.map(() => [0, 1, 0]);
   // Ngọn cổ chụm về lưng miệng theo đúng hướng miệng, dừng sau vành lợi lui0 u. tu: chụm từ chỗ nào trên thân.
@@ -564,7 +566,9 @@ export function taoKhoi(T, k, hv = {}, canh = 24) {
     rang[0](xoe + nhip); rang[1](xoe * 0.6 + nhip);
   };
   let pha2 = null; // dựng ở lần đầu cần tới
-  const doiPha = (p) => {
+  const doiPha = (p, coTru = !p, coGay = !p) => {
+    for (const m of luoiTru) m.visible = coTru;
+    for (const m of doGay) m.visible = coGay;
     if (pha.value === p && (p === 0 || pha2)) return;
     pha.value = p;
     if (p) pha2 ??= themPha2({ T, goc, than, taoOng, da, gop, nhon, themLuoi, veVo, veDom, boGoc, datDoBam: (o) => { doBam = o; }, vongCua, canhTu, trang, thung, k, maTran: maTran.value });
@@ -597,12 +601,12 @@ export function taoKhoi(T, k, hv = {}, canh = 24) {
       datHam(ham, xoe, dang.tho);
       return hang;
     },
-    /** Pha 2. d: dang2(). vo: 0 vỏ ngực khép, 1 bật hết. nac: số nấc lõi đã rạn. tru: [x, z] trụ lõi phòng so với con vật. */
-    datThan2(d, { mat: huong, cui = 0, ham = 1, xoe = 0, tho = null, vo = 0, nac = 0, tru = null }) {
-      doiPha(1);
+    /** Pha 2. d: dang2(). vo: 0 vỏ ngực khép, 1 bật hết. nac: số nấc lõi đã rạn. tru: [x, z] trụ lõi phòng so với con vật. moc: gai, vỏ và càng đã mọc ra bao nhiêu. coTru: thân còn quấn trụ. giap1: còn mang giáp pha 1. */
+    datThan2(d, { mat: huong, cui = 0, ham = 1, xoe = 0, tho = null, vo = 0, nac = 0, tru = null, moc = 1, coTru = false, co = { tu: 0.8, lui: 0.2 * NO }, giap1 = false }) {
+      doiPha(giap1 ? 0 : 1, coTru, false);
       const ngua = d.ngua - cui;
       const h = [Math.cos(huong) * Math.cos(ngua), Math.sin(ngua), Math.sin(huong) * Math.cos(ngua)];
-      chumCo(d.hang, d.dau, h, d.dai, 0.8, 0.2 * NO);
+      chumCo(d.hang, d.dau, h, d.dai, co.tu, co.lui);
       this.hangThan = d.hang;
       than.dat(d.hang, d.len);
       datQuanh(d.hang);
@@ -611,10 +615,12 @@ export function taoKhoi(T, k, hv = {}, canh = 24) {
       mieng.position.set(d.dau[0] / NO, d.dau[1] / NO, -d.dau[2] / NO);
       mieng.rotation.set(-ngua, gocKep(huong + Math.PI / 2), 0, 'YXZ');
       datHam(ham, xoe, tho);
-      pha2.dat(d, { vo, nac });
+      if (!giap1) pha2.dat(d, { vo, nac, moc });
       if (tru) truPhong.value.set(tru[0], 0, -tru[1]);
       return d.hang;
     },
+    /** Tâm miệng của dáng vừa đặt, trục game. */
+    get tamMieng() { const v = hong.value; return [v.x, v.y, -v.z]; },
     /** Tâm pha lê [x, cao, z] trục game tính từ con vật, null là vỏ đang khép. */
     get choLoi() { const v = pha.value ? pha2?.loi : null; return v ? [v.x, v.y, -v.z] : null; },
     datXucTu(id, hang) { xucTu[id].nhom.visible = !!hang; if (hang) xucTu[id].ong.dat(hang); },

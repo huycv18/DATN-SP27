@@ -184,7 +184,7 @@ export function dungDang2({ m, dau, ngua, cang, g = 0, doi = [0, 0], phong = 1, 
   L[giua] = vuong([0, -T[giua][2], T[giua][1]], T[giua]);
   for (let i = giua + 1; i < vong; i++) L[i] = vuong(L[i - 1], T[i]);
   for (let i = giua - 1; i >= 0; i--) L[i] = vuong(L[i + 1], T[i]);
-  return { hang, len: L.map(huong), dai: dai[n], ngua, dau: xoay(dau), cang: Object.fromEntries(Object.entries(cang).map(([t, k]) => [t, k.map(xoay)])) };
+  return { hang, len: L.map(huong), dai: dai[n], phong, ngua, dau: xoay(dau), cang: Object.fromEntries(Object.entries(cang).map(([t, k]) => [t, k.map(xoay)])) };
 }
 /** Dáng đứng pha 2. mo: 0 là rình, 1 là mở ngực. */
 export function dang2({ mo = 0, g = 0, tho = null } = {}) {

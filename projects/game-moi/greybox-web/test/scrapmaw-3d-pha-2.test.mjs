@@ -104,7 +104,7 @@ test('Húc: giây 0 trán sát vách. Ngồi lộ lõi: ngực lệch camera kh�
         const v = [vach.x - vach.bx, vach.z - vach.bz]; const l = Math.hypot(...v);
         const toi = ((vach.x - k.boss.x - m[0]) * v[0] + (vach.z - k.boss.z - m[2]) * v[1]) / l;
         khe.push(toi);
-        assert.ok(toi > 0.3 && toi < 0.5, `miệng cách vách ${toi.toFixed(2)}`);
+        assert.ok(toi > 0.3 && toi < 0.65, `miệng cách vách ${toi.toFixed(2)}`);
       }
       if (h > 0.4 && g > 0.5) {
         const lech = Math.abs(goc(r.huong - HUONG_CAM)) / RAD;

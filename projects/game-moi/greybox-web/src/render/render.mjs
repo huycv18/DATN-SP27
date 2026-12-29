@@ -870,6 +870,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     const addCreature = (goc, tam, alpha = 1) => {
       if (trum3 && goc.part === 'anchor' && !trum3.truoc(goc)) return; // mẫu 3D tự vẽ xúc tu và tấm neo, riêng tấm sát vách gần camera xếp lượt riêng để nằm trên trụ điện
       const vo = goc.part === 'body' && ctx.boss?.state === 'transition';
+      if (vo && trum3) tam = trum3.giuTru ? 'p1' : 'p2'; // mẫu 3D liền một con, không mờ chéo hai tấm
       if (vo && !tam) { // 0,15 giây mờ chéo giữa hai tấm, lúc thân đang động
         const doi = time - bossCu.luc;
         if (doi >= 1.2 && doi < 1.35) { const k = (doi - 1.2) / 0.15; addCreature(goc, 'p1', 1 - k); addCreature(goc, 'p2', k); return; }
@@ -990,7 +991,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     if (coBoss) {
       for (const a of ctx.boss.anchors) if (a.broken) deco(`BS-1:${a.id}`, a.id, a.x, a.z, 0.6, 0.4, { rung: true }, 'broken');
       if (ctx.boss.state === 'dead' && bossCu.thay) {
-        if (time - bossCu.luc < GIAY_CHET && thanCu) addCreature({ ...thanCu, x: ctx.boss.x, z: ctx.boss.z, attack: null }); // đang gục, chưa thành xác
+        if ((trum3 || time - bossCu.luc < GIAY_CHET) && thanCu) addCreature({ ...thanCu, x: ctx.boss.x, z: ctx.boss.z, attack: null }); // đang gục, chưa thành xác
         else deco('BS-1', 'BS-1', ctx.boss.x, ctx.boss.z, 1.4, 1, { xac: true, sang: true }, 'dead'); // sáng như sinh vật, không tối theo phòng (Art)
       }
     }
@@ -1002,7 +1003,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       // Thân tàu nằm gọn trong khung khối (mảnh chắp chìa ra chưa tới 200 px): còn xa thì khoan dựng, dựng cả map một lúc mất 0,2 giây (GD-130).
       if (s.khung?.khoa !== doiHinh && s.solid.shape !== 'circle' && s.keys.some((k) => HULLS.has(k)) && !visible({ x0: s.box.x0 - 200, y0: s.box.y0 - 200, x1: s.box.x1 + 200, y1: s.box.y1 + 200 })) continue;
       if (phongNay && s.solid.kind === 'CinderWall') continue;
-      if (coBoss && s.id === 'CINDER:CORE' && ['idle', 'p1'].includes(ctx.boss.state)) continue; // tranh pha 1 đã vẽ sẵn lõi trong tổ
+      if (coBoss && s.id === 'CINDER:CORE' && (trum3 ? trum3.giuTru : ['idle', 'p1'].includes(ctx.boss.state))) continue; // tranh pha 1 đã vẽ sẵn lõi trong tổ
       if (s.id === 'shatterline' && findImage(['Shatterline:cluster'], { id: s.id })) { shatterline(s, deco); continue; }
       const before = items.length;
       const o = s.solid;

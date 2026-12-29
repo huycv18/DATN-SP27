@@ -110,7 +110,7 @@ export const ROI = {
   het: 2, thao: 0.75, roiTru: 1.3, dap: 1.5, cach: 3.2, dinh: 5, // bắt đầu tháo, rời hẳn trụ, đáp xong, chỗ đáp cách tâm trụ về phía cửa, đầu cao nhất
   dau: [[0.75, 0], [1.1, 0.42, 'm'], [1.3, 0.8, 'l'], [1.5, 1, 'r']], // đầu đi được bao nhiêu phần của đoạn đường mới
   duoi: [[0.75, 0], [1.02, 0.12, 'm'], [1.3, 0.72, 'l'], [1.5, 1, 'r']], // chót đuôi đi được bao nhiêu phần quãng của nó
-  moc: [1.12, 1.32], phinh: 1.15, // gai, vỏ và càng mọc ra từ giây nào tới giây nào, cả con phồng lúc đáp
+  doiGiap: 1.12, moc: [1.12, 1.32], phinh: 1.15, // giáp pha 1 rụng lúc nào (đang vọt qua đỉnh trụ), gai, vỏ và càng mọc ra từ giây nào tới giây nào, cả con phồng lúc đáp
   dung: { // vươn, gầm, hạ
     ngua: [[1.5, 0], [1.6, 30], [1.78, 30], [2, 0]], dau: [[1.5, -10], [1.6, 18], [1.78, 18], [2, 0]], ham: [[1.5, 1], [1.58, 1.25], [1.78, 1.25], [2, 1]], rang: [[1.5, 0], [1.6, 38], [1.78, 38], [2, 0]],
     ha: [[1.42, 0.12], [1.5, 0.37], [1.6, 0], [1.78, 0], [2, 0.12]], phong: [[1.5, 1.15], [1.72, 1.15], [1.95, 1]], nang: [[1.5, 0], [1.55, -30], [1.75, -30], [2, 0]], thang: [[1.5, 0.3], [1.55, 0.7], [1.75, 0.7], [2, 0]],

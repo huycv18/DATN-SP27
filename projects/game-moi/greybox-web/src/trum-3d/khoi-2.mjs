@@ -180,18 +180,20 @@ export function themPha2({ T, goc, than, taoOng, da, gop, nhon, themLuoi, veVo, 
     loi: null,
     hien(p) { nhom.visible = p; for (const m of tren) m.visible = p; },
     /** d: dang2(). vo: 0 khép, 1 bật hết 64 độ. nac: số nấc lõi đã rạn, 0 tới 4. */
-    dat(d, { vo: mo, nac }) {
+    dat(d, { vo: mo, nac, moc = 1 }) {
+      const to = Math.max(0.001, moc);
       tay.forEach(({ ten, ong }, i) => {
         const k = d.cang[ten];
-        ong.dat(CHO_TAY.map((u) => cong(k.slice(0, 4), u)));
+        ong.dat(CHO_TAY.map((u) => { const q = cong(k.slice(0, 4), u); return moc < 1 ? [k[0][0] + (q[0] - k[0][0]) * to, k[0][1] + (q[1] - k[0][1]) * to, k[0][2] + (q[2] - k[0][2]) * to, q[3] * to] : q; }));
         const m = khungMong(k);
-        maTran[MONG + i].makeBasis(m.x, m.y, m.z.clone().multiplyScalar(m.dai / mongNghi[i].dai)).setPosition(m.co);
-        maTran[CO + i].makeBasis(m.x, m.y, m.z).setPosition(m.co);
+        if (moc < 1) m.co.lerp(ba(k[0]), 1 - to);
+        maTran[MONG + i].makeBasis(m.x, m.y, m.z.clone().multiplyScalar(m.dai / mongNghi[i].dai)).setPosition(m.co).scale(V(to, to, to));
+        maTran[CO + i].makeBasis(m.x, m.y, m.z).setPosition(m.co).scale(V(to, to, to));
       });
-      const datDa = (i, v, a) => { const k = khung(v, a); maTran[i].makeBasis(k.t, k.n, k.b).setPosition(k.p); };
+      const datDa = (i, v, a) => { const k = khung(v, a); maTran[i].makeBasis(k.t, k.n, k.b).setPosition(k.p).scale(V(to, to, to)); };
       SO2.gai.forEach(([v], i) => datDa(GAI + i, v, 0));
       SO2.cut.forEach(([v, a], i) => datDa(CUT + i, v, a));
-      banLe.forEach(([v, a], i) => { datDa(CANH + i, v, a); maTran[CANH + i].multiply(new T.Matrix4().makeRotationX(Math.sign(a) * n.vo * mo * RAD)); });
+      banLe.forEach(([v, a], i) => { datDa(CANH + i, v, a); if (d.phong && d.phong !== 1) maTran[CANH + i].scale(V(d.phong, d.phong, d.phong)); maTran[CANH + i].multiply(new T.Matrix4().makeRotationX(Math.sign(a) * n.vo * mo * RAD)); });
       const ho = mo > 0.02;
       nguc.visible = ho;
       for (const m of voTrong) m.visible = ho;

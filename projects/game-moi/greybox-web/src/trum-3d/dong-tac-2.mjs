@@ -1,6 +1,6 @@
 // Động tác Scrapmaw 3D pha 2 (GD-169): rình, cú hãm, cú đâm vách, ngồi lộ lõi, khép vỏ, đâm càng, quét đuôi, chết. Chỉ tính dáng, không đụng mô phỏng. Số ở bang-dong-tac-2.mjs.
 // Trục thân: x về phía càng C1, y lên, z về sau. Điểm trong bảng là [dọc, ngang, cao] với dọc = -z, ngang = x.
-import { RAD, NO, GOC2, dungDang2, kep, mem, goc, tron } from './so.mjs';
+import { RAD, GOC2, CHO_THAN, dungDang2, kep, mem, goc, tron } from './so.mjs';
 import { theoMoc, mucChop, HUONG_CAM } from './dong-tac.mjs';
 import { YEN2, BAO2, DANH2, CUOI2, THAN2, LAO2, HAM2, CHAN2, LO, KHEP, DAM2, ROI, CHET } from './bang-dong-tac-2.mjs';
 
@@ -223,6 +223,7 @@ export function createDongTac2() {
     }
     if (dangLao) { dich.ngang += muc * 14 * Math.sin(time * TAU * 4); }
     if (time - chop < 0.25 && lo) dich.toi -= 0.15 * giat * muc * (time - chop < 0.05 ? (time - chop) / 0.05 : 1 - (time - chop - 0.05) / 0.2);
+    if (roi !== null && P.phong === 1 && roi < ROI.dap + 0.1) P = { ...dich }; // vừa đáp: vào thẳng dáng của cảnh rời tổ
     const kP = 1 - Math.exp(-dt / tau);
     for (const k of Object.keys(P)) if (k !== 'xoay') P[k] += (dich[k] - P[k]) * kP;
     if (vanHuc !== null) P.van = vanHuc;
@@ -308,7 +309,9 @@ export function createDongTac2() {
     if (tayRieng !== null) lenh.C1 = { k: 'rieng' };
     if (tayRieng === null && vet && time - vet.luc > 1.4) vet = null;
     soBuoc = TEN.filter((t) => chan[t]?.kieu === 'buoc').length;
-    const lech = (t) => (chan[t] ? Math.hypot(chan[t].p[0] - noiTua(t)[0] - don3[0] * 0.3, chan[t].p[2] - noiTua(t)[2] - don3[2] * 0.3) : 0);
+    const lech = (t) => (chan[t] ? (dai3(tru3(veThan(chan[t].p, b0, g), than.vai[t])) > DAI_TAY[t] * 1.04 ? 1.5 : 0) + Math.hypot(chan[t].p[0] - noiTua(t)[0] - don3[0] * 0.3, chan[t].p[2] - noiTua(t)[2] - don3[2] * 0.3) : 0);
+    // Quá tầm với thì nhấc dù đang được lệnh ghim, không thì tay kéo dài như que.
+    for (const t of TEN) if (lenh[t].k === 'ghim' && chan[t]?.kieu === 'tua' && !chan[t].chong && !chan[t].tru && dai3(tru3(veThan(chan[t].p, b0, g), than.vai[t])) > DAI_TAY[t] * 1.04) lenh[t] = { k: 'di' };
     const cho = TEN.filter((t) => lenh[t].k === 'di').sort((a, b) => lech(b) - lech(a));
     for (const t of TEN) {
       const o = (chan[t] ??= { p: noiTua(t), kieu: 'tua', h: GOC_TAY[t].huong });
@@ -398,3 +401,71 @@ export function createDongTac2() {
   return { capNhat, get huong() { return huong; } };
 }
 export { GOC_TAY };
+
+// ---- Rời tổ ----
+/** Dời mọi điểm của một dáng theo [x, z]. */
+export const doiCho = (d, [x, z]) => {
+  const doi = (q) => { const p = [...q]; p[0] += x; p[2] += z; return p; };
+  return { ...d, hang: d.hang.map(doi), dau: doi(d.dau), cang: Object.fromEntries(Object.entries(d.cang).map(([t, k]) => [t, k.map(doi)])) };
+};
+/** Thân tháo khỏi trụ, giây ROI.thao tới ROI.dap. Cả con trượt dọc một đường liền: vòng quấn đang có, cú vượt qua đỉnh trụ, rồi đường thân lúc đáp. Đầu đi trước, đuôi rời sau nên thân tự co ngắn.
+ *  hang0, dau0: các vòng và tâm miệng ở giây ROI.thao, tính từ tâm trụ. mat0, ngua0: hướng miệng lúc đó. Trả hàm dang(T) như capNhat, mọi điểm tính từ tâm trụ. */
+export function createRoiTo({ hang0, dau0, mat0, ngua0, ham0 = 1 }) {
+  const G = Math.PI + Math.PI / 2; // đáp xong mặt về phía cửa, -x
+  const cho = [-ROI.cach, 0];
+  const than = thanTheo({ ...YEN2, ha: ROI.dung.ha[1][1], thang: 0.3, dau: -10 }, 0);
+  const tay0 = (t, them, M) => tayTheo(t, cong3(than.vai[t], them), M, GOC_TAY[t].huong);
+  const dap = dungDang2({ ...than, cang: Object.fromEntries(TEN.map((t) => [t, tay0(t, [0, 0, 0], vaoThan([...CHAN2.tua[t], 0.03]))])), g: G, doi: cho });
+  const [P0, C0, C1] = [hang0.at(-1), dap.hang[0], dap.hang[2]];
+  const h0 = [Math.cos(mat0) * Math.cos(ngua0), Math.sin(ngua0), Math.sin(mat0) * Math.cos(ngua0)];
+  const vao = don(tru3(C0, C1));
+  const moc = [P0, cong3(cong3(P0, h0, 1.1), [0, 1.3, 0]), [(P0[0] + C0[0]) / 2 + 0.9, ROI.dinh + 0.5, (P0[2] + C0[2]) / 2 + 0.9], cong3(C0, [vao[0] * 1.2 + 0.4, 0.7, vao[2] * 1.2 + 0.3]), C0].map((q) => q.slice(0, 3));
+  const giua = Array.from({ length: 31 }, (_, i) => { const q = (i / 32 + 1 / 32) * 4; const k = Math.min(3, Math.floor(q)); const f = q - k; const [a, b, c, d] = [moc[k - 1] ?? cong3(moc[0], tru3(moc[1], moc[0]), -1), moc[k], moc[k + 1], moc[k + 2] ?? cong3(moc[4], tru3(moc[4], moc[3]))]; return b.map((v, j) => 0.5 * (2 * v + (c[j] - a[j]) * f + (2 * a[j] - 5 * v + 4 * c[j] - d[j]) * f * f + (3 * v - a[j] - 3 * c[j] + d[j]) * f * f * f)); });
+  const duong = [...hang0.map((q) => [q, [0, 1, 0]]), ...giua.map((q, i) => [q, tron([0, 1, 0], dap.len[0], (i + 1) / 32)]), ...dap.hang.map((q, i) => [q, dap.len[i]])];
+  const S = [0];
+  for (let i = 1; i < duong.length; i++) S.push(S[i - 1] + xa(duong[i][0], duong[i - 1][0]));
+  const [La, Lt] = [S[hang0.length - 1], S.at(-1)];
+  const LC = Lt - S[duong.length - dap.hang.length];
+  const lay = (s) => {
+    let [a, b] = [0, S.length - 1];
+    while (b - a > 1) { const c = (a + b) >> 1; if (S[c] <= s) a = c; else b = c; }
+    const f = kep((s - S[a]) / Math.max(1e-6, S[b] - S[a]));
+    return [tron(duong[a][0].slice(0, 3), duong[b][0].slice(0, 3), f), tron(duong[a][1], duong[b][1], f)];
+  };
+  const cham = [1.3, 1.34, 1.38];
+  return {
+    dai: [La, LC],
+    dang(T) {
+      const sH = La + theoMoc(ROI.dau, T) * (Lt - La);
+      const sT = theoMoc(ROI.duoi, T) * (Lt - LC);
+      const k = mem((T - 1.15) / 0.33);
+      const phinh = (1 + (ROI.phinh - 1) * mem((T - 1.36) / 0.14)) * (1 - 0.32 * Math.sin(Math.PI * kep((T - 0.8) / 0.62))); // căng mình thon lại lúc phóng qua đỉnh trụ, đáp xuống mới phồng
+      const hang = []; const len = [];
+      hang0.forEach((q, i) => { const v = CHO_THAN[i][0]; const [p, l] = lay(sT + (sH - sT) * v); hang.push([...p, Math.max(0.01, (q[3] + (dap.hang[i][3] - q[3]) * k) * phinh)]); len.push(l); });
+      const [d1] = lay(sH); const [d2] = lay(sH - 1.1);
+      const h = don(tru3(d1, d2));
+      const kDau = mem((T - ROI.thao) / 0.15);
+      const mat1 = Math.hypot(h[0], h[2]) > 0.2 ? Math.atan2(h[2], h[0]) : Math.PI;
+      const cuoi = mem((T - 1.36) / 0.14);
+      const mat = mat0 + goc(tronGoc(mat1, Math.PI, cuoi) - mat0) * kDau;
+      const ngua = (ngua0 + (Math.atan2(h[1], Math.hypot(h[0], h[2])) - ngua0) * kDau) * (1 - cuoi) + dap.ngua * cuoi;
+      const dau = cong3(cong3(d1, tru3(dau0, P0), 1 - kDau), h, 0.45 * kDau * (1 - cuoi));
+      // Càng bung ra từ ngực, chạm sàn lần lượt C2, C1, C3.
+      const i6 = Math.round(hang.length * 0.6);
+      const le = tru3(hang[i6], dap.hang[i6]);
+      const them = [le[0] * Math.cos(G) + le[2] * Math.sin(G), le[1], le[2] * Math.cos(G) - le[0] * Math.sin(G)];
+      const cang = Object.fromEntries(['C2', 'C1', 'C3'].map((t, i) => {
+        const S0 = cong3(than.vai[t], them);
+        const bung = cong3(S0, [t === 'C1' ? 1.9 : -1.9, 0.2 + 0.6 * Math.sin(Math.PI * kep((T - 1.12) / 0.2)), -1.3]);
+        const M = tron(bung, vaoThan([...CHAN2.tua[t], 0.03]), mem((T - cham[i] + 0.13) / 0.13));
+        return [t, tay0(t, them, M).map((q) => [q[0] * Math.cos(G) - q[2] * Math.sin(G) + cho[0], q[1], q[0] * Math.sin(G) + q[2] * Math.cos(G) + cho[1], q[3]])];
+      }));
+      return {
+        dang: { hang, len, dai: sH - sT, ngua, dau, cang }, mat, ham: ham0 + (1.1 - ham0) * mem((T - ROI.thao) / 0.25), giap1: T < ROI.doiGiap, xoe: 0.3 * mem((T - 0.8) / 0.2), tho: null, vo: 0, nac: 0, moc: mem((T - ROI.moc[0]) / (ROI.moc[1] - ROI.moc[0])), trang: {}, rungTam: 0,
+        co: { tu: 0.86 - 0.06 * k, lui: 0.6 - 0.36 * k },
+      };
+    },
+  };
+}
+const xa = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+const tronGoc = (a, b, k) => a + goc(b - a) * k;
