@@ -1,0 +1,141 @@
+{
+ "ghi_chu": "GD-182. px của turnaround-ingrid-v6.png (1920 x 1080). Đơn vị u: cao 0,95 u tính tới đỉnh búi tóc.",
+ "tranh": "chinh/turnaround-ingrid-v6.png",
+ "KHUNG": {
+  "tren": 0,
+  "lech": [
+   0,
+   0,
+   0
+  ],
+  "giua": [
+   332,
+   1092,
+   1454
+  ],
+  "dinh": 182,
+  "cao": 556
+ },
+ "uMoiPx": 0.001709,
+ "KHOP": {
+  "co": [
+   332,
+   288,
+   1098
+  ],
+  "vai": [
+   213,
+   322,
+   1108
+  ],
+  "khuyu": [
+   172,
+   408,
+   1106
+  ],
+  "coTay": [
+   158,
+   494,
+   1100
+  ],
+  "eo": [
+   332,
+   520,
+   1090
+  ],
+  "hong": [
+   270,
+   572,
+   1096
+  ],
+  "goi": [
+   250,
+   656,
+   1082
+  ],
+  "coChan": [
+   238,
+   704,
+   1078
+  ]
+ },
+ "rongU": {
+  "đầu, ngang mắt": {
+   "truoc": 0.12,
+   "nghieng": 0.13
+  },
+  "vai": {
+   "truoc": 0.53,
+   "nghieng": 0.2
+  },
+  "chỗ rộng nhất, hai cẳng tay": {
+   "truoc": 0.67
+  },
+  "bụng": {
+   "nghieng": 0.34
+  },
+  "đai, kể cả tay": {
+   "truoc": 0.68,
+   "nghieng": 0.45
+  },
+  "bắp đùi": {
+   "truoc": 0.47,
+   "nghieng": 0.22
+  },
+  "cổ chân": {
+   "truoc": 0.35,
+   "nghieng": 0.07
+  }
+ },
+ "mau": {
+  "Da": {
+   "sang": "#FCC39D",
+   "bong": "#BE8E81"
+  },
+  "Tóc": {
+   "sang": "#F7CD99",
+   "bong": "#AA856A"
+  },
+  "Áo, quần": {
+   "sang": "#DFDEDB",
+   "bong": "#A9A1B8"
+  },
+  "Tạp dề": {
+   "sang": "#779CC5",
+   "bong": "#6889B6"
+  },
+  "Da thuộc: túi, đai": {
+   "sang": "#71677A",
+   "bong": "#5F586F"
+  },
+  "Găng": {
+   "sang": "#5C5A7B",
+   "bong": "#43456A"
+  },
+  "Giày": {
+   "sang": "#807687",
+   "bong": "#4F4C68"
+  },
+  "Kim loại, kính": {
+   "sang": "#D7D6D5",
+   "bong": "#CCCAC9"
+  },
+  "Cuộn thảm": {
+   "sang": "#E1B27D",
+   "bong": "#9B7965"
+  },
+  "Kìm đỏ": {
+   "sang": "#EB8568",
+   "bong": "#C1574D"
+  }
+ },
+ "coLe": {
+  "o": [
+   1690,
+   95,
+   1870,
+   742
+  ],
+  "daiU": 0.8
+ }
+}
