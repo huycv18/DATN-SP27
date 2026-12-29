@@ -11,6 +11,24 @@ Vẫn để sau công tắc cho tới khi cả bốn chặng đạt, rồi bật
 | 3 | Động tác: rời tổ (vòng quấn tháo ra thật, liền một con, không đổi hình giữa chừng), rình, cú hãm, cú húc, dội ngược ngửa ngực, mở vỏ, chớp trắng từng bộ phận, đâm càng, quét đuôi, gầm, khép vỏ, lõi rạn bốn nấc, chết và xác | GDM |
 | 4 | Vào trận thật: chơi trọn trận ở hai cỡ màn, sức máy, dự phòng 2D khi không có WebGL, "Giảm chuyển động" | gd-qa, GDM |
 
+## Răng và móng phải sắc (Lead 2026-12-29)
+
+"Ở bản 3D răng của nó ko sắc nhọn lắm làm cho nó bớt nguy hiểm đi nhiều quá"
+
+GDM phóng to so hai bản ở ded539d5: răng 3D phình ở giữa như hạt, chĩa về camera nên mất chiều dài, đầu nhọn chìm vào nét viền và họng tối. Răng 2D thì gốc rộng ở lợi, thon thẳng tới mũi, cong vào họng.
+
+| Chỗ | Đích |
+|---|---|
+| Hình răng | Rộng nhất ở lợi, thon đều tới một điểm. Dài gấp ít nhất 2,5 lần bề ngang gốc. Không phình giữa |
+| Hướng | Nằm gần theo mặt miệng và chụm vào họng, để nhìn từ camera thấy trọn chiều dài |
+| Vòng ngoài | 10 tới 12 răng, vươn vào tới khoảng 45% bán kính miệng. Dài ngắn không đều, có 3 tới 4 nanh dài hẳn |
+| Vòng trong | Mảnh như kim, thấy rõ sau vòng ngoài |
+| Mũi răng | Sáng nhất, nét viền mỏng dần và hết ở mũi, không được nuốt mũi răng |
+| Cử động | Lấy đà thì răng xòe ra, đánh thì chụm lại |
+| Móng càng, gai lưng | Cùng luật: thon tới một điểm, mũi sáng |
+
+Chấm ở cỡ thật trên cả điện thoại: nhìn một cái là thấy nhọn. Áp cho cả hai phase.
+
 ## Ràng buộc
 
 - Luật, giờ báo, vùng trúng, độ khó không đổi. Số va chạm phase 2 theo GD-167.
