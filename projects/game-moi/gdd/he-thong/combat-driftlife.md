@@ -276,33 +276,43 @@ Hai loài Sau MVP cần thêm dấu hướng vẽ phẳng quanh chân: mặt gư
 
 #### Camera gần trên điện thoại (GD-156)
 
-Soát bằng mã camera của bản web, khung 962 x 325, ngày 2026-12-29. Chưa thử trên máy thật.
+Soát bằng mã camera của bản web, khung 962 x 325, ngày 2026-12-29, theo số mới của GDM (`briefs/dot62-camera-dien-thoai.md`, phần Cập nhật). Chưa thử trên máy thật.
 
-**Scrapmaw, size 5: đạt** (PROPOSED). "Đạt" là lúc báo đòn thì người chơi ở trong khung và thấy ít nhất một chỗ né. Vệt đâm, quật và lao luôn chạy qua người chơi nên thấy được vệt cả khi thân Scrapmaw ở ngoài màn.
+**Scrapmaw: size nhỏ nhất đạt là 3,6, với điều kiện đổi cách đặt camera** (PROPOSED). "Đạt" là lúc báo đòn thì người chơi ở trong khung và thấy ngay ít nhất một chỗ né. Bằng cỡ ngoài trời nên không thử nhỏ hơn. Giữ cách đặt cũ thì size nhỏ nhất là 4,8. Bản web ở `226f17c5` còn dùng size 5 với cách đặt cũ, cũng đạt.
 
-| Đòn | Size nhỏ nhất đạt khi người chơi đang bay hết tốc | Thấy thân Scrapmaw ở size 5 | Ở size 6, máy tính |
+Ba thay đổi trong cách đặt, chỉ áp cho màn chạm, lúc đang đánh Scrapmaw:
+
+1. Bù phần camera tụt sau người, như lúc đang ngắm. Không cộng nhìn trước hay trượt theo ngắm.
+2. Chân người chơi luôn nằm trên dãy ô trang bị, cách đáy màn ít nhất 72 px thật, và cách mép trên ít nhất 52 px thật.
+3. Vẫn lệch về phía Scrapmaw tối đa 4 u. Riêng pha 2, khi người chơi đứng trong 4,4 u quanh lõi phòng thì lệch tối đa 1,5 u, để thấy đường ra khỏi vùng phóng điện.
+
+| Đòn | Thấy chỗ né ở 3,6 | Thấy thân Scrapmaw ở 3,6 | Ở 4,2 | Ở 5, cách đặt cũ |
+|---|---|---|---|---|
+| Đâm càng, pha 1 | 100% | 97% | 100% | 100% |
+| Đâm càng, pha 2 | 100% | 81% | 90% | 98% |
+| Quật xúc tu | 100% | 98% | 100% | 100% |
+| Quét càng | 100% | 100% | 100% | 100% |
+| Lao băng phòng, cú một | 100% | 82% | 89% | 96% |
+| Lao băng phòng, cú hai và cú ba | 100% | 80% | 87% | 94% |
+| Quét đuôi | 100% | 100% | 100% | 100% |
+| Lõi phòng phóng điện | 100% | 98% | 100% | 100% |
+
+Mỗi ô tính trên 5.190 tới 6.000 thế đứng ngẫu nhiên: người đứng yên, đang bay, hoặc vừa Dash. Lúc thân Scrapmaw ở ngoài màn thì vệt báo vẫn chạy qua người chơi và có mũi tên của luật 54. Cái giá của 3,6 là ở pha 2, khoảng một phần năm số lần báo đâm hoặc lao không thấy thân nó. Chơi thử mà khó đọc thì lên 4,2, giữ nguyên ba thay đổi trên.
+
+**Bốn Driftlife, size 3,6: đạt** (PROPOSED). Nhìn trước 1,9 u, trần trượt theo ngắm 2,6 u. Ngắm Stasis Gun hoặc Plasma Rifle thì lùi ra 4,2, trần 3,5 u, bỏ ngắm 0,5 giây thì về. Driftmoth và Skitter Ray không có đòn. Arc Eel ra đòn từ 4,5 u, Sting Krill từ 3,5 u. Lúc con vật khuất màn hay khuất HUD thì mũi tên của luật 54 báo thay:
+
+| Đang | Size, trần trượt | Còn thấy sau lưng khi ngắm lên hoặc xuống | Mũi tên nằm ngược phía con vật, trong lúc nó khuất |
 |---|---|---|---|
-| Đâm càng, pha 1 | 4,6 | 100% | 100% |
-| Đâm càng, pha 2 | 4,6 | 98,6% | 100% |
-| Quật xúc tu | 4,6 | 100% | 100% |
-| Quét càng | 3,8 | 100% | 100% |
-| Lao băng phòng | 4,7 | 95,7% | 98,3% |
-| Quét đuôi | 4,3 | 100% | 100% |
-| Lõi phòng phóng điện | 5,3 | 100% | 100% |
+| Không ngắm | 3,6, không trượt | 3,2 u lúc bay hết tốc | 0% |
+| Ngắm Tether, 7 hoặc 8 u | 3,6, trần 2,6 u | 2,5 u | 0% |
+| Ngắm Stasis cấp 2, 9 u | 4,2, trần 3,5 u | 2,4 u | 2% |
+| Ngắm Rifle, 11 u | 4,2, trần 3,5 u | 2,4 u | 3% |
+| Đang lùi ra hoặc đang về | giữa 3,6 và 4,2 | thay đổi | không quá 1,2% |
 
-Lõi phòng phóng điện: ở size 5 chỉ 0,1% thế đứng xấu nhất chưa thấy chỗ né. Thử thêm 4.059 ca Scrapmaw vừa lao vào vùng phóng thì ca nào cũng thấy chỗ né ngay từ lúc báo, nên giữ size 5. Hai cột phần trăm tính khi camera đã đứng yên. Trận boss giữ kiểu lệch 4 u về phía Scrapmaw, không cộng nhìn trước hay trượt theo ngắm.
-
-**Bốn Driftlife, size 4,2: đạt, trần trượt camera theo ngắm là 3,5 u** (PROPOSED). Driftmoth và Skitter Ray không có đòn. Arc Eel phát hiện từ 7 u nhưng chỉ ra đòn từ 4,5 u, Sting Krill từ 3,5 u. Camera trượt lên hoặc xuống theo ngắm thì phía sau lưng hẹp lại, lúc đó mũi tên của luật 54 báo thay:
-
-| Đang đứng, ngắm lên hoặc xuống bằng | Camera trượt | Còn thấy sau lưng |
-|---|---|---|
-| Tether cấp 1, 7 u | 1,8 u | 4,2 u |
-| Tether cấp 2 hoặc Stasis cấp 1, 8 u | 2,8 u | 3,2 u |
-| Stasis cấp 2, 9 u, và Plasma Rifle, 11 u | 3,5 u | 2,4 u |
-
-- **Mũi tên báo đủ.** Có trong bản web từ `3ccbd66f`. Chạy lại 16.640 lượt trúng đòn của Arc Eel và Sting Krill ở trần 3,5 u: không lượt nào con vật khuất màn hay khuất HUD mà thiếu mũi tên. Mốc "thấy con vật" là tâm thân theo hình vẽ, không phải điểm chân.
-- **Không nâng trần lên 6 u.** Mũi tên vẫn báo đủ, nhưng người chơi bị đẩy sát mép nên khi cầm Rifle, 20% thời gian con vật khuất thì mũi tên nằm ngược phía với nó so với người chơi. Trần 4 u là 9%, trần 3,5 u còn 3%. Đổi lại, ngắm Rifle thẳng lên hoặc xuống chỉ thấy tới 9,4 u.
-- **Tối đa ba mũi tên là đủ.** Thử đàn chín Sting Krill cùng phản công từ sau lưng, có lúc năm con khuất cùng ra đòn. Con không có mũi tên riêng luôn nằm trong 16 độ so với một mũi tên đang hiện.
+- **Mũi tên báo đủ.** Chạy trên mã thật của bản web (`226f17c5`): không lượt nào con vật khuất mà thiếu mũi tên, trong 20.736 lượt trúng đòn khi camera đã ổn định, 59.520 lượt khi camera đang lùi ra hoặc đang về, và 8.448 lượt khi bật Giảm chuyển động.
+- **Không nâng trần 3,5 u lên 6 u.** Ở size 4,2 cầm Rifle, trần 6 u làm mũi tên nằm ngược phía 20% thời gian, vì người chơi bị đẩy sát mép.
+- **Tầm nhìn thẳng lên hoặc xuống:** Tether thấy tới 7,7 u, đủ cấp 1, hụt 0,3 u ở cuối tầm cấp 2. Rifle thấy tới 9,4 u trong 11 u.
+- **Tối đa ba mũi tên là đủ.** Thử đàn chín Sting Krill cùng phản công từ sau lưng, con không có mũi tên riêng luôn lệch không quá 16 độ so với một mũi tên đang hiện.
 
 ### 2.11 Luật chung của boss
 
@@ -391,7 +401,7 @@ Số nằm ở `config/chuong-1/`: `AttackPattern.csv`, `AttackSet.csv`, và cá
 
 Cỡ (PROPOSED): pha 1 cao 3 u, cả vòng quấn rộng 5 u. Pha 2 dài 6 u, để miệng không nhỏ hẳn đi khi nó rời tổ. Phòng 16 x 12 u, nên prototype phải kiểm nó xoay và lao quanh lõi phòng không kẹt.
 
-Camera trong trận (PROPOSED): cỡ khung lùi từ 5,7 ra 6 và lệch về phía Scrapmaw, tối đa 4 u, để thấy trọn thân nó mà người chơi không ra mép màn. Hết trận thì về khung thường. Trên điện thoại cỡ khung trong trận là 5, soát ở mục 2.10.
+Camera trong trận (PROPOSED): cỡ khung lùi từ 5,7 ra 6 và lệch về phía Scrapmaw, tối đa 4 u, để thấy trọn thân nó mà người chơi không ra mép màn. Hết trận thì về khung thường. Trên điện thoại cỡ khung trong trận là 3,6 với cách đặt riêng, ở mục 2.10.
 
 Số thử của trận (PROPOSED): mỗi xúc tu 27, lõi 72 chia bốn nấc, reset sau 10 giây không còn ai trong phòng. Tether cấp 1 gây 3 mỗi phát mỗi 0,8 giây, nên một xúc tu đứt sau 9 phát trúng và lõi vỡ sau 24 phát trúng, mỗi nấc 6 phát. HP cũ 600 cần 200 phát trúng, dài hơn nhiều mục tiêu 1,5 đến 2 phút (PROPOSED), nên đã bỏ. Scrapmaw miễn nhiễm Tê liệt để Stasis Gun không bỏ qua được cơ chế lộ lõi.
 
@@ -866,6 +876,7 @@ Dữ kiện Dave the Diver từ `docs/knowledge/indie/06-dave-the-diver-cau-truc
 
 | Ngày | Thay đổi | Lý do | Ai |
 |---|---|---|---|
+| 2026-12-29 | Camera trên điện thoại: soát lại ở size 3,6, trận Scrapmaw từ 5 xuống 3,6 kèm ba thay đổi cách đặt camera. Không đổi số đòn | Lead muốn nhân vật to hơn, GDM giao (GD-156) | gd-combat |
 | 2026-12-29 | Mục Camera gần trên điện thoại: mũi tên luật 54 đã có và báo đủ, trần trượt giữ 3,5 u | Kiểm lại mã `3ccbd66f` của Dev 5 (GD-156) | gd-combat |
 | 2026-12-29 | Thêm mục Camera gần trên điện thoại ở 2.10. Không đổi số đòn | GDM giao soát camera size 5 và 4,2 (GD-156) | gd-combat |
 | 2026-12-29 | Độ bền xúc tu 21 thành 27 | GDM chốt sau ba trận đo thật của Dev 3, trận ngắn hơn đích (GD-148) | gd-combat |
