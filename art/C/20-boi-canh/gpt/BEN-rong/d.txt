@@ -1,0 +1,11 @@
+The reference image is a piece of a 2.5D isometric space game map, seen from above: a small station of pale octagonal domes on the dark hull of a dead mother ship. At the LEFT border there is a flat lilac shape without any drawing in it. It is the place of one more dome that is not painted yet.
+
+TASK 1: paint this dome as ONE complete dome in place of the flat lilac shape. Use the two finished domes right next to it as the exact model: flat octagonal top with a dashed inner line, facets with dashed seams, thin dark ink outline, the orange band all around the lower rim, a row of round amber windows on the lower facets (five or six windows, evenly spaced, same size and same amber color as on the neighbour dome), a small blue solar panel box on the top. One light, one color tone over the whole dome, each facet one flat tone, exactly like the neighbour domes. The dome is cut by the left picture border.
+Its outline keeps the outline of the flat shape on the right side, and its orange band joins the short piece of orange band that is already there at the lower right. The wall and girders under it stay.
+
+TASK 2: in the upper left the dark hull has a rough patch: a clumsy vertical smear next to the upper dome. Clean it: the hull plates, the dashed seams and the two pipes pass through there without any vertical line, without a brown line, without a step in brightness.
+
+KEEP everything else exactly as it is: same place, same size, same colors, same light. No zoom, no shift, same crop.
+No text, no letters, no people, no creatures, no logos, no new lamps.
+CAMERA LOCK: orthographic isometric. Wide 16:9 landscape.
+STYLE: clean dark navy ink outlines, flat matte colors with two or three tones, subtle paper grain.
