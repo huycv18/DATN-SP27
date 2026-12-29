@@ -1,5 +1,7 @@
 # Hình dải buổi trong ngày (GD-178)
 
+**Tạm dừng nối (2026-12-29):** Lead bỏ dải ba ô, đổi sang mặt đồng hồ ở góc, đang chờ chọn phương án. Ba hình buổi trong `buoi-h.webp` vẫn dùng lại.
+
 Đủ hình cho dải Sáng, Chiều, Tối và ô buổi lúc bay, vào bản 147. gd-ux và GDM duyệt 2026-12-29. Xem trước: `art/C/35-hud-buoi/to-buoi.png`, hàng dưới là cỡ thật trên điện thoại. Luật và chỗ đặt theo `ux-ui.md`, mục "Buổi trong ngày".
 
 Số ghi theo px ở 962 x 325, máy tính nhân 1,6. Hình nét gấp 3. Bảng máy đọc: `greybox-web/anh/ui/buoi.json`.
