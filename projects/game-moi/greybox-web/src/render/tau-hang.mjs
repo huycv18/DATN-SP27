@@ -7,8 +7,11 @@ const LE_X = 160;
 const LE_Y = 70; // lề đều hai bên để lật ngang vẫn đúng chỗ, đủ cho lớp thò xa nhất (cáp, tia lửa)
 
 /** Lớp vẽ sau tàu, thân tàu (null: hình tàu gốc) và lớp vẽ trước. */
-export function lopTau(b, { type, nghe }, mon, chop = false) {
-  const ten = [`${type}-${CHO_HONG[mon]}-hong`].filter((k) => b.o[k] && !(chop && CHO_HONG[mon] === 'day'));
+export function lopTau(b, { type, nghe, daGiao }, mon, chop = false, tuGiao = 0) {
+  const cho = CHO_HONG[mon];
+  // Vừa giao thì lớp lành thay lớp hỏng. Vệt sáng ở kính và quầng đèn chỉ loé nửa giây.
+  const tat = daGiao ? (cho === 'loc' || cho === 'pin') && tuGiao > 0.5 : chop && cho === 'day';
+  const ten = [`${type}-${cho}-${daGiao ? 'lanh' : 'hong'}`].filter((k) => b.o[k] && !tat);
   return { sau: ten.filter((k) => b.sau.includes(k)), than: nghe && b.o[nghe] ? nghe : null, truoc: ten.filter((k) => !b.sau.includes(k)) };
 }
 
@@ -36,14 +39,15 @@ function ghep(goc, ship, lop) {
 }
 
 /** Hình và dáng của tàu lúc này. e là null khi chưa có lớp hỏng: vẽ hình gốc. */
-export function dangTau(goc, ship, mon, time, giam) {
+export function dangTau(goc, ship, mon, time, giam, tuGiao) {
   if (!tam) nap();
   const cho = CHO_HONG[mon];
-  // Bình đẩy: trôi nghiêng, tia lửa chớp ngắt quãng. Thuốc tê: giật từng nhịp.
-  const xoay = cho === 'day' ? 0.14 : 0;
-  const dx = cho === 'te' && !giam && time % 0.7 < 0.1 ? 0.07 : 0;
+  // Bình đẩy: trôi nghiêng, tia lửa chớp ngắt quãng. Thuốc tê: giật từng nhịp. Rời bến mà chưa được giao thì bay lệch.
+  const hong = !ship.daGiao;
+  const xoay = (hong && cho === 'day' ? 0.14 : 0) + (hong && ship.state === 'undocking' ? 0.25 : 0);
+  const dx = hong && cho === 'te' && !giam && time % 0.7 < 0.1 ? 0.07 : 0;
   if (!bang || !tam.complete || !tam.naturalWidth) return { e: null, xoay, dx };
-  const lop = lopTau(bang, ship, mon, !giam && time % 0.9 < 0.12);
+  const lop = lopTau(bang, ship, mon, !giam && time % 0.9 < 0.12, tuGiao);
   const khoa = [ship.type, lop.than, ...lop.sau, ...lop.truoc, goc.img.width].join('|');
   if (!da.has(khoa)) da.set(khoa, ghep(goc, ship, lop));
   return { e: da.get(khoa), xoay, dx };

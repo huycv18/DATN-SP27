@@ -33,6 +33,7 @@ export function shipSpot(ctx, dockUv, i, ship) {
   let away = 0;
   if (ship.state === 'docking') away = ship.timer / so(ctx, 'Ship', 'DockingDuration');
   if (ship.state === 'undocking') away = 1 - ship.timer / so(ctx, 'Ship', 'UndockingDuration');
+  if (ship.state === 'undocking' && !ship.daGiao) away *= away; // chưa được giao thì lết đi, chỉ đổi hình chứ không đổi giờ
   const d = 2.1 + FAR * Math.max(0, Math.min(1, away));
   return [dockUv[0] + OUT[i][0] * d, dockUv[1] + OUT[i][1] * d];
 }
@@ -207,7 +208,7 @@ export function drawPort(g, baseCam, ctx, time, { lot = null, vach = null, dat =
       let xong = false;
       const mon = dock.ship.key && parseKey(dock.ship.key).productId;
       // Hình dọc là hình thường lật ngang, nên lớp chỗ hỏng lật theo.
-      const dang = (goc) => ({ ...dangTau(goc, dock.ship, mon, time, giamChuyenDong()), lat: i === 1 });
+      const dang = (goc) => ({ ...dangTau(goc, dock.ship, mon, time, giamChuyenDong(), t.time - (dock.ship.giaoLuc ?? t.time)), lat: i === 1 });
       giuSang(() => { xong = dat(cam, `PORT-${dock.ship.type}`, p, null, 'ship', dang); });
       if (xong) return;
       prism(g, cam, box(p.x, p.z, 2.4, 1.2, along), 0.7, color);

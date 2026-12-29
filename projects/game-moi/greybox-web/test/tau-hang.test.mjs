@@ -9,7 +9,7 @@ import { napC1 } from '../src/data/chuong-1.mjs';
 const C1 = await napC1();
 const MENU = ['CGO-101', 'CGO-115', 'CGO-116', 'CGO-161:2'].map((key) => ({ key, qty: 6 }));
 
-function phien(seed) {
+function phien(seed, moiBuoc) {
   const mau = (uid) => ({ uid, speciesId: 'DL-G01', live: true, star: 2, kg: 1 });
   const storage = { items: { 'RES-101': 100, 'RES-102': 100, 'RES-103': 100, 'RES-105': 100 }, specimens: ['a', 'b', 'c', 'd', 'e', 'f'].map(mau) };
   const rooms = { KH04: true, KH05: true, KH06: true, KH07: true };
@@ -25,6 +25,7 @@ function phien(seed) {
   for (let i = 0; i < 20000 && ctx.trade.state === 'open'; i++) {
     ctx.input = { moveX: 0, moveZ: 0 };
     trade.step(ctx, 1 / 50);
+    moiBuoc?.(ctx);
     for (const o of ctx.trade.orders) if (!thay.has(`o${o.id}`)) { thay.add(`o${o.id}`); don.push([o.key, o.patienceMax, ctx.trade.time]); }
     const o = ctx.trade.docks.flatMap((d) => (d.ship ? [d.ship] : []));
     assert.ok(o.filter((s) => s.type === 'TA01').length <= 1, 'hai Tikko cùng ở cảng');
@@ -58,4 +59,36 @@ test('lớp tàu hỏng: mọi món và mọi nghề đều có hình, cáp vẽ
   }
   assert.deepEqual(lopTau(b, { type: 'TA02', nghe: 'keo-xac' }, 'CGO-115'), { sau: ['TA02-cap-hong'], than: 'keo-xac', truoc: [] });
   assert.deepEqual(lopTau(b, { type: 'TA01' }, 'CGO-116', true), { sau: [], than: null, truoc: [] });
+});
+
+test('G34b: giao đúng món thì tàu ở lại một giây cho thấy đã lành, rồi mới rời', () => {
+  let giao = null;
+  let roi = null;
+  phien(7, (ctx) => {
+    const t = ctx.trade;
+    const o = t.orders[0];
+    if (!giao && o) { // đặt hàng vào tay, đứng ngay dock rồi bấm E
+      t.hand = o.key;
+      Object.assign(t.player, { x: t.layout.docks[o.dock].x, z: t.layout.docks[o.dock].z });
+      ctx.input = { moveX: 0, moveZ: 0 };
+      trade.step(ctx, 1 / 50);
+      ctx.input = { moveX: 0, moveZ: 0, interact: true, interactHeld: true };
+      trade.step(ctx, 1 / 50);
+      const ship = t.docks[o.dock].ship;
+      assert.ok(ship.daGiao, 'chưa giao được');
+      ship.service = null;
+      if (ship.state === 'undocking') assert.fail('rời ngay, không kịp thấy lành');
+      giao = { ship, luc: t.time };
+    } else if (giao && !roi && giao.ship.state === 'undocking') roi = t.time;
+  });
+  assert.ok(Math.abs(roi - giao.luc - 1) < 0.05, `ở lại ${roi - giao.luc}`);
+});
+
+test('tàu vừa chữa: lớp lành thay lớp hỏng, vệt sáng tắt sau nửa giây', () => {
+  const b = JSON.parse(readFileSync(new URL('../anh/ui/tau-hong.json', import.meta.url), 'utf8'));
+  const tau = { type: 'TA01', daGiao: true };
+  assert.deepEqual(lopTau(b, tau, 'CGO-101', false, 2).truoc, ['TA01-va-lanh']);
+  assert.deepEqual(lopTau(b, tau, 'CGO-161', false, 0.2).truoc, ['TA01-loc-lanh']);
+  assert.deepEqual(lopTau(b, tau, 'CGO-161', false, 0.6).truoc, []);
+  assert.deepEqual(lopTau(b, tau, 'CGO-163'), { sau: [], than: null, truoc: [] });
 });

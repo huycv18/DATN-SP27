@@ -164,6 +164,7 @@ function deliver(ctx, st, dock) {
   bump(t.sold, order.key);
   ship.orderId = null;
   ship.daGiao = true; // Cảng chọn bong bóng chào hay cảm ơn (cang-hud.mjs)
+  ship.giaoLuc = t.time;
   ship.state = 'done';
   ctx.events.emit('trade:served', { dock: ship.dock, left });
   // Dịch vụ trước giao đã nhận thì thành dịch vụ sau giao, có đồng hồ riêng.
@@ -178,7 +179,7 @@ function deliver(ctx, st, dock) {
   if (st.tutorial) {
     ship.timer = chuaDich(ctx) ? SO_TAM.tutorialTra + SO_TAM.tutorialHinh : SO_TAM.tutorialStay;
   } else {
-    leave(ctx, ship);
+    ship.timer = SO_TAM.lanhGiay;
   }
   return true;
 }
@@ -209,7 +210,7 @@ function stepShips(ctx, st, dt) {
     st.times.shift();
     if (t.queue.length >= so(ctx, 'DemandProfile', 'OuterQueueCapacity')) { t.stats.queueLeft += 1; continue; }
     const id = ++st.shipSeq;
-    // TẠM: cứ 4 tàu có một chuyến Loose Bolt, còn lại là tàu vội.
+    // Loại trong hàng chờ chỉ quyết ở hướng dẫn và bán tạm. Đủ ba dock thì chonTau chọn theo món lúc vào dock.
     t.queue.push({ id, type: st.tutorial ? SO_TAM.tutorialShip : id % 4 === 1 ? SO_TAM.tutorialShip : 'TA02', wait: 0 });
   }
   const dockTam = t.docks[SO_TAM.tempDock];

@@ -386,11 +386,14 @@ test('HUD cảng: chỉ có trong phiên, đếm lùi, Menu trừ suất đã nh
   m = cang.moHinh(ctx, 1, nho);
   assert.equal(m.menu.reduce((a, x) => a + Number(x.con.split('/')[0]), 0), 10 - t.orders.length);
   t.stats.goods += 35;
-  assert.equal(cang.moHinh(ctx, 2, nho).cong, '+35 Tally');
-  assert.equal(cang.moHinh(ctx, 3.4, nho).cong, '+35 Tally');
-  assert.equal(cang.moHinh(ctx, 3.6, nho).cong, null);
+  assert.equal(cang.moHinh(ctx, 2, nho).cong, null); // G34b: tàu lành xong tiền mới bay lên
+  assert.equal(cang.moHinh(ctx, 3, nho).cong, '+35 Tally');
+  assert.equal(cang.moHinh(ctx, 4.4, nho).cong, '+35 Tally');
+  assert.equal(cang.moHinh(ctx, 4.6, nho).cong, null);
+  t.stats.services += 10; // tiền dịch vụ thì bay ngay
+  assert.equal(cang.moHinh(ctx, 4.7, nho).cong, '+10 Tally');
   t.time = t.duration - 8;
-  m = cang.moHinh(ctx, 4, nho);
+  m = cang.moHinh(ctx, 4.8, nho);
   assert.deepEqual([m.gio, m.gap, m.ngung], ['Còn 0:08', true, 'Ngừng nhận tàu']);
   t.menu = { 'CGO-101': 1, 'CGO-116': 1, 'CGO-115': 1, 'CGO-162': 1, 'CGO-161:2': 1, 'CGO-161:3': 1 };
   t.sold = { 'CGO-101': 1 };

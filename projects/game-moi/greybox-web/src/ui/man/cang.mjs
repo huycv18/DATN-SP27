@@ -101,14 +101,16 @@ export function moHinh(ctx, giay = 0, nho = {}) {
   if (ctx.game?.where !== 'port' || t?.state !== 'open') return null;
   const con = Math.max(0, Math.ceil(t.duration - t.time - 1e-9));
   const tally = t.stats.goods + t.stats.tips + t.stats.services;
-  if (nho.phien !== t) Object.assign(nho, { phien: t, tally, cong: 0, luc: -99 });
-  if (tally > nho.tally) Object.assign(nho, { cong: tally - nho.tally, luc: giay, tally });
+  const hang = t.stats.goods;
+  if (nho.phien !== t) Object.assign(nho, { phien: t, tally, hang, cong: 0, luc: -99 });
+  // G34b: tiền giao hàng bay lên sau khi chỗ hỏng đã lành. Đang đợi mà có thêm thì cộng dồn.
+  if (tally > nho.tally) Object.assign(nho, { cong: (giay < nho.luc ? nho.cong : 0) + tally - nho.tally, luc: giay + (hang > nho.hang ? SO_TAM.lanhGiay : 0), tally, hang });
   return {
     gio: `Còn ${Math.floor(con / 60)}:${String(con % 60).padStart(2, '0')}`,
     gap: con <= GIAY_CUOI,
     ngung: t.stage !== 'tutorial' && t.time >= so(ctx, 'TradeSession', 'ArrivalWindowEnd') ? 'Ngừng nhận tàu' : null,
     tally: `Tally ${tally}`,
-    cong: giay - nho.luc < GIAY_CONG ? `+${nho.cong} Tally` : null,
+    cong: giay >= nho.luc && giay - nho.luc < GIAY_CONG ? `+${nho.cong} Tally` : null,
     cho: t.queue.length ? `Tàu chờ ngoài: ${t.queue.length}` : null,
     menu: gonMenu(Object.entries(t.menu).map(([key, tong]) => {
       const con1 = tong - (t.sold[key] ?? 0) - (t.reserved[key] ?? 0);

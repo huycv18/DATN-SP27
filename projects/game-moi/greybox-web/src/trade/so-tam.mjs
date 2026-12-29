@@ -7,6 +7,7 @@ export const SO_TAM = {
   wastePerProduct: 10,     // B9.2 Waste.DefaultWastePerProduct
   wasteRemoved: 100,       // B9.2 Waste.WasteRemovedPerCycle
   fastDeliveryRatio: 0.5,  // TẠM (TBD-26): "giao nhanh" là còn từ nửa kiên nhẫn
+  lanhGiay: 1,             // G34b (PROPOSED): tàu vừa được giao ở lại cho thấy chỗ hỏng lành rồi mới rời
   tutorialShip: 'TA01',
   tutorialProduct: 'CGO-101',
   tutorialStay: 1,         // log-gdm-tu-quyet 145: giây tàu hướng dẫn đậu thêm sau khi giao khi đã có Linh
