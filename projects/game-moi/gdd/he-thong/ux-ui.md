@@ -387,7 +387,7 @@ Kim ngắn, không đè hình buổi. Giữa hai lần đổi buổi kim đứng
 
 Chữ nhỏ nhất 13 px ở 962x325, 20,8 px ở 1080p (sàn 20 px). Đồng hồ thuộc vùng HUD: thẻ phòng đang đứng trượt xuống dưới nó.
 
-Hao nhanh: chỉ dùng dấu "›" cạnh số mét, không chữ. Đọc được không cần màu. Từ bản 148 ngưỡng tính trên tổng hệ số hao thật (quãng cách, kéo vật, môi trường nhân với nhau, sau khi Suit bớt): từ 1,1 một dấu "›", từ 1,2 hai dấu "››" (GD-179, luật ở [nguoi-choi.md](nguoi-choi.md) 2.2 ý 2b). Chỉ tính quãng cách thì chưa có Suit là một dấu từ 240 m, hai dấu từ 400 m. Có Suit cấp 1 là một dấu từ 400 m và không bao giờ hai dấu. Kéo vật (1,25) lên hai dấu khi chưa có Suit. Dấu và luật hao lên cùng một bản. Bản 147 chỉ có một dấu, hiện khi đang kéo đồ hoặc hệ số môi trường trên 1. Chỗ quãng cách đang ẩn (trong Cinder) thì dấu vẫn đứng ở đúng chỗ đó.
+Hao nhanh: chỉ dùng dấu "›" cạnh số mét, không chữ. Đọc được không cần màu. Từ bản 148 ngưỡng tính trên tổng hệ số hao thật (quãng cách, kéo vật, môi trường nhân với nhau, sau khi Suit bớt): từ 1,1 một dấu "›", từ 1,2 hai dấu "››" (GD-179, luật ở [nguoi-choi.md](nguoi-choi.md) 2.2 ý 2b). Chỉ tính quãng cách thì chưa có Suit là một dấu từ 240 m, hai dấu từ 400 m. Có Suit cấp 1 là một dấu từ 400 m và không bao giờ hai dấu. Kéo vật (1,25) lên hai dấu, kể cả khi có Suit vì Suit chỉ bớt phần hao do đi xa. Dấu và luật hao lên cùng một bản. Bản 147 chỉ có một dấu, hiện khi đang kéo đồ hoặc hệ số môi trường trên 1. Chỗ quãng cách đang ẩn (trong Cinder) thì dấu vẫn đứng ở đúng chỗ đó.
 
 Cửa khí (UI-11), đầu bảng: "Chuyến sáng", "Chuyến chiều" hoặc "Chuyến đêm".
 
