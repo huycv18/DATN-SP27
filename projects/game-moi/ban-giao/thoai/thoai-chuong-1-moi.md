@@ -1,6 +1,6 @@
 # Thoại chương 1, bản viết lại (GD-175)
 
-LOCKED, Lead duyệt 2026-12-29. Chưa sửa cot-truyen.md, strings.tsv, thoai.mjs. Đổi 18 câu, thêm 9 câu, giữ 32 câu. Câu đổi lời mang mã mới. Cột KT là số ký tự câu mới trên giới hạn.
+LOCKED, Lead duyệt 2026-12-29. Đã đưa vào cot-truyen.md và strings.tsv, chưa sửa thoai.mjs. Đổi 18 câu, thêm 9 câu, giữ 32 câu. Câu đổi lời mang mã mới. Cột KT là số ký tự câu mới trên giới hạn.
 
 ## Câu đổi và câu thêm (theo thứ tự xuất hiện)
 

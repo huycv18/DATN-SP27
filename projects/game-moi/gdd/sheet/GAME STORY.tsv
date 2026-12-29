@@ -28,7 +28,7 @@ STT	Thời điểm	Việc xảy ra					Phiên bản
 							
 3. NĂM CHƯƠNG (nguồn: cot-truyen.md mục 2.5)							
 STT	Chương	Mục tiêu người chơi	Map nhánh có truyện	Người vớt	Đóng chương khi	Phạm vi	Phiên bản
-1	Chương 1. Tỉnh dậy	Hãm trôi và neo Ember, cứu Ingrid rồi Linh, sửa cảng, giao đơn hàng đầu tiên, hạ Scrapmaw lấy lõi cho động cơ, nghe được tiếng người khác	Station Cinder	Ingrid, Linh	Lắp xong động cơ giai đoạn 1 (cần van tiết lưu, lõi của Scrapmaw và vật liệu), bắt được sóng của Lantern, mở Vành đai trong	MVP	MVP
+1	Chương 1. Tỉnh dậy	Hãm trôi và neo Ember, giao đơn hàng đầu tiên, cứu Ingrid rồi Linh, sửa cảng, hạ Scrapmaw lấy lõi cho động cơ, nghe được tiếng người khác	Station Cinder	Ingrid, Linh	Lắp xong động cơ giai đoạn 1 (cần van tiết lưu, lõi của Scrapmaw và vật liệu), bắt được sóng của Lantern, mở Vành đai trong	MVP	MVP
 2	Chương 2. Không cô độc	Phá vây cho Lantern, đưa về Nhà sinh học và Hoa tiêu, học nuôi và bắt sống loài Driftlife khó hơn, tìm hiểu vì sao các trạm con vỡ	Station Lantern, Station Wick	Amara, Rafa	Thấy vết phá từ ngoài vào, mở Vùng trung tâm	Sau MVP	Sau MVP
 3	Chương 3. Kẻ canh giữ	Vào Vùng trung tâm, tới Veyl Waypost và The Raft, đón Trưởng cảng, biết ai đã đánh Cradle, cứu một thương nhân khỏi tay The Wardens	Veyl Waypost, The Raft, Station Flint	Yusuf	Cứu Sevra khỏi toán bắt cóc của The Wardens, Sevra lộ danh tính	Sau MVP	Sau MVP
 4	Chương 4. Tâm vụ nổ	Vào trong Cradle lấy bằng chứng của chính loài người, xem đường tới Solace có thật không	Cradle Interior	Không	Hộp ghi hành trình xác nhận Solace là mồi. Gói tin mật đầu tiên tới The Kindling	Sau MVP	Sau MVP
@@ -37,13 +37,13 @@ STT	Chương	Mục tiêu người chơi	Map nhánh có truyện	Người vớt	�
 4. MỐC TRUYỆN (nguồn: cot-truyen.md mục 2.5)							
 STT	Chương	Mốc	Điều kiện	Nơi diễn ra	Mở ra	Phạm vi	Phiên bản
 1	1	Tỉnh dậy	Bắt đầu game	Ember, buồng ngủ đông	Cửa khí, Vành đai ngoài. Trang bị đầu là Plasma Tether và Mining Drill	MVP	MVP
-2	1	Hãm trôi và neo	Khoang neo hoạt động	Ember	Trạm ngừng xoay, lối vào khu Ingrid của Station Cinder	MVP	MVP
-3	1	Một trạm khác	Tới lối vào Station Cinder	Station Cinder, khu ngoài	Vật truyện của Station Cinder hiện ra	MVP	MVP
-4	1	Người đầu tiên	Buồng của Ingrid đã về tới Ember	Ember	Ingrid tỉnh ngay trong ngày và giao quest sửa xưởng	MVP	MVP
-5	1	Xưởng sáng đèn	Xưởng hoạt động	Ember, xưởng	Xưởng chế được Bộ kích nguồn	MVP	MVP
-6	1	Người thứ hai	Buồng của Linh đã về tới Ember	Ember	Linh tỉnh ngay trong ngày và giao quest sửa khoang liên lạc và cảng	MVP	MVP
-7	1	Lời gọi đầu tiên	Khoang liên lạc và cảng đều hoạt động	Ember, khoang liên lạc	Khoang liên lạc, cảng, shop. Phiên hướng dẫn giờ giao thương với tàu Loose Bolt của Tikko, mở được ngay trong ngày nếu đang là buổi tối	MVP	MVP
-8	1	Đơn đầu tiên	Giao thành công đơn hướng dẫn đầu tiên cho Tikko	Ember, cảng	Tikko kể manh mối về Scrapmaw, mở khu Scrapmaw trong Station Cinder, van tiết lưu ở shop, chuyến đêm	MVP	MVP
+2	1	Hãm trôi và neo	Khoang neo hoạt động	Ember	Trạm ngừng xoay, lối vào khu Ingrid của Station Cinder. Tối đó tàu Loose Bolt của Tikko cập một cửa neo, phiên hướng dẫn mở	MVP	MVP
+3	1	Đơn đầu tiên	Giao thành công đơn hướng dẫn đầu tiên cho Tikko, ngay tối ngày 1	Ember, cảng chạy tạm một cửa	Tally đầu tiên, sơ đồ Tikko để lại, tối nào cũng bán tạm được	MVP	MVP
+4	1	Một trạm khác	Tới lối vào Station Cinder	Station Cinder, khu ngoài	Vật truyện của Station Cinder hiện ra	MVP	MVP
+5	1	Người đầu tiên	Buồng của Ingrid đã về tới Ember	Ember	Ingrid tỉnh ngay trong ngày và giao quest sửa xưởng	MVP	MVP
+6	1	Xưởng sáng đèn	Xưởng hoạt động	Ember, xưởng	Xưởng chế được Bộ kích nguồn. Chuyến đêm (cùng với đơn đầu tiên)	MVP	MVP
+7	1	Người thứ hai	Buồng của Linh đã về tới Ember	Ember	Linh đọc sơ đồ của Tikko: Scrapmaw. Mở khu Scrapmaw trong Station Cinder, quest sửa khoang liên lạc và cảng	MVP	MVP
+8	1	Lời gọi đầu tiên	Khoang liên lạc và cảng đều hoạt động	Ember, khoang liên lạc	Khoang liên lạc, đủ ba cửa bến, shop (có van tiết lưu)	MVP	MVP
 9	1	Sóng của Lantern (đóng chương)	Động cơ chính đã lắp giai đoạn 1, cần van tiết lưu, lõi lấy từ Scrapmaw và vật liệu	Ember, khoang liên lạc	Vành đai trong, lối vào Station Lantern, chương 2	MVP	MVP
 10	2	Đèn của Lantern	Tới lối vào Station Lantern	Station Lantern, vành ngoài	Trận Tempest Gulper đang vây bến cập. Vật truyện của Station Lantern hiện ra	Sau MVP	Sau MVP
 11	2	Phá vây	Trận Tempest Gulper xong (hạ hoặc xua)	Station Lantern, lõi trạm	Cửa cập mở. Gặp Odile Laurent, Bram, Amara. Odile ra điều kiện cho Amara đi. Tàu Lamplighter của Bram ghé từ phiên giờ giao thương kế tiếp	Sau MVP	Sau MVP
