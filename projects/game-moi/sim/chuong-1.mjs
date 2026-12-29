@@ -32,6 +32,7 @@ const GD = {
   spD: { OpenArea: 2, Corridor: 1, CreatureNest: 4, LargeWreck: 1, RewardArea: 2 },
   khoGiu: { 'DL-G01': 0.4, 'DL-G02': 1.3, 'DL-G04': 1.2, 'DL-G05': 1.6 }, hazDmg: 10, hazNhip: 5, hazGap: 0.3, luonCanh: 9, khung: 9, giuBeacon: 5, nhamLam: 60, nhamTui: 1 / 3, denCinder: 80, cinderGiay: 170, bossGiay: 60,
   haoXa: null, // GD-179, đang đo: [[quãng cách tới cửa khí (u), hệ số nhân hao nền], ...], nội suy thẳng. null là 1 ở mọi nơi. Đặt bằng --hao 0:1,200:1.2
+  giamXa: 0, // GD-179, đang đo: phần hao thêm do đi xa mà Vỏ bộ đồ cấp 1 bớt được, 0 đến 1. Đặt bằng --giam-xa 0.5
   truyen: { mo: 5, ingrid: 2.5, linh: 2.5, huongDan: 1.9, manhMoi: 1.5, ket: 4 }, suaPhut: 0.6, chuanBiChuyen: 0.9, chuanBiBan: 1.0, ngu: 0.4,
 };
 
@@ -161,7 +162,7 @@ export function chuyen(R, p, tb0 = {}) {
   const g = { oxy: 0, bag: 0, thr: 0, suit: 0, tet: 1, drill: 1, thermal: 0, salvage: 0, can: {}, nguoi: 1, vaoCinder: 0, nhamXa: false, thuaSong: {}, luoi: LUOI.dangA, ...tb0 };
   const cap = P('OxygenProfile', 'oxy_lv' + g.oxy, 'OxygenCapacity'), tai = P('CargoStats', 'cargo_lv' + g.bag, 'CapacityKg'), v = P('PlayerMovement', 'thruster_lv' + g.thr, 'MaxMoveSpeed') * p.NavigationEfficiency;
   const hao = P('OxygenProfile', 'oxy_lv0', 'BaseConsumption');
-  const haoXa = g.haoXa ?? GD.haoXa, heXa = q => heSoXa(haoXa, Math.hypot(q.x, q.y - 36)), doan = q => g.khongHieuHao ? 1 : heXa(q); // khongHieuHao: người chơi tính đường về như thể hao đều
+  const haoXa = g.haoXa ?? GD.haoXa, conXa = g.suit ? 1 - (g.giamXa ?? GD.giamXa) : 1, heXa = q => 1 + (heSoXa(haoXa, Math.hypot(q.x, q.y - 36)) - 1) * conXa, doan = q => g.khongHieuHao ? 1 : heXa(q); // khongHieuHao: người chơi tính đường về như thể hao đều
   const heDon = g.suit ? P('SuitStats', 'suit_lv1', 'CombatOxyDamageMultiplier') : 1;
   // g.map là map còn lại sau các chuyến trước cùng ngày (GD-176): đồ đã lấy và con đã bắt thì hết, biet và xem là thứ người chơi còn nhớ.
   const m = g.map || taoMap(R, g.nguoi, g.luoi), { cot, hang, y0 } = m.luoi, L = m.luoi, kc = L.kc, khuO = (c, r) => KHU.indexOf(L.o[[c, r]]?.khu); let chunkCu = '', x = 0, y = 36, t = 0, oxy = cap + (g.binh || 0) * P('OxygenConsumable', 'CON-101', 'RestoreAmount'), nang = 0, xaNhat = 0; const cache = [...m.cache]; const tui = {}, mau = []; const canCon = { ...g.can }; const daBat = {};
@@ -335,7 +336,7 @@ function motChuong(R, p, mua, o = {}) {
     if (pha === 2) { pha = 0; ngay++; them(GD.ngu); }
     them(GD.chuanBiChuyen * p.TaskSwitchDelay); const th = {}; for (const l in mau) th[l] = mau[l].reduce((a, b) => a + b, 0);
     if (ngayMap !== ngay) { ngayMap = ngay; mapNgay = taoMap(R, 1, o.luoi || LUOI.dangA); } else if (can1(can)) ngayCan++;
-    const c = chuyen(R, p, { ...g, binh, can: thieu(can), thuaSong: th, map: mapNgay, haoXa: o.haoXa, khongHieuHao: o.khongHieuHao, ...(o.luoi ? { luoi: o.luoi } : {}) }); chuyenSo++; buoi[Math.min(pha, 1)].push({ t: c.t, hong: c.hong, kg: c.kg, tien: c.tien, xa: c.xa }); mapNgay = c.mapSau; binh = 0; if (c.hong) hong++; ph += c.t / 60; phutBay += c.t / 60;
+    const c = chuyen(R, p, { ...g, binh, can: thieu(can), thuaSong: th, map: mapNgay, haoXa: o.haoXa, khongHieuHao: o.khongHieuHao, giamXa: o.giamXa, ...(o.luoi ? { luoi: o.luoi } : {}) }); chuyenSo++; buoi[Math.min(pha, 1)].push({ t: c.t, hong: c.hong, kg: c.kg, tien: c.tien, xa: c.xa }); mapNgay = c.mapSau; binh = 0; if (c.hong) hong++; ph += c.t / 60; phutBay += c.t / 60;
     for (const [k, n] of Object.entries(c.tui)) kho[k] = (kho[k] || 0) + n; for (const m of c.mau) mau[m.loai][m.bac]++; quaPha(); return c;
   };
   const vaoCinder = (giay, hom = GD.homTruocBoss) => { if (pha === 2) { pha = 0; ngay++; them(GD.ngu); } them(GD.chuanBiChuyen * p.TaskSwitchDelay); const m = (2 * GD.denCinder / (6 * p.NavigationEfficiency) + giay * p.StoryPace) / 60; ph += m; phutBay += m; chuyenSo++; if (cinderNgay !== ngay) { cinderNgay = ngay; cinderHom = 0; } const homLay = Math.max(0, hom - cinderHom); cinderHom = Math.max(cinderHom, hom); for (let i = 0; i < homLay; i++) for (const [k, n] of Object.entries(roi(R, 'LT-111'))) kho[k] = (kho[k] || 0) + n; quaPha(); };
@@ -423,7 +424,8 @@ export function kiem() {
   for (const s of B.ShopEntry.filter(x => !x.RequiredForProgression || x.RequiredForProgression === 'false')) if (giaDon[s.ItemID] && s.PriceAmount <= giaDon[s.ItemID] * (1 + P('RewardProfile', 'c1', 'MaxTipRatio'))) E('V-039', `${s.ItemID} mua ${s.PriceAmount}, bán ra ${giaDon[s.ItemID].toFixed(1)}`);
   if (SHOP['CON-101'].PriceAmount > PROD['CGO-101'].PriceBase) E('GD-166', 'đơn đầu không mua nổi một bình Oxy của Tikko');
   { const c = [[100, 1], [200, 1.5]], d = [0, 150, 300].map(x => heSoXa(c, x)), p = B.PlayerBehavior[1], chay = haoXa => chuyen(rng(5), p, { nhamXa: true, haoXa }); // GD-179
-    if (d.join() !== '1,1.25,1.5' || heSoXa(null, 300) !== 1) E('GD-179', 'nội suy hệ số Oxy'); if (chay([[0, 1]]).t !== chay(null).t) E('GD-179', 'hệ số 1 phải giữ nguyên chuyến bay'); }
+    if (d.join() !== '1,1.25,1.5' || heSoXa(null, 300) !== 1) E('GD-179', 'nội suy hệ số Oxy'); if (chay([[0, 1]]).t !== chay(null).t) E('GD-179', 'hệ số 1 phải giữ nguyên chuyến bay');
+    if (chuyen(rng(5), p, { nhamXa: true, suit: 1, haoXa: c, giamXa: 1 }).t !== chuyen(rng(5), p, { nhamXa: true, suit: 1 }).t) E('GD-179', 'Vỏ bộ đồ bớt hết thì phải như hao đều'); }
   if (!(P('Cooling', 'c1', 'ResumeHeatThreshold') < P('Cooling', 'c1', 'OverheatThreshold') && P('Cooling', 'c1', 'OverheatThreshold') <= P('Cooling', 'c1', 'MaxHeat'))) E('V-032', 'ngưỡng nhiệt');
   for (let i = 0; i < 20; i++) { // GD-176: chuyến sau cùng ngày chỉ thấy đồ chuyến trước để lại
     const R = rng(i), p = B.PlayerBehavior[1], m1 = chuyen(R, p, { map: taoMap(R) }).mapSau, m2 = chuyen(R, p, { map: m1 }).mapSau, cu = new Set(m1.ds.map(q => q.x + ',' + q.y));
@@ -439,6 +441,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url).toLowerCase() === process.
   const co = (k, m) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : m; };
   const N = +co('--lan', 200), S0 = +co('--seed', 2212), HS = by('PlayerBehavior', 'PlayerBehaviorID'), ra = []; const w = s => ra.push(s), f = (x, n = 1) => x.toFixed(n).replace('.', ','), pc = x => Math.round(x * 100) + '%';
   if (co('--hao')) { GD.haoXa = co('--hao').split(',').map(x => x.split(':').map(Number)); if (GD.haoXa.flat().some(x => !(x >= 0)) || GD.haoXa.some(([u], i, a) => i && u <= a[i - 1][0])) throw Error('--hao cần quãng:hệ số, quãng tăng dần'); }
+  if (co('--giam-xa')) { GD.giamXa = +co('--giam-xa'); if (!(GD.giamXa >= 0 && GD.giamXa <= 1)) throw Error('--giam-xa từ 0 đến 1'); }
   const lap = fn => Array.from({ length: N }, (_, i) => fn(rng(S0 + i * 7919)));
   w('# Kết quả sim cân bằng chương 1'); w(''); w(`Chạy bằng \`sim/chuong-1.mjs\`, ${N} lần mỗi dòng, seed ${S0}. Số đọc từ \`config/chuong-1/\`. Đây là phép tính trên mô hình, không phải playtest.`); w('');
   const l = kiem(); w('## 1. Kiểm tĩnh'); w(''); w(l.length ? l.map(x => '- LỖI ' + x).join('\n') : 'Không lỗi (ID, enum, tham chiếu, kg, bắt được và tới được 3 sao, vật liệu trước dụng cụ, mua rồi bán lại, ngưỡng nhiệt, tầm và đạn Plasma Rifle).'); w('');
