@@ -647,6 +647,20 @@ test('bước chân không có WebGL: hình 2D đếm đủ bước, đứng yê
 });
 
 // ---- Đợt 2 ----
+test('tiếng báo đòn đi theo hướng con vật trên màn (luật 54)', async () => {
+  const g = await game();
+  const loa = [];
+  g.ac.createStereoPanner = () => { const p = { pan: { value: 0 }, connect() {}, disconnect() {} }; loa.push(p); return p; };
+  g.ctx.camera = { toScreen: (x, z) => ({ x: (x - z) * 76, y: -(x + z) * 54 }) };
+  g.ctx.player = { ...g.ctx.player, x: 0, z: 0 };
+  for (const [x, z] of [[4, -4], [-4, 4], [-3, -3]]) {
+    g.ctx.creatures = [{ id: `${x}`, speciesId: 'DL-G05', state: 'attack', x, z, hp: 80, attack: { name: 'eel_bite', phase: 'telegraph' } }];
+    g.ac.currentTime += 1;
+    g.buoc();
+  }
+  assert.deepEqual(loa.map((p) => p.pan.value), [0.8, -0.8], 'phải, trái, thẳng sau lưng thì ở giữa');
+});
+
 test('Driftlife và Scrapmaw: đổi trạng thái thì ra tiếng một lần', async () => {
   const g = await game();
   const con = { id: 'a', speciesId: 'DL-G05', state: 'drift', hp: 80, attack: null };

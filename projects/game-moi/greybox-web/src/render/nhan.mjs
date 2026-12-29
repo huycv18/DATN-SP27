@@ -11,6 +11,20 @@ export const pxMay = (cua = globalThis) => Math.max(SCREEN_H / (cua.innerHeight 
 /** Cỡ chữ trên canvas: màn chạm thì không nhỏ hơn 14 px thật, máy tính giữ nguyên. */
 export const coDoc = (co) => (mayManCham() ? Math.max(co, 14 * pxMay()) : co);
 
+/** Các ô HUD đang che cảnh, px khung. Đo từ phần tử thật nên theo đúng máy, chỉ gọi khi có thứ cần tránh. */
+const O_HUD = '.dt-o,.dt button,.dt-can,.dt .oxy,.dt-muc,.dt-bao div,.ui-chi-dan,.ui-hud-the,.ui-hud-cot,.ui-hud-cargo,.ui-hud-so,.ui-hud-map,.ui-hud-slot';
+let hudCu = { luc: -Infinity, o: [] };
+export function oHud(canvas) {
+  if (typeof document === 'undefined' || !canvas?.getBoundingClientRect) return [];
+  const luc = performance.now();
+  if (luc - hudCu.luc < 250) return hudCu.o; // đo lại 4 lần mỗi giây là đủ, đỡ dựng lại trang giữa trận
+  const c = canvas.getBoundingClientRect();
+  const k = SCREEN_W / (c.width || SCREEN_W);
+  const o = [...document.querySelectorAll(O_HUD)].map((e) => [e.getBoundingClientRect(), e.className === 'dt-o' ? 16 : 0]).filter(([r]) => r.width && r.height) // dải ô dụng cụ có tai khóa thò ra 16 px mỗi bên
+    .map(([r, tai]) => ({ l: (r.left - tai - c.left) * k, t: (r.top - c.top) * k, r: (r.right + tai - c.left) * k, b: (r.bottom - c.top) * k }));
+  hudCu = { luc, o };
+  return o;
+}
 /** Màn chạm: mép trên cho chữ và thẻ trong cảnh, dưới dòng tên khu ở giữa màn (ui/cham.mjs .dt-bao). le: mép của máy tính. */
 export const mepTren = (le) => (mayManCham() ? Math.max(le, 38 * pxMay()) : le);
 /** Màn chạm: chữ canh giữa ở x, đáy ở y mà rơi vào cụm Oxy, bản đồ nhỏ hay dòng tên khu thì tụt xuống dưới. Vật đã ra khỏi mép trên thì thôi. Trả y. */

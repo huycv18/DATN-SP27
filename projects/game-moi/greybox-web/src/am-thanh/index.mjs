@@ -333,6 +333,12 @@ export function createAmThanh(ctx, {
   }
 
   // Driftlife không phát sự kiện thấy người, báo đòn hay mất máu (creature:damage chỉ là lời xin), nên đọc ctx.creatures và ctx.boss mỗi khung.
+  // Hướng của con vật so với người trên màn, trái hay phải. Chừa 0,2 để loa bên kia vẫn nghe thấy.
+  const phiaCua = (c) => {
+    if (!ctx.camera?.toScreen || !ctx.player) return 0;
+    const [a, b] = [ctx.camera.toScreen(ctx.player.x, ctx.player.z), ctx.camera.toScreen(c.x, c.z)];
+    return (0.8 * (b.x - a.x)) / (Math.hypot(b.x - a.x, b.y - a.y) || 1);
+  };
   function capSinhVat() {
     for (const c of ctx.creatures ?? []) {
       const loai = LOAI[c.speciesId];
@@ -343,7 +349,7 @@ export function createAmThanh(ctx, {
         gamLuc.set(loai, ac.currentTime);
         may.phat('SFX_Enemy_Alert', { ban: loai });
       }
-      if (don && !truoc?.don && c.attack.name in DON) may.phat('SFX_Enemy_Telegraph', { ban: DON[c.attack.name] });
+      if (don && !truoc?.don && c.attack.name in DON) may.phat('SFX_Enemy_Telegraph', { ban: DON[c.attack.name], phia: phiaCua(c) });
       if (truoc && c.hp < truoc.hp && c.hp > 0 && biDanh.has(c.id)) { // đòn kết liễu đã có tiếng hạ
         if (c.part === 'anchor') may.phat('SFX_Anchor_Crack'); else may.phat('SFX_Enemy_Hit', { ban: loai });
       }

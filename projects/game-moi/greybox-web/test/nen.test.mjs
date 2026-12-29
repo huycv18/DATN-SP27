@@ -888,6 +888,54 @@ test('mũi tên H01 khi người bay: đối đầu báo trước 1 giây, chạ
   assert.ok(shown[0] === 1 && shown.every((n) => n === 1), shown.join(''));
 });
 
+test('mũi tên đòn sinh vật (luật 54): ngoài khung thì ở đúng cạnh và chỉ vào con vật, trong khung thì không, 16:9 và 3:1', async () => {
+  const { attackSpot, createArrows } = await import('../src/render/hazard.mjs');
+  const { createCamera, datRong, RONG_CHUAN } = await import('../src/core/camera.mjs');
+  const { FLY, creatureHeight } = await import('../src/render/song.mjs');
+  const g = new Proxy({}, { get: () => () => {}, set: () => true });
+  const con = (id, x, z, phase = 'telegraph') => ({ id, speciesId: 'DL-G05', x, z, radius: 0.5, attack: phase && { name: 'eel_bite', phase, shape: 'cone', range: 2 } });
+  try {
+    for (const rong of [1920, 3240]) {
+      datRong(rong);
+      const cam = createCamera({ x: 0, z: 0, size: 4.2, smoothTime: 0, deadZone: 0 });
+      const xa = rong / 100; // đủ để ra khỏi cạnh trái phải
+      for (const [canh, x, z] of [['tren', 9, 9], ['duoi', -9, -9], ['phai', xa, -xa], ['trai', -xa, xa]]) {
+        for (const phase of ['telegraph', 'active']) {
+          const c = con('a', x, z, phase);
+          const s = attackSpot(cam, c, rong, 1080);
+          assert.ok(s, `${rong} ${canh} ${phase}`);
+          const mep = { tren: s.y === 48, duoi: s.y === 1032, trai: s.x === 48, phai: s.x === rong - 48 };
+          assert.deepEqual(Object.keys(mep).filter((k) => mep[k]), [canh], `${rong} ${JSON.stringify(s)}`);
+          const p = cam.toScreen(x, z, FLY + creatureHeight(c) / 2);
+          near(Math.atan2(p.y - s.y, p.x - s.x), s.a, 1e-9); // theo chỗ chiếu trên màn, không theo góc mặt phẳng
+        }
+        for (const phase of ['recover', null]) assert.equal(attackSpot(cam, con('a', x, z, phase), rong, 1080), null, 'hết đòn thì tắt');
+      }
+      assert.equal(attackSpot(cam, con('a', 1, 1), rong, 1080), null, 'trong khung thì không');
+      // Trong khung mà nằm dưới một ô HUD: có mũi tên, đứng ngoài ô, chỉ vào con vật.
+      const p = cam.toScreen(1, 1, FLY + creatureHeight(con('a')) / 2);
+      const o = { l: p.x - 150, r: p.x + 150, t: p.y - 90, b: p.y + 90 };
+      const s = attackSpot(cam, con('a', 1, 1), rong, 1080, [o]);
+      assert.ok(s && (s.x <= o.l - 36 || s.x >= o.r + 36 || s.y <= o.t - 36 || s.y >= o.b + 36), JSON.stringify(s));
+      // Ngoài khung mà chỗ đặt ở mép bị HUD chiếm: dời ra.
+      const m = attackSpot(cam, con('a', 9, 9), rong, 1080, [{ l: rong / 2 - 200, r: rong / 2 + 200, t: 0, b: 120 }]);
+      assert.ok(m.y === 48 && Math.abs(m.x - rong / 2) >= 236, `trượt dọc mép: ${JSON.stringify(m)}`);
+    }
+  } finally { datRong(RONG_CHUAN); }
+
+  // Năm con cùng đánh: ba con gần nhất. Con vừa hết đòn thì mũi tên tắt ngay, con thập thò ở mép thì không nhấp nháy.
+  const cam = createCamera({ x: 0, z: 0, size: 4.2, smoothTime: 0, deadZone: 0 });
+  const arrows = createArrows();
+  const ds = [12, 9, 11, 8, 10].map((d, i) => con(`c${i}`, d, d));
+  const ve = (cs) => arrows.draw(g, cam, [], { x: 0, z: 0 }, 1920, 1080, 1, DT, cs);
+  assert.deepEqual(ve(ds), ['c3', 'c1', 'c4']);
+  ds[3].attack = null;
+  assert.deepEqual(ve(ds), ['c1', 'c4', 'c2']);
+  const nhay = con('n', 9, 9);
+  const dem = Array.from({ length: 12 }, (_, i) => { Object.assign(nhay, i % 2 ? { x: 1, z: 1 } : { x: 9, z: 9 }); return ve([nhay]).length; });
+  assert.ok(dem.every((n) => n === 1), dem.join(''));
+});
+
 test('camera theo góc: 45, 45 ra đúng số cũ, toWorld là nghịch đảo ở mọi góc, W và D đúng hướng', async () => {
   const { createCamera, createProjection } = await import('../src/core/camera.mjs');
   const p = createProjection(45, 45);

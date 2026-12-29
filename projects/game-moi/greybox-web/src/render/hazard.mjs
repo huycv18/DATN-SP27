@@ -1,7 +1,9 @@
-// Vẽ hazard theo ctx.hazards: báo trước, đang đánh, mũi tên H01. Chỉ đọc.
+// Vẽ hazard theo ctx.hazards: báo trước, đang đánh. Mũi tên ở mép màn cho H01 và cho đòn của sinh vật. Chỉ đọc.
 import { MAU } from './mau.mjs';
 import { flat, ring } from './khoi.mjs';
 import { createRng, hashSeed } from '../core/rng.mjs';
+import { FLY, creatureHeight, mauDon } from './song.mjs';
+import { coDoc } from './nhan.mjs';
 
 // Chỉ đọc type, không đọc id: mã chunk G-H01, G-H02 cũng chứa chữ H01, H02.
 export function hazardKind(h) {
@@ -178,14 +180,49 @@ export function arrowSpot(cam, h, screenW, screenH, lead = 1, vel = { x: 0, z: 0
   };
 }
 
-function paintArrow(g, { x, y, a }) {
+// Mũi tên dài 52 px khung. Màn chạm thì không ngắn hơn 28 px thật.
+const phongMui = () => coDoc(26) / 26;
+const LE_MUI = 48;
+
+/** Con vật đang ra đòn mà tâm thân ở ngoài khung hay bị HUD che thì trả chỗ đặt { x, y, a }: điểm trong khung gần nó nhất,
+ * chỉ thẳng vào chỗ nó chiếu trên màn (combat-driftlife.md luật 54). hud: [{ l, t, r, b }] px khung. */
+export function attackSpot(cam, c, screenW, screenH, hud = []) {
+  if (!['telegraph', 'active'].includes(c.attack?.phase)) return null;
+  const p = cam.toScreen(c.x, c.z, FLY + creatureHeight(c) / 2);
+  const trong = p.x >= 0 && p.x <= screenW && p.y >= 0 && p.y <= screenH;
+  if (trong && !hud.some((o) => p.x > o.l && p.x < o.r && p.y > o.t && p.y < o.b)) return null;
+  const le = LE_MUI * phongMui();
+  const kep = (v, max) => Math.max(le, Math.min(max - le, v));
+  const q = tranhO({ x: kep(p.x, screenW), y: kep(p.y, screenH) }, hud, screenW, screenH);
+  return { ...q, a: Math.atan2(p.y - q.y, p.x - q.x) };
+}
+
+/** Dời mũi tên ra khỏi các ô bị che, tới chỗ trống gần nhất. Đang ở mép màn thì ưu tiên trượt dọc mép. Kín hết thì để nguyên. */
+export function tranhO(spot, o, screenW, screenH) {
+  const [nua, le] = [36 * phongMui(), LE_MUI * phongMui()];
+  const vuong = (x, y) => o.some((v) => x > v.l - nua && x < v.r + nua && y > v.t - nua && y < v.b + nua);
+  if (!vuong(spot.x, spot.y)) return spot;
+  const xs = [spot.x, ...o.flatMap((v) => [v.l - nua, v.r + nua])].filter((x) => x >= le && x <= screenW - le);
+  const ys = [spot.y, ...o.flatMap((v) => [v.t - nua, v.b + nua])].filter((y) => y >= le && y <= screenH - le);
+  const [nx, ny] = [spot.x <= le || spot.x >= screenW - le ? 3 : 1, spot.y <= le || spot.y >= screenH - le ? 3 : 1]; // rời mép tính xa gấp ba
+  let gan = null;
+  for (const x of xs) for (const y of ys) {
+    const d = Math.hypot((x - spot.x) * nx, (y - spot.y) * ny);
+    if ((!gan || d < gan.d) && !vuong(x, y)) gan = { x, y, d };
+  }
+  return gan ? { ...spot, x: gan.x, y: gan.y } : spot;
+}
+
+function paintArrow(g, { x, y, a }, mau = MAU.H01) {
+  const k = phongMui();
   g.save();
   g.translate(x, y);
   g.rotate(a);
+  if (k !== 1) g.scale(k, k);
   g.beginPath();
   g.moveTo(34, 0); g.lineTo(-18, 24); g.lineTo(-8, 0); g.lineTo(-18, -24);
   g.closePath();
-  g.fillStyle = MAU.H01;
+  g.fillStyle = mau;
   g.strokeStyle = MAU.ink;
   g.lineWidth = 3;
   g.fill();
@@ -203,28 +240,46 @@ export function drawEdgeArrow(g, cam, h, screenW, screenH, lead = 1, vel) {
 // đã hiện thì còn lại một nhịp ngắn. Người đứng yên thì kết quả y như không làm mượt.
 const SMOOTH = 0.2;
 const HOLD = 0.25;
+const TOI_DA = 3; // mũi tên cho đòn sinh vật, lấy con gần nhất
 export function createArrows() {
   let vel = null;
   const held = new Map();
+  // con: lý do báo vẫn còn, mới được giữ thêm một nhịp.
+  const giu = (id, spot, con, dt) => {
+    if (spot) { held.set(id, { spot, left: HOLD }); return spot; }
+    const old = held.get(id);
+    if (!old) return null;
+    old.left -= dt;
+    if (con && old.left > 0) return old.spot;
+    held.delete(id);
+    return null;
+  };
   return {
-    draw(g, cam, hazards, player, screenW, screenH, lead, dt) {
+    /** creatures: con đang ra đòn thì có mũi tên. hud(): các ô HUD đang che màn, chỉ gọi khi cần. Trả id đã vẽ. */
+    draw(g, cam, hazards, player, screenW, screenH, lead, dt, creatures = [], hud = () => []) {
       const target = { x: player?.vx ?? 0, z: player?.vz ?? 0 };
       const k = vel ? 1 - Math.exp(-dt / SMOOTH) : 1;
       vel = { x: (vel?.x ?? 0) + (target.x - (vel?.x ?? 0)) * k, z: (vel?.z ?? 0) + (target.z - (vel?.z ?? 0)) * k };
       const moving = Math.hypot(vel.x, vel.z) > 0.05;
       const shown = [];
       for (const h of hazards) {
-        let spot = arrowSpot(cam, h, screenW, screenH, lead, vel);
-        if (spot) held.set(h.id, { spot, left: HOLD });
-        else if (held.has(h.id)) {
-          const old = held.get(h.id);
-          old.left -= dt;
-          const p = cam.toScreen(h.x, h.z);
-          const onScreen = p.x > 0 && p.x < screenW && p.y > 0 && p.y < screenH;
-          if (moving && old.left > 0 && !onScreen && (h.vx || h.vz)) spot = old.spot;
-          else held.delete(h.id);
-        }
-        if (spot) { paintArrow(g, spot); shown.push(h.id); }
+        const p = cam.toScreen(h.x, h.z);
+        const onScreen = p.x > 0 && p.x < screenW && p.y > 0 && p.y < screenH;
+        const spot = giu(h.id, arrowSpot(cam, h, screenW, screenH, lead, vel), moving && !onScreen && (h.vx || h.vz), dt);
+        if (spot) { paintArrow(g, tranhO(spot, hud(), screenW, screenH)); shown.push(h.id); }
+      }
+      const danh = creatures.filter((c) => ['telegraph', 'active'].includes(c.attack?.phase));
+      const xa = (c) => Math.hypot(c.x - (player?.x ?? cam.x), c.z - (player?.z ?? cam.z));
+      const che = danh.length ? [...hud()] : [];
+      for (const id of held.keys()) if (String(id).startsWith('don:') && !danh.some((c) => `don:${c.id}` === id)) held.delete(id); // hết đòn thì tắt ngay
+      const can = danh.map((c) => ({ c, spot: giu(`don:${c.id}`, attackSpot(cam, c, screenW, screenH, che), true, dt) }))
+        .filter((v) => v.spot).sort((a, b) => xa(a.c) - xa(b.c)).slice(0, TOI_DA);
+      const nua = 26 * phongMui();
+      for (const { c, spot } of can) {
+        const q = tranhO(spot, che, screenW, screenH);
+        che.push({ l: q.x - nua, t: q.y - nua, r: q.x + nua, b: q.y + nua }); // mũi sau không chồng mũi trước
+        paintArrow(g, q, mauDon(c.attack));
+        shown.push(c.id);
       }
       return shown;
     },

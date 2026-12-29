@@ -51,7 +51,7 @@ import { drawTram } from '../tram/ve.mjs';
 import { maCanh, PHONG } from '../tram/index.mjs';
 import { veNguoi, giuNguoi, coModel, co3d, mauNguoi } from './nguoi.mjs';
 import { nightLevel, nightFill, nightColor, sparseOut, glow } from './dem.mjs';
-import { showCodes, isNear, nameOf, dropName, beaconLines, writeName, coDoc } from './nhan.mjs';
+import { showCodes, isNear, nameOf, dropName, beaconLines, writeName, coDoc, oHud } from './nhan.mjs';
 
 const ICON_VAT = { 'CLUE-M4': 'STY-101', 'CLUE-M3': 'STY-111', 'QUEST-V1': 'STY-102', 'BS-1': 'SMP-191' }; // vật truyện trong Cinder (cot-truyen.md) và lõi Scrapmaw mượn icon
 const HULLS = new Set(['Wreck', 'cluster', 'bank', 'keel']); // khóa hình vẽ thành thân tàu vỡ
@@ -1559,19 +1559,6 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       }
       if (pl && !view.trinhChieu) {
         ring(g, cam, pl.x, pl.z, prof?.PlayerRingRadius ?? pl.radius, { stroke: mauNguoi(), width: 2.5 });
-        const mine = cast.find((s) => s.player);
-        const from = cam.toScreen(pl.x, pl.z, 0);
-        const spot = mine?.hit ? shadowPoint(pl.x, pl.z, mine.hit.d, prof) : null;
-        const to = spot ? cam.toScreen(spot.lx, spot.lz, -mine.hit.d) : { x: from.x, y: from.y + 70 * k };
-        g.strokeStyle = `${mauNguoi()}B3`; // đục 70%
-        g.lineWidth = 2;
-        g.setLineDash([4, 6]);
-        g.beginPath(); g.moveTo(from.x, from.y); g.lineTo(to.x, to.y); g.stroke();
-        g.setLineDash([]);
-        if (!mine?.hit) {
-          // Dưới là vực: dấu mờ hướng xuống.
-          g.beginPath(); g.moveTo(to.x - 7, to.y - 8); g.lineTo(to.x, to.y); g.lineTo(to.x + 7, to.y - 8); g.stroke();
-        }
       }
 
       if (ctx.game) {
@@ -1625,7 +1612,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
 
       for (const h of hzGan) drawHazardOutline(g, cam, h, time, itNhay());
       const lead = param(ctx, 'HazardMotion.H01.EdgeArrowLeadTime', 1);
-      arrows.draw(g, cam, hazards, pl, SCREEN_W, SCREEN_H, lead, dt);
+      arrows.draw(g, cam, hazards, pl, SCREEN_W, SCREEN_H, lead, dt, ctx.game && !view.trinhChieu ? ctx.creatures : [], () => oHud(ctx.render.canvas));
       if (pl && !view.trinhChieu && (hidden.size || l0.list.some((v) => covers(v, chest)))) playerOutline(cam, pl);
       nhac(g, cam, ctx, !!(ctx.boss && findImage(['BS-1'], { state: 'p1' })));
 

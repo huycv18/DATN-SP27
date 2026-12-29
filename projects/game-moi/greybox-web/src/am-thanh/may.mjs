@@ -46,14 +46,15 @@ export function createMay(ac, { ngau = Math.random } = {}) {
     tat(kem, 0.008);
     return true;
   }
-  function keu(ten, ban, { muc, cao, uu, lap = false, dich, vao = 0, tre = 0 }) {
+  function keu(ten, ban, { muc, cao, uu, lap = false, dich, vao = 0, tre = 0, phia = 0 }) {
     if (!nhuong(uu)) return null;
     const nguon = ac.createBufferSource();
     nguon.buffer = ban.dem;
     nguon.playbackRate.value = cao;
     const g = nut(dich, vao ? 0 : muc);
     if (vao) ve(g.gain, muc, vao);
-    nguon.connect(g);
+    const loa = phia && ac.createStereoPanner?.();
+    if (loa) { loa.pan.value = phia; nguon.connect(loa); loa.connect(g); } else nguon.connect(g);
     const t = { ten, uu, luc: ac.currentTime, lap, nguon, g };
     nguon.onended = () => { bo(t); g.disconnect(); };
     if (lap) Object.assign(nguon, { loop: true, loopStart: ban.tu, loopEnd: ban.toi });
@@ -89,7 +90,7 @@ export function createMay(ac, { ngau = Math.random } = {}) {
     },
     co: (ten) => kho.has(ten),
     /** Phát một tiếng. ban: số thứ tự hay danh sách để bốc ngẫu nhiên, bỏ trống thì bốc mọi bản. muc, cao: nhân thêm. */
-    phat(ten, { ban, muc = 1, cao = 1, thay, tre = 0 } = {}) { // tre: giây, hoãn tiếng cho khỏi chồng đầu
+    phat(ten, { ban, muc = 1, cao = 1, thay, tre = 0, phia = 0 } = {}) { // tre: giây, hoãn tiếng cho khỏi chồng đầu. phia: -1 trái tới 1 phải
       const a = AM[ten];
       const ds = kho.get(ten);
       if (!a || !ds) return false;
@@ -111,7 +112,7 @@ export function createMay(ac, { ngau = Math.random } = {}) {
       const cung = tieng.filter((t) => t.ten === ten);
       if (cung.length >= CHONG) tat(cung[0], 0.008);
       if (cung.length >= 2) giam /= Math.sqrt(cung.length); // chồng nhiều thì tổng vẫn chỉ quanh mức một tiếng
-      if (!ds[i] || !keu(ten, ds[i], { muc: a.muc * muc * giam, cao: cao * lech, uu: a.uu, dich: duong[a.nhom], tre })) return false;
+      if (!ds[i] || !keu(ten, ds[i], { muc: a.muc * muc * giam, cao: cao * lech, uu: a.uu, dich: duong[a.nhom], tre, phia })) return false;
       // thay: tiếng này là tiếng chính của việc vừa làm, tắt tiếng phụ vừa mới kêu (tiếng bấm nút)
       if (thay) for (const t of tieng.filter((t) => t.ten === thay && ac.currentTime - t.luc < 0.05)) tat(t, 0.008);
       lucTen.set(ten, gio);
