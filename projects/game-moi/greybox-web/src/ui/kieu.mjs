@@ -164,8 +164,8 @@ export const KIEU = `${NAP_PHONG}
 .ui-goc.rong .ui-man-lop .ui-nen-noi{display:block;position:absolute;inset:0;z-index:-1;pointer-events:none}
 .ui-goc.rong .ui-man-lop .ui-nen-noi::before,.ui-goc.rong .ui-man-lop .ui-nen-noi::after{content:'';position:absolute;top:0;bottom:0;width:677.5px;background:url(anh/tam-concept/nen/nen-home-trai.webp) center/100% 100%}
 .ui-goc.rong .ui-man-lop .ui-nen-noi::before{right:100%}
-.ui-goc.rong .ui-man-lop .ui-nen-noi::after{left:100%;background-image:url(anh/tam-concept/nen/nen-home-phai.webp)}
-.ui-goc.rong .ui-man-lop .ui-nen-noi+.ui-nen-tranh{-webkit-mask-image:none;mask-image:none}
+.ui-goc.rong .ui-man-lop .ui-nen-noi::after{left:calc(100% - 160.8px);width:838.3px;background-image:url(anh/tam-concept/nen/nen-home-noi-phai.webp)}
+.ui-goc.rong .ui-man-lop .ui-nen-noi+.ui-nen-tranh{-webkit-mask-image:none;mask-image:none;z-index:-2}
 .ui-goc.rong .ui-cargo{left:calc(1204px + 2 * var(--ria))}
 .ui-goc .ui-dong-chinh.mo{opacity:.5}
 

@@ -194,7 +194,7 @@ export function chayTrinhChieu({ ctx, renderer, images, canvas, makeCanvas, cua 
     dat(anhMan('nen-mo-dau'), le(), 0, RONG_CHUAN, phong); // tranh 16:9 giữ giữa, hai bên là nền trời
     if (SCREEN_W / SCREEN_H > 1.78) { // GD-155: hai mảnh nối, cùng tâm và tỉ lệ phóng với tranh giữa
       dat(anhMan('nen-home-trai'), le() - 677.5, 0, 677.5, phong);
-      dat(anhMan('nen-home-phai'), le() + RONG_CHUAN, 0, 677.5, phong);
+      dat(anhMan('nen-home-phai'), le() + RONG_CHUAN - 160.8, 0, 838.3, phong); // chờm lên tranh giữa, che vết cắt
     }
     for (const [ma, x, y, w, nhip, pha] of NGUOI) dat(anhMan(ma), le() + x, y, w, 1 + (phong - 1) * 2, 9 * Math.sin((gio * Math.PI * 2) / nhip + pha));
     g.fillStyle = MAU.dust;
