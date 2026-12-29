@@ -3,7 +3,7 @@
 import { nhanPhim } from '../data/nhan-phim.mjs';
 import { mayManCham } from '../data/cai-dat.mjs';
 import { SCREEN_W, SCREEN_H, le } from '../core/camera.mjs';
-import { so, price, productName, parseKey, nguyenLieuChinh } from '../trade/menu.mjs';
+import { so, price, productName, parseKey, nguyenLieuChinh, cangHong } from '../trade/menu.mjs';
 import { SO_TAM } from '../trade/so-tam.mjs';
 import { viTriDiem, vungSang } from '../trade/dich-vu.mjs';
 import * as thoai from '../data/thoai.mjs';
@@ -85,7 +85,7 @@ function loiTikko(t) {
 
 export function moHinhVat(ctx) {
   const t = ctx.trade;
-  const coBaoTri = t.stage !== 'tutorial';
+  const coBaoTri = !cangHong(t.stage);
   const p = t.prompt;
   const tauCua = t.docks.map((d, i) => {
     const s = d.ship;
@@ -116,7 +116,7 @@ export function moHinhVat(ctx) {
   });
   const dock = t.docks.map((d, i) => ({
     i, ket: d.needsReset,
-    chu: `Dock ${i + 1}: ${d.needsReset ? 'khóa neo kẹt' : !d.ship ? 'trống' : d.ship.state === 'docking' ? 'đang cập' : d.ship.state === 'undocking' ? 'đang rời' : 'có tàu'}`,
+    chu: `Dock ${i + 1}: ${d.closed ? 'chưa sửa' : d.needsReset ? 'khóa neo kẹt' : !d.ship ? 'trống' : d.ship.state === 'docking' ? 'đang cập' : d.ship.state === 'undocking' ? 'đang rời' : 'có tàu'}`,
   }));
 
   const hang = hangDoiMay(t);
@@ -151,7 +151,8 @@ export function moHinhVat(ctx) {
       : p?.type === 'reset' ? { cho: 'dock', i: p.i, ten: 'Mở khóa neo', ti: tienDo, ghi: 'Thả ra là làm lại', dang: !!t.hold } : null;
 
   return {
-    tau: tauCua, dock, may, nhiet, thai, nhac, the, loi: loiTikko(t),
+    tau: tauCua, dock, may, nhiet, thai, nhac, the,
+    loi: ctx.game?.milestones?.['C1.6'] ? loiTikko(t) : null, // chưa có Linh thì không ai dịch, tàu chỉ có hình (G51b)
     quay: t.counter.map((k) => (k ? mon(ctx, k) : null)),
     oCat: Object.values(t.stash).reduce((a, b) => a + b, 0),
     tay: t.hand ? mon(ctx, t.hand) : null,

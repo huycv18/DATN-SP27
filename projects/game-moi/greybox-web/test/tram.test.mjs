@@ -7,6 +7,7 @@ import { KHOA_CAI_DAT, napCaiDat, datCaiDat, coGiaoDien, giamChuyenDong } from '
 import { cssCoGiaoDien } from '../src/ui/man/cai-dat.mjs';
 import { createWorld } from '../src/core/world.mjs';
 import * as game from '../src/game/index.mjs';
+import { stageOf } from '../src/trade/menu.mjs';
 import { mucTieu } from '../src/game/muc-tieu.mjs';
 import { napC1, docCsv } from '../src/data/chuong-1.mjs';
 import { moHinhTram, hanhDong, cauBoChuyen } from '../src/tools/tram.mjs';
@@ -167,7 +168,7 @@ test('ô trang bị và bình Oxy: chỉ chọn thứ đang có, ô 1 cố đị
   assert.equal(game.datBinh(ctx, 2).ok, true);
 });
 
-test('pha trong ngày: sáng không bỏ qua, ngủ sang ngày mới, đêm chờ C1.8', async () => {
+test('pha trong ngày: sáng không bỏ qua, ngủ sang ngày mới, đêm chờ C1.8 và Xưởng', async () => {
   const { ctx, g } = await moi();
   assert.equal(game.boQua(ctx).ok, false);
   assert.equal(game.ngu(ctx).ok, false);
@@ -177,6 +178,8 @@ test('pha trong ngày: sáng không bỏ qua, ngủ sang ngày mới, đêm ch�
   assert.equal(g.phase, 'evening');
   assert.match(game.kiemXuatPhat(ctx).lyDo, /đêm/);
   g.milestones['C1.8'] = 1;
+  assert.equal(game.kiemXuatPhat(ctx).ok, false, 'chưa có Xưởng thì chưa đi đêm (GD-166)');
+  g.milestones['C1.5'] = 1;
   assert.equal(game.kiemXuatPhat(ctx).night, true);
   assert.equal(game.boQua(ctx).ok, true);
   assert.equal(game.kiemXuatPhat(ctx).ok, false);
@@ -280,11 +283,11 @@ test('vào Cinder: đạt C1.3, mở cửa theo đồ và mốc đang có', asyn
   g.equipment['TOL-401'] = 1;
   g.milestones['C1.8'] = 1;
   const vao = () => { ctx.events.log.length = 0; ctx.events.emit('scene:changed', { from: 'wake', to: 'cinder' }); return su('door:open').map((d) => d.id); };
-  assert.deepEqual(vao(), ['D2'], 'có Bộ kích nguồn thì D1 vẫn đóng, phải tới trụ');
+  assert.deepEqual(vao(), [], 'có Bộ kích nguồn thì D1 vẫn đóng, phải tới trụ. Cửa boss còn chờ Linh (GD-166)');
   ctx.events.emit('door:open', { id: 'D1' });
   assert.ok(!g.flags.cuaD1, 'phím thử không ghi vào bản lưu');
   ctx.events.emit('door:open', { id: 'D1', by: 'socket' });
-  assert.deepEqual([g.flags.cuaD1, vao()], [true, ['D1', 'D2']], 'kích một lần thì mở mãi');
+  assert.deepEqual([g.flags.cuaD1, vao()], [true, ['D1']], 'kích một lần thì mở mãi');
   delete g.flags.cuaD1;
   g.milestones['C1.6'] = 1;
   assert.deepEqual(vao(), ['D1', 'D2'], 'bản lưu cũ đã cứu Linh thì coi như mở');
@@ -508,7 +511,9 @@ test('màn trạm: mục tiêu, nút tắt có lý do, sửa Khoang neo, xuất 
   assert.deepEqual([xem().loai, xem().mo.ok], ['khoang', true]);
   lam.sua();
   assert.equal(g.rooms.KH04, true);
+  assert.equal(g.phase, 'evening', 'sửa neo xong là tối (T9b)');
   assert.equal(xem().loai, 'tram');
+  g.phase = 'afternoon';
   lam.moPhong('cuakhi');
   assert.deepEqual([xem().mo.xuatPhat.ok, xem().mo.o[0].khoa], [true, true]);
   lam.xuatPhat();
@@ -779,7 +784,7 @@ test('đi đêm: xuất phát lúc tối rải Driftlife theo bảng đêm (GD-0
   const ra = async (pha) => {
     const { ctx } = await createWorld(dem, { seed: 0 });
     assert.equal(game.choiMoi(ctx, { seed: 7, kho: game.khoBoNho() }).ok, true);
-    ctx.game.milestones['C1.8'] = 1;
+    ctx.game.milestones['C1.8'] = ctx.game.milestones['C1.5'] = 1;
     ctx.game.phase = pha;
     assert.equal(game.xuatPhat(ctx).ok, true);
     // Ember Mooring và năm cụm mốc có đàn cố định, không theo bảng đêm.
@@ -1003,4 +1008,44 @@ test('72a: chỉ đếm lần thua khi trận Scrapmaw đang chạy, thoát chuy
   const thu = (ket, state) => { g.phase = sang; ctx.boss = state && { state }; chuyen(ctx, ket); if (g.pendingKeep) game.giuMot(ctx, null); return g.flags.bossThua ?? 0; };
   assert.deepEqual([thu('failed', null), thu('failed', 'idle'), thu('failed', 'dead'), thu('quit', 'p1'), thu('extracted', 'p2')], [0, 0, 0, 0, 0]);
   assert.deepEqual([thu('failed', 'p1'), thu('failed', 'transition'), thu('failed', 'p2')], [1, 2, 3]);
+});
+
+test('GD-166: cảng tạm mở từ Khoang neo, động cơ chờ đủ cảng, Tikko bán một bình Oxy', async () => {
+  const { ctx, g } = await moi();
+  assert.equal(game.kiemMoPhien(ctx).lyDo, 'Cần sửa Khoang neo');
+  g.rooms.KH04 = true;
+  g.phase = 'evening';
+  assert.equal(game.kiemMoPhien(ctx).ok, true);
+  assert.equal(game.vaoCangTam(ctx), true);
+  g.milestones['C1.8'] = 1;
+  assert.equal(game.kiemSua(ctx, 'ENG1').lyDo, 'Cần xong đơn đầu và sửa đủ cảng');
+  g.milestones['C1.7'] = 1;
+  assert.notEqual(game.kiemSua(ctx, 'ENG1').lyDo, 'Cần xong đơn đầu và sửa đủ cảng');
+
+  assert.equal(game.kiemMuaTikko(ctx), null, 'chưa có phiên tạm');
+  g.lastTrade = { tam: true };
+  g.tally = 34;
+  assert.equal(game.muaTikko(ctx).lyDo, 'Cần 35 Tally');
+  g.tally = 80;
+  assert.equal(game.muaTikko(ctx).ok, true);
+  assert.deepEqual([g.tally, g.storage.items['CON-101']], [45, 1]);
+  assert.equal(game.muaTikko(ctx).lyDo, 'Đã mua', 'mỗi tối TempPort.OxygenStock bình');
+  g.lastTrade = { tam: true };
+  g.rooms.KH06 = true;
+  assert.equal(game.kiemMuaTikko(ctx), null, 'Shop mở thì mua ở Shop (G86)');
+});
+
+test('GD-166: bản lưu cũ đã bán, đã sửa neo mà chưa bán, Linh đã về mà chưa bán đều chơi tiếp được', async () => {
+  const bacCua = async (rooms, milestones) => {
+    const { ctx, g } = await moi();
+    Object.assign(g.rooms, rooms);
+    Object.assign(g.milestones, milestones);
+    const luu = game.khoBoNho(JSON.stringify(g));
+    assert.equal(game.choiTiep(ctx, { kho: luu }).ok, true);
+    ctx.game.phase = 'evening';
+    return [game.kiemMoPhien(ctx).ok, stageOf(ctx)];
+  };
+  assert.deepEqual(await bacCua({ KH04: true, KH05: true, KH06: true, KH07: true }, { 'C1.6': 4, 'C1.7': 5, 'C1.8': 5 }), [true, 1], 'đã bán: phiên thường như cũ');
+  assert.deepEqual(await bacCua({ KH04: true }, { 'C1.2': 1 }), [true, 'tutorial'], 'sửa neo chưa bán: tối kế tiếp Tikko ghé');
+  assert.deepEqual(await bacCua({ KH04: true, KH05: true, KH06: true, KH07: true }, { 'C1.6': 4, 'C1.7': 5 }), [true, 'tutorial'], 'Linh đã về chưa bán: cảnh cũ');
 });

@@ -84,7 +84,7 @@ function moTram(ctx) {
     if (id === 'giua') return { ...goc, trangThai: '', ghiChu: null };
     if (!k) return { ...goc, trangThai: '✓ Hoạt động', ghiChu: GHI_O[id] };
     if (g.rooms[id]) return { ...goc, trangThai: '✓ Hoạt động', ghiChu: id === 'KH07' ? `Hạng cảng ${game.hangTu(g.rp)} (${g.rp} RP)` : k.moKhiXong };
-    const khoa = !!k.can && !g.milestones[k.can];
+    const khoa = game.khoaMoc(g, k);
     return { ...goc, dau: khoa ? 'khoa' : game.kiemSua(ctx, id).ok ? 'duoc' : 'hong', trangThai: '✕ Hỏng', ghiChu: khoa ? k.thieuMoc : `Sửa xong mở: ${k.moKhiXong}` };
   });
   // Vật liệu còn thiếu của phòng đang là mục tiêu.
@@ -415,7 +415,7 @@ export function hanhDong(ctx, ui, viec) {
         ui.daNoi[id] = c.ma;
         return doi({ noi: { ten: c.ten, cau: c.cau } });
       }
-      if (id === 'KH07' && g.rooms.KH07) {
+      if (id === 'KH07' && (g.rooms.KH07 || game.vaoCangTam(ctx))) {
         const k = game.kiemMoPhien(ctx);
         if (k.ok) return doi({ phong: 'buoitoi' }); // UI-38: bán, đi đêm hoặc ngủ
         ui.loi = k.lyDo;
@@ -518,7 +518,7 @@ export function hanhDong(ctx, ui, viec) {
     cargo: () => manCargo.thaoTac(ctx, (ui.cargoUi ??= {}), { ve, dong: () => viec.dongCargo() }),
     ...manBuoiToi.thaoTac({ ctx, doi }),
     ...manChuanBi.thaoTac({ ctx, ui, doi, lam }),
-    ...manBaoCaoPhien.thaoTac({ doi }),
+    ...manBaoCaoPhien.thaoTac({ ctx, doi, lam }),
   };
 }
 

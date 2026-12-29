@@ -95,6 +95,17 @@ function nong(g, cam, p, dam) {
   g.fillRect(q.x - r, q.y - r, r * 2, r * 2);
 }
 
+// Vũng tối đè lên chỗ chưa sửa của cảng hỏng.
+function toiDen(g, cam, p, r) {
+  const [q, R] = [cam.toScreen(p.x, p.z, 0.5), r * 108 * cam.scale()];
+  const nen = g.createRadialGradient(q.x, q.y, 0, q.x, q.y, R);
+  nen.addColorStop(0, 'rgba(6,8,18,0.82)'); // vật cảnh
+  nen.addColorStop(0.65, 'rgba(6,8,18,0.6)'); // vật cảnh
+  nen.addColorStop(1, 'rgba(6,8,18,0)'); // vật cảnh
+  g.fillStyle = nen;
+  g.fillRect(q.x - R, q.y - R, R * 2, R * 2);
+}
+
 const wide = createCamera();
 export const portCamera = (cam) => Object.assign(wide, { x: cam.x, z: cam.z, size: mayManCham() ? cam.size : PORT_SIZE, yawDeg: cam.yawDeg, pitchDeg: cam.pitchDeg });
 
@@ -233,6 +244,8 @@ export function drawPort(g, baseCam, ctx, time, { lot = null, vach = null, dat =
   g.restore();
   if (noiSang) anhSang.phu(cam, noiSang, { phong: () => [[-U, -V], [U, -V], [U, V], [-U, V]], phat: den }, time);
   sauCanh?.();
+  // G80: dock 1, dock 3, van làm mát và máy nén tối đèn.
+  if (t.docks[0].closed) for (const [p, r] of [[layout.docks[0], 2.4], [layout.docks[2], 2.4], [layout.cooling, 1.4], [layout.waste, 1.4]]) toiDen(g, cam, p, r);
   if (t.hold && t.prompt?.kind !== 'recharge') { // nạp năng lượng có thanh riêng trên đầu người, kèm vùng sáng
     const { i, diem } = t.hold;
     const va = t.hold.type === 'service' && viTriDiem(i, t.docks[i].ship.service.diem[diem].lech, SO_TAM.dichVu.dauNgoaiMep); // vá vỏ: vòng ôm dấu điểm hở, không che người

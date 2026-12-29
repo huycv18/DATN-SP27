@@ -386,7 +386,7 @@ test('Buổi tối: thẻ khóa nói lý do, đúng một nút chính, chuẩn b
   let m = buoiToi.moHinh(ctx);
   assert.equal(m.the.filter((t) => t.chinh).length, 1);
   assert.ok(!JSON.stringify(m).toLowerCase().includes('số thử'), 'chữ nội bộ không ra tới người chơi');
-  ctx.game.rooms.KH07 = false;
+  ctx.game.rooms.KH04 = false;
   m = buoiToi.moHinh(ctx);
   assert.ok(m.the[0].lyDo);
   assert.equal(m.the[0].chinh, false);
@@ -452,6 +452,8 @@ else test(TEN_LOI, () => {
   const ctx = tao({ huongDan: true });
   const t = mo(ctx, [{ key: SO_TAM.tutorialProduct, qty: 1 }]);
   const dock = giao(ctx);
+  assert.equal(moHinhVat(ctx).loi, null, 'chưa có Linh thì tàu không nói chữ (G51b)');
+  ctx.game.milestones['C1.6'] = 1;
   assert.deepEqual(moHinhVat(ctx).loi, { i: dock, ten: 'Tikko', cau: thoai.BONG_BONG['C1.8'].cau });
   const luc = t.time;
   const x = t.player.x;
@@ -480,4 +482,35 @@ test('cộng đèn sau cùng: phần người khuất sau quầy không bị gi�
   assert.deepEqual(viec[xoa], ['giu', 'destination-out', 'quay']);
   assert.deepEqual(viec[xoa - 1], ['giu', 'dat', 1, 0, 0, 1, -40, -30]);
   assert.ok(xoa > viec.findIndex((v) => v[2] === 'nguoi') && xoa < viec.findIndex((v) => v[0] === 'den'));
+});
+
+test('GD-166: cảng chạy tạm, màn chuẩn bị điền sẵn phần dư, chỗ chưa sửa không hiện phím, báo cáo bỏ Uy tín và có Tikko bán Oxy', () => {
+  const ctx = tao();
+  Object.assign(ctx.game.rooms, { KH05: false, KH06: false, KH07: false });
+  ctx.game.storage.items = { 'RES-101': 60, 'RES-105': 40 };
+  const menu = chuanBi.menuDau(ctx);
+  let m = chuanBi.moHinh(ctx, { menu });
+  assert.deepEqual([m.menuTen, m.tam, m.phienDai], ['Menu tối đa 3 suất', 'Sửa xong cảng mới bán được', 'Phiên dài 180 giây']);
+  assert.ok(m.menu[0].n >= 1 && m.menu[0].n <= 3 && m.menu[0].max === 3);
+  assert.equal(m.lan, null, 'điền sẵn không lấn vào việc kế tiếp');
+  assert.ok(m.ho.filter((h) => h.id !== SO_TAM.tutorialProduct).every((h) => h.hang.every((s) => s.khoa)));
+
+  const can = ctx.game.storage.items['RES-101'] = 10;
+  assert.equal(chuanBi.menuDau(ctx)[SO_TAM.tutorialProduct], 0, 'không dư thì điền 0, vẫn mở màn');
+  m = chuanBi.moHinh(ctx, { menu: { [SO_TAM.tutorialProduct]: 2 } });
+  assert.ok(can && /^Còn thiếu \d+ .+ để sửa Xưởng$/.test(m.lan), m.lan);
+
+  const t = mo(ctx, [{ key: SO_TAM.tutorialProduct, qty: 1 }]);
+  for (const cho1 of [t.layout.cooling, t.layout.waste, t.layout.docks[0], t.layout.docks[2]]) {
+    dungO(ctx, cho1);
+    chay(ctx, 1);
+    assert.equal(t.prompt, null, 'G80: đứng gần không hiện phím');
+  }
+  const vat = moHinhVat(ctx);
+  assert.deepEqual([vat.nhiet, vat.thai, vat.dock[0].chu, vat.dock[2].chu], [null, null, 'Dock 1: chưa sửa', 'Dock 3: chưa sửa']);
+
+  ctx.game.lastTrade = { tam: true, goods: 35, tips: 3, tally: 38, done: 1, taken: 1, rpTruoc: 0, rpSau: 0 };
+  ctx.game.where = 'station';
+  const bc = baoCao.moHinh(ctx);
+  assert.deepEqual([bc.tam, bc.oxy.lyDo], [true, null]);
 });

@@ -5,7 +5,7 @@ import { HANG, LOAI } from '../game/so-tam.mjs';
 import { weaponStats } from '../gear/c1.mjs';
 import { TETHER } from '../gear/so-tam.mjs';
 import { isFree } from '../creature/geometry.mjs';
-import { products, planMenu, so } from '../trade/menu.mjs';
+import { products, planMenu, so, stageOf, cangHong } from '../trade/menu.mjs';
 import { SO_TAM } from '../trade/so-tam.mjs';
 import { KHOA_THAT } from '../data/cai-dat.mjs';
 
@@ -210,9 +210,10 @@ function moPhienNgay(ctx, moPhien) {
   for (const loai of ['RawMaterial', 'RefinedMaterial']) for (const x of nhom(ctx, loai)) g.storage.items[x] = Math.max(DAY, g.storage.items[x] ?? 0);
   g.phase = 'evening';
   const ds = products(ctx);
-  const menu = g.milestones['C1.8']
-    ? [...new Map(ds.map((p) => [p.productId, p])).values()].slice(0, so(ctx, 'Menu', 'MaxProductTypes')).map((p) => ({ key: p.key, qty: Math.min(3, p.max) }))
-    : [{ key: SO_TAM.tutorialProduct, qty: 1 }];
+  const bac = stageOf(ctx);
+  const menu = cangHong(bac)
+    ? [{ key: SO_TAM.tutorialProduct, qty: bac === 'tam' ? so(ctx, 'TempPort', 'MaxOrders') : 1 }]
+    : [...new Map(ds.map((p) => [p.productId, p])).values()].slice(0, so(ctx, 'Menu', 'MaxProductTypes')).map((p) => ({ key: p.key, qty: Math.min(3, p.max) }));
   return planMenu(ctx, menu).ok ? moPhien(ctx, menu) : tu(planMenu(ctx, menu).lyDo);
 }
 
@@ -229,7 +230,7 @@ function theTranCang(ctx) {
     }),
     boss('boss:ha', 'Scrapmaw: hạ luôn', chet ? 'Đã hạ' : null, () => { ctx.events.emit('boss:cheat', { lam: 'ha' }); }),
     boss('boss:lai', 'Scrapmaw: đánh lại', null, (v) => { v.flags.bossDown = false; ctx.events.emit('boss:cheat', { lam: 'lai' }); vaoPhongBoss(ctx); }),
-    { id: 'cang:mo', chu: 'Mở phiên bán ngay', dong: true, lyDo: oTram(g) ?? (g.rooms.KH06 && g.rooms.KH07 ? null : 'Cần qua mốc Cảng xong'), sua: () => moPhienNgay(ctx, moPhien) },
+    { id: 'cang:mo', chu: 'Mở phiên bán ngay', dong: true, lyDo: oTram(g) ?? (g.rooms.KH04 ? null : 'Cần sửa Khoang neo'), sua: () => moPhienNgay(ctx, moPhien) },
     { id: 'cang:tau', chu: 'Gọi tàu tới', dong: true, lyDo: phien, sua: () => { ctx.trade.queue.push({ id: 900 + ++tauGoi, type: ctx.trade.stage === 'tutorial' ? SO_TAM.tutorialShip : 'TA02', wait: 0 }); } },
     { id: 'cang:gio', chu: 'Cộng 60 giây', lyDo: phien, sua: () => { ctx.trade.duration += 60; } },
   ];

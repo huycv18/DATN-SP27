@@ -31,7 +31,10 @@ export function moHinh(ctx) {
   const doi = t.rpSau - t.rpTruoc;
   const hangNay = game.hangTu(t.rpSau);
   const cao = ctx.game.hangCaoNhat;
+  const oxy = game.kiemMuaTikko(ctx);
   return {
+    tam: !!t.tam, // phiên tạm bỏ dòng Dịch vụ và Uy tín (G84)
+    oxy: oxy && { chu: `Mua ${game.tenVat(ctx, 'CON-101')}, ${oxy.gia} Tally`, lyDo: oxy.ok ? null : oxy.lyDo },
     don: `${t.done ?? 0}/${t.taken ?? 0}`,
     roi: String((t.taken ?? 0) - (t.done ?? 0) + (t.queueLeft ?? 0)),
     tien: [['Doanh thu sản phẩm', t.goods], ['Tip', t.tips], ['Dịch vụ', t.services]].map(([ten, n]) => ({ ten, so: `${n ?? 0} Tally` })),
@@ -46,7 +49,7 @@ export function moHinh(ctx) {
   };
 }
 
-export const thaoTac = ({ doi }) => ({ xongBaoCao: () => doi({ xemBaoCao: false }) });
+export const thaoTac = ({ ctx, doi, lam }) => ({ xongBaoCao: () => doi({ xemBaoCao: false }), muaOxy: () => lam(() => game.muaTikko(ctx)) });
 
 export function dung(mo, lam = {}) {
   const co = (d) => !/^\+?0( Tally)?$/.test(String(d.so)); // dòng bằng 0 thì bỏ
@@ -59,9 +62,8 @@ export function dung(mo, lam = {}) {
           el('div', 'ui-so-chinh', mo.tong), el('div', 'ui-phu', mo.vi),
           hang({ nhan: 'Đơn giao được', giaTri: mo.don }),
           mo.tien.filter(co).map((d) => hang({ nhan: d.ten, giaTri: d.so })),
-          hang({ nhan: 'Uy tín', giaTri: mo.uyTin }),
-          hang({ nhan: 'Cảng', giaTri: mo.hang }),
-          mo.giuQuyen && el('div', 'ui-phu', mo.giuQuyen),
+          !mo.tam && [hang({ nhan: 'Uy tín', giaTri: mo.uyTin }), hang({ nhan: 'Cảng', giaTri: mo.hang }), mo.giuQuyen && el('div', 'ui-phu', mo.giuQuyen)],
+          mo.oxy && [el('b', 'ui-muc', 'Tikko bán'), nut({ chu: mo.oxy.chu, khoa: 'oxy', tat: !!mo.oxy.lyDo, lyDo: mo.oxy.lyDo, lam: lam.muaOxy })],
         ],
       }),
       panel({
@@ -81,6 +83,7 @@ export function dung(mo, lam = {}) {
 }
 
 export const mau = {
+  'Cảng chạy tạm': { tam: true, oxy: { chu: 'Mua Bình Oxy nhỏ, 35 Tally', lyDo: null }, don: '3/3', roi: '0', tien: [{ ten: 'Doanh thu sản phẩm', so: '105 Tally' }, { ten: 'Tip', so: '9 Tally' }, { ten: 'Dịch vụ', so: '0 Tally' }], tong: '114 Tally', vi: 'Ví: 114 Tally', giu: [], mat: [], lyDo: null },
   'Phiên trống': { don: '0/0', roi: '0', tien: [{ ten: 'Doanh thu sản phẩm', so: '0 Tally' }, { ten: 'Tip', so: '0 Tally' }, { ten: 'Dịch vụ', so: '0 Tally' }], tong: '0 Tally', vi: 'Ví: 0 Tally', uyTin: '+0 (đang có 0)', hang: 'Hạng 1, cao nhất 1', giuQuyen: null, giu: [], mat: [], lyDo: null },
   'Phiên thường': {
     don: '14/19', roi: '7', tien: [{ ten: 'Doanh thu sản phẩm', so: '620 Tally' }, { ten: 'Tip', so: '74 Tally' }, { ten: 'Dịch vụ', so: '60 Tally' }], tong: '754 Tally', vi: 'Ví: 1174 Tally',

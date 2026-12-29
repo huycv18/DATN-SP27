@@ -2,7 +2,7 @@
 import { test, assert, gan, busGia } from './khung.mjs';
 import * as trade from '../src/trade/index.mjs';
 import { huongCang } from './bot.mjs';
-import { products, planMenu, price, stageOf, toWorld, toScreen } from '../src/trade/menu.mjs';
+import { products, planMenu, price, stageOf, phePhai, toWorld, toScreen } from '../src/trade/menu.mjs';
 import { LOAI, taoViec, viTriDiem, vungSang } from '../src/trade/dich-vu.mjs';
 import { createRng } from '../src/core/rng.mjs';
 import { napC1 } from '../src/data/chuong-1.mjs';
@@ -16,7 +16,8 @@ const KHO = () => ({
 });
 
 function tao({ milestones = { 'C1.8': 3 }, flags = {}, storage = KHO(), day = 4 } = {}) {
-  const ctx = { c1: C1, events: busGia(), input: {}, game: { saveSeed: 7, day, milestones, flags, storage } };
+  const rooms = { KH04: true, KH05: true, KH06: true, KH07: true };
+  const ctx = { c1: C1, events: busGia(), input: {}, game: { saveSeed: 7, day, milestones, flags, storage, rooms, equipment: {} } };
   trade.init(ctx);
   return ctx;
 }
@@ -480,4 +481,79 @@ test('đồ ở cảng chặn người: trượt dọc cạnh, không lọt vào
     for (let i = 0; i < 600 && (h = huongCang(me, p)); i++) chay(ctx, 1, h);
     assert.equal(h, null, `không tới được ${JSON.stringify(p)}`);
   }
+});
+
+// ---- GD-166: Cảng chạy tạm (tram-va-cang.md B12b) ----
+
+const TAM = (them = {}) => {
+  const ctx = tao({ storage: { items: { 'RES-101': 60, 'RES-105': 40 }, specimens: [] }, ...them });
+  Object.assign(ctx.game.rooms, { KH05: false, KH06: false, KH07: false });
+  return ctx;
+};
+
+test('G79, G81: cảng tạm khi chưa đủ KH06 và KH07, chỉ CGO-101 và tối đa TempPort.MaxOrders suất', () => {
+  const ctx = TAM();
+  assert.equal(stageOf(ctx), 'tam');
+  ctx.game.rooms.KH06 = true;
+  assert.equal(stageOf(ctx), 'tam', 'mới xong một khoang thì vẫn tạm');
+  ctx.game.rooms.KH07 = true;
+  assert.equal(stageOf(ctx), 1);
+  ctx.game.rooms.KH07 = false;
+  assert.equal(planMenu(ctx, [{ key: 'CGO-101', qty: 3 }]).ok, true);
+  assert.equal(planMenu(ctx, [{ key: 'CGO-101', qty: 4 }]).ok, false);
+  assert.equal(planMenu(ctx, [{ key: 'CGO-104', qty: 1 }]).lyDo, 'Sửa xong cảng mới bán được');
+});
+
+test('G80, G82, G83, G84: chỉ dock 2, tàu nối nhau, bán hết thì đóng, không RP', () => {
+  const ctx = TAM();
+  const t = mo(ctx, [{ key: 'CGO-101', qty: 3 }]);
+  assert.equal(t.duration, 180);
+  assert.deepEqual(t.docks.map((d) => d.closed), [true, false, true]);
+  const tau = [];
+  for (let i = 0; i < 3; i++) {
+    cho(ctx, () => t.orders.length === 1);
+    assert.equal(t.docks[0].ship, null);
+    assert.equal(t.docks[2].ship, null);
+    tau.push(t.docks[1].ship.type);
+    cho(ctx, () => t.counter.includes('CGO-101'));
+    toi(ctx, t.layout.counter[t.counter.indexOf('CGO-101')]);
+    bam(ctx);
+    toi(ctx, t.layout.docks[1]);
+    bam(ctx);
+    assert.equal(t.stats.done, i + 1);
+  }
+  cho(ctx, () => t.state === 'report');
+  assert.deepEqual(tau, ['TA01', 'TA02', 'TA02']);
+  assert.equal(t.report.tam, true);
+  assert.ok(t.report.tips > 0, 'tip theo luật thường');
+  assert.equal(ketThuc(ctx).rp, 0);
+  assert.equal(t.heat, 0);
+  assert.equal(t.waste, 0);
+});
+
+test('G82, G84: lỡ đơn thì tàu sau gọi lại suất đó, tới 180 giây thì đóng và không trừ RP', () => {
+  const ctx = TAM();
+  const t = mo(ctx, [{ key: 'CGO-101', qty: 1 }]);
+  chay(ctx, 179 / DT);
+  assert.equal(t.state, 'open');
+  assert.ok(t.stats.taken >= 2, 'tàu sau gọi lại được suất');
+  chay(ctx, 2 / DT);
+  assert.equal(t.state, 'report');
+  assert.equal(ketThuc(ctx).rp, 0);
+});
+
+test('G85: điền sẵn là phế liệu dư sau việc bắt buộc kế tiếp', () => {
+  const suat = (phe, rooms = {}, game = {}) => {
+    const ctx = TAM({ storage: { items: { 'RES-101': phe }, specimens: [] } });
+    Object.assign(ctx.game.rooms, rooms);
+    Object.assign(ctx.game, game);
+    return phePhai(ctx);
+  };
+  const xuong = suat(0).can;
+  assert.ok(xuong > 0);
+  assert.equal(suat(xuong + 7).suat, 1);
+  assert.equal(suat(xuong + 400).suat, 3, 'trần TempPort.MaxOrders');
+  assert.equal(suat(xuong - 1).suat, 0);
+  assert.equal(suat(100, { KH05: true }).can, 8, 'Bộ kích nguồn');
+  assert.equal(suat(100, { KH05: true }, { equipment: { 'TOL-401': 1 } }).ten, 'sửa Khoang liên lạc và Shop');
 });

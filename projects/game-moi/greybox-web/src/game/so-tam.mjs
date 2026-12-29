@@ -6,7 +6,7 @@ export const KHOANG = {
   KH05: { ten: 'Xưởng', congThuc: 'RPR-KH05', can: 'C1.4', thieuMoc: 'Cần cứu Ingrid', moKhiXong: 'Tinh chế, chế, nâng cấp' },
   KH06: { ten: 'Khoang liên lạc và Shop', congThuc: 'RPR-KH06', can: 'C1.6', thieuMoc: 'Cần cứu Linh', moKhiXong: 'Shop' },
   KH07: { ten: 'Cảng', congThuc: 'RPR-KH07', can: 'C1.6', thieuMoc: 'Cần cứu Linh', moKhiXong: 'Giờ giao thương' },
-  ENG1: { ten: 'Động cơ giai đoạn 1', congThuc: 'RPR-ENG1', can: 'C1.8', thieuMoc: 'Cần xong đơn hướng dẫn', moKhiXong: 'Đóng chương 1' },
+  ENG1: { ten: 'Động cơ giai đoạn 1', congThuc: 'RPR-ENG1', can: ['C1.8', 'C1.7'], thieuMoc: 'Cần xong đơn đầu và sửa đủ cảng', moKhiXong: 'Đóng chương 1' },
 };
 
 // cot-truyen.md, bảng mốc chương 1.

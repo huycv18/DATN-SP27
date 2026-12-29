@@ -4,19 +4,26 @@
 import { el, man, panel, nut, hang, chinhSo, trong, xacNhan } from '../bo.mjs';
 import { hinhVat } from '../hinh-vat.mjs';
 import * as game from '../../game/index.mjs';
-import { products, planMenu, price, productName, parseKey, stageOf } from '../../trade/menu.mjs';
+import { products, planMenu, price, productName, parseKey, stageOf, cangHong, phePhai, so } from '../../trade/menu.mjs';
 import { SO_TAM } from '../../trade/so-tam.mjs';
 
 export const id = 'chuan-bi-ban';
 
-export const menuDau = (ctx) => (stageOf(ctx) === 'tutorial' ? { [SO_TAM.tutorialProduct]: 1 } : {});
+export function menuDau(ctx) {
+  const bac = stageOf(ctx);
+  if (bac === 'tutorial') return { [SO_TAM.tutorialProduct]: 1 };
+  return bac === 'tam' ? { [SO_TAM.tutorialProduct]: phePhai(ctx).suat } : {}; // G85
+}
 export const dongMenu = (ui) => Object.entries(ui.menu ?? {}).filter(([, n]) => n > 0).map(([key, qty]) => ({ key, qty }));
 
 const phamCap = (star) => (star === null ? 'Thường' : star === 0 ? '✕ Chết' : `${'★'.repeat(star)}${'☆'.repeat(3 - star)}`);
 const soLoai = (ds) => new Set(ds.map((d) => parseKey(d.key).productId)).size;
 
 export function moHinh(ctx, ui = {}) {
-  const huongDan = stageOf(ctx) === 'tutorial';
+  const bac = stageOf(ctx);
+  const huongDan = bac === 'tutorial';
+  const tam = bac === 'tam';
+  const toiDa = tam ? so(ctx, 'TempPort', 'MaxOrders') : Infinity;
   const ds = dongMenu(ui);
   const kh = planMenu(ctx, ds);
   const kiem = game.kiemMoPhien(ctx);
@@ -30,7 +37,7 @@ export function moHinh(ctx, ui = {}) {
     if (!h) ho.push(h = { id: s.productId, ten: productName(ctx, s.productId), hang: [] });
     h.hang.push({
       key: s.key, ten: phamCap(s.star), gia: `${s.price} Tally, tối đa ${s.max}`,
-      chon: (ui.menu?.[s.key] ?? 0) > 0, khoa: day && !coLoai.has(s.productId) && !(ui.menu?.[s.key] > 0),
+      chon: (ui.menu?.[s.key] ?? 0) > 0, khoa: tam ? s.key !== SO_TAM.tutorialProduct : day && !coLoai.has(s.productId) && !(ui.menu?.[s.key] > 0),
     });
   }
   const lamDuoc = new Map(products(ctx).map((s) => [s.key, s.max]));
@@ -54,22 +61,31 @@ export function moHinh(ctx, ui = {}) {
     coSan = Object.values(kh.fromStock).reduce((a, b) => a + b, 0);
     suatMoi = ds.reduce((a, d) => a + d.qty, 0) - coSan;
   }
+  // G85: bán lấn vào phần của việc bắt buộc kế tiếp thì nói còn thiếu bao nhiêu, không chặn.
+  let lan = null;
+  if (tam && kh.ok) {
+    const phe = phePhai(ctx);
+    const con = kh.storage.items[phe.itemId] ?? 0;
+    if (con < phe.can && con < (ctx.game.storage.items[phe.itemId] ?? 0)) lan = `Còn thiếu ${phe.can - con} ${game.tenVat(ctx, phe.itemId)} để ${phe.ten}`;
+  }
   const thieu = (kh.missing ?? []).map((m) => ({ ten: game.tenVat(ctx, m.itemId), so: `thiếu ${m.qty}` }));
   return {
     huongDan: huongDan ? 'Tikko gọi 1 Hàng phế liệu. Kho thiếu phế liệu thì Tikko mang theo' : null,
     rong: !huongDan && !ho.length ? 'Không đủ nguyên liệu cho món nào' : null,
     ho: huongDan ? [] : ho,
-    menuTen: `Menu ${soLoai(ds)}/${loaiToiDa} loại`,
+    menuTen: tam ? `Menu tối đa ${toiDa} suất` : `Menu ${soLoai(ds)}/${loaiToiDa} loại`,
+    tam: tam && ho.some((h) => h.id !== SO_TAM.tutorialProduct) ? 'Sửa xong cảng mới bán được' : null,
+    lan,
     day: day ? 'Menu đầy: bỏ bớt một loại để thêm loại khác' : null,
     menu: ds.map((d) => ({
       key: d.key, ten: productName(ctx, parseKey(d.key).productId), cap: phamCap(parseKey(d.key).star), n: d.qty,
-      max: huongDan ? 1 : lamDuoc.get(d.key) ?? d.qty, coDinh: huongDan,
+      max: huongDan ? 1 : Math.min(toiDa, lamDuoc.get(d.key) ?? d.qty), coDinh: huongDan,
     })),
     coSan: coSan ? `Dùng ${coSan} có sẵn` : null,
     suatMoi: kh.ok ? `Nạp ${suatMoi} suất mới` : null,
     nap, thieu,
     doanhThu: ds.length ? `Doanh thu tối đa ${ds.reduce((a, d) => a + d.qty * price(ctx, d.key), 0)} Tally, chưa tính tip` : null,
-    phienDai: `Phiên dài ${ctx.c1.so.TradeSession.c1.SessionDuration} giây`,
+    phienDai: `Phiên dài ${cangHong(bac) ? SO_TAM.tempDuration : ctx.c1.so.TradeSession.c1.SessionDuration} giây`,
     lyDo: !kiem.ok ? kiem.lyDo : kh.ok ? null : kh.lyDo,
     loi: ui.loi ?? null,
     hoi: ui.hoiMo && kh.ok && kiem.ok ? (suatMoi ? `Nạp ${suatMoi} suất vào máy. Phần không dùng mất` : `Dùng ${coSan} thành phẩm có sẵn, không nạp nguyên liệu mới`) : null,
@@ -106,9 +122,9 @@ export function dung(mo, lam = {}) {
     than: [
       panel({
         ten: 'Làm được', khoa: 'san-pham', rong: 542,
-        con: mo.huongDan ? el('p', null, mo.huongDan) : mo.rong ? trong(mo.rong) : mo.ho.flatMap((h) => h.hang.map((s) => hang({
+        con: mo.huongDan ? el('p', null, mo.huongDan) : mo.rong ? trong(mo.rong) : [mo.tam && el('p', 'ui-phu', mo.tam), ...mo.ho.flatMap((h) => h.hang.map((s) => hang({
           nhan: h.ten, phu: [s.ten !== 'Thường' && s.ten, s.gia.split(', ')[1]].filter(Boolean).join(', '), giaTri: s.gia.split(', ')[0], chon: s.chon, khoa: `sp:${s.key}`, lam: s.khoa ? undefined : () => lam.themMon?.(s.key),
-        }))),
+        })))],
       }),
       panel({
         ten: mo.menuTen, khoa: 'menu', phu: mo.day,
@@ -120,7 +136,7 @@ export function dung(mo, lam = {}) {
           el('div', 'ui-dai-canh', [el('i', 'dau canh'), 'Nguyên liệu nạp mà không dùng sẽ mất']),
           mo.nap.map((n) => hang({ nhan: n.ten, giaTri: n.so })),
           mo.thieu.map((n) => hang({ nhan: n.ten, giaTri: n.so, muc: 'thieu' })),
-          [mo.suatMoi, mo.coSan, mo.doanhThu, mo.loi].map((c) => c && el('p', 'ui-phu', c)),
+          [mo.suatMoi, mo.coSan, mo.doanhThu, mo.lan, mo.loi].map((c) => c && el('p', 'ui-phu', c)),
         ],
       }),
     ],
@@ -131,7 +147,7 @@ export function dung(mo, lam = {}) {
 }
 
 const GOC = {
-  huongDan: null, rong: null, day: null, coSan: null, thieu: [], loi: null, hoi: null, phienDai: 'Phiên dài 300 giây',
+  huongDan: null, rong: null, day: null, tam: null, lan: null, coSan: null, thieu: [], loi: null, hoi: null, phienDai: 'Phiên dài 300 giây',
   ho: [
     { id: 'a', ten: 'Hàng phế liệu', hang: [{ key: 'a', ten: 'Thường', gia: '35 Tally, tối đa 25', chon: true, khoa: false }] },
     { id: 'b', ten: 'Hàng Driftmoth', hang: [
@@ -155,6 +171,10 @@ export const mau = {
     suatMoi: null, nap: [], thieu: [{ ten: 'Quặng sắt thiên thạch', so: 'thiếu 38' }], lyDo: 'Thiếu nguyên liệu',
   },
   'Kho không làm được gì': { ...GOC, rong: 'Không đủ nguyên liệu cho món nào', ho: [], menuTen: 'Menu 0/4 loại', menu: [], suatMoi: null, nap: [], doanhThu: null, lyDo: 'Chưa chọn món nào' },
+  'Cảng chạy tạm': {
+    ...GOC, tam: 'Sửa xong cảng mới bán được', menuTen: 'Menu tối đa 3 suất', phienDai: 'Phiên dài 180 giây', lan: 'Còn thiếu 4 Mảnh vỏ Cradle để sửa Xưởng',
+    menu: [{ key: 'a', ten: 'Hàng phế liệu', cap: 'Thường', n: 3, max: 3 }], suatMoi: 'Nạp 3 suất mới', nap: [{ ten: 'Mảnh vỏ Cradle', so: 'x12' }], doanhThu: 'Doanh thu tối đa 105 Tally, chưa tính tip',
+  },
   'Phiên hướng dẫn': {
     ...GOC, huongDan: 'Tikko gọi 1 Hàng phế liệu. Kho thiếu phế liệu thì Tikko mang theo', ho: [], menuTen: 'Menu 1/4 loại',
     menu: [{ key: 'a', ten: 'Hàng phế liệu', cap: 'Thường', n: 1, max: 1, coDinh: true }], suatMoi: 'Nạp 1 suất mới', nap: [{ ten: 'Mảnh vỏ Cradle', so: 'x4' }], doanhThu: 'Doanh thu tối đa 35 Tally, chưa tính tip',

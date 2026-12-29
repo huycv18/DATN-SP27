@@ -567,6 +567,7 @@ test('giọng nối với game: màn thoại, Oxy, cảng', async () => {
   assert.equal(NHOM.oxyCan.includes((await nghe())[0]), true);
 
   g.ctx.game.where = 'port';
+  g.ctx.game.milestones = { ...g.ctx.game.milestones, 'C1.4': 1, 'C1.6': 1 };
   const tau = (id, type, state) => ({ ship: { id, type, state, orderId: id } });
   const trade = g.ctx.trade = { state: 'open', stage: 2, fab: { job: null }, overheated: false, stats: {}, docks: [tau(1, 'TA02', 'docking')], orders: [{ id: 1, patience: 10, patienceMax: 10 }, { id: 2, patience: 10, patienceMax: 10 }] };
   assert.equal((await nghe())[0].slice(0, 6), 'VO_LIN');
@@ -584,6 +585,13 @@ test('giọng nối với game: màn thoại, Oxy, cảng', async () => {
 
   g.ctx.trade = { ...trade, stage: 'tutorial', stats: { delivered: true }, docks: [tau(9, 'TA01', 'done')] };
   assert.deepEqual(await nghe(), ['VO_TIK_C18_0'], 'bong bóng đi trước câu ngắn');
+  assert.deepEqual(await nghe(), []);
+
+  delete g.ctx.game.milestones['C1.6']; // chưa có Linh: tàu không có giọng (G51b)
+  g.ac.currentTime += CACH_NHOM;
+  g.ctx.trade = { ...trade, stage: 'tutorial', stats: { delivered: true }, docks: [tau(10, 'TA01', 'docking')] };
+  assert.deepEqual(await nghe(), []);
+  g.ctx.trade.docks[0].ship.state = 'done';
   assert.deepEqual(await nghe(), []);
 });
 

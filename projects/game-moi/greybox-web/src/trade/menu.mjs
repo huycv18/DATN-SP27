@@ -1,5 +1,6 @@
 // Menu trước phiên: bán được gì, trừ gì trong kho. Hàm thuần, không sửa ctx.
 import { SO_TAM } from './so-tam.mjs';
+import { KHOANG } from '../game/so-tam.mjs';
 
 // Phòng cảng nằm theo trục map nên trên màn là hình thoi (GDM D-C1-18): u là trục X, lên bên phải, v là trục Z, lên bên trái.
 export const toWorld = (u, v) => ({ x: u, z: v });
@@ -62,11 +63,31 @@ export function products(ctx) {
   return out;
 }
 
-export const stageOf = (ctx) => (!ctx.game.milestones['C1.8'] ? 'tutorial' : ctx.game.flags.disposed && ctx.game.flags.cooled ? 2 : 1);
+// 'tutorial', 'tam' (cảng chạy tạm một dock, G79), rồi giai đoạn 1 và 2 (B11). Suy từ khoang đã sửa và mốc, không lưu cờ.
+export function stageOf(ctx) {
+  const { milestones, rooms, flags } = ctx.game;
+  if (!milestones['C1.8']) return 'tutorial';
+  if (!(rooms.KH06 && rooms.KH07)) return 'tam';
+  return flags.disposed && flags.cooled ? 2 : 1;
+}
+export const cangHong = (stage) => stage === 'tutorial' || stage === 'tam';
+
+/** G85: phế liệu trong kho, phần việc bắt buộc kế tiếp đang cần, và số suất điền sẵn từ phần dư. */
+export function phePhai(ctx) {
+  const { rooms, equipment, milestones, storage } = ctx.game;
+  const [phe] = recipe(ctx, SO_TAM.tutorialProduct).inputs;
+  const khoang = ['KH05', 'KH06', 'KH07'].find((id) => !rooms[id]);
+  const boKich = rooms.KH05 && !equipment['TOL-401'] && !milestones['C1.6'];
+  const [ten, ct] = boKich ? ['chế Bộ kích nguồn', 'RCP-205'] : khoang ? [`sửa ${KHOANG[khoang].ten}`, KHOANG[khoang].congThuc] : [null, null];
+  const can = ctx.c1.Recipe.find((r) => r.RecipeID === ct)?.inputs.find((i) => i.itemId === phe.itemId)?.qty ?? 0;
+  const co = storage.items[phe.itemId] ?? 0;
+  return { itemId: phe.itemId, ten, can, suat: Math.max(0, Math.min(so(ctx, 'TempPort', 'MaxOrders'), Math.floor((co - can) / phe.qty))) };
+}
 
 // Dùng thành phẩm tồn trước, phần thiếu mới trừ nguyên liệu (G9). Nguyên liệu chung thì cộng dồn (G11).
 export function planMenu(ctx, menu) {
-  const tutorial = stageOf(ctx) === 'tutorial';
+  const stage = stageOf(ctx);
+  const tutorial = stage === 'tutorial';
   const storage = { items: { ...ctx.game.storage.items }, specimens: [...ctx.game.storage.specimens] };
   const fromStock = {};
   const missing = {};
@@ -74,6 +95,11 @@ export function planMenu(ctx, menu) {
   const lines = (menu || []).filter((m) => m.qty > 0);
   if (!lines.length) return fail('Chưa chọn món nào');
   if (tutorial && (lines.length !== 1 || lines[0].key !== SO_TAM.tutorialProduct || lines[0].qty !== 1)) return fail('Phiên hướng dẫn bán đúng 1 Hàng phế liệu');
+  if (stage === 'tam') {
+    const toiDa = so(ctx, 'TempPort', 'MaxOrders');
+    if (lines.some((m) => m.key !== SO_TAM.tutorialProduct)) return fail('Sửa xong cảng mới bán được');
+    if (lines.reduce((a, m) => a + m.qty, 0) > toiDa) return fail(`Cảng chạy tạm bán tối đa ${toiDa} suất`);
+  }
   if (new Set(lines.map((m) => parseKey(m.key).productId)).size > so(ctx, 'Menu', 'MaxProductTypes')) return fail('Tối đa 4 loại');
 
   for (const { key, qty } of lines) {

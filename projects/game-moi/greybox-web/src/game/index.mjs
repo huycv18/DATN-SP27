@@ -219,12 +219,14 @@ export function che(ctx, recipeId, n = 1, chon = {}) {
   return xong(ctx);
 }
 
+export const khoaMoc = (g, k) => [k.can].flat().some((m) => m && !g.milestones[m]);
+
 export function kiemSua(ctx, id) {
   const k = KHOANG[id];
   const ct = congThuc(ctx, k.congThuc);
   if (!ctx.game) return tu('Chưa bắt đầu chơi', { inputs: ct.inputs });
   if (ctx.game.rooms[id]) return tu('Đang hoạt động', { inputs: ct.inputs, xong: true });
-  const chan = oTram(ctx) ?? (k.can && !ctx.game.milestones[k.can] ? k.thieuMoc : null);
+  const chan = oTram(ctx) ?? (khoaMoc(ctx.game, k) ? k.thieuMoc : null);
   const kh = keHoach(ctx, ct.inputs, 1);
   if (chan) return tu(chan, { inputs: ct.inputs, ...kh });
   return kh.thieu.length ? tu('Thiếu vật liệu', { inputs: ct.inputs, ...kh }) : { ok: true, inputs: ct.inputs, ...kh };
@@ -255,7 +257,10 @@ export function sua(ctx, id) {
   g.storage.items = k.kho;
   g.rooms[id] = true;
   if (id === 'KH05') xepCanh(g, 'sua-KH05');
-  if (id === 'KH04') datMoc(ctx, 'C1.2');
+  if (id === 'KH04') {
+    datMoc(ctx, 'C1.2');
+    if (g.phase !== 'sleep') g.phase = 'evening'; // T9b: sửa neo tốn cả buổi, tối đó Tikko ghé
+  }
   if (id === 'KH05') datMoc(ctx, 'C1.5');
   if (g.rooms.KH06 && g.rooms.KH07) datMoc(ctx, 'C1.7');
   if (id === 'ENG1') datMoc(ctx, 'C1.9');
@@ -339,7 +344,7 @@ export function kiemXuatPhat(ctx) {
   if (lyDo) return tu(lyDo);
   const g = ctx.game;
   if (g.phase === 'sleep') return tu('Đến giờ ngủ');
-  if (g.phase === 'evening' && !g.milestones['C1.8']) return tu('Đi đêm mở sau đơn hướng dẫn');
+  if (g.phase === 'evening' && !(g.milestones['C1.8'] && g.milestones['C1.5'])) return tu('Đi đêm mở khi đã giao đơn đầu và sửa Xưởng');
   return { ok: true, night: g.phase === 'evening' };
 }
 
@@ -522,9 +527,33 @@ export function kiemMoPhien(ctx) {
   const lyDo = oTram(ctx);
   if (lyDo) return tu(lyDo);
   const g = ctx.game;
-  if (!g.rooms.KH06 || !g.rooms.KH07) return tu('Cần sửa Khoang liên lạc và Cảng');
+  if (!g.rooms.KH04) return tu('Cần sửa Khoang neo'); // chưa đủ KH06, KH07 thì cảng chạy tạm (G79)
   if (g.phase !== 'evening') return tu(g.phase === 'sleep' ? 'Đến giờ ngủ' : 'Cảng mở vào buổi tối');
   return { ok: true };
+}
+
+// Cảng hỏng vẫn bán được một dock. Đủ đồ sửa Cảng thì ô Cảng ưu tiên mở màn sửa.
+export const vaoCangTam = (ctx) => !ctx.game.rooms.KH07 && kiemMoPhien(ctx).ok && !kiemSua(ctx, 'KH07').ok;
+
+// G86: hết phiên tạm, Tikko bán bình Oxy ngay ở màn báo cáo, giá Shop. null là không có mục này (Shop mở thì mua ở Shop).
+export function kiemMuaTikko(ctx) {
+  const g = ctx.game;
+  if (!g?.lastTrade?.tam || g.rooms.KH06) return null;
+  const gia = Number(ctx.c1.ShopEntry.find((e) => e.ItemID === 'CON-101').PriceAmount);
+  const con = Number(ctx.c1.so.TempPort.c1.OxygenStock) - (g.lastTrade.oxy ?? 0);
+  const lyDo = con <= 0 ? 'Đã mua' : oTram(ctx) ?? (g.tally < gia ? `Cần ${gia} Tally` : null);
+  return lyDo ? tu(lyDo, { gia, con }) : { ok: true, gia, con };
+}
+
+export function muaTikko(ctx) {
+  const k = kiemMuaTikko(ctx);
+  if (!k?.ok) return k ?? tu('Tikko không bán lúc này');
+  const g = ctx.game;
+  g.tally -= k.gia;
+  g.lastTrade.oxy = (g.lastTrade.oxy ?? 0) + 1;
+  nhanDo(g, 'CON-101', 1);
+  ctx.events.emit('game:mua', {});
+  return xong(ctx);
 }
 
 // Trừ nguyên liệu một lần rồi giao phiên cho src/trade.
@@ -575,7 +604,7 @@ export async function init(ctx) {
     if (g?.where !== 'trip' || to !== 'cinder') return;
     if (datMoc(ctx, 'C1.3')) xong(ctx);
     if (g.flags.cuaD1 || g.milestones['C1.6']) ctx.events.emit('door:open', { id: 'D1' }); // bản lưu cũ đã cứu Linh là đã mở
-    if (g.milestones['C1.8']) ctx.events.emit('door:open', { id: 'D2' });
+    if (g.milestones['C1.8'] && g.milestones['C1.6']) ctx.events.emit('door:open', { id: 'D2' });
   });
   // Kích nguồn ở trụ thì cửa mở mãi. Phím thử 1, 2, 3 không ghi vào bản lưu.
   ctx.events.on('door:open', ({ id, by } = {}) => {

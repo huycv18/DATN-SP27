@@ -2,7 +2,7 @@
 // Luật ở tram-va-cang.md phần B. Kho do game trừ trước khi mở (planMenu), trade chỉ trả kết quả qua trade:end.
 import { createRng, hashSeed } from '../core/rng.mjs';
 import { SO_TAM, BO_CUC } from './so-tam.mjs';
-import { so, parseKey, price, toWorld, toScreen } from './menu.mjs';
+import { so, parseKey, price, toWorld, toScreen, cangHong } from './menu.mjs';
 import { LOAI, taoViec, viTriDiem, thaNap, chonModule } from './dich-vu.mjs';
 import { daBo, xoayBo } from '../tram/index.mjs';
 
@@ -34,10 +34,11 @@ function start(ctx, st, { menu = [], stage = 1, fromStock = {} }) {
   st.rngViec = st.rng.fork('dich-vu'); // luồng riêng, để số ngẫu nhiên của tàu và đơn không đổi
   st.stage = stage;
   st.tutorial = stage === 'tutorial';
+  st.hong = cangHong(stage); // một dock, chỉ giao hàng, không tính RP
   st.shipSeq = 0;
   st.orderSeq = 0;
   st.useLatch = true; // E đang giữ từ màn menu không tính là vừa bấm
-  st.times = st.tutorial ? [2] : arrivals(ctx, st.rng);
+  st.times = st.tutorial ? [2] : st.hong ? [] : arrivals(ctx, st.rng); // bán tạm: tàu nối nhau theo dock trống (G82)
   const loaded = {};
   const cap = {};
   for (const { key, qty } of menu) {
@@ -46,9 +47,9 @@ function start(ctx, st, { menu = [], stage = 1, fromStock = {} }) {
   }
   const at = toWorld(...BO_CUC.start);
   ctx.trade = {
-    state: 'open', stage, time: 0, duration: so(ctx, 'TradeSession', 'SessionDuration'), layout: makeLayout(),
+    state: 'open', stage, time: 0, duration: st.hong ? SO_TAM.tempDuration : so(ctx, 'TradeSession', 'SessionDuration'), layout: makeLayout(),
     player: { x: at.x, z: at.z, vx: 0, vz: 0, faceX: Math.SQRT1_2, faceZ: -Math.SQRT1_2 },
-    docks: [0, 1, 2].map((i) => ({ index: i, ship: null, needsReset: false })),
+    docks: [0, 1, 2].map((i) => ({ index: i, ship: null, needsReset: false, closed: st.hong && i !== SO_TAM.tempDock })),
     queue: [], orders: [],
     fab: { loaded, job: null, blocked: [] },
     counter: [null, null, null],
@@ -60,11 +61,12 @@ function start(ctx, st, { menu = [], stage = 1, fromStock = {} }) {
   };
 }
 
-const unlocked = (st, what) => !st.tutorial && (what === 'machine' ? true : st.stage === 2);
+const unlocked = (st, what) => (what === 'machine' ? !st.hong : st.stage === 2);
 
 // ---- Tàu và đơn ----
 
 const remaining = (t, key) => (t.menu[key] ?? 0) - (t.sold[key] ?? 0) - (t.reserved[key] ?? 0);
+const conSuat = (t) => Object.keys(t.menu).some((key) => remaining(t, key) > 0);
 
 // Rút đều giữa các họ còn suất rồi giữa các phẩm cấp của họ đó (G20).
 function pickKey(t, rng) {
@@ -178,8 +180,13 @@ function stepShips(ctx, st, dt) {
     // TẠM: cứ 4 tàu có một chuyến Loose Bolt, còn lại là tàu vội.
     t.queue.push({ id, type: st.tutorial ? SO_TAM.tutorialShip : id % 4 === 1 ? SO_TAM.tutorialShip : 'TA02', wait: 0 });
   }
+  const dockTam = t.docks[SO_TAM.tempDock];
+  if (st.stage === 'tam' && !dockTam.ship && !t.queue.length && conSuat(t)) {
+    const id = ++st.shipSeq;
+    t.queue.push({ id, type: id === 1 ? SO_TAM.tutorialShip : 'TA02', wait: 0 }); // G83
+  }
   for (const dock of t.docks) {
-    if (!dock.ship && !dock.needsReset && t.queue.length) {
+    if (!dock.closed && !dock.ship && !dock.needsReset && t.queue.length) {
       const { id, type } = t.queue.shift();
       dock.ship = { id, type, dock: dock.index, state: 'docking', timer: so(ctx, 'Ship', 'DockingDuration'), orderId: null, service: null };
     }
@@ -451,9 +458,9 @@ const over = (ctx, st) => {
   const t = ctx.trade;
   if (t.docks.some((d) => d.ship)) return false;
   if (st.tutorial) return t.stats.delivered;
+  if (st.stage === 'tam') return !conSuat(t);
   const noMore = (!st.times.length && !t.queue.length) || t.time >= so(ctx, 'TradeSession', 'LateOrderAcceptanceCutoff');
-  const soldOut = Object.keys(t.menu).every((key) => remaining(t, key) <= 0);
-  return noMore || soldOut;
+  return noMore || !conSuat(t);
 };
 
 // Đơn chưa giao là thất bại, job đang chế tính là xong, thành phẩm về kho, nguyên liệu còn lại mất (B14).
@@ -461,7 +468,7 @@ function close(ctx, st) {
   const t = ctx.trade;
   for (const order of [...t.orders]) {
     dropOrder(t, order);
-    if (!st.tutorial) t.stats.rp += so(ctx, 'Reputation', 'OrderFailureRP');
+    t.stats.rp += so(ctx, 'Reputation', 'OrderFailureRP');
   }
   const leftover = { ...t.stash };
   for (const item of [...t.counter, t.hand, t.fab.job?.key]) if (item) bump(leftover, item);
@@ -473,11 +480,12 @@ function close(ctx, st) {
     goods: stats.goods, tips: stats.tips, services: stats.services, done: stats.done, taken: stats.taken, queueLeft: stats.queueLeft,
     lost, leftover, disposed: stats.disposed, cooled: stats.cooled, delivered: stats.delivered,
     cause: causes[0][1] >= 1 ? `${causes[0][0]} ${Math.round(causes[0][1])} giây` : null,
+    ...(st.hong && { tam: true }), // báo cáo bỏ Dịch vụ và Uy tín, Tikko bán Oxy (G84, G86)
   };
   Object.assign(t, { state: 'report', counter: [null, null, null], stash: {}, hand: null, hold: null, prompt: null, board: null, orders: [], queue: [] });
   t.fab = { loaded: {}, job: null, blocked: [] };
   for (const dock of t.docks) Object.assign(dock, { ship: null, needsReset: false });
-  ctx.events.emit('trade:end', { tally: stats.goods + stats.tips + stats.services, rp: stats.rp, sold: { ...t.sold }, leftover, report: t.report });
+  ctx.events.emit('trade:end', { tally: stats.goods + stats.tips + stats.services, rp: st.hong ? 0 : stats.rp, sold: { ...t.sold }, leftover, report: t.report });
 }
 
 export function init(ctx) {

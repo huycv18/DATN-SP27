@@ -3,6 +3,7 @@
 import { createCamera, createFollow, SCREEN_W, SCREEN_H, RONG_CHUAN, le, soCham } from '../core/camera.mjs';
 import { param } from '../core/params.mjs';
 import { so } from '../trade/menu.mjs';
+import { vaoCangTam } from '../game/index.mjs';
 import { giamChuyenDong, mayManCham } from '../data/cai-dat.mjs';
 import { O, NX, NY, CO, GOC, SAN_HONG, SAN_DA_SUA, VONG, VAT } from './du-lieu.mjs';
 
@@ -359,11 +360,12 @@ export function toiPhong(ctx, id) {
 export const choNPC = (g, ma) => (g.milestones[NPC[ma].moc] ? NPC[ma][g.rooms[NPC[ma].kh] ? 'cho' : 'buong'] : null);
 
 // Lời nhắc ở chỗ E gần nhất, của phòng hay của người.
-function loiNhac(g, p) {
+function loiNhac(ctx, p) {
+  const g = ctx.game;
   let tot = null;
   let d = TAM;
   for (const id of MA) {
-    const chu = chay(g, id) ? PHONG[id].chu : PHONG[id].sua;
+    const chu = chay(g, id) || (id === 'KH07' && vaoCangTam(ctx)) ? PHONG[id].chu : PHONG[id].sua;
     const v = xa(p.x, p.y, ...PHONG[id].e);
     if (chu && v <= d) { d = v; tot = { id, chu }; }
   }
@@ -447,7 +449,7 @@ export function step(ctx, dt) {
   const p = sangTranh(t);
   t.phong = phongTai(p.x, p.y);
   cua(t, ctx, st, dt);
-  t.prompt = loiNhac(g, p);
+  t.prompt = loiNhac(ctx, p);
   if (input.interact && t.prompt) ctx.events.emit('tram:mo', { id: t.prompt.id });
 
   st.keo.update(t.x, t.z, dt);
