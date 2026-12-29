@@ -348,14 +348,12 @@ function chuTat(ctx) {
   return cua.testKey && !ctx.game ? `Cửa đóng (bản thử: phím ${cua.testKey})` : 'Cửa đóng';
 }
 
-const so = (v) => String(v).replace('.', ',');
-
 // Trạng thái kéo buồng: dòng đang kéo, và số buồng đã đưa về (chỉ trong Cinder).
 function dongBuong(ctx) {
   const tow = ctx.tow;
   const ra = [];
   if (tow?.attachedId) {
-    ra.push(`Đang kéo buồng: tốc độ x${so(ctx.params['TowProfile.SoloSpeedMultiplier'])}, Oxy x${so(ctx.params['TowProfile.TowOxyMultiplier'])}, không Dash`);
+    ra.push('Đang kéo buồng: bay chậm, tốn Oxy, không Dash');
   }
   if (trongCinder(ctx.map) && tow?.pods?.some((b) => !b.delivered)) ra.push(`Buồng đã về Bến kéo: ${tow.pods.filter((b) => b.delivered).length}/${tow.pods.length}`);
   return ra;

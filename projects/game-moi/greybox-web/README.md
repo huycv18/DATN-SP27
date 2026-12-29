@@ -131,7 +131,7 @@ Phím ở Bay thử:
 | Thanh Oxy | Nháy và đổi chữ ở 50%, 25%, 10% thay cho tiếng bíp |
 | Bấm Dash khi Oxy không đủ | Chữ "Không đủ Oxy để Dash" và khung đỏ quanh thanh Oxy trong 1 giây |
 | Nhắc ở cổng và buồng | "Giữ E Vào Station Cinder", "Giữ E Ra ngoài", "Giữ E Móc dây kéo buồng", "E Thả buồng" |
-| Đang kéo buồng | Một dòng ghi tốc độ, Oxy, không Dash. Trong Cinder có thêm số buồng đã đưa về B1 |
+| Đang kéo buồng | Một dòng ghi bay chậm, tốn Oxy, không Dash. Trong Cinder có thêm số buồng đã đưa về B1 |
 | Beacon chưa bật, cửa đóng | Chữ báo khi đứng sát |
 | Minimap, World Map | Cùng hướng màn chơi. Cỡ, tỷ lệ, độ đục, màu lấy từ `MapDisplay`, `MapDisplayElement`. Chỉ vẽ vật cản từ 3 u ở chỗ đã mở sương. Không có node, Driftlife, hazard, Cache, đường đi. Vẽ cảnh đang đứng, sương mỗi cảnh riêng. Trong Cinder vẽ đủ vách và cửa đang đóng |
 
