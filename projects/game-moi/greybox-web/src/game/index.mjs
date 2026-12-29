@@ -39,6 +39,40 @@ export const hangTu = (rp) => HANG.reduce((h, can, i) => (rp >= can ? i + 1 : h)
 
 const loai = (v) => (Array.isArray(v) ? 'array' : v === null ? 'null' : typeof v);
 
+const hangCu = {
+  'CGO-102': ['RES-102', 4], 'CGO-103': ['RES-103', 2], 'CGO-104': ['RES-105', 2],
+  'CGO-109': ['RES-106', 1], 'CGO-113': ['COM-105', 1],
+  // Giữa khoảng MinWeight và MaxWeight trong CreatureStats.csv vì lúc đọc chưa có ctx.
+  'CGO-151': ['DL-G01', 1.3], 'CGO-152': ['DL-G02', 1.8], 'CGO-153': ['DL-G04', 1], 'CGO-154': ['DL-G05', 7.5],
+};
+
+function doiHangCu(g) {
+  const { items, specimens } = g.storage;
+  const daCo = new Set(specimens.map((m) => m.uid));
+  let so = 0;
+  for (const [key, n] of Object.entries(items)) {
+    const [ma, sao] = key.split(':');
+    if (!Object.hasOwn(hangCu, ma)) continue;
+    const [id, luong] = hangCu[ma];
+    if (id.startsWith('DL-')) {
+      const star = Number(sao);
+      for (let i = 0; i < n; i++) {
+        let uid;
+        do { uid = `gd183-${++so}`; } while (daCo.has(uid));
+        specimens.push({ uid, speciesId: id, live: star > 0, star, kg: luong });
+      }
+    } else {
+      items[id] = (items[id] ?? 0) + n * luong;
+    }
+    delete items[key];
+  }
+  for (const bang of [g.lastTrade?.sold, g.lastTrade?.leftover, g.lastTrade?.lost]) {
+    for (const key of Object.keys(bang ?? {})) {
+      if (Object.hasOwn(hangCu, key.split(':')[0])) delete bang[key];
+    }
+  }
+}
+
 // Đọc bản lưu. Hỏng thì ném lỗi có lý do, không đoán.
 export function docBanLuu(chu) {
   const g = JSON.parse(chu);
@@ -53,6 +87,7 @@ export function docBanLuu(chu) {
     if (v !== null && loai(g[k]) !== loai(v)) throw new Error(`trường ${k} sai dạng`);
   }
   if (loai(g.storage.items) !== 'object' || loai(g.storage.specimens) !== 'array') throw new Error('kho sai dạng');
+  doiHangCu(g);
   if (g.mapNgay.day !== g.day || g.mapNgay.seed !== seedChuyen(g.saveSeed, g.day, g.rooms.KH04) || g.mapNgay.ban !== BAN_GAME) g.mapNgay = {};
   return g;
 }

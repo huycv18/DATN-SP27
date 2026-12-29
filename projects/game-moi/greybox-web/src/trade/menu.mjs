@@ -40,22 +40,27 @@ const matches = (specimen, speciesId, star) => specimen.speciesId === speciesId
   && (star === 0 ? !specimen.live : specimen.live && specimen.star === star);
 
 // Số suất chế được từ kho hiện có, tính riêng cho một món.
-function craftable(ctx, key) {
+function craftable(ctx, key, kho) {
   const { productId, star } = parseKey(key);
-  const spec = specimenInput(ctx, productId);
-  if (spec) return ctx.game.storage.specimens.filter((s) => matches(s, spec.itemId, star)).length;
+  const { items, specimens } = kho;
   const inputs = recipe(ctx, productId)?.inputs ?? [];
-  return inputs.length ? Math.min(...inputs.map((i) => Math.floor((ctx.game.storage.items[i.itemId] ?? 0) / i.qty))) : 0;
+  if (!inputs.length) return 0;
+  return Math.min(...inputs.map(({ itemId, qty }) => {
+    const co = itemId.startsWith('DL-') ? specimens.filter((s) => matches(s, itemId, star)).length : items[itemId] ?? 0;
+    return Math.floor(co / qty);
+  }));
 }
 
-export function products(ctx) {
+export function products(ctx, menu = []) {
   const out = [];
   for (const p of ctx.c1.TradeProduct) {
     const stars = specimenInput(ctx, p.TradeProductID) ? [0, 1, 2, 3] : [null];
     for (const star of stars) {
       const key = keyOf(p.TradeProductID, star);
-      const max = (ctx.game.storage.items[key] ?? 0) + craftable(ctx, key);
-      if (max > 0) {
+      const con = menu.filter((m) => m.key !== key);
+      const kho = con.length ? truKho(ctx, con).storage : ctx.game.storage;
+      const max = (kho.items[key] ?? 0) + craftable(ctx, key, kho);
+      if (max > 0 || menu.some((m) => m.key === key)) {
         out.push({ key, productId: p.TradeProductID, star, name: productName(ctx, key), price: price(ctx, key), seconds: Number(p.ProductionDuration), max });
       }
     }
@@ -88,13 +93,11 @@ export function phePhai(ctx) {
 export function planMenu(ctx, menu) {
   const stage = stageOf(ctx);
   const tutorial = stage === 'tutorial';
-  const storage = { items: { ...ctx.game.storage.items }, specimens: [...ctx.game.storage.specimens] };
-  const fromStock = {};
   const missing = {};
   const fail = (lyDo) => ({ ok: false, lyDo, missing: Object.entries(missing).map(([itemId, qty]) => ({ itemId, qty })), storage: ctx.game.storage, fromStock: {} });
   const lines = (menu || []).filter((m) => m.qty > 0);
   if (!lines.length) return fail('Chưa chọn món nào');
-  if (tutorial && (lines.length !== 1 || lines[0].key !== SO_TAM.tutorialProduct || lines[0].qty !== 1)) return fail('Phiên hướng dẫn bán đúng 1 Hàng phế liệu');
+  if (tutorial && (lines.length !== 1 || lines[0].key !== SO_TAM.tutorialProduct || lines[0].qty !== 1)) return fail('Phiên hướng dẫn bán đúng 1 Bộ vá vỏ');
   if (stage === 'tam') {
     const toiDa = so(ctx, 'TempPort', 'MaxOrders');
     if (lines.some((m) => m.key !== SO_TAM.tutorialProduct)) return fail('Sửa xong cảng mới bán được');
@@ -102,22 +105,32 @@ export function planMenu(ctx, menu) {
   }
   if (new Set(lines.map((m) => parseKey(m.key).productId)).size > so(ctx, 'Menu', 'MaxProductTypes')) return fail('Tối đa 4 loại');
 
+  const { storage, fromStock } = truKho(ctx, lines, missing);
+  // Thiếu phế liệu ở phiên hướng dẫn thì Tikko mang theo (P-GDM-13).
+  if (Object.keys(missing).length && !tutorial) return fail('Thiếu nguyên liệu');
+  return { ok: true, lyDo: null, missing: [], storage, fromStock };
+}
+
+function truKho(ctx, lines, missing = {}) {
+  const storage = { items: { ...ctx.game.storage.items }, specimens: [...ctx.game.storage.specimens] };
+  const fromStock = {};
   for (const { key, qty } of lines) {
     const { productId, star } = parseKey(key);
     const stock = Math.min(storage.items[key] ?? 0, qty);
     if (stock) { storage.items[key] -= stock; fromStock[key] = (fromStock[key] ?? 0) + stock; }
     const need = qty - stock;
     if (!need) continue;
-    const spec = specimenInput(ctx, productId);
-    if (spec) {
-      for (let k = 0; k < need; k++) {
-        const i = storage.specimens.findIndex((s) => matches(s, spec.itemId, star));
-        if (i < 0) { missing[key] = (missing[key] ?? 0) + need - k; break; }
-        storage.specimens.splice(i, 1);
-      }
-      continue;
-    }
     for (const input of recipe(ctx, productId).inputs) {
+      if (input.itemId.startsWith('DL-')) {
+        const mau = keyOf(input.itemId, star);
+        const can = need * input.qty;
+        for (let k = 0; k < can; k++) {
+          const i = storage.specimens.findIndex((s) => matches(s, input.itemId, star));
+          if (i < 0) { missing[mau] = (missing[mau] ?? 0) + can - k; break; }
+          storage.specimens.splice(i, 1);
+        }
+        continue;
+      }
       const have = storage.items[input.itemId] ?? 0;
       const take = Math.min(have, input.qty * need);
       if (take) storage.items[input.itemId] = have - take;
@@ -125,7 +138,5 @@ export function planMenu(ctx, menu) {
     }
   }
   for (const [k, v] of Object.entries(storage.items)) if (!v) delete storage.items[k];
-  // Thiếu phế liệu ở phiên hướng dẫn thì Tikko mang theo (P-GDM-13).
-  if (Object.keys(missing).length && !tutorial) return fail('Thiếu nguyên liệu');
-  return { ok: true, lyDo: null, missing: [], storage, fromStock };
+  return { storage, fromStock };
 }

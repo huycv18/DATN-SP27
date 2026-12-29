@@ -122,7 +122,7 @@ export const mau = {
   'Phiên thường': {
     don: '14/19', roi: '7', tien: [{ ten: 'Doanh thu sản phẩm', so: '620 Tally' }, { ten: 'Tip', so: '74 Tally' }, { ten: 'Dịch vụ', so: '60 Tally' }], tong: '754 Tally', vi: 'Ví: 1174 Tally',
     uyTin: '-4 (đang có 66)', hang: 'Hạng 1, cao nhất 2', giuQuyen: 'Quyền đã mở không bị thu hồi',
-    giu: [{ ten: 'Hàng quặng', so: 'x2' }, { ten: 'Hàng Driftmoth (2 sao)', so: 'x1' }], mat: [{ ten: 'Quặng sắt thiên thạch', so: 'x12' }, { ten: 'Driftmoth ★★☆', so: 'x1' }],
+    giu: [{ ten: 'Hàng quặng', so: 'x2' }, { ten: 'Lõi lọc khí (2 sao)', so: 'x1' }], mat: [{ ten: 'Quặng sắt thiên thạch', so: 'x12' }, { ten: 'Driftmoth ★★☆', so: 'x1' }],
     lyDo: 'Máy dừng vì khay chất thải đầy 41 giây',
   },
 };

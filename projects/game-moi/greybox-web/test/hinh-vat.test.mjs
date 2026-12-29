@@ -5,12 +5,12 @@ import { napHinhVat, maTheoTen, hinhMa, hinhVat, hinhHaiBac, napHinhMan, hinhMan
 import { nhipLoai, NONG, dauDungCu } from '../src/render/dung-cu.mjs';
 
 test('icon: tên trên màn có số lượng, sao, ghi chú vẫn ra đúng món', () => {
-  const ten = { 'RES-101': 'Mảnh vỏ Cradle', 'TOL-604': 'Mining Drill', 'CGO-151': 'Hàng Driftmoth' };
+  const ten = { 'RES-101': 'Mảnh vỏ Cradle', 'TOL-604': 'Mining Drill', 'CGO-161': 'Lõi lọc khí' };
   const icons = Object.fromEntries([...Object.keys(ten), 'LIV-111', 'SMP-111'].map((ma) => [ma, `${ma}.webp`]));
   napHinhVat(icons, (ma) => ten[ma] ?? null, { 'DL-G01': 'Driftmoth' });
   const dung = {
     'Mảnh vỏ Cradle': 'RES-101', '+3 Mảnh vỏ Cradle (1,5 kg)': 'RES-101', '1 Mảnh vỏ Cradle': 'RES-101', 'Mảnh vỏ Cradle x8': 'RES-101', '◆ Mảnh vỏ Cradle': 'RES-101',
-    'Mining Drill (cố định)': 'TOL-604', 'Hàng Driftmoth (2 sao)': 'CGO-151', 'Hàng Driftmoth 2★': 'CGO-151',
+    'Mining Drill (cố định)': 'TOL-604', 'Lõi lọc khí (2 sao)': 'CGO-161', 'Lõi lọc khí 2★': 'CGO-161',
     'Driftmoth ★★☆': 'LIV-111', 'Driftmoth sống 3 sao': 'LIV-111', 'Driftmoth ✕ Chết': 'SMP-111', 'Driftmoth (chết)': 'SMP-111',
   };
   for (const [chu, ma] of Object.entries(dung)) assert.equal(maTheoTen(chu), ma, chu);

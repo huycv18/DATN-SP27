@@ -16,3 +16,10 @@ if (duModule(ten)) {
     }
   });
 }
+
+test('mọi mẫu cheat mở được và hết mã hàng cũ', () => {
+  for (const [ten, mau] of Object.entries(MAU)) {
+    const g = docBanLuu(JSON.stringify(mau));
+    assert.doesNotMatch(JSON.stringify(g), /CGO-1(?:0[2349]|13|5[1-4])/, ten);
+  }
+});

@@ -83,11 +83,9 @@ function pickKey(t, rng) {
 
 function placeOrder(ctx, st, ship) {
   const t = ctx.trade;
-  const key = t.time < so(ctx, 'TradeSession', 'LateOrderAcceptanceCutoff') ? pickKey(t, st.rng) : null;
-  if (!key) { leave(ctx, ship); return; }
+  const { key } = ship;
   const max = so(ctx, 'PatienceProfile', 'BaseOrderPatience') * between(st.rng, so(ctx, 'PatienceProfile', 'OrderPatienceVariation'));
   const order = { id: ++st.orderSeq, shipId: ship.id, dock: ship.dock, key, patience: max, patienceMax: max };
-  bump(t.reserved, key);
   t.orders.push(order);
   t.stats.taken += 1;
   ship.state = 'waiting';
@@ -95,11 +93,16 @@ function placeOrder(ctx, st, ship) {
   if (unlocked(st, 'service') && st.rng() < so(ctx, 'ServiceProfile', 'PreDeliveryRequestChance')) ship.service = newService(ctx, st, 'pre');
 }
 
-// Ba loại ra đều nhau. Loại chưa gặp bao giờ thì ra trước, lần lượt từng loại (B11).
-function newService(ctx, st, when) {
-  ctx.events.emit('trade:request', {});
+const sauGiao = {
+  'CGO-101': 'hull', 'CGO-115': 'hull', 'CGO-116': 'recharge',
+  'CGO-161': 'diag', 'CGO-162': 'hull', 'CGO-164': 'recharge',
+};
+
+function newService(ctx, st, when, key) {
   const gap = (ctx.game.flags.dichVu ??= {}); // { loại: 'gap' | 'xong' }, theo bản lưu
-  const kind = LOAI.find((k) => !gap[k]) ?? st.rngViec.pick(LOAI);
+  const kind = LOAI.find((k) => !gap[k]) ?? (when === 'pre' ? st.rngViec.pick(LOAI) : sauGiao[parseKey(key).productId]);
+  if (!kind) return null;
+  ctx.events.emit('trade:request', {});
   gap[kind] ??= 'gap';
   return { when, state: 'offered', wait: 0, patience: so(ctx, 'PatienceProfile', 'PostServicePatience'), ...taoViec(st.rngViec, kind) };
 }
@@ -165,9 +168,13 @@ function deliver(ctx, st, dock) {
   // Dịch vụ trước giao đã nhận thì thành dịch vụ sau giao, có đồng hồ riêng.
   if (ship.service?.state === 'accepted') {
     ship.service.when = 'post';
-  } else if (unlocked(st, 'service') && st.rng() < so(ctx, 'ServiceProfile', 'PostDeliveryRequestChance')) {
-    ship.service = newService(ctx, st, 'post');
-  } else if (st.tutorial) {
+    return true;
+  }
+  if (unlocked(st, 'service') && st.rng() < so(ctx, 'ServiceProfile', 'PostDeliveryRequestChance')) {
+    ship.service = newService(ctx, st, 'post', order.key);
+    if (ship.service) return true;
+  }
+  if (st.tutorial) {
     ship.timer = chuaDich(ctx) ? SO_TAM.tutorialTra + SO_TAM.tutorialHinh : SO_TAM.tutorialStay;
   } else {
     leave(ctx, ship);
@@ -185,14 +192,18 @@ function stepShips(ctx, st, dt) {
     t.queue.push({ id, type: st.tutorial ? SO_TAM.tutorialShip : id % 4 === 1 ? SO_TAM.tutorialShip : 'TA02', wait: 0 });
   }
   const dockTam = t.docks[SO_TAM.tempDock];
-  if (st.stage === 'tam' && !dockTam.ship && !t.queue.length && conSuat(t)) {
+  const conGoi = t.time < so(ctx, 'TradeSession', 'LateOrderAcceptanceCutoff');
+  if (conGoi && st.stage === 'tam' && !dockTam.ship && !t.queue.length && conSuat(t)) {
     const id = ++st.shipSeq;
     t.queue.push({ id, type: id === 1 ? SO_TAM.tutorialShip : 'TA02', wait: 0 }); // G83
   }
   for (const dock of t.docks) {
-    if (!dock.closed && !dock.ship && !dock.needsReset && t.queue.length) {
+    if (conGoi && !dock.closed && !dock.ship && !dock.needsReset && t.queue.length) {
+      const key = pickKey(t, st.rng);
+      if (!key) break;
+      bump(t.reserved, key);
       const { id, type } = t.queue.shift();
-      dock.ship = { id, type, dock: dock.index, state: 'docking', timer: so(ctx, 'Ship', 'DockingDuration'), orderId: null, service: null };
+      dock.ship = { id, type, key, dock: dock.index, state: 'docking', timer: so(ctx, 'Ship', 'DockingDuration'), orderId: null, service: null };
     }
   }
   for (const ship of [...t.queue]) {
@@ -461,9 +472,7 @@ function work(ctx, st, action, dt) {
 const over = (ctx, st) => {
   const t = ctx.trade;
   if (t.docks.some((d) => d.ship)) return false;
-  if (st.tutorial) return t.stats.delivered;
-  if (st.stage === 'tam') return !conSuat(t);
-  const noMore = (!st.times.length && !t.queue.length) || t.time >= so(ctx, 'TradeSession', 'LateOrderAcceptanceCutoff');
+  const noMore = (st.stage !== 'tam' && !st.times.length && !t.queue.length) || t.time >= so(ctx, 'TradeSession', 'LateOrderAcceptanceCutoff');
   return noMore || !conSuat(t);
 };
 
@@ -488,7 +497,10 @@ function close(ctx, st) {
   };
   Object.assign(t, { state: 'report', counter: [null, null, null], stash: {}, hand: null, hold: null, prompt: null, board: null, orders: [], queue: [] });
   t.fab = { loaded: {}, job: null, blocked: [] };
-  for (const dock of t.docks) Object.assign(dock, { ship: null, needsReset: false });
+  for (const dock of t.docks) {
+    if (dock.ship?.state === 'docking') bump(t.reserved, dock.ship.key, -1);
+    Object.assign(dock, { ship: null, needsReset: false });
+  }
   ctx.events.emit('trade:end', { tally: stats.goods + stats.tips + stats.services, rp: st.hong ? 0 : stats.rp, sold: { ...t.sold }, leftover, report: t.report });
 }
 

@@ -43,7 +43,7 @@ function theoTienDo(ctx) {
   const m = g.milestones;
   const toi = g.phase === 'evening';
   if (!g.rooms.KH04) return { viec: 'Lấy Mảnh vỏ Cradle, Dây cáp, Bo mạch về sửa Khoang neo', ...(toi ? NGU : ra('Ra Cửa khí kiếm đồ sửa Khoang neo')) };
-  if (toi && !m['C1.8']) return { viec: 'Mở phiên hướng dẫn ở Cảng, giao một Hàng phế liệu cho Tikko', cau: 'Ra cảng, giao đơn đầu cho Tikko', dich: 'KH07' };
+  if (toi && !m['C1.8']) return { viec: 'Mở phiên hướng dẫn ở Cảng, giao một Bộ vá vỏ cho Tikko', cau: 'Ra cảng, giao đơn đầu cho Tikko', dich: 'KH07' };
   const banToi = toi && { cau: g.rooms.KH05 ? 'Tối: bán hàng, đi đêm hoặc đi ngủ' : 'Tối: bán hàng hoặc đi ngủ', dich: 'KH07' };
   const viec = (v, tram) => ({ viec: v, ...(banToi || tram) });
   if (!m['C1.4']) return viec('Vào Station Cinder, móc buồng của Ingrid và kéo về Bến kéo', ra('Vào Cinder, kéo buồng Ingrid về'));

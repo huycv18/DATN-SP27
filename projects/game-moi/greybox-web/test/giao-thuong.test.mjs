@@ -38,11 +38,11 @@ const toi = (ctx, cho) => { Object.assign(ctx.trade.player, { x: cho.x, z: cho.z
 const bam = (ctx) => { chay(ctx, 1, {}); chay(ctx, 1, { interact: true, interactHeld: true }); chay(ctx, 1, {}); };
 const cho = (ctx, dk, gioiHan = 20000) => { let i = 0; while (!dk() && i++ < gioiHan) chay(ctx); assert.ok(dk(), 'chờ quá lâu'); };
 const ketThuc = (ctx) => ctx.events.log.find((e) => e.ten === 'trade:end')?.data;
-const MENU = [{ key: 'CGO-101', qty: 10 }, { key: 'CGO-103', qty: 8 }, { key: 'CGO-104', qty: 6 }, { key: 'CGO-151:2', qty: 2 }];
+const MENU = [{ key: 'CGO-101', qty: 10 }, { key: 'CGO-115', qty: 8 }, { key: 'CGO-116', qty: 6 }, { key: 'CGO-161:2', qty: 2 }];
 
 test('menu: dùng hàng tồn trước, trừ nguyên liệu phần thiếu, mẫu đúng phẩm cấp', () => {
-  const ctx = tao({ storage: { items: { 'RES-101': 30, 'CGO-101': 3 }, specimens: KHO().specimens } });
-  const p = planMenu(ctx, [{ key: 'CGO-101', qty: 10 }, { key: 'CGO-151:2', qty: 2 }]);
+  const ctx = tao({ storage: { items: { 'RES-101': 30, 'RES-103': 2, 'CGO-101': 3 }, specimens: KHO().specimens } });
+  const p = planMenu(ctx, [{ key: 'CGO-101', qty: 10 }, { key: 'CGO-161:2', qty: 2 }]);
   assert.equal(p.ok, true);
   assert.deepEqual(p.fromStock, { 'CGO-101': 3 });
   assert.equal(p.storage.items['RES-101'], 2);
@@ -52,8 +52,8 @@ test('menu: dùng hàng tồn trước, trừ nguyên liệu phần thiếu, m�
   assert.equal(thieu.ok, false);
   assert.deepEqual(thieu.missing, [{ itemId: 'RES-101', qty: 38 }]);
   assert.equal(planMenu(ctx, []).ok, false);
-  assert.equal(products(ctx).find((x) => x.key === 'CGO-151:2').max, 2);
-  gan(price(ctx, 'CGO-151:2'), 40);
+  assert.equal(products(ctx).find((x) => x.key === 'CGO-161:2').max, 2);
+  gan(price(ctx, 'CGO-161:2'), 50);
 });
 
 test('bố cục: trục máy sang dock chạy theo +X, phòng thẳng trục map (GDM xoay cảng 2026-12-24)', () => {
@@ -112,14 +112,14 @@ test('giao sai thì tàu không nhận, hàng còn trên tay, cất được và
   const ctx = tao();
   const t = mo(ctx, [{ key: 'CGO-101', qty: 1 }]);
   cho(ctx, () => t.orders.length === 1);
-  t.hand = 'CGO-103';
+  t.hand = 'CGO-115';
   toi(ctx, t.layout.docks[t.orders[0].dock]);
   bam(ctx);
-  assert.equal(t.hand, 'CGO-103');
+  assert.equal(t.hand, 'CGO-115');
   toi(ctx, t.layout.stash);
   bam(ctx);
   assert.equal(t.hand, null);
-  assert.equal(t.stash['CGO-103'], 1);
+  assert.equal(t.stash['CGO-115'], 1);
 });
 
 test('máy nóng lên, đầy khay thì đứng; làm mát và nén thì chạy lại', () => {
@@ -518,7 +518,7 @@ test('G79, G81: cảng tạm khi chưa đủ KH06 và KH07, chỉ CGO-101 và t�
   ctx.game.rooms.KH07 = false;
   assert.equal(planMenu(ctx, [{ key: 'CGO-101', qty: 3 }]).ok, true);
   assert.equal(planMenu(ctx, [{ key: 'CGO-101', qty: 4 }]).ok, false);
-  assert.equal(planMenu(ctx, [{ key: 'CGO-104', qty: 1 }]).lyDo, 'Sửa xong cảng mới bán được');
+  assert.equal(planMenu(ctx, [{ key: 'CGO-116', qty: 1 }]).lyDo, 'Sửa xong cảng mới bán được');
 });
 
 test('G80, G82, G83, G84: chỉ dock 2, tàu nối nhau, bán hết thì đóng, không RP', () => {
@@ -573,4 +573,75 @@ test('G85: điền sẵn là phế liệu dư sau việc bắt buộc kế tiế
   assert.equal(suat(xuong - 1).suat, 0);
   assert.equal(suat(100, { KH05: true }).can, 8, 'Bộ kích nguồn');
   assert.equal(suat(100, { KH05: true }, { equipment: { 'TOL-401': 1 } }).ten, 'sửa Khoang liên lạc và Shop');
+});
+
+test('G11: Lõi lọc khí cần cả mẫu và quặng, Cáp kéo tàu tranh quặng', () => {
+  const storage = KHO();
+  storage.items['RES-103'] = 2;
+  const ctx = tao({ storage });
+  const loi = { key: 'CGO-161:2', qty: 2 };
+  const cap = { key: 'CGO-115', qty: 1 };
+  const du = planMenu(ctx, [loi]);
+  assert.equal(du.ok, true);
+  assert.equal(du.storage.items['RES-103'], undefined);
+  assert.deepEqual(du.storage.specimens.map((s) => s.uid), ['c']);
+  const thieu = planMenu(ctx, [loi, cap]);
+  assert.equal(thieu.ok, false);
+  assert.deepEqual(thieu.missing, [{ itemId: 'RES-103', qty: 1 }]);
+  assert.deepEqual(storage.specimens, KHO().specimens);
+  assert.equal(storage.items['RES-103'], 2);
+  assert.equal(products(ctx, [cap]).find((p) => p.key === loi.key).max, 1);
+  assert.equal(products(ctx, [loi, cap]).find((p) => p.key === loi.key).max, 1);
+  assert.deepEqual(planMenu(ctx, [{ ...loi, qty: 3 }]).missing, [{ itemId: 'DL-G01:2', qty: 1 }, { itemId: 'RES-103', qty: 1 }]);
+});
+
+test('G8, G19, G61, G62: giữ hai suất cho ba dock, cập qua mốc, trả suất đang vào lúc hết giờ', () => {
+  const ctx = tao();
+  const t = mo(ctx, [{ key: 'CGO-101', qty: 2 }]);
+  const moc = C1.so.TradeSession.c1.LateOrderAcceptanceCutoff;
+  t.time = moc - 2 * DT;
+  t.queue = [1, 2, 3].map((id) => ({ id, type: 'TA02', wait: 0 }));
+  chay(ctx);
+  assert.deepEqual(t.reserved, { 'CGO-101': 2 });
+  assert.equal(t.orders.length, 0);
+  assert.deepEqual(t.docks.map((d) => d.ship?.key), ['CGO-101', 'CGO-101', undefined]);
+  t.docks[1].ship.timer = t.duration;
+  cho(ctx, () => t.orders.length === 1);
+  assert.ok(t.time > moc);
+  assert.equal(t.orders[0].patience, t.orders[0].patienceMax);
+  assert.equal(t.stats.taken, 1);
+  t.time = t.duration - DT;
+  chay(ctx);
+  assert.deepEqual(t.reserved, {});
+  assert.equal(t.stats.rp, C1.so.Reputation.c1.OrderFailureRP);
+  const sau = tao();
+  const muon = mo(sau, [{ key: 'CGO-101', qty: 1 }]);
+  muon.time = moc;
+  chay(sau);
+  assert.equal(muon.state, 'report');
+  assert.equal(muon.stats.taken, 0);
+});
+
+test('G44b: sau ba lần giới thiệu, dịch vụ theo món và Thuốc tê không mời', () => {
+  const giao = (key, dichVu, day) => {
+    const ctx = tao({ day, flags: { disposed: true, cooled: true, dichVu } });
+    ctx.game.storage.items[key] = 1;
+    const t = mo(ctx, [{ key, qty: 1 }]);
+    cho(ctx, () => t.orders.length === 1);
+    const ship = t.docks[t.orders[0].dock].ship;
+    ship.service = null;
+    t.hand = key;
+    toi(ctx, t.layout.docks[ship.dock]);
+    bam(ctx);
+    assert.equal(t.stats.done, 1);
+    return ship.service?.kind;
+  };
+  const gap = {};
+  let day = 1;
+  while (day < 100 && !giao('CGO-101', {}, day)) day++;
+  for (const kind of LOAI) assert.equal(giao('CGO-163:1', gap, day), kind);
+  for (const [key, kind] of Object.entries({
+    'CGO-101': 'hull', 'CGO-115': 'hull', 'CGO-116': 'recharge', 'CGO-161:0': 'diag',
+    'CGO-162:2': 'hull', 'CGO-163:3': undefined, 'CGO-164:1': 'recharge',
+  })) assert.equal(giao(key, gap, day), kind, key);
 });

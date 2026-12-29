@@ -11,7 +11,7 @@ export function moHinh(ctx) {
   const g = ctx.game;
   const the = (ma, ten, viec, nutChu, kiem) => ({ ma, ten, viec, nut: nutChu, lyDo: kiem.ok ? null : kiem.lyDo });
   const ds = [
-    the('ban', 'Giờ giao thương', [!g.milestones['C1.8'] ? 'Phiên hướng dẫn: giao một Hàng phế liệu cho Tikko' : g.rooms.KH06 && g.rooms.KH07 ? 'Chọn hàng, mở cảng, bán cho tàu ghé lấy Tally' : 'Cảng chạy tạm một dock, bán Hàng phế liệu lấy Tally'], 'Chuẩn bị bán', game.kiemMoPhien(ctx)),
+    the('ban', 'Giờ giao thương', [!g.milestones['C1.8'] ? 'Phiên hướng dẫn: giao một Bộ vá vỏ cho Tikko' : g.rooms.KH06 && g.rooms.KH07 ? 'Chọn hàng, mở cảng, bán cho tàu ghé lấy Tally' : 'Cảng chạy tạm một dock, bán Bộ vá vỏ lấy Tally'], 'Chuẩn bị bán', game.kiemMoPhien(ctx)),
     the('dem', 'Đi đêm', ['Ra bãi vỡ ban đêm'], 'Đi đêm', game.kiemXuatPhat(ctx)),
     the('ngu', 'Bỏ qua và đi ngủ', [`Bỏ tối nay, sang Ngày ${g.day + 1}`], 'Đi ngủ', game.kiemNgu(ctx)),
   ];
@@ -53,12 +53,12 @@ const T = (ma, ten, viec, n, lyDo = null, chinh = false) => ({ ma, ten, viec, nu
 const DEM = ['Ra bãi vỡ ban đêm'];
 export const mau = {
   'Tối hướng dẫn': { phu: 'Ngày 4, Tối. Tally 0', the: [
-    T('ban', 'Giờ giao thương', ['Phiên hướng dẫn: giao một Hàng phế liệu cho Tikko'], 'Chuẩn bị bán', null, true),
+    T('ban', 'Giờ giao thương', ['Phiên hướng dẫn: giao một Bộ vá vỏ cho Tikko'], 'Chuẩn bị bán', null, true),
     T('dem', 'Đi đêm', DEM, 'Đi đêm', 'Đi đêm mở sau đơn hướng dẫn'), T('ngu', 'Bỏ qua và đi ngủ', ['Bỏ tối nay, sang Ngày 5'], 'Đi ngủ')] },
   'Đủ ba lựa chọn': { phu: 'Ngày 6, Tối. Tally 420', the: [
     T('ban', 'Giờ giao thương', ['Chọn hàng, mở cảng, bán cho tàu ghé lấy Tally'], 'Chuẩn bị bán', null, true),
     T('dem', 'Đi đêm', DEM, 'Đi đêm'), T('ngu', 'Bỏ qua và đi ngủ', ['Bỏ tối nay, sang Ngày 7'], 'Đi ngủ')] },
   'Cảng chưa sửa': { phu: 'Ngày 2, Tối. Tally 0', the: [
-    T('ban', 'Giờ giao thương', ['Phiên hướng dẫn: giao một Hàng phế liệu cho Tikko'], 'Chuẩn bị bán', 'Cần sửa Khoang neo'),
+    T('ban', 'Giờ giao thương', ['Phiên hướng dẫn: giao một Bộ vá vỏ cho Tikko'], 'Chuẩn bị bán', 'Cần sửa Khoang neo'),
     T('dem', 'Đi đêm', DEM, 'Đi đêm', 'Đi đêm mở sau đơn hướng dẫn'), T('ngu', 'Bỏ qua và đi ngủ', ['Bỏ tối nay, sang Ngày 3'], 'Đi ngủ', null, true)] },
 };

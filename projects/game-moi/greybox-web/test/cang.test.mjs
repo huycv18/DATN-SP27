@@ -47,7 +47,7 @@ const chay = (ctx, n = 1, input = {}) => { for (let i = 0; i < n; i++) { ctx.inp
 const cho = (ctx, dk) => { let i = 0; while (!dk() && i++ < 20000) chay(ctx); assert.ok(dk(), 'chờ quá lâu'); };
 const dungO = (ctx, p) => { Object.assign(ctx.trade.player, { x: p.x, z: p.z }); chay(ctx); };
 const DV = { recharge: () => ({ kind: 'recharge', muc: 0, tam: 0.75 }), hull: () => ({ kind: 'hull', diem: [-1.5, 0.5].map((lech) => ({ lech, xong: false })) }), diag: () => ({ kind: 'diag', loi: 3, sai: 0 }) };
-const THUONG = [{ key: 'CGO-101', qty: 6 }, { key: 'CGO-103', qty: 4 }];
+const THUONG = [{ key: 'CGO-101', qty: 6 }, { key: 'CGO-115', qty: 4 }];
 
 // Canvas giả: ghi lại chữ đã vẽ, mọi lệnh khác bỏ qua.
 function chuTrenCanh(ctx, the = []) {
@@ -133,14 +133,14 @@ test('thực đơn ở cảng: cùng một hình CGO của món ở mọi máy, 
   mo(ctx, THUONG);
   const hinh = () => cang.moHinh(ctx).menu.map((m) => [m.ma, m.ngan]);
   const may = hinh();
-  assert.deepEqual(may, [['CGO-101', 'Phế liệu'], ['CGO-103', 'Quặng']]);
+  assert.deepEqual(may, [['CGO-101', 'Bộ vá vỏ'], ['CGO-115', 'Cáp kéo tàu']]);
   try {
     datManCham(true);
     assert.deepEqual(hinh(), may);
   } finally { datManCham(false); }
-  ctx.trade.menu = { 'CGO-151:2': 1, 'CGO-151:0': 1 };
-  ctx.trade.sold = { 'CGO-151:2': 1 };
-  assert.deepEqual(cang.moHinh(ctx).menu.map((m) => [m.ma, m.sao, m.chet, m.con]).sort(), [['CGO-151', 0, true, '1/1'], ['CGO-151', 2, false, 'Hết suất']]);
+  ctx.trade.menu = { 'CGO-161:2': 1, 'CGO-161:0': 1 };
+  ctx.trade.sold = { 'CGO-161:2': 1 };
+  assert.deepEqual(cang.moHinh(ctx).menu.map((m) => [m.ma, m.sao, m.chet, m.con]).sort(), [['CGO-161', 0, true, '1/1'], ['CGO-161', 2, false, 'Hết suất']]);
 });
 
 test('điện thoại 962 x 325: mọi chữ trong cảnh đủ 14 px thật, thẻ không đè nhau, nhãn sàn chỉ hiện khi đứng gần (138)', () => {
@@ -177,11 +177,11 @@ test('điện thoại 962 x 325: mọi chữ trong cảnh đủ 14 px thật, th
     dock.the.forEach((a, i) => dock.the.slice(i + 1).forEach((b) => assert.ok(!(Math.min(a.x + a.w, b.x + b.w) > Math.max(a.x, b.x) && Math.min(a.y + a.h, b.y + b.h) > Math.max(a.y, b.y)), JSON.stringify([a, b]))));
     for (const r of dock.the) assert.ok(r.y >= 0 && r.y + r.h <= 1080, JSON.stringify(r));
     // GD-180: ô sao của hàng đang cầm không đè đầu chữ ở quầy.
-    const don = t.orders; // bỏ thẻ đơn để chữ "Phế liệu" còn lại là nhãn quầy
+    const don = t.orders; // bỏ thẻ đơn để chữ "Bộ vá vỏ" còn lại là nhãn quầy
     Object.assign(t, { orders: [], counter: [null, 'CGO-101', null], prompt: null });
     Object.assign(t.player, { x: -2.6, z: -0.5, faceX: 1, faceZ: 0 }); // không có người 3D thì hàng nằm trên đầu, đứng thấp cho ô sao ngang hàng chữ
-    const xNhan = (hang) => { t.hand = hang; return ve().ra.find((r) => r.s === 'Phế liệu').x; };
-    assert.ok(xNhan('CGO-151:1') > xNhan('CGO-101'), 'nhãn chưa né ô sao');
+    const xNhan = (hang) => { t.hand = hang; return ve().ra.find((r) => r.s === 'Bộ vá vỏ').x; };
+    assert.ok(xNhan('CGO-161:1') > xNhan('CGO-101'), 'nhãn chưa né ô sao');
     Object.assign(t, { orders: don, hand: null, counter: [null, null, null] });
     const chu = (v) => v.ra.map((r) => r.s);
     // GD-166: cảng một dock thì thẻ đơn dock 2 né xuống dưới bóng đã dời sang phải (thẻ cao nhất là thẻ đơn).
@@ -311,11 +311,11 @@ test('mô hình cảnh: cầm đúng món thì mời giao, cầm sai thì nói t
   t.hand = don.key;
   dungO(ctx, t.layout.docks[don.dock]);
   assert.deepEqual(moHinhVat(ctx).nhac, { phim: 'E', chu: 'Giao hàng' });
-  t.hand = don.key === 'CGO-101' ? 'CGO-103' : 'CGO-101';
+  t.hand = don.key === 'CGO-101' ? 'CGO-115' : 'CGO-101';
   chay(ctx);
   const m = moHinhVat(ctx);
   assert.equal(m.nhac.phim, null);
-  assert.match(m.nhac.chu, /^Sai loại, tàu cần Hàng/);
+  assert.match(m.nhac.chu, new RegExp(`^Sai loại, tàu cần ${C1.TradeProduct.find((p) => p.TradeProductID === don.key).NameKey}`));
 });
 
 test('mô hình cảnh: hàng đợi máy bỏ đơn đã có hàng, thanh kiên nhẫn ba nấc', () => {
@@ -376,7 +376,7 @@ test('HUD cảng: chỉ có trong phiên, đếm lùi, Menu trừ suất đã nh
   t.time = t.duration - 8;
   m = cang.moHinh(ctx, 4, nho);
   assert.deepEqual([m.gio, m.gap, m.ngung], ['Còn 0:08', true, 'Ngừng nhận tàu']);
-  t.menu = { 'CGO-101': 1, 'CGO-102': 1, 'CGO-103': 1, 'CGO-104': 1, 'CGO-151:2': 1, 'CGO-151:3': 1 };
+  t.menu = { 'CGO-101': 1, 'CGO-116': 1, 'CGO-115': 1, 'CGO-162': 1, 'CGO-161:2': 1, 'CGO-161:3': 1 };
   t.sold = { 'CGO-101': 1 };
   t.reserved = {};
   m = cang.moHinh(ctx, 5, nho);
@@ -440,7 +440,7 @@ test('Chuẩn bị bán: chọn món, trừ nguyên liệu, thiếu thì khóa k
 test('Báo cáo: chưa có phiên thì không hiện, suất mất đổi ra nguyên liệu, uy tín có dấu', () => {
   const ctx = tao();
   assert.equal(baoCao.moHinh(ctx), null);
-  ctx.game.lastTrade = { done: 2, taken: 3, queueLeft: 1, goods: 70, tips: 5, services: 20, tally: 95, rpTruoc: 10, rpSau: 8, leftover: { 'CGO-103': 1 }, lost: { 'CGO-101': 2, 'CGO-151:2': 1 }, cause: null };
+  ctx.game.lastTrade = { done: 2, taken: 3, queueLeft: 1, goods: 70, tips: 5, services: 20, tally: 95, rpTruoc: 10, rpSau: 8, leftover: { 'CGO-115': 1 }, lost: { 'CGO-101': 2, 'CGO-161:2': 1 }, cause: null };
   const m = baoCao.moHinh(ctx);
   assert.deepEqual([m.don, m.roi, m.tong, m.uyTin], ['2/3', '2', '95 Tally', '-2 (đang có 8)']);
   assert.equal(m.giu.length, 1);
@@ -569,4 +569,15 @@ test('GD-166: cảng chạy tạm, màn chuẩn bị điền sẵn phần dư, c
   ctx.game.where = 'station';
   const bc = baoCao.moHinh(ctx);
   assert.deepEqual([bc.tam, bc.oxy.lyDo], [true, null]);
+});
+
+test('G11b: màn chuẩn bị báo thiếu đúng mẫu và giảm số suất khi tranh quặng', () => {
+  const ctx = tao();
+  ctx.game.storage.items['RES-103'] = 2;
+  const m = chuanBi.moHinh(ctx, { menu: { 'CGO-115': 1, 'CGO-161:2': 3 } });
+  assert.equal(m.menu.find((d) => d.key === 'CGO-161:2').max, 1);
+  assert.deepEqual(m.thieu, [
+    { ten: 'Driftmoth ★★☆', so: 'thiếu 1' },
+    { ten: 'Quặng sắt thiên thạch', so: 'thiếu 2' },
+  ]);
 });

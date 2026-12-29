@@ -691,7 +691,7 @@ test('menu phiên thường: nút cộng trừ, thiếu nguyên liệu thì khô
   lam.moPhong('KH07');
   lam.toi.ban();
   assert.ok(xem().mo.lyDo, 'menu trống thì chưa mở được');
-  const mon = xem().mo.ho.find((h) => h.ten === 'Hàng phế liệu').hang[0].key;
+  const mon = xem().mo.ho.find((h) => h.ten === 'Bộ vá vỏ').hang[0].key;
   lam.themMon(mon);
   lam.datSuat(mon, xem().mo.menu[0].max);
   assert.deepEqual(xem().mo.nap.map((n) => n.so), ['x8']);
@@ -704,7 +704,7 @@ test('menu phiên thường: nút cộng trừ, thiếu nguyên liệu thì khô
   g.rp = 1;
   ketPhien(ctx, { tally: 0, rp: -12, sold: {}, leftover: { 'CGO-101': 2 }, report: { lost: {}, disposed: true, cooled: true, delivered: false } });
   assert.deepEqual([g.rp, g.storage.items['CGO-101'], g.flags.disposed, g.flags.cooled], [0, 2, true, true]);
-  assert.equal(game.tenVat(ctx, 'CGO-151:2'), 'Hàng Driftmoth (2 sao)');
+  assert.equal(game.tenVat(ctx, 'CGO-161:2'), 'Lõi lọc khí (2 sao)');
 });
 
 test('đóng trang giữa phiên là bỏ phiên, bản lưu đợt A vẫn đọc được', async () => {
@@ -739,13 +739,14 @@ test('cảng thật: giao đơn hướng dẫn cho Tikko, rồi một phiên th�
 
   assert.equal(game.ngu(ctx).ok, true);
   g.phase = 'evening';
-  Object.assign(g.storage.items, { 'RES-101': 70, 'RES-102': 60 }); // đủ hàng để phiên không đóng sớm vì hết món
-  const menu = [{ key: 'CGO-101', qty: 16 }, { key: 'CGO-102', qty: 14 }];
+  Object.assign(g.storage.items, { 'RES-101': 70, 'RES-102': 60, 'RES-103': 14 }); // đủ hàng để phiên không đóng sớm vì hết món
+  const menu = [{ key: 'CGO-101', qty: 16 }, { key: 'CGO-115', qty: 14 }];
   const mo = game.moPhien(ctx, menu);
   assert.equal(mo.ok, true, mo.lyDo);
   const can = Object.fromEntries(menu.flatMap((m) => game.congThuc(ctx, ctx.c1.TradeProduct.find((p) => p.TradeProductID === m.key).RecipeID)
     .inputs.map((i) => [i.itemId, i.qty * m.qty])));
   assert.deepEqual([g.storage.items['RES-101'] ?? 0, g.storage.items['RES-102'] ?? 0], [70 - can['RES-101'], 60 - can['RES-102']]);
+  assert.equal(g.storage.items['RES-103'] ?? 0, 14 - can['RES-103']);
   const { giay } = banHang(w);
   assert.equal(g.where, 'station', 'phiên phải tự đóng');
   assert.ok(giay > 200 && giay <= 301, `phiên dài ${giay} giây`);
@@ -1143,4 +1144,25 @@ test('Sổ tay: hình vẽ của Tikko có từ đơn đầu, Linh đọc thì t
   assert.equal(GHI_CHU_TIKKO, bang.find(([ma]) => ma === 'notebook.ve_tikko')?.[1]);
   assert.equal(coDong(['C1.1', 'C1.2', 'C1.4', 'C1.6', 'C1.8']), null, 'bản lưu cũ: Linh về trước đơn đầu');
   assert.ok(lam);
+});
+
+test('G14b: đổi hàng cũ một lần, giữ Bộ vá vỏ và trả mẫu đúng sao', () => {
+  const g = game.trangThaiMoi();
+  g.storage.items = {
+    'CGO-101': 1, 'CGO-102': 2, 'CGO-103': 1, 'CGO-104': 1, 'CGO-109': 1, 'CGO-113': 1,
+    'CGO-151:0': 2, 'CGO-152:1': 1, 'CGO-153:2': 1, 'CGO-154:3': 1, 'RES-102': 1,
+  };
+  g.storage.specimens.push(mau('gd183-1'));
+  g.lastTrade = { sold: { 'CGO-102': 1 }, leftover: { 'CGO-151:0': 2 }, lost: { 'CGO-101': 1, 'CGO-153:2': 1 } };
+  const moi = game.docBanLuu(JSON.stringify(g));
+  assert.deepEqual(moi.storage.items, { 'CGO-101': 1, 'RES-102': 9, 'RES-103': 2, 'RES-105': 2, 'RES-106': 1, 'COM-105': 1 });
+  const { specimens } = moi.storage;
+  assert.equal(new Set(specimens.map((m) => m.uid)).size, 6);
+  assert.deepEqual(specimens[0], g.storage.specimens[0]);
+  assert.deepEqual(specimens.slice(1).map(({ speciesId, live, star, kg }) => [speciesId, live, star, kg]), [
+    ['DL-G01', false, 0, 1.3], ['DL-G01', false, 0, 1.3], ['DL-G02', true, 1, 1.8],
+    ['DL-G04', true, 2, 1], ['DL-G05', true, 3, 7.5],
+  ]);
+  assert.deepEqual(moi.lastTrade, { sold: {}, leftover: {}, lost: { 'CGO-101': 1 } });
+  assert.deepEqual(game.docBanLuu(JSON.stringify(moi)), moi);
 });

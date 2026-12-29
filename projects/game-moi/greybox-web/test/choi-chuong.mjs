@@ -116,8 +116,10 @@ async function choi(seed, diem, { tu = null, den = null, duLieu = DU_LIEU, gan =
   const denToi = () => {
     for (let n = 0; n < 6 && g.phase !== 'evening'; n++) {
       if (g.phase === 'sleep') game.ngu(ctx);
-      else if (g.phase === 'morning') chuyen(vet);
-      else chuyen(vet);
+      else chuyen(() => {
+        if (g.milestones['C1.7']) lay('RCP-615');
+        vet();
+      });
     }
     assert.equal(g.phase, 'evening');
   };

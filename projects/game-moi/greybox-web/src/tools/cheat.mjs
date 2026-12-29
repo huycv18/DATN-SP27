@@ -246,7 +246,7 @@ function theLucBay(ctx, bat) {
   ];
 }
 
-// Kho bù đủ nguyên liệu rồi chọn món. Phiên hướng dẫn chỉ bán đúng một Hàng phế liệu.
+// Kho bù đủ nguyên liệu rồi chọn món. Phiên hướng dẫn chỉ bán đúng một Bộ vá vỏ.
 function moPhienNgay(ctx, moPhien) {
   const g = ctx.game;
   for (const loai of ['RawMaterial', 'RefinedMaterial']) for (const x of nhom(ctx, loai)) g.storage.items[x] = Math.max(DAY, g.storage.items[x] ?? 0);

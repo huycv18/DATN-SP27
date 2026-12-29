@@ -32,7 +32,7 @@ export function moHinh(ctx, ui = {}) {
   const day = coLoai.size >= loaiToiDa;
 
   const ho = [];
-  for (const s of products(ctx)) {
+  for (const s of products(ctx, ds)) {
     let h = ho.find((o) => o.id === s.productId);
     if (!h) ho.push(h = { id: s.productId, ten: productName(ctx, s.productId), hang: [] });
     h.hang.push({
@@ -40,7 +40,7 @@ export function moHinh(ctx, ui = {}) {
       chon: (ui.menu?.[s.key] ?? 0) > 0, khoa: tam ? s.key !== SO_TAM.tutorialProduct : day && !coLoai.has(s.productId) && !(ui.menu?.[s.key] > 0),
     });
   }
-  const lamDuoc = new Map(products(ctx).map((s) => [s.key, s.max]));
+  const lamDuoc = new Map(products(ctx, ds).map((s) => [s.key, s.max]));
 
   const nap = [];
   let suatMoi = 0;
@@ -68,9 +68,13 @@ export function moHinh(ctx, ui = {}) {
     const con = kh.storage.items[phe.itemId] ?? 0;
     if (con < phe.can && con < (ctx.game.storage.items[phe.itemId] ?? 0)) lan = `Còn thiếu ${phe.can - con} ${game.tenVat(ctx, phe.itemId)} để ${phe.ten}`;
   }
-  const thieu = (kh.missing ?? []).map((m) => ({ ten: game.tenVat(ctx, m.itemId), so: `thiếu ${m.qty}` }));
+  const thieu = (kh.missing ?? []).map((m) => {
+    const { productId, star } = parseKey(m.itemId);
+    const ten = game.LOAI[productId] ? `${game.LOAI[productId]} ${phamCap(star)}` : game.tenVat(ctx, m.itemId);
+    return { ten, so: `thiếu ${m.qty}` };
+  });
   return {
-    huongDan: huongDan ? 'Tikko gọi 1 Hàng phế liệu. Kho thiếu phế liệu thì Tikko mang theo' : null,
+    huongDan: huongDan ? 'Tikko gọi 1 Bộ vá vỏ. Kho thiếu phế liệu thì Tikko mang theo' : null,
     rong: !huongDan && !ho.length ? 'Không đủ nguyên liệu cho món nào' : null,
     ho: huongDan ? [] : ho,
     menuTen: tam ? `Menu tối đa ${toiDa} suất` : `Menu ${soLoai(ds)}/${loaiToiDa} loại`,
@@ -149,14 +153,14 @@ export function dung(mo, lam = {}) {
 const GOC = {
   huongDan: null, rong: null, day: null, tam: null, lan: null, coSan: null, thieu: [], loi: null, hoi: null, phienDai: 'Phiên dài 300 giây',
   ho: [
-    { id: 'a', ten: 'Hàng phế liệu', hang: [{ key: 'a', ten: 'Thường', gia: '35 Tally, tối đa 25', chon: true, khoa: false }] },
-    { id: 'b', ten: 'Hàng Driftmoth', hang: [
+    { id: 'a', ten: 'Bộ vá vỏ', hang: [{ key: 'a', ten: 'Thường', gia: '35 Tally, tối đa 25', chon: true, khoa: false }] },
+    { id: 'b', ten: 'Lõi lọc khí', hang: [
       { key: 'b:0', ten: '✕ Chết', gia: '20 Tally, tối đa 3', chon: false, khoa: false },
       { key: 'b:2', ten: '★★☆', gia: '40 Tally, tối đa 2', chon: true, khoa: false }] },
     { id: 'c', ten: 'Hàng nước tinh khiết', hang: [{ key: 'c', ten: 'Thường', gia: '50 Tally, tối đa 12', chon: false, khoa: false }] },
   ],
   menuTen: 'Menu 2/4 loại',
-  menu: [{ key: 'a', ten: 'Hàng phế liệu', cap: 'Thường', n: 8, max: 25 }, { key: 'b:2', ten: 'Hàng Driftmoth', cap: '★★☆', n: 2, max: 2 }],
+  menu: [{ key: 'a', ten: 'Bộ vá vỏ', cap: 'Thường', n: 8, max: 25 }, { key: 'b:2', ten: 'Lõi lọc khí', cap: '★★☆', n: 2, max: 2 }],
   suatMoi: 'Nạp 10 suất mới', nap: [{ ten: 'Mảnh vỏ Cradle', so: 'x32' }, { ten: 'Driftmoth ★★☆', so: 'x2' }],
   doanhThu: 'Doanh thu tối đa 360 Tally, chưa tính tip', lyDo: null,
 };
@@ -173,10 +177,10 @@ export const mau = {
   'Kho không làm được gì': { ...GOC, rong: 'Không đủ nguyên liệu cho món nào', ho: [], menuTen: 'Menu 0/4 loại', menu: [], suatMoi: null, nap: [], doanhThu: null, lyDo: 'Chưa chọn món nào' },
   'Cảng chạy tạm': {
     ...GOC, tam: 'Sửa xong cảng mới bán được', menuTen: 'Menu tối đa 3 suất', phienDai: 'Phiên dài 180 giây', lan: 'Còn thiếu 4 Mảnh vỏ Cradle để sửa Xưởng',
-    menu: [{ key: 'a', ten: 'Hàng phế liệu', cap: 'Thường', n: 3, max: 3 }], suatMoi: 'Nạp 3 suất mới', nap: [{ ten: 'Mảnh vỏ Cradle', so: 'x12' }], doanhThu: 'Doanh thu tối đa 105 Tally, chưa tính tip',
+    menu: [{ key: 'a', ten: 'Bộ vá vỏ', cap: 'Thường', n: 3, max: 3 }], suatMoi: 'Nạp 3 suất mới', nap: [{ ten: 'Mảnh vỏ Cradle', so: 'x12' }], doanhThu: 'Doanh thu tối đa 105 Tally, chưa tính tip',
   },
   'Phiên hướng dẫn': {
-    ...GOC, huongDan: 'Tikko gọi 1 Hàng phế liệu. Kho thiếu phế liệu thì Tikko mang theo', ho: [], menuTen: 'Menu 1/4 loại',
-    menu: [{ key: 'a', ten: 'Hàng phế liệu', cap: 'Thường', n: 1, max: 1, coDinh: true }], suatMoi: 'Nạp 1 suất mới', nap: [{ ten: 'Mảnh vỏ Cradle', so: 'x4' }], doanhThu: 'Doanh thu tối đa 35 Tally, chưa tính tip',
+    ...GOC, huongDan: 'Tikko gọi 1 Bộ vá vỏ. Kho thiếu phế liệu thì Tikko mang theo', ho: [], menuTen: 'Menu 1/4 loại',
+    menu: [{ key: 'a', ten: 'Bộ vá vỏ', cap: 'Thường', n: 1, max: 1, coDinh: true }], suatMoi: 'Nạp 1 suất mới', nap: [{ ten: 'Mảnh vỏ Cradle', so: 'x4' }], doanhThu: 'Doanh thu tối đa 35 Tally, chưa tính tip',
   },
 };
