@@ -1,7 +1,7 @@
 // Chỉ dẫn người mới (demo-d4.md): chữ đúng nguồn, bước đúng lúc, học rồi thì thôi.
 import { test, assert, docJson } from './khung.mjs';
 import { readFileSync } from 'node:fs';
-import { CHU, CHU_CHAM, PHIM } from '../src/data/chi-dan.mjs';
+import { CHU, CHU_CHAM, CHU_MAY, PHIM } from '../src/data/chi-dan.mjs';
 import { BUOC, createChiDan, vongSang } from '../src/tools/chi-dan.mjs';
 import { tachChu, veDich } from '../src/ui/chi-dan.mjs';
 import { createCamera, datRong, RONG_CHUAN } from '../src/core/camera.mjs';
@@ -20,6 +20,9 @@ test('chữ: mã tut.* khớp strings.tsv, không câu nào quá 40 ký tự, ph
   for (const b of BUOC) assert.equal(!CHU[b.id], DAU_HIEU.includes(b.id), `${b.id}: câu hay dấu hiệu`);
   // GD-181: câu ngày 1 tối đa 6 từ, ô phím tính một từ.
   for (const n of ['01', '06', '08', '09', '23', '60', '62', '63']) for (const c of [CHU[`tut.t${n}`], CHU_CHAM[`tut.t${n}`] ?? '']) assert.ok(c.split(/\s+/).length <= 6, c);
+  assert.deepEqual(tachChu('tut.t11'), [{ phim: 'Tab' }, ' mở Cargo, tính bằng kg']);
+  assert.deepEqual(tachChu('tut.t11', {}, true), [], 'điện thoại không có câu này');
+  for (const [ma, chu] of Object.entries(CHU_MAY)) if (ma.startsWith('tut.')) assert.equal(chu, nguon[ma], ma);
   assert.deepEqual(tachChu('tut.t08'), ['Giữ ', { phim: 'Chuột trái' }, ' tới khi vỡ']);
 });
 
@@ -98,6 +101,31 @@ test('T68: quá 80 m ngoài Cinder mới hiện, đọc đủ 8 giây dù quay l
   trong.map.scene = 'cinder';
   trong.player.x = 200;
   assert.notEqual(createChiDan(trong).goi(null, 0)?.ma, 'tut.t68');
+});
+
+test('bản 148: trên máy tính T11, demo.run, demo.drill có câu, làm được thì tắt; điện thoại chỉ có dấu hiệu', () => {
+  const ctx = gia();
+  Object.assign(ctx.game, { where: 'station', day: 1, rooms: { KH04: true }, flags: { daHoc: { 'tut.t32': 1 } } });
+  ctx.input = {};
+  const cd = createChiDan(ctx);
+  assert.equal(cd.goi('tram', 0).ma, null);
+  assert.equal(cd.goi('tram', 0.1, true).ma, 'demo.run');
+  ctx.input.runHeld = true;
+  assert.notEqual(cd.goi('tram', 0.2, true)?.ma, 'demo.run');
+
+  const bay = gia();
+  bay.game.flags.daHoc = { 'tut.t04': 1, 'tut.t06': 1, 'tut.t02': 1 };
+  bay.map.nodes = [{ id: 'q', kind: 'Node', contentId: 'SLV-102', x: 3, z: 0 }];
+  const c2 = createChiDan(bay);
+  assert.equal(c2.goi(null, 0, true).ma, 'demo.drill');
+  bay.gear.active = 1;
+  assert.equal(c2.goi(null, 3, true).ma, 'tut.t08');
+  bay.map.nodes = [{ id: 'p', kind: 'Loose', x: 40, z: 0 }];
+  for (let i = 0; i < 3; i++) bay.events.emit('node:done', { nodeId: 'p' });
+  c2.goi(null, 6, true);
+  assert.equal(c2.goi(null, 9, true).ma, 'tut.t11');
+  assert.notEqual(c2.goi('cargo', 9.1, true)?.ma, 'tut.t11');
+  assert.notEqual(c2.goi(null, 12, true)?.ma, 'tut.t11');
 });
 
 // ctx giả vừa đủ cho phần chỉ dẫn đọc.

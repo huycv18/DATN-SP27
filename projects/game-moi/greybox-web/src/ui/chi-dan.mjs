@@ -1,13 +1,13 @@
 // Thanh chỉ dẫn ở đáy màn và vòng sáng ở đích (demo-d4.md mục 2). Mô hình: src/tools/chi-dan.mjs.
 import { el } from './bo.mjs';
-import { CHU, CHU_CHAM, PHIM, PHIM_CHAM, PHIM_TAY } from '../data/chi-dan.mjs';
+import { CHU, CHU_CHAM, CHU_MAY, PHIM, PHIM_CHAM, PHIM_TAY } from '../data/chi-dan.mjs';
 import { MAU } from './mau.mjs';
 import { SCREEN_W, SCREEN_H } from '../core/camera.mjs';
 import { thayTrenMan } from '../render/nhan.mjs';
 
 /** Tách '{move} để bay' thành [{ phim }, 'chữ']. cham: lấy câu viết riêng cho màn chạm nếu có. */
 export function tachChu(ma, rieng = {}, cham = false) {
-  return ((cham && CHU_CHAM[ma]) || CHU[ma] || '').split(/(\{\w+\})/).filter(Boolean).map((t) => {
+  return ((cham && CHU_CHAM[ma]) || CHU[ma] || (!cham && CHU_MAY[ma]) || '').split(/(\{\w+\})/).filter(Boolean).map((t) => {
     const k = /^\{(\w+)\}$/.exec(t)?.[1];
     return k ? { phim: rieng[k] ?? PHIM[k] ?? k } : t;
   });
@@ -20,6 +20,9 @@ export function phimTheo(rieng, kieu, manCham) {
   if (dung === 'cham') return { ...rieng, ...PHIM_CHAM };
   return rieng;
 }
+
+/** Không phải màn chạm: bàn phím hoặc tay cầm, kể cả máy chạm cắm bàn phím. */
+export const laMayTinh = (kieu, trang = globalThis.document) => (kieu ?? (trang?.documentElement?.classList.contains('cham') ? 'cham' : 'phim')) !== 'cham';
 
 export function taoThanh() {
   const e = el('div', 'ui-chi-dan');
@@ -37,7 +40,7 @@ export function taoThanh() {
     e.classList.toggle('chi-dong-ho', mo.ma === 'tut.t67');
     const trang = e.ownerDocument;
     const manCham = !!trang?.documentElement?.classList.contains('cham');
-    const dungCham = (kieu ?? (manCham ? 'cham' : 'phim')) === 'cham';
+    const dungCham = !laMayTinh(kieu, trang);
     const phimO = phimTheo(mo.phim, kieu, manCham);
     const s = JSON.stringify([mo.ma, phimO, dungCham]);
     if (s === cu) return;

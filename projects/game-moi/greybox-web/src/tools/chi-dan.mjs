@@ -1,7 +1,7 @@
 // Chỉ dẫn người mới (demo-d4.md mục 2 đến 4): mỗi lúc một câu, không khóa điều khiển, làm được rồi thì thôi.
 // Chỉ đọc ctx. Bước đã học nằm ở ctx.game.flags.daHoc nên theo bản lưu.
 import * as game from '../game/index.mjs';
-import { CHU } from '../data/chi-dan.mjs';
+import { CHU, CHU_MAY } from '../data/chi-dan.mjs';
 import { daNeo, datCaiDat } from '../data/cai-dat.mjs';
 import { penetration } from '../player/collision.mjs';
 import { trongVien } from '../map/vien.mjs';
@@ -104,7 +104,7 @@ const CUA_TRAN = new Set(['tut.t63', 'tut.t14', 'tut.t39', 'tut.t19']); // hết
 // Bài của ngày đầu: ai đã giao đơn đầu (C1.8) thì đã làm qua, không nhắc lại.
 const NHAP_MON = new Set(['01', '02', '03', '04', '06', '07', '08', '09', '11', '12', '21', '23', '31', '38'].map((n) => `tut.t${n}`).concat('demo.run'));
 
-/** Bộ nhớ của một lần mở trang. goi(manDangMo, giay) trả { ma, phim, canh, dich, nhay } hoặc null. giay là giờ thật, chạy cả khi đứng. */
+/** Bộ nhớ của một lần mở trang. goi(manDangMo, giay, mayTinh) trả { ma, phim, canh, dich, nhay } hoặc null. giay là giờ thật, chạy cả khi đứng. */
 export function createChiDan(ctx) {
   let dem = {};
   let chuyen = new Set(); // bước moiChuyen đã đọc trong chuyến này
@@ -134,7 +134,7 @@ export function createChiDan(ctx) {
 
   const daKeu = new Set();
   return {
-    goi(manMo, giay) {
+    goi(manMo, giay, mayTinh = false) {
       const g = ctx.game;
       const dt = cu < 0 ? 0 : Math.max(0, Math.min(0.5, giay - cu));
       cu = giay;
@@ -165,7 +165,7 @@ export function createChiDan(ctx) {
         if (b.xong?.(s) && (!b.sau || hoc[b.sau])) { hoc[b.id] = 1; continue; }
         if (!((!tran || CUA_TRAN.has(b.id)) && (!b.sau || hoc[b.sau]) && b.khi(s))) continue;
         const ma = b.chu?.(s) ?? b.id;
-        if (CHU[ma]) { chon ??= b; continue; }
+        if (CHU[ma] || (mayTinh && CHU_MAY[ma])) { chon ??= b; continue; }
         luc[b.id] = (luc[b.id] ?? 0) + dt;
         if (luc[b.id] >= (b.giay ?? b.bo ?? Infinity)) hoc[b.id] = 1;
         else hieu.push({ b, ma });
