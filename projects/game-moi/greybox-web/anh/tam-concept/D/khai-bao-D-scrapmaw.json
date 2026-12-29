@@ -120,8 +120,8 @@
   "BS-1_p2": {
    "type": "sprite",
    "file": "tam-concept/D/BS-1_p2.webp",
-   "pxPerU": 99,
-   "anchorUp": 206.9,
+   "pxPerU": 108,
+   "anchorUp": 376.9,
    "base": {
     "r": 1.4
    },
@@ -131,8 +131,8 @@
   "BS-1_p2_attack": {
    "type": "sprite",
    "file": "tam-concept/D/BS-1_p2_attack.webp",
-   "pxPerU": 99,
-   "anchorUp": 151.3,
+   "pxPerU": 108,
+   "anchorUp": 275.6,
    "base": {
     "r": 1.4
    },
@@ -143,8 +143,8 @@
   "BS-1_p2_open": {
    "type": "sprite",
    "file": "tam-concept/D/BS-1_p2_open.webp",
-   "pxPerU": 99,
-   "anchorUp": 251.7,
+   "pxPerU": 108,
+   "anchorUp": 458.6,
    "base": {
     "r": 1.4
    },
@@ -154,8 +154,8 @@
   "BS-1_p2_stagger": {
    "type": "sprite",
    "file": "tam-concept/D/BS-1_p2_stagger.webp",
-   "pxPerU": 99,
-   "anchorUp": 181.3,
+   "pxPerU": 108,
+   "anchorUp": 330.3,
    "base": {
     "r": 1.4
    },
@@ -165,8 +165,8 @@
   "BS-1_dead": {
    "type": "sprite",
    "file": "tam-concept/D/BS-1_dead.webp",
-   "pxPerU": 99,
-   "anchorUp": 175.3,
+   "pxPerU": 108,
+   "anchorUp": 319.4,
    "base": {
     "r": 1.4
    },
@@ -176,8 +176,8 @@
   "BS-1_p2_attack_trai": {
    "type": "sprite",
    "file": "tam-concept/D/BS-1_p2_attack_trai.webp",
-   "pxPerU": 99,
-   "anchorUp": 151.3,
+   "pxPerU": 108,
+   "anchorUp": 275.6,
    "base": {
     "r": 1.4
    },

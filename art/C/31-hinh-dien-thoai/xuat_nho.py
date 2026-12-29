@@ -27,6 +27,7 @@ GIU_CO = {
     "ENV-01_b.png": "nền trời: src/render/render.mjs vẽ 1 px của file là 1 px màn, thu là mất phần dư để trôi",
     "sinh-vat/*": "ảnh gom bộ phận, tọa độ trong bảng khớp là px. Muốn thu thì xuất lại bằng cat.py",
 }
+THAY = Path(__file__).resolve().parent / "thay"      # hình đã xuất riêng cho điện thoại, cùng đường dẫn với anh/. Có ở đây thì chép thay bản của máy tính (GD-167)
 KHONG_XUAT = ("Không khai trong bảng", "Splash", "Giao diện", "Icon")  # dùng chung với bản PC, hoặc game không dùng
 
 
@@ -43,6 +44,7 @@ def ke(phong=None):
         fs = [r.get(k) for k in ("file", "top", "side") if r.get(k)] + [c[k] for c in r.get("cells", []) for k in ("top", "side") if c.get(k)]
         c = 1 if any(map(co, fs)) else 2 if r["type"] == "room" or r.get("pxPerU", 216) >= 108 else 1
         for f in fs: assert chia.get(f, c) == c, (ten, f, "hai dòng muốn hai tỷ lệ"); chia[f] = c
+        if r.get("khop") and (THAY / r["khop"]).exists(): r["khop"] = json.loads((THAY / r["khop"]).read_text("utf8"))      # tấm khớp riêng thì bảng khớp cũng phải riêng
         if r["type"] != "room" and c == 2:
             r["pxPerU"] = r.get("pxPerU", 216) / 2
             if r.get("anchorUp"): r["anchorUp"] /= 2
@@ -58,7 +60,7 @@ def cat(v, c): return math.ceil(v / c - 1e-6)
 
 
 def mot(v):
-    f, c, ra = v; a, b = G / f, Path(ra) / "anh" / f; b.parent.mkdir(parents=True, exist_ok=True)
+    f, c, ra = v; a, b = THAY / f if (THAY / f).exists() else G / f, Path(ra) / "anh" / f; b.parent.mkdir(parents=True, exist_ok=True)
     if c == 1: shutil.copyfile(a, b); return f, a.stat().st_size, b.stat().st_size, 0
     im = Image.open(a); w, h = im.size; im = im.convert("RGBa" if "A" in im.getbands() or im.mode == "P" else "RGB").resize((cat(w, c), cat(h, c)), Image.LANCZOS)
     im = im.convert("RGBA") if im.mode == "RGBa" else im
@@ -71,5 +73,6 @@ if __name__ == "__main__":
     with ProcessPoolExecutor(4) as t: kq = list(t.map(mot, [(f, c, str(ra)) for f, c in chia.items()], chunksize=16))
     (ra / "anh/bang-anh.json").write_text(json.dumps(d, ensure_ascii=False), "utf8")
     for f, c in chia.items():
+        if (THAY / f).exists(): continue
         a, b = Image.open(G / f).size, Image.open(ra / "anh" / f).size; assert b == (cat(a[0], c), cat(a[1], c)) and (not f.endswith("-2d.webp") or b[0] % 8 == b[1] % (b[0] // 8) == 0), f
     print(f"{len(kq)} file, {sum(k[3] for k in kq)} file thu nhỏ, tải {sum(k[1] for k in kq) / 1e6:.1f} -> {sum(k[2] for k in kq) / 1e6:.1f} MB")

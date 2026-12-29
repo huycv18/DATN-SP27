@@ -153,3 +153,21 @@ Các bước cho một bộ phận có `doan`:
 **Góc để bơi.** Cho sóng chạy từ gốc ra ngọn: góc khúc i = biên độ x sin(2 x pi x (t / chu kỳ - i / số khúc)). Góc cộng dồn nên biên độ mỗi khúc nhỏ thôi. Số thử đẹp: Arc Eel bơi thẳng [-14, -8, 10, 24, 20, -4, -26, -26, -4, 22], đuôi Skitter Ray quẫy về một phía [8, 12, 14, 16, 18, 18, 14, 10].
 
 **Tốc độ.** Vẽ cả con ở cỡ gốc trong Edge ẩn mất khoảng 0,7 tới 4,7 ms một lần trên máy này, số thô, chưa đo trong game. Vẽ thẳng 30 con mỗi khung là quá nặng, nên dựng sẵn các khung vào kho như `createKhop` đang làm với hai con đầu.
+
+## Scrapmaw phase 2 cỡ mới (GD-167)
+
+Hình phase 2 xuất lại ở 108 px mỗi u cho cỡ phóng 1,67 lần. Nét tô lại bằng AI rồi nắn khớp từng điểm về hình cũ, nên dáng, tên bộ phận, bộ phận cha, thứ tự vẽ và điểm xoay giữ nguyên theo tỉ lệ.
+
+**Cỡ mới nằm sẵn trong bảng hình.** `pxPerU` của bộ này đã tính theo cỡ phóng, nên con vật tự to lên 1,67 lần. Mã đừng nhân thêm.
+
+| | Cũ | Mới, máy tính | Mới, điện thoại |
+|---|---|---|---|
+| Tấm khớp `BS-1-p2.webp` | 512 x 528 px, 69 KB | 1024 x 840 px, 181 KB | 1024 x 312 px, 84 KB |
+| Năm hình rời và bản lật | 188 KB | 439 KB | 171 KB |
+| Tổng phase 2 | 257 KB | 620 KB | 254 KB |
+| Khung con vật trong bảng khớp | 490 x 411 px | 893 x 749 px | 496 x 416 px |
+
+- Lề quanh canvas ghép (`LE_TRUM`, 96 px) phải tăng theo, khoảng 1,62 u nhân `pxPerU` của hình. Giữ 96 px thì càng và đuôi bị cắt lúc vươn.
+- Khuỷu tay và gốc đuôi đã làm mềm chỗ nối, xoay không còn gãy bậc màu.
+- Điện thoại có tấm khớp và bảng khớp riêng ở `art/C/31-hinh-dien-thoai/thay/`. `xuat_nho.py` tự lấy, không phải làm gì thêm.
+- Hình cũ giữ ở `art/C/30-khop-sinh-vat/pha2-cu/`, hình nét ở `pha2-net/`. Xuất lại: `cat.py BS-1-p2`, thêm `nho` cho bản điện thoại.
