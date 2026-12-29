@@ -7,6 +7,7 @@ import { KHOA_CAI_DAT, napCaiDat, datCaiDat, coGiaoDien, giamChuyenDong } from '
 import { cssCoGiaoDien } from '../src/ui/man/cai-dat.mjs';
 import { createWorld } from '../src/core/world.mjs';
 import * as game from '../src/game/index.mjs';
+import { mucTieu } from '../src/game/muc-tieu.mjs';
 import { napC1, docCsv } from '../src/data/chuong-1.mjs';
 import { moHinhTram, hanhDong, cauBoChuyen } from '../src/tools/tram.mjs';
 import { chuLuu } from '../src/ui/lop.mjs';
@@ -305,19 +306,18 @@ test('nâng cấp: hiện giá Tally, chưa đủ Tally thì chưa mua được,
 
 test('dòng nhiệm vụ đổi theo tiến độ', async () => {
   const { ctx, g } = await moi();
-  const thay = new Set([game.nhiemVu(ctx)]);
+  const thay = new Set([mucTieu(ctx).viec]);
   for (const sua of [() => { g.rooms.KH04 = true; }, () => { g.milestones['C1.4'] = 1; }, () => { g.rooms.KH05 = true; },
     () => { g.equipment['TOL-401'] = 1; }, () => { g.milestones['C1.6'] = 1; }, () => { g.rooms.KH06 = true; g.rooms.KH07 = true; }]) {
     sua();
-    thay.add(game.nhiemVu(ctx));
+    thay.add(mucTieu(ctx).viec);
   }
   assert.equal(thay.size, 7);
 });
 
 test('mục tiêu ở trạm theo giờ trong ngày: tối chưa có việc thì về ngủ, đủ đồ thì đi sửa', async () => {
-  const { mucTieuLuc } = await import('../src/tools/tram.mjs');
   const { ctx, g } = await moi();
-  const la = (cau, dich) => assert.deepEqual(mucTieuLuc(ctx), { cau, dich });
+  const la = (cau, dich) => { const k = mucTieu(ctx); assert.deepEqual([k.cau, k.dich], [cau, dich]); };
   const du = (id) => { for (const i of game.kiemSua(ctx, id).inputs) g.storage.items[i.itemId] = i.qty; };
   la('Ra Cửa khí kiếm đồ sửa Khoang neo', 'cuakhi');
   g.phase = 'evening';
@@ -342,7 +342,15 @@ test('mục tiêu ở trạm theo giờ trong ngày: tối chưa có việc thì
   la('Ra cảng, giao đơn đầu cho Tikko', 'KH07');
   g.milestones['C1.8'] = 1;
   la('Tối: bán hàng, đi đêm hoặc đi ngủ', 'KH07');
+  g.rooms.KH05 = false; // chưa có Xưởng thì chưa đi đêm
+  la('Tối: bán hàng hoặc đi ngủ', 'KH07');
+  const cu = { rooms: g.rooms, milestones: g.milestones };
+  Object.assign(g, { rooms: { ...g.rooms, KH05: false, KH06: false, KH07: false }, milestones: { 'C1.1': 1, 'C1.2': 1 } });
+  la('Ra cảng, giao đơn đầu cho Tikko', 'KH07'); // tối ngày sửa neo, cảng còn hỏng
+  assert.equal(mucTieu(ctx).phong, null);
   g.phase = 'morning';
+  la('Vào Cinder, kéo buồng Ingrid về', 'cuakhi'); // ban ngày chưa bán thì vẫn đi tiếp, tối Tikko ghé
+  Object.assign(g, cu, { rooms: { ...cu.rooms, KH05: true, KH06: true, KH07: true } });
   la('Khai thác, tinh chế, bán hàng lấy Tally mua Van tiết lưu', 'cuakhi');
   g.tally = 99999;
   la('Mua Van tiết lưu ở Shop', 'KH06');
@@ -733,18 +741,18 @@ test('cảng thật: giao đơn hướng dẫn cho Tikko, rồi một phiên th�
 test('lắp động cơ: dòng nhiệm vụ kể thứ còn thiếu, xong thì C1.9 và màn hết chương một lần', async () => {
   const { ctx, g, kho } = await coCang();
   Object.assign(g.milestones, { 'C1.4': 1, 'C1.8': 1 });
-  assert.match(game.nhiemVu(ctx), /Van tiết lưu.*Scrapmaw.*0\/8/);
+  assert.match(mucTieu(ctx).viec, /Van tiết lưu.*Scrapmaw.*0\/8/);
   Object.assign(g.storage.items, { 'ENG-101': 1, 'SMP-191': 1 });
   assert.equal(game.kiemSua(ctx, 'ENG1').lyDo, 'Thiếu vật liệu');
   for (const i of game.congThuc(ctx, 'RPR-ENG1').inputs) g.storage.items[i.itemId] = i.qty;
-  assert.equal(game.nhiemVu(ctx), 'Sửa Động cơ giai đoạn 1');
+  assert.equal(mucTieu(ctx).viec, 'Sửa Động cơ giai đoạn 1');
   // Lõi vừa nhặt còn trong Cargo: không báo thiếu nữa, bảo mang về.
   ctx.game.where = 'trip';
   delete ctx.game.storage.items['SMP-191'];
   ctx.cargo = { stacks: [{ itemId: 'SMP-191', qty: 1 }], specimens: [] };
-  assert.equal(game.nhiemVu(ctx), 'Mang đồ trong Cargo về trạm để lắp động cơ');
+  assert.equal(mucTieu(ctx).viec, 'Mang đồ trong Cargo về trạm để lắp động cơ');
   ctx.cargo.stacks = [];
-  assert.match(game.nhiemVu(ctx), /còn thiếu: lõi của Scrapmaw/);
+  assert.match(mucTieu(ctx).viec, /còn thiếu: lõi của Scrapmaw/);
   ctx.game.where = 'station';
   ctx.game.storage.items['SMP-191'] = 1;
   const { xem, lam, ui } = man(ctx);

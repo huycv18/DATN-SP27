@@ -4,7 +4,8 @@
 
 import { giamChuyenDong, mayManCham } from '../data/cai-dat.mjs';
 import { SCREEN_W, le } from '../core/camera.mjs';
-import { nhiemVu, TEN_PHA, TRANG_BI } from '../game/index.mjs';
+import { TEN_PHA, TRANG_BI } from '../game/index.mjs';
+import { mucTieu } from '../game/muc-tieu.mjs';
 import { khungVien } from '../map/vien.mjs';
 
 // Vùng bản đồ phủ: từ Corridor tới hết Shatterline, theo MapBounds.
@@ -391,7 +392,7 @@ export function moHinhChoi(ctx) {
   const slots = gear?.slots ?? g.loadout;
   return {
     ngay: g.flags.night ? `Ngày ${g.day}, đi đêm` : `Ngày ${g.day}, ${TEN_PHA[g.phase].toLowerCase()}`,
-    nhiemVu: nhiemVu(ctx),
+    nhiemVu: mucTieu(ctx).viec,
     o: slots.map((id, i) => ({
       so: i + 1,
       ten: id ? TRANG_BI[id]?.ten ?? id : null,

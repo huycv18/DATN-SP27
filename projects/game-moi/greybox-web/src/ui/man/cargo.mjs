@@ -4,7 +4,7 @@
 // Đóng bằng Tab (công cụ xử lý) hoặc Esc (lop.mjs bấm nút có lui).
 import { el, nut, thanh, chinhSo, trong, dongMon } from '../bo.mjs';
 import { tenVat, LOAI, KHOANG, kiemSua, coTrongKho } from '../../game/index.mjs';
-import { phongMucTieu } from '../../tools/tram.mjs';
+import { mucTieu } from '../../game/muc-tieu.mjs';
 import { dungTui } from '../tui.mjs';
 import { unitKg } from '../../gear/c1.mjs';
 import { BOTTLE_ITEM } from '../../gear/so-tam.mjs';
@@ -16,8 +16,8 @@ const so = (v) => String(Math.round(v * 100) / 100).replace('.', ',');
 
 // Vật liệu mà mục tiêu hiện tại còn cần: mã -> số cần.
 function canChoMucTieu(ctx) {
-  const dich = ctx.game && phongMucTieu(ctx);
-  if (!dich || !KHOANG[dich] || ctx.game.rooms[dich]) return {};
+  const dich = mucTieu(ctx).phong;
+  if (!dich) return {};
   return Object.fromEntries(kiemSua(ctx, dich).inputs.map((i) => [i.itemId, i.qty]));
 }
 

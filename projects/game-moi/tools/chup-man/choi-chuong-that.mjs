@@ -32,7 +32,7 @@ let soAnh = 0;
 
 const ghi = (s) => { const d = `${((Date.now() - BD) / 1000).toFixed(0)}s ${s}`; ghiChu.push(d); console.log(d); };
 const tt = () => js('(()=>{const g=greybox.ctx.game;return g&&{where:g.where,day:g.day,phase:g.phase,trip:g.tripIndex,tally:g.tally,ms:Object.keys(g.milestones),bay:greybox.ctx.trip?.state,scene:greybox.ctx.map?.scene??"wake"}})()');
-const mucTieu = () => js('(()=>{if(greybox.ctx.game.where!=="station")return null;const a=TT.mucTieuLuc(greybox.ctx);return {cau:a.cau,dich:a.dich,hud:[...document.querySelectorAll(".ui-goc div")].map((n)=>n.textContent).find((s)=>s.startsWith("Mục tiêu:"))??null}})()');
+const mucTieu = () => js('(()=>{if(greybox.ctx.game.where!=="station")return null;const a=TT.mucTieu(greybox.ctx);return {cau:a.cau,dich:a.dich,hud:[...document.querySelectorAll(".ui-goc div")].map((n)=>n.textContent).find((s)=>s.startsWith("Mục tiêu:"))??null}})()');
 const anh = async (ten) => { await duHinh().catch(() => ghi(`ảnh ${ten}: hình chưa đủ`)); await h.cho(0.5); await chup(`${String(++soAnh).padStart(2, '0')}-${ten}`); };
 const ghiMoc = async (ten) => {
   const s = await tt(); const m = await mucTieu();
@@ -123,7 +123,7 @@ const lam = async (viec, id) => { const m = await mucTieu(); viecs.push({ viec, 
 // Công cụ trong trang: bot của bộ test lái world.step.
 const nap = async () => {
   await doi('window.greybox?.ctx?.c1', 'trang', 60); await js(TRANG);
-  await js(`(async()=>{const [B,G,M,TT,R]=await Promise.all(['/greybox-web/test/bot.mjs','${GB}/game/index.mjs','${GB}/trade/menu.mjs','${GB}/tools/tram.mjs','${GB}/tram/index.mjs'].map((u)=>import(u)));
+  await js(`(async()=>{const [B,G,M,TT,R]=await Promise.all(['/greybox-web/test/bot.mjs','${GB}/game/index.mjs','${GB}/trade/menu.mjs','${GB}/game/muc-tieu.mjs','${GB}/tram/index.mjs'].map((u)=>import(u)));
     Object.assign(window,{B,G,TT,R,M,NC:B.taoNguoiChoi(B.taoBot(greybox.world),G,M)});return 1})()`);
   await gan();
   const khung = await js('new Promise((k)=>{let n=0;const t=performance.now();const f=()=>{n++;if(performance.now()-t<1000)requestAnimationFrame(f);else k(n)};requestAnimationFrame(f);setTimeout(()=>k(n),3000)})');
