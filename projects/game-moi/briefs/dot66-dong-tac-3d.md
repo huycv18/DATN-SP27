@@ -292,7 +292,7 @@ Dáng nhận ra: **lùi, dựng cao, gầm**. Mô phỏng lùi thân ngay từ T
 | 4,50 tới 5,00, tỉnh | Gập về trước, đổ sấp trên càng ở 4,85 | Lắc mạnh hai cái, rồi khóa vào người chơi | C1 bấu sàn 4,70, C3 4,80, **TỰA** cả ba. Đuôi nhấc khỏi sàn 4,75 | Vỏ rung, khép dần tới một nửa |
 | 5,00 | Vào đòn khép | Nhìn người chơi | **TỰA** cả ba | Vỏ sập trong 0,15 giây |
 
-- **Ngực và camera.** Dáng đích là dáng mở ngực của Art: ngồi dựng, ngửa ra sau, trộn từng mốc từ dáng rình sang. Từ 0,38 tới 4,50, tính trên mặt bằng, ngực lệch khỏi hướng về camera không quá 35 độ dù húc vách nào. Lõi hở ít nhất 75%, đầu và càng không che.
+- **Ngực và camera.** Dáng đích là dáng mở ngực của Art: ngồi dựng, ngửa ra sau, trộn từng mốc từ dáng rình sang. Từ 0,38 tới 4,50, tính trên mặt bằng, ngực lệch khỏi hướng về camera nhắm tới 35 độ trở xuống, không quá 50 độ, dù húc vách nào. Art đo trên khối (`do_loi.py`): lệch 20 độ thấy 95% lõi, 40 độ 91%, 50 độ 86%, 60 độ 77%, 90 độ 34%. Số này chưa tính trụ lõi và người chơi đứng trước.
 - **Lõi khớp chỗ bắn.** Vùng trúng là vòng 1,6 u quanh tâm thân trên sàn, còn lõi trên hình cao chừng 2,5 u. Chỉ chuột đúng vào lõi thì điểm trên sàn lùi ra sau 2,5 u, và chỉ 44% số hướng đứng là bắn trúng. Vì vậy có luật 66d: **con trỏ nằm trên hình thân, đầu hay ngực thì tính là ngắm vào tâm thân**, Dev 3 làm ở bản 146. Màn chạm và tay cầm ngắm theo hướng nên không bị. `CAO_LOI` trong `hieu-ung-song.mjs` đang là 0,67, đổi theo chỗ lõi thật.
 - **Húc trụ** thì như trên, trụ rung mạnh gấp đôi. Vướng trụ hay vách khi dội thì dừng sớm, vẫn xoay đủ.
 - **Trúng người** thì không có đoạn này: ba càng cắm sàn hãm tại chỗ, hồi 1 giây như cú hãm hai, vỏ không nứt.
@@ -408,7 +408,7 @@ Bảng xếp theo số lần gặp trong sim, để biết chỗ nối nào ph�
 | 5 | Tâm hình so với tâm mô phỏng | Rời tổ: lệch dưới 0,1 u ở giây 2,00. Các đòn: chỉ lệch đúng quãng lùi và chồm ghi trong bảng |
 | 6 | Cú hãm, 200 cú khắp phòng | Đầu còn cách vách ít nhất 1 u. C1 hoặc C2 chạm vách trong 0,03 giây kể từ lúc dừng |
 | 7 | Húc, 36 hướng, bốn vách và trụ | Trán cách vách không quá 0,05 u ở giây 0 |
-| 8 | Lộ lõi, 36 hướng húc | Trên mặt bằng, ngực lệch camera không quá 35 độ. Lõi hở ít nhất 75%. Chỉ chuột vào lõi từ 36 hướng đứng thì phát nào cũng trúng |
+| 8 | Lộ lõi, 36 hướng húc | Trên mặt bằng, ngực lệch camera không quá 50 độ. Con vật tự che lõi không quá 15%. Chỉ chuột vào lõi từ 36 hướng đứng thì phát nào cũng trúng |
 | 9 | Đâm càng, 36 hướng, ở 20 chỗ đứng | Tay hoặc đường nứt phủ hết vệt lúc 1,02. Không xuyên trụ. Tay không dài quá 10,7 u từ tâm |
 | 10 | Quét đuôi lúc 1,02 tới 1,12 | Đuôi, C1 và đầu cộng lại đi qua đủ 360 độ ở bán kính 3 tới 3,6 u |
 | 11 | Ghìm của bốn đòn, tô đen, cỡ điện thoại | Phân biệt được cú hãm với cú đâm, và cả hai với đâm càng, quét đuôi |
