@@ -1,5 +1,7 @@
 # Thoại chương 1, bản viết lại (GD-175)
 
+Cập nhật 2026-12-29 (DECISIONS ede3bc7a, "Trả lại kiểu đùa nhé"): các dòng ghi BỎ không còn dùng. Trả lại VO_ING_01, VO_LIN_04, VO_TIK_C18_2, VO_LIN_15, VO_BRA_04, VO_LIN_09, thêm VO_TIK_C18_6. Bảng đang dùng nằm ở cot-truyen.md.
+
 LOCKED, Lead duyệt 2026-12-29. Đã đưa vào cot-truyen.md và strings.tsv, chưa sửa thoai.mjs. Đổi 18 câu, thêm 9 câu, giữ 32 câu. Câu đổi lời mang mã mới. Cột KT là số ký tự câu mới trên giới hạn.
 
 ## Câu đổi và câu thêm (theo thứ tự xuất hiện)
@@ -10,26 +12,26 @@ LOCKED, Lead duyệt 2026-12-29. Đã đưa vào cot-truyen.md và strings.tsv, 
 |  | Trạm | Buồng ngủ đông vừa mở. Liên lạc hỏng, cảng cũng hỏng. | Đang kết nối với tàu mẹ Cradle. | 31/60 | VO_EMB_02 -> VO_EMB_09 | Bỏ danh sách hỏng hóc |
 |  | Trạm | (mới) | Không có tín hiệu. | 18/60 | VO_EMB_10 | Sau câu này để im một nhịp |
 |  | Trạm | (mới) | Neo đã hỏng. Trạm đang trôi. | 28/60 | VO_EMB_11 | Giờ mới báo việc phải làm |
-| Ingrid tỉnh | Ingrid | Thôi, cảm ơn để sau đi, đưa tôi cái cờ lê cái đã. | Chuyện cảm ơn để sau. Cho tôi mượn cái cờ lê. | 45/80 | VO_ING_01 -> VO_ING_12 | Người được cứu hẹn cảm ơn, không ngược vai |
+| Ingrid tỉnh | Ingrid | Thôi, cảm ơn để sau đi, đưa tôi cái cờ lê cái đã. | Chuyện cảm ơn để sau. Cho tôi mượn cái cờ lê. | 45/80 | VO_ING_01 -> VO_ING_12 | Người được cứu hẹn cảm ơn, không ngược vai BỎ theo ede3bc7a |
 |  | Ingrid | Xưởng hỏng bét rồi, kiếm mảnh vỏ, quặng, cáp với bo mạch về đây. | Vỏ thủng. Dây đứt. Máy nằm im cả. Được, vẫn cứu được. | 53/80 | VO_ING_06 -> VO_ING_13 | Mắt nhà nghề. Danh sách vật liệu để bảng nhiệm vụ |
-| Linh tỉnh | Linh | Ôi cảm ơn đã kéo tôi về nha! Mà tôi mới dậy là nói nhiều lắm đó, xin lỗi trước. | Cảm ơn nha! Tôi nằm trong đó bao lâu rồi? Còn ai nữa không? | 59/80 | VO_LIN_04 -> VO_LIN_19 | Không tự giới thiệu tính mình |
+| Linh tỉnh | Linh | Ôi cảm ơn đã kéo tôi về nha! Mà tôi mới dậy là nói nhiều lắm đó, xin lỗi trước. | Cảm ơn nha! Tôi nằm trong đó bao lâu rồi? Còn ai nữa không? | 59/80 | VO_LIN_04 -> VO_LIN_19 | Không tự giới thiệu tính mình BỎ theo ede3bc7a |
 | Linh đọc hình | Linh | Khoan, hình này tôi đọc được nè. Để tôi dịch xem Tikko nói gì. | Khoan, đang nói gì vậy ta? Chữ Oru này tôi học hồi ở phái bộ. | 61/80 | VO_LIN_17 -> VO_LIN_20 | Quên điều đang nói. Vì sao biết chữ, một vế |
 |  | Linh | (mới) | Để tôi coi hết đã. Đọc sót một nét là sai cả đường đi. | 54/80 | VO_LIN_21 | Gieo bí mật bằng sự cẩn thận nghề |
 |  | Trạm | (mới) | Đang phát lại bản ghi tối đầu. | 30/60 | VO_EMB_12 | Cho biết lời Tikko ở đâu ra |
-|  | Tikko (dịch) | Này, trong xác Cinder ấy, có con to lắm, nó ôm khư khư cái lõi, tàu Oru né hết. | Trong cái trạm vỡ kia có Con Ôm Sáng ngủ. Tàu Oru đi vòng hết. | 62/80 | VO_TIK_C18_2 -> VO_TIK_C18_4 | Cách nhìn lạ, chỉ biết chỗ có lõi và con giữ |
-|  | Tikko (dịch) | Cái lõi đó hả, động cơ nhà Ember thèm lắm. Chốt cửa ở đâu, để Tikko chỉ cho. | Người trạm đèn muốn cái sáng thì đi cửa này. Tikko vẽ rồi. | 58/80 | VO_TIK_C18_3 -> VO_TIK_C18_5 | Bỏ chuyện Tikko biết động cơ Ember |
+|  | Tikko (dịch) | Này, trong xác Cinder ấy, có con to lắm, nó ôm khư khư cái lõi, tàu Oru né hết. | Trong cái trạm vỡ kia có Con Ôm Sáng ngủ. Tàu Oru đi vòng hết. | 62/80 | VO_TIK_C18_2 -> VO_TIK_C18_4 | Cách nhìn lạ, chỉ biết chỗ có lõi và con giữ BỎ theo ede3bc7a |
+|  | Tikko (dịch) | Cái lõi đó hả, động cơ nhà Ember thèm lắm. Chốt cửa ở đâu, để Tikko chỉ cho. | Người trạm đèn muốn cái sáng thì đi cửa này. Tikko vẽ rồi. | 58/80 | VO_TIK_C18_3 -> VO_TIK_C18_5 | Bỏ chuyện Tikko biết động cơ Ember BỎ theo ede3bc7a |
 |  | Linh | Chữ bên cạnh ghi Scrapmaw. Nó nằm sau cửa khoang máy ở Cinder đó. | Chữ này là tên con đó. Tôi tạm dịch là Scrapmaw. | 48/80 | VO_LIN_18 -> VO_LIN_22 | Nói rõ đây là cách cô dịch |
 |  | Ingrid | (mới) | Lõi ở khoang máy hả? Đúng thứ động cơ mình đang thiếu. | 54/80 | VO_ING_14 | Ingrid là người biết Ember cần lõi |
 | Giao việc | Linh | Sửa giúp tôi liên lạc với cảng đi, gọi được thì mới có thêm khách chứ. | Sửa bộ đàm với cảng đi. Ngoài kia có khách mà mình gọi không được. | 66/80 | VO_LIN_16 -> VO_LIN_23 | Hết bị hiểu là gọi một cảng khác |
-| Mở đủ cửa | Linh | Trạm mở đủ ba cửa rồi nha, ai nghe được thì ghé chơi! | Bến mở đủ ba cửa. Ai nghe được thì ghé. | 39/60 | VO_LIN_15 -> VO_LIN_24 | Lời radio khi làm việc, bỏ nha |
+| Mở đủ cửa | Linh | Trạm mở đủ ba cửa rồi nha, ai nghe được thì ghé chơi! | Bến mở đủ ba cửa. Ai nghe được thì ghé. | 39/60 | VO_LIN_15 -> VO_LIN_24 | Lời radio khi làm việc, bỏ nha BỎ theo ede3bc7a |
 | Cuối chương | Trạm | (mới) | Lõi đã cấp nguồn. Máy thu tầm xa đang chạy. | 43/60 | VO_EMB_13 | Vì sao giờ mới bắt được Lantern |
 |  | Bram | A lô, có ai ngoài đó không? Lantern đây. Làm ơn đi, ai nghe thì trả lời với. | Lantern gọi đây. Có ai nghe hông? Làm ơn... trả lời giùm cái. | 61/80 | VO_BRA_01 -> VO_BRA_05 | Nghe như đã gọi từ lâu |
 |  | Linh | Lantern ơi, trạm Ember đây! Có người, có người đây nè! Tụi tôi nghe rõ lắm! | Có! Ember đây! Tụi tôi nghe được! | 33/80 | VO_LIN_08 -> VO_LIN_25 | Gọn, bật ra |
 | (im, rè) | Bram | (mới) | Nói lại lần nữa được hông? | 26/80 | VO_BRA_06 | Không dám tin |
 |  | Linh | (mới) | Ember đây. Tụi tôi nghe ông. | 28/80 | VO_LIN_26 | Nói nhỏ hơn lần đầu |
-|  | Bram | (mới) | Ờ. Nghe rồi. | 12/80 | VO_BRA_07 | Không tuyên bố mừng |
-|  | Bram | Ối trời, có người thiệt! Lantern ở Vành đai trong, ghi toạ độ lẹ, ui cái lưng. | Rạn vụn tôi chạy đò hoài. Ghi lẹ đi, tôi đọc đường cho mà qua. | 62/80 | VO_BRA_04 -> VO_BRA_08 | Người đưa đò gửi đường. Bỏ đau lưng |
-|  | Linh | Ý ông ấy là mừng lắm đó. Ủa khoan, trong sóng có một khe qua Rạn vụn nè! | Có đường qua Rạn vụn rồi. | 25/80 | VO_LIN_09 -> VO_LIN_27 | Không giải thích cảm xúc hộ Bram |
+|  | Bram | (mới) | Ờ. Nghe rồi. | 12/80 | VO_BRA_07 | Không tuyên bố mừng BỎ theo ede3bc7a |
+|  | Bram | Ối trời, có người thiệt! Lantern ở Vành đai trong, ghi toạ độ lẹ, ui cái lưng. | Rạn vụn tôi chạy đò hoài. Ghi lẹ đi, tôi đọc đường cho mà qua. | 62/80 | VO_BRA_04 -> VO_BRA_08 | Người đưa đò gửi đường. Bỏ đau lưng BỎ theo ede3bc7a |
+|  | Linh | Ý ông ấy là mừng lắm đó. Ủa khoan, trong sóng có một khe qua Rạn vụn nè! | Có đường qua Rạn vụn rồi. | 25/80 | VO_LIN_09 -> VO_LIN_27 | Không giải thích cảm xúc hộ Bram BỎ theo ede3bc7a |
 | Bấm nghe: trước boss | Ingrid | Con ở lõi Cinder ấy, bứt neo của nó trước đã. Đừng có lao thẳng vào. | Tôi xem sơ đồ rồi. Nó bám bằng mấy cái neo. Bứt neo trước đã. | 61/80 | NOI_ING_03 -> NOI_ING_05 | Biết điểm yếu nhờ sơ đồ của Tikko |
 | Bấm nghe: chưa có cảng | Linh | Tôi vẫn nghe thấy tiếng rè, tức là ngoài kia còn sóng đó nha. | Trong tiếng rè có một đoạn cứ lặp lại. Chưa rõ là gì. | 53/80 | NOI_LIN_01 -> NOI_LIN_05 | Có dấu hiệu thật, chưa đoán quá |
 | Bấm nghe: ban ngày | Linh | Tối nay có khách thì mình bán gì ta? Kiếm được gì ngon ngon thì mang về nha. | Tối nay mình bán gì ta? Thấy gì ngon thì tha về giùm. | 53/80 | NOI_LIN_02 -> NOI_LIN_06 | Ngắn hơn, từ đệm thân mật vừa đủ |
