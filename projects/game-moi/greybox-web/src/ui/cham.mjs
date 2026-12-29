@@ -154,10 +154,9 @@ ${hop('.dt-can i', 'dt-num-bay-nghi', '-4px -4px -6px')}
 .dt .phanh{right:calc(var(--mr) + 145px);bottom:calc(var(--mb) + 107px)}
 ${hop('.dt .phanh', 'dt-phanh', '-5px')}
 ${hop('.dt .dash', 'dt-dash', '-5px')}
-${hop('.dt .chay', 'dt-dash', '-5px')}
-/* Đang bật: hình nút nằm ở ::before nên nhuộm cam ngay trên hình, cắt theo dáng hình. */
+${hop('.dt .chay', 'dt-chay-tat', '-5px')}
 .dt .chay.bat{color:var(--ui-muc)}
-.dt .chay.bat::before{background-color:var(--ui-amber);background-blend-mode:screen;-webkit-mask:var(--dt-dash) 0 0/100% 100%;mask:var(--dt-dash) 0 0/100% 100%}
+.dt .chay.bat::before{background-image:var(--dt-chay-bat)}
 .dt .dash.khoa::before{background-image:var(--dt-dash-khoa)}
 .dt .viec,.dt .tu-choi{right:calc(var(--mr) + 4px);width:128px;height:52px;color:var(--ui-muc);font-weight:800;font-size:16px;line-height:16px;text-align:center}
 .dt button.viec{bottom:calc(var(--mb) + 143px);color:var(--ui-muc)} /* button.: :is(.dt-o button) ở trên mạnh hơn .dt .viec */
@@ -333,7 +332,7 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
 
   const dash = nut('dash', 'Dash', { bam: () => input.bam('dash') });
   dash.setAttribute('aria-label', 'Dash');
-  // Trạm (GD-161): nút bật tắt ở chỗ nút Dash lúc bay, nhớ qua phòng, tắt khi rời trạm. Chưa có hình người chạy, mượn hình Dash.
+  // Trạm (GD-161): nút bật tắt ở chỗ nút Dash lúc bay, nhớ qua phòng, tắt khi rời trạm.
   let chayBat = false;
   const chayNut = nut('chay', 'Chạy', { bam: () => { chayBat = !chayBat; } });
   const phanh = nut('phanh', 'Phanh', { giu: (v) => { trai.giu.brake = v; } });
