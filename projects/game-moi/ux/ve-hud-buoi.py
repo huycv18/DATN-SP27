@@ -45,7 +45,7 @@ CHU_LY_DO={'ve':'Đã về','hong':'Thất bại','bo':'Bỏ qua','neo':'Sửa n
 def dai(v,x,y,ngay,o,dong,dem=False):
     """o: 3 cặp (trạng thái, việc). trạng thái 'nay' | 'toi' | lý do đã dùng; việc: 'chuyen' | 'ban' | 'neo'"""
     ten=['Sáng','Chiều','Tối']; hinh=['sang','chieu','toi']
-    W=[96 if t=='nay' else 68 for t,_ in o]; tong=46+sum(W)+4*3+6
+    W=[100 if t=='nay' else 68 for t,_ in o]; tong=46+sum(W)+4*3+6
     v.box(x,y,tong,52,r=10,net=1.5)
     v.chu(x+24,y+15,'Ngày',13,MO); v.chu(x+24,y+35,str(ngay),22,SANG,True)
     cx=x+48
@@ -119,7 +119,7 @@ for W,H,k in ((962,325,1),(1920,1080,1.6)):
     luu(fl,v,f'{W}-bay')
     base=st.copy(); base.alpha_composite(Image.new('RGBA',base.size,(6,8,30,150)))
     v=V(W,H,k); cw,chh=W/k,H/k
-    tong=46+68+96+68+12+6; dai(v,(cw-tong)/2,chh/2-52,2,O['chieu'],None)
+    tong=46+68+100+68+12+6; dai(v,(cw-tong)/2,chh/2-52,2,O['chieu'],None)
     v.l([((cw-tong)/2+80,chh/2+8),((cw-tong)/2+170,chh/2+8)],CAM,3); v.l([((cw-tong)/2+160,chh/2+2),((cw-tong)/2+170,chh/2+8),((cw-tong)/2+160,chh/2+14)],CAM,3)
     t='Đã sang chiều. Còn 1 chuyến trước khi tối'; rg=v.rong(t,18,True)+32
     v.box((cw-rg)/2,chh/2+24,rg,36); v.chu(cw/2,chh/2+42,t,18,SANG,True)

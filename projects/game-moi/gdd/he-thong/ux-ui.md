@@ -358,7 +358,7 @@ Chỗ đặt:
 
 | Phần tử | 962 x 325 | 1920 x 1080 |
 |---|---|---|
-| Dải HTR-02 | x L+12, y 6, rộng tới 300, cao 52. Dòng chữ dưới, y 62 tới 86. Bỏ tên trạm | ngay phải tên trạm, x 420, y 27, cỡ gấp 1,6 |
+| Dải HTR-02 | x L+12, y 6, rộng tới 300 (ô đang ở 100, ô khác 68), cao 52. Dòng chữ dưới, y 62 tới 86. Bỏ tên trạm | ngay phải tên trạm, x 420, y 27, cỡ gấp 1,6 |
 | Ô HUD-22, 64 x 40 | tâm 718, 32 | trái Minimap, y 42, cỡ gấp 1,6 |
 
 Chữ nhỏ nhất: 13 px ở 962x325, kể cả nhãn "Ngày" trên HUD-22 (số ngày 22). Ở 1080p gấp 1,6 nên chữ nhỏ nhất 20,8 px, đạt sàn 20 px (mục trợ năng). Dải và dòng dưới nó thuộc vùng HUD: thẻ phòng đang đứng trượt xuống dưới mép dưới của dải, không nằm khuất sau nó.
