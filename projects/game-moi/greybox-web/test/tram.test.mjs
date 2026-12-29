@@ -778,7 +778,7 @@ test('lắp động cơ: dòng nhiệm vụ kể thứ còn thiếu, xong thì C
   assert.deepEqual([xem().loai, xem().mo.ok, xem().mo.nhom.map((n) => n.ten)], ['khoang', true, ['Van tiết lưu', 'Lõi của Scrapmaw', 'Vật liệu']]);
   lam.sua();
   assert.ok(g.milestones['C1.9']);
-  assert.deepEqual([xem().loai, xem().mo.ten], ['thoai', 'Bram'], 'cảnh đóng chương đứng trước màn hết chương');
+  assert.deepEqual([xem().loai, xem().mo.ten], ['thoai', 'Trạm Ember'], 'cảnh đóng chương đứng trước màn hết chương');
   lam.boThoai();
   assert.equal(xem().loai, 'hetchuong');
   assert.equal(game.docBanLuu(kho.doc()).flags.daXemKet, undefined, 'chưa bấm thì tải lại vẫn thấy');
@@ -923,19 +923,20 @@ test('cảnh C1.2 không chữ, đơn đầu chưa có Linh thì không thoại,
   assert.notEqual(doc()?.loai, 'thoai');
   assert.equal(g.flags.canh, undefined);
   const ma = (m) => canhCua({ milestones: m }, 'C1.6').map((c) => c.ma.slice(3)).join(' ');
-  assert.equal(ma({ 'C1.8': 1 }), 'LIN_04 LIN_17 TIK_C18_2 TIK_C18_3 LIN_18 LIN_16');
-  assert.equal(ma({}), 'LIN_04 LIN_16');
-  assert.equal(canhCua({ milestones: { 'C1.6': 1 } }, 'C1.8').length, 3); // Linh về trước: cảnh cũ
+  assert.equal(ma({ 'C1.8': 1 }), 'LIN_19 LIN_20 LIN_21 EMB_12 TIK_C18_4 TIK_C18_5 LIN_22 ING_14 LIN_23');
+  assert.equal(ma({}), 'LIN_19 LIN_23');
+  assert.equal(canhCua({ milestones: { 'C1.6': 1 } }, 'C1.8').length, 4); // Linh về trước: cảnh cũ
+  assert.deepEqual(CANH['C1.9'].filter((c) => c.im).map((c) => c.ma), ['VO_BRA_06'], 'im 2 giây trước câu của Bram');
 });
 
 test('GD-136: câu nói trên trạm theo trạng thái, không lặp câu vừa nói, E mở một câu rồi đóng', async () => {
   const g = { rooms: {}, milestones: {}, flags: {}, phase: 'morning' };
   const ma = (who, sua = {}, truoc, coVan = false) => cauNoi({ ...g, ...sua }, who, coVan, truoc).ma;
   assert.equal(ma('NPC-INGRID'), 'NOI_ING_01');
-  assert.equal(ma('NPC-LINH'), 'NOI_LIN_01');
+  assert.equal(ma('NPC-LINH'), 'NOI_LIN_05');
   const don = { rooms: { KH05: true, KH06: true, KH07: true }, milestones: { 'C1.8': 1 } };
-  assert.deepEqual([ma('NPC-INGRID', don), ma('NPC-INGRID', don, 'NOI_ING_03')], ['NOI_ING_03', 'NOI_ING_02']);
-  assert.deepEqual([ma('NPC-LINH', don), ma('NPC-LINH', { ...don, phase: 'evening' })], ['NOI_LIN_02', 'NOI_LIN_03']);
+  assert.deepEqual([ma('NPC-INGRID', don), ma('NPC-INGRID', don, 'NOI_ING_05')], ['NOI_ING_05', 'NOI_ING_02']);
+  assert.deepEqual([ma('NPC-LINH', don), ma('NPC-LINH', { ...don, phase: 'evening' })], ['NOI_LIN_06', 'NOI_LIN_03']);
   const boss = { ...don, flags: { bossDown: true } };
   assert.deepEqual([ma('NPC-INGRID', boss), ma('NPC-INGRID', boss, undefined, true), ma('NPC-LINH', boss)], ['NOI_ING_04', 'NOI_ING_02', 'NOI_LIN_04']);
   const chuoi = readFileSync(new URL('../../strings/strings.tsv', import.meta.url), 'utf8').split(/\r?\n/);
@@ -986,8 +987,9 @@ test('UI-51: cỡ 125% chỉ phóng cỡ chữ và nút, cỡ 100% không ghi đ
 
 test('cảnh thoại của gd-story: xếp đúng lúc, đúng thứ tự mã', async () => {
   assert.deepEqual(Object.fromEntries(Object.entries(CANH).map(([k, v]) => [k, v.map((c) => c.ma.slice(3)).join(' ')])), {
-    'UI-05': 'EMB_01 EMB_02', 'C1.4': 'ING_01 ING_06', 'sua-KH05': 'ING_07', 'C1.2': '', 'C1.6': 'LIN_04 LIN_16',
-    'C1.7': 'LIN_06 LIN_15', 'C1.10': 'LIN_17 TIK_C18_2 TIK_C18_3 LIN_18', 'khen-mau': 'ING_04', 'C1.8': 'TIK_C18_1 TIK_C18_2 TIK_C18_3', 'C1.9': 'BRA_01 LIN_08 BRA_04 LIN_09',
+    'UI-05': 'EMB_08 EMB_09 EMB_10 EMB_11', 'C1.4': 'ING_12 ING_13', 'sua-KH05': 'ING_07', 'C1.2': '', 'C1.6': 'LIN_19 LIN_23',
+    'C1.7': 'LIN_06 LIN_24', 'C1.10': 'LIN_20 LIN_21 EMB_12 TIK_C18_4 TIK_C18_5 LIN_22 ING_14', 'khen-mau': 'ING_04', 'C1.8': 'TIK_C18_1 TIK_C18_4 TIK_C18_5 ING_14',
+    'C1.9': 'EMB_13 BRA_05 LIN_25 BRA_06 LIN_26 BRA_07 BRA_08 LIN_27',
   });
   const { ctx } = await moi();
   const g = ctx.game;

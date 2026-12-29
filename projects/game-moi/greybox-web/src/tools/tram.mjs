@@ -48,8 +48,8 @@ const kgMon = (ctx, id) => Number(ctx.c1.ItemDefinition.find((v) => v.ItemDefini
 function moThoai(ctx, ui) {
   const ds = canhCua(ctx.game, ctx.game.flags.canh[0]);
   const i = Math.min(ui.cau ?? 0, ds.length - 1);
-  const { ten, cau, mat } = ds[i];
-  return { ten, cau, mat, cuoi: i === ds.length - 1 };
+  const { ten, cau, mat, im } = ds[i];
+  return { ten, cau, mat, im, cuoi: i === ds.length - 1 };
 }
 
 // ---- UI-01 ----
