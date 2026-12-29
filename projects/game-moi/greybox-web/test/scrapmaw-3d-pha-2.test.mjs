@@ -267,3 +267,13 @@ test('Xác phải nằm xa thì trùm bước hai bước trước khi đổ: l�
   assert.ok(le < 0.02, `móng cắm lê ${le.toFixed(2)}`);
   assert.ok(Math.hypot(cuoi[0] - truoc[0], cuoi[2] - truoc[2]) < 2.6, `lúc đổ còn trượt ${Math.hypot(cuoi[0] - truoc[0], cuoi[2] - truoc[2]).toFixed(1)}`);
 });
+
+test('Lõi còn trong ngực lúc vừa chết và biến mất trước khi trùm khựng chờ camera, để viên dưới sàn hiện đúng lúc', () => {
+  const d = createDongTac2();
+  const nac = [];
+  for (let t = 0; t < 2.5; t += DT) { const r = d.capNhat({ boss: { x: 44, z: 6, cracks: t < 1 ? 3 : 4, core: { x: 48, z: 6 }, state: t < 1 ? 'p2' : 'dead' }, faceDeg: 0, mauThan: 10, player: { x: 46, z: 4 }, D: () => 6, time: t, dt: DT, giuDo: true, dangQuay: true }); if (t >= 1) nac.push([t - 1, r.nac]); }
+  assert.ok(nac[0][1] < 4);
+  const van = nac.find(([, n]) => n === 4)[0];
+  assert.ok(van < 0.42, `lõi văng ở giây ${van.toFixed(2)}`);
+  assert.ok(nac.filter(([t]) => t > van).every(([, n]) => n === 4));
+});

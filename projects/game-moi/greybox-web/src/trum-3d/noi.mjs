@@ -49,6 +49,8 @@ export async function noiTrum3D({ ctx, makeCanvas }) {
     truoc: (c) => truoc(c.z),
     /** Thân còn quấn trụ: con vật tự vẽ trụ để hai bên che nhau đúng, cảnh đừng vẽ. */
     get giuTru() { return quanTru(); },
+    /** Vừa chết mà lõi còn nằm trong ngực: đồ rơi đã có dưới sàn nhưng chưa được vẽ, kẻo thấy hai viên. */
+    get conLoi() { return ctx.boss?.state === 'dead' && (trum?.dang?.nac ?? 4) < 4; },
     cheNguoi: (cam, pl, probes) => !!trum?.cheNguoi(cam, ctx.boss, pl, probes),
     /** Tâm pha lê đang lộ { x, z, h }, null là vỏ khép. */
     get loi() { const c = trum?.khoi.choLoi; return c && ctx.boss ? { x: ctx.boss.x + c[0], z: ctx.boss.z + c[2], h: c[1] } : null; },

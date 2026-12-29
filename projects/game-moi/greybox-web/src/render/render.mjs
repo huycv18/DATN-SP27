@@ -1056,6 +1056,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     const iconOf = (ma, x, z, nhip) => imageMode() !== 'khoi' && drawIcon(g, cam, ma, x, z, nhip, 0.9);
     const node = shapeOf(ctx, 'Node');
     for (const n of node ? map.nodes ?? [] : []) {
+      if (n.id === 'BS-1:LOOT' && trum3?.conLoi) continue; // lõi còn trong ngực Scrapmaw 3D, văng ra rồi mới hiện dưới sàn
       if (n.done || !gan(n.x, n.z)) continue; // lấy rồi thì mất hẳn, mảnh vỡ bay ra ở vo-node.mjs
       // Mã vẽ cả khi dùng ảnh, để người thử đọc được. Chế độ Chơi hiện tên ở lượt vẽ dấu.
       const label = () => {
