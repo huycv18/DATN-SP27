@@ -705,7 +705,7 @@ DOM, không bấm chuột được. Mở World Map thì chỉ còn Oxy và cản
 | Khối | Hành vi |
 |---|---|
 | Cột Oxy | 20 đoạn (mỗi đoạn 5%), số N và "/max". Mức 50%: tam giác và cột sọc. 25%: "Oxy thấp" (`hud.oxy.low`), góc vàng đứt nét. 10%: "Sắp hết Oxy" (`hud.oxy.critical`), viền đỏ nhịp, số to |
-| Hao Oxy | "›› Hao nhanh" (`hud.oxy.fast`) khi kéo buồng hoặc hệ số Oxy lớn hơn 1 |
+| Hao Oxy | Một dấu "›" cạnh quãng cách tới trạm (`hud.dist`) khi kéo buồng hoặc hệ số Oxy lớn hơn 1. Không có chữ (GD-179) |
 | Dash hỏng | "✕ Không đủ Oxy để Dash", 1 giây |
 | Bình | "Bình xN (giữ G)", "Còn hồi được N Oxy" hoặc "Đã hồi tối đa chuyến này" (`hud.oxy.refill*`) |
 | Cargo | kg/max. Thanh hiện 3 giây sau khi kg đổi, từ 90% "▲ Gần đầy", đầy "▲ Đầy" |
