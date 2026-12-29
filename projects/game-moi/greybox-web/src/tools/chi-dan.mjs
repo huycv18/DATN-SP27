@@ -89,8 +89,8 @@ export const BUOC = [
   { id: 'tut.t24', khi: (s) => cang(s) && !!s.ctx.trade?.hand, xong: (s) => s.ctx.trade?.stats?.done > 0 },
   { id: 'tut.t26', khi: (s) => man('baocao')(s) && duDock(s), xong: (s) => s.man !== 'baocao' && s.lucBuoc['tut.t26'] > 0 },
   // Tối đầu: Tikko chìa bình Oxy rồi đưa hình vẽ. Linh đã về thì không có hai câu này (cot-truyen.md, Bản lưu cũ).
-  { id: 'tut.t64', giay: GIAY_DOC, khi: (s) => man('baocao')(s) && !duDock(s) && !s.g.milestones?.['C1.6'], xong: (s) => s.man !== 'baocao' && s.lucBuoc['tut.t64'] > 0 },
-  { id: 'tut.t65', giay: GIAY_DOC, sau: 'tut.t64', khi: (s) => man('baocao')(s) && !s.g.milestones?.['C1.6'] },
+  { id: 'tut.t64', giay: GIAY_DOC, khi: (s) => man('baocao')(s) && !duDock(s) && !s.g.milestones?.['C1.6'], xong: (s) => s.lucBuoc['tut.t64'] > 0 && (s.man !== 'baocao' || s.g.lastTrade?.oxy > 0) }, // mua rồi thì thôi mời
+  { id: 'tut.t65', giay: GIAY_DOC, sau: 'tut.t64', khi: (s) => man('baocao')(s) && s.g.milestones?.['C1.8'] && !s.g.milestones['C1.6'] }, // chưa giao được đơn thì chưa có hình
 ];
 
 /** Đang đánh Scrapmaw thì chỉ hiện chỉ dẫn của trận, câu khác chờ xong trận. */

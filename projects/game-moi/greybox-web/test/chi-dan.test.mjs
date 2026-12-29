@@ -96,6 +96,14 @@ test('ngày đầu ở trạm và tối bán đầu: đi tới điểm sáng, m�
   assert.equal(cd.goi('baocao', 11).ma, 'tut.t64');
   for (let t = 11; t < 20; t += 0.4) cd.goi('baocao', t);
   assert.equal(cd.goi('baocao', 23).ma, 'tut.t65');
+  // Đơn hết giờ, chưa giao được: không nói có hình vẽ. Mua bình Oxy rồi thì lời mời tắt ngay.
+  const hut = gia();
+  Object.assign(hut.game, { where: 'station', tripIndex: 1, rooms: { KH04: true }, milestones: {}, phase: 'sleep', lastTrade: {} });
+  const ch = createChiDan(hut);
+  ch.goi('baocao', 0);
+  assert.equal(ch.goi('baocao', 3).ma, 'tut.t64');
+  hut.game.lastTrade.oxy = 1;
+  for (let t = 3.4; t < 30; t += 0.4) assert.ok(!['tut.t64', 'tut.t65'].includes(ch.goi('baocao', t)?.ma), `giây ${t.toFixed(1)}`);
   const cu = gia();
   Object.assign(cu.game, { where: 'station', rooms: { KH04: true }, milestones: { 'C1.6': 3 }, phase: 'sleep' });
   assert.equal(createChiDan(cu).goi('baocao', 0), null, 'bản lưu đã có Linh: không nói bình Oxy và hình vẽ');
