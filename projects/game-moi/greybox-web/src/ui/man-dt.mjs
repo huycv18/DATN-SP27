@@ -148,7 +148,7 @@ ${M}.so-tay{--ds:260px}
 @media (max-width:899px){${M}.so-tay{--ds:220px}}
 ${M}.so-tay .nap{right:calc(var(--mr) + 4px)}
 ${M}.so-tay .tam{right:auto;width:var(--ds)}
-${M}.so-tay .hang{width:100%;text-align:left}
+${M}.so-tay button.hang{width:100%;min-height:49px!important;text-align:left}
 ${M}.so-tay .dau{position:static;width:24px;height:24px;margin:0}
 ${M}.so-tay .hang-chip{right:calc(var(--mr) + 140px)}
 ${M}.so-tay .dong{right:calc(var(--mr) + 12px)}
