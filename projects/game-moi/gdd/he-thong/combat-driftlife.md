@@ -189,7 +189,7 @@ Tên, cách mở, công thức và chỉ số từng cấp nằm ở [vat-pham.m
 **Plasma Rifle**: kiểu súng bắn tỉa (hướng dáng LOCKED, Lead 2026-12-25). Xa hơn Tether, chậm, mạnh từng phát, ít đạn, đổi lấy cơ hội mẫu sống (PROPOSED, TBD-13). Không trận nào bắt buộc phải có (I-C1-14, V-016).
 
 37b. **Mỗi lần nhấn là một phát**, giữ nút không bắn tiếp (PROPOSED). Lý do: cả chuyến chỉ có 12 viên, giữ quá tay là mất 8% số đạn.
-37c. **Không bắn được con chưa thấy** (PROPOSED). Ngắm gần mép màn thì camera trượt vừa đủ để cả thân con vật ở cuối tầm nằm trong khung ([ky-thuat.md](ky-thuat.md) luật 35). Con vật có điểm chân còn ngoài khung hình của người bắn thì phát bắn không trúng nó. Phần này lo lúc đang bay nhanh, lúc bật Giảm chuyển động và màn hình tỉ lệ khác. Trên màn chạm camera không trượt, xem mục Camera gần trên điện thoại ở 2.10.
+37c. **Không bắn trúng thứ người chơi không được báo là có ở đó** (PROPOSED). Trên máy tính, ngắm gần mép màn thì camera trượt để cuối tầm nằm trong khung ([ky-thuat.md](ky-thuat.md) luật 35), và Plasma Rifle không trúng con có điểm chân còn ngoài khung. Phần này lo lúc đang bay nhanh, lúc bật Giảm chuyển động và màn hình tỉ lệ khác. Trên màn chạm camera không trượt, thay vào đó có dấu đích ở mép màn: có dấu thì phát bắn trúng đủ tầm. Luật của dấu ở mục Camera gần trên điện thoại, 2.10.
 37d. **Một phát hạ được Driftmoth và Sting Krill ngay ở cấp 1 là ý đồ** (PROPOSED). Hai loài có 10 HP, nên muốn tránh thì mỗi phát phải dưới 10 sát thương và súng không còn là súng bắn tỉa. Cái giá là mất hẳn mẫu sống của con đó. Hạ một con Sting Krill bằng một phát vẫn làm cả đàn báo động.
 
 | Số phát trúng để hạ (`sim/chuong-1.mjs`) | HP | Rifle cấp 1 | Rifle cấp 2 | Tether cấp 1 |
@@ -294,7 +294,14 @@ Theo đề `briefs/dot65-camera-va-di-chay.md` phần A: camera bám sát ngư�
 - Rifle mất gần nửa tầm khi ngắm lên hoặc xuống, còn ngắn hơn cả Tether. Chỉ 36% số hướng ngắm giữ đủ 11 u.
 - Lùi khung không cứu được: muốn đủ 11 u mọi hướng thì khung phải 8,2, nhân vật nhỏ hơn cả bản 139.
 
-**Đề xuất bù tầm: dấu đích ở mép màn** (PROPOSED, câu hỏi Q12). Đang ngắm mà đường ngắm chạm một con ở ngoài khung hoặc dưới HUD, trong tầm và không bị che, thì hiện một dấu ở mép màn đúng hướng đó, có hình loài và số u. Có dấu thì coi như đã thấy, Rifle bắn trúng đủ 11 u. Áp cho cả Tether và Stasis để người chơi biết mình sắp trúng con gì. Chỉ hiện con đang nằm trên đường ngắm, không dò cả vùng. Camera không động. Dấu này khác hình với mũi tên báo đòn.
+**Dấu đích ở mép màn** (PROPOSED, GDM chọn 2026-12-29), chỉ cho màn chạm. Bù phần tầm bị khuất mà camera không động:
+
+1. **Hiện khi nào**: đang ngắm, và con đầu tiên mà đường ngắm chạm trong tầm món đang cầm có điểm chân ở ngoài khung hoặc nằm dưới HUD. Vật cản chặn đường ngắm thì không hiện. Thôi ngắm, hoặc đường ngắm rời con đó, thì tắt ngay.
+2. **Mỗi lúc một dấu**, đúng con sẽ trúng nếu bắn lúc này. Không dò con khác quanh đó.
+3. **Hình**: hình loài, đặt ở mép màn theo hướng con vật, tránh các ô HUD. Không ghi khoảng cách, không ghi tên.
+4. **Không lẫn với mũi tên báo đòn** (luật 54). Mũi tên nghĩa là "nó đánh mình", dấu này nghĩa là "mình bắn được nó", nên khác hình và khác màu. Một con vừa ra đòn vừa bị ngắm thì hiện cả hai, đứng cạnh nhau, mũi tên giữ chỗ trước.
+5. **Có dấu thì trúng đủ tầm**: Plasma Rifle trúng tới 11 u ở mọi hướng. Chưa có dấu thì vẫn chặn như luật 37c.
+6. **Plasma Tether và Stasis Gun cũng hiện dấu**. Hai món này vốn đã trúng con chưa thấy, nên dấu chỉ để người chơi biết, không đổi tầm. Dụng cụ khai thác không có dấu.
 
 **Scrapmaw, khung 4,2: đạt** (PROPOSED). "Đạt" là lúc báo đòn thì người chơi ở trong khung và thấy ngay ít nhất một chỗ né. Cách đặt camera trong trận, chỉ cho màn chạm:
 
@@ -792,6 +799,7 @@ Không hiện HP bằng số hay thanh ở Driftlife và boss. Mọi thông tin 
 |---|---|---|---|
 | Báo trước đòn | Thân sáng màu đòn: vàng cho đòn hẹp (đòn thường), đỏ cho đòn vùng và đòn nón tầm trên 3 u (đòn lớn). Đòn vùng có viền vùng, đòn nón và lao có vệt hướng | Tiếng cao dần, khác nhau theo loài | MVP |
 | Đòn từ ngoài màn | Mũi tên ở mép màn | Âm theo hướng | MVP |
+| Đường ngắm chạm con ngoài khung, chỉ màn chạm | Dấu có hình loài ở mép màn, khác mũi tên báo đòn | Không | MVP |
 | Người chơi trúng đòn | Nháy trắng 2 khung, thanh Oxy tụt có vệt đỏ | Va vào mũ, thở gấp | MVP |
 | Tether trúng, chưa bắt được | Tia nảy ngắn, con vật chớp vết thương. Ký hiệu khác nhau cho "chưa đủ yếu" và "không bắt được" | Tiếng xẹt cụt | MVP |
 | Đang bắt | Luồng dày sáng màu xanh coban nối tay với con vật, vòng tiến độ cùng màu quanh con vật | Âm nền cao dần theo tiến độ | MVP |
@@ -872,12 +880,13 @@ Dữ kiện Dave the Diver từ `docs/knowledge/indie/06-dave-the-diver-cau-truc
 | Q9 | Truyện chương 5 cần Daskel bị bắt sống. Có cho một boss kết bằng khuất phục không | Đề xuất: vẫn một đường thắng, chỉ khác cảnh kết. Không trái D-C1-10, vì mã đó chỉ nói Scrapmaw | TBD-15 |
 | Q10 | Latchjaw nấp sau L0, tầm nhìn 10 u so với camera 7 u | Quyết khi mở chương 2 | TBD-MAP-03 |
 | Q11 | Truyện còn để ngỏ một nhánh kết khác cho Tempest Gulper ngoài hạ (mốc C2.2, câu hỏi 1 của [cot-truyen.md](cot-truyen.md)) | Đề xuất chỉ một cách hạ, cho đồng nhất với Scrapmaw. File này đang viết theo hướng đó | TBD-15 |
-| Q12 | Trên điện thoại, Plasma Rifle ngắm lên hoặc xuống chỉ trúng tới 5,9 u trong tầm 11 u. Bù thế nào mà camera không trôi | A: dấu đích ở mép màn, có dấu thì bắn trúng đủ 11 u. B: chấp nhận tầm ngắn, không làm gì. C: khung rộng hơn khi cầm Rifle, 5,7 thì trúng tới 8 u nhưng nhân vật nhỏ lại. Đề xuất A | GD-160 |
+| Q12 | Trên điện thoại, Plasma Rifle ngắm lên hoặc xuống chỉ trúng tới 5,9 u trong tầm 11 u. Bù thế nào mà camera không trôi | Đã đóng. GDM chọn dấu đích ở mép màn, luật ở 2.10 và 37c. Không chọn: để tầm ngắn, hoặc khung 5,7 khi cầm Rifle | GD-160 |
 
 ## Lịch sử thay đổi
 
 | Ngày | Thay đổi | Lý do | Ai |
 |---|---|---|---|
+| 2026-12-29 | Luật 37c viết lại, thêm luật dấu đích ở mép màn cho màn chạm, đóng Q12 | GDM chọn cách bù tầm Plasma Rifle, Lead muốn bớt chi tiết thừa nên không ghi khoảng cách (GD-160) | gd-combat |
 | 2026-12-29 | Camera trên điện thoại bỏ nhìn trước và bỏ trượt theo ngắm, trận Scrapmaw khung 4,2. Thêm bảng tầm bắn thật và đề xuất dấu đích ở mép màn cho Rifle | Lead chóng mặt ở bản 140 (GD-160) | gd-combat |
 | 2026-12-29 | Camera trên điện thoại: soát lại ở size 3,6, trận Scrapmaw từ 5 xuống 3,6 kèm ba thay đổi cách đặt camera. Không đổi số đòn | Lead muốn nhân vật to hơn, GDM giao (GD-156) | gd-combat |
 | 2026-12-29 | Mục Camera gần trên điện thoại: mũi tên luật 54 đã có và báo đủ, trần trượt giữ 3,5 u | Kiểm lại mã `3ccbd66f` của Dev 5 (GD-156) | gd-combat |
