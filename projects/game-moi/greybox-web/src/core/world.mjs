@@ -166,10 +166,11 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
   const moHaBoss = (boss) => {
     const cham = soCham(ctx, 'BossSize') !== null;
     const size = cham ? 4.6 : 4.8;
+    const than = (ctx.render.trum3D && boss.xac) || boss; // bản 3D xác trượt khỏi chỗ chết, bản 2D nằm tại chỗ
     phim.mo('P3', {
       tu: { x: camera.x, z: camera.z, size: truocCo }, P: camera.proj(), cham, khongBoQua: 1, chamLai: { giay: 0.6, con: 0.4 },
       doan: [
-        { toi: { x: boss.x, z: boss.z, size }, giay: 1.2, giu: 1.5 },
+        { toi: { x: than.x, z: than.z, size }, giay: 1.2, giu: 1.5 },
         { toi: veNguoi(), giay: cham ? 1.5 : 1.2 },
       ],
     });

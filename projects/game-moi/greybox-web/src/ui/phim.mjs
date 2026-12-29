@@ -4,7 +4,7 @@ const KIEU = `.ui-goc.phim>:not(.ui-phim){visibility:hidden}
 body.phim>.dt{opacity:0}body.phim>.dt,body.phim>.dt *{pointer-events:none!important}
 .ui-phim{position:absolute;inset:0;pointer-events:auto;touch-action:none;z-index:50}
 .ui-phim i{position:absolute;left:0;right:0;height:9%;background:var(--ui-den)}
-.ui-phim i:first-child{top:0}.ui-phim i:last-child{bottom:0}
+.ui-phim i:first-of-type{top:0}.ui-phim i:last-of-type{bottom:0}
 .ui-phim b{position:absolute;left:0;right:0;bottom:14%;text-align:center;font-size:calc(34px*var(--px));font-weight:700;color:var(--ui-chu);text-shadow:0 2px 6px var(--ui-den)}
 html.cham .ui-phim b{font-size:calc(18px*var(--px))}`;
 

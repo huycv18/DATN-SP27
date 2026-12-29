@@ -110,6 +110,19 @@ test('P3: đẩy vào thân, giữ, về; mô phỏng đứng; không quá trầ
   datMayCham(false);
 });
 
+test('P3 có Scrapmaw 3D thì nhắm chỗ xác trượt tới, bản 2D vẫn nhắm chỗ chết', async () => {
+  for (const [ba3, xac, dich] of [[true, { x: 6, z: 5 }, { x: 6, z: 5 }], [false, { x: 6, z: 5 }, { x: 9, z: 7 }], [true, null, { x: 9, z: 7 }]]) {
+    const { w, c, boss } = await haBoss(true);
+    if (ba3) w.ctx.render.trum3D = {};
+    Object.assign(boss, { state: 'dead', xac });
+    for (let i = 0; i < 121; i++) w.step({});
+    assert.equal(w.ctx.phim.dang(), 'P3');
+    assert.ok(Math.hypot(c.x - dich.x, c.z - dich.z) < 0.01, `3D ${ba3}: nhắm ${c.x.toFixed(2)} ${c.z.toFixed(2)}`);
+  }
+  datManCham(false);
+  datMayCham(false);
+});
+
 const tocDo = (c, cu) => {
   const P = c.proj();
   return { co: Math.abs(c.size - cu.size) / DT, lia: (Math.hypot(P.X(c.x - cu.x, c.z - cu.z), P.Y(c.x - cu.x, c.z - cu.z)) * BASE_SIZE) / Math.min(c.size, cu.size) / SCREEN_W / DT };
