@@ -2,7 +2,7 @@
 
 Đủ hình cho dải Sáng, Chiều, Tối và ô buổi lúc bay, vào bản 147. Xem trước: `art/C/35-hud-buoi/to-buoi.png`, hàng dưới là cỡ thật trên điện thoại. Luật và chỗ đặt theo `ux-ui.md`, mục "Buổi trong ngày".
 
-Số ghi theo px ở 962 x 325, máy tính nhân 1,5. Hình nét gấp 3. Bảng máy đọc: `greybox-web/anh/ui/buoi.json`.
+Số ghi theo px ở 962 x 325, máy tính nhân 1,6. Hình nét gấp 3. Bảng máy đọc: `greybox-web/anh/ui/buoi.json`.
 
 | File trong `anh/ui/` | Là gì | Cách dùng |
 |---|---|---|

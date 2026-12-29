@@ -61,6 +61,6 @@ def to_soi(H, KH, mt, ra):
 if __name__ == "__main__":
     ra = ANH / "ui"; H = {k: hinh(v[0]) for k, v in HINH.items()}; KH = {k: khung_(k) for k in KHUNG}; mt = mui_ten(); c = O * K; to = Image.new("RGBA", (c * len(H), c)); [to.paste(i, (n * c, 0)) for n, i in enumerate(H.values())]
     luu = lambda i, t: i.save(ra / f"{t}.webp", quality=92, alpha_quality=100, method=6); luu(to, "buoi-h"); [luu(i, f"buoi-{k}") for k, i in KH.items()]; luu(mt, "buoi-doi")
-    (ra / "buoi.json").write_text(json.dumps(dict(ghi_chu="GD-178. px ở 962 x 325, hình nét gấp 3, máy tính nhân 1,5.", net=K, hinh=dict(file="ui/buoi-h.webp", o=O, thuTu=list(H), co={k: v[1] for k, v in HINH.items()}, nghia={k: v[2] for k, v in HINH.items()}),
+    (ra / "buoi.json").write_text(json.dumps(dict(ghi_chu="GD-178. px ở 962 x 325, hình nét gấp 3, máy tính nhân 1,6.", net=K, hinh=dict(file="ui/buoi-h.webp", o=O, thuTu=list(H), co={k: v[1] for k, v in HINH.items()}, nghia={k: v[2] for k, v in HINH.items()}),
         khung={k: dict(file=f"ui/buoi-{k}.webp", cat=(G + 4) * K, vien=G + 4, tran=4, dung=v) for k, v in KHUNG.items()}, muiTen=dict(file="ui/buoi-doi.webp", rong=90, cao=12)), ensure_ascii=False, indent=1) + "\n", "utf8", newline="\n")
     to_soi(H, KH, mt, D / "to-buoi.png"); print({f.name: f.stat().st_size for f in sorted(ra.glob("buoi*"))})
