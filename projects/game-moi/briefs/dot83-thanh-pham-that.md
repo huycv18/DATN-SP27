@@ -48,13 +48,29 @@ Lỗi của lượt đầu: đi từ nguyên liệu ra đồ vật. Lượt này
 
 Vai Cứu nối ban ngày với ban đêm, là chỗ game hiện còn thiếu. Nhưng nó là nội dung mới, có thể vượt MVP: tài liệu phải tách rõ phần làm được ngay bằng cơ chế đang có và phần để sau, kèm ước lượng công.
 
-**Khách đặc biệt.** Lead: "Trong Dave họ có khách hàng VIP khách đó tới vì những món hàng đặc biệt và khó chế tạo".
+**Khách đặc biệt.** Lead: "Trong Dave họ có khách hàng VIP khách đó tới vì những món hàng đặc biệt và khó chế tạo". Rồi Lead chỉnh: "Không bạn phải đào vào nhu cầu của Khách hàng VIP là gì? họ đâu cần sửa một cái gì hỏng đúng ko".
 
-- Một con tàu có tên, hỏng thứ mà hàng thường không chữa được. Tàu đậu lại ngoài bến, ngày nào cũng nhìn thấy, tới khi người chơi chế được món đó. Nhờ vậy không cần dự báo tàu, bảng tàu hay đơn đặt trước (đã bỏ).
-- Món đặc biệt khó vì một lý do rõ: cần mẫu 3 sao, cần đồ sâu trong Cinder hay ở khu Xa, hoặc ghép hai món khó. Một món chỉ làm một lần cho một khách.
-- Không hạn giờ, không phạt. Chế xong thì có cảnh tàu sống lại, thưởng hơn Tally: một công thức mới, một mẩu truyện, hoặc thành khách quen.
-- Không chiếm một trong ba dock của giờ bán.
-- Chương 1 chỉ một tới hai người. Các khách có tên ở chương sau (TA03 tới TA11) theo cùng khuôn, chỉ ghi tên, không thiết kế lúc này.
+Khách thường tới vì **thiếu** thứ để đi tiếp. Khách đặc biệt tới vì **muốn** một thứ, và lý do nằm ở đời họ, không nằm ở con tàu. Tàu của họ chạy tốt. Đào từng người theo bốn tầng:
+
+1. Họ nói họ muốn gì.
+2. Thật ra họ cần gì. Hai câu này nên lệch nhau.
+3. Vì sao chỉ Ember làm được: dính tới Cradle, Driftlife, hay việc trạm có người Trái Đất.
+4. Nhận món xong thì họ đổi thế nào, người chơi thấy gì.
+
+Các loại khao khát để đào, không phải danh sách chốt:
+
+| Khao khát | Người thử | Món thử | Vì sao khó |
+|---|---|---|---|
+| Tiễn biệt | Bà Oru muốn tiễn chồng, ông mất cùng con tàu còn nằm trong bãi vỡ | Đèn tiễn: Driftmoth 3 sao trong khung làm từ vỏ chính con tàu của ông | Phải tìm đúng xác tàu đó, con vật phải sống và nguyên |
+| Sở hữu thứ không ai có | Nhà sưu tầm giàu, nói giọng chê bai | Một món Trái Đất chạy lại được, ví dụ máy hát | Đồ Trái Đất hiếm, cần điện sạch của Arc Eel, và là hàng cấm |
+| Hiểu biết | Người nghiên cứu Driftlife, ở một mình quá lâu | Bể sống cho Skitter Ray 3 sao | Bắt không để trầy, giữ sống tới tối |
+| Tự hào | Thuyền trưởng đua, muốn phá kỷ lục cuối đời | Lõi đẩy đặt riêng | Ghép hai món khó |
+| Nhớ nhà | Người từng làm việc với phái bộ con người | Một mùi, một tiếng, một món ăn của ngày đó | Phải lần theo manh mối trong Cinder |
+
+- Tới như một dịp: tối đó bến khác hẳn, tàu đẹp, có câu mở đầu riêng. Không nằm trong thẻ đơn thường.
+- Họ nói ra điều họ muốn rồi hẹn quay lại khi có. Không dự báo tàu, không bảng đơn, không hạn giờ, không phạt.
+- Phần thưởng là danh tiếng của trạm và một mẩu chuyện, không phải nhiều Tally hơn.
+- Chương 1 một tới hai người. Pim và Vee của gd-story chuyển sang vai Cứu và Sửa, vẫn rất tốt ở đó.
 
 **Chưa vẽ gì cho tới khi Lead duyệt tài liệu.**
 
