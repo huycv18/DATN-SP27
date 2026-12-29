@@ -1,6 +1,7 @@
 """Đọc kịch bản chương 1 (GD-128) bằng VieNeu-TTS v3 Turbo cài trên máy, không gọi mạng, giọng có sẵn được dùng thương mại (Apache-2.0).
 
     C:/Users/AHy/VieNeu-TTS/venv/Scripts/python.exe projects/game-moi/tools/am-thanh/doc_vieneu.py [--chi VO_BRA_01,VO_BRA_04]
+    Đợt thu bổ sung có file kịch bản riêng: --kich-ban ban-giao/long-tieng/kich-ban-thu-gd175.md
 
 Lead chốt 2026-12-26: một giọng Ngọc Huyền cho mọi vai, nói liền cả câu như đang nói chuyện. Các vai khác nhau ở cao độ và tốc độ (VAI).
 Mỗi câu đọc SO_LUOT lượt, giữ lượt lên xuống giọng rõ nhất trong các lượt có độ dài bình thường.
@@ -17,11 +18,12 @@ import giong as g
 RA = g.GOC / 'ban-chay' / 'chi-de-thu' / 'ngoc-huyen'
 GIONG = 'Ngọc Huyền'
 SO_LUOT = 5
+IM_SAU = {'VO_EMB_10': 2}  # giây lặng nối sau câu: cảnh tỉnh dậy đọc liền các câu, kịch bản GD-175 dặn im sau câu này
 VAI = {'Trạm Ember': (0, 4.8), 'Ingrid': (0, 5.0), 'Linh': (1, 5.5), 'Tikko': (4, 5.6), 'Bram': (-5, 4.7)}  # nửa cung, tiếng mỗi giây
 
 
-def bang_doc():
-    hang = g.bang(g.KICH_BAN.read_text(encoding='utf-8'))
+def bang_doc(them=None):
+    hang = [h for f in (g.KICH_BAN, them) if f for h in g.bang(Path(f).read_text(encoding='utf-8'))]  # file sau đè file trước
     return dict(sorted(((h['Chữ'], h['Máy đọc']) for h in hang if h.get('Máy đọc')), key=lambda x: -len(x[0])))
 
 
@@ -96,15 +98,18 @@ def doc(may, cau, ten, cung=None):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--chi', default='', help='chỉ các mã này, cách nhau bằng dấu phẩy')
+    ap.add_argument('--kich-ban', help='file kịch bản bổ sung, chỉ thu câu trong file đó')
     a = ap.parse_args()
-    ten, chi = bang_doc(), set(filter(None, a.chi.split(',')))
-    cau = [c for c in g.doc_kich_ban()[1] if not chi or c['Mã'] in chi]
+    ten, chi = bang_doc(a.kich_ban), set(filter(None, a.chi.split(',')))
+    # g.BO là mã bỏ của kịch bản đầu, file bổ sung dùng lại số đó nên không lọc
+    cau = [c for c in (g.bang(Path(a.kich_ban).read_text(encoding='utf-8')) if a.kich_ban else g.doc_kich_ban()[1])
+           if c.get('Mã', '').startswith('VO_') and (not chi or c['Mã'] in chi)]
     from vieneu import Vieneu
     may = Vieneu()
     RA.mkdir(parents=True, exist_ok=True)
     (RA.parent / '.gitignore').write_text('*\n', encoding='utf-8')
     for c in cau:
-        g.ghi_wav(RA / f"{c['Mã']}.wav", doc(may, c, ten))
+        g.ghi_wav(RA / f"{c['Mã']}.wav", np.pad(doc(may, c, ten), (0, int(IM_SAU.get(c['Mã'], 0) * g.SR))))
         if c['Giọng'] == 'Bram':  # bản không hạ giọng, để Lead so
             g.ghi_wav(RA / f"{c['Mã']}-goc.wav", doc(may, c, ten, 0))
         print('xong', c['Mã'], flush=True)
