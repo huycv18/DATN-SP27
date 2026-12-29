@@ -315,6 +315,7 @@ html[data-goiy~="demo.drill"][data-goiy-o="2"] .dt .dt-o button:nth-child(2),
 html[data-goiy~="demo.drill"][data-goiy-o="3"] .dt .dt-o button:nth-child(3),
 html[data-goiy~="demo.drill"][data-goiy-o="4"] .dt .dt-o button:nth-child(4){outline:3px solid var(--ui-amber);outline-offset:2px;animation:ui-nhip 1s infinite}
 html[data-goiy~="tut.t04"] .dt .dt-can:not(.phai){border-radius:50%}
+html[data-goiy~="tut.t68"] .ui-hud-met,html[data-goiy~="tut.t68"] .dt .met{outline:3px solid var(--ui-amber);outline-offset:2px;border-radius:12px}
 @media (prefers-reduced-motion:reduce){html[data-goiy] button,html[data-goiy] .dt-can{animation:none!important}}
 /* Viền màn: chớp khi trúng đòn hay qua ngưỡng, bốn góc đứt ở 25%, khung sọc mảnh ở 10% */
 .ui-hud-vien{position:absolute;inset:0;border:12px solid var(--ui-hud-chu-y)}

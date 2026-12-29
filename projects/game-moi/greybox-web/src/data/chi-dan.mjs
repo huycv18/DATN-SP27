@@ -2,6 +2,7 @@
 // {tên} là phím, đổi thành ô phím lúc vẽ. Bước không có câu ở đây thì chỉ là dấu hiệu trong cảnh (GD-181, ux-ui.md).
 export const CHU = {
   'tut.t67': 'Hôm nay bay được 2 chuyến trước khi tối',
+  'tut.t68': 'Càng xa trạm, Oxy hao càng nhanh.',
   'tut.t01': '{move} tới vòng sáng',
   'tut.t08': 'Giữ {tool} tới khi vỡ',
   'tut.t09': 'Bay về hành lang sáng',

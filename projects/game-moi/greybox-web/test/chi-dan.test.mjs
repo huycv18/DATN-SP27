@@ -81,6 +81,25 @@ test('GD-181: một câu lấy hàng giao cho tàu, giao xong thì tắt', () =>
   assert.notEqual(cd.goi(null, 0.2)?.ma, 'tut.t23');
 });
 
+test('T68: quá 80 m ngoài Cinder mới hiện, đọc đủ 8 giây dù quay lại gần, một lần mỗi bản lưu', () => {
+  const ctx = gia();
+  ctx.game.flags.daHoc = { 'tut.t06': 1, 'tut.t04': 1, 'tut.t02': 1 };
+  const cd = createChiDan(ctx);
+  ctx.player.x = 80;
+  assert.notEqual(cd.goi(null, 0)?.ma, 'tut.t68');
+  ctx.player.x = 81;
+  assert.equal(cd.goi(null, 3)?.ma, 'tut.t68');
+  ctx.player.x = 10;
+  assert.equal(cd.goi(null, 3.4)?.ma, 'tut.t68');
+  for (let t = 3.8; t < 14; t += 0.4) cd.goi(null, t);
+  ctx.player.x = 120;
+  assert.notEqual(cd.goi(null, 17)?.ma, 'tut.t68');
+  const trong = gia();
+  trong.map.scene = 'cinder';
+  trong.player.x = 200;
+  assert.notEqual(createChiDan(trong).goi(null, 0)?.ma, 'tut.t68');
+});
+
 // ctx giả vừa đủ cho phần chỉ dẫn đọc.
 function gia(them = {}) {
   const nghe = {};

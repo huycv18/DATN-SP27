@@ -72,6 +72,8 @@ export const BUOC = [
   { id: 'tut.t11', giay: GIAY_DOC, khi: (s) => bay(s) && s.dem.nhat >= 3, xong: (s) => s.man === 'cargo' },
   { id: 'tut.t13', khi: (s) => bay(s) && !!s.moi, dich: (s) => s.moi, xong: (s) => !!s.g.flags.moiBat }, // con Driftmoth dạy bắt (combat-driftlife.md 45a)
   { id: 'tut.t09', khi: (s) => ngoai(s) && !!s.map.corridor && (duVe(s) || oxy(s) <= 0.5), dich: hanhLang, xong: (s) => s.dem.ve > 0 },
+  // Lần đầu quá 80 m ngoài Cinder (HUD-22). Đã hiện thì đọc đủ 8 giây dù quay lại gần.
+  { id: 'tut.t68', giay: GIAY_DOC, khi: (s) => ngoai(s) && (xa(s.p, s.map.spawn) > 80 || s.lucBuoc['tut.t68'] > 0) },
   { id: 'tut.t31', giay: GIAY_DOC, khi: (s) => bay(s) && s.dem.dash > 0 },
   { id: 'tut.t60', giay: GIAY_DOC, khi: (s) => bay(s) && !!s.ctx.rimFlow?.active },
   { id: 'tut.t61', giay: GIAY_DOC, khi: (s) => ngoai(s) && !!s.ngach, dich: (s) => s.ngach },
