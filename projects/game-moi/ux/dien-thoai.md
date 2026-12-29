@@ -142,7 +142,7 @@ Cửa khí, báo cáo buổi tối, Cài đặt, chuẩn bị bán theo cùng kh
 
 ### 3b. Túi đồ lúc bay (GD-154)
 
-Bảng neo mép phải, rộng 362, từ y 8 tới B-4 (cao khoảng 297 ở 962 x 325, 357 ở 844 x 390). Mép trái của bảng ở x 564 và 431, không che nhân vật.
+Bảng neo mép phải. Cỡ và mảnh theo `ban-giao/art/ui-dien-thoai.md` (rộng 374 ở 962 x 325), số dưới đây là bố cục khi soạn: rộng 362, từ y 8 tới B-4 (cao khoảng 297 ở 962 x 325, 357 ở 844 x 390). Mép trái của bảng ở x 564 và 431, không che nhân vật.
 
 ```
 +-----------------------------+
@@ -157,15 +157,15 @@ Bảng neo mép phải, rộng 362, từ y 8 tới B-4 (cao khoảng 297 ở 962
 
 | Phần | Luật |
 |---|---|
-| Lưới | ô 56, hở 6, ba cột. Thấy 9 ô ở cao 325, 12 ô ở 390, hơn thì vuốt dọc. Kéo quá 8 px là vuốt, không tính là chọn |
+| Lưới | ô 56, hở 6, ba cột. Thấy 9 ô ở cao 325, 12 ô ở 390, hơn thì vuốt dọc. Kéo quá 8 px là vuốt, không tính là chọn. Quá số ô nhìn thấy thì có thanh cuộn mảnh 3 px ở mép phải lưới |
 | Ô | hình vật phẩm to, số ở góc, sao của Driftlife, dấu ✕ mẫu chết, dấu cờ lê cho món đang cần sửa phòng. Không có chữ tên |
 | Chọn sẵn | món đầu theo thứ tự nên thả (như `cargo.mjs` đang xếp), nên đa số trường hợp không phải với lên lưới |
-| Cột việc | tên món (tối đa 2 dòng), sao, "Còn {x} kg", − số + (nút 48, giữ thì chạy), nút Thả 148 x 56 sát đáy. Món một cái thì ẩn − + |
+| Cột việc | tên món (tối đa 2 dòng), sao, "Thả xong còn {x} kg" (x là chỗ trống sau khi thả đúng số đang chọn, đổi theo − +, kg hiện tại đã có ở dây đai), − số + (nút 48, giữ thì chạy), nút Thả 148 x 56 sát đáy. Món một cái thì ẩn − + |
 | Đóng | nút dưới cột lưới, tâm R-222, B-38, đúng chỗ nút túi. Một chỗ vừa mở vừa đóng |
 | Chạm ra ngoài | đóng. Trừ vùng cần trái (x dưới L+270): chạm ở đó là bay |
 | Mở, đóng | trượt từ phải 0,15 giây, Giảm chuyển động thì hiện ngay. Thời gian vẫn chạy |
 | Đang mở | cần trái, Oxy, mục tiêu, cảnh báo còn. Minimap, Tạm dừng (bảng phủ đúng chỗ), cần phải, Dash, Phanh, nút ngữ cảnh, Toolbelt ẩn. Đang giữ luồng hay khoan thì nhả |
-| Lỗi | đang ngạt hay hết chuyến: Thả mờ, dòng lý do thay "Còn {x} kg". Túi trống: hình khoang rỗng, không có nút Thả |
+| Lỗi | đang ngạt hay hết chuyến: Thả mờ, dòng lý do thay dòng "Thả xong còn". Túi trống: hình khoang rỗng, không có nút Thả |
 
 Kiểm tay một ngón (ngón cái phải, ngón trái giữ cần bay suốt), tính trên bố cục, chưa thử trên máy:
 
