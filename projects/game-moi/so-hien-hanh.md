@@ -52,9 +52,9 @@ Các sim trước 22/12 chạy trên luật giao thùng, túi tính Khối và b
 
 | Chỉ số, một người | Mục tiêu | Sim 29/12/2026 |
 |---|---|---|
-| Cả chương 1, người trung bình | 90 đến 120 phút | 93 (chỉ van) đến 117 (thêm Oxy, Cargo) |
-| Cả chương 1, người mới và người giỏi, chỉ van | Như trên | 123 và 80 |
-| Một chuyến | 4 đến 6 phút | 3,8 đến 5,8 |
-| Thất bại, cẩn thận và tham | Dưới 5% và 15 đến 40% | Cẩn thận 0 đến 4%. Tham 3% bay gần, 43% nhắm xa. Không chừa Oxy 17% và 66% |
-| Tally một phiên thường | Gói ước lượng 1.346 | 1.363 |
+| Cả chương 1, người trung bình | 90 đến 120 phút | 94 (chỉ van) đến 125 (thêm Oxy, Cargo) |
+| Cả chương 1, người mới và người giỏi, chỉ van | Như trên | 128 và 74 |
+| Một chuyến | 4 đến 6 phút | 3,9 đến 6,0 |
+| Thất bại, cẩn thận và tham | Dưới 5% và 15 đến 40% | Cẩn thận 0 đến 3%. Tham 8% bay gần, 46% nhắm xa. Không chừa Oxy 22% và 65% |
+| Tally một phiên thường | Gói ước lượng 1.346 | 1.168 |
 | Phần ngoài trời | Khoảng 60% | 45 đến 52%, chưa đạt |
