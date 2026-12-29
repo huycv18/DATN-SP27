@@ -688,8 +688,12 @@ export function veChuCang(g, cam, ctx, tauO, tayO = null) {
     const s = at(layout.counter[i], 0.65);
     if (dt && !(!m.nhac && hien(layout.counter[i]) && cach[i] === Math.min(...cach.filter((_, j) => m.quay[j])))) return; // chữ 14 px thật cao bằng khe giữa hai ô: chỉ ghi ô gần nhất, đã có lời nhắc thì thôi
     // Người đứng sau chữ thì chữ mờ đi, không che người (GDM 2026-12-25).
-    const [ten, x] = [dt ? tenGon(q.ten) : `${q.ten}${q.chet ? ' ✕ Chết' : ''}`, s.x + Math.max(0.4 * k, cMon / 2) + 10];
+    let [ten, x] = [dt ? tenGon(q.ten) : `${q.ten}${q.chet ? ' ✕ Chết' : ''}`, s.x + Math.max(0.4 * k, cMon / 2) + 10];
     g.font = phongCanvas(co, 600);
+    if (m.tay?.sao && tayO) { // ô sao của hàng đang cầm đè đầu chữ thì dời chữ sang phải
+      const [phai, tren] = [tayO.x + rongSao(m.tay.sao, cSao) / 2 + 3, tayO.y + cMon / 2];
+      if (phai > x && tayO.x < x + rongChu(g, ten, co) && tren < s.y + 4 + co / 2 && tren + cSao + 3 > s.y + 4 - co / 2) x = phai + 8;
+    }
     const de = nguoi.x + 0.3 * k > x && nguoi.x - 0.3 * k < x + rongChu(g, ten, co) && Math.abs(nguoi.y - s.y) < 0.5 * k;
     g.globalAlpha = de ? 0.4 : 1;
     chu(g, ten, x, s.y + 4, { co });

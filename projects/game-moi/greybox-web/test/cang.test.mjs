@@ -172,6 +172,13 @@ test('điện thoại 962 x 325: mọi chữ trong cảnh đủ 14 px thật, th
     assert.equal(dock.the.length, 7); // sáu thẻ và bảng máy
     dock.the.forEach((a, i) => dock.the.slice(i + 1).forEach((b) => assert.ok(!(Math.min(a.x + a.w, b.x + b.w) > Math.max(a.x, b.x) && Math.min(a.y + a.h, b.y + b.h) > Math.max(a.y, b.y)), JSON.stringify([a, b]))));
     for (const r of dock.the) assert.ok(r.y >= 0 && r.y + r.h <= 1080, JSON.stringify(r));
+    // GD-180: ô sao của hàng đang cầm không đè đầu chữ ở quầy.
+    const don = t.orders; // bỏ thẻ đơn để chữ "Phế liệu" còn lại là nhãn quầy
+    Object.assign(t, { orders: [], counter: [null, 'CGO-101', null], prompt: null });
+    Object.assign(t.player, { x: -2.6, z: -0.5, faceX: 1, faceZ: 0 }); // không có người 3D thì hàng nằm trên đầu, đứng thấp cho ô sao ngang hàng chữ
+    const xNhan = (hang) => { t.hand = hang; return ve().ra.find((r) => r.s === 'Phế liệu').x; };
+    assert.ok(xNhan('CGO-151:1') > xNhan('CGO-101'), 'nhãn chưa né ô sao');
+    Object.assign(t, { orders: don, hand: null, counter: [null, null, null] });
     const chu = (v) => v.ra.map((r) => r.s);
     // GD-166: cảng một dock thì thẻ đơn dock 2 né xuống dưới bóng đã dời sang phải (thẻ cao nhất là thẻ đơn).
     const yThe = () => Math.min(...ve().the.filter((r) => r.x > 2000).map((r) => r.y));
