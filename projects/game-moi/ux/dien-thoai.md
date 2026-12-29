@@ -160,12 +160,12 @@ Bảng neo mép phải. Cỡ và mảnh theo `ban-giao/art/ui-dien-thoai.md` (r�
 | Lưới | ô 56, hở 6, ba cột. Thấy 9 ô ở cao 325, 12 ô ở 390, hơn thì vuốt dọc. Kéo quá 8 px là vuốt, không tính là chọn. Quá số ô nhìn thấy thì có thanh cuộn mảnh 3 px ở mép phải lưới |
 | Ô | hình vật phẩm to, số ở góc, sao của Driftlife, dấu ✕ mẫu chết, dấu cờ lê cho món đang cần sửa phòng. Không có chữ tên |
 | Chọn sẵn | món đầu theo thứ tự nên thả (như `cargo.mjs` đang xếp), nên đa số trường hợp không phải với lên lưới |
-| Cột việc | tên món (tối đa 2 dòng), sao, "Thả xong còn {x} kg" (x là chỗ trống sau khi thả đúng số đang chọn, đổi theo − +, kg hiện tại đã có ở dây đai), − số + (nút 48, giữ thì chạy), nút Thả 148 x 56 sát đáy. Món một cái thì ẩn − + |
+| Cột việc | tên món (tối đa 2 dòng), sao, "Sẽ còn {x} kg" (chỉ điện thoại, x là chỗ trống sau khi thả đúng số đang chọn, đổi theo − +, kg hiện tại đã có ở dây đai), − số + (nút 48, giữ thì chạy), nút Thả 148 x 56 sát đáy. Món một cái thì ẩn − + |
 | Đóng | nút dưới cột lưới, tâm R-222, B-38, đúng chỗ nút túi. Một chỗ vừa mở vừa đóng |
 | Chạm ra ngoài | đóng. Trừ vùng cần trái (x dưới L+270): chạm ở đó là bay |
 | Mở, đóng | trượt từ phải 0,15 giây, Giảm chuyển động thì hiện ngay. Thời gian vẫn chạy |
 | Đang mở | cần trái, Oxy, mục tiêu, cảnh báo còn. Minimap, Tạm dừng (bảng phủ đúng chỗ), cần phải, Dash, Phanh, nút ngữ cảnh, Toolbelt ẩn. Đang giữ luồng hay khoan thì nhả |
-| Lỗi | đang ngạt hay hết chuyến: Thả mờ, dòng lý do thay dòng "Thả xong còn". Túi trống: hình khoang rỗng, không có nút Thả |
+| Lỗi | đang ngạt hay hết chuyến: Thả mờ, dòng lý do thay dòng "Sẽ còn". Túi trống: hình khoang rỗng, không có nút Thả |
 
 Kiểm tay một ngón (ngón cái phải, ngón trái giữ cần bay suốt), tính trên bố cục, chưa thử trên máy:
 
@@ -220,7 +220,7 @@ Không có Đóng, nút thoát duy nhất là Tiếp tục ở chỗ nút chính
 | Phần | Luật |
 |---|---|
 | Đầu màn | "Đã về trạm - Ngày {n}", "Mang về kho: {x} kg" |
-| Đồ mang về | thẻ `dt-khung-hong` 120 x 130: hình 96, số, sao hoặc `dt-chet`. Xếp giữa vùng trái, một hàng tối đa 5 thẻ ở 962 (3 ở 844), hơn thì xuống hàng và cuộn |
+| Đồ mang về | thẻ `dt-khung-hong` 120 x 130: hình 96 (cỡ lớn nhất, đừng vẽ to hơn), số, sao hoặc `dt-chet`. Xếp giữa vùng trái, một hàng tối đa 5 thẻ ở 962 (3 ở 844), hơn thì xuống hàng và cuộn |
 | Chuyến trống | `dt-ba-lo-rong` cỡ lớn giữa vùng trái, "Chuyến trống" |
 | Cột việc | "Giờ làm được gì", một câu chính, rồi mốc đạt và vật nhiệm vụ nếu có, nút Tiếp tục |
 | Chọn một món giữ lại | cùng khuôn: chạm thẻ để chọn (viền cam), cột việc ghi món giữ và "Các món còn lại sẽ mất", nút "Giữ món này" |
@@ -234,7 +234,7 @@ Câu chính lấy dòng đầu tiên đúng, chỉ đọc dữ liệu sẵn có 
 | 3 | Có nâng cấp đủ vật liệu và Tally | "Đủ đồ nâng cấp {tên}." |
 | 4 | Còn lại | "Đồ đã vào Kho." |
 
-Mảnh: không cần mảnh mới. Viền đỏ và làm mờ là CSS. Art Lead kiểm giúp một điều: hình vật phẩm có còn nét ở 96 px (192 px thật) không.
+Mảnh: không cần mảnh mới. Viền đỏ và làm mờ là CSS. Hình vật phẩm ở 96 px: Art Lead đã soi 6 món ở nét 2, dùng được, hơi mềm. Máy nét 3 chưa soi.
 
 Chưa thử trên máy. Rủi ro: lưới Xưởng và Shop không ghi tên, người chơi nhận món bằng hình, chạm mới thấy tên.
 
