@@ -11,7 +11,7 @@ import { createWorld } from '../src/core/index.mjs';
 const DT = 1 / 50;
 const SO = {
   'PlayerMovement.MaxMoveSpeed': 6, 'PlayerMovement.Acceleration': 18, 'PlayerMovement.Deceleration': 12,
-  'PlayerMovement.CornerCorrection': 0.25, 'PlayerMovement.WallSlide': true,
+  'PlayerMovement.BrakeDeceleration': 16, 'PlayerMovement.CornerCorrection': 0.25, 'PlayerMovement.WallSlide': true,
   'PlayerMovement.ExternalForceSpeedCap': 12, 'PlayerMovement.TurnSpeed': 720,
   'PlayerExtra.BodyRadius': 0.4, 'PlayerExtra.ReverseAccelerationMultiplier': 1.5, 'PlayerExtra.StuckEjectTime': 2,
   'DashProfile.DashSpeed': 15, 'DashProfile.DashDuration': 0.22, 'DashProfile.DashCooldown': 1.2,
@@ -52,18 +52,18 @@ const sang = { moveX: 1 };
 const ngam = { aimActive: true, aimX: 200, aimZ: 100 };
 const hop = (id, x, z, w, d, rotDeg = 0) => ({ id, shape: 'box', x, z, w, d, rotDeg });
 
-test('ca 1: buông phím thì dừng sau 0,5 s, đi thêm 1,50 u', () => {
+test('ca 1: choáng giữa lúc bay thì trôi theo Deceleration, không theo số tự hãm', () => {
   const ctx = tao();
-  const x0 = chay(ctx, 50, sang).x;
-  chay(ctx, 24);
-  assert.ok(ctx.player.vx > 0);
-  chay(ctx, 1);
-  gan(ctx.player.vx, 0);
-  gan(ctx.player.x - x0, 1.5);
+  chay(ctx, 50, sang);
+  phat(ctx, { stunTime: 1 });
+  const truoc = chay(ctx, 1, sang).vx;
+  chay(ctx, 10, sang);
+  gan(truoc - ctx.player.vx, 12 * 10 * DT);
+  assert.equal(ctx.player.mode, 'stunned');
 });
 
 test('ca 2 (GD-172): thả phím từ 4,8 u/s tự hãm 0,3 s, đi thêm 0,72 u, có động tác', () => {
-  const ctx = tao({ so: { 'PlayerMovement.MaxMoveSpeed': 4.8, 'PlayerMovement.Deceleration': 16 } });
+  const ctx = tao({ so: { 'PlayerMovement.MaxMoveSpeed': 4.8 } });
   const x0 = chay(ctx, 50, sang).x;
   chay(ctx, 14);
   assert.ok(ctx.player.vx > 0);
@@ -107,15 +107,13 @@ test('ca 3: đạt 6 u/s ở 0,333 s, đảo chiều về 0 sau 0,222 s và đi 
 });
 
 test('ca 4: Dash 11 bước đi 3,30 u, buông tổng 4,80 u', () => {
-  for (const [sau, tong] of [[{}, 4.8]]) {
-    const ctx = tao();
-    chay(ctx, 11, { ...ngam, dash: true });
-    gan(ctx.player.x, 103.3);
-    assert.equal(ctx.player.dashing, false);
-    gan(ctx.player.vx, 6);
-    chay(ctx, 40, sau);
-    gan(ctx.player.x, 100 + tong);
-  }
+  const ctx = tao();
+  chay(ctx, 11, { ...ngam, dash: true });
+  gan(ctx.player.x, 103.3);
+  assert.equal(ctx.player.dashing, false);
+  gan(ctx.player.vx, 6);
+  chay(ctx, 40);
+  gan(ctx.player.x, 104.8); // không giữ phím nào nên không phải thả tay: vẫn Deceleration
 });
 
 test('Dash theo hướng bay, đứng yên theo hướng ngắm', () => {

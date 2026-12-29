@@ -44,7 +44,7 @@ function reset(ctx) {
 }
 
 function stopMotion(state) {
-  Object.assign(state, { self: ZERO(), flow: ZERO(), push: ZERO(), dash: ZERO(), rim: ZERO(), pushTicks: 0, dashTicks: 0, ham: false, coBay: false });
+  Object.assign(state, { self: ZERO(), flow: ZERO(), push: ZERO(), dash: ZERO(), rim: ZERO(), pushTicks: 0, dashTicks: 0, tha: false, ham: false, coBay: false });
 }
 
 // Qua cổng: đặt người, đứng yên. Oxy, kg, bình và chuyến giữ nguyên.
@@ -205,13 +205,16 @@ function move(ctx, state, p, dt, stunned) {
   if (state.dashTicks) {
     selfAvg = { ...state.dash };
   } else {
-    // GD-172: buông phím bay là tự hãm. Trôi chậm lúc buông thì không diễn.
-    if (moving || stunned) state.ham = false;
-    else if (state.coBay && Math.hypot(state.self.x, state.self.z) >= TOC_HAM) state.ham = true;
+    // GD-172: buông phím bay là tự hãm, giảm tốc riêng. Choáng, luồng, cú đẩy, giật súng giữ Deceleration.
+    if (moving || stunned) state.tha = state.ham = false;
+    else if (state.coBay) {
+      state.tha = true;
+      state.ham = Math.hypot(state.self.x, state.self.z) >= TOC_HAM; // trôi chậm lúc buông thì không diễn
+    }
     state.coBay = moving;
-    const r = steer(state.self, keys, p, dt);
+    const r = steer(state.self, keys, state.tha ? { ...p, decel: p.brake } : p, dt);
     state.self = r.end;
-    if (!state.self.x && !state.self.z) state.ham = false;
+    if (!state.self.x && !state.self.z) state.tha = state.ham = false;
     selfAvg = r.avg;
   }
 

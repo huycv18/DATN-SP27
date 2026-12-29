@@ -1417,7 +1417,7 @@
     "DepthColumns": [{"DepthTag": "Near", "MinX": 0, "MaxX": 80}, {"DepthTag": "Mid", "MinX": 80, "MaxX": 280}, {"DepthTag": "Far", "MinX": 280, "MaxX": 480}]
   },
   "PlayerMovement": [
-    {"PlayerMovementID": "thruster_lv0", "MaxMoveSpeed": 4.8, "Acceleration": 18, "Deceleration": 16, "BrakeDeceleration": 36, "TurnSpeed": null, "AimIndependent": true, "WallSlide": true, "CornerCorrection": 0.25, "ExternalForceSpeedCap": 12, "CargoSpeedMultiplier": 1}
+    {"PlayerMovementID": "thruster_lv0", "MaxMoveSpeed": 4.8, "Acceleration": 18, "Deceleration": 12, "BrakeDeceleration": 16, "TurnSpeed": null, "AimIndependent": true, "WallSlide": true, "CornerCorrection": 0.25, "ExternalForceSpeedCap": 12, "CargoSpeedMultiplier": 1}
   ],
   "DashProfile": [
     {"DashProfileID": "dash_lv0", "DashSpeed": 15, "DashDuration": 0.22, "DashCooldown": 1.2, "DashOxyCost": 4, "InvulnerabilityDuration": 0.2, "DashDirectionMode": "MovementOrAim"}

@@ -97,7 +97,7 @@ export const BUOC = [
 export const dangDanhBoss = (ctx) => ctx.map?.scene === 'cinder' && ['p1', 'transition', 'p2'].includes(ctx.boss?.state);
 const CUA_TRAN = new Set(['tut.t63', 'tut.t14', 'tut.t39', 'tut.t19']); // hết Oxy, né đòn, giữ Tether
 // Bài của ngày đầu: ai đã giao đơn đầu (C1.8) thì đã làm qua, không nhắc lại.
-const NHAP_MON = new Set(['01', '02', '03', '04', '05', '06', '07', '08', '09', '11', '12', '21', '22', '23', '24', '31', '38'].map((n) => `tut.t${n}`).concat('demo.run'));
+const NHAP_MON = new Set(['01', '02', '03', '04', '06', '07', '08', '09', '11', '12', '21', '22', '23', '24', '31', '38'].map((n) => `tut.t${n}`).concat('demo.run'));
 
 /** Bộ nhớ của một lần mở trang. goi(manDangMo, giay) trả { ma, phim, canh, dich, nhay } hoặc null. giay là giờ thật, chạy cả khi đứng. */
 export function createChiDan(ctx) {

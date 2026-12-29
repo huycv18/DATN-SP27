@@ -264,6 +264,13 @@ test('Cài đặt: tám mục lưu được, giá trị lạ về mặc định,
   assert.match(css, /--ui-co-ten:38px/);
 });
 
+test('GD-172: bản lưu cài đặt cũ còn mục phím phanh thì bỏ qua, mục khác giữ nguyên', async () => {
+  const cd = await import('../src/data/cai-dat.mjs');
+  cd.napCaiDat({ getItem: () => '{"phim":{"brake":"Space"},"brake":"LT","amTong":30,"nhanVat":"mei"}', setItem: () => {} });
+  assert.deepEqual([cd.mucAm().tong, cd.nhanVat()], [30, 'mei']);
+  cd.napCaiDat(null);
+});
+
 test('Bảng phím ở Cài đặt khớp phím mà game đang đọc', async () => {
   const { phimTach } = await import('../src/ui/man/chung.mjs');
   const { createInput } = await import('../src/core/input.mjs');

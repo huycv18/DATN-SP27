@@ -8,6 +8,7 @@ const REQUIRED = {
   maxSpeed: 'PlayerMovement.MaxMoveSpeed',
   accel: 'PlayerMovement.Acceleration',
   decel: 'PlayerMovement.Deceleration',
+  brake: 'PlayerMovement.BrakeDeceleration', // chỉ lúc tự hãm khi thả tay
   cornerCorrection: 'PlayerMovement.CornerCorrection',
   wallSlide: 'PlayerMovement.WallSlide',
   forceCap: 'PlayerMovement.ExternalForceSpeedCap',
