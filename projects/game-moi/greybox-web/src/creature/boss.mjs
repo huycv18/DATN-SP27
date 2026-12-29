@@ -42,7 +42,11 @@ export function createBoss(ctx, shared) {
     const def = so.BossDefinition[ID];
     const crack = so.BossPart['BS-1-LOI-NAC'];
     const p2 = so.BossPhase['BS-1-P2'];
-    const attack = (id) => ({ ...attackDef(t, id), ignoreSight: true }); // xúc tu và trụ không che đòn của boss
+    const bu = Math.min(def.RetryTelegraphMax, (ctx.game?.flags?.bossThua ?? 0) * def.RetryTelegraphStep); // thua rồi thì báo lâu hơn (72a)
+    const attack = (id) => {
+      const d = attackDef(t, id);
+      return { ...d, telegraph: d.telegraph + bu, ignoreSight: true }; // xúc tu và trụ không che đòn của boss
+    };
     const set = (id) => (id ? list(rowOf(t, 'AttackSet', 'AttackSetID', id).AttackIDs).map(attack) : []);
     const turn = (id) => {
       const h = so.BossPhase[id];
@@ -171,6 +175,7 @@ export function createBoss(ctx, shared) {
 
   function start() {
     if (b.state !== 'idle') return;
+    num = numbers(); // đọc lại số lần thua đúng lúc trận bắt đầu (72a)
     b.state = 'p1';
     b.next = 1;
   }

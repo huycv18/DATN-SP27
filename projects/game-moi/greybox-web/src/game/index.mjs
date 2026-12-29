@@ -453,6 +453,8 @@ function ketThuc(ctx, outcome, exitKind, cargo) {
     }
   } else if (outcome === 'failed') {
     g.flags.soHong = (g.flags.soHong ?? 0) + 1;
+    // Thua khi trận Scrapmaw đang chạy: lần sau nó báo đòn lâu hơn (72a).
+    if (['p1', 'transition', 'p2'].includes(ctx.boss?.state)) g.flags.bossThua = (g.flags.bossThua ?? 0) + 1;
     // Vật nhiệm vụ không mất hẳn (D-EXP-32, xuất hiện lại ở chỗ lấy) nên không nằm trong phần để chọn.
     const chon = [...stacks.filter((s) => !laNhiemVu(ctx, s.itemId)).map((s) => ({ itemId: s.itemId })), ...specimens.map((m) => ({ specimen: m }))];
     g.pendingKeep = chon.length ? chon : null;

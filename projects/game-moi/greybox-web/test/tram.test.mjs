@@ -988,3 +988,11 @@ test('Đã về trạm (GD-154): câu việc tiếp theo nói còn thiếu gì �
   Object.assign(g.storage.items, { 'RES-102': 4, 'RES-104': 1 });
   assert.equal(xem().mo.viec, 'Đủ đồ sửa Khoang neo.');
 });
+
+test('72a: chỉ đếm lần thua khi trận Scrapmaw đang chạy, thoát chuyến hay rút về thì không', async () => {
+  const { ctx, g } = await moi();
+  const sang = g.phase;
+  const thu = (ket, state) => { g.phase = sang; ctx.boss = state && { state }; chuyen(ctx, ket); if (g.pendingKeep) game.giuMot(ctx, null); return g.flags.bossThua ?? 0; };
+  assert.deepEqual([thu('failed', null), thu('failed', 'idle'), thu('failed', 'dead'), thu('quit', 'p1'), thu('extracted', 'p2')], [0, 0, 0, 0, 0]);
+  assert.deepEqual([thu('failed', 'p1'), thu('failed', 'transition'), thu('failed', 'p2')], [1, 2, 3]);
+});

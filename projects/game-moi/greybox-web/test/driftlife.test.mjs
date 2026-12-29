@@ -735,3 +735,18 @@ test('Scrapmaw: húc xong thì dội ngược 2,8 u không gây sát thương, l
   assert.equal(w.log.filter((e) => e.name === 'creature:hit').length, truoc);
   assert.equal(w.ctx.boss.core.attack, null);
 });
+
+test('72a: mỗi lần thua Scrapmaw thì lần sau mọi đòn báo lâu thêm 0,05 giây, tối đa 0,2', async () => {
+  const thay = [];
+  for (const thua of [0, 1, 4, 9]) {
+    const w = await arena(41, 2);
+    w.ctx.game.flags.bossThua = thua;
+    w.emit('boss:cheat', { lam: 'lai' }); // trận mới đọc lại cờ
+    place(w.ctx, 41, 2);
+    breakAnchors(w);
+    w.run(2.02);
+    until(w, () => part(w.ctx, 'BS-1').attack?.name === 'scrapmaw_charge_long', () => { w.ctx.player.invulnerable = true; });
+    thay.push(Math.round(part(w.ctx, 'BS-1').attack.telegraph * 100) / 100);
+  }
+  assert.deepEqual(thay, [1, 1.05, 1.2, 1.2]);
+});

@@ -187,6 +187,7 @@ function publishAttack(a) {
   const line = def.shape === 'line';
   v.attack = {
     name, phase, t, shape: def.shape,
+    telegraph: def.telegraph, // giây báo thật của đòn, vệt báo đầy theo số này
     x: line && phase !== 'telegraph' ? originX : v.x,
     z: line && phase !== 'telegraph' ? originZ : v.z,
     dirDeg: Math.atan2(dirZ, dirX) * DEG,
