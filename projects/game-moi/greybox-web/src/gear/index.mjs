@@ -5,7 +5,7 @@ import { weaponStats, miningStats, captureProfile, stasisProfile, num, yes } fro
 import { emptyCargo, addStack, takeStack, addSpecimen, takeSpecimen, addDrop, troiDrops, recount } from './cargo.mjs';
 import { rayCircle, chamThan, blocked } from './geometry.mjs';
 import { toolReason, handRule } from './nguon.mjs';
-import { SCREEN_W, SCREEN_H } from '../core/camera.mjs';
+import { SCREEN_W, SCREEN_H, PX_U } from '../core/camera.mjs';
 import { mayManCham } from '../data/cai-dat.mjs';
 
 const states = new WeakMap();
@@ -83,11 +83,16 @@ export function handCapture(ctx, id) {
 }
 
 // Con trỏ chỉ một điểm trên sàn, còn xúc tu và tấm neo của Scrapmaw vẽ cao hơn sàn: chỉ vào hình thì tia bay vọt qua.
-// Con trỏ đang nằm trên hình thì trả điểm dưới sàn của đúng chỗ đó.
+// Con trỏ đang nằm trên hình thì trả điểm dưới sàn của đúng chỗ đó. Scrapmaw pha 2 thì chuột trên hình thân tính là tâm thân (luật 66d).
 export function chiXucTu(ctx) {
   const { aimX: x, aimZ: z } = ctx.input;
   const cam = ctx.camera;
-  for (const c of cam && ctx.boss ? ctx.creatures ?? [] : []) {
+  const b = ctx.boss;
+  if (cam && b?.state === 'p2' && ctx.input.chuot) {
+    const [s, t] = [cam.toScreen(x, z), cam.toScreen(b.x, b.z)];
+    if (Math.hypot(s.x - t.x, s.y - t.y) <= SO_TAM.hinhThan * PX_U * cam.scale()) return { x: b.x, z: b.z };
+  }
+  for (const c of cam && b ? ctx.creatures ?? [] : []) {
     if (!c.den) continue;
     const s = cam.toScreen(x, z);
     for (const h of SO_TAM.caoXucTu) {

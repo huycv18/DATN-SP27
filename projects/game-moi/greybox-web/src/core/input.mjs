@@ -171,7 +171,7 @@ export function createInput(target, { toCanvas, canvas, cham = false } = {}) {
         const dai = Math.max(1, Math.hypot(v.x, v.z));
         move = { x: v.x / dai, z: v.z / dai };
       }
-      const out = { moveX: move.x, moveZ: move.z, aimX: 0, aimZ: 0, aimActive: false };
+      const out = { moveX: move.x, moveZ: move.z, aimX: 0, aimZ: 0, aimActive: false, chuot: false };
       const ngam = nguonDs.find((n) => n.ngam);
       if (ngam) ngamCan = true;
       if (ngamCan) {
@@ -187,6 +187,7 @@ export function createInput(target, { toCanvas, canvas, cham = false } = {}) {
         out.aimX = w.x;
         out.aimZ = w.z;
         out.aimActive = true;
+        out.chuot = true;
       }
       for (const [name, codes] of Object.entries(HELD)) out[name] = codes.some((c) => down.has(c)) || nguonDs.some((n) => !!n.giu[name]);
       out.dash = latched.dash;

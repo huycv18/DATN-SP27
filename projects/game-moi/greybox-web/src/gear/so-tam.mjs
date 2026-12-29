@@ -5,6 +5,7 @@ export const SO_TAM = {
   noticeSeconds: 2,    // TẠM: thời gian hiện dòng lý do
   nodeRadius: 0.6,     // TẠM: bán kính trúng của node khi khoan
   caoXucTu: [0, 0.5, 1, 1.5, 2], // TẠM: u, các độ cao của xúc tu và tấm neo Scrapmaw trên hình, để con trỏ chỉ vào hình là trúng (GD-147)
+  hinhThan: 2.4,       // TẠM: u trên màn, vòng quanh thân, đầu, khoang ngực Scrapmaw pha 2, không tính càng và đuôi (luật 66d). Hình 3D khác vùng thì đổi số này
   noiXucTu: 0.4,       // TẠM: u, con trỏ lệch ra ngoài mép hình chừng này vẫn tính
   feedbackSeconds: 2,  // GIAO-DIEN.md: thẻ phản hồi lúc bắt giữ 2 giây
 };

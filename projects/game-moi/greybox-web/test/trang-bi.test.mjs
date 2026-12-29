@@ -3,7 +3,9 @@ import { readFileSync } from 'node:fs';
 import { test, assert, gan, docJson, busGia } from './khung.mjs';
 import * as gear from '../src/gear/index.mjs';
 import * as player from '../src/player/index.mjs';
-import { createCamera, datRong, RONG_CHUAN } from '../src/core/camera.mjs';
+import { chiXucTu } from '../src/gear/index.mjs';
+import { chamThan } from '../src/gear/geometry.mjs';
+import { createCamera, datRong, RONG_CHUAN, PX_U } from '../src/core/camera.mjs';
 import { datManCham } from '../src/data/cai-dat.mjs';
 import { createArrows, conDich } from '../src/render/hazard.mjs';
 import { thayTrenMan } from '../src/render/nhan.mjs';
@@ -791,5 +793,30 @@ test('dấu đích: máy tính giữ nguyên 37c, không có dấu', () => {
   for (const u of [LEN, XUONG]) {
     const r = banThu([o11('eel', u)], u);
     assert.deepEqual([r.trung, r.dich], [[], null]);
+  }
+});
+
+test('66d: Scrapmaw pha 2 thì chuột trên hình thân là ngắm vào tâm thân, đủ mọi hướng đứng, vỏ mở hay khép', () => {
+  const camera = createCamera({ x: 46, z: 5 });
+  const than = { x: 48, z: 6, radius: 1.6 }; // vòng trúng đạn của lõi
+  const boss = { state: 'p2', x: than.x, z: than.z };
+  const tam = camera.toScreen(than.x, than.z);
+  const chi = (dx, dy, them = {}) => { // con trỏ lệch tâm thân (dx, dy) u trên màn
+    const p = camera.toWorld(tam.x + dx * PX_U * camera.scale(), tam.y + dy * PX_U * camera.scale());
+    return { diem: p, ra: chiXucTu({ camera, creatures: [], boss: { ...boss, ...them.boss }, input: { aimX: p.x, aimZ: p.z, chuot: them.chuot ?? true } }) };
+  };
+  for (let k = 0; k < 16; k++) {
+    const g = (k * Math.PI) / 8;
+    const me = { x: than.x + Math.cos(g) * 6, z: than.z + Math.sin(g) * 6 };
+    for (const r of [0, 0.8, 1.6, 2.35]) { // từ giữa ra tới mép thân, lõi hình 3D cao chừng 1,8 u trên màn
+      for (let j = 0; j < 12; j++) {
+        const { ra } = chi(Math.cos((j * Math.PI) / 6) * r, Math.sin((j * Math.PI) / 6) * r);
+        const d = Math.hypot(ra.x - me.x, ra.z - me.z);
+        assert.ok(chamThan(than, me.x, me.z, (ra.x - me.x) / d, (ra.z - me.z) / d) !== null, `đứng hướng ${k}, chuột ${r} u hướng ${j}: trượt`);
+      }
+    }
+  }
+  for (const [ten, c] of [['ngoài thân', chi(2.6, 0)], ['chưa sang pha 2', chi(1.8, 0, { boss: { state: 'p1' } })], ['cần, ngón tay', chi(1.8, 0, { chuot: false })]]) {
+    assert.deepEqual(c.ra, c.diem, ten + ': giữ nguyên điểm ngắm');
   }
 });
