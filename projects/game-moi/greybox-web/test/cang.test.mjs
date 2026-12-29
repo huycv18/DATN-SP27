@@ -171,6 +171,14 @@ test('điện thoại 962 x 325: mọi chữ trong cảnh đủ 14 px thật, th
     dock.the.forEach((a, i) => dock.the.slice(i + 1).forEach((b) => assert.ok(!(Math.min(a.x + a.w, b.x + b.w) > Math.max(a.x, b.x) && Math.min(a.y + a.h, b.y + b.h) > Math.max(a.y, b.y)), JSON.stringify([a, b]))));
     for (const r of dock.the) assert.ok(r.y >= 0 && r.y + r.h <= 1080, JSON.stringify(r));
     const chu = (v) => v.ra.map((r) => r.s);
+    // GD-166: cảng một dock thì thẻ đơn dock 2 né xuống dưới bóng đã dời sang phải (thẻ cao nhất là thẻ đơn).
+    const yThe = () => Math.min(...ve().the.filter((r) => r.x > 2000).map((r) => r.y));
+    const [chang, cu] = [t.stage, ctx.game.milestones];
+    t.stage = 'tam';
+    const coBong = yThe();
+    ctx.game.milestones = { ...cu, 'C1.6': 1 };
+    assert.ok(coBong > yThe(), `${coBong} ${yThe()}`);
+    [t.stage, ctx.game.milestones] = [chang, cu];
     assert.ok(chu(dock).includes('Dock 2: có tàu') && !chu(dock).some((s) => /Làm mát|Ô cất|Dock 1|\d\/100|Loose Bolt/.test(s)), chu(dock).join(' | '));
     const { cooling, waste } = t.layout;
     assert.ok(chu(xem({ x: cooling.x + 2, z: cooling.z }, null)).includes('Làm mát'));

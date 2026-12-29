@@ -55,13 +55,23 @@ export function moHinh(ctx) {
 export const thaoTac = ({ ctx, doi, lam }) => ({ xongBaoCao: () => doi({ xemBaoCao: false }), muaOxy: () => lam(() => game.muaTikko(ctx)) });
 
 function bongOxy() {
-  const { file, o, rong, cao } = BONG_HINH;
-  const e = el('div');
+  const { file, o, rong, cao, net } = BONG_HINH;
+  const e = el('canvas', 'ui-bong-oxy'); // cỡ hiện do kieu.mjs
   e.dataset.bong = 'oxy';
-  Object.assign(e.style, { width: `${rong}px`, height: `${cao}px`, flex: 'none', backgroundSize: `${rong}px ${cao * o.length}px`, backgroundPosition: `0 ${-o.indexOf('oxy') * cao}px` });
   e.setAttribute('role', 'img');
   e.setAttribute('aria-label', 'Tikko mời mua bình Oxy bằng Tally');
-  urlHinh(file).then((u) => { e.style.backgroundImage = `url("${u}")`; });
+  const g = e.getContext?.('2d');
+  if (!g) return e;
+  const anh = new Image();
+  anh.onload = () => requestAnimationFrame(() => {
+    // Vẽ đúng số điểm ảnh của màn: thu thẳng từ nền CSS thì vỡ nét trên điện thoại.
+    // Ít nhất 124 px: màn chạm có thể bật sau khi dựng, lúc đo khung còn nhỏ hơn cỡ sẽ hiện.
+    e.width = Math.round(Math.max(e.getBoundingClientRect().width, 124) * devicePixelRatio);
+    e.height = Math.round((e.width * cao) / rong);
+    g.imageSmoothingQuality = 'high';
+    g.drawImage(anh, 0, o.indexOf('oxy') * cao * net, rong * net, cao * net, 0, 0, e.width, e.height);
+  });
+  urlHinh(file).then((u) => { anh.src = u; });
   return e;
 }
 
@@ -76,33 +86,34 @@ function moiOxy(nutMua) {
 export function dung(mo, lam = {}) {
   const muaOxy = () => nut({ chu: mo.oxy.chu, khoa: 'oxy', tat: !!mo.oxy.lyDo, lyDo: mo.oxy.lyDo, lam: lam.muaOxy });
   const co = (d) => !/^\+?0( Tally)?$/.test(String(d.so)); // dòng bằng 0 thì bỏ
-  return man({
+  const mat = mo.mat.length > 0 || Number(mo.roi) > 0; // phiên không mất gì thì không có khung Mất
+  const e = man({
     ten: 'Báo cáo phiên',
     than: [
       panel({
         ten: 'Kiếm được', khoa: 'bao-cao', trang: true,
         con: [
-          el('div', 'ui-so-chinh', mo.tong), el('div', 'ui-phu', mo.vi),
+          el('div', 'ui-tong', [el('div', 'ui-so-chinh', mo.tong), el('div', 'ui-phu', mo.vi)]),
           hang({ nhan: 'Đơn giao được', giaTri: mo.don }),
           mo.tien.filter(co).map((d) => hang({ nhan: d.ten, giaTri: d.so })),
           !mo.tam && [hang({ nhan: 'Uy tín', giaTri: mo.uyTin }), hang({ nhan: 'Cảng', giaTri: mo.hang }), mo.giuQuyen && el('div', 'ui-phu', mo.giuQuyen)],
           mo.oxy && [el('b', 'ui-muc', 'Tikko bán'), mo.bong ? moiOxy(muaOxy()) : muaOxy()],
         ],
       }),
-      panel({
+      mo.giu.length > 0 && panel({ ten: 'Thành phẩm về kho', khoa: 'kho', con: mo.giu.map((d) => hang({ nhan: d.ten, giaTri: d.so })) }),
+      mat && panel({
         ten: 'Mất', khoa: 'mat',
         con: [
-          !mo.mat.length && !Number(mo.roi) ? el('p', null, 'Không phí gì') : [
-            Number(mo.roi) > 0 && hang({ nhan: 'Tàu bỏ đi', giaTri: mo.roi, muc: 'thieu' }),
-            mo.mat.map((d) => hang({ nhan: d.ten, giaTri: d.so, muc: 'thieu' })),
-            mo.lyDo && el('div', 'ui-phu', `Chậm nhất ở: ${mo.lyDo}`),
-          ],
-          mo.giu.length > 0 && [el('b', 'ui-muc', 'Thành phẩm về kho'), mo.giu.map((d) => hang({ nhan: d.ten, giaTri: d.so }))],
+          Number(mo.roi) > 0 && hang({ nhan: 'Tàu bỏ đi', giaTri: mo.roi, muc: 'thieu' }),
+          mo.mat.map((d) => hang({ nhan: d.ten, giaTri: d.so, muc: 'thieu' })),
+          mo.lyDo && el('div', 'ui-phu', `Chậm nhất ở: ${mo.lyDo}`),
         ],
       }),
     ],
     chan: laFocus(nut({ chu: 'Tiếp tục', phim: 'Enter', chinh: true, lui: true, lam: lam.xongBaoCao })),
   });
+  e.classList.add('ui-bao-cao');
+  return e;
 }
 
 export const mau = {

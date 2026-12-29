@@ -117,6 +117,27 @@ html.cham .ui-goc.dt-may .ui-cang-menu .mon{min-height:calc(20px*var(--px));gap:
 html.cham .ui-goc.dt-may .ui-cang-menu .mon .ui-icon{width:calc(20px*var(--px));height:calc(20px*var(--px))}
 html.cham .ui-goc.dt-may .ui-cang-menu .mon :is(b,small){font-size:inherit}
 html.cham .ui-chi-dan{font-size:calc(14px*var(--px))}
+/* Báo cáo phiên trên điện thoại (GD-166): chữ 14 px thật, khung Kiếm được rộng gấp đôi để bóng Tikko đứng cạnh nút. */
+.ui-bong-oxy{flex:none;width:240px;height:132px}
+.ui-tong{display:flex;flex-direction:column;gap:10px}
+html.cham .ui-goc.dt-may .ui-bao-cao{font-size:calc(14px*var(--px));gap:calc(6px*var(--px));padding:calc(6px*var(--px)) calc(32px*var(--px))}
+html.cham .ui-goc.dt-may .ui-bao-cao .ui-dau{min-height:0}
+html.cham .ui-goc.dt-may .ui-bao-cao h1{font-size:calc(17px*var(--px));line-height:1.2}
+/* Khung Kiếm được chiếm trọn cột trái, "về kho" và "Mất" chồng nhau ở cột phải: ba cột ngang thì nút mua Oxy tụt dưới mép. */
+html.cham .ui-goc.dt-may .ui-bao-cao .ui-than{gap:calc(8px*var(--px));flex-flow:column wrap;align-content:flex-start}
+html.cham .ui-goc.dt-may .ui-bao-cao .ui-panel{padding:calc(8px*var(--px));gap:calc(4px*var(--px));flex:1 1 0;width:calc(34% - 4px*var(--px))}
+html.cham .ui-goc.dt-may .ui-bao-cao .ui-panel.trang{flex:0 0 100%;width:calc(66% - 4px*var(--px))}
+html.cham .ui-goc.dt-may .ui-bao-cao .ui-panel.trang:only-child{width:100%}
+html.cham .ui-goc.dt-may .ui-bao-cao :is(h2,.ui-muc){font-size:calc(15px*var(--px));line-height:1.2}
+html.cham .ui-goc.dt-may .ui-bao-cao .ui-so-chinh{font-size:calc(22px*var(--px))}
+html.cham .ui-goc.dt-may .ui-bao-cao .ui-panel-than{gap:calc(2px*var(--px));padding-block:0;touch-action:pan-y}
+html.cham .ui-goc.dt-may .ui-bao-cao .ui-panel-than>*{flex:none}
+html.cham .ui-goc.dt-may .ui-bao-cao .ui-tong{flex-direction:row;align-items:baseline;gap:calc(10px*var(--px))}
+html.cham .ui-goc.dt-may .ui-bao-cao .ui-hang{min-height:calc(20px*var(--px))}
+html.cham .ui-goc.dt-may .ui-bao-cao .ui-muc{min-height:0;margin:0;padding:0}
+html.cham .ui-goc.dt-may .ui-bao-cao :is(.ui-phu,.ui-ly-do,.ui-chan .ui-nut){font-size:calc(14px*var(--px))}
+html.cham .ui-goc.dt-may .ui-bao-cao :is(.ui-chan,.ui-chan .ui-nut){min-height:calc(48px*var(--px))}
+html.cham .ui-goc.dt-may .ui-bao-cao [data-bong]{width:calc(124px*var(--px));height:calc(68.2px*var(--px))}
 html.cham .ui-chi-dan kbd{all:unset;font-weight:800;color:var(--ui-amber)}
 /* Trạm: nằm giữa cần trái và hàng bốn nút (ui/cham.mjs .dt-tram), câu dài thì xuống dòng. */
 html.cham .ui-chi-dan[data-o=tram]{display:block;white-space:normal;text-align:center;transform:none;width:fit-content;margin:0 auto;padding:calc(6px*var(--px)) calc(14px*var(--px));
