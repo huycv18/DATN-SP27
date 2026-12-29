@@ -67,6 +67,10 @@ export const BUOC = [
   { id: 'tut.t26', khi: man('baocao'), xong: (s) => s.man !== 'baocao' && s.lucBuoc['tut.t26'] > 0 },
 ];
 
+/** Đang đánh Scrapmaw thì chỉ hiện chỉ dẫn của trận, câu khác chờ xong trận. */
+export const dangDanhBoss = (ctx) => ctx.map?.scene === 'cinder' && ['p1', 'transition', 'p2'].includes(ctx.boss?.state);
+const CUA_TRAN = new Set(['demo.oxy25', 'tut.t14', 'tut.t39', 'tut.t19']); // hết Oxy, né đòn, giữ Tether
+
 /** Bộ nhớ của một lần mở trang. goi(manDangMo, giay) trả { ma, phim, canh, dich, nhay } hoặc null. giay là giờ thật, chạy cả khi đứng. */
 export function createChiDan(ctx) {
   let dem = {};
@@ -114,10 +118,11 @@ export function createChiDan(ctx) {
         ngach: ganNhat(p, (ctx.map.pockets ?? []).filter((v) => v.open).flatMap((v) => v.mouths), 13),
       };
       let chon = null;
+      const tran = dangDanhBoss(ctx);
       for (const b of BUOC) {
         if (hoc[b.id] || chuyen.has(b.id)) continue;
         if (b.xong?.(s) && (!b.sau || hoc[b.sau])) { hoc[b.id] = 1; continue; }
-        if (!chon && (!b.sau || hoc[b.sau]) && b.khi(s)) chon = b;
+        if (!chon && (!tran || CUA_TRAN.has(b.id)) && (!b.sau || hoc[b.sau]) && b.khi(s)) chon = b;
       }
       if (!chon) return null;
       if (!daKeu.has(chon.id)) { daKeu.add(chon.id); ctx.events?.emit('ui:goiy', { id: chon.id }); } // gợi ý hiện lần đầu: có tiếng

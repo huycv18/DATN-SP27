@@ -1,6 +1,6 @@
 // Vẽ một khung: nền trời, L4, L3, bóng, L2, bóng, sàn L1, vật đứng L1, L0, lớp đè.
 // Chỉ đọc ctx. Không ghi nhánh nào ngoài ctx.render.
-import { PX_U, DEFAULT_PROJECTION, SCREEN_W, SCREEN_H, RONG_CHUAN } from '../core/camera.mjs';
+import { PX_U, DEFAULT_PROJECTION, SCREEN_W, SCREEN_H, RONG_CHUAN, doiCanh } from '../core/camera.mjs';
 import { param } from '../core/params.mjs';
 import { MAU, shade } from './mau.mjs';
 import { footprint, screenBox, sortScene, shadowParams, lookDistance, blendReceiver, pointInPoly, hull, shadowPoint, receiverUnder, matNhan, BONG_TAU } from './hinh.mjs';
@@ -1113,12 +1113,19 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     return { items, casters: phongNay ? casters.filter((s) => !phongNay.an(s.x, s.z)) : casters, self, duoiTranh };
   }
 
-  // Scrapmaw đổi pha: nhớ lúc đổi để thu nhỏ dần. Rung màn theo số ở VfxProfile.csv (tắt khi Giảm chuyển động).
+  // Rung màn theo số ở VfxProfile.csv (tắt khi Giảm chuyển động): dời camera trong lúc vẽ rồi draw() trả lại, nên cảnh vẫn đủ tới
+  // mép và HUD đứng yên. Số rung là px trên màn thật. Màn chạm rung bằng một nửa.
+  function rungCanh(cam, time) {
+    const manh = dungCu.rung() * (caiDat.mayManCham() ? 0.5 : 1);
+    if (!manh) return;
+    const ao = (manh * SCREEN_H) / (canvas.clientHeight || SCREEN_H);
+    doiCanh(cam, Math.sin(time * 71) * ao, Math.cos(time * 83) * ao);
+  }
+
+  // Scrapmaw đổi pha: nhớ lúc đổi để thu nhỏ dần.
   function nhipBoss(time) {
     const nay = ctx.boss?.state ?? null;
     if (nay !== bossCu.state) bossCu = { state: nay, luc: ['p1', 'transition', 'p2'].includes(bossCu.state) ? time : -9, thay: ['p1', 'transition', 'p2'].includes(bossCu.state) };
-    const manh = dungCu.rung();
-    if (canvas.style) canvas.style.transform = manh ? `translate(${(Math.sin(time * 71) * manh).toFixed(1)}px, ${(Math.cos(time * 83) * manh).toFixed(1)}px)` : '';
   }
 
   const dropsHere = () => (ctx.drops ?? []).filter((d) => d.scene === (ctx.map?.scene ?? 'wake'));
@@ -1347,6 +1354,11 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
 
   return {
     draw(view) {
+      const cam = view.camera;
+      const [x, z] = [cam?.x, cam?.z];
+      try { this.veKhung(view); } finally { if (cam) Object.assign(cam, { x, z }); }
+    },
+    veKhung(view) {
       if (dungCu.giuHinh(view.time)) return; // khựng hình sau cú trúng, mô phỏng vẫn chạy
       const started = performance.now();
       ctx.render.stats.cho = false; // đang phủ tối chờ hình, main.mjs ẩn giao diện theo cờ này
@@ -1411,6 +1423,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       gioVe = time;
       const c = mapCache();
       followAngle(c, cam.dragging);
+      rungCanh(cam, time);
       sky(cam, time);
 
       const k = cam.scale();

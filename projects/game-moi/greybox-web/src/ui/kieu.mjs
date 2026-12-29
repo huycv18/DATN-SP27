@@ -119,6 +119,8 @@ html.cham .ui-goc.dt-may .ui-cang-menu .mon :is(b,small){font-size:inherit}
 html.cham .ui-chi-dan{font-size:calc(14px*var(--px))}
 html.cham .ui-chi-dan kbd{all:unset;font-weight:800;color:var(--ui-amber)}
 html.cham .ui-chi-dan[data-o=bay]{bottom:calc((74px + max(16px,env(safe-area-inset-bottom)))*var(--px))}
+/* Đánh Scrapmaw: camera kẹp người xuống thấp, thanh ở đáy đè lên chân nên đưa lên dưới nhãn tên khu. */
+html.cham .ui-chi-dan[data-o=tran]{top:calc((40px + env(safe-area-inset-top))*var(--px));bottom:auto}
 .ui-kem-icon{display:inline-flex;align-items:center;gap:12px}
 .ui-the .duoi,.ui-the-nut .duoi{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .ui-the .so,.ui-the-nut .so{font-weight:700}

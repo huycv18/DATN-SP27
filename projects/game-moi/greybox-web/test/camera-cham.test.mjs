@@ -1,7 +1,7 @@
 // GD-156: camera gần hơn trên màn chạm. Máy tính phải ra y hệt bản 138.
 import { test, assert, gan, docJson } from './khung.mjs';
 import { createWorld } from '../src/core/world.mjs';
-import { createCamera, soCham } from '../src/core/camera.mjs';
+import { createCamera, doiCanh, soCham } from '../src/core/camera.mjs';
 import { createGongSuc } from '../src/core/gong-suc.mjs';
 import { DT } from '../src/core/loop.mjs';
 import { datManCham, napCaiDat } from '../src/data/cai-dat.mjs';
@@ -150,13 +150,13 @@ test('màn chạm: lệch về Scrapmaw trôi không quá 60 px/s, lúc vào tr�
   assert.ok(nhanh <= 60, `trôi ${nhanh.toFixed(0)} px/s`);
 });
 
-test('màn chạm: đánh Scrapmaw size 4,2, chân người nằm giữa hai dải, pha 2 quanh lõi lệch 1,5 u', async () => {
+test('màn chạm: đánh Scrapmaw size 4,6, chân người nằm giữa hai dải, pha 2 quanh lõi lệch 1,5 u', async () => {
   const t = await thu(true);
   t.ctx.map = { scene: 'cinder' };
   const p = Object.assign(t.ctx.player, { x: 30, z: 12 });
   const boss = (dx, dz, them = {}) => { t.ctx.boss = { state: 'p1', x: p.x + dx, z: p.z + dz, core: { x: 30, z: 12 }, ...them }; t.bay(0, 0, 8); return t.ctx.camera; };
   const chan = () => t.ctx.camera.toScreen(p.x, p.z).y;
-  gan(boss(8, 8).size, 4.2, 1e-3);
+  gan(boss(8, 8).size, 4.6, 1e-3);
   gan(chan(), 1080 - 240, 0.5, 'boss phía trên màn: chân dừng trên dãy ô dụng cụ');
   boss(-8, -8);
   assert.ok(chan() >= 173 - 0.5, `boss phía dưới màn: chân sát mép trên ${chan()}`);
@@ -172,6 +172,18 @@ test('màn chạm: đánh Scrapmaw size 4,2, chân người nằm giữa hai d�
     t.bay(0, 0, 0.02);
     assert.ok(Math.abs(chan() - truoc) <= 4, `bước ${i}: chân nhảy ${Math.abs(chan() - truoc).toFixed(0)} px`);
     truoc = chan();
+  }
+});
+
+test('rung màn: doiCanh xê cả cảnh đúng số px trên màn', () => {
+  for (const yaw of [45, 30]) {
+    const c = createCamera();
+    c.yawDeg = yaw;
+    const truoc = c.toScreen(3, 7);
+    doiCanh(c, 9, -4);
+    const sau = c.toScreen(3, 7);
+    gan(sau.x - truoc.x, 9, 1e-6);
+    gan(sau.y - truoc.y, -4, 1e-6);
   }
 });
 

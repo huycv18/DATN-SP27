@@ -515,9 +515,10 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
       const r = canvas.getBoundingClientRect();
       const k = mo && ctx.data?.MapDisplay ? khungBanDo(ctx, 'minimap') : null;
       const ti = r.width / SCREEN_W;
-      // Khung 112 x 80 của Art, tâm trùng bản đồ vẽ trên canvas.
-      const khungMap = k ? { left: r.left + (k.x + k.w / 2) * ti - 56, top: r.top + (k.y + k.h / 2) * ti - 40 } : null;
-      if (khungMap) Object.assign(banDo.style, { left: `${khungMap.left}px`, top: `${khungMap.top}px`, width: '112px', height: '80px' });
+      // Khung của Art ôm bản đồ vẽ trên canvas, chừa viền 11 x 8 px. Đánh Scrapmaw bản đồ còn nửa cỡ thì khung thu theo.
+      const [kw, kh] = k ? [k.w * ti + 22, k.h * ti + 16] : [0, 0];
+      const khungMap = k ? { left: r.left + (k.x + k.w / 2) * ti - kw / 2, top: r.top + (k.y + k.h / 2) * ti - kh / 2 } : null;
+      if (khungMap) Object.assign(banDo.style, { left: `${khungMap.left}px`, top: `${khungMap.top}px`, width: `${kw}px`, height: `${kh}px` });
       if (mo) an_(banDo, !k);
       Object.assign(dungLai.style, { left: `${(khungMap?.left ?? r.right) - 56}px`, top: `${r.top + 8}px` });
       if (!mo) return;

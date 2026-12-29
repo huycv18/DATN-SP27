@@ -74,7 +74,7 @@ export function createCamera({ x = 0, z = 0, size = BASE_SIZE, smoothTime = 0.25
 
 // GD-156: màn chạm dùng số riêng, đọc ở bảng Camera (greybox-map.json). Số ở đây chỉ là mặc định khi data thiếu.
 const CHAM = {
-  Size: 3.6, StationSize: 4.2, BossSize: 4.2, PortSize: 5.4, DeadZone: 0, StationDown: 150,
+  Size: 3.6, StationSize: 4.2, BossSize: 4.6, PortSize: 5.4, DeadZone: 0, StationDown: 150,
   // GD-160: camera bám sát người. Không nhìn trước, không trượt theo ngắm, vì tâm nhìn chạy qua lại làm chóng mặt.
   DashSmooth: 0, // làm mượt riêng lúc Dash, đang tắt. Lead còn chóng mặt lúc Dash thì đặt DashSmoothTouch 0.1 ở bảng Camera
   SmoothTime: 0, // khóa thẳng vào người: làm mượt 0,1 giây thì Dash (15 u/s) kéo người trượt trên màn hơn 700 px mỗi giây
@@ -139,6 +139,15 @@ export function createMuotDash() {
       cam.z += c[1] - nay[1];
     },
   };
+}
+
+/** Dời camera sao cho cả cảnh xê đi (sx, sy) px ảo trên màn. Dùng cho rung màn. */
+export function doiCanh(cam, sx, sy) {
+  const P = cam.proj();
+  const [a, b, c, d] = [P.X(1, 0), P.X(0, 1), P.Y(1, 0), P.Y(0, 1)];
+  const det = (a * d - b * c) * cam.scale();
+  cam.x += (b * sy - d * sx) / det;
+  cam.z += (c * sx - a * sy) / det;
 }
 
 const VE_TRAM = { x: -2, z: 0 }; // u, khung cửa khí Art đã dựng cảnh theo

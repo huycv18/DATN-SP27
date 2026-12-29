@@ -81,6 +81,20 @@ test('ở trạm nhắc cách chạy, chạy một lần là thôi (GD-161)', ()
   assert.notEqual(cd.goi('tram', 0.3)?.ma, 'demo.run');
 });
 
+test('đang đánh Scrapmaw chỉ hiện chỉ dẫn của trận, câu khác chờ xong trận', () => {
+  const ctx = gia();
+  Object.assign(ctx.map, { scene: 'cinder', beacons: [{ x: 2, z: 0 }] });
+  ctx.game.flags.daHoc = { 'tut.t04': 1, 'tut.t05': 1, 'tut.t02': 1 };
+  ctx.boss = { state: 'p2' };
+  const cd = createChiDan(ctx);
+  assert.equal(cd.goi(null, 0), null, 'đứng cạnh Beacon giữa trận thì không nhắc về trạm');
+  ctx.creatures = [{ x: 1, z: 0, hp: 9, part: true, attack: { phase: 'telegraph' } }];
+  assert.equal(cd.goi(null, 0.1).ma, 'tut.t14');
+  ctx.creatures = [];
+  ctx.boss = { state: 'dead' };
+  assert.equal(cd.goi(null, 0.2).ma, 'tut.t15');
+});
+
 test('cảnh báo chiếm thanh, câu cũ quay lại sau', () => {
   const ctx = gia();
   const cd = createChiDan(ctx);
