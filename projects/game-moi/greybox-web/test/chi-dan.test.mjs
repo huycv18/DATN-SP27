@@ -17,6 +17,28 @@ test('chữ: mã tut.* khớp strings.tsv, không câu nào quá 40 ký tự, ph
   assert.deepEqual(tachChu('demo.drill', { slot: '2' }), ['Bấm ', { phim: '2' }, ' để cầm khoan']);
 });
 
+test('T67 chỉ dạy sáng ngày 2 trong trạm, hết sau 8 giây hoặc khi rời trạm', () => {
+  const ctx = gia();
+  Object.assign(ctx.game, { where: 'station', day: 1, phase: 'morning' });
+  const cd = createChiDan(ctx);
+  assert.notEqual(cd.goi('tram', 0).ma, 'tut.t67');
+  ctx.game.day = 2;
+  ctx.game.phase = 'afternoon';
+  assert.notEqual(cd.goi('tram', 1)?.ma, 'tut.t67');
+  ctx.game.phase = 'morning';
+  assert.notEqual(cd.goi('cuakhi', 2)?.ma, 'tut.t67');
+  assert.equal(cd.goi('tram', 4).ma, 'tut.t67');
+  for (let i = 1; i <= 16; i++) cd.goi('tram', 4 + i / 2);
+  assert.equal(ctx.game.flags.daHoc['tut.t67'], 1);
+  assert.notEqual(createChiDan(ctx).goi('tram', 0)?.ma, 'tut.t67');
+  ctx.game.flags.daHoc = {};
+  const som = createChiDan(ctx);
+  assert.equal(som.goi('tram', 0).ma, 'tut.t67');
+  ctx.game.where = 'trip';
+  som.goi(null, 0.1);
+  assert.equal(ctx.game.flags.daHoc['tut.t67'], 1);
+});
+
 // ctx giả vừa đủ cho phần chỉ dẫn đọc.
 function gia(them = {}) {
   const nghe = {};

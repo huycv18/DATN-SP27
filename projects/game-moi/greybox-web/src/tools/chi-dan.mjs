@@ -78,6 +78,7 @@ export const BUOC = [
   { id: 'tut.t06', giay: GIAY_DOC, khi: (s) => bay(s) && s.ctx.trip.time > 15, xong: (s) => s.dem.nhat > 0 },
   // Ở màn trạm mục tiêu nằm bên trái, chỉ lúc bay mới ở góc phải, nên nhắc lúc bay.
   { id: 'tut.t02', giay: GIAY_DOC, sau: 'tut.t04', khi: bay },
+  { id: 'tut.t67', giay: GIAY_DOC, khi: (s) => s.g.where === 'station' && s.man === 'tram' && s.g.day === 2 && s.g.phase === 'morning', xong: (s) => s.lucBuoc['tut.t67'] !== undefined && s.g.where !== 'station' }, // đồng hồ buổi (GD-178)
   { id: 'tut.t12', khi: (s) => man('tram', 'khoang')(s) && !s.g.rooms.KH04 && duSua(s), xong: (s) => s.g.rooms.KH04 },
   { id: 'tut.t01', khi: (s) => s.man === 'tram' && s.g.tripIndex === 0 && !s.g.rooms.KH04, xong: (s) => s.man === 'cuakhi' || s.g.tripIndex > 0 },
   { id: 'tut.t32', giay: GIAY_DOC, khi: (s) => s.man === 'tram' && s.g.rooms.KH04 && (s.g.phase === 'morning' || s.g.phase === 'afternoon'), xong: (s) => s.man === 'bando' },
