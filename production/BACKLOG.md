@@ -160,3 +160,4 @@ Mã lớn nhất đã cấp: GD-129
 | GD-153 | game-moi | Tiếng máy khoan đổi sang khoan đập, nghe rõ từng cặp nhịp. Đề `projects/game-moi/briefs/dot61-nhac-khoan-ui-dien-thoai.md` | Dev 1 | Lead nghe trong game | done (bản 136), chờ Lead nghe |  |
 | GD-154 | game-moi | Giao diện điện thoại cho ra game: túi đồ, HUD chạm, các bảng. Cùng đề đợt 61 | gd-ux, Art Lead, rồi Dev 2 | GDM soi hình mẫu, sau GD-152 | bản 138, còn việc nhỏ ở 139, chờ Lead xem trên máy |  |
 | GD-155 | game-moi | Vẽ nối hai bên tranh Cảng và mép tây bến Ember cho đủ khung 3:1, phần đang có giữ nguyên từng điểm ảnh | Art Lead, sau hình mẫu GD-154 | GDM soi ở 962 x 325 và 2560 x 1080 | done (bản 137) |  |
+| GD-156 | game-moi | Camera gần hơn trên điện thoại, nhân vật to hơn 36%, nhìn trước theo hướng bay. Đề `projects/game-moi/briefs/dot62-camera-dien-thoai.md` | Tech Lead giao Dev 1, gd-combat soát Scrapmaw | GDM soi ba ảnh, Lead xem trên máy | doing (bản 139 hoặc 140) |  |
