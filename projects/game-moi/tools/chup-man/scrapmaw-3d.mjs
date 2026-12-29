@@ -48,7 +48,7 @@ try {
       await h.js("V.phia=(()=>{let i=0;const ds=[[-2.6,-2.4],[-3.4,1],[2,-3.2]];return setInterval(()=>{i+=.02;const c=greybox.ctx.player;c.x=48+3.4*Math.cos(i*.6+3.9);c.z=6+3.4*Math.sin(i*.6+3.9)},16)})();1"); // người đi vòng, đầu trùm quay theo
       for (const cham of [1, 4]) {
         await e.lenh('Emulation.setCPUThrottlingRate', { rate: cham });
-        for (const [ban, lenh] of [['không trùm', 'greybox.ctx.render.trum3D={hoatDong:()=>true,ve(){}}'], ['2D', 'greybox.ctx.render.trum3D=null'], ['3D', 'V.bat()'], ['2D lần hai', 'greybox.ctx.render.trum3D=null'], ['3D lần hai', 'V.bat()']]) {
+        for (const [ban, lenh] of [['không trùm', 'greybox.ctx.render.trum3D={hoatDong:()=>true,truoc:()=>false,ve(){},veTam(){}}'], ['2D', 'greybox.ctx.render.trum3D=null'], ['3D', 'V.bat()'], ['2D lần hai', 'greybox.ctx.render.trum3D=null'], ['3D lần hai', 'V.bat()']]) {
           await h.js(`${lenh};1`); await h.cho(1.2); await h.js('KHUNG.length=0;V.gio=[];1'); await h.cho(2.5);
           console.log(ten, `chậm ${cham}`, ban, await h.js("(()=>{const g=(a,p=.5)=>+[...a].sort((x,y)=>x-y)[Math.floor(a.length*p)]?.toFixed(2);return JSON.stringify({khung:KHUNG.length,giua:g(KHUNG),p95:g(KHUNG,.95),...(V.gio.length&&{dung:g(V.gio.map((o)=>o.dung)),ve:g(V.gio.map((o)=>o.ve)),chep:g(V.gio.map((o)=>o.chep))})})})()"));
         }
