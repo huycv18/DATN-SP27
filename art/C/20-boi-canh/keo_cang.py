@@ -12,6 +12,10 @@ def ha(m, xa, dam):
     """Hạ tông: ra xa tối dần, bớt màu, chỗ sáng ép xuống để không hút mắt. xa: 0 ở mép, 1 ở ngoài cùng."""
     l = m @ lum; t = 34 + 14 * (1 - xa); k = np.where(l > t, t + (l - t) * (.62 - .34 * xa), l) / np.maximum(l, 1); m = m * k[..., None]; l = (m @ lum)[..., None]; s = (.12 + .33 * xa)[..., None]
     return (m * (1 - s) + l * np.array((.86, .8, 1.35)) * s) * (1 - dam * xa ** .8)[..., None]
+def diu(m, xa, k=.5, ra=.17):
+    """Hạ riêng nét phát sáng (vạch vàng, viền xanh, đèn, cửa sổ) đi k, để không trông như chỗ đi tới được. Nét sáng là chỗ rực hẳn hơn vải nền quanh nó. Bắt đầu từ 0 ở mép nối, đủ mức sau ra bề rộng."""
+    ruc = np.maximum(m[..., 0] - m[..., 2], 0) + np.maximum(m[..., 2] - m[..., 0] - 24, 0) * 1.2; s = gf(np.clip((ruc - 6) / 16, 0, 1), .8); nen = np.stack([gf(np.minimum(m[..., c], 52), 14) for c in range(3)], -1)
+    s = (s * k * np.clip(xa / ra, 0, 1))[..., None]; return m * (1 - s) + np.minimum(nen, m) * s
 def khop(nguon, cu, d=70):
     """Hệ số tông theo từng hàng để dải d px cuối của nguồn trùng cu, mờ mịn theo chiều dọc."""
     a, b = (g1(v.mean(1), 40, axis=0, mode="nearest") for v in (nguon, cu)); return ((b + 2) / (a + 2))[:, None]
@@ -19,7 +23,7 @@ def tranh_cu(): return mo(D / "gpt/CANG/phong-01.png", W, H)
 def ben_trai(p):
     k = 11.4 / 13; b = Image.open(D / "canh-ben/canh-chot.png").convert("RGB"); x0, y0 = 1480 - RONG / k, 940 - VIEN / k; w, h = (RONG + 100) / k, (H + 2 * VIEN) / k
     m = np.asarray(b.transform((RONG + 100, H + 2 * VIEN), Image.EXTENT, (x0, y0, x0 + w, y0 + h), Image.BICUBIC), np.float32); cu = np.pad(p[:, :100], ((VIEN, VIEN), (0, 0), (0, 0)), mode="reflect")
-    m = m * khop(m[:, RONG:RONG + 70], cu[:, :70]); xa = np.clip((RONG - np.arange(RONG)) / RONG, 0, 1)[None].repeat(len(m), 0); r = ha(m[:, :RONG], xa, .5); return lien(r[:, ::-1], cu[:, ::-1])[:, ::-1]
+    m = m * khop(m[:, RONG:RONG + 70], cu[:, :70]); xa = np.clip((RONG - np.arange(RONG)) / RONG, 0, 1)[None].repeat(len(m), 0); r = diu(ha(m[:, :RONG], xa, .5), xa); return lien(r[:, ::-1], cu[:, ::-1])[:, ::-1]
 def ben_phai(p, f="phai-01.png"):
     g = mo(RA / f, W, H); cu = p[:, W - 100:]; dx, dy = lech(g, p); g = np.roll(g, (-dy, -dx), (0, 1)); g[:, W - max(dx, 0) - 1:] = g[:, W - max(dx, 0) - 2:W - max(dx, 0) - 1]
     g = nan(g, p); m = g[:, 1200:1200 + RONG]; m = m * khop(g[:, 1130:1200], cu[:, 30:]); m = np.pad(m, ((VIEN, VIEN), (0, 0), (0, 0)), mode="reflect"); xa = (np.arange(RONG) / RONG)[None].repeat(len(m), 0)
