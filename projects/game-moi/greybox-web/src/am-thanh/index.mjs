@@ -15,7 +15,7 @@ import { so as soBang } from '../trade/menu.mjs';
 const KHOAN = 'TOL-604'; // khoan đập chạy vòng riêng (GD-153), hai dụng cụ kia mỗi nhịp một tiếng
 const CAT = { 'TOL-605': 'SFX_Mine_Thermal', 'TOL-606': 'SFX_Mine_Salvage' };
 const LOAI = { 'DL-G01': 0, 'DL-G02': 1, 'DL-G04': 2, 'DL-G05': 3, 'BS-1': 4 }; // đúng thứ tự file Alert và Hit
-const DON = { krill_charge: 0, eel_bite: 1, eel_electric: 2, scrapmaw_sweep_near: 3, scrapmaw_stab: 3, scrapmaw_whip: 3, scrapmaw_tail: 3, scrapmaw_charge_long: 4, scrapmaw_charge_repeat: 4 };
+const DON = { krill_charge: 0, eel_bite: 1, eel_electric: 2, scrapmaw_sweep_near: 3, scrapmaw_stab: 3, scrapmaw_whip: 3, scrapmaw_tail: 3, scrapmaw_charge_long: 4, scrapmaw_charge_repeat: 4, scrapmaw_charge_wall: 4 };
 const DE_Y = new Set(['alert', 'flee', 'attack']);
 const CACH_GAM = 0.8; // PROPOSED: cả đàn cùng thấy thì một loài kêu thưa ra
 const BAN = { [TETHER]: 'SFX_Tether_Fire', [STASIS]: 'SFX_Stasis_Fire', [RIFLE]: 'SFX_Rifle_Fire' };
