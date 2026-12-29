@@ -130,4 +130,4 @@ Chuyến đêm, co-op, chơi thật. Trận Scrapmaw trong sim cả chương ch�
 
 - Dễ hơn rõ, không chỉ "một chút" như mục Chưa đo từng ghi. Người mới bớt hai lần thua, và không còn ai chưa thắng sau 8 lần (trước là 12% ở mức 255).
 - Người trung bình bay thẳng vượt đích 60 tới 80% thắng lần đầu mà gd-combat đặt cho mốc này.
-- Quãng tới Station Cinder chỉ cách trạm khoảng 100 u, nên luật hao theo quãng gần như không lấy lại phần Oxy thêm này.
+- Luật hao theo quãng gần như không lấy lại phần Oxy thêm này. Bay thẳng vào phòng tốn 38 Oxy, tức không quá 38 giây và 182 u, ở đó hệ số mới khoảng 1,06, nên cả đoạn chỉ tốn thêm chừng 1 Oxy (tính tay, chưa đo).
