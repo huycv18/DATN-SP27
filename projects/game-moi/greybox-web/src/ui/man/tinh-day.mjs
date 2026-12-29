@@ -1,9 +1,12 @@
 // UI-05 Cảnh tỉnh dậy, chơi một mình (cot-truyen.md 2.7): một buồng mở, ba buồng tắt.
 // Ảnh Buồng ngủ đông (ART-77), chưa có hình thì vẽ khối buồng. Radio hiện từng câu thành phụ đề trên dải tối, hết câu cuối tự vào trạm.
+// Điện thoại (GD-185): chạm là sang câu thay vì bỏ cả cảnh, nút lên góc trên phải.
 import { el, nut } from '../bo.mjs';
 import { daNeo, goiY, datCaiDat, giamChuyenDong, mucAm } from '../../data/cai-dat.mjs';
 import { nenTranh } from '../hinh-vat.mjs';
 import { laFocus } from './chung.mjs';
+import { laDtMay } from '../man-dt.mjs';
+import { CHO_CHAM, dauTiep } from './thoai.mjs';
 
 export const id = 'tinh-day';
 
@@ -52,20 +55,39 @@ export function dung(mo, lam = {}) {
 
   const e = el('div', 'ui-tinh-day', [khung, dai]);
   Object.assign(e.style, { position: 'absolute', inset: '0', display: 'flex', flexDirection: 'column', alignItems: 'center', background: 'var(--ui-nen)', pointerEvents: 'auto', isolation: 'isolate' });
-  // Bấm chỗ nào cũng bỏ qua cả cảnh. Nút tự xử lý lượt bấm của nó.
-  e.addEventListener('click', (ev) => { if (!ev.target.closest?.('button')) lam.boCanh?.(); });
+  const dt = laDtMay();
+  if (dt) {
+    Object.assign(chu.style, { fontSize: 'calc(17px * var(--px))', lineHeight: 'calc(24px * var(--px))', minHeight: 'calc(48px * var(--px))', padding: '0 calc(max(32px, env(safe-area-inset-left), env(safe-area-inset-right)) * var(--px))' });
+    Object.assign(dai.style, { maxHeight: '40%', position: 'relative', padding: 'calc(8px * var(--px)) 0 calc(20px * var(--px))' });
+    Object.assign(nutHang.style, { position: 'absolute', flexDirection: 'row-reverse', gap: 'calc(8px * var(--px))', top: 'calc(max(8px, env(safe-area-inset-top)) * var(--px))', right: 'calc(max(32px, env(safe-area-inset-right)) * var(--px))' });
+    e.append(nutHang);
+  }
 
   // shortcut: nhịp phụ đề theo thời lượng ghi sẵn, không hỏi máy giọng đã đọc xong chưa. Gói giọng tải chậm thì câu đầu mất tiếng.
   const cau = mo.radio ?? [];
   const coTieng = mucAm().tong > 0 && mucAm().giong > 0;
+  let dang = 0, hen = 0, hienLuc = 0, dau = null;
   const chay = (i) => {
+    dang = i;
     const d = cau[i];
-    if (!d) return void setTimeout(() => { if (e.isConnected) lam.boCanh?.(); }, VAO_SAU * 1000);
+    if (!d) return void (hen = setTimeout(() => { if (e.isConnected) lam.boCanh?.(); }, VAO_SAU * 1000));
     chu.textContent = `${d.ten}: ${d.cau}`;
+    hienLuc = performance.now();
+    if (dt) { dau?.remove(); dai.append(dau = dauTiep()); }
     if (d.ma) e.dataset.giong = d.ma; // am-thanh đọc câu đang hiện (GD-128)
-    setTimeout(() => { if (e.isConnected) chay(i + 1); }, giayCau(d, coTieng) * 1000);
+    hen = setTimeout(() => { if (e.isConnected) chay(i + 1); }, giayCau(d, coTieng) * 1000);
   };
   if (cau.length) chay(0);
+  // Máy tính bấm chỗ nào cũng bỏ cả cảnh, điện thoại sang câu. Nút tự xử lý lượt bấm của nó.
+  e.addEventListener('click', (ev) => {
+    if (ev.target.closest?.('button')) return;
+    if (dt) {
+      if (performance.now() - hienLuc < CHO_CHAM) return;
+      clearTimeout(hen);
+      if (dang + 1 < cau.length) return chay(dang + 1);
+    }
+    lam.boCanh?.();
+  });
 
   if (tranh && !giamChuyenDong() && hop.animate) {
     const tong = cau.reduce((n, d) => n + giayCau(d, coTieng), VAO_SAU) * 1000;

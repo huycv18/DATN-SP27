@@ -383,3 +383,42 @@ test('Giữ hay bấm: bấm một lần là giữ thay, bấm nữa hoặc xong
   assert.equal(buoc(false, false, { fireHeld: true }).fireHeld, true);
   assert.equal(buoc(false, false).fireHeld, false);
 });
+
+test('GD-185: điện thoại chạm nhanh hai lần không nhảy mất câu, máy tính giữ như cũ', async () => {
+  const thoai = await import('../src/ui/man/thoai.mjs');
+  const tinhDay = await import('../src/ui/man/tinh-day.mjs');
+  const tao = () => {
+    const nghe = {};
+    const e = { nodeType: 1, con: [], style: {}, dataset: {}, className: '', textContent: '', classList: { add() {}, toggle() {} },
+      append: (...c) => e.con.push(...c), remove() {}, setAttribute() {}, addEventListener: (loai, lam) => { nghe[loai] = lam; },
+      cham: () => nghe.click({ target: { closest: () => null } }) };
+    return e;
+  };
+  const tim = (e, dung) => (dung(e) ? e : e.con?.map((c) => tim(c, dung)).find(Boolean));
+  const [cu, dongHo] = [globalThis.document, performance.now];
+  let luc = 1000;
+  performance.now = () => luc;
+  try {
+    for (const dt of [false, true]) {
+      globalThis.document = { createElement: tao, head: tao(), getElementById: () => null, querySelector: (s) => (dt && s === '.ui-goc.dt-may' ? {} : null) };
+      let sang = 0;
+      const e = thoai.dung({ ten: 'Ingrid', cau: 'Một câu.' }, { tiepCanh: () => sang++ });
+      luc += 100; e.cham();
+      assert.equal(sang, dt ? 0 : 1);
+      luc += 300; e.cham();
+      assert.equal(sang, dt ? 1 : 2);
+      assert.equal(!!tim(e, (x) => x.className === 'dau-tiep'), dt);
+      // Cảnh tỉnh dậy: điện thoại sang câu rồi mới đóng, máy tính bấm một lần là bỏ.
+      let bo = 0;
+      const radio = [{ ten: 'Trạm Ember', cau: 'Câu một.' }, { ten: 'Trạm Ember', cau: 'Câu hai.' }];
+      const c = tinhDay.dung({ buong: [true], radio }, { boCanh: () => bo++ });
+      const chu = () => tim(c, (x) => x.textContent?.startsWith('Trạm Ember')).textContent;
+      luc += 500; c.cham();
+      assert.deepEqual([bo, chu()], dt ? [0, 'Trạm Ember: Câu hai.'] : [1, 'Trạm Ember: Câu một.']);
+      c.cham(); // chạm đúp: câu hai chưa đọc thì không mất
+      assert.equal(bo, dt ? 0 : 2);
+      luc += 500; c.cham();
+      assert.equal(bo, dt ? 1 : 3);
+    }
+  } finally { globalThis.document = cu; performance.now = dongHo; }
+});
