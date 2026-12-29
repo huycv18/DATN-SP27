@@ -354,6 +354,95 @@ Trả lời có hoặc không. Câu nào "không" thì trả lại.
 7. Tô đen, bốn người đi cạnh nhau ở cỡ trong game: có chỉ đúng được ai là ai không?
 8. Ngoài không gian, ở cỡ trong game: chân có thả trễ, dừng rồi còn trôi xoay nhẹ, và bấm phím thì người đáp ngay không?
 
+### 7.4 Góc khớp đi và chạy (GD-168)
+
+Thay số góc của S4 và S5 ở 7.1. Mỗi ô là khoảng đạt, Dev viết phép kiểm trước rồi mới dựng. Mọi khoảng là PROPOSED: tâm khoảng tựa trên nguồn ở cuối mục, độ rộng và phần chia theo từng người là của gd-character. Tốc độ, nhịp bước và va chạm giữ nguyên.
+
+Cách đo (độ, đo trên mô phỏng 60 khung mỗi giây, lấy một vòng bước sau khi đã đều):
+
+- Đùi: góc đoạn hông - gối so với phương thẳng đứng, mặt phẳng dọc hướng đi, dương là ra trước.
+- Gối: độ gập, 0 là duỗi thẳng.
+- Cổ chân: góc bàn chân so với ống chân, 0 là vuông góc, dương là mũi nhấc lên.
+- Khuỷu: độ gập, 0 là tay thẳng. Độ chúi: trục ngực so với phương thẳng đứng.
+- Pha của một chân: chạm đất (chân vừa đặt), lún (gối gập lớn nhất lúc trụ), đạp (khung cuối còn chạm sàn), đưa chân (chân trên không, lấy đỉnh cả vòng).
+- Bay: phần của một vòng mà cả hai chân rời đất.
+
+Đi 1,4 u/s:
+
+| Pha, khớp | Việt | Niamh | Jonas | Mei |
+|---|---|---|---|---|
+| Chạm: đùi | 25 đến 36 | 20 đến 30 | 25 đến 36 | 20 đến 30 |
+| Chạm: gối | 3 đến 15 | 3 đến 12 | 5 đến 18 | 3 đến 12 |
+| Chạm: cổ chân | -5 đến 8 | -5 đến 5 | -5 đến 8 | -5 đến 5 |
+| Lún: gối | 12 đến 25 | 10 đến 20 | 18 đến 30 | 12 đến 25 |
+| Đạp: đùi (âm là ra sau) | -55 đến -30 | -35 đến -15 | -55 đến -30 | -35 đến -10 |
+| Đạp: gối | 25 đến 45 | 30 đến 45 | 20 đến 40 | 30 đến 45 |
+| Đạp: cổ chân | -25 đến -8 | -25 đến -10 | -18 đến -5 | -28 đến -12 |
+| Đưa chân: gối đỉnh | 55 đến 70 | 55 đến 68 | 50 đến 65 | 62 đến 75 |
+| Đưa chân: đùi đỉnh | 26 đến 38 | 22 đến 32 | 25 đến 36 | 25 đến 36 |
+| Khuỷu, trung bình | 30 đến 45 | 25 đến 40 | 30 đến 50 | 35 đến 50 |
+| Độ chúi | 1 đến 4 | 1 đến 4 | 0 đến 3 | 2 đến 5 |
+| Bay | 0% | 0% | 0% | 0 đến 3% |
+
+Chạy nhẹ 2,3 u/s:
+
+| Pha, khớp | Việt | Niamh | Jonas | Mei |
+|---|---|---|---|---|
+| Chạm: đùi | 22 đến 35 | 20 đến 32 | 22 đến 34 | 18 đến 30 |
+| Chạm: gối | 12 đến 25 | 12 đến 22 | 15 đến 28 | 12 đến 25 |
+| Chạm: cổ chân | 0 đến 15 | 0 đến 12 | 0 đến 12 | -5 đến 10 |
+| Lún: gối | 35 đến 50 | 32 đến 45 | 40 đến 55 | 35 đến 50 |
+| Đạp: đùi | -45 đến -20 | -30 đến -10 | -48 đến -20 | -28 đến -8 |
+| Đạp: gối | 15 đến 35 | 15 đến 30 | 18 đến 38 | 15 đến 30 |
+| Đạp: cổ chân | -30 đến -12 | -30 đến -15 | -22 đến -8 | -35 đến -18 |
+| Đưa chân: gối đỉnh | 80 đến 100 | 80 đến 95 | 70 đến 90 | 85 đến 105 |
+| Đưa chân: đùi đỉnh | 30 đến 45 | 28 đến 40 | 25 đến 38 | 35 đến 48 |
+| Khuỷu, trung bình | 80 đến 95 | 75 đến 90 | 70 đến 88 | 90 đến 105 |
+| Độ chúi | 5 đến 9 | 4 đến 8 | 4 đến 8 | 7 đến 11 |
+| Bay | 25 đến 40% | 22 đến 32% | 15 đến 35% | 18 đến 30% |
+
+Chạy ở Cảng 4,75 u/s:
+
+| Pha, khớp | Việt | Niamh | Jonas | Mei |
+|---|---|---|---|---|
+| Chạm: đùi | 25 đến 40 | 22 đến 35 | 25 đến 38 | 20 đến 34 |
+| Chạm: gối | 15 đến 30 | 15 đến 28 | 18 đến 32 | 15 đến 30 |
+| Chạm: cổ chân | -5 đến 15 | -5 đến 12 | -5 đến 12 | -10 đến 10 |
+| Lún: gối | 35 đến 52 | 32 đến 48 | 40 đến 55 | 35 đến 52 |
+| Đạp: đùi | -50 đến -20 | -35 đến -12 | -52 đến -22 | -32 đến -10 |
+| Đạp: gối | 15 đến 35 | 15 đến 30 | 18 đến 38 | 15 đến 30 |
+| Đạp: cổ chân | -35 đến -15 | -35 đến -18 | -25 đến -10 | -40 đến -20 |
+| Đưa chân: gối đỉnh | 95 đến 115 | 95 đến 110 | 85 đến 105 | 100 đến 120 |
+| Đưa chân: đùi đỉnh | 45 đến 60 | 40 đến 55 | 38 đến 52 | 48 đến 62 |
+| Khuỷu, trung bình | 85 đến 105 | 80 đến 100 | 75 đến 95 | 95 đến 112 |
+| Độ chúi | 9 đến 15 | 8 đến 13 | 7 đến 12 | 10 đến 16 |
+| Bay | 45 đến 65% | 45 đến 60% | 40 đến 58% | 42 đến 58% |
+
+Tay, đầu và nhịp (mọi tốc độ):
+
+| Mục | Việt | Niamh | Jonas | Mei |
+|---|---|---|---|---|
+| Khuỷu trễ sau vai | 0,030 đến 0,045 giây | 0,030 đến 0,040 giây | 0,040 đến 0,050 giây | 0,030 đến 0,035 giây |
+| Cổ tay trễ sau khuỷu | 0,030 đến 0,045 giây | 0,030 đến 0,040 giây | 0,040 đến 0,050 giây | 0,030 đến 0,035 giây |
+| Khuỷu đổi trong một vòng, đi | 10 đến 20 | 8 đến 18 | 8 đến 16 | 15 đến 28 |
+| Khuỷu đổi trong một vòng, chạy | 18 đến 32 | 15 đến 28 | 12 đến 25 | 22 đến 38 |
+| Biên nhún đầu chia biên nhún hông | 0,4 đến 0,6 | 0,4 đến 0,6 | 0,45 đến 0,65 | 0,5 đến 0,7 |
+
+Thứ tự phải giữ khi chỉnh, để bốn người còn khác nhau: Jonas gập gối lúc lún nhiều nhất và đùi, gối lúc đưa chân thấp nhất. Mei gối lúc đưa chân và khuỷu cao nhất. Niamh khuỷu gọn hơn Việt. Đỉnh khuỷu, rồi cổ tay, luôn đến sau đỉnh vai.
+
+Người chân ngắn: trên model trạm, tổng đùi và ống chân so với chiều cao là Jonas 0,32, Việt 0,37, Niamh 0,49, Mei 0,55. Nhịp bước giữ nguyên nên Việt và Jonas phải quét chân rộng hơn người thật. Vì vậy khoảng "Đạp: đùi" của hai người rộng về phía sau, còn phía trước vẫn chặt. Để đùi trước không vượt khoảng, đặt chân xuống gần người hơn (khoảng 0,3 quãng chạm ở trước hông, hiện là 0,4). Jonas chạy tăng quãng chạm để bớt bay. Ô nào dựng không ra khi giữ chân trụ không trượt thì Dev báo số đo được, không tự nới.
+
+Nguồn (đo trên người trưởng thành, không phải dáng cách điệu):
+
+| Số dùng | Nguồn |
+|---|---|
+| Đi 1,2 m/s và chạy 3,2 m/s: gối đưa chân đỉnh khoảng 60 và 90 (chạy nước rút 105), gối lúc trụ khi chạy khoảng 45 rồi còn 25 khi đạp, chạm đất bằng gót, chúi tăng theo tốc độ, đầu và thân trên gần như yên | [Novacheck 1998, The biomechanics of running, Gait and Posture 7](https://www.henriquetateixeira.com.br/up_artigo/the_biomechanics_of_running_1998_novacheck_ba0bo4.pdf) |
+| Đi: hông gập đỉnh 28 đến 36, gối trụ đỉnh 36 đến 39, gối đưa chân đỉnh 71 | [Alrawashdeh và cộng sự 2022, 25 người](https://pmc.ncbi.nlm.nih.gov/articles/PMC8919661/) |
+| Chạy 5,1 đến 5,8 m/s: gối chạm đất 17 đến 19, gối lún 34 đến 39, gối đạp 16 đến 18 | [García-Pinillos và cộng sự, 18 người](https://pmc.ncbi.nlm.nih.gov/articles/PMC6742619/) |
+| Khuỷu: đi trung bình khoảng 36, chạy khoảng 92 | [Yegian và cộng sự 2019, 8 người](https://journals.biologists.com/jeb/article/222/13/jeb197228/2704/Straight-arm-walking-bent-arm-running-gait) |
+
+Chưa có nguồn số, là số của gd-character: cổ chân, đùi lúc đạp, độ chúi, độ trễ tay (lấy theo đề đợt 70) và tỉ lệ nhún đầu.
+
 Biến thể mảnh bộ đồ (xem `nguoi-choi.md` mục 2.6):
 
 | Trục | Số biến thể | Mô tả hình | MVP cần |
@@ -478,3 +567,4 @@ Kiểm: không hồ sơ nào đổi theo số người ngoài số preset hiển
 | 2026-12-28 | GD-144: Jonas 0,94 u dáng tròn, Mei 0,82 u dáng mảnh tóc bob xoăn nâu, ngoại hình theo hình Thơ, cả hai vào MVP. Bốn người chỉ khác hình. Việt, Niamh giữ nguyên | Lead 2026-12-28, DECISIONS | gd-character |
 | 2026-12-28 | GD-150: mục 7 thay bảng clip người chơi bằng bảng động tác (7.1), nét riêng bốn người (7.2), tám câu kiểm (7.3). Không đổi tốc độ, tầm, nhịp bắn. NPC giữ nguyên | Lead 2026-12-28, brief đợt 58 | gd-character |
 | 2026-12-29 | GD-144: Maro theo ba tờ mặt mới của Thơ ngày 25/12, bỏ "mũi phẳng". Dáng, áo, màu giữ nguyên. Tờ còn ghi "chưa duyệt" | Brief đợt 55 | Art Lead |
+| 2026-12-29 | GD-168: thêm mục 7.4, khoảng góc khớp đi, chạy nhẹ, chạy ở Cảng cho bốn người, độ trễ tay, tỉ lệ nhún đầu, kèm nguồn | Đợt 70, chạy nhẹ mà đùi nhấc như nước rút | gd-character |
