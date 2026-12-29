@@ -477,6 +477,16 @@ Camera trong trận (PROPOSED): cỡ khung lùi từ 5,7 ra 6 và lệch về ph
 
 Số thử của trận (PROPOSED): mỗi xúc tu 27, lõi 72 chia bốn nấc, reset sau 10 giây không còn ai trong phòng. Tether cấp 1 gây 3 mỗi phát mỗi 0,8 giây, nên một xúc tu đứt sau 9 phát trúng và lõi vỡ sau 24 phát trúng, mỗi nấc 6 phát. HP cũ 600 cần 200 phát trúng, dài hơn nhiều mục tiêu 1,5 đến 2 phút (PROPOSED), nên đã bỏ. Scrapmaw miễn nhiễm Tê liệt để Stasis Gun không bỏ qua được cơ chế lộ lõi.
 
+**Mọi số đo của trận trong mục này là đo trước bản 148, bình 330, lực hãm lúc thả tay 36.** Từ bản 148 bình là 360 (GD-179), nên cùng đường bay thì vào phòng còn khoảng 322 khi bay thẳng và 285 khi có ghé nhặt đồ, thay cho 292 và 255. Lực hãm nay là 16 (GD-172), làm trận khó hơn một chút ở cùng mức Oxy. Bình to hơn bù lại nhiều hơn phần đó. Đo lại phần thắng ngay lần đầu, chỉ Tether, không Oxy Cell, 800 chuỗi mỗi ô:
+
+| Hồ sơ | Bay thẳng, bảng cũ (292, hãm 36) | Bay thẳng, bản 148 (322, hãm 16) | Ghé nhặt đồ, bảng cũ (255, hãm 36) | Ghé nhặt đồ, bản 148 (285, hãm 16) |
+|---|---|---|---|---|
+| Mới | 9% | 19 tới 22% | 1% | 6 tới 7% |
+| Trung bình | 77% | 84 tới 87% | 43% | 61 tới 62% |
+| Giỏi | 100% | 99 tới 100% | 96% | 97 tới 98% |
+
+Người trung bình bay thẳng vượt đích 60 tới 80% thắng lần đầu. Số đòn giữ nguyên, GDM chưa quyết có chỉnh không. Báo cáo đầy đủ: `production/reports/2026-12-29-gd179-oxy-va-do-toi.md` mục 6.
+
 Sim trận (`sim/scrapmaw.mjs`, 1500 chuỗi mỗi hồ sơ, bản in đủ ở `tools/ket-qua/sim-scrapmaw.md`). Không Oxy Cell. Vào phòng còn 292 Oxy là bay thẳng từ Cửa khí tới (Dev 3 đo thật), 255 là có ghé nhặt đồ dọc đường. Tỷ lệ trúng xúc tu 81, 86, 91% theo hồ sơ, lấy từ phép đo của GD-147. Cách người chơi phản ứng và quen đòn dần là giả định của sim, chưa có người chơi tay:
 
 | Hồ sơ | Vũ khí | Oxy lúc vào phòng | Thắng lần 1 | Lần 2, trong số còn thử | Lần 3, trong số còn thử | Thắng ở lần thứ, P50 | P90 | Phút trận thắng P50 | P90 | Phút pha 1 P50 | Cú trúng mỗi trận thắng P50 | Cú trúng mỗi trận thua P50 | Oxy còn khi thắng P50 |
@@ -511,7 +521,7 @@ Cùng sim, vào phòng còn 255 Oxy, khi đổi điều kiện, chỉ dùng Teth
 | Đọc hụt nhiều hơn 25% | Trung bình | 35% | 2 | 3 |
 | Đọc hụt ít hơn 25% | Trung bình | 55% | 1 | 3 |
 
-**Oxy của trận** gồm ba phần: thở 1 mỗi giây, Dash 4 mỗi cú, và trúng đòn. Hai cáp chập đã tắt (luật 66c). Lúc cáp còn bật, bot chỉ Tether trong game thật, vào phòng 255 Oxy ở tám chỗ đứng, tốn 2,1 đến 3,1 Oxy mỗi giây, thắng 7 trên 8 lượt trong 70 đến 99 giây, riêng cáp lấy 12 đến 48 Oxy mỗi trận vì bot không biết né cáp. Khi cáp đã tắt và xúc tu còn 21, script né bằng chuột phím của Dev 3 vào phòng 292 Oxy, thắng cả ba trận trong 70 đến 83 giây, còn 146 đến 169 Oxy. Đây là mốc trên cho người chơi giỏi: cùng điều kiện, hồ sơ giỏi trong sim mất 93 giây ở P50, 76 giây ở P10. Với xúc tu 27, bot vào phòng 330 Oxy thắng trong 86 giây, còn 156 Oxy, mới đo một trận.
+**Oxy của trận** gồm ba phần: thở 1 mỗi giây, Dash 4 mỗi cú, và trúng đòn. Các số đo trong đoạn này là đo trước bản 148, bình 330. Hai cáp chập đã tắt (luật 66c). Lúc cáp còn bật, bot chỉ Tether trong game thật, vào phòng 255 Oxy ở tám chỗ đứng, tốn 2,1 đến 3,1 Oxy mỗi giây, thắng 7 trên 8 lượt trong 70 đến 99 giây, riêng cáp lấy 12 đến 48 Oxy mỗi trận vì bot không biết né cáp. Khi cáp đã tắt và xúc tu còn 21, script né bằng chuột phím của Dev 3 vào phòng 292 Oxy, thắng cả ba trận trong 70 đến 83 giây, còn 146 đến 169 Oxy. Đây là mốc trên cho người chơi giỏi: cùng điều kiện, hồ sơ giỏi trong sim mất 93 giây ở P50, 76 giây ở P10. Với xúc tu 27, bot vào phòng 330 Oxy thắng trong 86 giây, còn 156 Oxy, mới đo một trận.
 
 **Có dụ được cú đâm từ mọi chỗ không** (sim GD-167): có. Người chơi giữ một chỗ trong pha 2, chỉ rời ra để né rồi quay lại. Cả 688 ô 0,5 u đều có cú đâm, một nửa số ô trong 5 giây, 90% số ô trong 17 giây, lâu nhất 41 giây. Ba ô ngay miệng cửa D2 không bao giờ dụ được nếu thiếu câu nhắm vào khung cửa ở luật 69d. Trong trận thường của người trung bình, 79% số lần Scrapmaw định đâm là húc vách, 6% trúng người, 10% bỏ vì người nấp sau trụ, 4% ngắm lại vì đầu đường là cửa. Húc trụ gần như không tự xảy ra, chỉ có khi người chơi cố ý dụ.
 
@@ -980,6 +990,7 @@ Dữ kiện Dave the Diver từ `docs/knowledge/indie/06-dave-the-diver-cau-truc
 
 | Ngày | Thay đổi | Lý do | Ai |
 |---|---|---|---|
+| 2026-12-29 | Mục 2.12: ghi chú các bảng sim trận đo trước bản 148 với bình 330 và lực hãm 36, thêm bảng đo lại phần thắng lần đầu. Không đổi số đòn | Bình lên 360 (GD-179), lực hãm xuống 16 (GD-172), gd-qa và gd-world nêu | gd-combat |
 | 2026-12-29 | Luật 45a: con Driftmoth đầu tiên sau khi sửa neo đứng yên tối đa 20 giây và không bỏ chạy, một lần mỗi thế giới. Số chưa sim, chưa chơi thử | Dạy bắt bằng tình huống thay cho câu chữ, GDM duyệt qua gd-ux (GD-181) | gd-combat |
 | 2026-12-29 | Luật 66d: chỉ chuột vào hình Scrapmaw ở pha 2 là ngắm vào tâm thân | Lõi của hình 3D cao 2,5 u, chỉ vào lõi mà bắn trượt. GDM duyệt cho bản 146 (GD-169) | gd-combat |
 | 2026-12-29 | Mục 2.12: vùng va chạm pha 2 to theo hình mới, bán kính thân 1,4 thành 2 u, vệt lao 4 u, lõi 1,6 u, quét đuôi 3,6 u. Báo cú hãm 1,0 thành 1,25 giây, cú đâm 1,1 thành 1,4. Trần luật 72a 0,2 thành 0,25 giây. Mục 2.10: khung điện thoại pha 2 là 5,4, lệch tối đa 6 u, thêm dấu lõi. Chạy lại sim | Lead chê pha 2 bé, không đáng sợ bằng pha 1 (GD-167) | gd-combat |
