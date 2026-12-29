@@ -1316,6 +1316,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   }
 
   function drawScene(order, hidden, cam, pl, dt, noiSang, cheLoi) {
+    if (trum3) trum3.giuSang = (ve) => anhSang.chep(cam, noiSang, ve); // lõi Scrapmaw 3D không bị đèn phòng nhuộm
     const center = pl ? cam.toScreen(pl.x, pl.z, 0.5) : null;
     const loi = ctx.boss ? cam.toScreen(ctx.boss.x, ctx.boss.z, 0.5) : null;
     const k = cam.scale();

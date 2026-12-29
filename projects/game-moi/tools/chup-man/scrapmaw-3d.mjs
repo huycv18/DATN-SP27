@@ -45,6 +45,7 @@ const dat = (dt) => `(async()=>{
   V.pha2 = () => { c.boss.state = 'p2'; for (const a of c.boss.anchors) a.broken = true; Object.assign(than, { x: 44.8, z: 6, radius: 2 }); Object.assign(c.boss, { x: 44.8, z: 6, radius: 2, exposed: false, cracks: 0 }); const ds = c.creatures.filter((q) => q.part !== 'anchor'); Object.defineProperty(c, 'creatures', { get: () => ds, set() {}, configurable: true }); };
   V.quay = (a) => { than.faceDeg = a; const g = a * Math.PI / 180; V.dat(-3.2 + 4.2 * Math.cos(g), 4.2 * Math.sin(g)); };
   V.bat = () => { c.render.trum3D = V.t3; };
+  V.shader = () => { const { gl } = c.render.nhanVat.doNghe; const x = gl.getContext(); return gl.info.programs.filter((p) => !x.getProgramParameter(p.program, x.LINK_STATUS)).map((p) => p.name + ' ' + x.getShaderInfoLog(p.vertexShader) + x.getShaderInfoLog(p.fragmentShader)); }; // shader hỏng thì lưới biến mất mà không báo
   return 1;
 })()`;
 try {
@@ -63,7 +64,7 @@ try {
       await anh('2d'); await h.js('V.bat();1');
       for (let i = 0; i < 8; i++) { await h.js(`V.quay(${(225 + i * 45) % 360});1`); await h.cho(1.1); await anh(`rinh-${i}`); }
       for (const [i, a, nac] of [[0, 225, 0], [1, 190, 1], [2, 260, 2], [3, 225, 3]]) { await h.js(`Object.assign(greybox.ctx.boss,{exposed:true,exposedTime:3,cracks:${nac}});V.quay(${a});1`); await h.cho(1.1); await anh(`mo-${i}`); }
-      console.log(ten, 'pha 2', await h.js('JSON.stringify(__loi.slice(0,3))'));
+      console.log(ten, 'pha 2', await h.js('JSON.stringify([...__loi,...V.shader()].slice(0,3))'));
       continue;
     }
     if (process.argv[4]?.startsWith('do')) {
@@ -92,13 +93,13 @@ try {
         await h.js(`(async()=>{const c=greybox.ctx;c.tick+=50/30;V.datDon('${ten2}',${goc},${T},${JSON.stringify(gio)});${don === 'neo' && trung[i] ? (trung[i] === 1 ? "c.creatures.find((o)=>o.id==='BS-1:NEO-N').hp-=3;" : "V.doNeo('NEO-N');") : ''}for(let k=0;k<2;k++)await new Promise((r)=>requestAnimationFrame(r));return 1})()`);
         writeFileSync(join(RA, `${ten}-${don}-${ban}-${String(i).padStart(3, '0')}.png`), await e.chup());
       }
-      console.log(ten, process.argv[4], n, 'khung', await h.js('JSON.stringify(__loi.slice(0,3))'));
+      console.log(ten, process.argv[4], n, 'khung', await h.js('JSON.stringify([...__loi,...V.shader()].slice(0,3))'));
       continue;
     }
     if (process.argv[4] === 'tam') {
       await h.js(`V.tam=${dt ? 'null' : '[0.3,0.3]'};V.bat();V.dat(${CANH['nhin-truoc']});1`); await h.cho(0.6);
       for (let i = 0; i < 8; i++) { const a = ((225 + i * 45) * Math.PI) / 180; await h.js(`V.dat(${(4.2 * Math.cos(a)).toFixed(2)},${(4.2 * Math.sin(a)).toFixed(2)});1`); await h.cho(1.5); writeFileSync(join(RA, `${ten}-tam-${i}.png`), await e.chup()); if (dt) { await h.js('greybox.ctx.render.trum3D=null;1'); await h.cho(0.3); writeFileSync(join(RA, `${ten}-tam2d-${i}.png`), await e.chup()); await h.js('V.bat();1'); } }
-      console.log(ten, 'tám hướng', await h.js('JSON.stringify(__loi.slice(0,3))'));
+      console.log(ten, 'tám hướng', await h.js('JSON.stringify([...__loi,...V.shader()].slice(0,3))'));
       continue;
     }
     const chup = async (f) => writeFileSync(join(RA, `${ten}-${f}.png`), await e.chup());

@@ -61,6 +61,7 @@ test('Người đi vòng quanh: gốc xúc tu căng trượt liền, không nh�
   }
 });
 
+const VAO_SAN = (q) => [q[0] - Math.cos(-135 * RAD) * q[1], 0, q[2] - Math.sin(-135 * RAD) * q[1]]; // chỗ trên sàn mà mắt thấy điểm này nằm lên, camera nghiêng 45 độ
 const LECH = (q, g) => [q[0] * Math.cos(g) + q[2] * Math.sin(g), -q[0] * Math.sin(g) + q[2] * Math.cos(g), q[1]]; // dọc, ngang, cao
 for (const [name, tayCua] of [['scrapmaw_stab', (r) => r.cang?.hang], ['scrapmaw_whip', (r) => r.xucTu['NEO-N']]]) {
   test(`${name}: 36 hướng, tới giây trúng thì ngọn ở vách và cả tay nằm trong vệt suốt pha Đánh`, () => {
@@ -69,9 +70,11 @@ for (const [name, tayCua] of [['scrapmaw_stab', (r) => r.cang?.hang], ['scrapmaw
       const { bao, danh } = BANG[name];
       chay(name, g, { dai: bao + danh + 0.02 }, (t, r) => {
         if (t < bao + 0.02 || t > bao + danh - 0.02) return;
-        const ds = tayCua(r).map((q) => LECH(q, g));
-        assert.ok(Math.abs(ds.at(-1)[0] - D(g)) < 0.3, `hướng ${i * 10}, T ${t.toFixed(2)}: ngọn ở ${ds.at(-1)[0].toFixed(2)}, vách ${D(g).toFixed(2)}`);
-        for (const q of ds) if (q[0] > 2.7) assert.ok(Math.abs(q[1]) < 0.16 && q[2] < 0.46, `hướng ${i * 10}, T ${t.toFixed(2)}: lệch ${q[1].toFixed(2)}, cao ${q[2].toFixed(2)}`);
+        const ds = tayCua(r).map((q) => LECH(VAO_SAN(q), g));
+        const that = tayCua(r).map((q) => LECH(q, g));
+        const mui = ds.at(-1)[0] + (name === 'scrapmaw_stab' ? 1.09 : 0); // cổ tay cộng chiều dài móng lúc xòe
+        assert.ok(Math.abs(mui - D(g)) < 0.2, `hướng ${i * 10}, T ${t.toFixed(2)}: ngọn ở ${mui.toFixed(2)}, cuối vệt ${D(g).toFixed(2)}`);
+        ds.forEach((q, j) => { if (that[j][0] > 2.7) assert.ok(Math.abs(q[1]) < 0.2 && that[j][2] < 0.46, `hướng ${i * 10}, T ${t.toFixed(2)}: lệch ${q[1].toFixed(2)}, cao ${that[j][2].toFixed(2)}`); });
       });
     }
   });

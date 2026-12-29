@@ -3,14 +3,25 @@
 import { RAD, NO, NHOM, SO2, CHO_THAN, dang2, cong } from './so.mjs';
 
 const CHO_TAY = [0, 0.09, 0.18, 0.27, 0.35, 0.38, 0.41, 0.5, 0.6, 0.67, 0.7, 0.73, 0.82, 0.91, 1]; // các vòng của tay, hai nếp ở 0,38 và 0,7
-const DINH_LOI = 'attribute vec2 uvH; attribute float nac; varying vec2 vU; varying float vN; void main() { vU = uvH; vN = nac * (0.9 + 0.16 * dot(normalize(normalMatrix * normal), normalize(vec3(-0.5, 0.55, 0.67)))); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }';
+export const LOP_LOI = 5; // lớp riêng của pha lê: vẽ thêm một lượt để đưa ra ngoài đèn phòng
+// Pha lê tô phẳng bốn nấc của Art, không ăn đèn phòng. Vết rạn là nét mực to để đếm được: 1 một vết chéo, 2 thành chữ V, 3 nứt ngang cả viên và mẻ một góc.
+const ME_GOC = 'if (soRan > 2.5 && p.y + 0.55 * p.x < -0.4) discard;'; // rạn 3: mẻ vát mũi dưới, đổi cả hình bóng của viên
+const DINH_LOI = 'varying vec3 vC; varying float vD; void main() { vC = position; vD = dot(normalize(normalMatrix * normal), normalize(vec3(-0.5, 0.55, 0.67))); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }';
 const MANH_LOI = `
-uniform sampler2D ran; uniform float soRan; uniform float trang[${NHOM.length}]; uniform vec3 mau;
-varying vec2 vU; varying float vN;
+uniform float soRan; uniform float trang[${NHOM.length}];
+varying vec3 vC; varying float vD;
+float doan(vec2 p, vec2 a, vec2 b) { vec2 v = b - a; return length(p - a - v * clamp(dot(p - a, v) / dot(v, v), 0.0, 1.0)); }
 void main() {
-  vec3 c = mau * vN;
-  if (soRan > 0.5) { vec4 r = texture2D(ran, vec2((soRan - 1.0 + clamp(vU.x, 0.004, 0.996)) / 4.0, vU.y)); c = mix(c, r.rgb / max(r.a, 0.01), r.a); }
-  gl_FragColor = vec4(mix(min(c, 1.0), vec3(1.0), trang[${NHOM.indexOf('loi')}]), 1.0);
+  vec2 p = vC.xy;
+  ${ME_GOC}
+  vec3 c = vD > 0.86 ? vec3(0.66, 0.84, 1.0) : vD > 0.62 ? vec3(0.45, 0.67, 0.96) : vD > 0.35 ? vec3(0.31, 0.51, 0.86) : vec3(0.23, 0.4, 0.74); // đậm hơn loiPhaLe của Art vì đèn trụ còn làm chói lên một nấc
+  if (!gl_FrontFacing) c = vec3(0.2, 0.27, 0.45);
+  float d = 9.0;
+  if (soRan > 0.5) d = min(d, min(doan(p, vec2(-0.27, 0.36), vec2(-0.15, 0.13)), min(doan(p, vec2(-0.15, 0.13), vec2(-0.12, 0.2)), doan(p, vec2(-0.15, 0.13), vec2(0.0, -0.07)))));
+  if (soRan > 1.5) d = min(d, min(doan(p, vec2(0.25, 0.4), vec2(0.16, 0.12)), doan(p, vec2(0.16, 0.12), vec2(0.0, -0.07))));
+  if (soRan > 2.5) d = min(d, min(doan(p, vec2(-0.4, -0.02), vec2(-0.2, -0.24)), min(doan(p, vec2(-0.2, -0.24), vec2(-0.02, -0.16)), min(doan(p, vec2(-0.02, -0.16), vec2(0.14, -0.27)), doan(p, vec2(0.14, -0.27), vec2(0.4, -0.05))))));
+  c = mix(vec3(0.114, 0.098, 0.188), c, smoothstep(0.029, 0.036, d));
+  gl_FragColor = vec4(mix(c, vec3(1.0), trang[${NHOM.indexOf('loi')}]), 1.0);
 }`;
 
 export function themPha2({ T, goc, than, taoOng, da, gop, nhon, themLuoi, veVo, veDom, boGoc, datDoBam, vongCua, canhTu, hv, trang, thung, maTran }) {
@@ -98,7 +109,7 @@ export function themPha2({ T, goc, than, taoOng, da, gop, nhon, themLuoi, veVo, 
     if (mat > 0) {
       const mep = [...Array.from({ length: LV }, (_, j) => [0, j]), ...Array.from({ length: LV }, (_, i) => [i, LV]), ...Array.from({ length: LV }, (_, j) => [LV, LV - j]), ...Array.from({ length: LV }, (_, i) => [LV - i, 0])];
       const tren = mep.map(([i, j]) => them(i, j, 0.128, false)); // dải mực ôm mép như giáp pha 1
-      const duoi = mep.map(([i, j]) => them(i, j, 0.02, true, 0.045));
+      const duoi = mep.map(([i, j]) => them(i, j, 0.02, true, (j === LV) === (a > 0) && (j === 0 || j === LV) ? 0.075 : 0.03)); // mép giữa ngực dày hơn cho hai cánh chạm mực nhau, thấy là sẽ mở ra
       mep.forEach((_, q) => { const r = (q + 1) % mep.length; const [x, y] = [tren[q], tren[r]]; ix.push(x, y, duoi[q], y, duoi[r], duoi[q]); });
     }
     const g = new T.BufferGeometry();
@@ -144,30 +155,29 @@ export function themPha2({ T, goc, than, taoOng, da, gop, nhon, themLuoi, veVo, 
     return [g.scale(NO, NO, NO), 'gan'];
   }), 'than', { nen: 'gan', bong: false, vien: 0.6, uv: (g, i) => [g.attributes.uv.getX(i) * 1.2, g.attributes.uv.getY(i)] });
   // Pha lê: hai chóp sáu mặt úp đáy, mỗi mặt một nấc màu.
-  const chatLoi = new T.ShaderMaterial({ vertexShader: DINH_LOI, fragmentShader: MANH_LOI, uniforms: { ran: { value: null }, soRan: { value: 0 }, trang, mau: { value: V(0.55, 0.63, 0.75) } } });
-  { const hinh = new T.Texture(hv.ran ?? null); Object.assign(hinh, { flipY: false, generateMipmaps: false, minFilter: T.LinearFilter, needsUpdate: !!hv.ran }); chatLoi.uniforms.ran.value = hinh; }
+  const chatLoi = new T.ShaderMaterial({ vertexShader: DINH_LOI, fragmentShader: MANH_LOI, side: T.DoubleSide, uniforms: { soRan: { value: 0 }, trang } });
+  const tamLoi = new T.Group();
+  nguc.add(tamLoi);
+  tamLoi.position.set(0, 0, zLoi * NO);
   {
-    const [P, N, U, C] = [[], [], [], []];
+    const [P, N] = [[], []];
     const vanh = (i) => V(Math.cos((i * Math.PI) / 3) * w, h * 0.12, Math.sin((i * Math.PI) / 3) * w);
-    for (let i = 0; i < 6; i++) for (const [dinhY, vT] of [[h, 0], [-h, 1]]) {
+    for (let i = 0; i < 6; i++) for (const dinhY of [h, -h]) {
       const ds = [V(0, dinhY, 0), vanh(i), vanh(i + 1)];
       const m = V().crossVectors(ds[1].clone().sub(ds[0]), ds[2].clone().sub(ds[0])).normalize();
       if (m.dot(V((ds[1].x + ds[2].x) / 2, 0, (ds[1].z + ds[2].z) / 2)) < 0) { m.negate(); ds.reverse(); }
-      for (const d of ds) {
-        P.push(d.x * NO, d.y * NO, d.z * NO); N.push(m.x, m.y, m.z); C.push(i % 2 ? 1.12 : 0.82);
-        const cot = d.x === 0 && d.z === 0 ? i + 0.5 : Math.abs(d.x - ds.find((o) => o === d).x) < 1e-9 && d.distanceTo(vanh(i)) < 1e-6 ? i : i + 1;
-        U.push(((cot / 6 - 0.25 + 0.4 + 1) % 1.0001), d.x === 0 && d.z === 0 ? vT : 0.44); // cột 40% của ô hướng ra trước (z dương)
-      }
+      for (const d of ds) { P.push(d.x * NO, d.y * NO, d.z * NO); N.push(m.x, m.y, m.z); }
     }
-    for (let i = 0; i < U.length; i += 6) { const c = [U[i], U[i + 2], U[i + 4]]; if (Math.max(...c) - Math.min(...c) > 0.5) for (const j of [0, 2, 4]) if (U[i + j] < 0.5) U[i + j] += 1; }
     const g = new T.BufferGeometry();
-    for (const [t, d, c] of [['position', P, 3], ['normal', N, 3], ['uvH', U, 2], ['nac', C, 1]]) g.setAttribute(t, new T.Float32BufferAttribute(d, c));
+    for (const [t, d] of [['position', P], ['normal', N]]) g.setAttribute(t, new T.Float32BufferAttribute(d, 3));
     g.setIndex(Array.from({ length: P.length / 3 }, (_, i) => i));
-    const m = themLuoi(nguc, g, chatLoi);
-    m.position.set(0, 0, zLoi * NO);
+    themLuoi(tamLoi, g, chatLoi).layers.enable(LOP_LOI);
+    const vien = themLuoi(tamLoi, g, new T.ShaderMaterial({ side: T.BackSide, uniforms: chatLoi.uniforms, vertexShader: 'varying vec3 vC; void main() { vC = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }', fragmentShader: `uniform float soRan; varying vec3 vC; void main() { ${ME_GOC.replace('p.y', 'vC.y').replace('p.x', 'vC.x')} gl_FragColor = vec4(0.114, 0.098, 0.188, 1.0); }` }));
+    vien.scale.set(1.12, 1.07, 1.12);
   }
 
   return {
+    loi: null,
     hien(p) { nhom.visible = p; for (const m of tren) m.visible = p; },
     /** d: dang2(). vo: 0 khép, 1 bật hết 64 độ. nac: số nấc lõi đã rạn, 0 tới 4. */
     dat(d, { vo: mo, nac }) {
@@ -190,6 +200,8 @@ export function themPha2({ T, goc, than, taoOng, da, gop, nhon, themLuoi, veVo, 
       nguc.setRotationFromMatrix(bang(V().crossVectors(k.t, k.n), k.t, k.n, V()));
       thung.value.set(k.p.x, k.p.y, k.p.z, ho ? n.r * NO : -1);
       chatLoi.uniforms.soRan.value = nac;
+      nguc.updateMatrixWorld(true);
+      this.loi = ho ? tamLoi.getWorldPosition(V()) : null; // tâm pha lê, trục three.js, tính từ con vật
     },
   };
 }

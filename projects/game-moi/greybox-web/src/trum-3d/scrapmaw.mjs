@@ -5,6 +5,7 @@ import { PX_U, SCREEN_W, SCREEN_H } from '../core/camera.mjs';
 import { mayManCham } from '../data/cai-dat.mjs';
 import { RAD, NHOM, SO } from './so.mjs';
 import { taoKhoi } from './khoi.mjs';
+import { LOP_LOI } from './khoi-2.mjs';
 import { createDongTac, createDongTac2 } from './dong-tac.mjs';
 
 const TRAN = 1024; // px, cạnh khung lớn nhất trên điện thoại
@@ -34,6 +35,7 @@ export function taoScrapmaw({ T, gl, k }, makeCanvas, hv = {}) {
     return c;
   });
   const tam = makeCanvas(2, 2); // hình người đã xóa chỗ bị che
+  const raLoi = makeCanvas(2, 2); // riêng viên pha lê
   const ra = makeCanvas(2, 2); // hình con vật của khung này. Lớp đèn của cảnh nhớ lại hình để dùng sau, nên không đưa thẳng canvas WebGL
   const dongTac = createDongTac();
   const dongTac2 = createDongTac2();
@@ -81,6 +83,38 @@ export function taoScrapmaw({ T, gl, k }, makeCanvas, hv = {}) {
       g.drawImage(ra, 0, 0, W, H, o.x0, o.y0, W / tl, H / tl);
     }
     gio.chep += performance.now() - t1;
+  }
+
+  // Lõi đang lộ: quầng xanh sau viên pha lê, rồi vẽ lại đúng viên đó qua giuSang để đèn phòng không nhuộm. Gọi ngay sau ve() vì dùng lại chiều sâu của lượt đó.
+  function veLoi(g, cam, b, o, tl, giuSang, nhip) {
+    const c = khoi.choLoi;
+    if (!c) return;
+    const s = PX_U * cam.scale();
+    const p = cam.toScreen(b.x + c[0], b.z + c[2], c[1]);
+    const R = 1.5 * 0.72 * s;
+    const nen = g.createRadialGradient(p.x, p.y, 0.15 * R, p.x, p.y, R);
+    for (const [v, a] of [[0, 0.6], [0.5, 0.26], [1, 0]]) nen.addColorStop(v, `rgba(70,140,255,${a * nhip})`); // vật cảnh
+    g.save();
+    g.globalCompositeOperation = 'screen';
+    g.fillStyle = nen;
+    g.fillRect(p.x - R, p.y - R, R * 2, R * 2);
+    g.restore();
+    const [W, H] = [Math.ceil((o.x1 - o.x0) * tl), Math.ceil((o.y1 - o.y0) * tl)];
+    const cv = gl.domElement;
+    gl.setViewport(0, 0, W, H);
+    gl.autoClear = false;
+    gl.clear(true, false, false);
+    veLop(LOP_LOI);
+    gl.autoClear = true;
+    const nua = 0.85 * s;
+    const [x0, y0] = [Math.max(o.x0, p.x - nua), Math.max(o.y0, p.y - nua)];
+    const [w, h] = [Math.floor((Math.min(o.x1, p.x + nua) - x0) * tl), Math.floor((Math.min(o.y1, p.y + nua) - y0) * tl)];
+    if (w < 1 || h < 1) return;
+    if (raLoi.width !== w || raLoi.height !== h) { raLoi.width = w; raLoi.height = h; }
+    const k = raLoi.getContext('2d');
+    k.globalCompositeOperation = 'copy';
+    k.drawImage(cv, (x0 - o.x0) * tl, cv.height - H + (y0 - o.y0) * tl, w, h, 0, 0, w, h);
+    giuSang(() => g.drawImage(raLoi, 0, 0, w, h, x0, y0, w / tl, h / tl));
   }
 
   // Bụi hai mép vệt và mảnh vách lúc tay chạm. sau: lớp nằm dưới con vật.
@@ -152,13 +186,13 @@ export function taoScrapmaw({ T, gl, k }, makeCanvas, hv = {}) {
      * nguoi: { x, z, hinh }, hinh là khung người vừa vẽ (nhanVat.hinh), hàm này tự đặt nó lên g. tru(g): vẽ tranh trụ lõi.
      * tam(g, neo): vẽ tranh tấm neo. Tấm bắc và đông nằm sau xúc tu, tấm nam đứng trước tất cả vì vách đó gần camera nhất.
      */
-    ve(g, cam, b, { nguoi = null, tru = () => {}, tam: veTam = () => {}, ...them }) {
+    ve(g, cam, b, { nguoi = null, tru = () => {}, tam: veTam = () => {}, giuSang = (v) => v(), ...them }) {
       gio.ve = gio.chep = 0;
       const t0 = performance.now();
       const pha2 = b.state === 'p2';
       const d = (pha2 ? dongTac2 : dongTac).capNhat({ boss: b, ...them });
       cu = d;
-      if (pha2) khoi.datThan2(d.dang, d);
+      if (pha2) khoi.datThan2(d.dang, { ...d, tru: b.core && [b.core.x - b.x, b.core.z - b.z] });
       else {
         khoi.datThan(d.dang, d);
         for (const id of Object.keys(SO.neo)) khoi.datXucTu(id, d.xucTu[id]);
@@ -196,7 +230,7 @@ export function taoScrapmaw({ T, gl, k }, makeCanvas, hv = {}) {
       const net = g.canvas.width / SCREEN_W;
       let tl = net;
       if (mayManCham()) tl = Math.min(tl, TRAN / Math.max(o.x1 - o.x0, o.y1 - o.y0));
-      if (o.x1 - o.x0 >= 1 && o.y1 - o.y0 >= 1) ve(g, cam, b, o, tl);
+      if (o.x1 - o.x0 >= 1 && o.y1 - o.y0 >= 1) { ve(g, cam, b, o, tl); veLoi(g, cam, b, o, tl, giuSang, d.sangLoi ?? 1); }
       if (nguoi) datNguoi(g, cam, b, o, tl, net, nguoi, tru, che);
       for (const n of b.anchors) if (nam({ z: n.z - b.z })) veTam(g, tamO(n));
       veBui(g, cam, d.cham, them.time, false);

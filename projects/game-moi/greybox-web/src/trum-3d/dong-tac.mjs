@@ -69,6 +69,10 @@ export function vongQuet(T) {
   });
 }
 
+// Tay nằm cao hơn sàn nên trên màn bị nhích khỏi vệt đúng bằng độ cao của nó. Lúc nằm sàn thì xê về phía camera bấy nhiêu cho mắt thấy tay nằm giữa vệt. Camera nghiêng 45 độ.
+const [CAM_X, CAM_Z] = [Math.cos(HUONG_CAM), Math.sin(HUONG_CAM)];
+const vaoVet = ([x, h, z, ...con], d, k) => { const v = k * Math.min(0.7, h) * mem((d - 1.5) / 1.5); return [x + CAM_X * v, h, z + CAM_Z * v, ...con]; };
+
 // ---- Xúc tu đứt ----
 /** Xúc tu đứt vung chậm quanh thân lúc nghỉ. Trả [dọc, ngang, cao] theo hướng mọc, u từ 0 tới 1. nang: 1 là cong ngọn lên cạnh thân, chực quật nữa. */
 const vungNghi = (u, t, lech, nang = 0) => {
@@ -265,9 +269,10 @@ export function createDongTac() {
       const tD = time - n.dut;
       const [c, s] = [Math.cos(huong), Math.sin(huong)];
       const L = quat ? 9 : 6.6;
+      const kVet = quat && quat.huy === null ? mem((quat.T - 1) / 0.08) * (1 - mem((quat.T - 1.5) / 0.4)) : 0;
       xucTu[a.id] = ds.map(([d, ng, h], i) => {
         const u = kep(CHO_TU[i][0]);
-        let p = [d * c - ng * s, h, d * s + ng * c];
+        let p = vaoVet([d * c - ng * s, h, d * s + ng * c], d, kVet);
         if (tD < DUT.het) { // bật về như dây chun, quất ba vòng nhỏ dần rồi rơi
           const cang = [ux * (1.4 + (xa - 1.4) * u), g[1] + (eh - g[1]) * u, uz * (1.4 + (xa - 1.4) * u)];
           const bat = cong(DUT.sauLung, u);
@@ -280,7 +285,7 @@ export function createDongTac() {
         }
         const kg = mem(u / 0.12); // gốc luôn dính thân
         const q = tron([g[0], g[1], g[2]], p, kg);
-        return [q[0], Math.max(0.3, q[1]), q[2], dayTu(u * L, L, g[3], 0.3)];
+        return [q[0], Math.max(0.3, q[1]), q[2], dayTu(u * L, L, g[3], 0.3) * (1 - 0.88 * mem((u - 0.68) / 0.32))]; // ngọn đứt vuốt thon về một điểm
       });
     }
 
@@ -293,7 +298,7 @@ export function createDongTac() {
       if (t.huy !== null) { const kh = mem(t.huy / 0.3); const nghi = vongDam(0, t.D); ds = ds.map((p, i) => { const v = tron(p, nghi[i], kh); v[2] += (t.T > 0.88 ? 1.4 : 0.3) * Math.sin(Math.PI * kh) * (i / SO_TAY); return v; }); }
       const an = t.huy !== null ? t.huy > 0.3 : t.T > BANG[t.name].het - 0.03 || t.T < 0.02;
       if (!an) {
-        const hangTay = ds.map(([d, ng, h, r]) => [d * c - ng * s, h, d * s + ng * c, r]);
+        const hangTay = ds.map(([d, ng, h, r]) => vaoVet([d * c - ng * s, h, d * s + ng * c, r], d, t.name === 'scrapmaw_stab' && t.huy === null ? mem((t.T - 0.95) / 0.05) * (1 - mem((t.T - 1.45) / 0.25)) : 0));
         const [a, b] = [hangTay.at(-2), hangTay.at(-1)];
         let huong = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
         if (t.name === 'scrapmaw_stab' && t.T > 0.2 && t.T < 1.5) huong = [c, t.T < 0.9 ? -0.12 : 0, s]; // móng chĩa đúng vệt
