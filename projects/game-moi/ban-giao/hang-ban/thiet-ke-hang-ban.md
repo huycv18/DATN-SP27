@@ -26,16 +26,16 @@ gd-quan chủ trì, gd-story góp phần khách, 2026-12-29. Trạng thái: PROP
 | Pin khởi động | Sửa, Cứu | Tắt hết đèn, còn một bóng chập chờn | Arc Eel, bo mạch |
 | Bình đẩy | Bán | Trôi nghiêng, ống đuôi chỉ khạc tia lửa | Băng, mảnh vỏ |
 | Cáp kéo tàu | Bán | Kéo một khối xác bằng sợi dây sắp đứt | Dây cáp, quặng sắt |
-| Thuốc tê | Bán | Treo tấm vải đỏ ngoài cửa, người lái ôm cánh tay quấn băng | Sting Krill, băng |
+| Thuốc tê | Bán | Tàu bay giật từng nhịp như lái một tay, cửa treo tấm vải sọc | Sting Krill, băng |
 | Hòm hai đáy | Bán | Tikko hé cửa hầm hàng, ngó trước ngó sau | Đồ Trái Đất, mảnh vỏ |
 
 Hòm hai đáy là hàng lén: có lệnh cấm chở đồ của loài người ra khỏi bãi vỡ, nên chỉ Tikko dám mua.
 
-**Trong phiên có gì để giỏi lên:** tàu cập bến chỉ hiện chỗ hỏng, chưa hiện tên món. Đọc đúng và giao trước khi tàu phải nói ra thì được thưởng. Không đọc được thì bấm hỏi, tàu nói ngay, chỉ mất phần thưởng đó. Khoảng 8 trên 10 lần giao hàng có từ hai tàu đang chờ, nên câu "món này của tàu nào" luôn có thật.
+**Trong phiên có gì để giỏi lên:** tàu cập bến chỉ hiện chỗ hỏng, chưa hiện tên món. Đọc đúng và giao trước khi tàu phải nói ra thì được thưởng thêm 10% giá món. Không đọc được thì bấm hỏi, tàu nói ngay, chỉ mất phần thưởng đó. Khoảng 8 trên 10 lần giao hàng có từ hai tàu đang chờ, nên câu "món này của tàu nào" luôn có thật.
 
 **Khách đặc biệt** không thiếu gì cả. Họ muốn một thứ, vì chuyện đời họ. Đề xuất một người cho chương 1: bà Moa xin một ngọn đèn cháy thật lâu, thật ra để được thôi canh xác tàu của chồng (mục 8).
 
-**Số đo:** tám món giao 18 tới 20 đơn mỗi phiên, trong khoảng hiện nay (16 tới 21). Menu nặng nhất còn 0,2 đơn hỏng, hiện nay là 1,8. Đây là phép tính trên mô hình, chưa chơi thật.
+**Số đo:** người chơi trung bình giao 18 tới 20 đơn mỗi phiên, trong khoảng hiện nay (16 tới 21). Người mới với menu nặng nhất giao khoảng 16. Menu nặng nhất còn 0,2 đơn hỏng, hiện nay là 1,8, nhờ rút ngắn giây chế. Đây là phép tính trên mô hình, và mô hình luôn biết tàu cần gì, nên nó **không** chứng minh việc giấu tên món là chơi được.
 
 **Chỗ chưa xong, nói thẳng:** với giá thử, một phiên ra 1.800 tới 3.100 Tally, gấp 1,5 tới 2,7 lần mức đích (khoảng 1.170). Nếu Lead duyệt ý, gd-economy phải hạ giá trước khi làm. Chưa ai chơi thử việc đọc tàu, nên cần một bản thử thô trước khi vẽ.
 
@@ -85,11 +85,11 @@ Ba câu: (1) còn ba ngày mới tới chỗ kế, có chịu ghé và trả ti�
 | Lõi lọc khí | Cả tàu thở bụi, ho, rồi ngạt | Cánh Driftmoth giữ được bụi mịn, chúng chỉ sống quanh đây | Kính trong lại, thấy người lái |
 | Tấm chắn nhiệt | Lần cọ mảnh vỡ sau là cháy tới buồng lái | Da Skitter Ray tản nhiệt, chúng lướt sát mảnh vỡ mà không bỏng | Mũi tàu hết đỏ, có một lớp da tím sẫm |
 | Bình đẩy | Trôi giữa bãi, không dừng được | Băng trong bãi hóa hơi là đẩy được tàu, Ember có máy nén vào bình | Ống đuôi phụt đều, tàu thẳng lại |
-| Thuốc tê | Người lái đau quá không giữ nổi cần | Gai Sting Krill làm tê. Đây cũng là con vừa chích họ | Tấm vải đỏ được kéo vào, người lái giơ tay lành lại |
+| Thuốc tê | Người lái đau quá không giữ nổi cần | Gai Sting Krill làm tê. Đây cũng là con vừa chích họ | Tấm vải sọc được kéo vào, tàu rời bến bay êm |
 | Pin khởi động | Tàu chết máy ngay tại dock | Arc Eel tích điện trong thân, một con đủ khởi động một tàu | Đèn sáng dần từ đuôi lên mũi |
 | Hòm hai đáy | Tikko không chết, nhưng mất mối khách lớn nhất | Đồ Trái Đất chỉ có trong xác Cradle | Tikko mở ra ngắm, đội thử lên đầu, rồi đóng nắp giả lại |
 
-**Chỗ yếu nhất, nói thẳng:** Hòm hai đáy không qua được câu 1 với mọi tàu, chỉ qua với Tikko. Đó là món khách muốn, không phải món khách thiếu. Giữ trong menu vì bỏ nó thì đồ Trái Đất nhặt về không dùng vào việc gì. Nếu Lead thấy lạc khỏi bảy món kia, có thể chuyển nó thành việc riêng của Tikko ngoài giờ bán, như khách đặc biệt.
+**Chỗ yếu nhất, nói thẳng:** Hòm hai đáy không qua được câu 1 với mọi tàu, chỉ qua với Tikko. Đó là món khách muốn, không phải món khách thiếu. gd-qa cũng đề nghị đưa nó ra khỏi menu. Tôi tạm giữ vì bỏ nó thì đồ Trái Đất nhặt về không dùng vào việc gì. Nếu Lead thấy lạc khỏi bảy món kia, có thể chuyển nó thành việc riêng của Tikko ngoài giờ bán, như khách đặc biệt.
 
 **Vai trò riêng của bốn loài:** Driftmoth lọc bụi, Skitter Ray chịu nóng, Sting Krill làm tê, Arc Eel tích điện. Hai loài sau khớp với đòn đánh đã có trong game: gai Sting Krill làm người chơi khựng lại, Arc Eel phóng điện. Hai loài trước là đề xuất mới, gd-combat và gd-story cần xem.
 
@@ -114,7 +114,7 @@ D-TRADE-13 (đã khóa) ghi món được chọn ngẫu nhiên đều trong các
 2. Game chọn một nghề hợp với món đó theo bảng ở mục 1.
 3. Tàu hiện màu của nghề đó và chỗ hỏng của món đó. Kiên nhẫn vẫn chỉ chạy khi kẹp neo đã đóng.
 
-Mỗi món vẫn được gọi nhiều như nhau. Người chơi thì thấy "tàu đẽo băng không bao giờ gọi cáp kéo". Vẫn không có dự báo trước phiên (D-TRADE-14).
+Mỗi món vẫn được gọi nhiều như nhau. Người chơi thì thấy "tàu đẽo băng không bao giờ gọi cáp kéo". Vẫn không có dự báo trước phiên (D-TRADE-14). Mọi suất đã bán hoặc đang giữ thì tàu ngoài không vào dock nữa, tới khi có suất trả lại hoặc phiên đóng, nên không bao giờ có tàu vào dock mà không mang chỗ hỏng.
 
 **Chỉ có một Tikko.** Hòm hai đáy chỉ hợp với Tikko, nên khi Tikko đang ở dock thì món này tạm không rút được, tàu kế tiếp rút trong các món còn lại. Tikko rời bến thì nó rút lại được. Nếu menu chỉ còn suất Hòm mà Tikko đang ở dock, tàu sau chờ ngoài tới khi Tikko đi. Vì vậy đừng nạp nhiều Hòm: bao nhiêu suất là vừa thì chưa đo.
 
@@ -223,7 +223,7 @@ Ai không để ý vẫn chơi bình thường: tới gần tàu, bấm hỏi l�
 
 ### 5.4. Cùng một phiên, hai người chơi
 
-Ví dụ minh họa, tính tay theo giây chế ở mục 4 và luật nhiệt hiện nay (máy chạy thì nóng 3 mỗi giây, cảnh báo ở 60, dừng ở 100, chạy lại dưới 70, làm mát bằng tay hạ 15 mỗi giây). Menu: Bộ vá vỏ, Lõi lọc khí, Tấm chắn nhiệt, Pin khởi động.
+Ví dụ minh họa, tính tay theo giây chế ở mục 4 và luật nhiệt hiện nay (máy chạy thì nóng 3 mỗi giây, cảnh báo ở 60, dừng ở 100, chạy lại dưới 70, làm mát bằng tay hạ 15 mỗi giây). Trên mức cảnh báo, bản web hiện cho máy chạy chậm còn 0,75. Bảng chỉ kể hai phút đầu của phiên năm phút. Menu: Bộ vá vỏ, Lõi lọc khí, Tấm chắn nhiệt, Pin khởi động.
 
 | Giây | Chuyện xảy ra | Người mới | Người giỏi |
 |---|---|---|---|
@@ -232,10 +232,11 @@ Ví dụ minh họa, tính tay theo giây chế ở mục 4 và luật nhiệt h
 | 0:13 | Lõi lọc khí ra quầy | Giao đúng, không thưởng vì đã hỏi | Giao đúng, có thưởng. Kính trong lại |
 | 0:17 | Máy đang làm Pin, nhiệt 36 | Chạy sang dock 2 hỏi | Làm mát 3 giây, nhiệt về 0 |
 | 0:21 | Tàu kéo xác đậu dock 3, xì hơi trắng | Chạy sang dock 3 hỏi | Biết sau Pin là Bộ vá, quay lại quầy |
-| 0:29 | Pin ra quầy, hai tàu đang chờ | Nhớ lộn, đem sang dock 3. Tàu lắc đầu | Đem thẳng dock 2. Đèn sáng từ đuôi lên mũi |
-| 0:36 | Bộ vá ra quầy. Máy làm Tấm chắn cho tàu mới ở dock 1 | Vừa giao xong Pin, quay lại lấy | Giao, có thưởng, rồi làm mát lần nữa |
-| 0:38 | Nhiệt của người mới chạm 100 | Máy đứng giữa chừng. Khoảng 10 giây sau mới kịp tới van | Máy vẫn chạy |
-| 0:48 | | Máy chạy lại, Tấm chắn trễ 10 giây | Tấm chắn ra quầy đúng lúc |
+| 0:25 | Nhiệt của người mới chạm 60 | Máy đỏ, chạy chậm lại, chưa để ý | Nhiệt mới 15 |
+| 0:29 | Pin xong, hai tàu đang chờ | Pin ra lúc 0:30. Nhớ lộn, đem sang dock 3, tàu lắc đầu | Đem thẳng dock 2. Đèn sáng từ đuôi lên mũi |
+| 0:36 | Tới lượt Bộ vá, rồi Tấm chắn cho tàu mới ở dock 1 | Vừa giao xong Pin. Bộ vá vẫn chưa ra | Bộ vá ra quầy, giao, có thưởng, rồi làm mát lần nữa |
+| 0:38 | Nhiệt của người mới chạm 100 | Máy đứng khi Bộ vá gần xong. Khoảng 10 giây sau mới tới van | Máy vẫn chạy |
+| 0:48 | | Đang làm mát. Bộ vá ra lúc 0:51, Tấm chắn khoảng 1:04 | Tấm chắn ra quầy, sớm hơn người mới khoảng 15 giây |
 | 1:20 | Một tàu tối đèn nữa vào dock 2 | Máy còn nợ hai món phía trước | Máy làm Pin ngay |
 | 1:30 | Tàu ở dock 1 nhận Bộ vá xong, nhờ hàn giúp | Nhận, trong lúc quầy có hai món | Nhận, vì máy đang bận Pin tới 1:36 |
 | 2:05 | Tàu tối đèn hết 45 giây kiên nhẫn | Mất đơn Pin, đơn đắt nhất. Tàu lết đi, vẫn tối đèn | Đã giao từ khoảng 1:40 |
