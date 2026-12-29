@@ -1,5 +1,7 @@
 # Đợt 78: HUD buổi trong ngày (GD-178)
 
+**Lead 2026-12-29 cắt gọn: chỉ số ngày và ba biểu tượng buổi, "đơn giản như Dave the Diver". Các mục 2, 3 và phần chữ dài ở mục 4, 5 dưới đây bỏ.** Xem `../DECISIONS.md`.
+
 Slug: `game-moi`. Lead 2026-12-29: "Trên hệ thống Hud chưa có phần hiển thị thời gian ngày đêm như Dave the Diver nên User ko bt có khái niệm các phiên sáng tối hay ngày thì có thể ra ngoài 2 phiên".
 
 ## Mục tiêu
