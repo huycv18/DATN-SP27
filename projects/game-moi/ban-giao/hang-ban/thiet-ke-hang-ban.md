@@ -12,7 +12,7 @@ Khách là dân Oru: sống luôn trên tàu, lang thang nhiều tuần, không 
 |---|---|---|---|
 | Bán | Sắp thiếu một thứ | Giao đúng món | Tàu đi tiếp được |
 | Sửa | Đang hỏng | Giao phụ tùng, lắp giúp nếu tàu nhờ | Chỗ hỏng lành ngay trước mắt |
-| Cứu | Không tự tới được | Ban ngày kéo tàu trôi về, tối nó thành khách | Con tàu tối đen sáng đèn lại |
+| Cứu (sau MVP) | Không tự tới được | Ban ngày kéo tàu trôi về, tối nó thành khách | Con tàu tối đen sáng đèn lại |
 | Khách VIP | Không thiếu gì, chỉ muốn một thứ | Đang chọn hướng, chưa có trong tài liệu này | |
 
 **Bảy món.** Mỗi món là một chỗ hỏng nhìn thấy được trên tàu:
@@ -37,13 +37,15 @@ Khách là dân Oru: sống luôn trên tàu, lang thang nhiều tuần, không 
 - **Độ khó:** số đơn giao ngang hiện nay, nhưng đó là phép tính, chưa chơi thật.
 - **Đọc tàu:** không cho lợi thế lớn, vì thẻ hiện ngay sau đó. Giá trị của nó là làm con tàu có chuyện, không phải làm khó người chơi.
 
+**Còn treo:** chưa chốt khách VIP thì đồ Trái Đất người chơi nhặt về chưa có chỗ dùng.
+
 **Cần Lead quyết:** bảy món này đã đúng là thứ người ta ghé vào mua vì cần chưa? Đề xuất duyệt cả bảy, rồi gd-economy cân giá.
 
 **Làm lúc nào:** bảy món, dấu hiệu, cảnh chữa tàu và nối dịch vụ làm trong chương 1. Cứu tàu trôi cần mã mới nên để sau MVP, trừ khi Tech Lead thấy rẻ.
 
 ## 1. Ai ghé
 
-Chương 1 chỉ có dân Oru: Tikko và những tàu Oru không tên. Để nhìn tàu mà đoán được, chia tàu không tên thành bốn nghề. Mỗi nghề là một màu cộng một món đồ gắn trên cùng thân tàu đang có, không vẽ tàu mới. Ở khung điện thoại 962x325, tàu chỉ rộng khoảng 56 px, nên màu là chính, đồ gắn chỉ thấy rõ trên máy tính.
+Chương 1 chỉ có dân Oru: Tikko và những tàu Oru không tên. Để mỗi con tàu có lai lịch, chia tàu không tên thành bốn nghề. Mỗi nghề là một màu cộng một món đồ gắn trên cùng thân tàu đang có, không vẽ tàu mới. Ở khung điện thoại 962x325, tàu chỉ rộng khoảng 56 px, nên màu là chính, đồ gắn chỉ thấy rõ trên máy tính.
 
 | Tàu | Làm gì trong bãi vỡ | Nhìn ra bằng | Hay thiếu | Ghé khi |
 |---|---|---|---|---|
@@ -81,7 +83,7 @@ Cả bảy qua được ba câu. Mạnh nhất là Cáp kéo tàu, Bộ vá vỏ
 
 **Vai trò riêng của bốn loài:** Driftmoth lọc bụi, Skitter Ray chịu nóng, Sting Krill làm tê, Arc Eel tích điện. Hai loài sau khớp với đòn đánh đã có trong game: gai Sting Krill làm người chơi khựng lại, Arc Eel phóng điện. Hai loài trước là đề xuất mới, gd-combat và gd-story cần xem.
 
-## 3. Nhìn tàu đoán đơn
+## 3. Nhìn tàu biết nó hỏng gì
 
 ### 3.1. Thấy gì, lúc nào
 
@@ -108,7 +110,7 @@ Trong khoảng 3 giây tàu trượt vào, nếu suất vừa rút bị tàu kh�
 - Chỉ là hiệu ứng nhỏ trên hình tàu đang có. Không thêm bảng, không thêm chữ.
 - Mỗi dấu hiệu khác nhau về cả hình lẫn vị trí, không chỉ khác màu: đuôi (cáp, đẩy), mũi (chắn nhiệt), thân (vá), kính lái (lọc khí), cửa (thuốc tê), cả tàu (pin). Chỉ một món báo bằng đèn là Pin. Bật Giảm chuyển động thì vẫn đọc được bằng hình.
 - Trong một phiên chỉ có tối đa bốn dấu hiệu, vì menu có bốn ô, và đó là bốn món người chơi vừa tự chọn.
-- **Đã thử ở cỡ thật:** vẽ thô bảy dấu lên hình tàu đang có, thu về khung 962x325 (`thu-dau-hieu-962x325.png`). Cả bảy phân biệt được với nhau và với tàu lành. Hai chỗ phải sửa khi vẽ thật: tia lửa của Bình đẩy quá mỏng, và kính đục màu vàng sẽ chìm trên tàu vàng của Tikko, nên đổi sang nâu xám. Phần chuyển động chưa thử.
+- **Đã thử ở cỡ thật:** vẽ thô bảy dấu lên hình tàu đang có, thu về khung 962x325 (`thu-dau-hieu-962x325.png`). Cả bảy phân biệt được với nhau và với tàu lành. Ba chỗ phải sửa khi vẽ thật: tia lửa của Bình đẩy quá mỏng. Kính đục màu vàng trông như vật gắn thêm và chìm trên tàu vàng của Tikko, nên đổi sang nâu xám. Tấm vải sọc của Thuốc tê nhìn rõ nhưng chưa gợi được "người lái đang đau". Phần chuyển động chưa thử.
 - **Dạy không cần chữ:** thẻ hiện ngay sau dấu hiệu, nên người chơi tự ghép hai thứ sau vài tàu.
 - **Đừng lẫn với dịch vụ:** dịch vụ đi theo món (mục 7.1) và phần lớn chỉ hiện sau khi giao, lúc chỗ hỏng đã lành. Dấu dịch vụ giữ biểu tượng cũ ở mép dock.
 
@@ -169,7 +171,7 @@ Tỉ lệ là phần trong số nhóm Driftlife của khu, lấy từ `config/ch
 
 | Quyết định | Hôm nay | Thiết kế mới |
 |---|---|---|
-| Chọn bốn món | Lấy bốn món đắt nhất đang có | Vẫn xét giá, thêm một câu: bốn món đó có quá chậm cho máy không |
+| Chọn bốn món | Lấy bốn món đắt nhất đang có | Vẫn xét giá, thêm một câu: bốn món đó có quá chậm cho máy không. Chỉ thành lựa chọn thật khi có món thứ năm, tức là đã hạ được Arc Eel hoặc có Thermal Cutter. Trước đó bốn món cho bốn ô |
 | Nạp bao nhiêu | Một nguyên liệu, tính nhẩm | Hai món tranh nhau một thứ. Ví dụ 7 băng chia cho Bình đẩy (2 mỗi bình) và Thuốc tê (1 mỗi liều) |
 | Giữ hay bán | Ít khi phải nghĩ | Mảnh vỏ còn phải để dành cho động cơ |
 
@@ -187,7 +189,7 @@ Tỉ lệ là phần trong số nhóm Driftlife của khu, lấy từ `config/ch
 
 | Cách | Đo trên mô hình | Kết luận |
 |---|---|---|
-| **Thấy chỗ hỏng khi tàu vào, thẻ hiện khi tàu cập** | Không đổi nhịp phiên | **GDM chốt.** Dễ chơi, không đụng luật khóa nào |
+| **Thấy chỗ hỏng khi tàu vào, thẻ hiện khi tàu cập** | Không đổi nhịp phiên | **GDM chốt.** Dễ chơi, chỉ phải sửa chữ về lúc giữ suất |
 | Giấu tên món, bấm hỏi mới hiện, đoán đúng có thưởng | Người đọc đúng được thêm khoảng 6 tới 9% | Bỏ. Thêm một nút và một trạng thái cho người mới. Máy chế theo thứ tự đơn, nên người chơi giao theo thứ tự tàu đến là gần như luôn đúng, không cần đọc dấu hiệu |
 | Thấy chỗ hỏng từ xa, tự chọn tàu nào vào trước | Tally đổi từ -2 tới +5% | Bỏ. Cuối cùng tàu nào cũng được phục vụ |
 | Tàu mang hai dấu hiệu, phải suy ra cái nào là gốc | Chưa đo | Bỏ. Thẻ đã hiện tên món nên không còn gì để suy, và gd-qa chỉ ra cả ba cặp thử đều suy được ra món khác |
@@ -368,7 +370,7 @@ Hạn chế: mô hình cho kho đủ hàng, và chưa có luật chỉ một Tik
 | Quyết định | Có chạm không |
 |---|---|
 | D-TRADE-13 món chọn ngẫu nhiên đều | Không. Rút món trước, chọn nghề sau |
-| D-TRADE-05, 10 kiên nhẫn và giữ suất | Không. Đơn và kiên nhẫn vẫn bắt đầu khi tàu cập. Món được chọn sớm hơn khoảng 3 giây để kịp vẽ chỗ hỏng, việc này chỉ nằm trong mã |
+| D-TRADE-05, 10 kiên nhẫn và giữ suất | Có, nhẹ. Đơn và kiên nhẫn vẫn bắt đầu khi tàu cập, nhưng suất được giữ sớm khoảng 3 giây, từ lúc tàu quay đầu vào dock. Phải sửa chữ ở G8 và G19 của `tram-va-cang.md` |
 | D-TRADE-14 không dự báo | Không. Chỉ thấy khi tàu đã hiện ra |
 | D-TRADE-01 máy chỉ chế khi có đơn | Không, vì không chọn cách chế trước |
 | D-TRADE-08, 21, 30 một tàu một món, giao cho tàu nào gọi đúng cũng được, giá cố định | Không |
