@@ -62,7 +62,6 @@ export const BUOC = [
   { id: 'tut.t39', khi: (s) => bay(s) && s.ctx.gear?.beam.state === 'slipping', xong: (s) => s.dem.giuLai > 0 || s.dem.thoat > 0 },
   { id: 'tut.t19', khi: (s) => bay(s) && s.ctx.gear?.beam.state === 'holding', xong: (s) => s.dem.bat > 0 || s.dem.chet > 0 },
   { id: 'tut.t04', bo: 60, khi: (s) => ngoai(s) && s.g.tripIndex === 1 && s.vong.length > 0, dich: (s) => ({ ...s.vong[0], r: 1.6 }), xong: (s) => ngoai(s) && s.vong.length > 0 && xa(s.p, s.vong[0]) < 1.6 },
-  { id: 'tut.t05', bo: 20, sau: 'tut.t04', khi: (s) => ngoai(s) && s.g.tripIndex === 1 && s.vong.length > 0, dich: (s) => ({ ...s.vong[1], r: 1.8 }), xong: (s) => ngoai(s) && s.vong.length > 0 && xa(s.p, s.vong[1]) < 1.8 && Math.hypot(s.p.vx, s.p.vz) < 0.6 },
   { id: 'tut.t08', khi: (s) => bay(s) && s.ctx.gear?.slots.includes(KHOAN) && !!s.quang, dich: (s) => s.quang, xong: (s) => s.dem.vo > 0,
     chu: (s) => (s.ctx.gear.slots[s.ctx.gear.active] === KHOAN ? 'tut.t08' : 'demo.drill'), phim: (s) => ({ slot: String(s.ctx.gear.slots.indexOf(KHOAN) + 1) }) },
   { id: 'tut.t38', khi: (s) => bay(s) && !!node('Container', 3.2)(s), dich: node('Container', 3.2), xong: (s) => s.dem.thung > 0 },
@@ -77,7 +76,7 @@ export const BUOC = [
   { id: 'tut.t15', khi: (s) => bay(s) && !!s.beacon, dich: (s) => s.beacon, xong: (s) => s.p.hold?.type === 'recall' },
   { id: 'tut.t06', giay: GIAY_DOC, khi: (s) => bay(s) && s.ctx.trip.time > 15, xong: (s) => s.dem.nhat > 0 },
   // Ở màn trạm mục tiêu nằm bên trái, chỉ lúc bay mới ở góc phải, nên nhắc lúc bay.
-  { id: 'tut.t02', giay: GIAY_DOC, sau: 'tut.t05', khi: bay },
+  { id: 'tut.t02', giay: GIAY_DOC, sau: 'tut.t04', khi: bay },
   { id: 'tut.t12', khi: (s) => man('tram', 'khoang')(s) && !s.g.rooms.KH04 && duSua(s), xong: (s) => s.g.rooms.KH04 },
   { id: 'tut.t01', khi: (s) => s.man === 'tram' && s.g.tripIndex === 0 && !s.g.rooms.KH04, xong: (s) => s.man === 'cuakhi' || s.g.tripIndex > 0 },
   { id: 'tut.t32', giay: GIAY_DOC, khi: (s) => s.man === 'tram' && s.g.rooms.KH04 && (s.g.phase === 'morning' || s.g.phase === 'afternoon'), xong: (s) => s.man === 'bando' },

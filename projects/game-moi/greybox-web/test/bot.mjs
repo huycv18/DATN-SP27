@@ -82,7 +82,7 @@ export function taoBot(w) {
   };
   // Thả hết phím cho trôi hết đà rồi giữ E tới khi xong() đúng.
   const giuE = (xong, giay = 3) => {
-    for (let n = 0; n < 25 && dangBay(); n++) buoc({ brake: true });
+    for (let n = 0; n < 25 && dangBay(); n++) buoc({});
     for (let n = 0; n < giay * 50 && dangBay() && !xong(); n++) buoc({ interact: n === 0, interactHeld: true });
     buoc();
     return xong();
@@ -189,14 +189,14 @@ export function taoNguoiChoi({ ctx, toi, giuE, buoc }, game, { planMenu, product
     // Chuyến chưa ra khỏi Corridor lần nào thì chưa có nút về: bước ra rồi quay lại.
     if (ctx.player.x <= c.maxX) toi(c.maxX + 3, (c.minZ + c.maxZ) / 2, { r: 1, han: 30 });
     toi((c.minX + c.maxX) / 2, (c.minZ + c.maxZ) / 2, { r: 1.2, han: 150 });
-    for (let n = 0; n < 100 && dangBay(); n++) buoc({ interact: n % 10 === 5, brake: true });
+    for (let n = 0; n < 100 && dangBay(); n++) buoc({ interact: n % 10 === 5 });
   };
 
   const nhatDoRoi = (chiLay) => {
     for (const d of (ctx.drops ?? []).filter((x) => x.scene === (ctx.map.scene ?? 'wake') && x.stack && chiLay.has(x.stack.itemId))) {
       if (!toi(d.x, d.z, { r: 0.8, han: 20 })) continue;
-      buoc({ brake: true });
-      buoc({ interact: true, brake: true });
+      buoc({});
+      buoc({ interact: true });
     }
   };
 
@@ -204,13 +204,13 @@ export function taoNguoiChoi({ ctx, toi, giuE, buoc }, game, { planMenu, product
   const lam = (n) => {
     if (!toi(n.x, n.z, { r: n.kind === 'Node' ? 1.4 : 0.8, han: 60 })) return false;
     if (n.kind === 'Loose') {
-      buoc({ brake: true });
-      buoc({ interact: true, brake: true });
+      buoc({});
+      buoc({ interact: true });
     } else if (n.kind === 'Container') {
       giuE(() => n.done, 5);
     } else {
       for (let k = 0; k < 600 && !n.done && dangBay(); k++) {
-        buoc({ brake: true, slot: 2, aimX: n.x, aimZ: n.z, aimActive: true, fireHeld: true, fire: k === 0 });
+        buoc({ slot: 2, aimX: n.x, aimZ: n.z, aimActive: true, fireHeld: true, fire: k === 0 });
       }
     }
     return n.done;
@@ -325,7 +325,7 @@ export function taoNguoiChoi({ ctx, toi, giuE, buoc }, game, { planMenu, product
       }
       const xa = Math.hypot(dich.x - p.x, dich.z - p.z);
       const [mx, mz] = xa > 0.3 ? huongVong(p, dich, { x: 48, z: 6 }, neo ? 2.3 : 1.5) : [0, 0];
-      ban(ngam, xa > 0.3 ? { moveX: mx, moveZ: mz, ...(ne && { dash: n % 50 === 0 }) } : { brake: true });
+      ban(ngam, xa > 0.3 ? { moveX: mx, moveZ: mz, ...(ne && { dash: n % 50 === 0 }) } : {});
     }
   };
 

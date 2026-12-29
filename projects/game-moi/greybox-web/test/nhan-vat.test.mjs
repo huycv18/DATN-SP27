@@ -87,7 +87,7 @@ test('vẽ model không đổi mô phỏng: bật và tắt cho cùng kết qu�
     if (bat) w.ctx.render.nhanVat = await taoNhanVat({ makeCanvas: vai, thuVien: async () => ({ ...T, WebGLRenderer: May }), napAnh: async () => null });
     const r = createRenderer(vai(1920, 1080), w.ctx, { makeCanvas: vai, images: null });
     for (let i = 0; i < 150; i++) {
-      w.step({ moveX: i < 100 ? 0.707 : 0, moveZ: i < 100 ? -0.707 : 0.5, dash: i === 40, brake: i > 130 });
+      w.step({ moveX: i < 100 ? 0.707 : 0, moveZ: i < 100 ? -0.707 : 0.5, dash: i === 40 });
       r.draw({ camera: w.ctx.camera, player: { ...w.ctx.player }, hazards: w.ctx.hazards, time: i / 50, dt: 1 / 50 });
     }
     return JSON.stringify([w.ctx.player, w.ctx.trip, w.ctx.tick, w.ctx.rng.next()]);

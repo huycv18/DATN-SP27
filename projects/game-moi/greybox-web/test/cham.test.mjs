@@ -33,10 +33,10 @@ test('nguồn ảo: di chuyển giữ độ lớn, ngắm thành điểm quanh n
   let r = doc();
   gan(Math.hypot(r.moveX, r.moveZ), 0.5, 1e-9);
   can.ngam = { x: 0, y: 1 };
-  can.giu = { brake: true, fireHeld: true };
+  can.giu = { runHeld: true, fireHeld: true };
   vao.bam('fire');
   r = doc();
-  assert.ok(r.aimActive && r.brake && r.fire && r.fireHeld);
+  assert.ok(r.aimActive && r.runHeld && r.fire && r.fireHeld);
   gan(Math.hypot(r.aimX - me.x, r.aimZ - me.z), 8, 1e-9);
   assert.ok(r.aimX > me.x && r.aimZ > me.z, 'lên màn là +X +Z');
   assert.equal(doc().fire, false, 'bấm chỉ tính một bước');
@@ -44,7 +44,7 @@ test('nguồn ảo: di chuyển giữ độ lớn, ngắm thành điểm quanh n
   assert.equal(doc().aimActive, false, 'thả cần thì hết ngắm, không nhảy về chuột');
   gui(cua, 'blur');
   r = doc();
-  assert.deepEqual([r.moveX, r.brake, r.fireHeld], [0, false, false]);
+  assert.deepEqual([r.moveX, r.runHeld, r.fireHeld], [0, false, false]);
 });
 
 test('phím thắng cần, chuột thắng lại khi nhúc nhích, độ hút đổi hướng cần', () => {
@@ -128,7 +128,7 @@ test('tay cầm lúc bay: cần trái có vùng chết, cần phải, nút giữ
   t = docCanBay(pad([5, 7, 6, 15], [0, -1, 1, 0]), truoc);
   gan(t.di.y, 1, 1e-9);
   gan(t.ngam.x, 1, 1e-9);
-  assert.deepEqual([t.bam.sort(), t.buocO, t.giu.brake, t.giu.fireHeld], [['dash', 'fire'], 1, true, true]);
+  assert.deepEqual([t.bam.sort(), t.buocO, t.giu.brake, t.giu.fireHeld], [['dash', 'fire'], 1, undefined, true]);
   t = docCanBay(pad([5, 7, 6, 15]), truoc);
   assert.deepEqual([t.bam, t.buocO], [[], 0], 'giữ nút thì không bấm lại');
 });
@@ -321,18 +321,18 @@ test('nút giữ: ngón trượt quá 32 px là nhả, chạm vạch cam gọi v
   t.cua.addEventListener('blur', () => { dung += 1; });
   try {
     t.cham.capNhat(0);
-    const phanh = t.nut('phanh');
-    phanh.phat('pointerdown', { pointerId: 1 });
-    phanh.phat('pointermove', { pointerId: 1, clientX: 180, clientY: 120 });
-    assert.equal(t.doc_().brake, true, 'trượt 24 px vẫn giữ');
-    phanh.phat('pointermove', { pointerId: 1, clientX: 200, clientY: 120 });
-    assert.equal(t.doc_().brake, false);
-    phanh.phat('pointerdown', { pointerId: 2 });
+    const binh = t.nut('binh');
+    binh.phat('pointerdown', { pointerId: 1 });
+    binh.phat('pointermove', { pointerId: 1, clientX: 180, clientY: 120 });
+    assert.equal(t.doc_().useOxygenHeld, true, 'trượt 24 px vẫn giữ');
+    binh.phat('pointermove', { pointerId: 1, clientX: 200, clientY: 120 });
+    assert.equal(t.doc_().useOxygenHeld, false);
+    binh.phat('pointerdown', { pointerId: 2 });
     t.cua.phat('pointerdown', { pointerId: 3, clientX: 120, clientY: 300 });
     t.cua.phat('pointermove', { pointerId: 3, clientX: 160, clientY: 300 });
     t.cua.phat('pointercancel', { pointerId: 3 });
     const r = t.doc_();
-    assert.deepEqual([r.moveX, r.brake, dung], [0, false, 1]);
+    assert.deepEqual([r.moveX, r.useOxygenHeld, dung], [0, false, 1]);
     t.xoay.doi({ matches: true });
     assert.equal(dung, 2, 'cầm dọc là tạm dừng');
   } finally { t.xong(); }
@@ -427,8 +427,8 @@ test('ô phím theo thứ đang cầm: tay cầm ra nút, chạm thì ẩn, chu�
 
 test('màn chạm: câu nào không đọc ra câu nói thì có câu viết riêng (GD-151)', () => {
   for (const ma of Object.keys(CHU_CHAM)) assert.ok(CHU[ma], ma);
-  // Chỉ "Giữ Phanh để dừng gọn" còn ghép từ tên nút, thêm câu mới có ô phím thì phải đọc lại.
-  assert.deepEqual(Object.keys(CHU).filter((ma) => tachChu(ma, PHIM_CHAM, true).some((t) => t.phim)), ['tut.t05']);
+  // Không còn câu nào ghép từ tên nút, thêm câu mới có ô phím thì phải đọc lại.
+  assert.deepEqual(Object.keys(CHU).filter((ma) => tachChu(ma, PHIM_CHAM, true).some((t) => t.phim)), []);
   assert.deepEqual(tachChu('tut.t32', PHIM_CHAM, true), ['Chạm nút Bản đồ để xem bản đồ lớn']);
   assert.deepEqual(tachChu('tut.t32', {}), [{ phim: 'M' }, ' mở bản đồ'], 'máy tính giữ câu cũ');
 });

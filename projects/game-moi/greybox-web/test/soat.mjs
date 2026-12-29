@@ -125,12 +125,12 @@ export async function diSan(seed, { soat, chuyen, soDan = 6, ban = 150, cho = 50
         day();
         const d = ctx.creatures.find((q) => q.groupId === c.groupId && q.hp > 0);
         if (!d) break;
-        buoc({ slot: 1, aimX: d.x, aimZ: d.z, aimActive: true, fire: k % 40 === 0, fireHeld: k % 40 < 30, brake: true });
+        buoc({ slot: 1, aimX: d.x, aimZ: d.z, aimActive: true, fire: k % 40 === 0, fireHeld: k % 40 < 30 });
       }
     }
     day();
     if (nhat && !canh) nguoi.vet();
-    for (let k = 0; k < cho; k++) { day(); buoc({ brake: true }); }
+    for (let k = 0; k < cho; k++) { day(); buoc({}); }
     ctx.player.oxygen = 0.2;
     for (let k = 0; k < 200 && g.where !== 'station'; k++) buoc({});
     if (g.pendingKeep) game.giuMot(ctx, 0);

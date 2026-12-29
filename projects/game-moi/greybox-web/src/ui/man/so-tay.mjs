@@ -31,6 +31,6 @@ export const mau = {
   'Cách chơi': {
     muc: [muc('muctieu', 'Mục tiêu'), muc('cachchoi', 'Cách chơi', true), muc('congthuc', 'Công thức')],
     ds: [{ id: 'bay', ten: 'Bay', xong: false, chon: true }],
-    noiDung: ['W A S D để bay. Shift để Dash. Space để phanh'],
+    noiDung: ['W A S D để bay. Shift để Dash. Thả phím là tự dừng'],
   },
 };

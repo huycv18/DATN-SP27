@@ -8,7 +8,6 @@ const REQUIRED = {
   maxSpeed: 'PlayerMovement.MaxMoveSpeed',
   accel: 'PlayerMovement.Acceleration',
   decel: 'PlayerMovement.Deceleration',
-  brake: 'PlayerMovement.BrakeDeceleration',
   cornerCorrection: 'PlayerMovement.CornerCorrection',
   wallSlide: 'PlayerMovement.WallSlide',
   forceCap: 'PlayerMovement.ExternalForceSpeedCap',

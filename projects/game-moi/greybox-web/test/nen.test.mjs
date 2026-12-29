@@ -243,10 +243,10 @@ test('input: vừa bấm chỉ đọc một lần, giữ thì còn mãi, rời c
   fire('keydown', { code: 'KeyF' });
   fire('keydown', { code: 'KeyG' });
   got = input.read(cam);
-  assert.deepEqual([got.brake, got.recallHeld, got.useOxygenHeld], [true, true, true]);
+  assert.deepEqual([got.brake, got.recallHeld, got.useOxygenHeld], [undefined, true, true]);
   fire('blur', {});
   got = input.read(cam);
-  assert.deepEqual([got.brake, got.recallHeld, got.interactHeld, got.moveX], [false, false, false, 0]);
+  assert.deepEqual([got.recallHeld, got.interactHeld, got.moveX], [false, false, 0]);
   fire('mousemove', { px: 960, py: 540 });
   got = input.read(cam);
   assert.deepEqual([got.aimActive, got.aimX, got.aimZ], [true, 10, 36]);
@@ -495,7 +495,7 @@ async function flyAndDraw({ images, mode, steps = 150, at, makeCanvas = (w, h) =
   if (mode) world.ctx.render.imageMode = mode;
   if (at) world.ctx.events.emit('player:teleport', at);
   for (let i = 0; i < steps; i++) {
-    world.step({ moveX: i < 100 ? 0.707 : 0, moveZ: i < 100 ? -0.707 : 0.5, dash: i === 40, brake: i > 130 });
+    world.step({ moveX: i < 100 ? 0.707 : 0, moveZ: i < 100 ? -0.707 : 0.5, dash: i === 40 });
     log.length = 0;
     renderer.draw({ camera: world.ctx.camera, player: { ...world.ctx.player }, hazards: world.ctx.hazards, time: i * DT, dt: DT });
   }

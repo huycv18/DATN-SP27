@@ -67,7 +67,8 @@ export function createDongTacBay(T, dien = null) {
       const day = [viec.gia?.x ?? 0, -(viec.gia?.z ?? 0)].map((q) => kep(q / 16, -1, 1));
       const ngam = [Math.sin(d.goc), Math.cos(d.goc)];
       const phanh = pl.mode === 'braking' && v > 0.3 ? 1 : 0;
-      const ham = lo(s('ham'), phanh, 3, 0.7, dt); // còn dư âm một nhịp sau khi đã dừng
+      const manh = phanh ? cu?.manh || Math.min(1, v / 4.8) : 0; // theo tốc độ lúc buông
+      const ham = lo(s('ham'), manh, 3, 0.7, dt); // còn dư âm một nhịp sau khi đã dừng
       const muc = cam?.muc ?? 0; // đang giơ súng
       const xoayCham = k.xoay * DO * Math.sin(gio * 0.8) * tha * nhe * (1 - muc) * (lao ? 0 : 1);
 
@@ -80,7 +81,7 @@ export function createDongTacBay(T, dien = null) {
         if ((viec.ban ?? 9) < cu.ban) { const g = Math.max(11, viec.sung?.BodyTiltDeg ?? 5) * DO; giat[0] = -ngam[0] * g; giat[1] = -ngam[1] * g; }
         if ((viec.dau ?? 9) < cu.dau) { const L = Math.hypot(viec.day?.x ?? 0, viec.day?.z ?? 0); if (L > 1e-6) { dau[0] = viec.day.x / L; dau[1] = -viec.day.z / L; } }
         if (lao && !cu.lao) gapXung += 5; // co người rồi duỗi thẳng
-        if (phanh && !cu.phanh) gapXung += 4.5;
+        if (phanh && !cu.phanh) gapXung += 4.5 * manh;
       }
 
       // Ngả của ngực, hông: vector ngang trong thế giới.
@@ -135,7 +136,7 @@ export function createDongTacBay(T, dien = null) {
       x.dau.quaternion.copy(x.co.quaternion).invert().multiply(qCo);
 
       // Chân: chỗ chân trôi về so với hông. Đổi vận tốc thì chân giữ đà cũ, rồi kéo theo sau.
-      const w = lo2('chan', lao ? huong.map((q) => -q * 1.02) : huong.map((q, i) => (-q * nhanh * k.chan - day[i] * 0.12) * (1 - W)), [0, 1].map((i) => -dv[i] * k.vang * (phanh ? 1.9 : 1) * nhe - giat[i] * 11 - dau[i] * 4.5), (lao ? 3 : 1.4) * n, lao ? 0.8 : 0.38, dt, lao || ham > 0.05 ? 1.2 : 0.85);
+      const w = lo2('chan', lao ? huong.map((q) => -q * 1.02) : huong.map((q, i) => (-q * nhanh * k.chan - day[i] * 0.12) * (1 - W)), [0, 1].map((i) => -dv[i] * k.vang * (1 + 0.9 * manh) * nhe - giat[i] * 11 - dau[i] * 4.5), (lao ? 3 : 1.4) * n, lao ? 0.8 : 0.38, dt, lao || ham > 0.05 ? 1.2 : 0.85);
       const [hf, hs] = [[Math.sin(matHong), Math.cos(matHong)], [Math.cos(matHong), -Math.sin(matHong)]];
       const trong = (q, h2) => q[0] * h2[0] + q[1] * h2[1];
       const [chuiH, liecH] = [trong(tH, hf), trong(tH, hs)];
@@ -193,7 +194,7 @@ export function createDongTacBay(T, dien = null) {
       nga.position.copy(m.goc.worldToLocal(x.song3.getWorldPosition(V3()))).sub(V3(cho.song3[0], cho.song3[1] - 0.5, cho.song3[2]).applyQuaternion(nga.quaternion));
       nga.position.x += ngam[0] * kDay;
       nga.position.z += ngam[1] * kDay;
-      cu = { m, x: pl.x, z: pl.z, vx, vz, ban: viec.ban ?? 9, dau: viec.dau ?? 9, lao, phanh, tia, nhap, matHong };
+      cu = { m, x: pl.x, z: pl.z, vx, vz, ban: viec.ban ?? 9, dau: viec.dau ?? 9, lao, phanh, manh, tia, nhap, matHong };
     },
   };
 }

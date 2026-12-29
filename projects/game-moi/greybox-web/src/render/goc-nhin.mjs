@@ -78,7 +78,7 @@ export function mountViewPanel(control, camera, { win, canvas, hasImages = () =>
   });
   const button = (text, onClick) => {
     const b = el('button', { type: 'button', textContent: text });
-    b.addEventListener('mousedown', (e) => e.preventDefault()); // không giành tiêu điểm, Space vẫn là phanh
+    b.addEventListener('mousedown', (e) => e.preventDefault()); // không giành tiêu điểm của game
     b.addEventListener('click', () => { onClick(); refresh(); });
     return b;
   };

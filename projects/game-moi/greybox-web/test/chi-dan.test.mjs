@@ -43,10 +43,7 @@ test('chuyến đầu: vòng một, dừng trong vòng hai, nhặt, cầm khoan 
   assert.equal(goi(230).nhay, true, 'quá 20 giây thì đích nhấp nháy');
   Object.assign(ctx.player, { x: 12, vx: 5 });
   assert.equal(goi(), null, 'câu cũ vừa tắt thì nghỉ một nhịp');
-  assert.equal(sauNghi().ma, 'tut.t05');
-  Object.assign(ctx.player, { x: 19 });
-  assert.equal(goi().ma, 'tut.t05', 'còn bay nhanh thì chưa xong');
-  ctx.player.vx = 0;
+  Object.assign(ctx.player, { x: 19, vx: 0 });
   ctx.map.nodes = [{ id: 'p', kind: 'Loose', x: 20, z: 0 }, { id: 'q', kind: 'Node', contentId: 'SLV-102', x: 60, z: 0 }];
   assert.equal(sauNghi().ma, 'tut.t07');
   ctx.map.nodes[0].done = true;
@@ -107,7 +104,7 @@ test('ngày đầu ở trạm và tối bán đầu: đi tới điểm sáng, m�
 test('đang đánh Scrapmaw chỉ hiện chỉ dẫn của trận, câu khác chờ xong trận', () => {
   const ctx = gia();
   Object.assign(ctx.map, { scene: 'cinder', beacons: [{ x: 2, z: 0 }] });
-  ctx.game.flags.daHoc = { 'tut.t04': 1, 'tut.t05': 1, 'tut.t02': 1 };
+  ctx.game.flags.daHoc = { 'tut.t04': 1, 'tut.t02': 1 };
   ctx.boss = { state: 'p2' };
   const cd = createChiDan(ctx);
   assert.equal(cd.goi(null, 0), null, 'đứng cạnh Beacon giữa trận thì không nhắc về trạm');
@@ -125,7 +122,7 @@ test('đang đánh Scrapmaw chỉ hiện chỉ dẫn của trận, câu khác ch
 test('đã giao đơn đầu thì không dạy lại bài nhập môn', () => {
   const ctx = gia();
   ctx.map.nodes = [{ id: 'p', kind: 'Loose', x: 1, z: 0 }];
-  ctx.game.flags.daHoc = { 'tut.t04': 1, 'tut.t05': 1 };
+  ctx.game.flags.daHoc = { 'tut.t04': 1 };
   assert.equal(createChiDan(ctx).goi(null, 0).ma, 'tut.t07');
   ctx.game.milestones = { 'C1.8': 3 };
   assert.equal(createChiDan(ctx).goi(null, 0), null);

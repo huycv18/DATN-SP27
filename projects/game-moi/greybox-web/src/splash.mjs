@@ -1,13 +1,13 @@
 // Màn splash lúc mở trang (GD-134). Tranh, logo và thanh nằm sẵn trong index.html (#tai) để hiện trước khi có file mã nào.
 // File này đếm phần đã tải, đổi mẹo, rồi mờ sang Home khi đủ hình.
 export const MEO = { // chữ theo strings/strings.tsv
-  UI_TIP_01: 'Shift để lướt nhanh, Space để phanh',
+  UI_TIP_01: 'Shift lướt nhanh, thả tay là dừng',
   UI_TIP_02: 'Oxy sắp cạn thì giữ G để dùng bình',
   UI_TIP_03: 'Giữ F ở Recall Beacon để về trạm',
   UI_TIP_04: 'Bấm Tab xem túi đồ, M xem bản đồ',
 };
 export const MEO_CHAM = { // màn chạm (GD-151), cùng thứ tự với MEO
-  UI_TIP_01: 'Dash để lướt nhanh né đòn, giữ Phanh để dừng',
+  UI_TIP_01: 'Chạm Dash để lướt, thả cần để dừng',
   UI_TIP_02: 'Oxy sắp cạn thì giữ nút Bình để dùng',
   UI_TIP_03: 'Giữ nút Về trạm ở Recall Beacon để về',
   UI_TIP_04: 'Chạm ô kg để xem Cargo, chạm bản đồ nhỏ để xem bản đồ lớn',

@@ -69,10 +69,10 @@ test('dòng cuốn không trừ Oxy, Phanh trong dòng vẫn bị đưa vào', a
   step({});
   toi(ctx, giua(ctx.map.rim), edge.minZ - 1);
   const oxy = ctx.player.oxygen;
-  step({ brake: true });
+  step({});
   assert.ok(ctx.rimFlow.active && ctx.player.forceZ > 0, 'đẩy về phía map');
   const giay = 5;
-  for (let i = 1; i < giay / DT; i++) step({ brake: true });
+  for (let i = 1; i < giay / DT; i++) step({});
   gan(oxy - ctx.player.oxygen, giay * Number(ctx.params['OxygenProfile.BaseConsumption']), 1e-3);
   assert.ok(ctx.player.z >= edge.minZ + release, `còn ở z ${ctx.player.z.toFixed(2)}`);
 });

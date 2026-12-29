@@ -77,7 +77,7 @@ export function createHieuUngNguoi(ctx, vfx, { calm, makeCanvas = null }) {
       luong.luc = time;
       const [mx, mz] = [ctx.input?.moveX ?? 0, ctx.input?.moveZ ?? 0];
       const [v, m] = [Math.hypot(pl.vx ?? 0, pl.vz ?? 0), Math.hypot(mx, mz)];
-      const day = pl.dashing || (pl.mode === 'flying' && m > 0.1 && !ctx.input?.brake);
+      const day = pl.dashing || (pl.mode === 'flying' && m > 0.1);
       const [ux, uz] = v > 0.5 ? [pl.vx / v, pl.vz / v] : m > 0.1 ? [mx / m, mz / m] : [pl.faceX ?? 1, pl.faceZ ?? 0];
       const ket = pl.dashing ? 'Dash' : v < TOC_DU || (mx * ux + mz * uz) / (m || 1) < 0.7 ? 'Boost' : 'Fly';
       if (day) {
@@ -138,8 +138,8 @@ export function createHieuUngNguoi(ctx, vfx, { calm, makeCanvas = null }) {
       cho = [];
       if (pl.dashing && time - bongLuc > BONG && time - bongLuc < BONG * 2) { bong(pl, 1); bongLuc = -9; }
 
-      // Phanh: phụt về phía đang trôi.
-      if (ctx.input?.brake && v > 0.8) vfx.giu(g, 'player:thrust', null, 'Brake', { x: pl.x + ux * 0.3, z: pl.z + uz * 0.3, h: 0.5 }, { x: pl.x + ux, z: pl.z + uz, h: 0.5 }, dt);
+      // Hãm trôi: vòi đẩy phụt về phía đang trôi.
+      if (pl.mode === 'braking' && v > 0.8) vfx.giu(g, 'player:thrust', null, 'Brake', { x: pl.x + ux * 0.3, z: pl.z + uz * 0.3, h: 0.5 }, { x: pl.x + ux, z: pl.z + uz, h: 0.5 }, dt);
       // Bộ đồ rò khí ở bên bị trúng.
       if (time - ro.luc < RO) vfx.giu(g, 'player:leak', null, null, { x: pl.x - ro.x * 0.2, z: pl.z - ro.z * 0.2, h: NGUC }, { x: pl.x - ro.x, z: pl.z - ro.z, h: NGUC + 0.1 }, dt);
       // Oxy thấp: mỗi hơi thở phả đục kính mũ, một cụm hơi nhỏ trước mũ, hai cụm thoát ở vai. Càng cạn càng gấp và càng đục.

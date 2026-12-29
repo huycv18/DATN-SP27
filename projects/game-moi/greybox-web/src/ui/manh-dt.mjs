@@ -12,7 +12,7 @@ export const MANH_DT = [
   // HUD bay
   'dt-oxy-vo-du', 'dt-oxy-vo-nguy', 'dt-oxy-khi-du', 'dt-oxy-khi-thap', 'dt-oxy-khi-nguy', 'dt-tam', 'dt-tam-tron',
   'dt-de-nghi', 'dt-de-giu', 'dt-num-bay-nghi', 'dt-num-bay-giu', 'dt-num-ngam-nghi', 'dt-num-ngam-giu',
-  'dt-phanh', 'dt-dash', 'dt-dash-khoa', 'dt-chay-tat', 'dt-chay-bat', 'dt-nut-tui-thuong', 'dt-nut-tui-day', 'dt-day', 'dt-dai-lung', 'dt-dc-thuong', 'dt-dc-cam', 'dt-dc-trong',
+  'dt-dash', 'dt-dash-khoa', 'dt-chay-tat', 'dt-chay-bat', 'dt-nut-tui-thuong', 'dt-nut-tui-day', 'dt-day', 'dt-dai-lung', 'dt-dc-thuong', 'dt-dc-cam', 'dt-dc-trong',
   'dt-h-nhat', 'dt-h-bat', 'dt-h-mo', 'dt-h-keo', 'dt-h-nguon', 'dt-h-ve', 'dt-h-cong',
 ];
 

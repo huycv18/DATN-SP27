@@ -104,7 +104,7 @@ export function taoLop(khung, { doc = document, cua = window, vao = null } = {})
     if (cu.khoa === null) return;
     const o = e.target;
     const nhap = o?.tagName === 'INPUT' && o.type !== 'range'; // thanh kéo vẫn nhận phím tắt
-    // Space là Phanh khi bay: không được bấm nhầm nút đang focus.
+    // Space không được bấm nhầm nút đang focus.
     // Riêng hộp thoại nhận Space để sang câu (data-space).
     if (e.code === 'Space' && !nhap && lopMan.contains(o)) {
       e.preventDefault();

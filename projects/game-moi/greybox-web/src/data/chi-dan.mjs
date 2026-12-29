@@ -5,7 +5,6 @@ export const CHU = {
   'tut.t02': 'Mục tiêu ở góc phải, {notebook} Sổ tay',
   'tut.t03': 'Chọn đồ ở Cửa khí rồi Sẵn sàng',
   'tut.t04': '{move} để bay tới vòng sáng',
-  'tut.t05': 'Giữ {brake} để dừng gọn',
   'tut.t07': '{interact} để nhặt phế liệu',
   'tut.t11': '{bag} mở Cargo, tính bằng kg',
   'demo.drill': 'Bấm {slot} để cầm khoan',
@@ -56,17 +55,17 @@ export const CHU_CHAM = {
   'demo.drill': 'Chạm ô khoan để cầm lên',
   'demo.run': 'Chạm nút Chạy để chạy',
 };
-export const PHIM = { notebook: 'J', move: 'W A S D', brake: 'Space', interact: 'E', bag: 'Tab', tool: 'Chuột trái', dash: 'Shift', run: 'Shift', recall: 'F', map: 'M' };
+export const PHIM = { notebook: 'J', move: 'W A S D', interact: 'E', bag: 'Tab', tool: 'Chuột trái', dash: 'Shift', run: 'Shift', recall: 'F', map: 'M' };
 // Tay cầm, bố cục Xbox (core/input.mjs, ui/tay-cam.mjs). Sổ tay nằm trong menu Start.
-export const PHIM_TAY = { notebook: 'Start, rồi', move: 'Cần trái', brake: 'LT', interact: 'A', bag: 'Back', tool: 'RT', dash: 'RB', run: 'RB', recall: 'Y', map: 'LB', slot: 'D-pad' };
+export const PHIM_TAY = { notebook: 'Start, rồi', move: 'Cần trái', interact: 'A', bag: 'Back', tool: 'RT', dash: 'RB', run: 'RB', recall: 'Y', map: 'LB', slot: 'D-pad' };
 // Màn chạm: tên nút trên màn (ux/dien-thoai.md mục 4), cho câu nào không có trong CHU_CHAM.
-export const PHIM_CHAM = { notebook: 'Sổ tay', move: 'Cần trái', brake: 'Phanh', interact: 'Nút việc', bag: 'Cargo', tool: 'Cần phải', dash: 'Dash', run: 'Chạy', recall: 'Về trạm', map: 'Bản đồ nhỏ', slot: 'ô khoan' };
+export const PHIM_CHAM = { notebook: 'Sổ tay', move: 'Cần trái', interact: 'Nút việc', bag: 'Cargo', tool: 'Cần phải', dash: 'Dash', run: 'Chạy', recall: 'Về trạm', map: 'Bản đồ nhỏ', slot: 'ô khoan' };
 
 export const MO_DAU = {
   gioiThieu: 'Trạm hỏng rồi. Ra ngoài nhặt đồ về sửa.',
   chan: 'Cần bàn phím và chuột.',
   phimThem: [['Shift', 'Giữ: chạy trong trạm'], ['1 đến 4', 'Đổi đồ đang cầm'], ['R', 'Từ chối ở cảng']], // chỉ ở bảng của Cài đặt, bảng Cách chơi giữ tám dòng
-  phim: [['W A S D', 'Bay'], ['Chuột trái', 'Dùng đồ đang cầm'], ['E', 'Nhặt, mở, về ở hành lang'], ['Shift, Space', 'Lướt nhanh, phanh'], ['F', 'Giữ: về ở Recall Beacon'], ['G', 'Giữ: dùng bình Oxy'], ['Tab, M', 'Túi đồ, bản đồ'], ['Esc', 'Tạm dừng']],
+  phim: [['W A S D', 'Bay'], ['Chuột trái', 'Dùng đồ đang cầm'], ['E', 'Nhặt, mở, về ở hành lang'], ['Shift', 'Lướt nhanh'], ['F', 'Giữ: về ở Recall Beacon'], ['G', 'Giữ: dùng bình Oxy'], ['Tab, M', 'Túi đồ, bản đồ'], ['Esc', 'Tạm dừng']],
 };
 export const BAT_YEU = 'Skitter Ray phải bắn yếu bớt thì Tether mới bám. Arc Eel cũng vậy, và cần Tether cấp 2.'; // Sổ tay máy tính cũng ghi câu này
 // Trang Cách chơi trên màn chạm (GD-151), thay bảng phím. Câu của GDM, đã sửa theo cách game chạy.
@@ -76,7 +75,6 @@ export const CACH_CHAM = {
     ['Cần trái', 'Kéo để bay. Trong trạm thì để đi, chạm nút Chạy để chạy.'],
     ['Cần phải', 'Kéo để ngắm, kéo xa hơn là bắn một phát. Khoan, cắt, Tether thì giữ nguyên, thả tay là dừng.'],
     ['Dash', 'Lướt nhanh để né. Tốn Oxy.'],
-    ['Phanh', 'Giữ để dừng lại.'],
     ['Nút lớn bên phải', 'Hiện khi có việc để làm: nhặt, khoan, mở container, qua cổng.'],
     ['Thanh đồ ở dưới', 'Chạm một ô để đổi dụng cụ.'],
     ['Bắt sống', 'Cầm Tether, giữ cần phải về phía con vật cho tới khi vòng đầy. Còn nhiều máu thì được nhiều sao. ' + BAT_YEU],

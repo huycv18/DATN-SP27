@@ -12,6 +12,7 @@ import { lucRia, xoaRia } from '../map/ria.mjs';
 import { khuTai } from '../map/vien.mjs';
 
 const AIM_HOLD = 0.4; // giây, còn nhìn theo con trỏ sau lần dùng trang bị cuối (Lead 2026-12-24)
+const TOC_HAM = 1.5; // u/s, buông phím lúc trôi chậm hơn thì không diễn hãm (GD-172)
 const states = new WeakMap();
 const ZERO = () => ({ x: 0, z: 0 });
 
@@ -43,7 +44,7 @@ function reset(ctx) {
 }
 
 function stopMotion(state) {
-  Object.assign(state, { self: ZERO(), flow: ZERO(), push: ZERO(), dash: ZERO(), rim: ZERO(), pushTicks: 0, dashTicks: 0 });
+  Object.assign(state, { self: ZERO(), flow: ZERO(), push: ZERO(), dash: ZERO(), rim: ZERO(), pushTicks: 0, dashTicks: 0, ham: false, coBay: false });
 }
 
 // Qua cổng: đặt người, đứng yên. Oxy, kg, bình và chuyến giữ nguyên.
@@ -204,10 +205,13 @@ function move(ctx, state, p, dt, stunned) {
   if (state.dashTicks) {
     selfAvg = { ...state.dash };
   } else {
-    let r;
-    if (!stunned && input.brake) r = approach(state.self, ZERO(), p.brake, dt);
-    else r = steer(state.self, keys, p, dt);
+    // GD-172: buông phím bay là tự hãm. Trôi chậm lúc buông thì không diễn.
+    if (moving || stunned) state.ham = false;
+    else if (state.coBay && Math.hypot(state.self.x, state.self.z) >= TOC_HAM) state.ham = true;
+    state.coBay = moving;
+    const r = steer(state.self, keys, p, dt);
     state.self = r.end;
+    if (!state.self.x && !state.self.z) state.ham = false;
     selfAvg = r.avg;
   }
 
@@ -374,7 +378,8 @@ function publish(ctx, state, p, dt, reeling) {
   me.mode = reeling || state.stunTicks || state.hitStunTicks ? 'stunned'
     : state.dashTicks ? 'dashing'
       : state.hold ? 'holding'
-        : ctx.input?.brake ? 'braking' : 'flying';
+        // Đang bị luồng, cú đẩy hay dòng rìa đưa đi thì không diễn hãm.
+        : state.ham && !state.flow.x && !state.flow.z && !state.push.x && !state.push.z && !ctx.rimFlow?.active ? 'braking' : 'flying';
 }
 
 export function step(ctx, dt) {

@@ -123,8 +123,8 @@ CFG-02,OxygenProfile,SoloZeroOxyFailure,,bool,—,True,true,true,—,LOCKED,Fals
 CFG-02,PlayerMovement,PlayerMovementID,PK,id,—,True,,"ID duy nhất, immutable; ^[A-Za-z][A-Za-z0-9_:-]*$",—,SCHEMA,True,NONE,NONE,,D-EXP-01/02; 06 §2; CFG-02,Định danh ổn định của hàng. Không tái sử dụng ID đã xóa.,,,False
 CFG-02,PlayerMovement,MaxMoveSpeed,,decimal,u/s,True,4.8,>0,decimal finite (schema sets precision),PROTOTYPE,True,Chapter,REPLACE (ADD/MULTIPLY only via explicit whitelist),,D-EXP-01/02; 06 §2; CFG-02,Tốc độ bay tối đa.,,4.8,True
 CFG-02,PlayerMovement,Acceleration,,decimal,u/s²,True,18,>0,decimal finite (schema sets precision),REFERENCE,True,Chapter,REPLACE (ADD/MULTIPLY only via explicit whitelist),,D-EXP-01/02; 06 §2; CFG-02,Gia tốc.,,18.0,True
-CFG-02,PlayerMovement,Deceleration,,decimal,u/s²,True,12,>0,decimal finite (schema sets precision),REFERENCE,True,NONE,NONE,,D-EXP-01/02; 06 §2; CFG-02,Giảm tốc khi thả input.,,12.0,True
-CFG-02,PlayerMovement,BrakeDeceleration,,decimal,u/s²,True,36,>=Deceleration,decimal finite (schema sets precision),REFERENCE,True,NONE,NONE,,D-EXP-01/02; 06 §2; CFG-02,Phanh chủ động.,,36.0,True
+CFG-02,PlayerMovement,Deceleration,,decimal,u/s²,True,16,>0,decimal finite (schema sets precision),REFERENCE,True,NONE,NONE,,D-EXP-01/02; 06 §2; CFG-02,Giảm tốc khi thả input.,,16.0,True
+CFG-02,PlayerMovement,BrakeDeceleration,,decimal,u/s²,True,36,>=Deceleration,decimal finite (schema sets precision),REFERENCE,True,NONE,NONE,,D-EXP-01/02; 06 §2; CFG-02,Không dùng từ GD-172: thả input là tự hãm bằng Deceleration.,,36.0,True
 CFG-02,PlayerMovement,TurnSpeed,,decimal,deg/s,True,,>0,decimal finite (schema sets precision),TBD,True,NONE,NONE,,D-EXP-01/02; 06 §2; CFG-02,Tốc độ đổi hướng.,,,False
 CFG-02,PlayerMovement,AimIndependent,,bool,—,True,true,true,—,LOCKED,False,NONE,NONE,,D-EXP-01,Ngắm độc lập hướng bay.,,true,True
 CFG-02,PlayerMovement,WallSlide,,bool,—,True,true,bool,—,PROTOTYPE,True,NONE,NONE,,D-EXP-01/02; 06 §2; CFG-02,Trượt tường.,,true,True

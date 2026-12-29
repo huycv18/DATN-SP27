@@ -11,7 +11,7 @@ import { createWorld } from '../src/core/index.mjs';
 const DT = 1 / 50;
 const SO = {
   'PlayerMovement.MaxMoveSpeed': 6, 'PlayerMovement.Acceleration': 18, 'PlayerMovement.Deceleration': 12,
-  'PlayerMovement.BrakeDeceleration': 36, 'PlayerMovement.CornerCorrection': 0.25, 'PlayerMovement.WallSlide': true,
+  'PlayerMovement.CornerCorrection': 0.25, 'PlayerMovement.WallSlide': true,
   'PlayerMovement.ExternalForceSpeedCap': 12, 'PlayerMovement.TurnSpeed': 720,
   'PlayerExtra.BodyRadius': 0.4, 'PlayerExtra.ReverseAccelerationMultiplier': 1.5, 'PlayerExtra.StuckEjectTime': 2,
   'DashProfile.DashSpeed': 15, 'DashProfile.DashDuration': 0.22, 'DashProfile.DashCooldown': 1.2,
@@ -62,14 +62,34 @@ test('ca 1: buông phím thì dừng sau 0,5 s, đi thêm 1,50 u', () => {
   gan(ctx.player.x - x0, 1.5);
 });
 
-test('ca 2: Phanh dừng ở bước 9 (0,167 s), đi thêm 0,50 u', () => {
-  const ctx = tao();
+test('ca 2 (GD-172): thả phím từ 4,8 u/s tự hãm 0,3 s, đi thêm 0,72 u, có động tác', () => {
+  const ctx = tao({ so: { 'PlayerMovement.MaxMoveSpeed': 4.8, 'PlayerMovement.Deceleration': 16 } });
   const x0 = chay(ctx, 50, sang).x;
-  chay(ctx, 8, { ...sang, brake: true });
+  chay(ctx, 14);
   assert.ok(ctx.player.vx > 0);
-  chay(ctx, 1, { ...sang, brake: true });
+  assert.equal(ctx.player.mode, 'braking');
+  chay(ctx, 1);
   gan(ctx.player.vx, 0);
-  gan(ctx.player.x - x0, 0.5);
+  gan(ctx.player.x - x0, 0.72);
+  assert.equal(ctx.player.mode, 'flying');
+});
+
+test('GD-172: bấm hướng mới thì ngắt hãm, trôi chậm và bị luồng đẩy thì không diễn', () => {
+  const ctx = tao();
+  chay(ctx, 50, sang);
+  chay(ctx, 3);
+  assert.equal(ctx.player.mode, 'braking');
+  chay(ctx, 1, { moveZ: 1 });
+  assert.equal(ctx.player.mode, 'flying');
+  const cham = tao();
+  chay(cham, 3, sang);
+  chay(cham, 1);
+  assert.ok(cham.player.vx > 0);
+  assert.equal(cham.player.mode, 'flying', 'buông lúc trôi chậm');
+  const gio = tao({ hazards: [{ id: 'g', pushMode: 'flow', phase: 'active', shape: 'box', startX: 0, x: 100, z: 100, w: 1000, d: 1000, rotDeg: 0, pushX: 2, pushZ: 0 }] });
+  chay(gio, 50, sang);
+  chay(gio, 3);
+  assert.equal(gio.player.mode, 'flying', 'đang trong luồng');
 });
 
 test('ca 3: đạt 6 u/s ở 0,333 s, đảo chiều về 0 sau 0,222 s và đi thêm 0,67 u', () => {
@@ -86,8 +106,8 @@ test('ca 3: đạt 6 u/s ở 0,333 s, đảo chiều về 0 sau 0,222 s và đi 
   assert.ok(ctx.player.vx < 0);
 });
 
-test('ca 4: Dash 11 bước đi 3,30 u, buông tổng 4,80 u, Phanh tổng 3,80 u', () => {
-  for (const [sau, tong] of [[{}, 4.8], [{ brake: true }, 3.8]]) {
+test('ca 4: Dash 11 bước đi 3,30 u, buông tổng 4,80 u', () => {
+  for (const [sau, tong] of [[{}, 4.8]]) {
     const ctx = tao();
     chay(ctx, 11, { ...ngam, dash: true });
     gan(ctx.player.x, 103.3);
@@ -624,7 +644,7 @@ test('map thật: 200 lượt bay loạn 8 giây, không lọt, không kẹt tro
     for (let i = 0; i < 400; i++) {
       if (i % 20 === 0) {
         const a = Math.floor(r() * 8) * (Math.PI / 4);
-        input = { moveX: Math.cos(a), moveZ: Math.sin(a), brake: r() < 0.1 };
+        input = { moveX: Math.cos(a), moveZ: Math.sin(a) };
       }
       const me = chay(ctx, 1, { ...input, dash: i % 65 === 0 });
       thuaNho = Math.min(thuaNho, ho(map, me.x, me.z));

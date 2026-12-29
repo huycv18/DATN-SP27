@@ -70,8 +70,8 @@ globalThis.NOVENT_TRANH = (() => {
 <div id="tai"><div class="khung">
 <script>document.currentScript.replaceWith(...['mo', 'xa', 'giua', 'gan'].map((lop, i) => Object.assign(new Image(), { className: `tranh ${lop}`, alt: '', src: NOVENT_TRANH[i + 1] })));</script>
 <img class="logo" src="anh/the-novent-logo.png" alt="The Novent" fetchpriority="high">
-<p class="meo">Shift để lướt nhanh, Space để phanh</p>
-<script>if (matchMedia('(hover: none) and (pointer: coarse)').matches) document.currentScript.previousElementSibling.textContent = 'Dash để lướt nhanh né đòn, giữ Phanh để dừng';</script>
+<p class="meo">Shift lướt nhanh, thả tay là dừng</p>
+<script>if (matchMedia('(hover: none) and (pointer: coarse)').matches) document.currentScript.previousElementSibling.textContent = 'Chạm Dash để lướt, thả cần để dừng';</script>
 <div class="thanh" role="progressbar" aria-label="Đang tải" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><p class="so">0%</p>
 <p class="cham" role="status" hidden>Mạng đang chậm <button type="button" onclick="location.reload()">Tải lại</button></p>
 </div></div>
