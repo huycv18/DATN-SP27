@@ -63,7 +63,7 @@ Bộ đòn, thời gian báo, vùng trúng, độ bền, ba neo rồi lõi: theo
 
 1. Thân quấn quanh trụ, đầu và cổ quay theo người chơi đủ 360 độ, thở, vòng răng co bóp.
 2. Ba xúc tu mọc từ thân tới ba tấm neo, có độ võng, rung, uốn, đứt thì quất.
-3. Hai đòn: Đâm càng và Quật xúc tu. Lấy đà bằng cả thân, đánh có sức nặng, chạm sàn thì khựng hình rất ngắn, bụi, rung nhẹ, rồi rút về.
+3. Hai đòn: Đâm càng và Quật xúc tu. Lấy đà bằng cả thân, đánh có sức nặng, chạm sàn thì khựng hình rất ngắn, bụi, trụ và xúc tu rung, rồi rút về. Không rung màn (GDM 2026-12-29): Lead từng chóng mặt vì camera lắc ở bản 140.
 4. Trúng đạn: chỗ trúng lõm và giật, đầu ngoảnh.
 5. Trụ lõi và tấm neo phải khớp với model, không còn cảm giác dán chồng. Thứ tự che với người chơi đúng ở mọi phía.
 
