@@ -132,6 +132,21 @@ Giá thử là tổng giá bán riêng nguyên liệu cộng khoảng 30%, trừ
 
 Đơn đầu của Tikko vẫn là 4 mảnh vỏ, 35 Tally, giữ nguyên.
 
+**Mã, để mọi vai dùng chung.** Giữ mã cũ khi nguyên liệu chính còn giữ, để bản lưu, hình và bảng cũ đổi ít nhất.
+
+| Mã | Công thức | Tên mới | Tên cũ |
+|---|---|---|---|
+| CGO-101 | RCP-601 | Bộ vá vỏ | Hàng phế liệu |
+| CGO-102 | RCP-602 | Cáp kéo tàu | Hàng cáp |
+| CGO-104 | RCP-604 | Bình đẩy | Hàng băng |
+| CGO-151 | RCP-651 | Lõi lọc khí | Hàng Driftmoth |
+| CGO-152 | RCP-652 | Tấm chắn nhiệt | Hàng Skitter Ray |
+| CGO-153 | RCP-653 | Thuốc tê | Hàng Sting Krill |
+| CGO-154 | RCP-654 | Pin khởi động | Hàng Arc Eel |
+| Bỏ | RCP-603, 609, 613 | | CGO-103 Hàng quặng, CGO-109 Hàng đồ Trái Đất, CGO-113 Hàng nước tinh khiết |
+
+Bản lưu cũ còn hàng trong kho: mọi thành phẩm cũ, kể cả bảy mã được giữ, đổi về đúng nguyên liệu của công thức cũ. Như vậy không ai được một món mới đắt hơn từ hàng cũ, và không ai mất gì.
+
 ### 4.2. Số sao nghĩa là gì
 
 Một câu chung: **con vật càng lành lúc bắt thì món dùng càng lâu.** Khớp với luật đang có: sao tính theo máu còn lại khi bắt.
