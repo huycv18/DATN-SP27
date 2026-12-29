@@ -1,0 +1,92 @@
+// GD-182: NPC đi lại trên trạm, mô phỏng 10 phút.
+import { test, assert, busGia } from './khung.mjs';
+import * as tram from '../src/tram/index.mjs';
+import { dangDong, viTriNPC, SINH_HOAT } from '../src/tram/npc.mjs';
+import { createCamera } from '../src/core/camera.mjs';
+import { emptyInput } from '../src/core/world.mjs';
+import { napC1 } from '../src/data/chuong-1.mjs';
+import { GOC } from '../src/tram/du-lieu.mjs';
+
+const DT = 1 / 50;
+const C1 = await napC1();
+const MA = 'NPC-INGRID';
+const game = (sua, moc, them) => ({ where: 'station', phase: 'morning', storage: { items: {} }, rooms: Object.fromEntries(['KH04', 'KH05', 'KH06', 'KH07', 'ENG1'].map((r) => [r, sua.includes(r)])), milestones: moc, items: {}, ...them });
+const DU = (them) => game(['KH04', 'KH05', 'KH06', 'KH07', 'ENG1'], { 'C1.4': 1, 'C1.6': 2, 'C1.8': 3 }, them);
+function tao(g, npc3d = true) {
+  const ctx = { c1: C1, events: busGia(), input: emptyInput(), camera: createCamera(), params: { 'Camera.Size': 5.7 }, game: g, tick: 0, npc3d, render: { nhanVat: { coNPC: () => true } } };
+  tram.init(ctx);
+  buoc(ctx);
+  return ctx;
+}
+function buoc(ctx, them = {}, n = 1) { for (let i = 0; i < n; i++) { ctx.input = { ...emptyInput(), ...them }; ctx.tick++; tram.step(ctx, DT); } }
+const u = (a, b) => { const p = tram.tuTranh(...a), q = tram.tuTranh(...b); return Math.hypot(p.x - q.x, p.z - q.z); };
+const nha = () => tram.NPC[MA].cho;
+
+test('tắt công tắc hay không có model: Ingrid đứng yên và vẫn chặn đường như cũ', () => {
+  for (const ctx of [tao(DU(), false), Object.assign(tao(DU()), { render: {} })]) {
+    buoc(ctx, {}, 3000);
+    assert.equal(dangDong(ctx).size, 0);
+    assert.deepEqual(viTriNPC(ctx, MA), nha());
+  }
+  const san = tram.taoSan(DU());
+  assert.ok(!tram.diDuoc(san, ...nha()));
+  assert.ok(tram.diDuoc(tram.taoSan(DU(), new Set([MA])), ...nha()));
+});
+
+test('10 phút: đi và về, không ra ngoài sàn, không đứng chắn chỗ bấm, không đi quá tốc độ', () => {
+  const ctx = tao(DU());
+  const san = tram.taoSan(DU(), new Set([MA]));
+  let cu = viTriNPC(ctx, MA);
+  let dung = 0;
+  let vong = 0;
+  let xaNha = false;
+  const toi = new Set();
+  for (let i = 0; i < 600 / DT; i++) {
+    buoc(ctx);
+    const p = viTriNPC(ctx, MA);
+    assert.ok(tram.diDuoc(san, ...p), `ra ngoài sàn ở ${p}`);
+    const d = u(cu, p);
+    assert.ok(d <= SINH_HOAT[MA].toc * DT + 1e-6, `${d / DT} u/s`);
+    dung = d < 1e-4 ? dung + DT : 0;
+    const veNha = u(p, nha());
+    if (dung > 2 && veNha > 0.05) for (const [id, { e }] of Object.entries(tram.PHONG)) assert.ok(u(p, e) >= 0.8, `đứng cách chỗ bấm ${id} ${u(p, e).toFixed(2)} u`);
+    if (dung > 2 && veNha > 1) SINH_HOAT[MA].cho.forEach((q, k) => { if (u(p, q) < 0.3) toi.add(k); });
+    if (veNha > 1) xaNha = true;
+    if (xaNha && veNha < 0.05) { vong++; xaNha = false; }
+    cu = p;
+  }
+  assert.ok(vong >= 3, `chỉ ${vong} vòng trong 10 phút`);
+  assert.ok(toi.size >= 2, `chỉ tới ${toi.size} chỗ`);
+});
+
+test('nói chuyện thì đứng lại quay về người chơi, cuối ngày và dấu mục tiêu thì ở chỗ làm', () => {
+  const ctx = tao(DU());
+  const n = () => viTriNPC(ctx, MA);
+  for (let i = 0; i < 300 / DT && u(n(), nha()) < 1.5; i++) buoc(ctx);
+  assert.ok(u(n(), nha()) >= 1.5, 'không đi đâu');
+  const p = tram.tuTranh(...n());
+  Object.assign(ctx.tram, { x: p.x + 0.6, z: p.z, duong: [] });
+  buoc(ctx);
+  assert.deepEqual([ctx.tram.prompt?.id, ctx.tram.prompt?.chu], [MA, 'Nói chuyện']);
+  buoc(ctx, { interact: true });
+  const tai = n();
+  buoc(ctx, {}, 40);
+  assert.ok(u(n(), tai) < 1e-6, 'đang nói mà vẫn đi');
+  ctx.game.phase = 'sleep';
+  buoc(ctx, {}, 60 / DT);
+  assert.ok(u(n(), nha()) < 0.05, 'cuối ngày không về phòng');
+  buoc(ctx, {}, 200 / DT);
+  assert.ok(u(n(), nha()) < 0.05);
+});
+
+test('Xưởng chưa sửa thì chỉ đứng ở buồng, sửa xong thì tự đi về Xưởng', () => {
+  const ctx = tao(game([], { 'C1.4': 1 }));
+  const buong = viTriNPC(ctx, MA);
+  buoc(ctx, {}, 200 / DT);
+  assert.ok(u(viTriNPC(ctx, MA), buong) < 1e-6);
+  ctx.game.rooms.KH05 = true;
+  buoc(ctx, {}, 2);
+  assert.ok(u(viTriNPC(ctx, MA), nha()) > 0.5, 'nhảy thẳng về Xưởng');
+  buoc(ctx, {}, 40 / DT);
+  assert.ok(u(viTriNPC(ctx, MA), nha()) < 0.05, 'không về tới Xưởng');
+});

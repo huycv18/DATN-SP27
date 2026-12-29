@@ -42,6 +42,14 @@ export const NET = {
     lacHong: 5, dauTruoc: 3, vangTay: 0.4,
     thung: { truoc: 0.34, cao: 0.41, tay: [0.195, 0.56, 0.28] },
   },
+  ingrid: { // NPC (GD-182): bước ngắn, chắc, đặt cả bàn chân. Vai đưa ngang nhiều hơn tay đưa trước sau, tay dang chừng 20 độ
+    nhip: 1.0, rong: 1.1, rongDung: 1.1, mui: 14,
+    nhun: 0.8, lac: 0.012,
+    hong: 4, vai: 9, xoeTay: 24, vungDi: 9, vungChay: 18,
+    nhac: 0.028, treThan: 0.08, nang: 1.3, cam: 0,
+    lacHong: 4, dauTruoc: 6, vangTay: 0.2,
+    thung: { truoc: 0.34, cao: 0.41, tay: [0.195, 0.56, 0.28] },
+  },
   mei: { // nhún, nhanh: bật lên mỗi bước, đầu quay nhanh và nghiêng
     nhip: 1.18, rong: 0.9, rongDung: 0.95, mui: 0,
     nhun: 1.4, lac: 0.008,
@@ -67,6 +75,11 @@ export const DANG = {
     { nhip: 1, quang: 0.923, truoc: 0.331, ha: -0.003, nhun: 0.6, got: 47.5, mui: -8, dui: 47.082, goi: 102, chui: 9.5, gap: 90.038, doi: 21.441, tre: 0.018, tre2: 0.035, dau: 0.41, dap: 0.982 },
   ],
   jonas: [
+    { nhip: 1.012, quang: 0.84, truoc: 0.4, ha: -0.005, nhun: 0.6, got: 40.849, mui: 16, dui: 20, goi: 62.097, chui: 1.54, gap: 40, doi: 11.75, tre: 0.039, tre2: 0.045, dau: 0.62, dap: 1.029 },
+    { nhip: 1.125, quang: 0.6, truoc: 0.32, ha: 0.002, nhun: 0.637, got: 30, mui: -0.384, dui: 16, goi: 81.826, chui: 6.649, gap: 79.071, doi: 18.25, tre: 0.074, tre2: 0.045, dau: 0.642, dap: 0.966 },
+    { nhip: 1, quang: 0.934, truoc: 0.307, ha: -0.005, nhun: 0.783, got: 47.813, mui: -8, dui: 41.134, goi: 98.5, chui: 8.97, gap: 84.671, doi: 18.801, tre: 0.05, tre2: 0.062, dau: 0.3, dap: 0.939 },
+  ],
+  ingrid: [ // chỉ đi ở trạm: số của Jonas, gối gập lúc đạp ít hơn (GD-182)
     { nhip: 1.012, quang: 0.84, truoc: 0.4, ha: -0.005, nhun: 0.6, got: 40.849, mui: 16, dui: 20, goi: 62.097, chui: 1.54, gap: 40, doi: 11.75, tre: 0.039, tre2: 0.045, dau: 0.62, dap: 1.029 },
     { nhip: 1.125, quang: 0.6, truoc: 0.32, ha: 0.002, nhun: 0.637, got: 30, mui: -0.384, dui: 16, goi: 81.826, chui: 6.649, gap: 79.071, doi: 18.25, tre: 0.074, tre2: 0.045, dau: 0.642, dap: 0.966 },
     { nhip: 1, quang: 0.934, truoc: 0.307, ha: -0.005, nhun: 0.783, got: 47.813, mui: -8, dui: 41.134, goi: 98.5, chui: 8.97, gap: 84.671, doi: 18.801, tre: 0.05, tre2: 0.062, dau: 0.3, dap: 0.939 },

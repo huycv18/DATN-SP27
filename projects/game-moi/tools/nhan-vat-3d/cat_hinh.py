@@ -40,6 +40,10 @@ class Anh:
     def __init__(self, ten):
         k = KHUNG[ten]
         self.k, self.im = k, Image.open(NGUON / k.get("tranh", f"gen/{ten}-xoay-a-1.png")).convert("RGB")
+        if k.get("latN"):  # tranh vẽ góc nghiêng quay trái, các tờ khác quay phải: lật tại chỗ quanh trục, nửa rộng latN px
+            x0 = k["giua"][1] + k["lech"][1] - k["latN"]
+            o = (x0, 0, x0 + 2 * k["latN"] + 1, self.im.height)
+            self.im.paste(self.im.crop(o).transpose(Image.FLIP_LEFT_RIGHT), o)
         self.p, (self.w, self.h) = self.im.load(), self.im.size
         # Nền: loang từ góc, dừng ở nét mực.
         m = self.im.copy()
@@ -288,6 +292,11 @@ def lam(ten):
             for v, g in (("T", gT), ("S", gS)):
                 che[v] = che.get(v, []) + [[(2 * g - x, y) for x, y in ds] for ds in che.get(v, [])]
         goc_bang = {v: doc(o[v]) if o.get(v) else None for v in CHU}
+        if k.get("latN"):  # số đo ghi theo tranh gốc nên lật cùng ảnh
+            if goc_bang["N"]:
+                goc_bang["N"] = [(y, 2 * gN - b, 2 * gN - a) for y, a, b in goc_bang["N"]]
+            if che.get("N"):
+                che["N"] = [[(2 * gN - x, y) for x, y in ds] for ds in che["N"]]
         if goc_bang["S"] is None and goc_bang["T"]:
             goc_bang["S"] = guong(goc_bang["T"], gT, gS) if not o.get("quay") else None
         elif o.get("doi") and not o.get("daoS") and o.get("S"):
@@ -357,11 +366,20 @@ def lam(ten):
         khan["uv"] = {v: f(f"khan.{v}") for v in CHU}
     ra = GAME / "greybox-web/anh/nhan-vat"
     ra.mkdir(parents=True, exist_ok=True)
-    to.save(ra / f"{ten}.webp", quality=90, method=6)
+    anh_ra = k.get("ra", ten)  # ingrid-tram.webp là hình 2D đang dùng, bản 3D ghi tên khác
+    to.save(ra / f"{anh_ra}.webp", quality=90, method=6)
     if len(sys.argv) > 1:
         to.save(Path(sys.argv[1]) / f"to-{ten}.png")
-    print(ten, to.size, (ra / f"{ten}.webp").stat().st_size // 1024, "KB", len(bo_phan), "bộ phận")
-    kh = {a: [X(b[0]), Yy(b[1]), Z(b[2])] for a, b in KHOP[ten].items()}
+    if k.get("coLe"):  # cờ lê để lại ở Xưởng (GD-182): cắt rời, nền trong, kể cả lỗ tròn
+        o, lo = k["coLe"]
+        c = Image.open(NGUON / k["tranh"]).convert("RGB").crop(o)
+        nen = c.copy()
+        for g in ((1, 1), (c.width - 2, 1), (1, c.height - 2), (c.width - 2, c.height - 2), lo):
+            ImageDraw.floodfill(nen, g, (255, 0, 255), thresh=26)
+        c.putalpha(Image.frombytes("L", c.size, bytes(0 if p == (255, 0, 255) else 255 for p in nen.getdata())))
+        c.resize((c.width // 2, c.height // 2), Image.LANCZOS).save(ra / f"{ten.split('-')[0]}-colle.webp", quality=90, method=6)
+    print(ten, to.size, (ra / f"{anh_ra}.webp").stat().st_size // 1024, "KB", len(bo_phan), "bộ phận")
+    kh = {a: [X(b[0]), Yy(b[1]), Z(2 * gN - b[2] if k.get("latN") else b[2])] for a, b in KHOP[ten].items()}
     return dict(khop=kh, boPhan=bo_phan, **({"khan": khan} if khan else {}))
 
 

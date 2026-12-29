@@ -6,6 +6,7 @@ import { so } from '../trade/menu.mjs';
 import { vaoCangTam } from '../game/index.mjs';
 import { giamChuyenDong, mayManCham } from '../data/cai-dat.mjs';
 import { O, NX, NY, CO, GOC, SAN_HONG, SAN_DA_SUA, VONG, VAT } from './du-lieu.mjs';
+import { dangDong, viTriNPC, buocNPC, noiChuyen } from './npc.mjs';
 
 export const PX_U_TRANH = 55;
 export const CO_TRANH = SCREEN_H / 2 / PX_U_TRANH; // cỡ khung mà 1 px tranh bằng 1 px màn
@@ -78,7 +79,7 @@ function boGocKet(o) {
 const HO = 0.15; // u, chừa quanh máy cho thân người
 const CHAN_NPC = 0.45; // u, vùng chặn tròn quanh Ingrid và Linh ở mọi chỗ đứng (GD-136)
 /** Sàn theo trạng thái từng phòng: phòng nào xong thì lấy bản đã sửa trong vòng tường của phòng đó. */
-export function taoSan(g) {
+export function taoSan(g, dong = new Set()) { // dong: NPC đang đi lại (GD-182), không chặn đường
   const o = HONG.slice();
   for (let i = 0; i < o.length; i++) {
     if (HONG[i] === DA_SUA[i]) continue;
@@ -86,7 +87,7 @@ export function taoSan(g) {
     if (id && tranhDaSua(g, id)) o[i] = DA_SUA[i];
   }
   const vat = [...(VAT.HUB ?? []), ...MA.filter((id) => tranhDaSua(g, id)).flatMap((id) => VAT[PHONG[id].kh] ?? [])];
-  const nguoi = Object.keys(NPC).map((ma) => choNPC(g, ma)).filter(Boolean);
+  const nguoi = Object.keys(NPC).filter((ma) => !dong.has(ma)).map((ma) => choNPC(g, ma)).filter(Boolean);
   if (vat.length || nguoi.length) {
     for (let i = 0; i < o.length; i++) {
       if (!o[i]) continue;
@@ -284,10 +285,11 @@ function vaoTram(ctx, st) {
 const vaoTramNeuCan = (ctx, st) => { if (!ctx.tram || st.game !== ctx.game || st.tu) vaoTram(ctx, st); };
 
 function capNhatSan(ctx, st) {
-  const khoa = khoaTranh(ctx.game) + JSON.stringify(Object.keys(NPC).map((ma) => choNPC(ctx.game, ma))); // người đổi chỗ thì vùng chặn đổi theo
+  const dong = dangDong(ctx);
+  const khoa = khoaTranh(ctx.game) + JSON.stringify(Object.keys(NPC).map((ma) => choNPC(ctx.game, ma))) + [...dong]; // người đổi chỗ thì vùng chặn đổi theo
   if (st.khoa === khoa) return;
   st.khoa = khoa;
-  st.san = taoSan(ctx.game);
+  st.san = taoSan(ctx.game, dong);
   st.cua = Object.fromEntries(MA.map((id) => [id, diemCua(st.san, id)]));
   if (!ctx.tram || st.game !== ctx.game) return;
   const p = sangTranh(ctx.tram);
@@ -330,7 +332,7 @@ function diTay(ctx, st, mx, mz, quang) {
   for (const day of [0.02, 0.05]) if (thu(tx + nx * day, tz + nz * day)) return;
 }
 
-function diTheoDuong(t, quang) {
+export function diTheoDuong(t, quang) {
   while (quang > 0 && t.duong.length) {
     const p = sangTranh(t);
     const [bx, by] = t.duong[0];
@@ -370,7 +372,7 @@ function loiNhac(ctx, p) {
     if (chu && v <= d) { d = v; tot = { id, chu }; }
   }
   for (const id of Object.keys(NPC)) {
-    const cho = choNPC(g, id);
+    const cho = viTriNPC(ctx, id);
     const v = cho && xa(p.x, p.y, ...cho);
     if (cho && v <= d && phongTai(p.x, p.y) === phongTai(...cho)) { d = v; tot = { id, chu: 'Nói chuyện' }; } // không nói xuyên vách
   }
@@ -449,8 +451,9 @@ export function step(ctx, dt) {
   const p = sangTranh(t);
   t.phong = phongTai(p.x, p.y);
   cua(t, ctx, st, dt);
+  buocNPC(ctx, st, t, dt);
   t.prompt = loiNhac(ctx, p);
-  if (input.interact && t.prompt) ctx.events.emit('tram:mo', { id: t.prompt.id });
+  if (input.interact && t.prompt) { noiChuyen(ctx, t.prompt.id); ctx.events.emit('tram:mo', { id: t.prompt.id }); }
 
   st.keo.update(t.x, t.z, dt);
   keoKhung(t, ctx, dt);

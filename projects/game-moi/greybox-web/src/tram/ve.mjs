@@ -16,6 +16,7 @@ import { nong } from '../render/nong.mjs';
 import { vatCua, vatTron } from '../render/anh-sang.mjs';
 import { CO, GOC, VONG, HUY_HIEU } from './du-lieu.mjs';
 import { CO_TRANH, PX_U_TRANH, PHONG, NPC, sangTranh, tuTranh, tranhDaSua, choNPC, khoaTranh, maCanh, phongTai } from './index.mjs';
+import { dangDong, viTriNPC, veNPC3D } from './npc.mjs';
 
 const CAO = PX_U_TRANH; // px tranh từ chân tới đỉnh đầu
 // Vùng HUD trạm, px màn: dải nút ở trên cùng, thẻ mục tiêu ở góc trên phải.
@@ -266,7 +267,7 @@ function nhichThoai(ctx, me, s) {
   let dich = { x: 0, y: 0 };
   if (ten && !giamChuyenDong()) {
     const ma = `NPC-${ten.toUpperCase()}`;
-    const cho = NPC[ma] && choNPC(ctx.game, ma);
+    const cho = NPC[ma] && viTriNPC(ctx, ma);
     const toiNoi = ten === NHAN_VAT.find(([id]) => id === nhanVat())[1];
     const q = cho ? (phongTai(...cho) === ctx.tram.phong ? { x: cho[0], y: cho[1] } : null) : toiNoi ? sangTranh(me) : null;
     if (q) {
@@ -400,11 +401,28 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
 
   // Người đứng xa vẽ trước. Sau mỗi người vẽ lại các mảnh nằm trước người đó.
   const nguoi = [{ toi: true, p: sangTranh(me), ve: () => veNguoi(ctx, g, cam, me, time, { bo: 'tram', dung: true }) || cylinder(g, cam, me.x, me.z, 0.3, 1, MAU.chu) }];
-  const coMat = Object.keys(NPC).map((ma) => ({ ma, cho: choNPC(ctx.game, ma) }))
+  const dong = dangDong(ctx);
+  const coMat = Object.keys(NPC).map((ma) => ({ ma, cho: viTriNPC(ctx, ma, dong) }))
     .filter(({ cho }) => cho && !(tachLop && !hienO(phongTai(...cho)))); // phòng đóng chỉ thấy nóc
   for (const { ma, cho } of coMat) {
     const a = tachLop ? hienO(phongTai(...cho)) : 1;
-    nguoi.push({ p: { x: cho[0], y: cho[1] }, ve() { g.save(); g.globalAlpha *= a; this.hinh = veNPC(g, ctx, ma, cho, { me, time, tren, s }); g.restore(); } });
+    nguoi.push({ p: { x: cho[0], y: cho[1] }, bong: dong.has(ma), ve() { g.save(); g.globalAlpha *= a; this.hinh = dong.has(ma) ? veNPC3D(ctx, g, cam, ma, me, performance.now() / 1000) : veNPC(g, ctx, ma, cho, { me, time, tren, s }); g.restore(); } });
+  }
+  // Ingrid rời Xưởng đi tay không, cờ lê tựa lại cạnh chỗ làm (GD-182).
+  const coLe = dong.has('NPC-INGRID') && ctx.game.rooms.KH05 && choNPC(ctx.game, 'NPC-INGRID') && (!tachLop || hienO(phongTai(...NPC['NPC-INGRID'].cho))) && ctx.render.nhanVat?.doNPC?.('ingrid');
+  if (coLe) {
+    const [x, y] = [NPC['NPC-INGRID'].cho[0] - 30, NPC['NPC-INGRID'].cho[1] - 12];
+    nguoi.push({ vat: true, p: { x, y }, ve() {
+      const cao = 0.8 * 0.75 * PX_U * cam.scale(); // 0,8 u, dựng đứng nhìn từ góc 45
+      const [fx, fy] = tren(x, y);
+      g.save();
+      g.translate(fx, fy);
+      g.rotate(-0.24);
+      g.shadowColor = VIEN;
+      g.shadowBlur = 2;
+      g.drawImage(coLe, -cao * coLe.width / coLe.height / 2, -cao, cao * coLe.width / coLe.height, cao);
+      g.restore();
+    } });
   }
   nguoi.sort((a, b) => a.p.y - b.p.y);
   const mon = lop('L1');
@@ -418,7 +436,7 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
     veLop(sau);
     daVe = new Set([...daVe, ...sau]);
     // Đứng sát bàn máy thì tranh của bàn đè mất bóng trên sàn: tô thêm bóng ngay dưới chân người chơi.
-    if (n.toi) {
+    if (n.toi || n.bong) {
       const c = cam.toScreen(q.x, q.z);
       const r = 0.3 * PX_U * cam.scale();
       const nen = g.createRadialGradient(0, 0, 0, 0, 0, r);
@@ -439,6 +457,7 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
   const khoet = (d) => {
     const { name, room } = d.entry;
     const n = nguoi.find((v) => {
+      if (v.vat) return false;
       const q = tuTranh(v.p.x, v.p.y), [x, y] = tren(v.p.x, v.p.y), ngang = (x - SCREEN_W / 2) / kz + ox0, cao = (y - CAO * s / 2 - SCREEN_H / 2) / kz + oy0;
       return room.foot && cheNguoi(room.foot, chieu, chieu(q.x, q.z)) && ngang > d.box.x0 && ngang < d.box.x1 && cao > d.box.y0 && cao < d.box.y1;
     });
@@ -498,7 +517,7 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
   let nhac = null; // điểm đặt lời nhắc: giữa, đáy
   if (mo && t.prompt) {
     // Nói chuyện thì ô nhắc nổi trên đầu người kia, không che mặt họ.
-    const cho = NPC[t.prompt.id] && choNPC(ctx.game, t.prompt.id);
+    const cho = NPC[t.prompt.id] && viTriNPC(ctx, t.prompt.id);
     if (cho) { const [x, y] = tren(...cho); nhac = [x, y - (CAO + 18) * s]; } else nhac = [cx, dinh];
     const nua = rongNhac(g, t.prompt.chu) / 2;
     Object.assign(than, { x0: Math.min(than.x0, nhac[0] - nua), x1: Math.max(than.x1, nhac[0] + nua), y0: Math.min(than.y0, nhac[1] - 56) });

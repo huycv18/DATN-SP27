@@ -4,13 +4,16 @@ import DO from './so-do.mjs';
 // cao: u, chiều cao đo trên màn lúc đứng thẳng (ho-so-nhan-vat.md, ti-le-do-vat.md). bu: camera chúc 45 độ làm người ngắn đi,
 // Việt còn 0,905 và Niamh 0,684, nên dựng model cao hơn bấy nhiêu.
 export const NGUOI = { viet: { cao: 1, bu: 1 / 0.905 }, niamh: { cao: 0.94, bu: 0.8 / 0.684 }, jonas: { cao: 0.94, bu: 1.04 }, mei: { cao: 0.82, bu: 1.09 } }; // Jonas và Mei: jonas-mei.md của Art
-export const coModelCua = (id) => NGUOI[id].cao * NGUOI[id].bu;
-export const HINH = (id, bo) => `${id}-${bo}`;
+// NPC trên trạm (GD-182): chỉ có đồ trạm, không nằm trong bốn người chơi.
+export const NPC_3D = { ingrid: { cao: 0.95, bu: 1.04 } };
+export const coModelCua = (id) => (NGUOI[id] ?? NPC_3D[id]).cao * (NGUOI[id] ?? NPC_3D[id]).bu;
+export const HINH = (id, bo) => (id === 'ingrid' ? 'ingrid-3d' : `${id}-${bo}`); // ingrid-tram.webp là hình 2D
 
 // Món dựng riêng cho đồ ngoài không gian. Điểm ghi bằng px của tranh xoay mới (chinh/gen/): [x góc trước, y, x góc nghiêng].
 // goc: trục người ở góc trước, đỉnh đầu, trục người ở góc nghiêng, chiều cao, đúng bằng KHUNG trong tools/nhan-vat-3d/so_do.py.
 // Ống, quai ghi bên phải nhân vật, bên trái lấy đối xứng.
 const RIENG = {
+  ingrid: { goc: [332, 182, 1092, 556] }, // NPC, không có món dựng riêng (GD-182)
   viet: {
     mauDay: 'navy', nhan: 'cam', long: 'longMu', goc: [223, 56, 1075, 766], tam: [223, 300, 1100],
     khan: { co: [0.064, 0.066, 0.848, 0.018], vai: [0.118, 0.832], mui: [0.166, 0.731], gay: [-0.09, 0.783] },
@@ -127,7 +130,7 @@ const lungThang = (b, moc) => ({ ...b, hang: b.hang.map((h) => {
 
 /** Số đo của một người trong một bộ đồ, sau khi nắn (Việt: đường lưng, bàn tay nắm hờ). */
 export function soCua(id, bo) {
-  const goc = DO[HINH(id, bo)];
+  const goc = DO[`${id}-${bo}`];
   const nan = (b) => (bo === 'tram' && /^ban-tay/.test(b.ten) ? namTay(b) : /^(than|hong|dui-?[PT])$/.test(b.ten) ? lungThang(b, LUNG[bo]) : b);
   return id === 'viet' ? { ...goc, boPhan: goc.boPhan.map(nan) } : goc;
 }

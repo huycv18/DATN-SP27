@@ -3,7 +3,7 @@
 import { taoDoNghe } from './khoi.mjs';
 import { VIEN } from './mau.mjs';
 import { dangCua, tronDang, congXung, datDang, gocMat, DANG_THANG } from './dang.mjs';
-import { NGUOI, HINH, dungModel } from './dung.mjs';
+import { NGUOI, NPC_3D, HINH, dungModel } from './dung.mjs';
 import { createBuoc } from './buoc.mjs';
 import { dungNguoiDa, coDa } from './dung-da.mjs';
 import { createDongTac } from './dong-tac.mjs';
@@ -60,6 +60,11 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
     console.warn(`Không dựng được nhân vật 3D, dùng hình 2D: ${err.message}`);
     return null;
   }
+  // Tranh của NPC hỏng thì chỉ NPC về hình 2D, không kéo bốn người chơi theo.
+  await Promise.all(Object.keys(NPC_3D).map(async (id) => { try { anh[HINH(id, 'tram')] = await napAnh(HINH(id, 'tram')); } catch (err) { console.warn(`Không dựng được NPC 3D: ${err.message}`); } }));
+  const doNPCs = {}; // món NPC để lại: cờ lê của Ingrid
+  try { doNPCs.ingrid = await napAnh('ingrid-colle'); } catch { /* thiếu thì thôi món đó */ }
+  const npc = new Map(); // id -> { dang, luc, dien, dongTac, tam }
   gl.outputColorSpace = T.LinearSRGBColorSpace; // màu trong shader đã là màu hiện ra, không đổi thêm
   gl.setClearColor(0, 0);
   gl.setSize(512, 512, false); // cỡ hay dùng nhất
@@ -106,6 +111,17 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
     }
     for (const [ten, m] of kho) m.khop.goc.visible = ten === khoa;
     return kho.get(khoa);
+  };
+
+  // Có NPC 3D thì `ra` bị vẽ đè trong cùng khung, người chơi phải giữ bản chép.
+  const toi = makeCanvas(2, 2);
+  const giuTam = (hinh) => {
+    if (!npc.size) return hinh;
+    if (toi.width !== hinh.width) toi.width = toi.height = hinh.width;
+    const c = toi.getContext('2d');
+    c.clearRect(0, 0, toi.width, toi.height);
+    c.drawImage(hinh, 0, 0);
+    return toi;
   };
 
   // Hết cầm thì chân và đầu về chỗ thường.
@@ -172,6 +188,35 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
     chamSan: 0, // số lần chân đã chạm sàn, cho tiếng bước
     hang: null, // chỗ thùng hàng đang bưng { truoc, cao }, u. null: bản khối rời, màn cảng dùng số cũ
     nhap: 0, // u, người đang nhô lên (dương) hay hụp xuống lúc lơ lửng, cho bóng dưới chân. Chỉ bản có xương
+    coNPC: (id) => !!anh[HINH(id, 'tram')],
+    doNPC: (id) => doNPCs[id] ?? null,
+    /** NPC đi lại trên trạm (GD-182), luôn là bản có xương. viec: [tên khung, giây] của việc đang làm. Trả tấm đã chép ra canvas riêng { anh, canh, x, y }, không đụng this.hinh của người chơi. */
+    veNPC(g, cam, pl, time, { id, so, viec = null, yen = false, quayDau = 0 }) {
+      if (mat || !anh[HINH(id, 'tram')]) return null;
+      const n = npc.get(id) ?? npc.set(id, { luc: null, tam: makeCanvas(2, 2), dien: createDien(T) }).get(id);
+      n.dongTac ??= createDongTac(T, n.dien);
+      NUA = NUA_TRON;
+      const canhMan = NUA * 2 * PX_U * cam.scale();
+      const p = cam.toScreen(pl.x, pl.z, 0.5);
+      const ra2 = { anh: n.tam, canh: canhMan, x: p.x - canhMan / 2, y: p.y - canhMan / 2 };
+      const ti = g.getTransform?.().a ?? 1;
+      if (g.canvas && (ra2.x > g.canvas.width / ti || ra2.y > g.canvas.height / ti || ra2.x + canhMan < 0 || ra2.y + canhMan < 0)) return null; // ngoài khung hình
+      const px = Math.min(1024, Math.max(64, Math.ceil((canhMan * NET) / 32) * 32));
+      // Đang đi thì dựng lại hình 30 lần mỗi giây, đứng thì 14 lần: máy chậm 4 lần đứng tốn nửa. Chỗ đứng vẫn theo từng khung.
+      if (n.luc !== null && time - n.luc < (Math.hypot(pl.vx, pl.vz) > 0.05 ? 1 / 32 : 1 / 14) && n.tam.width === px) { g.drawImage(n.tam, ra2.x, ra2.y, canhMan, canhMan); return ra2; }
+      const dt = n.luc === null ? 0 : Math.min(0.1, Math.max(0, time - n.luc));
+      n.luc = time;
+      n.dang = tronDang(n.dang, dangCua(pl, time, { dung: true, yen, id }), dt);
+      const kenh = n.dien.buoc(viec, dt);
+      n.dongTac.dat(lay(id, 'tram', true), n.dang, pl, dt, { id, so, yen, viec: {}, kenh: { ...kenh, nhin: (kenh.nhin ?? 0) + quayDau } });
+      const hinh = chup(id, 'tram', n.dang, { yawDeg: cam.yawDeg, pitchDeg: cam.pitchDeg, px, vien: (2.2 * px) / canhMan, da: true });
+      if (n.tam.width !== px) n.tam.width = n.tam.height = px;
+      const c = n.tam.getContext('2d');
+      c.clearRect(0, 0, px, px);
+      c.drawImage(hinh, 0, 0);
+      g.drawImage(n.tam, ra2.x, ra2.y, canhMan, canhMan);
+      return ra2;
+    },
     // Trả false nếu lúc này không vẽ được.
     ve(g, cam, pl, time, { id = 'viet', bo = 'ngoai', dung = false, yen = false, alpha = 1, tay = 0, haiTay = true, viec = {}, so = null, sung = null } = {}) {
       if (mat) return false;
@@ -211,7 +256,7 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
       const cu = g.globalAlpha;
       g.globalAlpha = cu * alpha;
       g.drawImage(hinh, p.x - canhMan / 2, p.y - canhMan / 2, canhMan, canhMan);
-      this.hinh = { anh: hinh, canh: canhMan, x: p.x - canhMan / 2, y: p.y - canhMan / 2 }; // tấm vừa vẽ, vẽ đè ở khung sau nên ai cần giữ thì chép ra
+      this.hinh = { anh: giuTam(hinh), canh: canhMan, x: p.x - canhMan / 2, y: p.y - canhMan / 2 }; // tấm vừa vẽ, vẽ đè ở khung sau nên ai cần giữ thì chép ra
       g.globalAlpha = cu;
       const m = lay(id, bo, da);
       const v = m.tay && m.khop.khuyuP.localToWorld(m.tay.clone()).project(ong);

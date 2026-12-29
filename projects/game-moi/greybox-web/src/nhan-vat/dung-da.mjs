@@ -23,6 +23,7 @@ export const RIENG_DA = {
     tram: { khop: { goi: [-0.111, 0.236, -0.028] }, tayRoi: true, bung: [0, 0.47, 0.1] },
     ngoai: { khop: { goi: [-0.114, 0.262, -0.016] }, bung: [0, 0.5, 0.1] },
   },
+  ingrid: { tram: { tayRoi: true, bung: [0, 0.45, 0.11] } }, // NPC (GD-182)
   mei: { // vay: bốn xương váy trước, sau, hai bên. duoiToc: đuôi tóc nảy
     tram: { vay: 0.6, duoiToc: [0, 0.93, -0.01] },
     ngoai: { vay: 0.59 },
