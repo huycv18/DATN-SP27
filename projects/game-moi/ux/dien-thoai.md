@@ -161,12 +161,12 @@ Bảng neo mép phải. Cỡ và mảnh theo `ban-giao/art/ui-dien-thoai.md` (r�
 | Lưới | ô 56, hở 6, ba cột. Thấy 9 ô ở cao 325, 12 ô ở 390, hơn thì vuốt dọc. Kéo quá 8 px là vuốt, không tính là chọn. Quá số ô nhìn thấy thì có thanh cuộn mảnh 3 px ở mép phải lưới |
 | Ô | hình vật phẩm to, số ở góc, sao của Driftlife, dấu ✕ mẫu chết, dấu cờ lê cho món đang cần sửa phòng. Không có chữ tên |
 | Chọn sẵn | món đầu theo thứ tự nên thả (như `cargo.mjs` đang xếp), nên đa số trường hợp không phải với lên lưới |
-| Cột việc | tên món (tối đa 2 dòng), sao, "Trống {x} kg" (chỉ điện thoại, x là chỗ trống sau khi thả đúng số đang chọn, đổi theo − +, kg hiện tại đã có ở dây đai), − số + (nút 48, giữ thì chạy), nút Thả 148 x 56 sát đáy. Món một cái thì ẩn − + |
+| Cột việc | chữ rộng dưới 140 px ở cỡ 14 (khoảng 17 ký tự một dòng), tên món (tối đa 2 dòng), sao, "Trống {x} kg" (chỉ điện thoại, x là chỗ trống sau khi thả đúng số đang chọn, đổi theo − +, kg hiện tại đã có ở dây đai), − số + (nút 48, giữ thì chạy), nút Thả 148 x 56 sát đáy. Món một cái thì ẩn − + |
 | Đóng | nút dưới cột lưới, tâm R-222, B-38, đúng chỗ nút túi. Một chỗ vừa mở vừa đóng |
 | Chạm ra ngoài | đóng. Trừ vùng cần trái (x dưới L+270): chạm ở đó là bay |
 | Mở, đóng | trượt từ phải 0,15 giây, Giảm chuyển động thì hiện ngay. Thời gian vẫn chạy |
 | Đang mở | cần trái, Oxy, mục tiêu, cảnh báo còn. Minimap, Tạm dừng (bảng phủ đúng chỗ), cần phải, Dash, Phanh, nút ngữ cảnh, Toolbelt ẩn. Đang giữ luồng hay khoan thì nhả |
-| Bình Oxy mang theo | hiện thành một ô trong lưới (hình `CON-101`, số bình còn), xếp cuối, vì kg của bình đã tính vào túi. Chọn ô này thì cột việc ghi tên, "Dùng bằng nút bình", không có − + và nút Thả (bình không thả được, giữ như hiện nay). Chỉ còn bình thì ô bình được chọn sẵn. Dùng hết thì ô biến mất |
+| Bình Oxy mang theo | hiện thành một ô trong lưới (hình `CON-101`, số bình còn), xếp cuối, vì kg của bình đã tính vào túi. Chọn ô này thì cột việc ghi tên, "Dùng nút bình", không có − + và nút Thả (bình không thả được, giữ như hiện nay). Chỉ còn bình thì ô bình được chọn sẵn. Dùng hết thì ô biến mất |
 | Lỗi | đang ngạt hay hết chuyến: Thả mờ, dòng lý do thay dòng "Trống {x} kg". Túi trống (không món nào, không bình nào): hình khoang rỗng, "Túi trống", "Trống {x} kg", không có nút Thả |
 
 Kiểm tay một ngón (ngón cái phải, ngón trái giữ cần bay suốt), tính trên bố cục, chưa thử trên máy:
