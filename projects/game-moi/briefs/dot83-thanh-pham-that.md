@@ -1,5 +1,47 @@
 # Đợt 83: hàng bán là thành phẩm trộn từ nhiều nguyên liệu (GD-183)
 
+## CẬP NHẬT 2026-12-29, thay phần "Ví dụ hướng nghĩ" và "Ai làm" ở dưới
+
+Lead xem bảng mười món đầu: "tôi nghĩ là cần đi sâu vào thiết kế, bỏ mấy cái đồ khá là xàm như chảo sắt, chông gió,... đi. Thử cái đồ gì mà ngta sẽ ghé vào trạm để mua về tàu mình nó hợp lý ấy. Làm xong Doc rồi triển khai vẽ sau".
+
+Lỗi của lượt đầu: đi từ nguyên liệu ra đồ vật. Lượt này đi từ khách: tàu nào ghé, đang thiếu gì, thiếu thì chuyện gì xảy ra, rồi mới tới món và công thức.
+
+**Phép thử bến đỗ, mọi món phải qua cả ba câu:**
+1. Thuyền trưởng còn ba ngày nữa mới tới cảng kế. Họ có chịu tốn thời gian ghé và trả tiền cho món này không?
+2. Vì sao mua ở Ember chứ không tự làm hay mua chỗ khác? Câu trả lời phải dính tới bãi vỡ Cradle hoặc Driftlife.
+3. Tàu dùng nó ngay trong chuyến này, thấy được bằng mắt.
+
+**Nhóm nhu cầu để xuất phát (GDM gợi ý, vai được đổi):**
+
+| Nhu cầu của tàu | Thiếu thì sao | Món thử | Nguyên liệu thử |
+|---|---|---|---|
+| Đẩy tàu | Trôi giữa bãi | Bình đẩy | Băng, vỏ bình từ mảnh vỏ |
+| Điện | Tắt máy, tắt sưởi | Pin khởi động | Arc Eel, bo mạch |
+| Khí thở | Ngạt | Lõi lọc khí | Driftmoth (cánh lọc bụi), quặng sắt |
+| Nước | Khát, máy nóng | Nước làm mát | Băng, quặng |
+| Vỏ tàu | Rò khí | Bộ vá vỏ | Mảnh vỏ, cáp |
+| Neo, kéo | Không cập được, không kéo được xác tàu | Cáp kéo tàu | Dây cáp, quặng |
+| Che chắn | Cháy vỏ, nhiễm xạ | Tấm chắn nhiệt | Da Skitter Ray, mảnh vỏ |
+| Dẫn đường | Lạc trong bãi vỡ | Đèn hiệu | Driftmoth phát sáng, bo mạch |
+| Y tế | Người bị thương không trụ nổi | Thuốc tê | Nọc Sting Krill, nước tinh khiết |
+| Lương thực | Đói | Khẩu phần | Skitter Ray, băng |
+| Hàng hiếm cho khách giàu | Không thiếu, nhưng chỉ Ember có | Di vật Cradle | Đồ Trái Đất |
+
+**Tài liệu phải có:**
+1. Ai ghé: mỗi loại tàu đang có trong GDD, họ làm nghề gì, vì sao qua đây, hay thiếu gì, ghé lúc nào.
+2. Bảng món cuối, 8 tới 10 món, mỗi món kèm ba câu trả lời của phép thử bến đỗ.
+3. Mỗi loại tàu gọi món nào nhiều, món nào không bao giờ gọi. Nhìn tàu là đoán được đơn, đó là kỹ năng người chơi học được.
+4. Công thức, thời gian chế, mở khi nào. Mỗi loài Driftlife có vai trò riêng, vì sao bộ phận đó của nó làm được việc này.
+5. Người chơi quyết định gì trước phiên và trong phiên mà hôm nay chưa có.
+6. Kinh tế: gd-economy đo sau khi Lead duyệt ý, giá nâng cấp giữ nguyên.
+7. Món đã loại và vì sao.
+
+**Người viết:** gd-quan chủ trì, vì món đi từ khách. gd-items góp công thức. gd-story góp lý do từng loại tàu qua đây. Một file: `ban-giao/hang-ban/thiet-ke-hang-ban.md`, viết để Lead đọc một lượt là hiểu, tối đa ba trang.
+
+**Chưa vẽ gì cho tới khi Lead duyệt tài liệu.**
+
+## Đề gốc
+
 Slug: `game-moi`. Lead 2026-12-29, xem mười hình hàng mới của GD-180: "Mấy cái này thôi quá nó không giống mặt hàng lắm nhỉ kiểu các nguyên liệu thôi khi mix với nhau ra một cái thành phẩm nào đó, giống trong Dave ấy. Đồng ý là các món có thể chế tạo ra các đồ cơ bản vậy game mình có các đồ thành phẩm khi mix với nhau chưa?"
 
 ## Hiện trạng
