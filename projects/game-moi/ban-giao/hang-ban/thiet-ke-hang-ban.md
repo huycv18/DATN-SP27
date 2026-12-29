@@ -98,7 +98,7 @@ Cả bảy qua được ba câu. Mạnh nhất là Cáp kéo tàu, Bộ vá vỏ
 D-TRADE-13 (đã khóa) ghi món được chọn ngẫu nhiên đều trong các loại còn khả dụng, không theo nhóm khách. Thiết kế này giữ nguyên, chỉ thêm một bước chọn hình sau đó:
 
 1. Tàu quay đầu vào dock. Game rút đều một món trong menu còn suất, như nay.
-2. Game chọn một nghề hợp với món đó theo bảng ở mục 1. Tikko đang ở dock thì không chọn lại Tikko.
+2. Game chọn một nghề hợp với món đó theo bảng ở mục 1. Tikko đang ở dock hoặc đang vào dock thì không chọn lại Tikko.
 3. Tàu hiện màu của nghề đó và chỗ hỏng của món đó. Đơn, thẻ và kiên nhẫn vẫn bắt đầu khi tàu cập xong.
 
 Mỗi món vẫn được gọi nhiều như nhau. Người chơi thì thấy "tàu đẽo băng không bao giờ gọi cáp kéo". Vẫn không có dự báo trước phiên (D-TRADE-14).

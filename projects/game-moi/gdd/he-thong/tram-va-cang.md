@@ -349,11 +349,11 @@ Nhờ vậy đơn nào đã nhận thì chắc chắn có đủ hàng hoặc ngu
 - G16 (PROPOSED I-CFG-13, MVP): giờ đến rải theo một đường cong có kiểm soát, có đoạn thưa và đoạn dày để ra nhịp Balanced Pressure (LOCKED D-TRADE-36). Hình dạng đường cong, khoảng cách tối thiểu, số tàu dồn cùng lúc: TBD-24.
 - G17 (LOCKED D-TRADE-22, MVP): 3 dock, mỗi dock một tàu. Dock trống thì gọi tàu chờ lâu nhất vào (cách chọn dock trống đầu tiên là PROTOTYPE).
 - G18 (REFERENCE, MVP): mọi dock bận thì tàu chờ ở ngoài. Tàu ngoài chưa đặt đơn, chưa chạy kiên nhẫn. Chờ quá lâu thì tàu bỏ đi, không đổi RP. Hàng chờ chứa 3 tàu, chờ tối đa 30 giây (PROPOSED, bản cũ 20 giây).
-- G19 (LOCKED D-TRADE-08, 13, lúc rút GD-183, MVP): lúc tàu được gọi vào dock, game rút cho nó đúng 1 sản phẩm, ngẫu nhiên đồng đều trong các loại còn suất. Không xét giá, sở thích hay loại thương nhân. Tàu cập xong thì đơn mới mở: thẻ hiện, kiên nhẫn chạy (G21), máy mới tính tới đơn đó (G25). Không còn loại nào còn suất thì không gọi tàu vào.
+- G19 (LOCKED D-TRADE-08, 13, lúc rút GD-183, MVP): lúc tàu được gọi vào dock, game rút cho nó đúng 1 sản phẩm, ngẫu nhiên đồng đều trong các loại còn suất. Không xét giá, sở thích hay loại thương nhân. Tàu cập xong thì đơn mới mở: thẻ hiện, kiên nhẫn chạy (G21), máy mới tính tới đơn đó (G25). Không còn loại nào còn suất thì không gọi tàu vào. Từ mốc ngừng nhận đơn (G61) cũng không gọi nữa.
 - G20 (LOCKED D-GDD-03, MVP): lần rút ở G19 có hai bước. Bước một rút đều giữa các họ còn suất. Bước hai rút đều giữa các phẩm cấp còn suất của họ đó. Làm vậy để một loài có 4 phẩm cấp không bị gọi gấp bốn lần một món không có sao. Suất mà tàu đang vào dock đã giữ thì không tính là còn.
-- G20b (PROPOSED GD-183, MVP): rút món xong, game mới chọn con tàu hợp với món đó. Tàu hiện màu nghề và chỗ hỏng của món từ lúc quay đầu vào dock, nên người để ý biết trước vài giây (`Ship.DockingDuration`). Mỗi lúc chỉ một TA01 ở cảng: TA01 đang ở dock thì chọn nghề khác. Việc này chỉ đổi hình, không đổi tỉ lệ món. Bảng nghề và chỗ hỏng ở `ban-giao/hang-ban/thiet-ke-hang-ban.md` mục 1 và 2.
+- G20b (PROPOSED GD-183, MVP): rút món xong, game mới chọn con tàu hợp với món đó. Tàu hiện màu nghề và chỗ hỏng của món từ lúc quay đầu vào dock, nên người để ý biết trước vài giây (`Ship.DockingDuration`). Mỗi lúc chỉ một TA01 ở cảng: TA01 đang ở dock hoặc đang vào dock thì chọn nghề khác. Việc này chỉ đổi hình, không đổi tỉ lệ món. Bảng nghề và chỗ hỏng ở `ban-giao/hang-ban/thiet-ke-hang-ban.md` mục 1 và 2.
 - G21 (LOCKED D-TRADE-05, MVP): kiên nhẫn bắt đầu chạy khi tàu đặt đơn. Đơn mở lúc đã cập xong, dù suất đã giữ từ lúc được gọi (GD-183).
-- G22 (LOCKED D-TRADE-31, MVP): không còn loại nào còn suất thì tàu mới không đặt đơn và không bị tính thất bại. Suất được trả lại do một đơn hủy thì tàu tới sau gọi được.
+- G22 (LOCKED D-TRADE-31, MVP): không còn loại nào còn suất thì không gọi tàu mới vào dock, và không bị tính thất bại. Suất được trả lại do một đơn hủy thì tàu tới sau gọi được.
 
 Ví dụ G20: menu có phế liệu 8, quặng 6, Driftmoth sống 1 sao 1 và 2 sao 2. Có 3 họ nên mỗi họ có một phần ba cơ hội. Tàu rút trúng Driftmoth thì mỗi phẩm cấp có một nửa cơ hội.
 
@@ -362,8 +362,8 @@ Ví dụ G20: menu có phế liệu 8, quặng 6, Driftmoth sống 1 sao 1 và 2
 ```mermaid
 stateDiagram-v2
   [*] --> ChoNgoai: tàu tới, dock bận
-  [*] --> VaoDock: tàu tới, có dock trống, rút món và giữ suất
-  ChoNgoai --> VaoDock: có dock trống, rút món và giữ suất
+  [*] --> VaoDock: tàu tới, có dock trống và còn suất, rút món và giữ suất
+  ChoNgoai --> VaoDock: có dock trống và còn suất, rút món và giữ suất
   ChoNgoai --> BoDi: chờ quá lâu, không phạt
   VaoDock --> ChoHang: cập xong, đơn mở, kiên nhẫn chạy
   ChoHang --> DichVuTruoc: tàu nhờ dịch vụ
@@ -771,7 +771,7 @@ flowchart LR
 - G58 (LOCKED D-TRADE-12, 20, MVP): thành phẩm trên quầy, trên tay và trong phần tồn về kho. Nguyên liệu nạp mà chưa dùng mất 100%.
 - G59 (PROPOSED I-CFG-17, MVP): job đang chế lúc hết giờ được tính là xong, thành phẩm về kho, không bán trong phiên này.
 - G60 (PROPOSED EC-04 của R05, MVP): đơn đã nhận mà chưa giao lúc hết giờ tính là đơn thất bại. Tàu ngoài chưa đặt đơn thì không tính.
-- G61 (LOCKED P-GDM-10, MVP): có một mốc ngừng nhận đơn mới trước khi hết giờ, để người chơi không bị phạt vì đơn không thể kịp. Thử ở giây 270 của phiên (PROPOSED).
+- G61 (LOCKED P-GDM-10, MVP): có một mốc ngừng nhận đơn mới trước khi hết giờ, để người chơi không bị phạt vì đơn không thể kịp. Thử ở giây 270 của phiên (PROPOSED). Mốc tính theo lúc gọi tàu: tàu đã được gọi trước mốc thì cập xong vẫn mở đơn (PROPOSED GD-183).
 - G62 (PROPOSED, MVP): phiên đóng sớm khi mọi tàu đã rời, không tàu nào đang vào dock, và không còn tàu nào có thể tới hoặc có thể gọi hàng. Kết toán như lúc hết giờ. Hết giờ mà có tàu đang vào dock thì suất nó giữ được trả lại, không tính là đơn thất bại, vì đơn chưa mở.
 
 ```mermaid
