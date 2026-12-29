@@ -303,7 +303,7 @@ Theo đề `briefs/dot65-camera-va-di-chay.md` phần A: camera khóa thẳng v�
 5. **Có dấu thì trúng đủ tầm**: Plasma Rifle trúng tới 11 u ở mọi hướng. Bắn mà không ngắm thì không có dấu, và vẫn chặn con ngoài khung như trên máy tính.
 6. **Plasma Tether và Stasis Gun cũng hiện dấu**. Hai món này vốn đã trúng con chưa thấy, nên dấu chỉ để người chơi biết, không đổi tầm. Dụng cụ khai thác không có dấu.
 
-Đã có trong mã từ `51997151`. Kiểm bằng 40.000 cảnh ngẫu nhiên có một tới năm con, có vật cản: 4.236 phát trúng con khuất đều có dấu, dấu luôn đúng con bị trúng, không dấu nào thừa hay đè HUD. Còn hai chỗ chưa theo luật, đã báo Dev 5: hết đạn vẫn hiện dấu, và xúc tu Scrapmaw đang xét theo chân neo nên 12% số thế ngắm hiện dấu dù chỗ ngắm vẫn thấy trên màn.
+Đã có trong mã đủ các luật trên từ `8f061db4`. Kiểm bằng 40.000 cảnh ngẫu nhiên có một tới năm con, có vật cản: 4.236 phát trúng con khuất đều có dấu, dấu luôn đúng con bị trúng, không dấu nào thừa, đè HUD hay hiện lúc hết đạn. 585 thế ngắm vào xúc tu Scrapmaw: chỉ hiện dấu khi chỗ ngắm khuất màn.
 
 **Scrapmaw, khung 4,6: đạt** (PROPOSED, GDM chọn 4,6 vì ở 4,2 có tới một phần năm số lần lao không thấy thân nó). Tính bằng mã thật `3c29cd93`. "Đạt" là lúc báo đòn thì người chơi ở trong khung và thấy ngay ít nhất một chỗ né. Cách đặt camera trong trận, chỉ cho màn chạm:
 
