@@ -7,8 +7,10 @@ import { hinhVat } from '../hinh-vat.mjs';
 import { lopChung } from '../lop.mjs';
 import { so, productName, parseKey } from '../../trade/menu.mjs';
 import { SO_TAM } from '../../trade/so-tam.mjs';
-import { giamChuyenDong, giamNhapNhay } from '../../data/cai-dat.mjs';
+import { giamChuyenDong, giamNhapNhay, mayManCham } from '../../data/cai-dat.mjs';
 import { nhanPhim } from '../../data/nhan-phim.mjs';
+import { le } from '../../core/camera.mjs';
+import { datBangDt } from '../../render/cang-hud.mjs';
 
 export const id = 'cang';
 export const hud = true;
@@ -198,6 +200,7 @@ export function taoHudCang(chon = () => {}) {
       return h;
     }));
   };
+  goc.choBang = () => datBangDt(le() + giua.offsetLeft, giua.offsetTop + giua.offsetHeight); // điện thoại: bảng máy trên canvas nằm dưới ô giờ
   return goc;
 }
 
@@ -232,6 +235,7 @@ export function capNhatCang(ctx, giay) {
   }
   s.goi = true;
   s.e.capNhat(moHinh(ctx, giay, s.nho));
+  if (mayManCham()) s.e.choBang();
   return true;
 }
 

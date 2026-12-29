@@ -8,11 +8,11 @@ import * as trade from '../src/trade/index.mjs';
 import { planMenu, stageOf } from '../src/trade/menu.mjs';
 import { SO_TAM } from '../src/trade/so-tam.mjs';
 import { napC1 } from '../src/data/chuong-1.mjs';
-import { createCamera } from '../src/core/camera.mjs';
+import { createCamera, datRong, RONG_CHUAN } from '../src/core/camera.mjs';
 import { createInput } from '../src/core/input.mjs';
 import { drawPort, shipSpot, promptSpot, CANH_CANG } from '../src/render/cang.mjs';
-import { datCaiDat } from '../src/data/cai-dat.mjs';
-import { moHinhVat, hangDoiMay, nac, HINH, DICH_VU } from '../src/render/cang-hud.mjs';
+import { datCaiDat, datManCham } from '../src/data/cai-dat.mjs';
+import { moHinhVat, hangDoiMay, nac, HINH, DICH_VU, datBangDt } from '../src/render/cang-hud.mjs';
 import * as cang from '../src/ui/man/cang.mjs';
 import * as chuanBi from '../src/ui/man/chuan-bi-ban.mjs';
 import * as buoiToi from '../src/ui/man/buoi-toi.mjs';
@@ -119,6 +119,53 @@ test('cảnh cảng: ba tàu đều có đơn và dịch vụ cao nhất thì c�
       const de = Math.min(a.x + a.w, b.x + b.w) > Math.max(a.x, b.x) && Math.min(a.y + a.h, b.y + b.h) > Math.max(a.y, b.y);
       assert.ok(!de, `đứng ở dock ${dock + 1}: ${JSON.stringify([a, b])}`);
     }));
+  }
+});
+
+test('điện thoại 962 x 325: mọi chữ trong cảnh đủ 14 px thật, thẻ không đè nhau, nhãn sàn chỉ hiện khi đứng gần (138)', () => {
+  const ctx = tao();
+  ctx.game.flags = { disposed: true, cooled: true };
+  const t = mo(ctx, THUONG);
+  const px = 1080 / 325;
+  const ve = () => {
+    const [ra, the, luu] = [[], [], []];
+    let m = { x: 0, y: 0, k: 1 };
+    const lam = {
+      save: () => luu.push(m), restore: () => { m = luu.pop(); },
+      translate: (x, y) => { m = { ...m, x: m.x + x * m.k, y: m.y + y * m.k }; }, scale: (k) => { m = { ...m, k: m.k * k }; },
+      rect: (x, y, w, h) => { if (h > 60) the.push({ x: m.x + x * m.k, y: m.y + y * m.k, w: w * m.k, h: h * m.k }); },
+      measureText: (s) => ({ width: s.length * 11 }),
+    };
+    const g = new Proxy({}, {
+      get: (o, k) => (k in o ? o[k] : k === 'fillText' ? (s, x) => ra.push({ s, x: (m.x + x * m.k) / px, co: (Number(/(\d+(?:\.\d+)?)px/.exec(o.font)[1]) * m.k) / px }) : lam[k] ?? (() => ({ addColorStop() {} }))),
+      set: (o, k, v) => { o[k] = v; return true; },
+    });
+    drawPort(g, createCamera(), ctx, 1);
+    return { ra, the };
+  };
+  try {
+    Object.assign(globalThis, { innerWidth: 962, innerHeight: 325 });
+    datManCham(true);
+    datRong(2 * Math.round((962 * px) / 2));
+    datBangDt(33, 137);
+    t.docks.forEach((d, i) => { d.ship = { id: 90 + i, type: 'TA02', state: 'waiting', orderId: 90 + i, timer: 0, service: { ...DV.hull(), when: 'pre', state: 'accepted', wait: 0, patience: 10 } }; });
+    t.orders = [0, 1, 2].map((i) => ({ id: 90 + i, dock: i, shipId: 90 + i, key: 'CGO-101', patience: 20, patienceMax: 40 }));
+    const xem = (p, prompt) => { Object.assign(t.player, { x: p.x, z: p.z }); t.prompt = prompt; const v = ve(); for (const r of v.ra) assert.ok(r.co > 13.99 && r.x >= 0 && r.x <= 962, JSON.stringify(r)); return v; };
+    const dock = xem(t.layout.docks[1], null);
+    assert.equal(dock.the.length, 7); // sáu thẻ và bảng máy
+    dock.the.forEach((a, i) => dock.the.slice(i + 1).forEach((b) => assert.ok(!(Math.min(a.x + a.w, b.x + b.w) > Math.max(a.x, b.x) && Math.min(a.y + a.h, b.y + b.h) > Math.max(a.y, b.y)), JSON.stringify([a, b]))));
+    for (const r of dock.the) assert.ok(r.y >= 0 && r.y + r.h <= 1080, JSON.stringify(r));
+    const chu = (v) => v.ra.map((r) => r.s);
+    assert.ok(chu(dock).includes('Dock 2: có tàu') && !chu(dock).some((s) => /Làm mát|Ô cất|Dock 1|\d\/100|Loose Bolt/.test(s)), chu(dock).join(' | '));
+    const { cooling, waste } = t.layout;
+    assert.ok(chu(xem({ x: cooling.x + 2, z: cooling.z }, null)).includes('Làm mát'));
+    assert.ok(chu(xem(cooling, { type: 'cool' })).includes('Làm mát máy'));
+    assert.ok(chu(xem(waste, { type: 'dispose' })).includes('Nén chất thải'));
+  } finally {
+    datManCham(false);
+    datRong(RONG_CHUAN);
+    delete globalThis.innerWidth;
+    delete globalThis.innerHeight;
   }
 });
 
