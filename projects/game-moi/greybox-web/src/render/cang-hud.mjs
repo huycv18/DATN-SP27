@@ -1,7 +1,8 @@
 // Chữ, thẻ và thanh bám theo vật trong cảng: HCH-05, 06, 11, 13 đến 18 và thẻ tại chỗ UI-46 (ux-ui.md 2.7, 2.14).
 // moHinhVat là hàm thuần, chỉ đọc ctx.trade. veChuCang vẽ mô hình đó. Phần HUD ở mép màn: src/ui/man/cang.mjs.
 import { nhanPhim } from '../data/nhan-phim.mjs';
-import { SCREEN_W } from '../core/camera.mjs';
+import { mayManCham } from '../data/cai-dat.mjs';
+import { SCREEN_W, le } from '../core/camera.mjs';
 import { so, price, productName, parseKey } from '../trade/menu.mjs';
 import { SO_TAM } from '../trade/so-tam.mjs';
 import { viTriDiem, vungSang } from '../trade/dich-vu.mjs';
@@ -307,7 +308,7 @@ function tamGiac(g, x, y, co = 40) {
 }
 
 // Bảng máy ở mép dưới, ngoài sàn (ux-tung-man.md U2.11): mọi chữ về máy nằm một chỗ.
-const BANG = { x: 286, day: 1026, rong: 314, dong: 32 };
+const BANG = { get x() { return (mayManCham() ? 320 : 286) + le(); }, day: 1026, rong: 314, dong: 32 }; // theo khung HUD Cảng ở giữa
 function bangMay(g, m) {
   const { may } = m;
   const mau = may.xau ? NGUY : may.canh ? CANH : MAU.chu;

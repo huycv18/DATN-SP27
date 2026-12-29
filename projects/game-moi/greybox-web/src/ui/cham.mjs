@@ -171,6 +171,12 @@ ${Object.entries(HINH_TRAM).map(([ten, d], i) => `.dt-tram button:nth-child(${i 
 .ui-goc.dt-may .ui-cang-menu{left:calc(var(--nut-cham)*.9);bottom:calc(var(--nut-cham)*.2);padding:calc(var(--nut-cham)*.08)}
 .ui-goc.dt-may .ui-cang-bang{left:50%;transform:translateX(-50%);bottom:calc(var(--nut-cham)*.9)}
 .ui-goc.dt-may .ui-cang-bang .ui-nut{min-height:var(--nut-cham);min-width:var(--nut-cham)}
+/* Cài đặt: nút 48 px thật làm sáu dòng cao hơn màn điện thoại, dồn đầu trang và cho vuốt danh sách. */
+.ui-goc.dt-may .ui-cai-dat .cot{padding-top:40px;bottom:var(--nut-cham)}
+.ui-goc.dt-may .ui-cai-dat h1{display:none}
+.ui-goc.dt-may .ui-cai-dat nav .dang-chon::before{bottom:calc(50% - 30px)} /* nút cao 48 px thật tràn khỏi hàng, vạch chọn giữ sát chữ */
+.ui-goc.dt-may .ui-cai-dat .khung{min-height:0;overflow-y:auto;touch-action:pan-y}
+.ui-goc.dt-may .ui-cai-dat .khung>*{flex:none}
 /* Mục tiêu còn một dòng, chạm mới bung. Thẻ ở trạm nằm trong khung 1920 nên cỡ chữ tính theo --nut-cham (48 px màn thật). */
 .ui-goc.dt-may .ui-the-muc-tieu{pointer-events:auto;width:900px;min-height:var(--nut-cham);justify-content:center}
 .ui-goc.dt-may .ui-the-muc-tieu h2,.ui-goc.dt-may .ui-the-muc-tieu .ui-hang,.ui-goc.dt-may .ui-the-muc-tieu .ui-phu{font-size:calc(var(--nut-cham)*.28)}

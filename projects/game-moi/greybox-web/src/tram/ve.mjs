@@ -9,7 +9,7 @@ import { VIEN } from '../nhan-vat/mau.mjs';
 import { anhMan } from '../ui/hinh-vat.mjs';
 import { giamChuyenDong, giamNhapNhay, mucDen, nhanVat, NHAN_VAT } from '../data/cai-dat.mjs';
 import { nhanPhim } from '../data/nhan-phim.mjs';
-import { chonDong, dangLuc, khungHinh, lechXe } from '../render/canh.mjs';
+import { chonDong, dangLuc, khungHinh, lechXe, latMep } from '../render/canh.mjs';
 import { dan } from '../render/ghep-hinh.mjs';
 import { nong } from '../render/nong.mjs';
 import { vatCua, vatTron } from '../render/anh-sang.mjs';
@@ -392,6 +392,8 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
       veLop(san.filter((d) => d.ben));
       veLop(san.filter((d) => !d.ben && !laNen(d.entry)));
     }
+    const nenNgoai = [...lop('ngoai').map((d) => d.box), ...canh(maCanh(ctx.game, null)).filter((e) => e.room.lop === 'ngoai').map((e) => khungHinh(e, P0))];
+    if (nenNgoai.length) latMep(g, (Math.min(...nenNgoai.map((b) => b.x0)) - ox0) * kz + SCREEN_W / 2, (Math.max(...nenNgoai.map((b) => b.x1)) - ox0) * kz + SCREEN_W / 2);
     anhSang?.bong(cam, noiSang, [...lop('L1').filter((d) => (d.a ?? 1) > 0.5 && d.entry.room.foot && !/^(Vách|Trụ|Ống vòng|Holo)/.test(d.entry.name.split('|').pop())).map((d) => vatCua(d.entry.room.foot, d.entry.room.h)), { ...vatTron(me.x, me.z, 0.2, 1), nguoi: true }, ...Object.keys(NPC).map((ma) => choNPC(ctx.game, ma)).filter((c) => c && hienO(phongTai(...c)) > 0.5).map((c) => { const q = tuTranh(...c); return vatTron(q.x, q.z, 0.2, 1); })], time);
   }
 

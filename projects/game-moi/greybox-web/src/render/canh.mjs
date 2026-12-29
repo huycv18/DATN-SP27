@@ -333,3 +333,23 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm, makeCanvas: t
     truoc: (cam, ds, P, che, time) => ve(cam, loc(ds, 'L0'), P, { che, time }),
   };
 }
+
+/** GD-152: tranh phòng hẹp hơn khung rộng thì soi gương mép tranh ra hai bên rồi tối dần, khỏi lộ mép cắt. x0, x1: mép tranh trên khung.
+ * shortcut: mảng soi gương thấy được nếu nhìn kỹ, Art vẽ tranh trạm và Cảng rộng tới 3:1 thì bỏ. */
+export function latMep(g, x0, x1) {
+  const net = g.canvas.width / SCREEN_W;
+  for (const [mep, rong, ra] of [[x0, x0, -1], [x1, SCREEN_W - x1, 1]]) {
+    if (!(rong >= 1 && net > 0)) continue;
+    const tu = ra < 0 ? mep : mep - rong; // dải trong tranh, sát mép
+    g.save();
+    g.translate(2 * mep, 0);
+    g.scale(-1, 1);
+    g.drawImage(g.canvas, tu * net, 0, rong * net, g.canvas.height, tu, 0, rong, SCREEN_H);
+    g.restore();
+    const n = g.createLinearGradient(mep, 0, mep + ra * rong, 0);
+    n.addColorStop(0, 'rgba(8,8,30,0.1)'); // vật cảnh
+    n.addColorStop(1, 'rgba(8,8,30,0.8)'); // vật cảnh
+    g.fillStyle = n;
+    g.fillRect(ra < 0 ? 0 : mep, 0, rong, SCREEN_H);
+  }
+}
