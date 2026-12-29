@@ -196,16 +196,18 @@ export function createBoss(ctx, shared) {
     nam ??= { x: v.x, z: v.z, guong: false };
     const dat = chan(nam);
     if (ctx.player) dat.push([ctx.player.x, ctx.player.z, 1.2]); // giáp và lõi không rơi trúng chỗ người đứng
-    const tim = (r, vach, ds) => { // chỗ trống đầu tiên cho một vật tròn bán kính r, cách vách ít nhất vach
+    const khuat = (q, o, { ngang, sau }) => { const d = (q.x - o.x + q.z - o.z) / Math.SQRT2; return d > 0 && d < sau && Math.abs(q.x - o.x - q.z + o.z) / Math.SQRT2 < ngang; };
+    const thay = (q) => !khuat(q, c, BOSS.che.cot) && !khuat(q, nam, BOSS.che.xac); // người chơi phải thấy viên lõi
+    const tim = (r, vach, ds, duoc = () => true) => { // chỗ trống đầu tiên cho một vật tròn bán kính r, cách vách ít nhất vach
       for (const [lech, xa] of ds) {
         const a = ((lech - 135) * Math.PI) / 180; // 0 độ là về phía camera
         const q = { x: nam.x + Math.cos(a) * xa, z: nam.z + Math.sin(a) * xa };
-        if (lot(q.x, q.z, r) && q.x - vach > z.minX && q.x + vach < z.maxX && q.z - vach > z.minZ && q.z + vach < z.maxZ && isFree(ctx.map, q.x, q.z, 0.5) && dat.every(([x, y, s]) => Math.hypot(q.x - x, q.z - y) > r + s)) { dat.push([q.x, q.z, r]); return q; }
+        if (duoc(q) && lot(q.x, q.z, r) && q.x - vach > z.minX && q.x + vach < z.maxX && q.z - vach > z.minZ && q.z + vach < z.maxZ && isFree(ctx.map, q.x, q.z, 0.5) && dat.every(([x, y, s]) => Math.hypot(q.x - x, q.z - y) > r + s)) { dat.push([q.x, q.z, r]); return q; }
       }
       return null;
     };
     const quanh = (goc, xa) => xa.flatMap((d) => goc.map((g) => [g, d]));
-    const loi = tim(0.5, 1.3, quanh([0, 15, -15, 30, -30, 50, -50, 75, -75, 110, -110, 145, -145, 180], [3.4, 3.8, 4.3, 5, 6])) ?? { x: v.x, z: v.z };
+    const loi = tim(0.5, 1.3, quanh([0, 15, -15, 30, -30, 50, -50, 75, -75, 110, -110, 145, -145, 180], [3.4, 3.8, 4.3, 5, 6, 7]), thay) ?? { x: v.x, z: v.z };
     const giap = [1, -1].map((ben) => tim(0.75, 0.8, [80, 95, 65, 50, 35, 110, -35, -50, -65, 130, 150].flatMap((g) => [2.8, 3.1, 3.4, 3.8, 4.3, 5].map((d) => [g * ben, d]))) ?? { x: nam.x, z: nam.z });
     return { x: nam.x, z: nam.z, guong: nam.guong, loi, giap: giap.sort((p, q) => p.x - p.z - q.x + q.z) }; // cánh bên trái màn trước
   }

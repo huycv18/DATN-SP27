@@ -219,14 +219,19 @@ test('Chết ở đâu trong pha 2 thì lõi cũng nằm ngoài cột, không n�
   const toi = new Set(['164,24']); // ô người đứng được, loang từ cửa D2 (41, 6)
   for (const k of toi) { const [i, j] = k.split(',').map(Number); for (const [a, b] of [[i + 1, j], [i - 1, j], [i, j + 1], [i, j - 1]]) if (a * o > 40.4 && a * o < 55.6 && b * o > 0.4 && b * o < 11.6 && isFree(ctx.map, a * o, b * o, 0.4)) toi.add(`${a},${b}`); }
   assert.ok(toi.size > 1500, `vùng đi được chỉ có ${toi.size} ô`);
+  const khuatXac = [];
   for (const [x, z] of choChet(0.5, tru)) {
     const n = giet(x, z);
     const { xac } = ctx.boss;
     assert.ok([n, ...xac.giap].every((q) => Math.hypot(q.x - ctx.player.x, q.z - ctx.player.z) > 1.6), `chết ở ${x}, ${z}: giáp hay lõi rơi trúng người`);
     assert.ok(Math.hypot(n.x - 48, n.z - 6) > tru + 0.4, `chết ở ${x}, ${z}: lõi dính cột`);
+    const sau = (n.x - 48 + n.z - 6) / Math.SQRT2; // xa camera hơn cột bao nhiêu
+    assert.ok(sau < 0 || sau > 4 || Math.abs(n.x - 48 - n.z + 6) / Math.SQRT2 > 1.5, `chết ở ${x}, ${z}: lõi khuất sau cột ở ${n.x.toFixed(1)}, ${n.z.toFixed(1)}`);
+    const xaCam = (n.x - xac.x + n.z - xac.z) / Math.SQRT2; if (xaCam > 0 && xaCam < 3.7 && Math.abs(n.x - xac.x - n.z + xac.z) / Math.SQRT2 < 2.9) khuatXac.push([x, z]);
     assert.ok(toi.has(`${Math.round(n.x / o)},${Math.round(n.z / o)}`), `chết ở ${x}, ${z}: không tới được lõi ở ${n.x.toFixed(1)}, ${n.z.toFixed(1)}`);
     assert.ok(BOSS.xac.every(([p, q, r]) => Math.hypot(n.x - xac.x - (xac.guong ? q : p), n.z - xac.z - (xac.guong ? p : q)) > r + 0.4) && xac.giap.every((g) => Math.hypot(g.x - n.x, g.z - n.z) > 1), `chết ở ${x}, ${z}: lõi nằm dưới xác`);
   }
+  assert.equal(khuatXac.length, 0, `lõi khuất sau lưng xác khi chết ở ${khuatXac.join(' | ')}`);
 });
 
 test('Cú đổ chờ camera P3 tới nơi, không quá 1 giây. Giảm chuyển động hay bỏ qua cảnh thì đổ ngay', () => {
