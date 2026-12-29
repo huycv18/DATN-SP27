@@ -18,6 +18,7 @@ Kiến thức chuyên môn cho phòng Game Designer khi làm Space Salvage. Khá
 | `45-ux-ui.md` | HUD, UI, onboarding PC | gd-ux |
 | `50-technical-design.md` | Data-driven design, sim, pipeline Unity | gd-tech |
 | `55-qa-playtest.md` | QA thiết kế, playtest, đo lường | gd-qa |
+| `dong-tac-3d-7-buoc.md` | Làm động tác 3D bằng mã: bảng góc khớp, IK và FK, độ trễ, kiểm bằng máy | gd-character, gd-combat, Dev |
 
 ## Luật của kho
 - Mỗi nguyên lý và con số trỏ tới nguồn có link đã kiểm. Không có nguồn thì không ghi.
