@@ -1,4 +1,4 @@
-# Kịch bản camera: khi nào lại gần, khi nào lùi ra (PROPOSED)
+# Kịch bản camera: khi nào lại gần, lùi ra, và quay kiểu phim (PROPOSED)
 
 Lead 2026-12-29: "Hệ thống camera cần có kịch bản như khi nào thì zoom in khi nào zoom out". Art Lead soạn, chờ GDM và Lead duyệt. Mọi số là PROTOTYPE, chưa thử trong game.
 
@@ -73,13 +73,57 @@ Bắt được con vật, vớt được người: dùng tiếp nhịp bung củ
 - Bật Giảm chuyển động: bỏ hết bảng đề xuất, giữ bảng đang có.
 - Tốc độ, tầm bắn, tầm nhìn của Driftlife không đổi theo khung.
 
+## Camera di chuyển kiểu phim
+
+Lead 2026-12-29: "Cam di chuyển kiểu phim nữa". Phần trên là đổi khung lúc đang chơi. Phần này là những cảnh ngắn máy tự quay, người chơi buông tay xem.
+
+Góc camera của game đã khóa (45, 45, 0), nên không xoay và không ngẩng cúi. Cảm giác phim lấy từ năm cách:
+
+| Cách | Trông thế nào |
+|---|---|
+| Lia | Trượt từ chỗ này sang chỗ kia. Các lớp nền trôi lệch nhau nên có chiều sâu |
+| Bám theo | Đi cùng một vật đang chuyển động |
+| Đẩy vào, kéo ra | Đổi cỡ khung thật chậm, thường làm cùng lúc với lia |
+| Giữ yên | Dừng hẳn 0,5 tới 1 giây ở điểm quan trọng |
+| Chậm thời gian | Còn 40% tốc độ trong 0,6 giây, chỉ dùng khi hạ boss |
+
+### Các cảnh
+
+| Mã | Cảnh | Máy quay làm gì | Dài (giây) | Lặp |
+|---|---|---|---|---|
+| P1 | Vào trận Scrapmaw | Từ người chơi, lia dọc một xúc tu lên tới miệng. Giữ yên lúc nó xòe răng gầm. Kéo ra khung trận | 4 | Lần đầu. Đánh lại thì bản 1 giây, chỉ kéo ra |
+| P2 | Scrapmaw rời tổ | Bám theo thân nó bứt khỏi trụ, dừng khi nó đáp xuống | 2,5 | Mỗi trận |
+| P3 | Hạ Scrapmaw | Chậm thời gian, đẩy vào thân đang đổ. Giữ yên. Lia sang lõi rơi ra rồi về người chơi | 4 | Mỗi lần hạ |
+| P4 | Lần đầu thấy một nơi | Lia tới mốc lớn của nơi đó và kéo ra. Giữ yên. Lia về | 3,5 tới 5 | Mỗi nơi một lần |
+| P5 | Ingrid hoặc Linh tỉnh dậy | Đẩy chậm vào buồng ngủ. Nắp mở, người ngồi dậy. Giữ yên rồi vào lời thoại | 4 | Một lần mỗi người |
+| P6 | Sửa xong một khoang | Kéo ra, đèn bật lần lượt, lia qua máy vừa sửa | 3 | Một lần mỗi khoang |
+| P7 | Lần đầu bước ra ngoài không gian | Từ cửa khí kéo ra tới khi thấy trạm và bãi vỡ, rồi trả tay lái | 3 | Một lần |
+| P8 | Fizzo tới | Bám theo con tàu cháy lết vào bến, khói kéo sau | 4 | Lần đầu |
+| P9 | Hết chương, trạm rời neo | Neo nhổ, kéo ra thật chậm tới khi trạm nhỏ dần giữa bãi vỡ | 8 | Một lần |
+
+Cảnh sửa neo xong đang có là màn vẽ riêng, giữ nguyên.
+
+### Luật của cảnh phim
+
+- **Bấm hay chạm bất kỳ là bỏ qua,** sau 0,3 giây đầu. Bỏ qua thì về khung thường trong 0,3 giây.
+- Trong cảnh, mô phỏng dừng: không mất Oxy, không bị đánh. P2 và P3 thì chỉ Scrapmaw được chạy.
+- Ẩn HUD. Máy tính thêm hai dải đen trên dưới, mỗi dải 9% chiều cao. Điện thoại màn đã dẹt nên không thêm dải đen.
+- Mỗi cảnh chỉ một hướng lia đi và một hướng lia về. Không rung, trừ một nhịp lúc gầm.
+- Tốc độ lia nhanh nhất là 0,35 bề ngang màn mỗi giây. Đổi khung trong cảnh vẫn theo trần ở mục Luật chung.
+- Không ghép hai cảnh sát nhau: cách nhau ít nhất 60 giây, trừ chuỗi P2 tới P3 trong trận.
+- Bật Giảm chuyển động: không lia, cắt thẳng tới điểm giữ yên, mờ dần rồi về.
+- Co-op: cả hai người cùng xem hay chỉ người kích hoạt, chờ gd-tech.
+
+P1, P3, P4 và P5 thay cho dòng cùng tên trong bảng đổi khung ở lần đầu. Những lần sau dùng bảng đó.
+
 ## Làm trước
 
-Đợt đầu bốn dòng, thấy khác nhất và ít rủi ro: nói chuyện, lần đầu thấy nơi mới, hạ Scrapmaw, lộ lõi. Hai dòng Driftlife báo động và khoan cắt xảy ra liên tục nên dễ gây chóng mặt, làm đợt hai sau khi Lead chơi đợt đầu. Dòng về gần trạm để cuối.
+Đợt đầu bốn dòng đổi khung, thấy khác nhất và ít rủi ro: nói chuyện, lần đầu thấy nơi mới, hạ Scrapmaw, lộ lõi. Kèm bốn cảnh phim P1, P3, P4, P5. Hai dòng Driftlife báo động và khoan cắt xảy ra liên tục nên dễ gây chóng mặt, làm đợt hai sau khi Lead chơi đợt đầu. Dòng về gần trạm để cuối.
 
 ## Đạt khi
 
 - Xem clip không tiếng, người lạ nói được lúc nào nguy hiểm, lúc nào yên, lúc nào thắng.
 - Phép đo lắc GD-160 vẫn dưới 45 px ở 962 x 325.
 - Chơi 10 phút trên điện thoại, Lead không chóng mặt.
+- Cảnh phim nào cũng bỏ qua được bằng một lần chạm, và xem lần đầu không ai hỏi "mình đang ở đâu" khi trả tay lái.
 - Không lần nào bị trúng đòn từ con vật nằm ngoài khung vì camera đang lại gần.
