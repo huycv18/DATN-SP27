@@ -182,3 +182,4 @@ Mã lớn nhất đã cấp: GD-129
 | GD-175 | game-moi | Viết lại lời thoại chương 1 theo góp ý của GPT đã lọc. Đề `projects/game-moi/briefs/dot76-viet-lai-thoai.md` | gd-story, gd-ux, rồi Dev và thu giọng | Lead đọc bảng câu cũ và mới rồi gật | doing |  |
 | GD-176 | game-moi | Map đổi theo ngày, cả ngày dùng một map, đã lấy thì hết tới cuối ngày. Đề `projects/game-moi/briefs/dot77-map-theo-ngay.md` phần A | gd-world, gd-economy, Tech Lead giao Dev | Sáng, chiều, đêm cùng ngày một map, ngủ thì đổi, gd-qa ĐẠT | doing |  |
 | GD-177 | game-moi | Bớt Driftlife gần trạm: trong 40 u nhiều nhất hai nhóm Driftmoth, khu Gần còn khoảng 40%. Cùng đề, phần B | gd-world, rồi Dev | Lead chơi | done, chờ bản 146 |  |
+| GD-178 | game-moi | HUD buổi trong ngày: dải Sáng, Chiều, Tối, thấy ngay còn mấy chuyến. Đề `projects/game-moi/briefs/dot78-hud-buoi-trong-ngay.md` | gd-ux, Art Lead vẽ hình, rồi Dev | Nhìn một ảnh là đếm được số chuyến còn lại, Lead chơi | doing |  |
