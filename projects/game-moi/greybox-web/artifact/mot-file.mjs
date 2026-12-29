@@ -28,7 +28,7 @@ for (const p of tep) {
     ma[p] = readFileSync(join(goi, p), 'utf8')
       .replace(/(\bfrom\s*|\bimport\s*\(?\s*)(['"`])((?:\.\.?\/)+)/g, (_, dau, nhay, duong) => dau + nhay + new URL(duong, GOC + p).href)
       .replaceAll('import.meta.url', JSON.stringify(GOC + p))
-      .replace(/url\((phong\/[\w.-]+)\)/g, (_, f) => `url(data:font/woff;base64,${b64(f)})`);
+      .replace(/url\(((?:phong|anh)\/[\w./-]+)\)/g, (_, f) => `url(data:${KIEU[f.split('.').pop()]};base64,${b64(f)})`);
     if (/url\((anh|phong)\//.test(ma[p])) throw new Error(`${p} còn gọi hình ngoài gói`);
   } else if (KIEU[duoi]) { if (duoi !== 'woff') them(p, doc(p)); } else if (/^anh\/canh\/[\w-]+\.json$/.test(p)) {
     // Gói cảnh chỉ để lách mức 512 file của Artifact, ở đây tháo ra từng hình
