@@ -325,6 +325,8 @@ html[data-goiy~="tut.t02"] .ui-hud-phai>.bl,
 html[data-goiy~="tut.t02"] .dt .dt-muc>span{outline:3px solid var(--ui-amber);outline-offset:2px;animation:var(--goiy-nhip,ui-nhip 1s infinite)}
 html[data-goiy~="tut.t31"] .ui-hud-cot::after{content:'';position:absolute;left:14px;width:40px;bottom:calc(22px + var(--goiy-oxy)*320px);height:calc(var(--goiy-mat)*320px);background:var(--ui-hud-mat);animation:var(--goiy-nhip,ui-nhip .5s infinite)}
 html[data-goiy~="tut.t31"] .dt .oxy::after{content:'';position:absolute;top:24.6px;height:8px;left:calc(44px + var(--goiy-oxy)*140px);width:calc(var(--goiy-mat)*140px);background:var(--ui-hud-mat);animation:var(--goiy-nhip,ui-nhip .5s infinite)}
+html[data-goiy~="demo.drill"] .ui-hud-o.nghi{opacity:1}
+html[data-goiy~="tut.t31"] .dt .oxy::after{box-shadow:0 0 0 2px var(--ui-chu),0 0 8px 4px var(--ui-hud-mat)}
 html[data-goiy~="tut.t65"] [data-khoa="Sổ tay"]{position:relative;outline:3px solid var(--ui-amber);outline-offset:2px}
 html[data-goiy~="tut.t65"] .dt .dt-tram button:nth-child(1){outline:3px solid var(--ui-amber);outline-offset:2px}
 html[data-goiy~="tut.t65"] [data-khoa="Sổ tay"]::after,

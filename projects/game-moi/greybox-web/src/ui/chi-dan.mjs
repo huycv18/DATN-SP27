@@ -57,12 +57,13 @@ export function taoThanh() {
 const GIU_MUI = 0.25; // giây giữ mũi tên sau khi đích lọt vào màn, để đích thập thò ở mép không làm nháy
 let khuatLuc = -Infinity;
 /** Vòng sáng ở đích. Đích ở ngoài khung hay nằm dưới ô HUD thì thêm mũi tên cạnh người. hud: các ô ở render/nhan.mjs oHud. */
-export function veDich(g, cam, pl, dich, nhay, time, yen, hud = []) {
+export function veDich(g, cam, pl, dich, nhay, time, yen, hud = [], netPx = 0) {
   const nhip = yen ? 0.5 : 0.5 + 0.5 * Math.sin(time * (nhay ? 9 : 3));
   const p = cam.toScreen(dich.x, dich.z, 0);
   const r = dich.r * 108 * cam.scale() * (1 + 0.06 * nhip);
   g.strokeStyle = MAU.amber;
-  g.lineWidth = nhay ? 7 : 5;
+  const ti = netPx ? (g.canvas?.getBoundingClientRect?.().width ?? 0) / SCREEN_W : 0; // px màn trên một đơn vị vẽ
+  g.lineWidth = Math.max(nhay ? 7 : 5, ti ? netPx / ti : 0);
   g.globalAlpha = nhay ? 0.35 + 0.65 * nhip : 0.6 + 0.3 * nhip;
   g.beginPath();
   g.ellipse(p.x, p.y, r, r * cam.proj().squash, 0, 0, Math.PI * 2);
