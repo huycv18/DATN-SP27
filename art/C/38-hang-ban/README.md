@@ -18,4 +18,5 @@ Chưa hình nào vào game, chờ Lead xem. Vẽ lại từ `goc/` bằng năm s
 - Tàu quay hướng kia thì lật ngang cả khung.
 - Chữa xong: tắt lớp `hong`, bật lớp `lanh`. Tấm vá và chụp mũi giữ tới khi tàu rời. Vệt sáng ở kính, quầng đèn chỉ hiện khoảng nửa giây. Thuốc tê không có lớp `lanh`.
 - Khói vá phụt liên tục, tia lửa đuôi chớp ngắt quãng.
-- Vào game chỉ chép hai file `tau-hong.*`, không chép 30 file lẻ. Bộ vá vỏ giữ tên `CGO-101`, sáu món kia chờ mã của gd-quan.
+- Vào game chỉ chép hai file `tau-hong.*`, không chép 30 file lẻ. Mã món: `CGO-101` Bộ vá vỏ, `115` Cáp kéo tàu, `116` Bình đẩy, `161` Lõi lọc khí, `162` Tấm chắn nhiệt, `163` Thuốc tê, `164` Pin khởi động.
+- **Chưa chép đè `CGO-101` trong `anh/` và chưa gỡ chín hình cũ** (102, 103, 104, 109, 113, 151 tới 154) cho tới khi mã bản 148 đã đổi, nếu không bản 147 hỏng.
