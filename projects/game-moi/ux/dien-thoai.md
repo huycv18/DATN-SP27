@@ -134,7 +134,7 @@ Chung: đầu màn 48 px (tên, Tally, Đóng 48 x 48), thân cuộn dọc, nút
 | Cảng | góc trên trái: món đang có (icon 40 và số). Giữa trên: giờ. Góc trên phải: Tally, Tạm dừng. Thẻ gọi món trên tàu chữ 14 | khung menu to, gợi ý phím | không cuộn |
 | Túi đồ lúc bay | xem mục 3b | | |
 | Bản đồ | tràn màn, kéo một ngón, chụm hai ngón, ba nút + − Trọn, nút Đóng | chú giải luôn mở (gom vào nút Chú giải) | không |
-| Sổ tay | mục trái 200, nội dung phải | | hai cột |
+| Sổ tay | xem mục 3e | | |
 | Thoại | dải đáy cao 132, chân dung 96, tên, câu. Chạm dải là Tiếp. Bỏ qua ở góc trên phải | che tối toàn màn đậm | câu dài thì cuộn |
 | Tạm dừng | Tiếp tục, Sổ tay, Cài đặt, Về màn mở đầu, một cột giữa 260 x 48 | dòng phím | không |
 
@@ -284,6 +284,30 @@ Số và hình mẫu: `ban-giao/art/ui-dien-thoai.md` mục "Cài đặt, hàng 
 | Phím | bỏ dòng phím |
 
 Chưa thử trên máy.
+
+### 3e. Sổ tay (PROPOSED, theo kiểu Cài đặt 3d)
+
+Thay bố cục máy tính thu nhỏ đang chạy (chữ 9 đến 10 px). Nội dung, mục và thứ tự giữ như `so-tay.mjs`. Máy tính giữ nguyên. Không cần mảnh mới.
+
+```
++--[ Sổ tay ]------------------------------------------+
+| danh sách dòng  | tên dòng                           |
+|>Hình vẽ Tikko   | Linh đọc được: trong xác Cinder... |
+| Tỉnh dậy     v  | [hình, chạm để phóng to]           |
+| [Mục tiêu][Driftlife][Công thức][Cách chơi][  Đóng  ]|
++------------------------------------------------------+
+```
+
+| Phần | Luật | 962 x 325 | 844 x 390 |
+|---|---|---|---|
+| Khung, đầu màn | như Cài đặt và Kho (mục 3c) | x 32 tới 930 | x 47 tới 797 |
+| Thẻ mục | dải dưới như thẻ trang của Cài đặt, đang chọn `dt-the-chon`, thay cột mục bên trái | y 247, cao 54 | y 307, cao 54 |
+| Đóng | `dt-nut-vai-*` 120 x 54, góc phải dải dưới | x 798 | x 665 |
+| Danh sách dòng | tấm `dt-khung-nap`, hàng cao 49 ngăn bằng nét chỉ khâu, chữ 14, `dau-chon` cam ở dòng đang chọn, dòng xong có dấu tích, cuộn dọc | rộng 260 | rộng 220 |
+| Nội dung | khung trắng, tên 16 đậm, chữ 14, cuộn dọc | phần còn lại | phần còn lại |
+| Dòng có hình | chữ đứng trên, hình đứng dưới, hình cao tối đa phần còn lại (ít nhất 120), chạm để phóng to trọn màn | | |
+
+Câu Linh dịch đứng trên tờ hình nên mở ra là thấy, không phải cuộn.
 
 ## 4. Chữ nhắc và dạy đầu game
 
