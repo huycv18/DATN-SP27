@@ -8,6 +8,7 @@ Dành cho Dev dựng mẫu 3D. Con vật giữ đúng tranh đã duyệt ở `..
 | `pha-1-bon-goc.png`, `pha-2-bon-goc.png` | Trước, nghiêng, sau, trên, có thước 1 u, kèm tranh duyệt |
 | `pha-1-anh-dich.png` | Đích cần đạt ở góc camera game, tô đúng theo khối. So mẫu 3D với ảnh này |
 | `pha-1-dich-anh-phong.png` | Đích trong ánh phòng thật, đặt cạnh bản 2D |
+| `pha-1-mieng.png` | Miệng phóng to: bản 3D, bản 2D và đích |
 | `pha-1-ghep-tru.png` | Khối 3D ghép với tranh trụ lõi `CORE_phong_p1` |
 | `pha-*-bon-goc-tran.png` | Bản không chữ. Pha 1 là 102,4 px mỗi u, pha 2 là 83,3 px mỗi u |
 | `bang-mau.json`, `bang-mau.png` | Màu bốn nấc cho từng chất liệu, đo từ tranh duyệt |
@@ -46,7 +47,7 @@ Số nằm ở `SANG` trong `anh_phong.py`, màu nhân theo đỏ, lục, lam.
 - **Miệng luôn chếch về camera** (`dau.huong`), để hướng nào cũng còn thấy họng.
 - **Gốc xúc tu** (`rThanChoMoc`, `rXucTu`, `nganXucTu`): loe bằng da thân rồi thon dần, không có đường nối. Nếp chỉ ôm nửa vòng, chạy kín vòng thì thành ống ruột gà.
 - **Nếp da** (`ngan`, `nep`): chín ngấn quanh thân, nếp ngắn dồn dày ở phía sát trụ rồi mờ dần ra ngoài.
-- **Miệng** (`hong`): 10 răng to ở vành, ngắn vừa đủ để lộ 8 răng nhỏ phía sau, răng nhỏ tối hơn một nấc, họng phễu sâu, tâm gần đen. Hai vòng răng phải tách nhau ở cỡ điện thoại. Răng cong theo ảnh đích.
+- **Miệng** (`hong`): 10 răng to ở vành, ngắn vừa đủ để lộ 8 răng nhỏ phía sau. Răng nhỏ tối hơn một nấc và mọc từ một gờ lợi trong họng (`goLoi`), không để chân răng lơ lửng, họng phễu sâu, tâm gần đen. Hai vòng răng phải tách nhau ở cỡ điện thoại. Răng cong theo ảnh đích.
 - **Trụ lõi và ba neo giữ tranh 2D.** Neo dùng `BS-1_NEO-*_tam` (khóa `BS-1:NEO-N:tam`, có bản `cracked`), không dính xúc tu. Xúc tu 3D cắm vào giữa tấm bắc và đông, còn tấm nam thì vẽ sau cùng, che ngọn xúc tu. Trụ pha 1 dùng `CORE_phong_p1`, cao 2,45 u trước khi phóng, nằm lọt dưới đầu. Khối `tru` chỉ để ghi chiều sâu, tranh đặt vào phần khối đó lộ ra. Từ lúc rời tổ thì đổi sang `CORE_phong`.
 - **Vạch đen mảnh vắt ngang kính** trong ảnh đích và ảnh ghép là nét của khối thử, không vẽ.
 - **Đốm đỏ** có viền sẫm mảnh, hơi lồi.

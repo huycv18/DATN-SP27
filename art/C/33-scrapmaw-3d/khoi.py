@@ -21,7 +21,7 @@ R_XT = [(.75, .5), (1.05, .43), (1.5, .38), (3, .32), (99, .22)]      # cách ch
 NGAN_XT = [.68, .9, 1.9, 3.6]      # nếp ở gốc và dọc xúc tu, mỗi nếp chỉ ôm nửa vòng, đừng cho chạy kín vòng kẻo thành ống ruột gà
 NGAN = [.33, .405, .48, .56, .64, .715, .79, .86, .925]      # ngấn chạy trọn vòng thân, sâu .035
 NEP = dict(cach=.3, sau=.055)      # nếp ở phía trong khúc uốn (sát trụ), mờ hết khi ra mặt ngoài
-HONG_SAU = dict(sau=1.15, dau=.8, cuoi=.14, rangTo=(10, .85, .34, 0, .15), rangNho=(8, .52, .25, .1, .095))      # họng phễu, tính theo bán kính miệng. răng: số cái, cách tâm, dài, lùi vào họng, nửa bề ngang
+HONG_SAU = dict(sau=1.15, dau=.8, cuoi=.14, rangTo=(10, .85, .34, 0, .15), rangNho=(8, .63, .3, .24, .11), goLoi=(.66, .22, .07))      # họng phễu, tính theo bán kính miệng. răng: số cái, cách tâm, dài, lùi vào họng, nửa bề ngang. goLoi: gờ lợi làm chân răng nhỏ, cách tâm, lùi, nửa bề dày
 # Mảnh vỏ: chỗ trên thân (0 đuôi, 1 miệng), góc quanh ống (0 là đỉnh, dương ra ngoài trụ), nửa dài (u), nửa góc (độ)
 VO_THAN = [(.53, 35, .5, 45), (.915, -8, .48, 58), (.80, 25, .42, 40)]
 DOM_THAN = [(.28, 80), (.36, 70), (.42, 95), (.485, 100), (.565, 80), (.60, 50), (.64, 100), (.69, 70), (.745, 50), (.86, 85), (.895, -80), (.955, 80), (.955, -82)]
@@ -88,6 +88,7 @@ def mieng(m, tam, h, r):
     H = HONG_SAU; g = np.linspace(0, 2 * np.pi, 1400, endpoint=False)[None, :, None]; k = np.linspace(0, 1, 420)[:, None, None]; R = r * (H["dau"] + .06 + (H["cuoi"] - H["dau"] - .06) * k ** .7); ra = o1 * np.cos(g) + o2 * np.sin(g)
     c = HONG * .8 * (1 - k ** .35) + HONG_TOI * k ** .35 * (1 - .6 * k); c = c * np.where(np.abs((k * 7 + .15 * np.sin(g * 5)) % 1 - .5) < .08, .6, 1.); m.them(tam + h * (.1 - k * H["sau"] * r) + ra * R, np.broadcast_to(-ra * .8 + h * .6, (420, 1400, 3)), np.broadcast_to(c, (420, 1400, 3)))
     m.dia(tam + h * (.12 - H["sau"] * r), 0, r * .2, h, HONG_TOI * .4)
+    R, lui, b = H["goLoi"]; m.ong([(*vong(r * R, .1 - lui, g), b) for g in np.linspace(0, 2 * np.pi, 25)], HONG * .7, bit=False)
     for so, R, dai, lui, bk in (H["rangTo"], H["rangNho"]):
         for g in np.linspace(0, 2 * np.pi, so, endpoint=False) + (.26 if lui else 0): m.ong([(*vong(r * R, .08 - lui, g), bk), (*vong(r * R - dai * .35, .27 - lui, g), bk * .85), (*vong(r * R - dai * .8, .3 - lui, g), bk * .5), (*vong(r * R - dai, .2 - lui, g), .01)], RANG * (.8 if lui else 1), day=.005, bit=False)
 
