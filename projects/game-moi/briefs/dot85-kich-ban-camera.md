@@ -6,13 +6,34 @@ Lead 2026-12-29 (nhắn ở phiên Art Lead): "Hệ thống camera cần có k�
 
 Đọc trước: `ban-giao/art/kich-ban-camera.md` (đề xuất, PROPOSED). Hướng duyệt: lùi ra khi cần nhìn nhiều thứ, lại gần khi chỉ còn một việc quan trọng, không đổi khung theo hướng ngắm hay hướng bay.
 
+## CẬP NHẬT 2026-12-29: thêm cảnh quay kiểu phim
+
+Lead nhắn thêm ở phiên Art Lead: "Cam di chuyển kiểu phim nữa". Bảng đã sửa tốc độ ở 39bad4fe, 031f0859, có thêm mục "Camera di chuyển kiểu phim" với chín cảnh P1 tới P9.
+
+| Bản | Làm |
+|---|---|
+| 149 | Đổi khung: nói chuyện, lộ lõi (khi gd-combat xác nhận). Cảnh phim: P3 hạ Scrapmaw, P4 lần đầu thấy một nơi. Sửa hai chỗ điện thoại đang vượt trần tốc độ |
+| Cùng lúc bật boss 3D | P1 vào trận, P2 rời tổ, vì hai cảnh này quay cận thân và răng Scrapmaw |
+| Cùng lúc bật NPC 3D | P5 Ingrid và Linh tỉnh dậy, vì cảnh quay cận người |
+| Sau đó | P6 tới P9, khi Lead xem đợt đầu và gật |
+
+P3, P4 thay cho dòng hạ Scrapmaw và dòng nơi mới ở lần đầu, lần sau dùng bảng đổi khung.
+
+Luật thêm cho cảnh phim:
+- Bỏ qua chỉ nhận cú chạm hay bấm **mới**. Ngón đang giữ cần lái, nút bắn hay Dash từ trước không tính. P3 xảy ra lúc người chơi đang bấm dồn dập, nên một giây đầu chưa nhận bỏ qua.
+- Hết cảnh hay bỏ qua: mọi nút đang giữ được đọc lại từ đầu, nhân vật không tự lao đi.
+- P4 không chạy khi còn con vật đang đuổi trong 8 u hay Oxy dưới mức báo thấp, để dành tới lúc yên.
+- Tắt app giữa cảnh P3 thì mở lại vẫn tính đã hạ boss và còn lõi.
+
+Mục "Chỗ phải sửa trong bảng" số 1 đã xong. Bốn clip nghiệm thu là: nói chuyện, lộ lõi, P3, P4.
+
 ## Làm
 
 | Việc | Ai |
 |---|---|
 | Sửa bảng cho hết tự mâu thuẫn (mục dưới) | Art Lead |
 | Soát dòng lộ lõi và hạ Scrapmaw theo sim trận | gd-combat |
-| Dựng bốn tình huống: nói chuyện, lần đầu thấy nơi mới, hạ Scrapmaw, lộ lõi | Dev 1 |
+| Dựng bốn tình huống của bản 149 ở mục CẬP NHẬT | Dev 1 |
 | Ghi luật vào `ux-ui.md` khi clip đạt | gd-ux |
 
 ## Chỗ phải sửa trong bảng trước khi dựng
