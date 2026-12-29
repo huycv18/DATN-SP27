@@ -137,3 +137,47 @@ test('Bảng cheat đánh lại giữa cú đâm: trận về đầu, không cò
   assert.equal(ctx.boss.state, 'idle');
   assert.ok(!ctx.boss.exposed && !ctx.boss.staggered && !boss().attack);
 });
+
+// attackStep cắt đòn khi hết ActiveDuration: cú đâm dài nhất (kể cả sượt mép trụ) phải tới vách trước lúc đó.
+test('Cú đâm xuất phát và nhắm khắp mép phòng đều tới vách hay trụ trước khi hết ActiveDuration', async () => {
+  const { ctx, step, nguoi } = await tran();
+  const boss = ctx.creatures.find((c) => c.id === 'BS-1');
+  const HET = c1.AttackPattern.find((a) => a.AttackPatternID === 'scrapmaw_charge_wall').ActiveDuration;
+  let cham = false;
+  ctx.events.on('boss:vach', () => { cham = true; });
+  const vien = [];
+  for (let x = 41.6; x <= 54.4; x += 1.6) vien.push([x, 1.6], [x, 10.4]);
+  for (let z = 3; z <= 9; z += 1.5) vien.push([41.6, z], [54.4, z]);
+  const dung = () => { nguoi(52, 2); ctx.player.invulnerable = true; step({}); };
+  let [so, lau, xa] = [0, 0, 0];
+  const loi = [];
+  for (const [sx, sz] of vien) {
+    for (const [dx, dz] of vien) {
+      if (Math.hypot(sx - dx, sz - dz) < 6) continue;
+      // Chờ cú mở lượt đang hồi, rồi đặt thân và người: cú đâm kế tiếp khóa hướng từ đó.
+      for (let n = 0; n < 1500 && !(boss.attack?.phase === 'recover' && boss.attack.name === 'scrapmaw_charge_long'); n++) dung();
+      let n = 0;
+      for (; n < 100 && boss.attack?.name === 'scrapmaw_charge_long'; n++) {
+        Object.assign(boss, { x: sx, z: sz });
+        nguoi(dx, dz);
+        ctx.player.invulnerable = true;
+        step({});
+      }
+      if (boss.attack?.name !== 'scrapmaw_charge_wall') continue; // trụ che hay đầu đường là cửa D2
+      cham = false;
+      let [giay, quang, x, z] = [0, 0, boss.x, boss.z];
+      while (boss.attack?.name === 'scrapmaw_charge_wall') {
+        const lao = boss.attack.phase === 'active';
+        dung();
+        if (lao) { giay += DT; quang += Math.hypot(boss.x - x, boss.z - z); }
+        [x, z] = [boss.x, boss.z];
+      }
+      so++;
+      [lau, xa] = [Math.max(lau, giay), Math.max(xa, quang)];
+      if (!cham) loi.push(`từ ${sx.toFixed(1)},${sz} nhắm ${dx.toFixed(1)},${dz}: dừng ở ${x.toFixed(2)},${z.toFixed(2)} sau ${giay.toFixed(2)} giây`);
+    }
+  }
+  console.log(`      ${so} cú, dài nhất ${xa.toFixed(1)} u, lâu nhất ${lau.toFixed(2)} giây trên ${HET} giây`);
+  assert.deepEqual(loi.slice(0, 8), []);
+  assert.ok(so > 200 && xa > 13 && lau < HET - 0.1, `${so} cú, ${xa.toFixed(1)} u, ${lau.toFixed(2)} giây`);
+});
