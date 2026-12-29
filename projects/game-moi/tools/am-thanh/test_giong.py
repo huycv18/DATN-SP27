@@ -7,7 +7,7 @@ from scipy.io import wavfile
 import giong as g
 
 vai, cau = g.doc_kich_ban()
-assert len(vai) == 5 and len(cau) == 38 and not g.BO & {c['Mã'] for c in cau}
+assert len(vai) == 5 and len(cau) == 42 and not g.BO & {c['Mã'] for c in cau}
 assert all(c['Giọng'] in {v['Giọng'] for v in vai} and c['Lọc'] in ('Có', 'Không') for c in cau)
 assert all(100 <= len(g.chu_thu(v, cau)) <= 1000 and len(g.ta_giong(v)) <= 1000 for v in vai)
 assert not any(t in g.ta_giong(v) for v in vai for t in ('Ingrid', 'Linh', 'Ember', 'Novent'))
@@ -62,7 +62,7 @@ with contextlib.redirect_stdout(ra):
     g.main(['--chay', '--chon', '1,2,3,1,2'])
 assert len(goi_ra) == so_lan + 1  # chạy lại chỉ hỏi gói, không tạo lại gì
 d = tam / 'ban-chay' / 'chi-de-thu'
-assert len(list(d.glob('VO_*.wav'))) == 38 * 3 and (d / '.gitignore').read_text() == '*\n'
+assert len(list(d.glob('VO_*.wav'))) == 42 * 3 and (d / '.gitignore').read_text() == '*\n'
 assert wavfile.read(d / 'VO_ING_01_1.wav')[0] == 48000
 assert 'khoa-gia' not in ra.getvalue() + ''.join(f.read_text('utf-8') for f in tam.rglob('*') if f.suffix in ('.html', '.json'))
 assert (tam / 'ban-chay' / 'nghe-thu-giong.html').read_text('utf-8').count('<audio') == 15

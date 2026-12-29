@@ -31,6 +31,7 @@ Khung thoại vẫn ghi tên gốc. Chỉ giọng đọc dùng cột Máy đọc
 | Driftlife | đríp lai | Sinh vật ngoài không gian |
 | Oxy | ô xi | |
 | Ingrid | ing rít | Kỹ sư |
+| Scrapmaw | xì crép mo | Con thú lớn ôm lõi ở Cinder |
 
 Cột Thẻ máy ở mục 3 và 4 là tiếng không lời đặt trước câu: cười, thở dài, hắng giọng.
 
@@ -63,6 +64,15 @@ Câu thứ 18 cũng đang chạy trong Demo, là bong bóng ngắn lúc giao đ�
 | # | Mã | Giọng | Lời | Tình huống | Cảm xúc | Nhấn | Giây | Lọc | Thẻ máy |
 |---|---|---|---|---|---|---|---|---|---|
 | 18 | VO_TIK_C18_0 | Tikko | Tikko biết chỗ có lõi to lắm nha, xong phiên Tikko kể cho! | Giao xong đơn đầu, đang đông khách | Hí hửng, nói nhanh | lõi to | 3,0 | Không |  |
+
+Bốn câu thêm ở GD-166 (đơn đầu bán ngay tối ngày 1). VO_LIN_15 thay VO_LIN_07, VO_LIN_16 thay VO_LIN_05, hai câu cũ vẫn giữ file.
+
+| # | Mã | Giọng | Lời | Tình huống | Cảm xúc | Nhấn | Giây | Lọc | Thẻ máy |
+|---|---|---|---|---|---|---|---|---|---|
+| 19 | VO_LIN_15 | Linh | Trạm mở đủ ba cửa rồi nha, ai nghe được thì ghé chơi! | Lời gọi đầu tiên, câu nối | Mời mọc, vui | ba cửa | 3,5 | Có |  |
+| 20 | VO_LIN_16 | Linh | Sửa giúp tôi liên lạc với cảng đi, gọi được thì mới có thêm khách chứ. | Nhờ sửa phòng liên lạc và cảng | Lo, thuyết phục | thêm khách | 4,0 | Không |  |
+| 21 | VO_LIN_17 | Linh | Khoan, hình này tôi đọc được nè. Để tôi dịch xem Tikko nói gì. | Nhìn hình vẽ Tikko để lại | Chợt nhận ra, hào hứng | đọc được | 4,0 | Không |  |
+| 22 | VO_LIN_18 | Linh | Chữ bên cạnh ghi Scrapmaw. Nó nằm sau cửa khoang máy ở Cinder đó. | Đọc tên con thú trên hình | Đọc chậm rồi nghiêm | Scrapmaw | 4,0 | Không |  |
 
 ## 4. Câu ngắn lúc chơi (PROPOSED, chờ Lead đọc)
 
