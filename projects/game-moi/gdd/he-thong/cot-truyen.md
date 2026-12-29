@@ -304,7 +304,7 @@ Kiểu chơi mới và cách truyện đưa vào:
 
 Sửa neo xong, cảnh chạy liền một mạch, không chữ: bãi vỡ ngoài cửa sổ chậm dần rồi đứng yên, trời tối, đèn dock bật sáng (một dock, hai dock còn tối), một con tàu nhỏ trờ tới và gọi bằng tiếng líu ríu kèm bong bóng hình. Không bắt bay thêm chuyến, không bắt ngủ. Chỉ áp cho ngày sửa neo.
 
-Trước C1.6, Tikko không nói tiếng người: không phát câu có giọng (VO_TIK_C18_0, VO_TIK_04 đến VO_TIK_10), không hiện câu chữ, chỉ có bong bóng hình. Tiếng líu ríu không lời thì được. Người chơi một mình, không ai giải thích hộ.
+Trước C1.6, Tikko không nói tiếng người: không phát câu có giọng (VO_TIK_C18_0, VO_TIK_04 đến VO_TIK_10), không hiện câu chữ, chỉ có bong bóng hình. Tiếng líu ríu không lời thì được. Tàu TA02 (dân Oru vãng lai) ở các tối bán tạm theo cùng luật. Người chơi một mình, không ai giải thích hộ.
 
 | Lúc | Bong bóng hình | Người chơi hiểu |
 |---|---|---|
@@ -312,7 +312,8 @@ Trước C1.6, Tikko không nói tiếng người: không phát câu có giọng
 | Gọi món | Kiện hàng phế liệu, dấu hỏi | Muốn mua hàng phế liệu |
 | Chờ lâu | Đồng hồ cát, mặt sốt ruột | Đang đợi |
 | Nhận hàng | Kiện hàng, đồng Tally, mặt cười | Trả tiền, hài lòng |
-| Hết phiên, màn báo cáo | Bình Oxy, đồng Tally | Tikko bán lại bình Oxy, Tally tiêu được ngay |
+| Hết phiên, màn báo cáo, khi bán | Bình Oxy, đồng Tally | Tikko bán lại bình Oxy, Tally tiêu được ngay |
+| Hết phiên, màn báo cáo, khi tặng | Bình Oxy chìa ra, mặt cười, không đồng Tally | Quà. Tối đầu tặng hay bán: chờ gd-economy và GDM chốt |
 | Rời bến | Tờ hình vẽ đưa lại: con to ôm một quả cầu sáng, đứng sau một cánh cửa | Một lời nhắn chưa đọc được. Hình nằm trong Sổ tay |
 
 ##### Linh đọc hình vẽ (C1.10) `MVP`
