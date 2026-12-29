@@ -368,7 +368,7 @@ Cảnh đóng (cảnh của C1.9, pha Tối hoặc điểm nghỉ kế tiếp): 
 | 25 | C1.9, cảnh đóng | VO_BRA_08 | Bram | Rạn vụn tôi chạy đò hoài. Ghi lẹ đi, tôi đọc đường cho mà qua. | I run the Shoals all the time. Write fast, I'll read you the way. | Hộp thoại |
 | 26 | C1.9, cảnh đóng | VO_LIN_27 | Linh | Có đường qua Rạn vụn rồi. | We've got a way through the Shoals. | Hộp thoại |
 
-Sổ tay, câu dưới hình vẽ của Tikko (hiện từ C1.6, `notebook.ve_tikko`): "Linh đọc được: trong xác Cinder có Scrapmaw ôm cái lõi."
+Sổ tay, câu dưới hình vẽ của Tikko (hiện từ C1.6, `notebook.ve_tikko`): "Linh dịch: trong xác Cinder có con vật quấn quanh lõi sáng. Tàu Oru gọi nó là Con Ôm Sáng."
 
 Câu phải thu (chưa có giọng thì hiện chữ): VO_EMB_08, VO_EMB_09, VO_EMB_10, VO_EMB_11, VO_ING_12, VO_ING_13, VO_LIN_19, VO_LIN_20, VO_LIN_21, VO_EMB_12, VO_TIK_C18_4, VO_TIK_C18_5, VO_LIN_22, VO_ING_14, VO_LIN_23, VO_LIN_24, VO_EMB_13, VO_BRA_05, VO_LIN_25, VO_BRA_06, VO_LIN_26, VO_BRA_07, VO_BRA_08, VO_LIN_27.
 
