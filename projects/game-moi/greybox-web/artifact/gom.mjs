@@ -98,7 +98,8 @@ ghi('anh/bang-anh.json', bangAnh);
 ghi('anh/icon.json', JSON.stringify(icons));
 const LOGO = 'the-novent-logo.png'; // màn mở đầu dùng thẳng, không qua bảng
 const goiCanh = {}; // cảnh -> { tên hình: data URI }, main.mjs đọc khi GOI_CANH bật
-for (const ten of new Set([LOGO, ...(bangAnh.match(/[^"\\]+\.(?:png|webp|jpg)/g) ?? [])])) {
+const CANH_NEO = ['ui/tranh/neo-canh.webp', 'ui/tranh/neo-canh.json', 'ui/bong-tikko.webp', 'ui/bong-tikko.json']; // cảnh neo đọc thẳng file, không qua bảng
+for (const ten of new Set([LOGO, ...CANH_NEO, ...(bangAnh.match(/[^"\\]+\.(?:png|webp|jpg)/g) ?? [])])) {
   if (ten.includes('..') || ten.includes(':') || ten.startsWith('/')) throw new Error(`Đường dẫn hình lạ: ${ten}`);
   const goc = nguon.get(ten) ?? ten;
   if (!existsSync(join(WEB, 'anh', goc))) { console.warn(`Bảng hình có ${ten} nhưng chưa có file, trang sẽ vẽ khối`); continue; }
