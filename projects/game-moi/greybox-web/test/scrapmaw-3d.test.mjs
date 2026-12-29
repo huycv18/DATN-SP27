@@ -4,7 +4,7 @@ import { test, assert } from './khung.mjs';
 import * as T from '../thu-vien/three.module.js';
 import { taoDoNghe } from '../src/nhan-vat/khoi.mjs';
 import { taoKhoi } from '../src/trum-3d/khoi.mjs';
-import { SO, NO, DAI_THAN, RAD, hangThan, gocXucTu } from '../src/trum-3d/so.mjs';
+import { SO, NO, DAI_THAN, RAD, hangThan, gocXucTu, dang2 } from '../src/trum-3d/so.mjs';
 import { createDongTac, gioBang, vongDam, vongQuat, vongQuet, mucChop, BANG, THAN, theoMoc } from '../src/trum-3d/dong-tac.mjs';
 import { daiTrongPhong } from '../src/render/tay.mjs';
 
@@ -220,6 +220,30 @@ test('Răng sắc: thon đều tới một điểm, dài ít nhất 2,5 lần g�
   for (const [ten, than] of Object.entries(THAN)) {
     const tai = (T0) => theoMoc(than.rang, T0);
     assert.ok(tai(BANG[ten].bao - 0.12) > 25 && tai(BANG[ten].bao + 0.1) < -8, ten);
+  }
+});
+
+test('Pha 2: cùng ống thân với pha 1, đúng số đo của Art, trộn từ rình sang mở ngực không nhảy, không quá 24 nghìn tam giác', () => {
+  for (const canh of [16, 24]) {
+    const k = taoKhoi(T, taoDoNghe(T), {}, canh);
+    k.datThan({ gDau: 0, gDuoi: 0 }, { mat: 0 });
+    const vong1 = k.hangThan.length;
+    let cu = null;
+    for (let i = 0; i <= 20; i++) {
+      const d = dang2({ mo: i / 20, g: 1 });
+      k.datThan2(d, { mat: 1 - Math.PI / 2, vo: i / 20, nac: 2 });
+      assert.equal(d.hang.length, vong1);
+      assert.ok(d.hang.flat().concat(d.len.flat(), Object.values(d.cang).flat(2)).every(Number.isFinite));
+      if (cu) d.hang.forEach((q, j) => { assert.ok(Math.hypot(q[0] - cu.hang[j][0], q[1] - cu.hang[j][1], q[2] - cu.hang[j][2]) < 0.3); assert.ok(d.len[j].reduce((t, v, c) => t + v * cu.len[j][c], 0) > 0.95, `vỏ lật ở vòng ${j}`); });
+      cu = d;
+      k.goc.traverse((m) => { const a = m.geometry?.attributes.position; if (a) assert.ok(a.array.every(Number.isFinite), m.name); });
+      const n = k.tamGiac();
+      if (i === 20) console.log(`            pha 2, ${canh} cạnh: ${n} tam giác`);
+      assert.ok(n <= 24000, `${n}`);
+    }
+    assert.ok(Math.abs(dang2().dai - 7.4) < 0.2, `${dang2().dai}`);
+    k.datThan({ gDau: 0, gDuoi: 0 }, { mat: 0 }); // quay về pha 1 thì đồ pha 2 phải ẩn
+    k.goc.traverseVisible((m) => assert.ok(!m.material?.uniforms?.soRan, 'còn lõi pha 2'));
   }
 });
 

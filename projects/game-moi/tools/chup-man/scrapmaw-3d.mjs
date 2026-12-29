@@ -1,5 +1,5 @@
 // GD-163: chụp mẫu Scrapmaw 3D trong Khoang máy thật, cạnh Việt và cạnh bản 2D, ở 962 x 325 và 1920 x 1080, rồi đo thời gian vẽ.
-//   node projects/game-moi/tools/chup-man/scrapmaw-3d.mjs <thư mục ra> [pc|dt] [do|tam|clip:<đòn>:<2d|3d>]     tam: đầu quay tám hướng. clip: quay một đòn từng khung 30 hình mỗi giây. do: không chụp, đo thời gian khung khi không có trùm, bản 2D, bản 3D, máy thường và giả chậm 4 lần. Mỗi lượt mở một Edge, tự tắt sau 90 giây. Máy đang nặng thì chạy từng cỡ màn
+//   node projects/game-moi/tools/chup-man/scrapmaw-3d.mjs <thư mục ra> [pc|dt] [do|do2|tam|p2|clip:<đòn>:<2d|3d>]     tam: đầu quay tám hướng. p2: pha 2, dáng rình tám hướng và dáng mở ngực. do2: như do, ở pha 2. clip: quay một đòn từng khung 30 hình mỗi giây. do: không chụp, đo thời gian khung khi không có trùm, bản 2D, bản 3D, máy thường và giả chậm 4 lần. Mỗi lượt mở một Edge, tự tắt sau 90 giây. Máy đang nặng thì chạy từng cỡ màn
 // Mở trang với ?trum3d=1, bật tắt mẫu bằng ctx.render.trum3D để chụp bản 2D và 3D cùng một chỗ.
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -31,6 +31,8 @@ const DAT = `(()=>{
   // Đặt đòn ở giây T kể từ lúc báo, đúng dạng mô phỏng đưa ra.
   V.datDon = (ten, goc, T, [bao, danh, thu]) => { than.attack = T < 0 || T >= bao + danh + thu ? null : { name: ten, shape: 'line', telegraph: bao, x: 48, z: 6, dirDeg: goc, range: 12, radius: 0.8, ...(T < bao ? { phase: 'telegraph', t: T } : T < bao + danh ? { phase: 'active', t: T - bao } : { phase: 'recover', t: T - bao - danh }) }; };
   V.doNeo = (id) => { const o = c.creatures.find((q) => q.id === 'BS-1:' + id); c.boss.anchors.find((a) => a.id === id).broken = true; const ds = c.creatures.filter((q) => q !== o); Object.defineProperty(c, 'creatures', { get: () => ds, set() {}, configurable: true }); };
+  V.pha2 = () => { c.boss.state = 'p2'; for (const a of c.boss.anchors) a.broken = true; Object.assign(than, { x: 44.8, z: 6, radius: 2 }); Object.assign(c.boss, { x: 44.8, z: 6, radius: 2, exposed: false, cracks: 0 }); const ds = c.creatures.filter((q) => q.part !== 'anchor'); Object.defineProperty(c, 'creatures', { get: () => ds, set() {}, configurable: true }); };
+  V.quay = (a) => { than.faceDeg = a; const g = a * Math.PI / 180; V.dat(-3.2 + 4.2 * Math.cos(g), 4.2 * Math.sin(g)); };
   V.bat = () => { c.render.trum3D = V.t3; };
   return 1;
 })()`;
@@ -44,7 +46,17 @@ try {
     await h.js(`T.bay(${JSON.stringify(GIUA)})`); await h.cho(0.6);
     await h.js("(()=>{const c=greybox.ctx;c.events.emit('scene:request',{to:'cinder'});c.events.emit('door:open',{id:'D2'});T.toi(44.4,4.6);return 1})()"); await h.cho(1.2);
     await h.js(DAT); await h.js(`V.size=${dt ? 3.6 : 5.7};V.dat(${CANH['nhin-truoc']})`); await h.cho(dt ? 7 : 3); // cỡ khung thật trong trận, cầm Plasma Tether
-    if (process.argv[4] === 'do') {
+    if (process.argv[4] === 'p2') {
+      await h.js('V.tam=[-3,0.2];V.pha2();V.quay(225);1'); await h.cho(1);
+      const anh = async (f) => writeFileSync(join(RA, `${ten}-p2-${f}.png`), await e.chup());
+      await anh('2d'); await h.js('V.bat();1');
+      for (let i = 0; i < 8; i++) { await h.js(`V.quay(${(225 + i * 45) % 360});1`); await h.cho(1.1); await anh(`rinh-${i}`); }
+      for (const [i, a, nac] of [[0, 225, 0], [1, 190, 1], [2, 260, 2], [3, 225, 3]]) { await h.js(`Object.assign(greybox.ctx.boss,{exposed:true,exposedTime:3,cracks:${nac}});V.quay(${a});1`); await h.cho(1.1); await anh(`mo-${i}`); }
+      console.log(ten, 'pha 2', await h.js('JSON.stringify(__loi.slice(0,3))'));
+      continue;
+    }
+    if (process.argv[4]?.startsWith('do')) {
+      if (process.argv[4] === 'do2') await h.js('V.tam=[-3,0.2];V.pha2();1');
       await h.js("V.phia=(()=>{let i=0;const ds=[[-2.6,-2.4],[-3.4,1],[2,-3.2]];return setInterval(()=>{i+=.02;const c=greybox.ctx.player;c.x=48+3.4*Math.cos(i*.6+3.9);c.z=6+3.4*Math.sin(i*.6+3.9)},16)})();1"); // người đi vòng, đầu trùm quay theo
       for (const cham of [1, 4]) {
         await e.lenh('Emulation.setCPUThrottlingRate', { rate: cham });

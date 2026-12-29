@@ -1,7 +1,7 @@
 // Động tác Scrapmaw 3D pha 1 (GD-163), theo briefs/dot66-dong-tac-3d.md. Chỉ là hình: đọc đòn của mô phỏng, không ghi gì ngược lại.
 // T là giây từ lúc bắt đầu báo, quy về bảng của brief: hết báo ở 1,00 với Đâm càng, 1,10 với Quật xúc tu, 1,30 với Quét càng.
 // Báo dài hơn (luật 72a) thì chỉ đoạn nhận đích và lấy đà giãn ra. Hết đòn trong mô phỏng thì phần rút tay chạy tiếp bằng đồng hồ riêng.
-import { RAD, SO, CHO_TU, dayTu, gocXucTu, hangThan, hangTuCang, nhipTho, kep, mem, goc, tron, cong } from './so.mjs';
+import { RAD, SO, dang2, CHO_TU, dayTu, gocXucTu, hangThan, hangTuCang, nhipTho, kep, mem, goc, tron, cong } from './so.mjs';
 import { BANG, THAN, DAM, QUET, QUAT, DUT, NGHI, TRUNG, VACH } from './bang-dong-tac.mjs';
 
 export { BANG, THAN };
@@ -294,4 +294,19 @@ export function createDongTac() {
     return { dang, mat, cui, ham, xoe, hang, xucTu, cang, trang, cham, rungTam: giam || tuCham > 0.25 ? 0 : 0.05 * (1 - tuCham / 0.25) * Math.sin(time * 70), tay };
   }
   return { capNhat };
+}
+
+/** Pha 2, mới có dáng đứng (chặng 2 của GD-169): mặt theo hướng mô phỏng, lõi lộ thì ngồi dựng mở ngực về phía camera. Bảng động tác của mục 13 tới 24 làm ở chặng 3. */
+export function createDongTac2() {
+  let [mo, huong] = [0, null];
+  return {
+    capNhat({ boss, faceDeg, time, dt, giam }) {
+      mo += ((boss.exposed ? 1 : 0) - mo) * (1 - Math.exp(-dt / 0.09));
+      const mat = faceDeg * RAD;
+      const dich = boss.exposed ? HUONG_CAM + Math.max(-35 * RAD, Math.min(35 * RAD, goc(mat - HUONG_CAM))) : mat; // ngực lệch camera không quá 35 độ thì lõi mới thấy trọn
+      huong = huong === null ? dich : huong + goc(dich - huong) * (1 - Math.exp(-dt / 0.09));
+      const tho = giam ? null : time;
+      return { dang: dang2({ mo, g: huong + Math.PI / 2, tho }), mat: huong, tho, vo: mo, nac: Math.min(4, boss.cracks ?? 0), cham: [], rungTam: 0 };
+    },
+  };
 }

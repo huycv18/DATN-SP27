@@ -1,4 +1,4 @@
-// Nối Scrapmaw 3D vào cảnh, chỉ nạp khi địa chỉ trang có ?trum3d=1 (main.mjs). Thiếu WebGL, thiếu hình hay qua pha 2 thì cảnh vẽ bản 2D như cũ.
+// Nối Scrapmaw 3D vào cảnh, chỉ nạp khi địa chỉ trang có ?trum3d=1 (main.mjs). Thiếu WebGL, thiếu hình, lúc rời tổ và lúc chết thì cảnh vẽ bản 2D như cũ.
 import { giamChuyenDong } from '../data/cai-dat.mjs';
 import { daiTrongPhong } from '../render/tay.mjs';
 import { NO } from './so.mjs';
@@ -12,7 +12,7 @@ export async function noiTrum3D({ ctx, makeCanvas }) {
   const ten = ['N', 'E', 'S'];
   const [tru, hv, tam, vo, nut] = await Promise.all([
     tai('tam-concept/D/CORE_phong_p1.webp'),
-    Promise.all(['da', 'vo', 'loi', 'rang'].map(async (t) => [t, await tai(`trum-3d/hv-${t}.webp`)])).then(Object.fromEntries),
+    Promise.all(['da', 'vo', 'loi', 'rang', 'khoang', 'voTrong', 'gan', 'ran'].map(async (t) => [t, await tai(`trum-3d/hv-${t}.webp`)])).then(Object.fromEntries),
     ...['_tam', '_broken', '_tam_cracked'].map((duoi) => Promise.all(ten.map(async (t) => [`NEO-${t}`, await tai(`tam-concept/D/BS-1_NEO-${t}${duoi}.webp`)])).then(Object.fromEntries)),
   ]);
   const dat = (k, cam, im, x, z, px, len) => { const p = cam.toScreen(x, z, 0); const t = (108 * cam.scale()) / px; k.drawImage(im, p.x - (im.width * t) / 2, p.y + (len - im.height) * t, im.width * t, im.height * t); };
@@ -26,7 +26,7 @@ export async function noiTrum3D({ ctx, makeCanvas }) {
     get trum() { return trum; },
     hoatDong() {
       const nv = ctx.render.nhanVat;
-      if (!nv || nv.mat || !['idle', 'p1'].includes(ctx.boss?.state)) { cu = null; return false; }
+      if (!nv || nv.mat || !['idle', 'p1', 'p2'].includes(ctx.boss?.state)) { cu = null; return false; }
       if (cua !== nv) { cua = nv; trum = taoScrapmaw(nv.doNghe, makeCanvas, hv); } // WebGL vừa dựng lại thì dựng lại con vật
       return true;
     },
@@ -35,7 +35,8 @@ export async function noiTrum3D({ ctx, makeCanvas }) {
     ve(g, cam, pl, time) {
       const b = ctx.boss;
       const con = ctx.creatures.filter((c) => c.groupId === b.id);
-      const don = con.find((c) => c.part === 'body')?.attack ?? null;
+      const than = con.find((c) => c.part === 'body');
+      const don = than?.attack ?? null;
       if (don && (!donCu || donCu.name !== don.name || (don.phase === 'telegraph' && (donCu.phase !== 'telegraph' || don.t < donCu.t)))) serial += 1;
       donCu = don && { name: don.name, phase: don.phase, t: don.t };
       const phong = ctx.map.zones?.find((v) => b.x >= v.minX && b.x <= v.maxX && b.z >= v.minZ && b.z <= v.maxZ);
@@ -44,10 +45,10 @@ export async function noiTrum3D({ ctx, makeCanvas }) {
       cu = time;
       const hinh = cua.hinh;
       trum.ve(g, cam, b, {
-        don, serial, mau: Object.fromEntries(Object.entries(neo).map(([id, c]) => [id, c.hp])), player: pl, time, dt, giam: giamChuyenDong(),
+        don, serial, faceDeg: than?.faceDeg ?? 0, mau: Object.fromEntries(Object.entries(neo).map(([id, c]) => [id, c.hp])), player: pl, time, dt, giam: giamChuyenDong(),
         D: (goc) => daiTrongPhong(12, phong, b.x, b.z, goc),
         nguoi: hinh && { x: pl.x, z: pl.z, hinh },
-        tru: (k) => dat(k, cam, tru, b.x, b.z, TRU.px / NO, TRU.len),
+        tru: (k) => b.state !== 'p2' && dat(k, cam, tru, b.x, b.z, TRU.px / NO, TRU.len),
         tam: (k, n) => { if (!truoc(n.z) && !n.broken) { const c = neo[n.id]; tamNeo(k, cam, n.id.slice(4), n.x, n.z, c ? c.hp / c.maxHp : 1); } }, // tấm vỡ thì cảnh đã vẽ
       });
     },

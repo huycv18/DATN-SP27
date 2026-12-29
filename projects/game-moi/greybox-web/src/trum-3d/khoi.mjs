@@ -1,5 +1,6 @@
 // Khối của Scrapmaw 3D pha 1 (GD-163). Màu và hoa văn của Art: art/C/33-scrapmaw-3d/.
 // Ống mềm (thân, xúc tu, càng) uốn trong shader: máy chỉ tính vài chục vòng mỗi khung, da, vỏ vá, đốm và viền đều bám theo vòng.
+import { themPha2 } from './khoi-2.mjs';
 import { RAD, NO, NHOM, SO, NGAN_SAU, DAI_THAN, CHO_THAN, CHO_TU, NGHI as NGHI_THAN, hangThan, bienThan, nhipTho, mem, goc as gocKep } from './so.mjs';
 
 const MAU = {
@@ -16,16 +17,28 @@ const MAU = {
   dinh: '#C9AC98', // vật cảnh
   cap: '#A47A6A', // vật cảnh
   thit: '#B0606A', // vật cảnh
+  khoang: '#3A2F45', // vật cảnh
+  voTrong: '#6E5E60', // vật cảnh
+  gan: '#B9706C', // vật cảnh
 };
 const LOI = [0, 1.55 * NO, 0]; // tâm sáng của trụ lõi
 const SO_QUANH = 20; // số quả cầu dọc thân dùng để tính khe tối
 
 // ---- Shader ----
 // Tô hai nấc ranh cứng như tranh. vT khe áp nhau, vA ánh lõi, vI mặt trong khúc uốn, vS chỗ dọc ống tính bằng số nếp, vG nhóm để chớp trắng.
+// Chỗ da thân không vẽ: lỗ khoang ngực pha 2, và phần cổ lọt vào phễu họng khi miệng ngoảnh lệch so với cổ. Khối cứng có vP ở rất xa nên không dính.
+const KHOET = `uniform vec4 hong; uniform vec3 hongH;
+bool khoet(vec3 p) {
+  if (distance(p, thung.xyz) < thung.w) return true;
+  vec3 v = p - hong.xyz; float d = -dot(v, hongH);
+  return d > -1.5 * hong.w && d < 1.25 * hong.w && length(v + hongH * d) < 0.86 * hong.w * (1.0 - max(d, 0.0) / (1.3 * hong.w));
+}`;
 const MANH = `
-uniform sampler2D hinh; uniform float coHinh; uniform vec3 nenHinh; uniform float damHinh; uniform float trang[8];
-varying vec2 vU; varying vec3 vM; varying vec3 vN; varying float vT; varying float vA; varying float vI; varying float vS; varying float vG;
+uniform sampler2D hinh; uniform float coHinh; uniform vec3 nenHinh; uniform float damHinh; uniform float trang[${NHOM.length}]; uniform vec4 thung;
+${KHOET}
+varying vec3 vP; varying vec2 vU; varying vec3 vM; varying vec3 vN; varying float vT; varying float vA; varying float vI; varying float vS; varying float vG;
 void main() {
+  if (khoet(vP)) discard;
   vec3 v = texture2D(hinh, vU).rgb;
   v = clamp(nenHinh * pow(v / nenHinh, vec3(damHinh)), 0.0, 1.0); // nét trong hoa văn đậm thêm, màu nền giữ nguyên
   vec3 c = mix(vec3(1.0), v, coHinh) * vM;
@@ -44,23 +57,36 @@ void main() {
   c = mix(c, vec3(0.114, 0.098, 0.188), smoothstep(0.88, 0.93, vT)); // nét mực ở chỗ khúc này đè khúc kia
   gl_FragColor = vec4(mix(min(c, 1.0), vec3(1.0), trang[int(vG + 0.5)]), 1.0);
 }`;
-const RA = 'varying vec2 vU; varying vec3 vM; varying vec3 vN; varying float vT; varying float vA; varying float vI; varying float vS; varying float vG;';
+const RA = 'varying vec3 vP; varying vec2 vU; varying vec3 vM; varying vec3 vN; varying float vT; varying float vA; varying float vI; varying float vS; varying float vG;';
 const CHUNG = `
+uniform float pha; // 0 là pha 1 quấn trụ, 1 là pha 2 rời trụ
 const vec3 LOI = vec3(${LOI.map((v) => v.toFixed(3)).join(', ')});
 float anhLoi(vec3 p, vec3 n, float vong) { vec3 l = LOI - p; float xa = length(l); return max(0.0, dot(n, l / xa) + vong) * clamp(1.75 - xa / ${(1.7 * NO).toFixed(3)}, 0.0, 1.0); }
 float bongDo(vec3 p) { return 0.12 * p.y; }`;
-// Đỉnh của khối cứng. BONG: đổ xuống sàn.
+export const SO_MON = 18; // số món cứng của pha 2 dời theo ma trận
+// Đỉnh của khối cứng. BONG: đổ xuống sàn. VIEN: vỏ viền. MON: từng món dời theo ma trận riêng trong shader, CPU không đụng tới đỉnh.
 const DINH_CUNG = `${CHUNG}
 attribute vec2 uvH; attribute vec3 mau; attribute float toi; attribute float am; attribute float trong; attribute float nep; attribute float nhom;
 uniform float net;
+#ifdef MON
+attribute float mon; uniform mat4 M[${SO_MON}];
+#endif
 ${RA}
 void main() {
+  vec3 p = position; vec3 n = normal;
+#ifdef MON
+  mat4 m = M[int(mon + 0.5)]; p = (m * vec4(p, 1.0)).xyz; n = mat3(m) * n;
+#endif
 #ifdef BONG
-  vec4 w = modelMatrix * vec4(position, 1.0);
+  vec4 w = modelMatrix * vec4(p, 1.0);
   gl_Position = projectionMatrix * viewMatrix * vec4(w.x + bongDo(w.xyz), 0.01, w.z - bongDo(w.xyz), 1.0);
 #else
-  vU = uvH; vM = mau; vT = toi; vA = am; vI = trong; vS = nep; vG = nhom; vN = normalize(normalMatrix * normal);
-  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+#ifdef VIEN
+  vP = vec3(999.0); gl_Position = projectionMatrix * modelViewMatrix * vec4(p + n * net, 1.0);
+#else
+  vP = vec3(999.0); vU = uvH; vM = mau; vT = toi; vA = am * (1.0 - pha); vI = trong; vS = nep; vG = nhom; vN = normalize(normalMatrix * n);
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+#endif
 #endif
 }`;
 // Đỉnh bám ống. H: tâm và bán kính từng vòng, D: hướng dọc và độ loe, U: véc tơ uốn và chỗ dọc ống (u), L: hướng lên của vòng khi ống dựng đứng được.
@@ -77,7 +103,7 @@ attribute vec2 uvH; attribute vec3 mau; attribute float vien; attribute float nh
 uniform float net;
 ${RA}
 float khe(vec3 p, float s) {
-  float xa = length(p.xz) - ${(0.8 * NO).toFixed(3)};
+  float xa = length(p.xz) - ${(0.8 * NO).toFixed(3)} + 99.0 * pha;
   float ho = p.y > ${(2.45 * NO).toFixed(3)} ? length(vec2(max(0.0, xa), p.y - ${(2.45 * NO).toFixed(3)})) : xa;
 #ifdef THAN
   for (int i = 3; i < SO_VONG; i += 2) if (abs(U[i].w - s) > ${(2.4 * NO).toFixed(3)}) ho = min(ho, length(p - H[i].xyz) - H[i].w);
@@ -98,7 +124,7 @@ void main() {
 #endif
   vec3 e = len * cos(cho.y) + cross(len, t) * sin(cho.y);
 #ifdef THAN
-  float ban = h.w - cho.w * mix(0.5, 1.0, smoothstep(-0.2, 0.5, -dot(e.xz, normalize(h.xz)))); // ngấn sâu ở phía sát trụ, mặt ngoài còn một nửa cho viền khỏi lồi như quả bí
+  float ban = h.w - cho.w * mix(0.5, 1.0, mix(smoothstep(-0.2, 0.5, -dot(e.xz, normalize(h.xz))), -0.4, pha)); // pha 2 ngấn nhạt đi kẻo thành ruột gà // ngấn sâu ở phía sát trụ, mặt ngoài còn một nửa cho viền khỏi lồi như quả bí
 #else
   float ban = h.w - cho.w;
 #endif
@@ -115,8 +141,11 @@ void main() {
 #else
   gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
 #endif
+#ifdef VIEN
+  vP = p;
+#endif
 #if !defined(VIEN) && !defined(BONG)
-  vN = normalize(normalMatrix * n); vM = mau; vG = nhom; vS = u.w / 0.3;
+  vP = p; vN = normalize(normalMatrix * n); vM = mix(mau, vec3(1.0), 0.6 * pha * step(0.001, cho.w)); vG = nhom; vS = u.w / 0.3;
 #ifdef UV_THEO_ONG
   vU = vec2(uvH.x, u.w * 0.5);
 #else
@@ -124,21 +153,25 @@ void main() {
 #endif
   float xa = length(p.xz);
   vT = xa > 3.2 ? 0.0 : max(khe(p, u.w) * vien, 0.15 * (1.0 - vien));
-  vI = xa > 2.9 ? 0.0 : max(0.0, -dot(n.xz, p.xz) / max(xa, 0.01)) * vien;
-  vA = anhLoi(p, n, 0.1) * vien;
+  vI = xa > 2.9 ? 0.0 : max(0.0, -dot(n.xz, p.xz) / max(xa, 0.01)) * vien * (1.0 - pha);
+  vA = anhLoi(p, n, 0.1) * vien * (1.0 - pha);
 #endif
 }`;
 const DINH_BONG_TRU = `
 uniform vec4 Q[${SO_QUANH}]; varying float vT;
 void main() { float ho = 9.0; for (int i = 0; i < ${SO_QUANH}; i++) ho = min(ho, length(position - Q[i].xyz) - Q[i].w); vT = clamp(1.0 - ho / 0.55, 0.0, 1.0); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
-const MANH_VIEN = 'uniform vec3 mucVien; void main() { gl_FragColor = vec4(mucVien, 1.0); }';
+const MANH_VIEN = `uniform vec3 mucVien; uniform vec4 thung; varying vec3 vP; ${KHOET} void main() { if (khoet(vP)) discard; gl_FragColor = vec4(mucVien, 1.0); }`;
 const MANH_BONG = 'void main() { gl_FragColor = vec4(0.02, 0.02, 0.06, 0.38); }';
 
 /** hv: { da, vo, loi, rang } hoa văn của Art, thiếu thì tô màu trơn. canh: số cạnh quanh thân. */
 export function taoKhoi(T, k, hv = {}, canh = 24) {
   const rgb = Object.fromEntries(Object.entries(MAU).map(([ten, h]) => [ten, [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255)]));
-  const trang = { value: new Float32Array(8) }; // độ trắng của từng nhóm
+  const trang = { value: new Float32Array(NHOM.length) }; // độ trắng của từng nhóm
   const quanh = { value: new Float32Array(SO_QUANH * 4) };
+  const pha = { value: 0 };
+  const thung = { value: new T.Vector4(0, 0, 0, -1) }; // chỗ da bị khoét cho khoang ngực: tâm, bán kính
+  const hong = { value: new T.Vector4(0, 0, 0, 0.001) }; // tâm và bán kính miệng
+  const hongH = { value: new T.Vector3(0, 0, 1) }; // hướng miệng nhìn
   const net = k.vien.uniforms.net;
   const mucVien = { value: k.vien.uniforms.mau.value };
   const hinhCua = {};
@@ -146,50 +179,56 @@ export function taoKhoi(T, k, hv = {}, canh = 24) {
     const anh = hv[ten] ?? null;
     const hinh = new T.Texture(anh);
     Object.assign(hinh, { flipY: false, wrapS: T.RepeatWrapping, wrapT: T.RepeatWrapping, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter, anisotropy: 4, needsUpdate: !!anh });
-    return { hinh: { value: hinh }, coHinh: { value: anh ? 1 : 0 }, nenHinh: { value: new T.Vector3(...(rgb[ten] ?? [1, 1, 1])) }, damHinh: { value: { da: 1, loi: 1.7 }[ten] ?? 1.3 }, trang };
+    return { hinh: { value: hinh }, coHinh: { value: anh ? 1 : 0 }, nenHinh: { value: new T.Vector3(...(rgb[ten] ?? [1, 1, 1])) }, damHinh: { value: { da: 1, loi: 1.7, vo: 1.3, rang: 1.3 }[ten] ?? 1 }, trang, pha, thung, hong, hongH };
   })());
   const lamBong = { transparent: true, depthFunc: T.LessDepth };
   const cung = {}; // chất của khối cứng theo hoa văn
-  const chatCung = (ten) => (cung[ten] ??= new T.ShaderMaterial({ vertexShader: DINH_CUNG, fragmentShader: MANH, side: T.DoubleSide, uniforms: matHinh(ten) }));
-  const bongCung = new T.ShaderMaterial({ vertexShader: DINH_CUNG, fragmentShader: MANH_BONG, defines: { BONG: 1 }, uniforms: {}, ...lamBong });
+  const maTran = { value: Array.from({ length: SO_MON }, () => new T.Matrix4()) };
+  const chatCung = (ten, mon) => (cung[`${ten}${mon}`] ??= new T.ShaderMaterial({ vertexShader: DINH_CUNG, fragmentShader: MANH, side: T.DoubleSide, defines: mon ? { MON: 1 } : {}, uniforms: { ...matHinh(ten), M: maTran } }));
+  const chatBongCung = (mon) => (cung[`bong${mon}`] ??= new T.ShaderMaterial({ vertexShader: DINH_CUNG, fragmentShader: MANH_BONG, defines: { BONG: 1, ...(mon && { MON: 1 }) }, uniforms: { M: maTran }, ...lamBong }));
+  const chatVienMon = () => (cung.vien ??= new T.ShaderMaterial({ vertexShader: DINH_CUNG, fragmentShader: MANH_VIEN, side: T.BackSide, defines: { VIEN: 1, MON: 1 }, uniforms: { net, mucVien, thung, hong, hongH, M: maTran } }));
   // Hoa văn đã mang màu mặt thường, nên đỉnh chỉ nhân tỉ lệ so với màu đó.
   const mauDinh = (ten, nen) => (nen && hv[nen] ? rgb[ten].map((v, i) => v / rgb[nen][i]) : rgb[ten]);
   const themLuoi = (cha, g, chat, lop = 0) => { const m = new T.Mesh(g, chat); m.frustumCulled = false; m.layers.set(lop); cha.add(m); return m; };
 
   // ---- Khối cứng ----
   // ds: [hình của three.js, màu hoặc hàm màu]. Lớp 0 là hình, lớp 4 là bóng trên sàn.
-  const gop = (cha, ds, nhom, { vien = 1, bong = true, nen = null, uv = null, nep = null, trong = 0, toi = 0 } = {}) => { // vien: độ dày viền so với viền thân, 0 là không
-    const o = { P: [], N: [], mau: [], uv: [], nep: [], vien: [] };
+  const gop = (cha, ds, nhom, { vien = 1, bong = true, nen = null, uv = null, nep = null, trong = 0, toi = 0, mon = null } = {}) => { // mon: số thứ tự ma trận của từng món
+    // vien: độ dày viền so với viền thân, 0 là không
+    const o = { P: [], N: [], mau: [], uv: [], nep: [], vien: [], nhom: [], mon: [] };
     const ix = [];
-    ds.forEach(([g, mau], n) => {
+    ds.forEach(([g, mau, nhomRieng = nhom, danRieng = SO.nanh.dan], n) => {
       const dau = o.P.length / 3;
       const p = g.attributes.position;
       o.P.push(...p.array);
       o.N.push(...g.attributes.normal.array);
       for (let i = 0; i < p.count; i++) {
         const u = g.attributes.u?.getX(i) ?? 0; // răng, móng, gai: chỗ dọc theo từ chân tới mũi
-        const dan = g.attributes.u ? SO.nanh.dan[0] + (SO.nanh.dan[1] - SO.nanh.dan[0]) * u : 1; // mũi sáng nhất
+        const dan = g.attributes.u ? danRieng[0] + (danRieng[1] - danRieng[0]) * u : 1; // mũi sáng nhất
         o.mau.push(...mauDinh(typeof mau === 'function' ? mau(i) : mau, nen).map((v) => v * dan));
         o.vien.push(vien * (1 - u) ** 0.8); // nét viền hết ở mũi nhọn
         o.uv.push(...(uv ? uv(g, i, n) : [p.getX(i) / 2.5 + n * 0.37, (p.getY(i) + p.getZ(i)) / 2.5]));
         o.nep.push(nep ? nep(i) : 0);
+        o.nhom.push(NHOM.indexOf(nhomRieng));
+        if (mon) o.mon.push(mon[n]);
       }
       for (let i = 0; i < g.index.count; i++) ix.push(g.index.getX(i) + dau);
     });
     const g = new T.BufferGeometry();
     const n = o.nep.length;
-    for (const [ten, a, c] of [['position', o.P, 3], ['normal', o.N, 3], ['mau', o.mau, 3], ['uvH', o.uv, 2], ['nep', o.nep, 1]]) g.setAttribute(ten, new T.Float32BufferAttribute(a, c));
-    for (const [ten, v] of [['nhom', NHOM.indexOf(nhom)], ['toi', toi], ['trong', trong], ['am', 0]]) g.setAttribute(ten, new T.BufferAttribute(new Float32Array(n).fill(v), 1));
+    for (const [ten, a, c] of [['position', o.P, 3], ['normal', o.N, 3], ['mau', o.mau, 3], ['uvH', o.uv, 2], ['nep', o.nep, 1], ['nhom', o.nhom, 1], ...(mon ? [['mon', o.mon, 1]] : [])]) g.setAttribute(ten, new T.Float32BufferAttribute(a, c));
+    for (const [ten, v] of [['toi', toi], ['trong', trong], ['am', 0]]) g.setAttribute(ten, new T.BufferAttribute(new Float32Array(n).fill(v), 1));
     g.setIndex(ix);
-    themLuoi(cha, g, chatCung(nen ?? 'tron'));
+    g.userData.luoi = [themLuoi(cha, g, chatCung(nen ?? 'tron', !!mon))];
     if (vien) {
       const v = new T.BufferGeometry();
       v.setAttribute('position', g.attributes.position);
       v.setAttribute('normal', new T.Float32BufferAttribute(o.N.map((q, i) => q * o.vien[Math.floor(i / 3)]), 3));
       v.setIndex(ix);
-      themLuoi(cha, v, k.vien);
+      if (mon) v.setAttribute('mon', g.attributes.mon);
+      g.userData.luoi.push(themLuoi(cha, v, mon ? chatVienMon() : k.vien));
     }
-    if (bong) themLuoi(cha, g, bongCung, 4);
+    if (bong) g.userData.luoi.push(themLuoi(cha, g, chatBongCung(!!mon), 4));
     return g;
   };
 
@@ -200,8 +239,8 @@ export function taoKhoi(T, k, hv = {}, canh = 24) {
     const du = { H: mang(), D: mang(), U: mang(), ...(len && { L: mang() }), ...(!than && { Q: quanh }) };
     const defines = { SO_VONG: so, ...(than && { THAN: 1 }), ...(len && { CO_LEN: 1 }) };
     const chat = (them, uniforms, manh, khac) => new T.ShaderMaterial({ vertexShader: DINH_ONG, fragmentShader: manh, defines: { ...defines, ...them }, uniforms: { ...du, ...uniforms }, ...khac });
-    const chatVien = chat({ VIEN: 1 }, { net, mucVien }, MANH_VIEN, { side: T.BackSide });
-    const chatBong = chat({ BONG: 1 }, {}, MANH_BONG, lamBong);
+    const chatVien = chat({ VIEN: 1 }, { net, mucVien, pha, thung, hong, hongH }, MANH_VIEN, { side: T.BackSide });
+    const chatBong = chat({ BONG: 1 }, { pha }, MANH_BONG, lamBong);
     return {
       /** dinh: [{ cho: [vòng, góc, cao, lõm], uv, mau, vien, nhom }] */
       luoi(dinh, ix, { nen = null, vien = true, bong = true, theoOng = false } = {}) {
@@ -209,13 +248,14 @@ export function taoKhoi(T, k, hv = {}, canh = 24) {
         g.setAttribute('position', new T.Float32BufferAttribute(new Float32Array(dinh.length * 3), 3)); // three.js đòi có, shader không dùng
         for (const [ten, c, lay] of [['cho', 4, (d) => d.cho], ['uvH', 2, (d) => d.uv ?? [0, 0]], ['mau', 3, (d) => mauDinh(d.mau, nen)], ['vien', 1, (d) => [d.vien ?? 1]], ['nhom', 1, (d) => [NHOM.indexOf(d.nhom)]]]) g.setAttribute(ten, new T.Float32BufferAttribute(dinh.flatMap(lay), c));
         g.setIndex(ix);
-        themLuoi(cha, g, chat(theoOng ? { UV_THEO_ONG: 1 } : {}, matHinh(nen ?? 'tron'), MANH, { side: T.DoubleSide }));
-        if (vien) themLuoi(cha, g, chatVien);
-        if (bong) themLuoi(cha, g, chatBong, 4);
-        return g;
+        return [
+          themLuoi(cha, g, chat(theoOng ? { UV_THEO_ONG: 1 } : {}, matHinh(nen ?? 'tron'), MANH, { side: T.DoubleSide })),
+          ...(vien ? [themLuoi(cha, g, chatVien)] : []),
+          ...(bong ? [themLuoi(cha, g, chatBong, 4)] : []),
+        ];
       },
-      /** hang: [[x, cao, z, bán kính], ...] trục game. */
-      dat(hang) {
+      /** hang: [[x, cao, z, bán kính], ...] trục game. huongLen: hướng góc 0 của từng vòng, thiếu thì trượt dọc ống. */
+      dat(hang, huongLen = null) {
         const [H, D, U] = [du.H.value, du.D.value, du.U.value];
         let s = 0;
         for (let i = 0; i < so; i++) {
@@ -246,6 +286,7 @@ export function taoKhoi(T, k, hv = {}, canh = 24) {
         }
         if (!len) return;
         const L = du.L.value;
+        if (huongLen) { huongLen.forEach((v, i) => { L[i * 4] = v[0]; L[i * 4 + 1] = v[1]; L[i * 4 + 2] = -v[2]; }); return; }
         const v = [0, 1, 0]; // trượt hướng lên dọc ống, không xoắn
         for (let i = 0; i < so; i++) {
           const o = i * 4;
@@ -290,19 +331,21 @@ export function taoKhoi(T, k, hv = {}, canh = 24) {
   };
 
   const goc = new T.Group();
+  const rieng1 = []; // lưới chỉ có ở pha 1: vỏ vá, đốm, cáp, trụ
 
   // ---- Thân ----
-  const than = taoOng(goc, CHO_THAN.length, { than: true });
+  const than = taoOng(goc, CHO_THAN.length, { than: true, len: true });
   da(than, CHO_THAN, canh, { lap: 2, nhom: (i) => (CHO_THAN[i][0] < 0.25 ? 'duoi' : CHO_THAN[i][0] > 0.87 ? 'dau' : 'than') });
   // Đồ bám trên da: đổi chỗ dọc thân sang số vòng.
   const vongCua = (v) => { let i = 0; while (i < CHO_THAN.length - 2 && CHO_THAN[i + 1][0] < v) i++; return i + (v - CHO_THAN[i][0]) / (CHO_THAN[i + 1][0] - CHO_THAN[i][0]); };
   const nghi = hangThan({ gDau: 0, gDuoi: 0 });
   const banO = (v) => { const q = vongCua(v); const i = Math.floor(q); return nghi[i][3] + (nghi[i + 1][3] - nghi[i][3]) * (q - i); };
-  const bam = (v, a, cao, dx = 0, dy = 0) => [vongCua(v + dx / DAI_THAN), a * RAD + dy / banO(v), cao, 0]; // dx dọc thân, dy quanh ống, u
-  {
+  let doBam = { dai: DAI_THAN, ban: banO }; // pha 2 thân ngắn và mập hơn
+  const bam = (v, a, cao, dx = 0, dy = 0) => [vongCua(v + dx / doBam.dai), a * RAD + dy / doBam.ban(v), cao, 0]; // dx dọc thân, dy quanh ống, u
+  const veVo = (dsVo) => {
     const LV = 5;
     const [dinh, ix] = [[], []];
-    SO.vo.forEach(([v, a, l, w], n) => {
+    dsVo.forEach(([v, a, l, w], n) => {
       const dau = dinh.length;
       const o = (i, j) => dau + i * LV + j;
       const mep = [];
@@ -321,9 +364,9 @@ export function taoKhoi(T, k, hv = {}, canh = 24) {
       for (let i = 0; i < LV - 1; i++) for (let j = 0; j < LV - 1; j++) ix.push(o(i, j), o(i + 1, j), o(i, j + 1), o(i, j + 1), o(i + 1, j), o(i + 1, j + 1));
       mep.forEach((m, i) => { const [p, q] = [o(...m), o(...mep[(i + 1) % mep.length])]; const [x, y] = [i, (i + 1) % mep.length].map((e) => dau + LV * LV + e); ix.push(p, q, x, q, y, x); });
     });
-    than.luoi(dinh, ix, { nen: 'vo' });
-  }
-  {
+    return than.luoi(dinh, ix, { nen: 'vo' });
+  };
+  const veDom = (dsDom, dsVo) => {
     const [dinh, ix] = [[], []];
     const chom = (v, a, dx, dy, cao, ds, so, nhom) => { // chỏm tròn nhiều vành [bán kính, độ cao, màu]
       const dau = dinh.length;
@@ -335,9 +378,9 @@ export function taoKhoi(T, k, hv = {}, canh = 24) {
         for (let q = 0; q < ds.length - 1; q++) { const [x, y] = [dau + 1 + q * so, dau + 1 + (q + 1) * so]; ix.push(x + i, y + i, x + j, x + j, y + i, y + j); }
       }
     };
-    for (const [v, a] of SO.dom) chom(v, a, 0, 0, 0.08, [[0.135, 0.055, 'dom'], [0.14, 0.05, 'domVien'], [0.185, 0.01, 'domVien']], 12, 'than');
-    for (const [v, a, l, w] of SO.vo) {
-      const rong = w * RAD * banO(v);
+    for (const [v, a] of dsDom) chom(v, a, 0, 0, 0.08, [[0.135, 0.055, 'dom'], [0.14, 0.05, 'domVien'], [0.185, 0.01, 'domVien']], 12, 'than');
+    for (const [v, a, l, w] of dsVo) {
+      const rong = w * RAD * doBam.ban(v);
       for (const [x, y] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) chom(v, a, x * l * NO * 0.7, y * rong * 0.7, 0.21, [[0.06, 0.18, 'dinh'], [0.085, 0.13, 'voKe']], 10, 'vo');
       for (let c = 0; c < 4; c++) for (let i = 0; i < 6; i++) { // đường hàn: vạch đứt chạy quanh, cách mép một đoạn
         const [t0, t1] = [-0.78 + i * 0.27, -0.78 + i * 0.27 + 0.17];
@@ -346,8 +389,9 @@ export function taoKhoi(T, k, hv = {}, canh = 24) {
         ix.push(dau, dau + 1, dau + 2, dau + 2, dau + 1, dau + 3);
       }
     }
-    than.luoi(dinh, ix, { vien: false, bong: false });
-  }
+    return than.luoi(dinh, ix, { vien: false, bong: false });
+  };
+  rieng1.push(...veVo(SO.vo), ...veDom(SO.dom, SO.vo));
 
   // ---- Đầu: miệng, răng, cáp. Khối cứng, đi theo ngọn cổ. ----
   const dau = new T.Group();
@@ -376,12 +420,12 @@ export function taoKhoi(T, k, hv = {}, canh = 24) {
   const nhon = (ds) => {
     const VONG = 8;
     const [P, N, U, ix] = [[], [], [], []];
+    const [q0, q1] = [ds[0], ds[1]];
+    const ngang = Math.abs(q1[2] - q0[2]) > 0.9 * Math.hypot(q1[0] - q0[0], q1[1] - q0[1], q1[2] - q0[2]) ? new T.Vector3(1, 0, 0) : new T.Vector3(0, 0, 1);
     ds.forEach((c, i) => {
       const [a, b] = [ds[Math.max(0, i - 1)], ds[Math.min(ds.length - 1, i + 1)]];
       const d = new T.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]).normalize();
-      const ngang = new T.Vector3(-d.y, d.x, 0); // vuông góc với trục trong mặt phẳng miệng
-      if (ngang.length() < 0.01) ngang.set(1, 0, 0);
-      ngang.normalize();
+      ngang.addScaledVector(d, -ngang.dot(d)).normalize(); // trượt theo đường cong, không vặn
       const sau = new T.Vector3().crossVectors(d, ngang);
       for (let j = 0; j < VONG; j++) {
         const g = (j / VONG) * Math.PI * 2;
@@ -405,8 +449,8 @@ export function taoKhoi(T, k, hv = {}, canh = 24) {
     const g = goc + (moc * u * u) / Math.max(chan - dai * u, 0.2);
     return [R * Math.cos(g), R * Math.sin(g), CHAN_Z + r * (troi * Math.sin((Math.PI / 2) * Math.min(1, u / nh.troi[0])) + nho * Math.sin(Math.PI * u) + cup * u * u - lui), (r * dai * rong * (1 - u)) / 2];
   }));
-  const vanh = (ds, toi) => { // một vành răng, mỗi cái xoay được quanh chân của nó
-    const g = gop(mieng, ds.map(([goc, o]) => [motRang(goc, o), 'rang']), 'dau', { nen: 'rang', bong: false, toi });
+  const vanh = (ds, dan) => { // một vành răng, mỗi cái xoay được quanh chân của nó
+    const g = gop(mieng, ds.map(([goc, o]) => [motRang(goc, o), 'rang', 'dau', dan]), 'dau', { nen: 'rang', bong: false });
     const p = g.attributes.position;
     const goc0 = p.array.slice();
     const moi = p.count / ds.length;
@@ -428,12 +472,12 @@ export function taoKhoi(T, k, hv = {}, canh = 24) {
     };
   };
   const rang = [
-    vanh(nh.to.map(([a, dai]) => [a * RAD, { chan: nh.chan, dai, rong: nh.rong, troi: nh.troi[1], nho: nh.nhoRa, cup: nh.cup, moc: nh.moc }]), 0),
-    vanh(Array.from({ length: nh.nho.so }, (_, i) => [((i + 0.5) / nh.nho.so) * Math.PI * 2, { ...nh.nho, nho: 0.06, cup: 0.02, moc: 0.05 }]), 0.12),
+    vanh(nh.to.map(([a, dai]) => [a * RAD, { chan: nh.chan, dai, rong: nh.rong, troi: nh.troi[1], nho: nh.nhoRa, cup: nh.cup, moc: nh.moc }]), nh.dan),
+    vanh(nh.to.map(([a], i) => [((a + (nh.to[i + 1]?.[0] ?? nh.to[0][0] + 360)) / 2) * RAD, { ...nh.nho, nho: 0.06, cup: 0.02, moc: 0.05 }]), nh.nho.dan),
   ];
-  gop(dau, SO.cap.map((ds) => [new T.TubeGeometry(new T.CatmullRomCurve3(ds.map(([x, y, z]) => new T.Vector3(x, y, -z))), 10, 0.075, 7), 'cap']), 'vo', { trong: 0.45, nep: (i) => Math.floor(i / 8) * 1.2 }); // ống dẫn có gân: mượn nếp của shader
-  gop(dau, [[hop([0.3, 0.2, 0.22]).translate(0.02, 4.13, -0.35), 'vo']], 'vo', { nen: 'vo', bong: false, vien: 0.5 });
-  gop(dau, [0, 1, 2].map((i) => [new T.BoxGeometry(0.26, 0.03, 0.03).translate(0.02, 4.2 - i * 0.075, -0.13), 'domVien']), 'vo', { vien: 0, bong: false }); // khe thoáng của hộp
+  rieng1.push(...gop(dau, SO.cap.map((ds) => [new T.TubeGeometry(new T.CatmullRomCurve3(ds.map(([x, y, z]) => new T.Vector3(x, y, -z))), 10, 0.075, 7), 'cap']), 'vo', { trong: 0.45, nep: (i) => Math.floor(i / 8) * 1.2 }).userData.luoi); // ống dẫn có gân: mượn nếp của shader
+  rieng1.push(...gop(dau, [[hop([0.3, 0.2, 0.22]).translate(0.02, 4.13, -0.35), 'vo']], 'vo', { nen: 'vo', bong: false, vien: 0.5 }).userData.luoi);
+  rieng1.push(...gop(dau, [0, 1, 2].map((i) => [new T.BoxGeometry(0.26, 0.03, 0.03).translate(0.02, 4.2 - i * 0.075, -0.13), 'domVien']), 'vo', { vien: 0, bong: false }).userData.luoi); // khe thoáng của hộp
   { // Ánh lõi hắt lên cằm, tính một lần. Chỉ mặt ngoài của lợi: chiếu vào họng thì họng thành nâu sáng, mất chiều sâu (Art).
     mieng.rotation.set(-SO.dau.ngua, -SO.dau.lech, 0, 'YXZ');
     dau.updateMatrixWorld(true);
@@ -474,9 +518,43 @@ export function taoKhoi(T, k, hv = {}, canh = 24) {
   // Trụ lõi vẽ bằng tranh 2D. Khối ở đây ghi chiều sâu để thân khuất sau trụ cho đúng, và tô bóng của vòng quấn lên tranh.
   const sau = new T.MeshBasicMaterial({ colorWrite: false, side: T.DoubleSide });
   const gTru = new T.LatheGeometry([...SO.tru.slice(0, 5), [0.74, 0.86], [0.74, 1.07], [0.74, 1.28], ...SO.tru.slice(5, 10), [0.74, 1.85], [0.74, 2.08], ...SO.tru.slice(10)].sort((a, b) => a[1] - b[1] || b[0] - a[0]).map(([x, y]) => new T.Vector2(x * NO, y * NO)), 16);
-  themLuoi(goc, gTru, sau, 1).renderOrder = -1;
-  themLuoi(goc, gTru, new T.ShaderMaterial({ vertexShader: DINH_BONG_TRU, fragmentShader: 'varying float vT; void main() { float a = 0.72 * smoothstep(0.35, 0.85, vT); gl_FragColor = vec4(vec3(0.09, 0.04, 0.09) * a, a); }', uniforms: { Q: quanh }, transparent: true, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor, depthFunc: T.LessEqualDepth, depthWrite: false }), 3);
+  rieng1.push(themLuoi(goc, gTru, sau, 1));
+  rieng1.at(-1).renderOrder = -1;
+  rieng1.push(themLuoi(goc, gTru, new T.ShaderMaterial({ vertexShader: DINH_BONG_TRU, fragmentShader: 'varying float vT; void main() { float a = 0.72 * smoothstep(0.35, 0.85, vT); gl_FragColor = vec4(vec3(0.09, 0.04, 0.09) * a, a); }', uniforms: { Q: quanh }, transparent: true, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor, depthFunc: T.LessEqualDepth, depthWrite: false }), 3));
 
+  const LEN_TROI = CHO_THAN.map(() => [0, 1, 0]);
+  // Ngọn cổ chụm về lưng miệng theo đúng hướng miệng, dừng sau vành lợi lui0 u. tu: chụm từ chỗ nào trên thân.
+  const chumCo = (hang, [mx, my, mz], [hx, hy, hz], dai, tu, lui0) => {
+    const doan = pha.value ? 1 - lui0 / ((1 - tu) * dai) : 1; // thân ngắn thì dồn đều đoạn cổ, không gấp nếp
+    hang.forEach((q, i) => {
+      const { v } = NGHI_THAN[i];
+      if (v <= tu) return;
+      const w = mem((v - tu) / (1 - tu));
+      const lui = lui0 + (1 - v) * dai * doan;
+      for (const [c, dich] of [[0, mx - hx * lui], [1, my - hy * lui], [2, mz - hz * lui]]) q[c] += (dich - q[c]) * w;
+    });
+    hong.value.set(mx, my, -mz, SO.dau.r * NO);
+    hongH.value.set(hx, hy, -hz);
+  };
+  const datQuanh = (hang) => {
+    const buoc = (CHO_THAN.length - 4) / (SO_QUANH - 1);
+    for (let i = 0; i < SO_QUANH; i++) { const q = hang[3 + Math.round(i * buoc)]; quanh.value.set([q[0], q[1], -q[2], q[3]], i * 4); }
+  };
+  const datHam = (ham, xoe, tho = null) => {
+    const mo = ham > 1 ? ham : 0.6 + 0.4 * ham; // khép thì vành lợi chỉ bóp nhẹ, không nhỏ hơn cổ
+    mieng.scale.set(mo, mo, 1);
+    const nhip = tho === null ? 0 : 0.05 * nhipTho(tho - 0.35);
+    rang[0](xoe + nhip); rang[1](xoe * 0.6 + nhip);
+  };
+  let pha2 = null; // dựng ở lần đầu cần tới
+  const doiPha = (p) => {
+    if (pha.value === p && (p === 0 || pha2)) return;
+    pha.value = p;
+    if (p) pha2 ??= themPha2({ T, goc, than, taoOng, da, gop, nhon, themLuoi, veVo, veDom, datDoBam: (o) => { doBam = o; }, vongCua, canhTu, hv, trang, thung, maTran: maTran.value });
+    for (const m of rieng1) m.visible = !p;
+    pha2?.hien(!!p);
+    if (p) { for (const x of Object.values(xucTu)) x.nhom.visible = false; cang.nhom.visible = false; } else thung.value.w = -1;
+  };
   const DAU = { x: SO.dau.tam[0] * NO, y: SO.dau.tam[1] * NO, z: SO.dau.tam[2] * NO, r: 1, k: 1, v: 1 };
   return {
     goc, xucTu, cang, sau, trang: trang.value, hangThan: null, dau, mieng,
@@ -486,29 +564,38 @@ export function taoKhoi(T, k, hv = {}, canh = 24) {
       const [mx, my, mz] = bienThan(dang)(DAU);
       const ngua = SO.dau.ngua - cui;
       const [hx, hy, hz] = [Math.cos(huong) * Math.cos(ngua), Math.sin(ngua), Math.sin(huong) * Math.cos(ngua)];
-      for (let i = hang.length - 6; i < hang.length; i++) { // ngọn cổ chụm về lưng miệng theo đúng hướng miệng, dừng sau vành lợi
-        const { v } = NGHI_THAN[i];
-        const w = mem((v - 0.86) / 0.14);
-        const lui = 0.5 * NO + (1 - v) * DAI_THAN;
-        const q = hang[i];
-        for (const [c, dich] of [[0, mx - hx * lui], [1, my - hy * lui], [2, mz - hz * lui]]) q[c] += (dich - q[c]) * w;
-      }
+      chumCo(hang, [mx, my, mz], [hx, hy, hz], DAI_THAN, 0.86, 0.5 * NO);
       this.hangThan = hang;
-      than.dat(hang);
-      const buoc = (CHO_THAN.length - 4) / (SO_QUANH - 1);
-      for (let i = 0; i < SO_QUANH; i++) { const q = hang[3 + Math.round(i * buoc)]; quanh.value.set([q[0], q[1], -q[2], q[3]], i * 4); }
+      than.dat(hang, LEN_TROI);
+      datQuanh(hang);
+      doiPha(0);
       // Nhóm đầu quay quanh trục trụ như cổ, rồi xê theo phần ngả và nhô của thân.
       const [x, y, z] = bienThan(dang)(DAU);
       const [x0, y0, z0] = bienThan({ gDau: dang.gDau, gDuoi: dang.gDau })(DAU);
       dau.rotation.y = dang.gDau + (dang.van ?? 0);
       const [c, s] = [Math.cos(dang.van ?? 0), Math.sin(dang.van ?? 0)];
+      mieng.position.set(SO.dau.tam[0], SO.dau.tam[1], -SO.dau.tam[2]);
       dau.position.set(x - (x0 * c - z0 * s), y - y0, -(z - (x0 * s + z0 * c)));
       mieng.rotation.set(-SO.dau.ngua + cui, gocKep(huong + Math.PI / 2 - dau.rotation.y), 0, 'YXZ');
-      const mo = ham > 1 ? ham : 0.6 + 0.4 * ham; // khép thì vành lợi chỉ bóp nhẹ, không nhỏ hơn cổ
-      mieng.scale.set(mo, mo, 1);
-      const nhip = dang.tho === null || dang.tho === undefined ? 0 : 0.05 * nhipTho(dang.tho - 0.35);
-      rang[0](xoe + nhip); rang[1](xoe * 0.6 + nhip);
+      datHam(ham, xoe, dang.tho);
       return hang;
+    },
+    /** Pha 2. d: dang2(). vo: 0 vỏ ngực khép, 1 bật hết. nac: số nấc lõi đã rạn. */
+    datThan2(d, { mat: huong, cui = 0, ham = 1, xoe = 0, tho = null, vo = 0, nac = 0 }) {
+      doiPha(1);
+      const ngua = d.ngua - cui;
+      const h = [Math.cos(huong) * Math.cos(ngua), Math.sin(ngua), Math.sin(huong) * Math.cos(ngua)];
+      chumCo(d.hang, d.dau, h, d.dai, 0.8, 0.2 * NO);
+      this.hangThan = d.hang;
+      than.dat(d.hang, d.len);
+      datQuanh(d.hang);
+      dau.position.set(0, 0, 0);
+      dau.rotation.y = 0;
+      mieng.position.set(d.dau[0] / NO, d.dau[1] / NO, -d.dau[2] / NO);
+      mieng.rotation.set(-ngua, gocKep(huong + Math.PI / 2), 0, 'YXZ');
+      datHam(ham, xoe, tho);
+      pha2.dat(d, { vo, nac });
+      return d.hang;
     },
     datXucTu(id, hang) { xucTu[id].nhom.visible = !!hang; if (hang) xucTu[id].ong.dat(hang); },
     /** hang: các vòng của tay, null là giấu. huong: [x, cao, z] móng chĩa. chum: 1 là ba ngón chụm, 0 là xòe. */

@@ -3,14 +3,14 @@
 export const RAD = Math.PI / 180;
 export const NO = 1.2; // thân và trụ cùng to hơn số của Art 1,2 lần cho bằng bản 2D, vùng va chạm giữ nguyên (GDM, Art)
 /** Nhóm khối, ghi ở thuộc tính nhom của từng đỉnh, để chớp trắng riêng từng bộ phận (dot67 phần B). */
-export const NHOM = ['than', 'duoi', 'dau', 'vo', 'NEO-N', 'NEO-S', 'NEO-E', 'cang'];
+export const NHOM = ['than', 'duoi', 'dau', 'vo', 'NEO-N', 'NEO-S', 'NEO-E', 'cang', 'loi'];
 
 export const SO = {
   than: [[-1.0, 0.3, -0.5, 0.06], [-1.3, 0.34, 0.3, 0.2], [-0.85, 0.42, 1.1, 0.34], [0.2, 0.52, 1.42, 0.46], [1.2, 0.6, 0.8, 0.54], [1.42, 0.66, -0.2, 0.58], [0.82, 0.7, -1.16, 0.58], [-0.2, 0.82, -1.38, 0.6], [-1.12, 1.1, -0.88, 0.66], [-1.42, 1.56, 0.1, 0.72], [-1.0, 2.12, 1.02, 0.78], [0.05, 2.7, 1.3, 0.83], [0.38, 3.08, 0.62, 0.85], [0.14, 3.18, -0.05, 0.86], [0.05, 3.2, -0.62, 0.8]],
   dau: { tam: [0, 3.24, -0.9], ngua: 0.44, r: 0.9, veCamera: 0.7, lech: 0.72 }, // ngua: radian. veCamera: ngoài đòn mặt lệch về camera nhiều nhất chừng này để còn thấy họng. lech: cổ vươn sang một bên trụ, mặt vẫn nhìn đúng hướng
   hong: { sau: 1.15, dau: 0.78, cuoi: 0.14 },
-  // Răng (Lead: phải sắc). Số của Art, tính theo bán kính miệng: to là [góc quanh miệng, dài] từng nanh, rong bề ngang gốc chia dài, troi [tới phần này của chiều dài thì trồi khỏi lợi, chừng này], nhoRa lưng nhô, cup mũi chìm vào họng, moc mũi ngoặt sang bên, dan màu ở chân và mũi.
-  nanh: { to: [[2, 0.7], [31, 0.54], [60, 0.6], [91, 0.72], [122, 0.52], [150, 0.58], [180, 0.7], [210, 0.55], [238, 0.57], [268, 0.74], [299, 0.54], [330, 0.6]], chan: 0.97, rong: 0.4, troi: [0.16, 0.24], nhoRa: 0.08, cup: -0.34, moc: 0.1, nho: { so: 10, chan: 0.68, dai: 0.4, rong: 0.2, lui: 0.2 }, dan: [0.8, 1.18] },
+  // Răng (Lead: phải sắc). Số của Art, tính theo bán kính miệng: to là [góc quanh miệng, dài] từng nanh, rong bề ngang gốc chia dài, troi [tới phần này của chiều dài thì trồi khỏi lợi, chừng này], nhoRa lưng nhô, cup mũi chìm vào họng, moc mũi ngoặt sang bên, dan màu ở chân và mũi. nho: vòng kim, mỗi cây đứng giữa khe hai nanh.
+  nanh: { to: [[2, 0.7], [31, 0.54], [60, 0.6], [91, 0.72], [122, 0.52], [150, 0.58], [180, 0.7], [210, 0.55], [238, 0.57], [268, 0.74], [299, 0.54], [330, 0.6]], chan: 0.97, rong: 0.4, troi: [0.16, 0.24], nhoRa: 0.08, cup: -0.34, moc: 0.1, nho: { chan: 0.72, dai: 0.52, rong: 0.2, lui: 0.12, dan: [0.62, 1.3] }, dan: [0.8, 1.18] },
   tru: [[1.2, 0], [1.2, 0.35], [0.9, 0.35], [0.9, 0.65], [0.74, 0.65], [0.74, 1.49], [0.87, 1.49], [0.87, 1.62], [0.74, 1.62], [0.74, 2.32], [0.87, 2.32], [0.87, 2.45], [0.01, 2.45]],
   ngan: [0.33, 0.405, 0.48, 0.56, 0.64, 0.715, 0.79, 0.86, 0.925], // chỗ trên thân, 0 là chót đuôi, 1 là miệng
   vo: [[0.53, 35, 0.5, 45], [0.915, -8, 0.48, 58], [0.8, 25, 0.42, 40]], // chỗ trên thân, góc quanh ống (0 là đỉnh, dương ra ngoài trụ), nửa dài u, nửa góc
@@ -119,4 +119,58 @@ export function hangTuCang(g, [nx, nz, nh], vong, lech = null) {
     const d = lech?.(s, L) ?? [0, 0, 0];
     return [g[0] + (v[0] * s) / L + d[0], g[1] + (v[1] * s) / L - vong * 4 * t * (1 - t) + d[1], g[2] + (v[2] * s) / L + d[2], dayTu(s, L, g[3])];
   });
+}
+
+// ---- Pha 2 (GD-169). Số của Art: so-do-pha-2.json, chưa nhân NO. Góc quanh ống ở đây ngược dấu với file của Art vì trục z của three.js lật. ----
+export const SO2 = {
+  than: [[-1.0, 3.7, 1.95, 0.05], [-1.1, 3.15, 2.2, 0.22], [-0.85, 2.45, 2.2, 0.44], [-0.4, 1.88, 1.6, 0.67], [-0.05, 1.62, 0.7, 0.9], [0, 1.7, -0.2, 1.08], [0, 2.2, -0.78, 1.04], [0, 2.8, -1.1, 0.95], [0, 3.1, -1.4, 0.9]],
+  dau: [0, 3.1, -1.4, Math.atan(0.85)], // tâm miệng, ngửa (radian)
+  cang: { // vai, khuỷu, cẳng, cổ có vòng kim loại, đầu móng
+    C1: [[0.55, 1.95, -0.4, 0.34], [1.35, 2.3, -0.5, 0.3], [1.95, 1.95, -0.75, 0.27], [2.12, 1.45, -0.95, 0.25], [2.0, 0.75, -2.05, 0.02]],
+    C2: [[-0.5, 1.6, -0.6, 0.34], [-1.0, 1.65, -1.05, 0.3], [-1.32, 1.25, -1.4, 0.27], [-1.4, 0.85, -1.55, 0.25], [-1.25, 0.1, -2.6, 0.02]],
+    C3: [[-0.55, 1.7, 0.25, 0.34], [-1.4, 1.95, 0.2, 0.3], [-1.98, 1.5, 0.02, 0.27], [-2.12, 1.05, -0.12, 0.25], [-2.3, 0.3, -1.15, 0.02]],
+  },
+  mo: { // dáng mở ngực, cùng số mốc với dáng rình
+    than: [[-1.9, 2.3, 2.2, 0.05], [-1.75, 1.7, 2.45, 0.22], [-1.3, 1.15, 2.4, 0.44], [-0.6, 0.88, 1.75, 0.67], [-0.05, 1.0, 0.85, 0.9], [0, 1.55, 0.15, 1.08], [0, 2.35, 0.28, 1.04], [0, 3.1, 0.55, 0.95], [0, 3.6, 0.45, 0.9]],
+    dau: [0, 3.6, 0.45, Math.atan(1 / 0.62)],
+    cang: {
+      C1: [[0.6, 2.0, 0.1, 0.34], [1.4, 2.5, 0.2, 0.3], [2.05, 2.45, -0.1, 0.27], [2.35, 2.1, -0.35, 0.25], [2.55, 1.3, -1.45, 0.02]],
+      C2: [[-0.55, 1.35, -0.2, 0.34], [-1.15, 1.35, -0.7, 0.3], [-1.55, 0.95, -0.95, 0.27], [-1.62, 0.55, -1.1, 0.25], [-1.5, -0.1, -2.15, 0.02]],
+      C3: [[-0.6, 1.9, 0.3, 0.34], [-1.5, 2.3, 0.35, 0.3], [-2.15, 2.0, 0.2, 0.27], [-2.35, 1.6, 0.05, 0.25], [-2.55, 0.8, -1.0, 0.02]],
+    },
+  },
+  canh: [[0.79, -134, 0.72, 43], [0.79, 134, 0.72, 43]], // hai cánh vỏ ngực: chỗ trên thân, góc, nửa dài, nửa góc
+  vo: [[0.86, -62, 0.3, 24]], // tấm vai
+  dom: [[0.35, -80], [0.35, 80], [0.47, -55], [0.47, 60], [0.58, -90], [0.6, 85], [0.68, -60]],
+  gai: [[0.27, 0.2], [0.34, 0.28], [0.41, 0.36], [0.48, 0.44], [0.55, 0.52], [0.62, 0.58], [0.69, 0.6]], // chỗ trên sống lưng, dài
+  cut: [[0.42, -62], [0.55, 52], [0.63, -40]], // ba gốc xúc tu đứt
+  nguc: { cho: 0.76, r: 0.76, sau: 0.68, vo: 64, loi: [0.33, 0.6], loiLui: 0.1, gan: 6 },
+};
+const MAU_DUONG = 8; // số điểm mỗi đoạn của đường thân
+/** Dáng pha 2. mo: 0 là rình, 1 là mở ngực. g: góc xoay quanh trục đứng (hướng mặt cộng 90 độ). Trả hang như hangThan, len: hướng sống lưng ở từng vòng, dau, cang. */
+export function dang2({ mo = 0, g = 0, tho = null } = {}) {
+  const [c, s] = [Math.cos(g), Math.sin(g)];
+  const xoay = ([x, y, z, ...con]) => [x * c - z * s, y, x * s + z * c, ...con];
+  const pha = (a, b) => a.map((q, i) => tron(q, b[i], mo).map((v) => v * NO));
+  const m = pha(SO2.than, SO2.mo.than);
+  const n = (m.length - 1) * MAU_DUONG;
+  const ds = Array.from({ length: n + 1 }, (_, i) => cong(m, i / n));
+  const dai = [0];
+  for (let i = 1; i <= n; i++) dai.push(dai[i - 1] + Math.hypot(ds[i][0] - ds[i - 1][0], ds[i][1] - ds[i - 1][1], ds[i][2] - ds[i - 1][2]));
+  const phong = tho === null ? 0 : 0.03 * nhipTho(tho);
+  let j = 0;
+  const [hang, len] = [[], []];
+  for (const [v] of CHO_THAN) {
+    const q = v * dai[n];
+    while (j < n - 1 && dai[j + 1] < q) j++;
+    const p = tron(ds[j], ds[j + 1], (q - dai[j]) / (dai[j + 1] - dai[j]));
+    const [a, b] = [ds[Math.max(0, j - 1)], ds[Math.min(n, j + 2)]];
+    const [ty, tz] = [b[1] - a[1], b[2] - a[2]];
+    const l = Math.hypot(ty, tz) || 1;
+    p[3] *= 1 + phong;
+    hang.push(xoay(p));
+    len.push(xoay([0, -tz / l, ty / l])); // vuông góc với thân trong mặt phẳng dọc, không lấy hướng lên trời kẻo lật lúc thân dựng đứng
+  }
+  const [hx, hy, hz, ngua] = tron(SO2.dau, SO2.mo.dau, mo);
+  return { hang, len, dai: dai[n], ngua, dau: xoay([hx * NO, hy * NO, hz * NO]), cang: Object.fromEntries(Object.keys(SO2.cang).map((t) => [t, pha(SO2.cang[t], SO2.mo.cang[t]).map(xoay)])) };
 }
