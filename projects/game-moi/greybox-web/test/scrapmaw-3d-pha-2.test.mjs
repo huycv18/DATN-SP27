@@ -6,7 +6,7 @@ import { createWorld } from '../src/core/world.mjs';
 import { napC1 } from '../src/data/chuong-1.mjs';
 import { createDongTac2 } from '../src/trum-3d/dong-tac-2.mjs';
 import { HUONG_CAM } from '../src/trum-3d/dong-tac.mjs';
-import { RAD, goc } from '../src/trum-3d/so.mjs';
+import { RAD, goc, CHO_THAN } from '../src/trum-3d/so.mjs';
 import { daiTrongPhong } from '../src/render/tay.mjs';
 
 const DT = 0.02;
@@ -147,4 +147,24 @@ test('Cú hãm: đầu cách vách ít nhất 1 u lúc dừng. Đâm càng: tay 
   });
   console.log(`            ${ham} cú hãm, ${dam} khung đâm, ${quet} cú quét`);
   assert.ok(ham >= 3 && dam >= 3 && quet >= 1);
+});
+
+test('Chết: húc hướng nào thì ngực rỗng cũng quay về camera, thân nằm trên sàn, xác đứng yên sau 1,5 giây', () => {
+  const cam = [Math.cos(HUONG_CAM) * Math.SQRT1_2, Math.SQRT1_2, Math.sin(HUONG_CAM) * Math.SQRT1_2];
+  const i = CHO_THAN.findIndex(([v]) => v > 0.76);
+  for (let g = -180; g < 180; g += 30) {
+    const d = createDongTac2();
+    const b = { x: 44, z: 6, cracks: 3, core: { x: 48, z: 6 } };
+    let r; let cu = null;
+    for (let t = 0; t < 5; t += DT) {
+      Object.assign(b, { exposed: t > 0.5 && t < 2.5, exposedTime: 5.5 - t, state: t < 2.5 ? 'p2' : 'dead' });
+      r = d.capNhat({ boss: b, faceDeg: g, mauThan: 10, player: { x: 46, z: 4 }, D: () => 6, time: t, dt: DT });
+      if (t > 4.3 && cu) assert.ok(Math.max(...r.dang.hang.map((q, j) => xa3(q, cu[j]))) < 0.01, 'xác còn động đậy');
+      cu = r.dang.hang;
+    }
+    const L = r.dang.len[i];
+    const lech = Math.acos(-(L[0] * cam[0] + L[1] * cam[1] + L[2] * cam[2])) / RAD;
+    assert.ok(lech < 58, `hướng ${g}: ngực lệch mắt người chơi ${lech.toFixed(0)} độ`);
+    assert.ok(r.dang.hang[i][1] < 2, `ngực còn cao ${r.dang.hang[i][1].toFixed(1)}`);
+  }
 });

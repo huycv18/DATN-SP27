@@ -24,7 +24,7 @@ void main() {
   gl_FragColor = vec4(mix(c, vec3(1.0), trang[${NHOM.indexOf('loi')}]), 1.0);
 }`;
 
-export function themPha2({ T, goc, than, taoOng, da, gop, nhon, themLuoi, veVo, veDom, boGoc, datDoBam, vongCua, canhTu, hv, trang, thung, maTran }) {
+export function themPha2({ T, goc, than, taoOng, da, gop, nhon, themLuoi, veVo, veDom, boGoc, datDoBam, vongCua, canhTu, hv, trang, thung, thungH, maTran }) {
   const V = (...a) => new T.Vector3(...a);
   const nhom = new T.Group();
   goc.add(nhom);
@@ -201,6 +201,8 @@ export function themPha2({ T, goc, than, taoOng, da, gop, nhon, themLuoi, veVo, 
       nguc.position.copy(k.p);
       nguc.setRotationFromMatrix(bang(V().crossVectors(k.t, k.n), k.t, k.n, V()));
       thung.value.set(k.p.x, k.p.y, k.p.z, ho ? n.r * NO : -1);
+      thungH.value.copy(k.n);
+      tamLoi.visible = nac < 4; // nấc cuối: lõi vỡ, khoang rỗng
       chatLoi.uniforms.soRan.value = nac;
       nguc.updateMatrixWorld(true);
       this.loi = ho ? tamLoi.getWorldPosition(V()) : null; // tâm pha lê, trục three.js, tính từ con vật

@@ -30,9 +30,9 @@ const SO_QUANH = 20; // số quả cầu dọc thân dùng để tính khe tối
 // ---- Shader ----
 // Tô hai nấc ranh cứng như tranh. vT khe áp nhau, vA ánh lõi, vI mặt trong khúc uốn, vS chỗ dọc ống tính bằng số nếp, vG nhóm để chớp trắng.
 // Chỗ da thân không vẽ: lỗ khoang ngực pha 2, và phần cổ lọt vào phễu họng khi miệng ngoảnh lệch so với cổ. Khối cứng có vP ở rất xa nên không dính.
-const KHOET = `uniform vec4 hong; uniform vec3 hongH;
+const KHOET = `uniform vec3 thungH; uniform vec4 hong; uniform vec3 hongH;
 bool khoet(vec3 p) {
-  if (distance(p, thung.xyz) < thung.w) return true;
+  if (distance(p, thung.xyz) < thung.w && dot(p - thung.xyz, thungH) > -0.6 * thung.w) return true; // chỉ khoét mặt bụng, thân bẹp xuống cũng không thủng sang lưng
   vec3 v = p - hong.xyz; float d = -dot(v, hongH);
   return d > -1.5 * hong.w && d < 1.25 * hong.w && length(v + hongH * d) < 0.86 * hong.w * (1.0 - max(d, 0.0) / (1.3 * hong.w));
 }`;
@@ -180,6 +180,7 @@ export function taoKhoi(T, k, hv = {}, canh = 24) {
   const pha = { value: 0 };
   const truPhong = { value: new T.Vector3(99, 0, 99) };
   const thung = { value: new T.Vector4(0, 0, 0, -1) }; // chỗ da bị khoét cho khoang ngực: tâm, bán kính
+  const thungH = { value: new T.Vector3(0, 0, 1) }; // khoang ngực mở về hướng nào
   const hong = { value: new T.Vector4(0, 0, 0, 0.001) }; // tâm và bán kính miệng
   const hongH = { value: new T.Vector3(0, 0, 1) }; // hướng miệng nhìn
   const net = k.vien.uniforms.net;
@@ -189,14 +190,14 @@ export function taoKhoi(T, k, hv = {}, canh = 24) {
     const anh = hv[ten] ?? null;
     const hinh = new T.Texture(anh);
     Object.assign(hinh, { flipY: false, wrapS: T.RepeatWrapping, wrapT: T.RepeatWrapping, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter, anisotropy: 4, needsUpdate: !!anh });
-    return { hinh: { value: hinh }, coHinh: { value: anh ? 1 : 0 }, nenHinh: { value: new T.Vector3(...(rgb[ten] ?? [1, 1, 1])) }, damHinh: { value: { da: 1, loi: 1.7, vo: 1.3, rang: 1.3 }[ten] ?? 1 }, trang, pha, thung, hong, hongH, truPhong };
+    return { hinh: { value: hinh }, coHinh: { value: anh ? 1 : 0 }, nenHinh: { value: new T.Vector3(...(rgb[ten] ?? [1, 1, 1])) }, damHinh: { value: { da: 1, loi: 1.7, vo: 1.3, rang: 1.3 }[ten] ?? 1 }, trang, pha, thung, thungH, hong, hongH, truPhong };
   })());
   const lamBong = { transparent: true, depthFunc: T.LessDepth };
   const cung = {}; // chất của khối cứng theo hoa văn
   const maTran = { value: Array.from({ length: SO_MON }, () => new T.Matrix4()) };
   const chatCung = (ten, mon) => (cung[`${ten}${mon}`] ??= new T.ShaderMaterial({ vertexShader: DINH_CUNG, fragmentShader: MANH, side: T.DoubleSide, defines: mon ? { MON: 1 } : {}, uniforms: { ...matHinh(ten), M: maTran } }));
   const chatBongCung = (mon) => (cung[`bong${mon}`] ??= new T.ShaderMaterial({ vertexShader: DINH_CUNG, fragmentShader: MANH_BONG, defines: { BONG: 1, ...(mon && { MON: 1 }) }, uniforms: { M: maTran }, ...lamBong }));
-  const chatVienMon = () => (cung.vien ??= new T.ShaderMaterial({ vertexShader: DINH_CUNG, fragmentShader: MANH_VIEN, side: T.BackSide, defines: { VIEN: 1, MON: 1 }, uniforms: { net, mucVien, thung, hong, hongH, M: maTran } }));
+  const chatVienMon = () => (cung.vien ??= new T.ShaderMaterial({ vertexShader: DINH_CUNG, fragmentShader: MANH_VIEN, side: T.BackSide, defines: { VIEN: 1, MON: 1 }, uniforms: { net, mucVien, thung, thungH, hong, hongH, M: maTran } }));
   // Hoa văn đã mang màu mặt thường, nên đỉnh chỉ nhân tỉ lệ so với màu đó.
   const mauDinh = (ten, nen) => (nen && hv[nen] ? rgb[ten].map((v, i) => v / rgb[nen][i]) : rgb[ten]);
   const themLuoi = (cha, g, chat, lop = 0) => { const m = new T.Mesh(g, chat); m.frustumCulled = false; m.layers.set(lop); cha.add(m); return m; };
@@ -249,7 +250,7 @@ export function taoKhoi(T, k, hv = {}, canh = 24) {
     const du = { H: mang(), D: mang(), U: mang(), ...(len && { L: mang() }), ...(!than && { Q: quanh }) };
     const defines = { SO_VONG: so, ...(than && { THAN: 1 }), ...(len && { CO_LEN: 1 }) };
     const chat = (them, uniforms, manh, khac) => new T.ShaderMaterial({ vertexShader: DINH_ONG, fragmentShader: manh, defines: { ...defines, ...them }, uniforms: { ...du, ...uniforms }, ...khac });
-    const chatVien = chat({ VIEN: 1 }, { net, mucVien, pha, thung, hong, hongH }, MANH_VIEN, { side: T.BackSide });
+    const chatVien = chat({ VIEN: 1 }, { net, mucVien, pha, thung, thungH, hong, hongH }, MANH_VIEN, { side: T.BackSide });
     const chatBong = chat({ BONG: 1 }, { pha }, MANH_BONG, lamBong);
     return {
       /** dinh: [{ cho: [vòng, góc, cao, lõm], uv, mau, vien, nhom }] */
@@ -571,7 +572,7 @@ export function taoKhoi(T, k, hv = {}, canh = 24) {
     for (const m of doGay) m.visible = coGay;
     if (pha.value === p && (p === 0 || pha2)) return;
     pha.value = p;
-    if (p) pha2 ??= themPha2({ T, goc, than, taoOng, da, gop, nhon, themLuoi, veVo, veDom, boGoc, datDoBam: (o) => { doBam = o; }, vongCua, canhTu, trang, thung, k, maTran: maTran.value });
+    if (p) pha2 ??= themPha2({ T, goc, than, taoOng, da, gop, nhon, themLuoi, veVo, veDom, boGoc, datDoBam: (o) => { doBam = o; }, vongCua, canhTu, trang, thung, thungH, k, maTran: maTran.value });
     for (const m of rieng1) m.visible = !p;
     pha2?.hien(!!p);
     if (p) { for (const x of Object.values(xucTu)) x.nhom.visible = false; cang.nhom.visible = false; } else thung.value.w = -1;

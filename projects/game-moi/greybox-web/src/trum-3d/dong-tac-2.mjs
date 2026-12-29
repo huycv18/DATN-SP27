@@ -64,7 +64,7 @@ export function thanTheo(P, mo, duoi = [P.ngang, P.ngang, P.ngang, P.ngang]) {
   const d = ca(dau);
   d[1] = Math.max(d[1], 1.0);
   const vai = Object.fromEntries(TEN.map((t) => [t, ca(bien(tron(A.cang[t][0], B.cang[t][0], mo).slice(0, 3), 0.3, 0))]));
-  return { m: than, dau: d, ngua: ngua0 + (P.ngua + P.dau) * RAD, vai };
+  return { ben: [cl, -sl, 0], m: than, dau: d, ngua: ngua0 + (P.ngua + P.dau) * RAD, vai };
 }
 
 // ---- Càng ----
@@ -134,7 +134,7 @@ export function createDongTac2() {
     if (mauThan !== null) mauCu = mauThan;
     if (boss.exposed && !lo) { const g0 = huong ?? faceDeg * RAD; lo = { ...tamThan, g0, g: vach ? Math.atan2(vach.z - boss.z, vach.x - boss.x) : g0, luc: time }; khep = null; hamLuc = null; }
     if (!boss.exposed && lo && pha !== 'dead') { khep = { luc: time, mo, vo, ran: (boss.cracks ?? 0) > nacCu }; lo = null; }
-    if (pha === 'dead' && !chet) { chet = { luc: time, mo, vo, g: huong ?? faceDeg * RAD, lo }; for (const t of TEN) if (chan[t]) chan[t].kieu = chan[t].kieu === 'tua' ? 'tua' : 'do'; }
+    if (pha === 'dead' && !chet) { chet = { luc: time, mo, vo, g: huong ?? faceDeg * RAD }; lo = null; for (const t of TEN) if (chan[t]) chan[t].kieu = chan[t].kieu === 'tua' ? 'tua' : 'do'; }
     if (pha !== 'dead') { nacCu = boss.cracks ?? 0; chet = null; }
     if (khep && time - khep.luc > 0.6) khep = null;
     if (dang && dang.name.startsWith('scrapmaw_charge') && donCu?.phase === 'active' && dang.phase === 'recover') hamLuc = { luc: time, dai: dang.name !== 'scrapmaw_charge_long' }, TEN.forEach((t) => { if (chan[t]) chan[t].chong = false; }); // cú đâm vách mà trúng người thì cũng hãm lại như vậy
@@ -208,8 +208,8 @@ export function createDongTac2() {
       tC = Math.min(CHET.het, time - chet.luc);
       for (const k of ['ngua', 'dau', 'lan', 'ha', 'ham', 'rang', 'phong', 'thang', 'nang', 'ngang']) dich[k] = theoMoc(CHET[k], tC);
       const len = Math.max(chet.mo, mem((tC - 0.05) / 0.25)); // chưa ngồi xong thì ngồi nốt trong lúc ưỡn
-      moc = [len * (1 - 0.25 * mem((tC - 0.35) / 0.5)), theoMoc(CHET.vo, tC) * Math.max(chet.vo, mem(tC / 0.2))];
-      gDich = HUONG_CAM + kep(goc(chet.g - HUONG_CAM), -LO.ngucCam * RAD, LO.ngucCam * RAD);
+      moc = [len, theoMoc(CHET.vo, tC) * Math.max(chet.vo, mem(tC / 0.2))];
+      gDich = HUONG_CAM + 0.35 * kep(goc(chet.g - HUONG_CAM), -LO.ngucCam * RAD, LO.ngucCam * RAD); // ngực rỗng quay về camera
       tau = 0.03;
     }
     if (!dang && !lo && !chet && roi === null && !hamLuc) { // rình: thở, đuôi vẽ hình số tám, thân nhấp nhô theo bước

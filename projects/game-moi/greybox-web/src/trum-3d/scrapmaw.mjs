@@ -292,7 +292,7 @@ export function taoScrapmaw({ T, gl, k }, makeCanvas, hv = {}) {
       const net = g.canvas.width / SCREEN_W;
       let tl = net;
       if (mayManCham()) tl = Math.min(tl, TRAN / Math.max(o.x1 - o.x0, o.y1 - o.y0));
-      if (o.x1 - o.x0 >= 1 && o.y1 - o.y0 >= 1) { ve(g, cam, b, o, tl); veLoi(g, cam, b, o, tl, d.sangLoi ?? 1); }
+      if (o.x1 - o.x0 >= 1 && o.y1 - o.y0 >= 1) { ve(g, cam, b, o, tl); if ((d.nac ?? 0) < 4) veLoi(g, cam, b, o, tl, d.sangLoi ?? 1); }
       if (nguoi) datNguoi(g, cam, b, o, tl, net, nguoi, tru, che);
       for (const n of b.anchors) if (nam({ z: n.z - b.z })) veTam(g, tamO(n));
       veBui(g, cam, cham, them.time, false);

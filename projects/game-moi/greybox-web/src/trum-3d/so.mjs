@@ -156,9 +156,9 @@ const phong2 = (ds) => ds.map((q) => q.map((v) => v * NO));
 /** Dáng gốc pha 2 đã nhân NO, trục của Art: x phía càng C1, y lên, z về sau. Khóa 0 là rình, 1 là mở ngực. */
 export const GOC2 = [SO2, SO2.mo].map(({ than, dau: [x, y, z, ngua], cang }) => ({ than: phong2(than), dau: [x * NO, y * NO, z * NO], ngua, cang: Object.fromEntries(Object.entries(cang).map(([t, ds]) => [t, phong2(ds)])) }));
 
-/** Dựng pha 2 từ mốc thân m, tâm miệng dau, tay cang (trục như GOC2). g: góc xoay quanh trục đứng, tức hướng mặt cộng 90 độ. doi: [x, z] dời cả con. phong: phình bán kính.
+/** Dựng pha 2 từ mốc thân m, tâm miệng dau, tay cang (trục như GOC2). g: góc xoay quanh trục đứng, tức hướng mặt cộng 90 độ. doi: [x, z] dời cả con. phong: phình bán kính. ben: hướng hông bên C1, lăn nghiêng thì đổi theo.
  *  Trả hang như hangThan, len: hướng sống lưng ở từng vòng, trượt dọc thân nên đuôi văng ngang hay thân dựng đứng đều không lật vỏ. */
-export function dungDang2({ m, dau, ngua, cang, g = 0, doi = [0, 0], phong = 1, tho = null, sauTho = 0.03 }) {
+export function dungDang2({ m, dau, ngua, cang, ben = [1, 0, 0], g = 0, doi = [0, 0], phong = 1, tho = null, sauTho = 0.03 }) {
   const [c, s] = [Math.cos(g), Math.sin(g)];
   const xoay = ([x, y, z, ...con]) => [x * c - z * s + doi[0], y, x * s + z * c + doi[1], ...con];
   const huong = ([x, y, z]) => [x * c - z * s, y, x * s + z * c];
@@ -181,7 +181,8 @@ export function dungDang2({ m, dau, ngua, cang, g = 0, doi = [0, 0], phong = 1, 
   }
   const vuong = (l, t) => { const d = l[0] * t[0] + l[1] * t[1] + l[2] * t[2]; const r = l.map((v, i) => v - d * t[i]); const k = Math.hypot(...r) || 1; return r.map((v) => v / k); };
   const giua = Math.round(vong * 0.6);
-  L[giua] = vuong([0, -T[giua][2], T[giua][1]], T[giua]);
+  const tg = T[giua];
+  L[giua] = vuong([ben[1] * tg[2] - ben[2] * tg[1], ben[2] * tg[0] - ben[0] * tg[2], ben[0] * tg[1] - ben[1] * tg[0]], tg); // lưng vuông góc với hông bên C1 và với thân
   for (let i = giua + 1; i < vong; i++) L[i] = vuong(L[i - 1], T[i]);
   for (let i = giua - 1; i >= 0; i--) L[i] = vuong(L[i + 1], T[i]);
   return { hang, len: L.map(huong), dai: dai[n], phong, ngua, dau: xoay(dau), cang: Object.fromEntries(Object.entries(cang).map(([t, k]) => [t, k.map(xoay)])) };
