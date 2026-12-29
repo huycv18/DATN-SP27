@@ -167,7 +167,7 @@ void main() {
   vP = p;
 #endif
 #if !defined(VIEN) && !defined(BONG)
-  vP = p; vN = normalize(normalMatrix * n); vec3 tru = hamTru(p); vM = mix(mau, vec3(1.0), 0.6 * pha * step(0.001, cho.w)) * tru; if (nhom == ${NHOM.indexOf('vo')}.0) vM.b *= 1.0 + 1.6 * (1.0 - tru.b); // giáp nền vàng nên dưới đèn trụ ngả vàng xanh, trả lại kênh lam
+  vP = p; vN = normalize(normalMatrix * n); vec3 tru = hamTru(p); vM = mix(mau, vec3(1.0), 0.6 * pha * step(0.001, cho.w)) * tru; if (nhom == ${NHOM.indexOf('vo')}.0) vM.b *= 1.0 + 1.1 * (1.0 - tru.b); // giáp nền vàng nên dưới đèn trụ ngả vàng xanh, trả lại kênh lam
 #ifdef THAN
   vN = normalize(vN + vec3(-0.5, 0.55, 0.67) * 0.75 * pha * (1.0 - smoothstep(0.9, 2.6, u.w))); // chóp đuôi pha 2 cong gắt, nấc tối thành mảng bầu dục như cái lỗ
 #endif
