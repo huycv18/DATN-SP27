@@ -1438,11 +1438,14 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       g.setTransform(net, 0, 0, net, 0, 0);
       P = cam.proj();
       // Đặt hình đúng chỗ, trả false khi chưa có hình.
-      const dat = (c2, key, p, state = null, ho = null) => {
+      const dat = (c2, key, p, state = null, ho = null, sua = null) => {
         const e = findImage([key], { state });
         if (!e || (state && e.state !== state && key === 'PORT-DOCK')) return false;
         const troi = ho && { nhip: { dx: 0, sx: 1, sy: 1, uon: 0, pha: 0, ...dapDenh.cua(ho, `${key}:${state}`, p.x, p.z, time) } };
-        painter.sprite(c2, e.img, spriteBox(e, ...basePoint(p.x, p.z, 0, P)), 1, false, troi ?? undefined);
+        const doi = sua?.(e); // hình đã ghép thêm lớp, lật ngang, lệch dáng (tàu ở cảng)
+        if (doi && troi) { troi.lat = doi.lat; troi.nhip.xoay += doi.xoay; troi.nhip.dx += doi.dx; }
+        const ve = doi?.e ?? e;
+        painter.sprite(c2, ve.img, spriteBox(ve, ...basePoint(p.x, p.z, 0, P)), 1, false, troi ?? undefined);
         return true;
       };
       if (ctx.game?.where === 'station') amNoc();

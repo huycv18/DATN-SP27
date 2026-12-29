@@ -32,6 +32,7 @@ function arrivals(ctx, rng) {
 function start(ctx, st, { menu = [], stage = 1, fromStock = {} }) {
   st.rng = createRng(hashSeed(ctx.game.saveSeed, `trade:${ctx.game.day}`));
   st.rngViec = st.rng.fork('dich-vu'); // luồng riêng, để số ngẫu nhiên của tàu và đơn không đổi
+  st.rngNghe = st.rng.fork('nghe'); // chọn hình tàu không được làm lệch món, giờ tàu hay kiên nhẫn
   st.stage = stage;
   st.tutorial = stage === 'tutorial';
   st.hong = cangHong(stage); // một dock, chỉ giao hàng, không tính RP
@@ -182,6 +183,26 @@ function deliver(ctx, st, dock) {
   return true;
 }
 
+// G20b: nghề hay thiếu món gì (thiet-ke-hang-ban.md mục 1). Chỉ đổi hình: món đã rút xong.
+export const HAY_THIEU = {
+  TA01: ['CGO-101', 'CGO-115', 'CGO-161'],
+  'keo-xac': ['CGO-101', 'CGO-115', 'CGO-162'],
+  'deo-bang': ['CGO-116', 'CGO-162', 'CGO-163', 'CGO-164'],
+  'ca-nha': ['CGO-101', 'CGO-161', 'CGO-163'],
+  'nhat-vun': ['CGO-115', 'CGO-116', 'CGO-164'],
+};
+
+function chonTau(t, st, key, { type }) {
+  if (st.hong) return type === 'TA02' ? { type, nghe: 'keo-xac' } : { type }; // G83: hướng dẫn, bán tạm là Tikko mở đầu rồi tàu kéo xác
+  const coTikko = t.docks.some((d) => d.ship?.type === 'TA01'); // mỗi lúc một TA01
+  const mon = parseKey(key).productId;
+  const hop = Object.keys(HAY_THIEU).filter((n) => HAY_THIEU[n].includes(mon)
+    && !(n === 'TA01' && coTikko));
+  if (!hop.length) return { type: coTikko ? 'TA02' : type };
+  const n = st.rngNghe.pick(hop);
+  return n === 'TA01' ? { type: 'TA01' } : { type: 'TA02', nghe: n };
+}
+
 function stepShips(ctx, st, dt) {
   const t = ctx.trade;
   while (st.times.length && st.times[0] <= t.time) {
@@ -202,8 +223,8 @@ function stepShips(ctx, st, dt) {
       const key = pickKey(t, st.rng);
       if (!key) break;
       bump(t.reserved, key);
-      const { id, type } = t.queue.shift();
-      dock.ship = { id, type, key, dock: dock.index, state: 'docking', timer: so(ctx, 'Ship', 'DockingDuration'), orderId: null, service: null };
+      const tau = t.queue.shift();
+      dock.ship = { id: tau.id, ...chonTau(t, st, key, tau), key, dock: dock.index, state: 'docking', timer: so(ctx, 'Ship', 'DockingDuration'), orderId: null, service: null };
     }
   }
   for (const ship of [...t.queue]) {

@@ -15,6 +15,7 @@ import { veNguoi, giuNguoi, coModel, mauNguoi } from './nguoi.mjs';
 import { khungHinh } from './canh.mjs';
 import { dan } from './ghep-hinh.mjs';
 import { vatCua, vatTron } from './anh-sang.mjs';
+import { dangTau } from './tau-hang.mjs';
 import { giamChuyenDong, mucDen, mayManCham } from '../data/cai-dat.mjs';
 
 export const CANH_CANG = 'KH07-giao-thuong'; // cảnh của Art (GD-123)
@@ -204,7 +205,10 @@ export function drawPort(g, baseCam, ctx, time, { lot = null, vach = null, dat =
     const along = i === 1 ? 90 : 0; // thân tàu nằm song song mép sàn
     add(p, () => {
       let xong = false;
-      giuSang(() => { xong = dat(cam, `PORT-${dock.ship.type}`, p, i === 1 ? 'doc' : null, 'ship'); });
+      const mon = dock.ship.key && parseKey(dock.ship.key).productId;
+      // Hình dọc là hình thường lật ngang, nên lớp chỗ hỏng lật theo.
+      const dang = (goc) => ({ ...dangTau(goc, dock.ship, mon, time, giamChuyenDong()), lat: i === 1 });
+      giuSang(() => { xong = dat(cam, `PORT-${dock.ship.type}`, p, null, 'ship', dang); });
       if (xong) return;
       prism(g, cam, box(p.x, p.z, 2.4, 1.2, along), 0.7, color);
       prism(g, cam, box(p.x, p.z, 0.9, 0.6, along), 0.4, shade(color, 1.25), { y0: 0.7 });

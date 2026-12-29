@@ -58,7 +58,7 @@ delete bang.icons;
 const TOI_DA_FILE = 512;
 
 // Hình và bảng của phần mở đầu (cảnh neo, tờ Tikko vẽ, bong bóng) dồn vào một file để đỡ tốn chỗ trong trần 512, urlHinh đọc từ đó.
-const MO_DAU = ['ui/tranh/neo-canh.webp', 'ui/tranh/neo-canh.json', 'ui/tranh/ve-tikko.webp', 'ui/bong-tikko.webp', 'ui/bong-tikko.json', 'ui/dong-ho-buoi.webp', 'ui/dong-ho-buoi.json'];
+const MO_DAU = ['ui/tranh/neo-canh.webp', 'ui/tranh/neo-canh.json', 'ui/tranh/ve-tikko.webp', 'ui/bong-tikko.webp', 'ui/bong-tikko.json', 'ui/tau-hong.webp', 'ui/tau-hong.json', 'ui/dong-ho-buoi.webp', 'ui/dong-ho-buoi.json'];
 ghi('anh/mo-dau.json', JSON.stringify(Object.fromEntries(MO_DAU.map((f) => [f, f.endsWith('.json') ? JSON.parse(doc(WEB, 'anh', f)) : nhung(f)]))));
 
 const code = readdirSync(join(WEB, 'src'), { recursive: true }).map((p) => `src/${p.replaceAll('\\', '/')}`).filter((p) => p.endsWith('.mjs'));
