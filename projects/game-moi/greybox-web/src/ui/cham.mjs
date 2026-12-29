@@ -148,7 +148,7 @@ ${hop('.dt-can i', 'dt-num-bay-nghi', '-4px -4px -6px')}
 .dt-can.keo::before{background-image:var(--dt-de-giu)} /* không dùng .dung: trùng nút Tạm dừng, cần bị bóp còn 48 px */
 .dt-can.keo i::before{background-image:var(--dt-num-bay-giu)}
 .dt-can.phai.keo i::before{background-image:var(--dt-num-ngam-giu)}
-.dt .dash,.dt .chay,.dt .phanh{width:64px;height:56px;margin:0 -32px -28px 0;padding-top:34px;line-height:17px}
+.dt .dash,.dt .chay,.dt .phanh{width:64px;height:56px;margin:0 -32px -28px 0;padding-top:28px;line-height:17px}
 .dt .dash,.dt .chay{right:calc(var(--mr) + 153px);bottom:calc(var(--mb) + 35px)}
 .dt .chay{bottom:calc(var(--b) + 110px)} /* đứng trên thanh nút của trạm (.dt-tram), chỗ Dash lúc bay đang là thanh đó */
 .dt .phanh{right:calc(var(--mr) + 145px);bottom:calc(var(--mb) + 107px)}
