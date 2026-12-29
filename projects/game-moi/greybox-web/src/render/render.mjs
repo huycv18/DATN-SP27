@@ -1670,7 +1670,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       if (trum3) { const [a, b] = [order.indexOf(self), order.findIndex((o) => o.trum)]; if (b >= 0 && a > b) order.splice(b, 0, ...order.splice(a, 1)); } // mẫu 3D tự đặt lại người theo chiều sâu
       // Chân, thân, đỉnh: bị che nửa dưới cũng tính.
       const hidden = occluders(order, self, cam, self ? [0.1, 0.5, 1].map((h) => cam.toScreen(pl.x, pl.z, h)) : []);
-      if (trum3 && P.depth(pl.x, pl.z) < P.depth(ctx.boss.x, ctx.boss.z) + 1) for (const o of [...hidden]) if (o.trum) hidden.delete(o); // người ở phía trước thì không khoét
+      if (ctx.phim?.dang() || (trum3 && P.depth(pl.x, pl.z) < P.depth(ctx.boss.x, ctx.boss.z) + 1)) for (const o of [...hidden]) if (o.trum) hidden.delete(o); // người ở phía trước thì không khoét. Đang chạy cảnh quay thì con vật luôn đặc (P3)
       const cheLoi = truCheLoi(order, cam);
       anhSang.ghi(noiSang, 'L1', () => drawScene(order, hidden, cam, pl, dt, noiSang, cheLoi));
       ngach.noc(g, cam, c.map, pl, dt, SCREEN_W, SCREEN_H, painter, findImage(['keel:roof'], { types: ['floor'] }));

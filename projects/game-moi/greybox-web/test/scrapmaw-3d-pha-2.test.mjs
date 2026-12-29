@@ -7,6 +7,7 @@ import { napC1 } from '../src/data/chuong-1.mjs';
 import { createDongTac2 } from '../src/trum-3d/dong-tac-2.mjs';
 import { HUONG_CAM } from '../src/trum-3d/dong-tac.mjs';
 import { RAD, goc, CHO_THAN } from '../src/trum-3d/so.mjs';
+import { isFree } from '../src/creature/geometry.mjs';
 import { daiTrongPhong } from '../src/render/tay.mjs';
 
 const DT = 0.02;
@@ -171,7 +172,7 @@ test('Chết: húc hướng nào thì ngực rỗng cũng quay về camera, thâ
 });
 
 test('Hạ Scrapmaw ở nhiều chỗ trong phòng: lõi rơi ra sàn, cách tâm xác 3,7 u, trong phòng và không dính trụ', async () => {
-  for (const [x, z] of [[42.2, 2.2], [42.2, 9.8], [54, 10], [54, 6], [48, 10], [53.8, 2.2], [53.8, 9.8], [44, 6], [48, 9.6], [48, 2.4]]) {
+  for (const [x, z] of [42, 44, 46, 48, 50, 52, 54].flatMap((a) => [2, 4, 6, 8, 10].map((b) => [a, b])).filter(([a, b]) => Math.hypot(a - 48, b - 6) > 2.9)) {
     const setup = { init: (ctx) => { ctx.game = { where: 'trip', flags: {}, storage: { items: {} }, rooms: {} }; ctx.c1 = c1; } };
     const { ctx, step } = await createWorld(data, { modules: { params: setup, map, creature } });
     ctx.events.emit('scene:request', { to: 'cinder' });
@@ -189,6 +190,7 @@ test('Hạ Scrapmaw ở nhiều chỗ trong phòng: lõi rơi ra sàn, cách tâ
     let r;
     for (let t = 0; t < 4; t += DT) r = d.capNhat({ boss: t < 1 ? { ...ctx.boss, state: 'p2', cracks: 3 } : ctx.boss, faceDeg: 45, mauThan: 10, player: ctx.player, D: () => 6, time: t, dt: DT });
     for (const q of [...r.dang.hang, [...r.dang.dau, 1.1]]) assert.ok(x + q[0] - q[3] > 39.9 && x + q[0] + q[3] < 56.1 && z + q[2] - q[3] > -0.1 && z + q[2] + q[3] < 12.1, `chết ở ${x}, ${z}: xác chui vách ở ${(x + q[0]).toFixed(1)}, ${(z + q[2]).toFixed(1)}`);
-    assert.ok(n.x > 40.5 && n.x < 55.5 && n.z > 0.5 && n.z < 11.5 && Math.hypot(n.x - 48, n.z - 6) > 1.2);
+    assert.ok(n.x > 40.5 && n.x < 55.5 && n.z > 0.5 && n.z < 11.5 && Math.hypot(n.x - 48, n.z - 6) > 1.7, `chết ở ${x}, ${z}: lõi dính trụ hay ra mép`);
+    assert.ok(isFree(ctx.map, n.x, n.z, 0.4), `chết ở ${x}, ${z}: người không đứng được chỗ lõi`);
   }
 });
