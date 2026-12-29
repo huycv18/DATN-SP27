@@ -546,7 +546,7 @@ test('GD-166: cảng chạy tạm, màn chuẩn bị điền sẵn phần dư, c
   ctx.game.storage.items = { 'RES-101': 60, 'RES-105': 40 };
   const menu = chuanBi.menuDau(ctx);
   let m = chuanBi.moHinh(ctx, { menu });
-  assert.deepEqual([m.menuTen, m.tam, m.phienDai], ['Menu tối đa 3 suất', 'Sửa xong cảng mới bán được', 'Phiên dài 180 giây']);
+  assert.deepEqual([m.menuTen, m.tam, m.phienDai], ['Menu tối đa 3 suất', 'Cảng còn hỏng, chỉ bán được Bộ vá vỏ', 'Phiên dài 180 giây']);
   assert.ok(m.menu[0].n >= 1 && m.menu[0].n <= 3 && m.menu[0].max === 3);
   assert.equal(m.lan, null, 'điền sẵn không lấn vào việc kế tiếp');
   assert.ok(m.ho.filter((h) => h.id !== SO_TAM.tutorialProduct).every((h) => h.hang.every((s) => s.khoa === 'Sửa xong cảng' && s.mo)));

@@ -132,7 +132,7 @@ export function moHinh(ctx, ui = {}) {
     rong: !huongDan && !ho.some((h) => h.hang.some((x) => x.max > 0 || x.n > 0)) ? 'Không đủ nguyên liệu cho món nào' : null,
     ho,
     menuTen: tam ? `Menu tối đa ${toiDa} suất` : `Menu ${soLoai(ds)}/${loaiToiDa} loại`,
-    tam: tam && ho.some((h) => h.id !== SO_TAM.tutorialProduct) ? 'Sửa xong cảng mới bán được' : null,
+    tam: tam && ho.some((h) => h.id !== SO_TAM.tutorialProduct) ? 'Cảng còn hỏng, chỉ bán được Bộ vá vỏ' : null,
     lan,
     day: day ? 'Menu đầy: bỏ bớt một loại để thêm loại khác' : null,
     menu: ds.map((d) => the(d.key)),
@@ -223,7 +223,7 @@ export function dung(mo, lam = {}) {
       panel({ ten: 'Làm được', khoa: 'san-pham', rong: 620, phu: mo.tam, con: [ghi([mo.huongDan, mo.rong]), tatCa.map((m) => theMon(m, lam, { bam: true }))] }),
       panel({
         ten: mo.menuTen, khoa: 'menu', phu: mo.day,
-        con: [mo.menu.map((m) => theMon(m, lam, { co: true })), Array.from({ length: Math.max(0, 4 - mo.menu.length) }, () => el('div', 'ui-cb-the trong', 'Ô trống'))],
+        con: [mo.menu.map((m) => theMon(m, lam, { co: true })), Array.from({ length: Math.max(0, (mo.tam ? 1 : 4) - mo.menu.length) }, () => el('div', 'ui-cb-the trong', 'Ô trống'))],
       }),
       panel({
         ten: 'Sẽ nạp', khoa: 'nap', rong: 418, trang: true,
@@ -261,7 +261,7 @@ export const mau = {
   'Đủ bốn loại': { ...GOC, day: 'Menu đầy: bỏ bớt một loại để thêm loại khác', ho: [{ id: 'c', hang: [{ ...CAP, khoa: 'Đủ 4 loại', mo: true }] }] },
   'Kho không làm được gì': { ...GOC, ...TRONG, rong: 'Không đủ nguyên liệu cho món nào', ho: [{ id: 'c', hang: [CAP] }] },
   'Cảng chạy tạm': {
-    ...GOC, tam: 'Sửa xong cảng mới bán được', menuTen: 'Menu tối đa 3 suất', phienDai: 'Phiên dài 180 giây', lan: 'Còn thiếu 4 Mảnh vỏ Cradle để sửa Xưởng',
+    ...GOC, tam: 'Cảng còn hỏng, chỉ bán được Bộ vá vỏ', menuTen: 'Menu tối đa 3 suất', phienDai: 'Phiên dài 180 giây', lan: 'Còn thiếu 4 Mảnh vỏ Cradle để sửa Xưởng',
     ho: [{ id: 'a', hang: [{ ...VA, n: 3, max: 3 }] }, { id: 'c', hang: [{ ...CAP, khoa: 'Sửa xong cảng' }] }], menu: [{ ...VA, n: 3, max: 3 }], suatMoi: 'Nạp 3 suất mới', nap: [{ ...NAP[0], can: 12 }], doanhThu: 'Doanh thu tối đa 105 Tally, chưa tính tip',
   },
   'Phiên hướng dẫn': {
