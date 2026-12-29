@@ -52,6 +52,8 @@ BossPart,BS-1-LOI-NAC,VulnerableDuration,5,PROPOSED,GD-164. Giây lộ lõi tín
 BossPart,BS-1-XT,PartHP,27,PROPOSED,GD-148. Độ bền mỗi xúc tu. 9 phát Tether trúng
 BossPhase,BS-1-P2,TransitionDuration,2,REFERENCE,Chuyển sang pha lõi. Không ra đòn
 BossPhase,BS-1-P2,TransitionInvulnerability,2,REFERENCE,Giây miễn sát thương
+BossPhase,BS-1-P2,ReboundDistance,2.8,PROPOSED,GD-164. Sau cú đâm vách hay trụ thì dội ngược ra bấy nhiêu u. Vướng trụ hay vách thì dừng
+BossPhase,BS-1-P2,ReboundDuration,0.3,PROPOSED,GD-164. Giây dội ngược. Nằm trong giờ lộ lõi
 BossPhase,BS-1-P2,MovementProfileID,BS-1-P2,PROPOSED,Di chuyển giữa hai cú lao
 BossPhase,BS-1-P1-N3,AttackInterval,3,PROPOSED,GD-148. Còn 3 neo. Giây từ đầu lượt này tới đầu lượt sau. Lượt dài hơn thì chờ xong
 BossPhase,BS-1-P1-N3,AvailableAttackSetID,scrapmaw_p1_open,PROPOSED,GD-148. Đòn mở lượt

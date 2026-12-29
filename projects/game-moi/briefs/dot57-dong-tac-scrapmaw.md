@@ -49,8 +49,8 @@ Người viết: gd-combat, 2026-12-29. Người dùng: Art Lead cắt lớp, De
 
 | Đòn | Lấy đà (báo trước) | Đánh | Thu |
 |---|---|---|---|
-| Cú hãm, vàng | 1,0 giây. Thân và đuôi co chữ S, ba càng gập sát thân, đầu chĩa đúng vệt, hàm mở | Tới 1 giây. Thân duỗi thẳng như `BS-1_p2_attack`, đuôi lượn trễ phía sau. Còn 1,5 u thì ba càng phóng ra chống vào vách, đầu khựng lại, không chạm | 0,4 giây ở cú một, 1 giây ở cú hai. Thân trượt quay đầu |
-| Đâm vách, vàng | 1,2 giây. Gầm, thu người sâu hơn hẳn cú hãm, lùi ra sau lấy đà tới 4 u, 0,2 giây cuối ghìm yên | Như cú hãm nhưng càng ép sát thân, không chống. Đầu húc sát vách, không hở. Đường lao xiên thì đầu ngoặt vào vách trong 0,1 giây | Chạm vách: thân dồn lại, vỏ nứt bung, choáng váng suốt 5 giây, rồi lắc đầu, sập vỏ. Trúng người: hãm ngay tại chỗ trong 1 giây, vỏ không mở |
+| Cú hãm, vàng | 1,0 giây. Thân và đuôi co chữ S, ba càng gập sát thân, đầu chĩa đúng vệt, hàm mở | Tới 1 giây. Thân duỗi thẳng như `BS-1_p2_attack`, đuôi lượn trễ phía sau. Còn 1,5 u thì ba càng phóng ra chống vào vách hoặc trụ, đầu khựng lại, không chạm | 0,4 giây ở cú một, 1 giây ở cú hai. Thân trượt quay đầu |
+| Đâm vách, vàng | 1,1 giây. Gầm, thu người sâu hơn hẳn cú hãm, lùi ra sau lấy đà tới 4 u trong 0,8 giây đầu, 0,3 giây cuối ghìm yên | Như cú hãm nhưng càng ép sát thân, không chống. Đầu húc sát vách hoặc trụ, không hở. Đường lao xiên thì đầu ngoặt vào vách trong 0,1 giây | Húc trúng: thân dồn lại, dội ngược 2,8 u trong 0,3 giây, vỏ nứt bung, choáng váng suốt 5 giây. Bản 2D dùng dáng mở vỏ `BS-1_p2_open`, rồi lắc đầu, sập vỏ. Trúng người: hãm ngay tại chỗ trong 1 giây, vỏ không mở |
 | Đâm càng, vàng | 1,0 giây. P2-C1 kéo về sau vai, hai càng kia xòe giữ thân | 0,25 giây. Càng đó phóng dọc vệt bằng đốt lặp | 0,5 giây. Rút từ gốc |
 | Quét đuôi, đỏ | 1,0 giây. Thân cuộn lại, đuôi quấn sát người, gai lưng dựng | 0,3 giây. Cả thân xoay một vòng quanh tâm, đuôi duỗi ra tới 3 u | 0,5 giây. Đuôi văng quá đà rồi thả lỏng |
 
@@ -62,7 +62,7 @@ Lõi năng lượng phòng phóng điện là đòn của trụ, không ảnh h�
 |---|---|
 | Rời tổ, 2 giây | Thân tháo khỏi trụ, xúc tu cụt rụng, càng bung ra lần lượt |
 | Bay | Sóng uốn chạy từ đầu tới đuôi, nghiêng người khi đổi hướng, càng chèo lệch nhịp |
-| Lộ lõi sau khi đâm vách, 5 giây | Dùng dáng choáng `BS-1_p2_stagger`, càng buông thõng. P2-VO-T và P2-VO-P bật ra trong 0,2 giây, P2-LOI đập nhanh dần, 0,5 giây cuối hai mảnh vỏ rung báo sắp khép |
+| Lộ lõi sau khi đâm vách, 5 giây | Dùng dáng mở vỏ `BS-1_p2_open`, càng buông thõng. P2-VO-T và P2-VO-P bật ra trong 0,2 giây, P2-LOI đập nhanh dần, 0,5 giây cuối hai mảnh vỏ rung báo sắp khép |
 | Lõi trúng đạn | P2-LOI chớp, đầu giật ngược |
 | Lõi rạn một nấc, ba lần trước khi vỡ | P2-LOI đổi sang lớp nứt kế tiếp, hai mảnh vỏ sập lại trong 0,15 giây, đầu ngửa lên |
 | Chết, 1,5 giây | Lõi vỡ, vỏ văng, thân duỗi dần rồi trôi. Dùng dáng `BS-1_dead` |

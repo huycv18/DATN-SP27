@@ -158,3 +158,32 @@ Không số nào của đòn cần đổi để làm mẫu. Cú phóng 0,08 giâ
 2. Đâm càng, rồi Quật xúc tu. Làm đúng mốc giây trước, bụi và mảnh sau.
 3. Trúng đạn, neo vỡ.
 4. Quét càng bản tối thiểu, xúc tu lăn sát sàn.
+
+## 13. Đâm vách và lộ lõi (pha 2, GD-164)
+
+Chưa nằm trong mẫu pha 1. Ghi trước để rig pha 2 có đủ khớp. Luật ở `../gdd/he-thong/combat-driftlife.md` 69 tới 69g.
+
+**Lấy đà** 1,1 giây, phải khác hẳn cú hãm ngay từ 0,2 giây đầu:
+
+| Giây | Động tác |
+|---|---|
+| 0 tới 0,2 | Đầu ngửa, hàm mở 1,2, gầm. Ba càng ép sát thân |
+| 0,2 tới 0,8 | Lùi thẳng ra sau tới khi đủ 4 u đà. Thân cuộn chữ S sâu gấp rưỡi cú hãm, đuôi quấn sát |
+| 0,8 tới 1,1 | Ghìm yên, đầu hạ xuống chĩa đúng vệt, răng khép |
+
+**Húc và lộ lõi.** Mốc 0 là lúc mô phỏng tính chạm:
+
+| Giây | Thân và đầu | Ngực và lõi | Hiệu ứng |
+|---|---|---|---|
+| 0 tới 0,08 | Khựng 5 khung, chỉ Scrapmaw. Đầu bẹp vào vách, không hở. Thân dồn ngắn 15%, sóng chạy từ đầu xuống đuôi | Vỏ nứt | Mảnh vách, bụi, tiếng nặng. Không rung màn |
+| 0,08 tới 0,38 | Dội ngược 2,8 u, tới nơi đúng cùng lúc với mô phỏng (0,3 giây) hoặc trễ không quá 0,1 giây. Thân xoay quanh trục dọc và ngửa lên, đầu ngật ra sau | Hai mảnh vỏ bung trong 0,2 giây | Mảnh vỏ văng |
+| 0,38 tới 0,6 | Lưng chạm sàn, nảy một nhịp thấp | Lõi lộ hẳn từ 0,4 | Bụi dưới lưng |
+| 0,6 tới 4,5 | Choáng: đầu lắc chậm, càng buông thõng, đuôi giật nhẹ | Lõi đập nhanh dần | Trúng đạn thì theo GD-165 |
+| 4,5 tới 5,0 | Lắc đầu, càng co lại, thân lật về | Vỏ rung báo sắp khép, lõi vẫn thấy được | Không |
+| 5,0 | Vào đòn khép | Vỏ sập trong 0,15 giây | Tiếng sập |
+
+- **Ngực quay về camera.** Camera nhìn từ phía -X, -Z, chếch 45 độ. Từ 0,4 tới 4,5 giây, hướng ngực lệch khỏi hướng về camera không quá 30 độ, dù nó húc vách nào. Đầu và càng không che quá một phần tư mặt lõi trên màn.
+- **Lõi khớp vùng trúng.** Vùng trúng là vòng 1 u quanh tâm thân. Tim lõi trên hình cách tâm đó không quá 0,3 u trên màn.
+- **Rạn một nấc giữa chừng** thì bỏ qua đoạn 4,5 tới 5,0: vỏ sập ngay trong 0,15 giây, thân lật về trong 0,3 giây.
+- **Húc xiên** thì đầu ngoặt vuông góc với vách trong 0,1 giây trước khi dội.
+- **Trúng người** thì không có đoạn này: hãm tại chỗ bằng càng trong 1 giây, vỏ không nứt.
