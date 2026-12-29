@@ -4,7 +4,7 @@ import { DT } from '../core/loop.mjs';
 import { SCREEN_W, SCREEN_H } from '../core/camera.mjs';
 import { MAU as UI, MAU_HUD as H, phongHud } from '../ui/mau.mjs';
 import { SPECIES, FLY, creatureHeight } from './song.mjs';
-import { coDoc } from './nhan.mjs';
+import { coDoc, mepTren } from './nhan.mjs';
 
 // Mã màu chỉ viết ở src/ui/mau.mjs. Xuất lại cho các phần vẽ khác bám theo vật trong cảnh.
 export const WHITE = UI.chu;
@@ -124,7 +124,7 @@ function stateLabel(g, text, x, y, r, kind, duoi = false) {
   const height = size + 22;
   const above = y - r - 24 - height;
   const ben = duoi && y + r + 24 + height > SCREEN_H - SAFE.y; // dưới hết chỗ thì đặt cạnh vòng
-  const top = clamp(ben ? y - height / 2 : duoi || above < SAFE.y ? y + r + 24 : above, SAFE.y, SCREEN_H - SAFE.y - height);
+  const top = clamp(ben ? y - height / 2 : duoi || above < mepTren(SAFE.y) ? y + r + 24 : above, mepTren(SAFE.y), SCREEN_H - SAFE.y - height);
   const left = clamp(ben ? x + r + 56 : x - width / 2, SAFE.x, SCREEN_W - SAFE.x - width);
   const fill = kind === 'leaving' ? H.mat : H.tam;
   const ink = kind === 'leaving' ? H.lot : kind === 'slipping' || kind === 'immune' ? H.chuY : H.chu;
@@ -259,11 +259,11 @@ function card(g, x, y, item, taken) {
   const e = coDoc(30) / 30; // màn chạm chữ to lên thì thẻ to theo
   const CARD = { w: THE.w * e, h: THE.h * e, lift: THE.lift };
   const left = clamp(x - CARD.w / 2, SAFE.x, SCREEN_W - SAFE.x - CARD.w);
-  let top = clamp(y - CARD.lift - CARD.h, SAFE.y, SCREEN_H - SAFE.y - CARD.h);
+  let top = clamp(y - CARD.lift - CARD.h, mepTren(SAFE.y), SCREEN_H - SAFE.y - CARD.h);
   const hits = () => taken.find((t) => left < t.left + CARD.w && t.left < left + CARD.w && top < t.top + CARD.h && t.top < top + CARD.h);
   for (let other = hits(); other; other = hits()) {
     const up = other.top - CARD.h - 8;
-    if (up < SAFE.y) break;
+    if (up < mepTren(SAFE.y)) break;
     top = up;
   }
   taken.push({ left, top });
@@ -291,7 +291,7 @@ function dayQuaThe(cam, p, r, pl) {
 export function dinhKhungBat(cam, c, pl = null) {
   const { p, r } = vongQuanh(cam, c.x, c.z, c);
   const the = p.y - r - 24 - 26 - coDoc(32);
-  return the < SAFE.y || dayQuaThe(cam, p, r, pl) ? p.y - r - 8 : the;
+  return the < mepTren(SAFE.y) || dayQuaThe(cam, p, r, pl) ? p.y - r - 8 : the;
 }
 
 export function createCaptureHud({ calm = () => globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false } = {}) {

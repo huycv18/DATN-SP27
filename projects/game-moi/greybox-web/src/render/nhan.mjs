@@ -11,12 +11,14 @@ export const pxMay = (cua = globalThis) => Math.max(SCREEN_H / (cua.innerHeight 
 /** Cỡ chữ trên canvas: màn chạm thì không nhỏ hơn 14 px thật, máy tính giữ nguyên. */
 export const coDoc = (co) => (mayManCham() ? Math.max(co, 14 * pxMay()) : co);
 
-/** Màn chạm: chữ canh giữa ở x, đáy ở y mà rơi vào cụm Oxy hay bản đồ nhỏ thì tụt xuống dưới cụm. Trả y. */
+/** Màn chạm: mép trên cho chữ và thẻ trong cảnh, dưới dòng tên khu ở giữa màn (ui/cham.mjs .dt-bao). le: mép của máy tính. */
+export const mepTren = (le) => (mayManCham() ? Math.max(le, 38 * pxMay()) : le);
+/** Màn chạm: chữ canh giữa ở x, đáy ở y mà rơi vào cụm Oxy, bản đồ nhỏ hay dòng tên khu thì tụt xuống dưới. Vật đã ra khỏi mép trên thì thôi. Trả y. */
 export function neHud(x, y, rong, co) {
-  if (!mayManCham()) return y;
+  if (!mayManCham() || y < 0) return y;
   const px = pxMay();
   const chan = x - rong / 2 < 250 * px || x + rong / 2 > SCREEN_W - 190 * px; // bề rộng hai cụm ở ui/cham.mjs
-  return chan ? Math.max(y, 90 * px + co) : y;
+  return Math.max(y, (chan ? 90 * px : mepTren(0)) + co);
 }
 
 export const NEAR = 3; // u, tính từ người tới vật

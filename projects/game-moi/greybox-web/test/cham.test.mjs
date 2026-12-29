@@ -415,7 +415,9 @@ test('màn chạm 962 x 325: tên vật trên cảnh đủ 14 px thật, thanh c
     gan(co() * 325 / 1080, 14, 1e-6);
     const px = 1080 / 325;
     assert.ok(neHud(100 * px, 40 * px, 80 * px, 14 * px) >= 100 * px, 'dưới cụm Oxy thì tụt xuống');
-    assert.equal(neHud(288 * px, 200 * px, 0, 14 * px), 200 * px);
+    assert.equal(neHud(400 * px, 200 * px, 0, 14 * px), 200 * px);
+    assert.ok(neHud(480 * px, 20 * px, 80 * px, 14 * px) >= 50 * px, 'dưới dòng tên khu');
+    assert.equal(neHud(480 * px, -9, 80 * px, 14 * px), -9, 'vật ra khỏi màn thì tên ra theo');
   } finally {
     datManCham(false);
     delete globalThis.innerWidth;
