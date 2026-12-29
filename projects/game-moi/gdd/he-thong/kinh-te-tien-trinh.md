@@ -359,7 +359,8 @@ Mỗi lần thua boss tốn thêm khoảng 4,3 phút (người trung bình) và 
 | Chỉ Quặng +100% | 121 | 1,1 | 1.075 |
 | Đổi trọng số node sang Quặng, số node giữ nguyên (gd-world) | 127 | 1,6 | 1.237 |
 
-- Chỗ nghẽn là túi 30 kg, mỗi chuyến đã mang về khoảng 28 kg. Vì vậy không đổi chỗ rải node.
+- Bảng trên tính người chơi vào phòng Scrapmaw với 255 Oxy. Với bình 360 mức đúng là 285 (gd-combat đang sửa `sim/scrapmaw.mjs`). Đo lại với 285: không thêm là 126 phút và 1,4 tối trống, chỉ Quặng +25% là 119 và 1,1, chỉ Quặng +50% là 117 và 0,9, Quặng và Mảnh vỡ trôi +50% là 116 và 0,95. Như vậy mốc 120 phút đạt được, tối trống thì vẫn còn.
+- Chỗ nghẽn là túi 30 kg, mỗi chuyến đã mang về khoảng 28 kg. Bản 148 không đổi chỗ rải node. Mức Quặng +25% ở khu Gần và Giữa là đề xuất cho bản 149.
 - Map theo ngày không làm kẹt ai: chuyến chiều chỉ mang về ít hơn khoảng 2 kg, dài gần bằng chuyến sáng. Buổi chiều cạn vật liệu bắt buộc gần như chỉ gặp ở người tham (18% lượt chơi), sang ngày sau là có lại.
 - Thu nhập giảm là do thưa Driftlife gần trạm. Mỗi chuyến đầu game mang về khoảng 6 mẫu thay vì 10, nên một phiên thu ít hơn khoảng 14%.
 - Lead chốt giữ giá (mục 10, câu 8). Lúc chốt, mua cả Oxy và Cargo ra 125 phút. Với bảy món mới là 141 phút.
