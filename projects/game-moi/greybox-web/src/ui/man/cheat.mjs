@@ -13,6 +13,8 @@ const HOI = {
 };
 const KIEU = `.cheat-nut,.cheat-van{${bienCss()};position:fixed;z-index:31}
 .cheat-nut{min-width:56px;height:48px;padding:0 8px;border:2px solid var(--ui-amber);border-radius:12px;background:var(--ui-phu-toi);color:var(--ui-chu);font:700 14px ${PHONG};touch-action:manipulation}
+.cheat-nut.thap{border:0;background:none;padding:0 0 16px}
+.cheat-nut.thap::before{content:'';position:absolute;inset:0 0 16px;z-index:-1;border:2px solid var(--ui-amber);border-radius:10px;background:var(--ui-phu-toi)}
 .cheat-van{transform:translateX(-50%);pointer-events:none;padding:2px 10px;border-radius:8px;background:var(--ui-amber);color:var(--ui-muc);font:800 12px ${PHONG}}
 .cheat-nut[hidden],.cheat-van[hidden]{display:none}
 .ui-man-lop .dt-man .giua.cheat-luoi{bottom:calc(var(--mb) + 72px)}
@@ -101,7 +103,7 @@ export function moCheat({ ctx, trang, viec, luu, khung, duoc, dung }) {
     return goc;
   }
 
-  // Nút đứng cạnh nút tạm dừng (đang bay), cạnh hàng nút trạm (ở trạm), không có hai thứ đó thì ở góc trên phải.
+  // Nút đứng cạnh ô Tally (ở trạm), cạnh nút tạm dừng (đang bay, ở cảng), không có thì ở góc trên phải.
   const nutMo = el('button', 'cheat-nut', 'Cheat');
   nutMo.type = 'button';
   nutMo.addEventListener('pointerup', mo);
@@ -118,7 +120,15 @@ export function moCheat({ ctx, trang, viec, luu, khung, duoc, dung }) {
     const k = khung.getBoundingClientRect();
     chuVan.style.left = `${k.left + k.width / 2}px`;
     chuVan.style.top = `${k.top + 2}px`;
-    const canh = thay('.dt .dung') ?? thay('.dt-tram button');
+    // Hàng ô Tally thấp hơn 48 px (dưới nó là khung nhiệm vụ): vẽ nút cao 32, vùng chạm vẫn 48.
+    const tally = ctx.game.where === 'station' ? thay('.ui-tram .ui-dam') : null;
+    nutMo.classList.toggle('thap', !!tally);
+    if (tally) {
+      nutMo.style.left = `${tally.left - nutMo.offsetWidth - 8}px`;
+      nutMo.style.top = `${tally.top + tally.height / 2 - 16}px`;
+      return;
+    }
+    const canh = thay('.dt .dung');
     const duoi = canh && ctx.game.where === 'port'; // trong phiên bán, ô Tally nằm ngay trái nút tạm dừng
     nutMo.style.left = `${duoi ? canh.right - nutMo.offsetWidth : canh ? canh.left - nutMo.offsetWidth - 10 : k.right - nutMo.offsetWidth - 10}px`;
     nutMo.style.top = `${duoi ? canh.bottom + 8 : canh ? canh.top + (canh.height - 48) / 2 : k.top + 10}px`;
