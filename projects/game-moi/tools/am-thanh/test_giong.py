@@ -80,6 +80,45 @@ try:
     raise AssertionError('thiếu khóa phải dừng')
 except SystemExit as e:
     assert 'ELEVENLABS_API_KEY' in str(e.code)
+
+
+# Phép đo của GDM cho 24 câu GD-175: chỉ soi file đã đưa vào am-thanh/goc/giong (chưa thu lại thì không có gì để soi)
+def do_cau(x, sr):
+    """(giây có tiếng kể cả khoảng nghỉ, các khoảng nghỉ giữa câu, mức dB của phần có tiếng)."""
+    n = sr // 50  # khung 20 ms
+    nl = np.sqrt([np.mean(x[i:i + n] ** 2) for i in range(0, len(x) - n + 1, n)])
+    co = np.flatnonzero(nl > nl.max() / 56)  # lặng: thấp hơn khung to nhất 35 dB
+    nghi = [(b - a - 1) / 50 for a, b in zip(co, co[1:]) if b - a > 1]
+    return (co[-1] - co[0] + 1) / 50, nghi, 20 * np.log10(np.sqrt(np.mean(nl[co] ** 2)))
+
+
+t1 = np.sin(2 * np.pi * 200 * np.arange(8000) / 8000)
+giay, nghi, muc = do_cau(np.r_[0 * t1, t1, 0 * t1[:3600], .5 * t1, 0 * t1], 8000)
+assert abs(giay - 2.45) < .03 and len(nghi) == 1 and abs(nghi[0] - .45) < .03 and abs(muc + 5) < .5
+
+THAP_HON = {'VO_LIN_26': ('VO_LIN_25', 6), 'VO_BRA_06': ('VO_BRA_05', 4), 'VO_BRA_07': ('VO_BRA_05', 5)}
+def soi(thu_muc):
+    do, loi = {}, []
+    for c in g.bang((g.GOC_THAT / 'ban-giao' / 'long-tieng' / 'kich-ban-thu-gd175.md').read_text(encoding='utf-8')):
+        f = thu_muc / f"{c.get('Mã')}.wav"
+        if 'Giây' not in c or not f.exists():
+            continue
+        sr, x = wavfile.read(f)
+        giay, nghi, muc = do[c['Mã']] = do_cau(x / (32768 if x.dtype == np.int16 else 1), sr)
+        chuan = float(c['Giây'].replace(',', '.'))
+        if abs(giay / chuan - 1) > .2:
+            loi.append(f"{c['Mã']}: dài {giay:.1f} s, kịch bản {chuan} s")
+        if sum(d >= .35 for d in nghi) < c['Chỗ ngắt'].count('//'):
+            loi.append(f"{c['Mã']}: thiếu khoảng nghỉ ở dấu //")
+    for ma, (goc_cau, db) in THAP_HON.items():
+        if ma in do and not (goc_cau in do and abs(do[goc_cau][2] - do[ma][2] - db) <= 1.5):  # shortcut: dung sai 1,5 dB tự đặt
+            loi.append(f'{ma}: phải thấp hơn {goc_cau} {db} dB')
+    return do, loi
+
+
+do, loi = soi(g.GOC_THAT / 'am-thanh' / 'goc' / 'giong')
+assert not loi, '\n'.join(loi)
+print(f'đã soi {len(do)}/24 câu GD-175')
 print('ĐẠT test_giong')
 
 try:  # phần VieNeu chỉ chạy được bằng python của C:/Users/AHy/VieNeu-TTS
@@ -98,6 +137,8 @@ else:
         y = v.gian(t, toc)
         assert abs(v.np.argmax(abs(v.np.fft.rfft(y))) * g.SR / len(y) - 200) < 4 and abs(len(y) * toc / g.SR - 1) < .12
     assert len(v.rut_lang(v.np.concatenate([t, 0 * t, t]))) < 2.3 * g.SR
+    ra2 = v.ghep([t, t], ['//'], 2.6)
+    assert abs(len(ra2) / g.SR - 2.6) < .15 and abs(do_cau(ra2, g.SR)[1][0] - .6) < .2
     moi = g.GOC_THAT / 'ban-giao' / 'long-tieng' / 'kich-ban-thu-gd175.md'
     ten2 = v.bang_doc(moi)
     cau2 = [c for c in g.bang(moi.read_text(encoding='utf-8')) if c.get('Mã', '').startswith('VO_')]

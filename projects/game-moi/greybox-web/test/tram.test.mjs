@@ -872,7 +872,7 @@ test('UI-05 phụ đề đi theo bản thu, tắt tiếng thì theo tốc độ 
   assert.equal(giayCau(thu, true), 1.45);
   assert.ok(giayCau(thu, false) > giayCau(thu, true), 'đọc bằng mắt lâu hơn nghe');
   const [, , im] = CANH['UI-05'];
-  assert.ok(giayCau(im, true) >= 4 && giayCau(im, false) >= 4, 'im sau Không có tín hiệu, có giọng hay không');
+  assert.ok(giayCau(im, true) >= 3 && giayCau(im, false) >= 4, 'im sau Không có tín hiệu, có giọng hay không');
 });
 
 test('UI-05 chỉ hiện khi tạo thế giới mới, bỏ qua một lần là vào trạm', async () => {

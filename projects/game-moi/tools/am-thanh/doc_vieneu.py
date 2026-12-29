@@ -22,6 +22,14 @@ IM_SAU = {'VO_EMB_10': 2}  # giây lặng nối sau câu: cảnh tỉnh dậy đ
 VAI = {'Trạm Ember': (0, 4.8), 'Ingrid': (0, 5.0), 'Linh': (1, 5.5), 'Tikko': (4, 5.6), 'Bram': (-5, 4.7)}  # nửa cung, tiếng mỗi giây
 
 
+NGHI = {'/': .2, '//': .45}  # giây nghỉ theo dấu ở cột Chỗ ngắt
+NGHI_TOI_DA = {'/': .35, '//': .8}
+THAP_HON = {'VO_LIN_26': 6, 'VO_BRA_06': 4, 'VO_BRA_07': 5}  # dB dưới mức chung, câu gốc LIN_25 và BRA_05 ở mức chung
+
+# Ba câu máy đọc nhanh hơn kịch bản quá 20%: chỉ đổi chỗ ngắt và dấu câu đưa cho máy, không đổi chữ
+CHO_NGAT = {'VO_EMB_10': 'Không có, / tín hiệu.', 'VO_BRA_06': 'Nói lại / lần nữa... được hông?', 'VO_LIN_27': 'Có đường, / qua Rạn vụn rồi.'}
+
+
 def bang_doc(them=None):
     hang = [h for f in (g.KICH_BAN, them) if f for h in g.bang(Path(f).read_text(encoding='utf-8'))]  # file sau đè file trước
     return dict(sorted(((h['Chữ'], h['Máy đọc']) for h in hang if h.get('Máy đọc')), key=lambda x: -len(x[0])))
@@ -78,21 +86,59 @@ def gian(x, v):
     return y[co[0]:co[-1] + 1] if len(co) else y
 
 
-def doc(may, cau, ten, cung=None):
-    chu = chu_doc(cau, ten)
-    doi_cung, nhip = VAI[cau['Giọng']]
-    luot = []
+def cac_luot(may, chu):
+    ra = []
     for k in range(SO_LUOT):
         np.random.seed(k)
         x = rut_lang(g.xu_ly(np.asarray(may.infer(chu, voice=GIONG, temperature=.85 + .05 * k, top_k=50), float), g.SR))
-        luot.append((len(x) / g.SR, len_xuong(x), x))
-    giua = np.median([l[0] for l in luot])
-    x = max((l for l in luot if .8 * giua <= l[0] <= 1.2 * giua), key=lambda l: l[1])[2]
-    x = gian(x, float(np.clip(nhip * len(x) / g.SR / len(re.findall(r'\w+', chu)), .92, 1.25)))
+        ra.append((len(x) / g.SR, len_xuong(x), x))
+    return ra
+
+
+def ghep(doan, dau, giay):
+    """Nối các cụm bằng khoảng nghỉ theo dấu, đổi tốc độ tối đa 10% rồi nới khoảng nghỉ cho gần thời lượng kịch bản."""
+    nghi = [NGHI[d] for d in dau]
+    v = float(np.clip(sum(map(len, doan)) / g.SR / max(giay - sum(nghi), .3), .9, 1.1))
+    doan = [gian(x, v) for x in doan]
+    thieu = giay - sum(map(len, doan)) / g.SR - sum(nghi)
+    if thieu > 0 and nghi:
+        du = [NGHI_TOI_DA[d] - NGHI[d] for d in dau]
+        nghi = [n + min(1, thieu / sum(du)) * d for n, d in zip(nghi, du)]
+    ra = [doan[0]]
+    for n, x in zip(nghi, doan[1:]):
+        ra += [np.zeros(int(n * g.SR)), x]
+    return np.concatenate(ra)
+
+
+def doc_cum(may, cau, ten):
+    """Đọc từng cụm theo dấu / và //, mỗi cụm giữ lượt gần độ dài kịch bản nhất mà còn lên xuống giọng."""
+    phan = re.split(r'\s*(//|/)\s*', CHO_NGAT.get(cau.get('Mã'), cau['Chỗ ngắt']))
+    chu, dau = [chu_doc({**cau, 'Lời': p}, ten) for p in phan[::2]], phan[1::2]
+    giay = float(cau['Giây'].replace(',', '.'))
+    am = [len(re.findall(r'\w+', c)) for c in chu]
+    doan = []
+    for c, n in zip(chu, am):
+        dich = (giay - sum(NGHI[d] for d in dau)) * n / sum(am)
+        luot = cac_luot(may, c)
+        gan = [l for l in luot if .85 * dich <= l[0] <= 1.15 * dich]
+        doan.append((max(gan, key=lambda l: l[1]) if gan else min(luot, key=lambda l: abs(l[0] - dich)))[2])
+    return ghep(doan, dau, giay)
+
+
+def doc(may, cau, ten, cung=None):
+    doi_cung, nhip = VAI[cau['Giọng']]
+    if cau.get('Chỗ ngắt') and cau.get('Giây'):
+        x = doc_cum(may, cau, ten)
+    else:
+        chu = chu_doc(cau, ten)
+        luot = cac_luot(may, chu)
+        giua = np.median([l[0] for l in luot])
+        x = max((l for l in luot if .8 * giua <= l[0] <= 1.2 * giua), key=lambda l: l[1])[2]
+        x = gian(x, float(np.clip(nhip * len(x) / g.SR / len(re.findall(r'\w+', chu)), .92, 1.25)))
     cung = doi_cung if cung is None else cung
     if cung:
         x = librosa.effects.pitch_shift(x, sr=g.SR, n_steps=cung)
-    return g.xu_ly(x, g.SR, cau['Lọc'] == 'Có')
+    return g.xu_ly(x, g.SR, cau['Lọc'] == 'Có') * 10 ** (-THAP_HON.get(cau.get('Mã'), 0) / 20)
 
 
 def main():

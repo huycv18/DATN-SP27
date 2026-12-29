@@ -40,10 +40,6 @@ function acGia() {
 const MA_CANH = [...new Set([...Object.values(CANH).flat(), ...Object.values(BONG_BONG)].map((d) => d.ma))];
 const MA_GIONG = [...MA_CANH, ...Object.values(NHOM).flat()];
 const giongGia = { am: MA_GIONG.map((ten) => ({ ten, file: [{ am: btoa(ten) }] })) }; // giải nén giả trả lại đúng mã
-const CHUA_THU = [ // hiện chữ không tiếng cho tới khi bản thu đạt test_giong.py (GDM trả lại giọng GD-175)
-  'VO_EMB_08', 'VO_EMB_09', 'VO_EMB_10', 'VO_EMB_11', 'VO_ING_12', 'VO_ING_13', 'VO_LIN_19', 'VO_LIN_20', 'VO_LIN_21', 'VO_EMB_12', 'VO_TIK_C18_4', 'VO_TIK_C18_5',
-  'VO_LIN_22', 'VO_ING_14', 'VO_LIN_23', 'VO_LIN_24', 'VO_EMB_13', 'VO_BRA_05', 'VO_LIN_25', 'VO_BRA_06', 'VO_LIN_26', 'VO_BRA_07', 'VO_BRA_08', 'VO_LIN_27',
-];
 const xaHang = () => new Promise((xong) => setImmediate(xong));
 const goiGia = { le: 0.25, am: GOI.am.map((a) => ({ ...a, file: a.file.map((f) => ({ ...f, am: '' })) })) };
 async function may(them) {
@@ -488,11 +484,10 @@ test('nút giao diện: bấm, xác nhận, quay lại, rê chuột. Nút tắt 
 });
 
 // ---- Giọng đọc (GD-128) ----
-test('gói giọng: mỗi mã trong thoai.mjs và mỗi câu ngắn đều có tiếng trừ câu chưa thu, dưới 1,5 MB', () => {
+test('gói giọng: mỗi mã trong thoai.mjs và mỗi câu ngắn đều có tiếng đủ 49 câu, dưới 1,5 MB', () => {
   const goi = docJson('am-thanh/bo-giong.json');
   assert.equal(MA_CANH.length, 29);
-  for (const ma of CHUA_THU) assert.ok(MA_CANH.includes(ma), `${ma} không còn trong thoại`);
-  assert.deepEqual(goi.am.map((a) => a.ten).sort(), MA_GIONG.filter((ma) => !CHUA_THU.includes(ma)).sort());
+  assert.deepEqual(goi.am.map((a) => a.ten).sort(), [...MA_GIONG].sort());
   assert.ok(JSON.stringify(goi).length < 1.5e6);
   for (const a of goi.am) assert.ok(a.file[0].dai > 0.3 && a.file[0].am.startsWith('T2dnU'), `${a.ten} phải là Ogg`);
 });

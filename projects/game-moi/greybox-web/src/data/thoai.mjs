@@ -12,11 +12,11 @@ const c = (ma, ten, cau) => ({ ma, ten, cau, mat: MAT[ma] });
 // Câu dưới tờ hình vẽ trong Sổ tay, hiện sau khi Linh dịch (strings.tsv notebook.ve_tikko).
 export const GHI_CHU_TIKKO = 'Linh dịch: trong xác Cinder có con vật quấn quanh lõi sáng. Tàu Oru gọi nó là Con Ôm Sáng.';
 export const CANH = {
-  'UI-05': [ // giay (độ dài bản thu) chỉ thêm khi câu có giọng, không có thì phụ đề theo độ dài chữ. lang: khoảng im sau câu
-    c('VO_EMB_08', 'Trạm Ember', 'Buồng ngủ đông đã mở. Chào mừng trở lại.'),
-    c('VO_EMB_09', 'Trạm Ember', 'Đang kết nối với tàu mẹ Cradle.'),
-    { ...c('VO_EMB_10', 'Trạm Ember', 'Không có tín hiệu.'), lang: 2 },
-    c('VO_EMB_11', 'Trạm Ember', 'Neo đã hỏng. Trạm đang trôi.'),
+  'UI-05': [ // giay: độ dài bản thu, phụ đề đi theo. lang: khoảng im sau câu, đã nằm trong bản thu
+    { ...c('VO_EMB_08', 'Trạm Ember', 'Buồng ngủ đông đã mở. Chào mừng trở lại.'), giay: 2.7 },
+    { ...c('VO_EMB_09', 'Trạm Ember', 'Đang kết nối với tàu mẹ Cradle.'), giay: 2.4 },
+    { ...c('VO_EMB_10', 'Trạm Ember', 'Không có tín hiệu.'), giay: 3.3, lang: 2 },
+    { ...c('VO_EMB_11', 'Trạm Ember', 'Neo đã hỏng. Trạm đang trôi.'), giay: 2.3 },
   ],
   'C1.2': [], // cảnh không chữ, dựng ở ui/man/neo.mjs
   'C1.4': [
