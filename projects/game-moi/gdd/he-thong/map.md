@@ -24,6 +24,7 @@ MVP có một dải là Vành đai ngoài, chia ba khu Gần, Giữa, Xa, và m�
 | Bản đồ | Minimap, World Map, Fog of War chỉ trên UI | LOCKED D-EXP-49 |
 | Hazard | Luôn có đường né và có cơ hội đi kèm | LOCKED D-EXP-52, D-EXP-53 |
 | Hazard MVP | Mảnh trôi, Cáp chập, Ống xì | PROPOSED I-C1-02 |
+| Chuyến đầu | Map chọn sẵn, đồ rơi cố định đủ sửa Khoang neo, áp cho tới khi sửa xong (mục 2.4.1) | PROPOSED (GD-166) |
 | Ban đêm | Cùng 4 loài, đổi phân bố, không quest bắt buộc | LOCKED D-EXP-54, D-C1-07, D-C1-08 |
 | Station Cinder | Một map dựng tay, ba khu mở tuần tự | LOCKED D-C1-05 |
 | Mật độ, tỷ lệ loài, số lượng | Có số thử cho Vành đai ngoài ban ngày, thưa ở Gần và Giữa, dày ở Xa, bảng ở mục 3.6 | PROPOSED, còn lại TBD-08 |
@@ -85,7 +86,7 @@ Bốn câu hỏi người chơi tự hỏi trong một chuyến:
 3. Về lúc nào và về bằng lối nào: quay lại Recovery Corridor, tới Beacon đã thấy, hay liều đi tìm Beacon.
 4. Dùng pha này để khai thác bãi vỡ hay vào Cinder làm tiếp truyện.
 
-Một phút đầu của chuyến đầu tiên: người chơi trôi ra khỏi cửa khí vào Ember Mooring. Chỗ này không có hazard, không có loài tấn công. Phế liệu trôi trong tầm tay. Phía xa có một vỏ xác lớn nháy đèn, đó là Cinder. Một mảnh vỡ trôi ngang phía trước, kéo theo vệt bụi đủ dài để kịp tránh.
+Một phút đầu của chuyến đầu tiên: người chơi trôi ra khỏi cửa khí vào Ember Mooring. Chỗ này không có hazard, không có loài tấn công. Phế liệu trôi trong tầm tay, món này dẫn mắt tới món kia (mục 2.4.1). Phía xa có một vỏ xác lớn nháy đèn, đó là Cinder.
 
 - Pillar: CP1 (khung quen, nội dung lạ, vùng mở theo truyện) và CP2 (đi sâu thì được nhiều nhưng khó về).
 - Không làm: chỉ đường tự động, đánh dấu tài nguyên, vùng mới chỉ khác màu.
@@ -171,6 +172,36 @@ Số từng hazard ở mục 3.5. Tất cả chờ greybox (TBD-09).
 12. Quanh trạm: một nhóm Driftmoth luôn ở 12 đến 16 u trước cửa khí, để vừa bay ra là thấy. Loài tấn công cách cửa khí ít nhất 40 u (PROPOSED, `EmberCreatureDistance`, `AttackerMinDistanceFromEmber`).
 
 Khác biệt giữa các chuyến phải đến từ loại nội dung và vị trí. Không tăng mật độ chỉ để kéo dài chuyến: Oxy và Cargo thay nhau làm giới hạn tùy hoạt động (LOCKED D-EXP-67).
+
+#### 2.4.1 Chuyến đầu
+
+Một chuyến ngắn, có dẫn, nhặt đồ trên đường là đủ sửa Khoang neo (GD-166). Bảng chỗ đặt ở `config/chuong-1/FirstTripNode.csv`. Kiểm bằng `tools/kiem-chuyen-dau.mjs`. Cả mục này PROPOSED.
+
+1. **Khi nào áp.** Mọi chuyến bay khi Khoang neo còn hỏng đều dùng cùng một map, seed `SEED_DAU` (đang là 47), với cùng bộ đồ bảo đảm. Chuyến đầu thua hoặc về thiếu đồ thì chuyến sau vẫn đủ. Khoang neo sửa xong thì từ chuyến kế tiếp map sinh như mục 2.9.
+2. **Đường đi.** Một vòng 73 u quanh cửa khí, xa nhất 31 u: ra khỏi cửa khí, qua hai vòng sáng ở (12, 36) và (19, 36), gom phế liệu ở bến, vòng xuống phía nam qua node khoan và hai hòm, rồi vào Recovery Corridor ở (-3, 5,5). Từ chỗ thứ tư trở đi, hai chỗ liền nhau cách không quá 8 u, nên đứng chỗ này thấy chỗ kế tiếp.
+3. **Đồ rơi cố định**, không bốc thăm theo bảng rơi:
+
+| Thứ tự | Vật | x, y (u) | Rơi ra |
+|---|---|---|---|
+| 1 | Phế liệu rời | 6, 35 | 2 RES-101 |
+| 2 | Phế liệu rời | 9, 34 | 2 RES-102 |
+| 3 | Phế liệu rời | 8,5, 37 | 2 RES-101 |
+| 4 | Phế liệu rời | 20, 33 | 2 RES-101 |
+| 5 | Phế liệu rời | 22,5, 34,5 | 2 RES-101 |
+| 6 | Phế liệu rời | 22,5, 31,5 | 2 RES-101 |
+| 7 | Phế liệu rời | 24,5, 26 | 2 RES-102, 1 RES-104 |
+| 8 | Node khoan SLV-102 | 22,5, 20,5 | 2 RES-103 |
+| 9 | Phế liệu rời | 18,5, 16 | 2 RES-101 |
+| 10 | Hòm SLV-104 | 14,2, 12,6 | 2 RES-101, 2 RES-102, 1 RES-104 |
+| 11 | Phế liệu rời | 9,5, 9 | 2 RES-102, 1 RES-104 |
+| 12 | Hòm SLV-104 | 5, 5,5 | 2 RES-101, 2 RES-102, 1 RES-104 |
+
+4. **Nhặt sót vẫn đủ.** Bỏ sót 3 trong 11 chỗ nhặt, kể cả 3 chỗ xấu nhất, vẫn còn 10 RES-101, 4 RES-102, 1 RES-104. Đây là trần cho giá sửa Khoang neo. Node khoan chỉ để học khoan, giá sửa neo không được cần RES-103.
+5. **Dấu hướng** chỉ tới chỗ chưa nhặt kế tiếp. Đủ đồ sửa neo thì chuyển sang chỉ Recovery Corridor, kể cả khi còn chỗ chưa nhặt. Chưa đủ mà đã hết đường thì chỉ về chỗ sót gần nhất. Oxy còn 50% thì luôn chỉ đường về.
+6. **An toàn.** Không loài tấn công trong 40 u quanh đường, không hazard trong 14 u. Driftmoth của bến vẫn ở đó.
+7. **Vật khác của map giữ nguyên.** Vật của map nằm trùng chỗ trong bảng thì bảng thay vào, không thêm món thứ hai.
+
+Ví dụ: giá sửa neo là 10 RES-101. Người mới quên ba món RES-101 ở bến và không mở hòm đầu, nên mở xong hòm thứ hai còn thiếu 2, dấu hướng quay lại hòm đầu. Mở xong thì đủ, dấu chuyển sang hành lang ngay bên cạnh.
 
 ### 2.5 Lối về: Recovery Corridor và Recall Beacon
 
@@ -1371,3 +1402,4 @@ Nguồn: D-EXP-49, 51, 56, 58, 59, 62, 65. Không cửa, công tắc hay boss n�
 | 2026-12-25 | Thêm hai khung va chạm ở bến Ember, thân cẩu và dãy tủ cao (6.4). Hình map còn lại không đổi | Bến có tranh thật, GDM duyệt, Lead cho triển khai (GD-113) | gd-world |
 | 2026-12-25 | Station Cinder thêm chín cụm có va chạm giữa phòng ở C2, C3, C5, C7 (6.5). Lối né ở C2 từ y 3 đến 9 còn y 5,4 đến 9. Đường kéo buồng không đổi | Lead chê phòng trống, GDM giao (GD-113) | gd-world |
 | 2026-12-25 | Quái đông gấp 2,2 lần, rải bám đường bay, cách vật cản 1 u, loài tấn công cách trạm 40 u (2.4 ý 10 đến 12, 3.6, 3.9). Đo lại 8.1, 8.2, thêm 8.3 | Lead: "Mật độ và số lượng quái cực ít và rất thấp" (GD-125) | GDM giao, Dev 5 |
+| 2026-12-29 | Thêm chuyến đầu có dẫn, đồ rơi cố định (2.4.1). Bỏ mảnh vỡ trôi ngang ở phút đầu (mục 1) | Lead: đi phiên đầu là đủ đồ sửa neo (GD-166) | gd-world |

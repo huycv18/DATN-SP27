@@ -16,6 +16,7 @@ Số để dựng và chơi thử chương 1. Mỗi dòng có cột Status: LOCK
 | `ItemDefinition.csv` | Tên, kg | |
 | `ResourceNode.csv`, `LootGroup.csv`, `LootEntry.csv` | Độ bền, dụng cụ, bảng rơi | `Kind`, `OpenHoldDuration`: node gộp chung với hòm |
 | `SpawnEntry.csv` | Tỷ lệ node theo loại chunk, loài theo khu, ban ngày | `ChunkType` |
+| `FirstTripNode.csv` | Chỗ nhặt và đồ rơi cố định của chuyến đầu (map.md 2.4.1). `LootFixed`: `ItemID:số`, cách nhau bằng dấu chấm phẩy. Kiểm bằng `tools/kiem-chuyen-dau.mjs` | bảng mới (GD-166), chưa vào registry |
 | `CreatureStats.csv` | HP, kg, số con, tầm và góc nhìn | `MinGroupSize`, `MaxGroupSize`, `DetectionRadius`, `DetectionAngle`, `GroupFleeEnabled`: gốc ở bảng spawn và cảm nhận |
 | `CreatureDefinition.csv` | Nối một loài với các hồ sơ bên dưới. `AttackSetID` trống là loài không có đòn | |
 | `CreatureMovement.csv` | Tốc độ, gia tốc, xoay của 4 loài và Scrapmaw pha 2 | |
