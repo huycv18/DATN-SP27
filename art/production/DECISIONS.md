@@ -136,3 +136,4 @@
 | 2026-12-24 | **Không dựng lại `concept-art.html` mỗi lần thay hình** (Lead dặn, GDM chuyển lời). Thay hình xong chỉ commit hình, đổi tên file thì sửa danh sách trong `dung_html.py`. Trang HTML chỉ dựng khi Lead hỏi | Lead |
 | 2026-12-25 | Lead: "Hãy để GPT tham gia vào sản xuất Art". GPT vẽ cảnh và cụm máy trên bản khối của Claude, góp ý bố cục và soi chéo. Claude lo bố cục, cắt lớp, nghiệm thu. Cách làm: `production/cach-lam-voi-gpt.md` | Lead |
 | 2026-12-25 | **Vũ khí và dụng cụ là đồ hai tay, style giữ bộ trong Demo.** Lead chốt bảy dáng trên `C/20-vu-khi/hai-tay-v1.png`: "Lấy cả ba dáng A". Rifle kiểu bắn tỉa, Stasis kiểu gây mê, Salvage cưa đĩa, Tether súng phóng vác hông, Thermal lưỡi nung cán dài, Drill và Bộ kích nguồn dáng 1 | Lead |
+| 2026-12-29 | Hạn mức GPT dùng chung với Codex viết mã của Tech Lead. Khung 5 giờ từ 70% trở lên thì chỉ vẽ thứ đang chặn bản sắp ra, còn lại để khung sau. Ưu tiên dùng lại tranh cũ, cắt ghép bằng script | GDM |
