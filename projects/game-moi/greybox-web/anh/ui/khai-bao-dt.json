@@ -919,12 +919,12 @@
   "dt-phanh": {
    "file": "ui/dt-phanh.webp",
    "anh": [
-    132,
+    148,
     132
    ],
    "kb": 4.8,
    "hop": [
-    56,
+    64,
     56
    ],
    "tran": [
@@ -933,17 +933,17 @@
     5,
     5
    ],
-   "dung": "Phanh, chữ cỡ 14 ở tâm (28; 42,5)"
+   "dung": "Phanh, chữ cỡ 14 ở tâm (32; 41,5)"
   },
   "dt-dash": {
    "file": "ui/dt-dash.webp",
    "anh": [
-    132,
+    148,
     132
    ],
    "kb": 4.8,
    "hop": [
-    56,
+    64,
     56
    ],
    "tran": [
@@ -957,12 +957,12 @@
   "dt-dash-khoa": {
    "file": "ui/dt-dash-khoa.webp",
    "anh": [
-    132,
+    148,
     132
    ],
-   "kb": 4.5,
+   "kb": 4.6,
    "hop": [
-    56,
+    64,
     56
    ],
    "tran": [

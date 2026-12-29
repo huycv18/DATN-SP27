@@ -58,7 +58,7 @@ def dai(m, mon, cam):
     m.dat("dt-dai-lung", 363, 265); [m.dat("dt-dc-" + ("trong" if not ma else "cam" if i == cam else "thuong"), 379 + i * 52, 257) for i, ma in enumerate(mon)]; [m.vat(ma, 403 + i * 52, 280, 38) for i, ma in enumerate(mon) if ma]
 def hud(m):
     oxy(m, 287, 330); muc_tieu(m); m.dat("dt-tam", 754, 8, 48, 48); [m.o(x, 22, x + 5, 42, CHU) for x in (770, 781)]; m.dat("dt-tam", 810, 8, 112, 80); m.chu(866, 48, "(bản đồ)", 14, CHU, 600); can(m, 92, 237, "bay", 26, -20, True); can(m, 870, 237, "ngam")
-    for t, x, y in (("Phanh", 789, 202), ("Dash", 781, 274)): m.dat(f"dt-{t.lower()}", x - 28, y - 28); m.chu(x, y + 14.5, t, 14, CHU, 600)
+    for t, x, y in (("Phanh", 785, 202), ("Dash", 777, 274)): m.dat(f"dt-{t.lower()}", x - 32, y - 28); m.chu(x, y + 13.5, t, 14, CHU, 600)      # rộng 64, mép phải giữ chỗ cũ để không đè đế cần
     nut_tui(m, 708, 271, 19.4, 30); dai(m, ("TOL-601", "TOL-604", "TOL-602", "TOL-606"), 1); nut_viec(m, 862, 140, "Khoan", "TOL-604")
 
 # ---------------------------------------------------------------- túi mở. x0: dời cả túi
@@ -90,7 +90,7 @@ def trang_thai():
     viec = (("Khoan", "TOL-604"), ("Nhặt", "dt-h-nhat"), ("Mở", "dt-h-mo"), ("Bắt", "dt-h-bat"), ("Kéo", "dt-h-keo"), ("Cắm nguồn", "dt-h-nguon"), ("Về trạm", "dt-h-ve"), ("Qua cổng", "dt-h-cong"))
     for k, (t, h) in enumerate(viec): nut_viec(m, 480 + k % 4 * 138, 384 + k // 4 * 62, t, h, "bam" if t == "Bắt" else "thuong")
     for k, (t, tt) in enumerate((("Giữ: Làm mát", "thuong"), ("Giữ: Mở khóa", "thuong"), ("Chế và nâng cấp", "thuong"), ("Chuẩn bị ra ngoài", "thuong"), ("cần Mining Drill bậc 2", "khoa"), ("Cần Bộ kích nguồn", "khoa"))): nut_viec(m, 1034 + k % 3 * 138, 412 + k // 3 * 58, t, None, tt)
-    m.dat("dt-dash-khoa", 1440, 392); m.chu(1468, 434.5, "Dash", 14, CHU, 600); m.dat("dt-dc-trong", 1512, 398); [(oxy(n := Man(Image.new("RGB", (246 * K, 54 * K), "#3A2F52")), so, 330), m.hinh(n.a.crop((28 * K, 0, 246 * K, 54 * K)), x, 508)) for so, x in ((140, 480), (30, 720))]; return m.a
+    m.dat("dt-dash-khoa", 1436, 392); m.chu(1468, 433.5, "Dash", 14, CHU, 600); m.dat("dt-dc-trong", 1512, 398); [(oxy(n := Man(Image.new("RGB", (246 * K, 54 * K), "#3A2F52")), so, 330), m.hinh(n.a.crop((28 * K, 0, 246 * K, 54 * K)), x, 508)) for so, x in ((140, 480), (30, 720))]; return m.a
 if __name__ == "__main__":
     a = nen(); b = Man(a.a.copy()); oxy(a, 212, 330); muc_tieu(a); can(a, 92, 237, "bay", 26, -20, True); tui(a, DO, 0, 27.8, 30, 2); hud(b)
     for t, i in (("tui-mo", a.a), ("hud-bay", b.a), ("trang-thai", trang_thai())): i.convert("RGB").save(D / f"{t}.png")

@@ -150,10 +150,10 @@ def _(): s = T(-18, -21, 18, 19, 3); hinh_tui(s, 0, 0, .86, 1); return s
 @mon("dt-ba-lo-rong", hop=[76, 84], dung="hình túi rỗng cho lúc chưa có gì")
 def _(): s = T(-38, -44, 38, 40, 3); hinh_tui(s, 0, 0, 2, 0, toi="#CFC9DC"); return s
 def nut_hanh(h, khoa):
-    s = T(-L, -L, 56 + L, 56 + L, 3); tam(s, (0, 0, 56, 56), 16, True, "#8F8CA6" if khoa else NGA, 34); h(s, 28, 20)
-    if khoa: s.c[(s.c[..., 0] - s.c[..., 2] > 60) | (s.c.min(2) > 200) & (np.hypot(s.X - 28, s.Y - 20) < 22)] = rgb("#8F8CA6"); s.phu(s.aa(s.doan([(14, 32), (42, 8)]) - 2.6), KHOI); s.phu(s.aa(s.doan([(14, 32), (42, 8)]) - 1.3), NGA)
+    s = T(-L, -L, 64 + L, 56 + L, 3); tam(s, (0, 0, 64, 56), 13, True, "#8F8CA6" if khoa else NGA, 32); h(s, 32, 19)
+    if khoa: s.c[(s.c[..., 0] - s.c[..., 2] > 60) | (s.c.min(2) > 200) & (np.hypot(s.X - 32, s.Y - 19) < 22)] = rgb("#8F8CA6"); s.phu(s.aa(s.doan([(18, 31), (46, 7)]) - 2.6), KHOI); s.phu(s.aa(s.doan([(18, 31), (46, 7)]) - 1.3), NGA)
     return s
-mon("dt-phanh", hop=[56, 56], tran=[L] * 4, dung="Phanh, chữ cỡ 14 ở tâm (28; 42,5)")(lambda: nut_hanh(h_phanh, False)); mon("dt-dash", hop=[56, 56], tran=[L] * 4, dung="Dash, chữ như trên")(lambda: nut_hanh(h_dash, False)); mon("dt-dash-khoa", hop=[56, 56], tran=[L] * 4, dung="Dash khi không đủ Oxy")(lambda: nut_hanh(h_dash, True))
+mon("dt-phanh", hop=[64, 56], tran=[L] * 4, dung="Phanh, chữ cỡ 14 ở tâm (32; 41,5)")(lambda: nut_hanh(h_phanh, False)); mon("dt-dash", hop=[64, 56], tran=[L] * 4, dung="Dash, chữ như trên")(lambda: nut_hanh(h_dash, False)); mon("dt-dash-khoa", hop=[64, 56], tran=[L] * 4, dung="Dash khi không đủ Oxy")(lambda: nut_hanh(h_dash, True))
 
 # ---------------------------------------------------------------- hai cần
 def de(giu):
