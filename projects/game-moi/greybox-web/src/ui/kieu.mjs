@@ -113,8 +113,9 @@ html.cham .ui-goc.dt-may .ui-cang>*,html.cham .ui-goc.dt-may .ui-cang .dau-bang{
 html.cham .ui-goc.dt-may .ui-cang-menu{left:calc((120px + max(32px,env(safe-area-inset-left)))*var(--px) - var(--ria,0px));bottom:calc(8px*var(--px));padding:calc(3px*var(--px)) calc(8px*var(--px))}
 html.cham .ui-goc.dt-may .ui-cang-goi{left:calc((313px + max(32px,env(safe-area-inset-left)))*var(--px) - var(--ria,0px));transform:none;max-width:calc(300px*var(--px))}
 html.cham .ui-chi-dan[data-o=cang]{left:calc((313px + max(32px,env(safe-area-inset-left)))*var(--px));transform:none}
-html.cham .ui-goc.dt-may .ui-cang-menu .mon{min-height:calc(20px*var(--px));gap:calc(5px*var(--px));white-space:nowrap}
-html.cham .ui-goc.dt-may .ui-cang-menu .mon .ui-icon{width:calc(20px*var(--px));height:calc(20px*var(--px))}
+html.cham .ui-goc.dt-may .ui-cang-menu .mon{min-height:calc(34px*var(--px));gap:calc(5px*var(--px));white-space:nowrap}
+html.cham .ui-goc.dt-may .ui-cang-menu .mon .ui-icon{width:calc(30px*var(--px));height:calc(30px*var(--px))}
+html.cham .ui-goc.dt-may .ui-cang-menu .mon.het .ten{display:none}
 html.cham .ui-goc.dt-may .ui-cang-menu .mon :is(b,small){font-size:inherit}
 html.cham .ui-chi-dan{font-size:calc(14px*var(--px))}
 /* Báo cáo phiên trên điện thoại (GD-166): chữ 14 px thật, khung Kiếm được rộng gấp đôi để bóng Tikko đứng cạnh nút. */
@@ -574,13 +575,15 @@ button.the-tiep{cursor:pointer}
 
 /* HUD cảng */
 .ui-cang-menu{position:absolute;left:96px;bottom:54px;padding:14px 20px}
-.ui-cang-menu .mon{display:flex;align-items:center;gap:12px;min-height:56px}
-.ui-cang-menu .mon .ui-icon{width:48px;height:48px}
+.ui-cang-menu .mon{display:flex;align-items:center;gap:12px;min-height:68px;white-space:nowrap}
+.ui-cang-menu .mon .ui-icon{width:64px;height:64px}
 .ui-cang-menu .mon small{font-size:var(--ui-co-phu)}
 .ui-cang-menu .mon b{margin-left:auto;font-size:26px}
 .ui-cang-menu .mon.het{opacity:.5}
 .ui-cang-gio{position:absolute;left:96px;top:54px}
 .ui-cang-tally{position:absolute;right:96px;top:54px;display:flex;align-items:center;gap:20px;white-space:nowrap}
+.ui-cang-menu .mon small.sao{color:var(--ui-amber)}
+.ui-cang-menu .mon .ten{display:flex;flex-direction:column;line-height:1.1}
 .ui-cang-tally .cho{color:var(--ui-canh-bao);font-weight:600}
 .ui-cang-goi{position:absolute;left:50%;bottom:54px;transform:translateX(-50%);max-width:800px;font-size:26px;font-weight:600;text-align:center}
 .ui-cang-bang{position:absolute;left:620px;bottom:130px;width:max-content;max-width:900px;display:flex;flex-direction:column;gap:14px;padding:20px 26px;pointer-events:auto}

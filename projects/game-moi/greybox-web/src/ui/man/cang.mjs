@@ -10,13 +10,13 @@ import { SO_TAM } from '../../trade/so-tam.mjs';
 import { giamChuyenDong, giamNhapNhay, mayManCham } from '../../data/cai-dat.mjs';
 import { nhanPhim } from '../../data/nhan-phim.mjs';
 import { le } from '../../core/camera.mjs';
-import { datBangDt, maTrong, tenGon as tenNgan } from '../../render/cang-hud.mjs';
+import { datBangDt, tenGon as tenNgan } from '../../render/cang-hud.mjs';
 
 export const id = 'cang';
 export const hud = true;
 
 const GIAY_CONG = 1.5; // số "+n Tally" hiện bao lâu
-const DONG_MENU = 5;   // quá số này thì gộp dòng cuối, để thẻ không chạm khu máy
+const DONG_MENU = 4;   // quá số này thì gộp dòng cuối, để thẻ không chạm khu máy
 const GIAY_CUOI = 10;  // HCH-01
 
 const tenGon = (ctx, key) => {
@@ -112,8 +112,8 @@ export function moHinh(ctx, giay = 0, nho = {}) {
     cho: t.queue.length ? `Tàu chờ ngoài: ${t.queue.length}` : null,
     menu: gonMenu(Object.entries(t.menu).map(([key, tong]) => {
       const con1 = tong - (t.sold[key] ?? 0) - (t.reserved[key] ?? 0);
-      const dt = mayManCham() && { ma: maTrong(ctx, key), ngan: tenNgan(productName(ctx, parseKey(key).productId)) }; // điện thoại: hình thứ bên trong kèm tên ngắn
-      return { ...dt, ten: tenGon(ctx, key), con: con1 > 0 ? `${con1}/${tong}` : 'Hết', het: con1 <= 0 };
+      const { productId, star } = parseKey(key);
+      return { ma: productId, ngan: tenNgan(productName(ctx, productId)), sao: star || 0, chet: star === 0, ten: tenGon(ctx, key), con: con1 > 0 ? `${con1}/${tong}` : 'Hết suất', het: con1 <= 0 };
     })),
     goiY: goiY(ctx),
     bang: moHinhBang(ctx),
@@ -195,9 +195,9 @@ export function taoHudCang(chon = () => {}) {
     if (s === menuCu) return;
     menuCu = s;
     ds.replaceChildren(...mo.menu.map((m) => {
-      const sao = /(\d★|✕ chết)$/.exec(m.ten)?.[0];
-      const hinh = m.ngan ? [hinhMa(m.ma), el('span', null, m.ngan)] : [hinhVat(m.ten) ?? el('span', null, m.ten)];
-      const h = el('div', `mon${m.het ? ' het' : ''}`, [...hinh, sao && el('small', null, m.ngan ? sao.replace(' chết', '') : sao), el('b', null, m.con)]);
+      const h = el('div', `mon${m.het ? ' het' : ''}`, [
+        m.ma ? hinhMa(m.ma) : hinhVat(m.ten),
+        el('span', 'ten', [el('span', null, m.ngan ?? m.ten), m.sao ? el('small', 'sao', '★'.repeat(m.sao)) : m.chet && el('small', null, '✕ Chết')]), el('b', null, m.con)]);
       h.setAttribute('aria-label', `${m.ten}, ${m.con}`);
       return h;
     }));

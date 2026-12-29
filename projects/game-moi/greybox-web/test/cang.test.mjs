@@ -12,7 +12,7 @@ import { createCamera, datRong, RONG_CHUAN } from '../src/core/camera.mjs';
 import { createInput } from '../src/core/input.mjs';
 import { drawPort, shipSpot, promptSpot, CANH_CANG } from '../src/render/cang.mjs';
 import { datCaiDat, datManCham } from '../src/data/cai-dat.mjs';
-import { moHinhVat, hangDoiMay, nac, HINH, DICH_VU, datBangDt, maTrong, BONG_HINH } from '../src/render/cang-hud.mjs';
+import { moHinhVat, hangDoiMay, nac, HINH, DICH_VU, datBangDt, BONG_HINH } from '../src/render/cang-hud.mjs';
 import * as cang from '../src/ui/man/cang.mjs';
 import * as chuanBi from '../src/ui/man/chuan-bi-ban.mjs';
 import * as buoiToi from '../src/ui/man/buoi-toi.mjs';
@@ -122,19 +122,21 @@ test('cảnh cảng: ba tàu đều có đơn và dịch vụ cao nhất thì c�
   }
 });
 
-test('điện thoại: mười món có mười hình riêng trong ô nhỏ, mẫu chết khác mẫu sống, thực đơn có tên ngắn (139)', () => {
+test('thực đơn ở cảng: cùng một hình CGO của món ở mọi máy, kèm tên ngắn và số còn (GD-180)', () => {
   const { icons } = JSON.parse(readFileSync(new URL('../anh/bang-anh.json', import.meta.url), 'utf8'));
+  for (const { TradeProductID: id } of C1.TradeProduct) assert.ok(icons[id], `thiếu icon ${id}`);
   const ctx = tao();
-  const ma = C1.TradeProduct.map(({ TradeProductID: id, PriceBase: gia }) => maTrong(ctx, gia === null ? `${id}:2` : id));
-  assert.equal(new Set(ma).size, C1.TradeProduct.length, ma.join(' '));
-  for (const m of [...ma, maTrong(ctx, 'CGO-151:0')]) assert.ok(icons[m], `thiếu icon ${m}`);
-  assert.notEqual(maTrong(ctx, 'CGO-151:0'), maTrong(ctx, 'CGO-151:3'));
   mo(ctx, THUONG);
-  assert.equal(cang.moHinh(ctx).menu[0].ma, undefined, 'máy tính giữ thùng');
+  const hinh = () => cang.moHinh(ctx).menu.map((m) => [m.ma, m.ngan]);
+  const may = hinh();
+  assert.deepEqual(may, [['CGO-101', 'Phế liệu'], ['CGO-103', 'Quặng']]);
   try {
     datManCham(true);
-    assert.deepEqual(cang.moHinh(ctx).menu.map((m) => [m.ngan, m.ma]), [['Phế liệu', 'RES-101'], ['Quặng', 'RES-103']]);
+    assert.deepEqual(hinh(), may);
   } finally { datManCham(false); }
+  ctx.trade.menu = { 'CGO-151:2': 1, 'CGO-151:0': 1 };
+  ctx.trade.sold = { 'CGO-151:2': 1 };
+  assert.deepEqual(cang.moHinh(ctx).menu.map((m) => [m.ma, m.sao, m.chet, m.con]).sort(), [['CGO-151', 0, true, '1/1'], ['CGO-151', 2, false, 'Hết suất']]);
 });
 
 test('điện thoại 962 x 325: mọi chữ trong cảnh đủ 14 px thật, thẻ không đè nhau, nhãn sàn chỉ hiện khi đứng gần (138)', () => {
@@ -367,9 +369,9 @@ test('HUD cảng: chỉ có trong phiên, đếm lùi, Menu trừ suất đã nh
   t.sold = { 'CGO-101': 1 };
   t.reserved = {};
   m = cang.moHinh(ctx, 5, nho);
-  assert.equal(m.menu.length, 5);
-  assert.equal(m.menu[4].ten, 'Và 2 món nữa');
-  assert.ok(m.menu.slice(0, 4).every((x) => !x.het));
+  assert.equal(m.menu.length, 4);
+  assert.equal(m.menu[3].ten, 'Và 3 món nữa');
+  assert.ok(m.menu.slice(0, 3).every((x) => !x.het));
 });
 
 test('HUD cảng: phiên hướng dẫn chỉ từng bước từ lúc chờ tàu tới lúc giao xong', () => {

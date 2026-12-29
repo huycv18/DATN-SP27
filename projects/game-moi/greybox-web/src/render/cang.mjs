@@ -9,7 +9,7 @@ import { footprint } from './hinh.mjs';
 import { path, screenPoly, prism, cylinder, ring } from './khoi.mjs';
 import { shade, MAU } from './mau.mjs';
 import { holdRing, AMBER, BAD } from './bat.mjs';
-import { hinhMon, veChuCang } from './cang-hud.mjs';
+import { hinhMon, veChuCang, coOMon } from './cang-hud.mjs';
 import { anhVat } from '../ui/hinh-vat.mjs';
 import { veNguoi, giuNguoi, coModel, mauNguoi } from './nguoi.mjs';
 import { khungHinh } from './canh.mjs';
@@ -71,18 +71,20 @@ function floor(g, cam, half, lot) {
 }
 
 // Một món hàng: khối nhỏ cùng màu với hình món ở thẻ đơn, mẫu chết thì tối.
+// Hàng đang cầm. Trả chỗ trên màn để cang-hud đặt sao dưới hình. Hàng ở quầy do cang-hud vẽ.
 function goods(g, cam, p, key, lift) {
   const img = anhVat(parseKey(key).productId);
+  const q = cam.toScreen(p.x, p.z, lift + 0.2);
   if (img) {
-    const q = cam.toScreen(p.x, p.z, lift + 0.2);
-    const s = 0.5 * 108 * cam.scale(); // ti-le-do-vat.md: món hàng 0,5 u
+    const s = coOMon(); // GD-180
     g.globalAlpha = parseKey(key).star === 0 ? 0.6 : 1;
     g.drawImage(img, q.x - s / 2, q.y - s / 2, s, s);
     g.globalAlpha = 1;
-    return;
+    return q;
   }
   const color = hinhMon(key).mau;
   prism(g, cam, box(p.x, p.z, 0.4, 0.4), 0.3, parseKey(key).star === 0 ? shade(color, 0.45) : color, { y0: lift });
+  return q;
 }
 
 // Máy quá nhiệt trong cảnh của Art: quầng cam ở thân máy, vì chưa có hình riêng.
@@ -210,12 +212,13 @@ export function drawPort(g, baseCam, ctx, time, { lot = null, vach = null, dat =
   });
 
   const me = t.player;
+  let tayO = null;
   add(me, () => {
     const model = coModel(ctx);
     const truoc = (d) => ({ x: me.x + me.faceX * d, z: me.z + me.faceZ * d });
     // Có model thì ôm hàng trước ngực, quay lưng lại camera thì thân che hàng. Vẽ trụ thì hàng nằm trên đầu.
     const cho = ctx.render?.nhanVat?.hang ?? { truoc: 0.27, cao: 0.36 }; // người có xương thì thùng nằm đúng giữa hai bàn tay
-    const hang = () => { if (t.hand) goods(g, cam, model ? truoc(cho.truoc) : me, t.hand, model ? cho.cao : 1.05); };
+    const hang = () => { if (t.hand) tayO = goods(g, cam, model ? truoc(cho.truoc) : me, t.hand, model ? cho.cao : 1.05); };
     const quayLung = model && P.depth(me.faceX, me.faceZ) > 0;
     // Quay lưng thì vạch hướng cũng nằm sau thân, không đè lên lưng.
     const vach = () => {
@@ -253,5 +256,5 @@ export function drawPort(g, baseCam, ctx, time, { lot = null, vach = null, dat =
     holdRing(g, s.x, s.y, va ? 34 : 62 * cam.scale(), t.hold.progress);
   }
   // Thẻ và lời thoại bám chỗ tàu đậu, không trôi theo tàu lúc cập và rời. Tạm dừng thì ẩn cùng HUD.
-  if (!ctx.debug?.paused) veChuCang(g, cam, ctx, layout.docks.map((d, i) => toWorld(...shipSpot(ctx, uvOf(d), i, { state: 'waiting' }))));
+  if (!ctx.debug?.paused) veChuCang(g, cam, ctx, layout.docks.map((d, i) => toWorld(...shipSpot(ctx, uvOf(d), i, { state: 'waiting' }))), tayO);
 }

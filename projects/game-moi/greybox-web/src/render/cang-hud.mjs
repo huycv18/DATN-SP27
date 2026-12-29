@@ -3,12 +3,12 @@
 import { nhanPhim } from '../data/nhan-phim.mjs';
 import { mayManCham } from '../data/cai-dat.mjs';
 import { SCREEN_W, SCREEN_H, le } from '../core/camera.mjs';
-import { so, price, productName, parseKey, nguyenLieuChinh, cangHong } from '../trade/menu.mjs';
+import { so, price, productName, parseKey, cangHong } from '../trade/menu.mjs';
 import { SO_TAM } from '../trade/so-tam.mjs';
 import { viTriDiem, vungSang } from '../trade/dich-vu.mjs';
 import * as thoai from '../data/thoai.mjs';
 import { CO, MAU, phongCanvas } from '../ui/mau.mjs';
-import { anhVat, anhMan, maMau, urlHinh } from '../ui/hinh-vat.mjs';
+import { anhVat, anhMan, urlHinh } from '../ui/hinh-vat.mjs';
 import { isNear, pxMay, coDoc } from './nhan.mjs';
 
 const NGUY = MAU.nguy;
@@ -109,7 +109,7 @@ export function moHinhVat(ctx) {
     const diem = dv?.diem?.map((d, k) => ({ ...viTriDiem(i, d.lech, SO_TAM.dichVu.dauNgoaiMep), xong: d.xong, gan: nhan && canh && p.diem === k }));
     const daVa = diem?.filter((d) => d.xong).length;
     return {
-      i, ten: TAU[s.type] ?? 'Tàu lạ', dangDung: s.state === 'waiting' || s.state === 'done',
+      i, ten: TAU[s.type] ?? 'Tàu lạ', voi: s.type === 'TA02', dangDung: s.state === 'waiting' || s.state === 'done',
       bong: ctx.game?.milestones?.['C1.6'] ? null : bongCua(t, s, don),
       don: don ? { ...mon(ctx, don.key), giay: Math.ceil(don.patience), ti: Math.max(0, don.patience / don.patienceMax) } : null,
       dichVu: hien ? {
@@ -167,6 +167,7 @@ export function moHinhVat(ctx) {
     loi: ctx.game?.milestones?.['C1.6'] ? loiTikko(t) : null, // chưa có Linh thì không ai dịch, tàu chỉ có hình (G51b)
     quay: t.counter.map((k) => (k ? mon(ctx, k) : null)),
     oCat: Object.values(t.stash).reduce((a, b) => a + b, 0),
+    cat: Object.keys(t.stash).filter((k) => t.stash[k] > 0).slice(0, 3).map((k) => mon(ctx, k)), // hình ở ô cất, tối đa 3 loại, số đủ ở chữ
     tay: t.hand ? mon(ctx, t.hand) : null,
     gia: t.hand ? price(ctx, t.hand) : null,
   };
@@ -235,17 +236,13 @@ function nen(g, x, y, w, h, vien = null) {
   g.stroke();
 }
 
-/** Điện thoại: mười thùng hàng thu nhỏ nhìn như nhau, ô nhỏ vẽ thứ bên trong. Mã icon của nguyên liệu chính hay con vật. */
-export function maTrong(ctx, key) {
-  const { productId, star } = parseKey(key);
-  const ma = nguyenLieuChinh(ctx, productId);
-  return maMau(ma, star !== 0) ?? ma;
-}
-/** ma: icon thay cho thùng, chưa có hình thì về thùng. */
-export function veMon(g, x, y, r, key, ma = null) {
+// GD-180: cỡ hình hàng và sao theo px thật, không theo món. Mọi chỗ dùng chung một hình CGO (đọc qua bảng hình).
+/** Cạnh hình ở quầy, trên tay, ô cất (px khung). */
+export const coOMon = () => (mayManCham() ? 28 * pxMay() : 56);
+export function veMon(g, x, y, r, key) {
   const { productId, star } = parseKey(key);
   const chet = star === 0;
-  const img = (ma && anhVat(ma)) ?? anhVat(productId);
+  const img = anhVat(productId);
   if (img) {
     g.globalAlpha = chet ? 0.55 : 1;
     g.drawImage(img, x - r * 1.35, y - r * 1.35, r * 2.7, r * 2.7);
@@ -274,7 +271,38 @@ function gachChet(g, x, y, r) {
   g.beginPath(); g.moveTo(x - r, y - r); g.lineTo(x + r, y + r); g.moveTo(x + r, y - r); g.lineTo(x - r, y + r); g.stroke();
 }
 
-const chuSao = (m) => (m.chet ? '✕ Chết' : m.sao ? '★'.repeat(m.sao) + '☆'.repeat(3 - m.sao) : '');
+// Chỉ sao đặc, đếm là ra. x: mép trái, y: tâm, c: cỡ một sao.
+const SAO = vong(10).map(([a, b], i) => (i % 2 ? [a * 0.48, b * 0.48] : [a, b]));
+const rongSao = (n, c) => n * c + ((n - 1) * c) / 12;
+function veSao(g, x, y, n, c) {
+  g.fillStyle = MAU.amber;
+  g.strokeStyle = MAU.nen;
+  g.lineWidth = 2;
+  for (let i = 0; i < n; i++) {
+    const tam = x + c / 2 + i * (c + c / 12);
+    g.beginPath();
+    SAO.forEach(([a, b], k) => (k ? g.lineTo(tam + (a * c) / 2, y + (b * c) / 2) : g.moveTo(tam + (a * c) / 2, y + (b * c) / 2)));
+    g.closePath();
+    g.fill();
+    g.stroke();
+  }
+}
+// Sao đặt dưới hình ở quầy, trên tay, ô cất, có nền riêng. y: mép dưới của hình.
+function saoDuoi(g, x, y, n, c) {
+  const w = rongSao(n, c);
+  g.fillStyle = MAU.nen;
+  g.fillRect(x - w / 2 - 3, y, w + 6, c + 3);
+  veSao(g, x - w / 2, y + c / 2 + 1, n, c);
+}
+// Tàu vội trên điện thoại: không thêm chữ, chỉ dấu đồng hồ bấm giờ.
+function dauVoi(g, x, y, r) {
+  g.fillStyle = MAU.amber;
+  g.strokeStyle = MAU.nen;
+  g.lineWidth = 2;
+  g.beginPath(); g.rect(x - r / 4, y - r * 1.35, r / 2, r / 2); g.fill(); g.stroke();
+  g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); g.stroke();
+  g.beginPath(); g.moveTo(x, y - r * 0.65); g.lineTo(x, y); g.lineTo(x + r * 0.55, y); g.stroke();
+}
 
 // Khung chín mảnh: góc giữ nguyên cỡ, cạnh kéo dài. s: bề rộng góc trong hình.
 function khung9(g, img, s, x, y, w, h) {
@@ -343,7 +371,7 @@ function tamGiac(g, x, y, co = 40) {
 }
 
 // Bảng máy ở mép dưới, ngoài sàn (ux-tung-man.md U2.11): mọi chữ về máy nằm một chỗ.
-const BANG = { get x() { return (mayManCham() ? 320 : 286) + le(); }, day: 1026, rong: 314, dong: 32 }; // theo khung HUD Cảng ở giữa
+const BANG = { get x() { return (mayManCham() ? 320 : 480) + le(); }, day: 1026, rong: 314, dong: 32 }; // theo khung HUD Cảng ở giữa, máy tính chừa Menu còn lại (hình 64 kèm tên)
 function bangMay(g, m) {
   const { may } = m;
   const mau = may.xau ? NGUY : may.canh ? CANH : MAU.chu;
@@ -375,7 +403,7 @@ const BANG_DT = { rong: 160, cao: 122 };
 let choBang = { x: 0, y: 0 };
 /** Góc dưới trái của ô giờ (px khung), man/cang.mjs đo vì ô này có lúc hai dòng. */
 export const datBangDt = (x, y) => { choBang = { x, y }; };
-function bangMayDt(g, m, f, hinh) {
+function bangMayDt(g, m, f) {
   const { may } = m;
   const { rong: w } = BANG_DT;
   const h = m.nhiet ? BANG_DT.cao : 68;
@@ -392,7 +420,7 @@ function bangMayDt(g, m, f, hinh) {
       g.fillRect(x0 + rong * v.vach - 1, yy - 10, 3, 20);
       yy += 27;
     }
-    may.hang.forEach((key, i) => veMon(g, x + 22 + i * 30, yy + 2, 10, key, hinh(key)));
+    may.hang.forEach((key, i) => veMon(g, x + 22 + i * 30, yy + 2, 10, key));
     if (may.du) chu(g, `+${may.du}`, x + w - 10, yy + 2, { canh: 'right', vien: false });
   });
 }
@@ -415,33 +443,38 @@ const THE_DON = 300;
 const THE_VIEC = 280;
 const THE_DV = 340;
 
+const CAO_DON = 144;
 function theDon(g, x, y, tau) {
   const { don } = tau;
-  nen(g, x, y, THE_DON, 132);
-  chu(g, `Dock ${tau.i + 1}: ${tau.ten}`, x + 16, y + 22, { mau: MAU.chuPhu });
-  veMon(g, x + 32, y + 56, 15, don.key);
-  chu(g, don.ten, x + 58, y + 56, { co: 22, dam: 700 });
-  const sao = chuSao(don);
-  if (sao) chu(g, sao, x + 16, y + 88, { mau: don.chet ? NGUY : MAU.chu });
-  chu(g, `${don.giay} giây`, x + THE_DON - 16, y + 88, { canh: 'right', mau: nac(don.ti) === 1 ? NGUY : MAU.chu });
-  thanhKienNhan(g, x + 16, y + 108, THE_DON - 52, don.ti);
+  nen(g, x, y, THE_DON, CAO_DON);
+  chu(g, `Dock ${tau.i + 1}: ${tau.ten}`, x + 16, y + 20, { mau: MAU.chuPhu });
+  veMon(g, x + 48, y + 68, 72 / 2.7, don.key);
+  chu(g, tenGon(don.ten), x + 96, y + 52, { co: 22, dam: 700 });
+  if (don.sao) veSao(g, x + 96, y + 84, don.sao, 26);
+  else if (don.chet) chu(g, '✕ Chết', x + 96, y + 84, { mau: NGUY });
+  hangCho(g, x, y + 124, don, THE_DON);
 }
 
-// Thẻ trên điện thoại: bỏ dòng tên dock, giây nằm cùng hàng với thanh. Sao có thì thêm một hàng.
+// Thẻ trên điện thoại: bỏ dòng tên dock, giây nằm cùng hàng với thanh. Hình 44 px, sao 16 px thật, mọi món cùng một cỡ thẻ.
 const THE_DT = 240;
 export const tenGon = (ten) => ten.replace(/^Hàng (.)/, (_, c) => c.toUpperCase()); // món nào cũng mở đầu bằng "Hàng"
-const caoDonDt = (don) => 72 + (chuSao(don) ? 26 : 0);
-function hangCho(g, x, y, v) {
-  chu(g, `${v.giay} giây`, x + THE_DT - 12, y, { canh: 'right', mau: nac(v.ti) === 1 ? NGUY : MAU.chu });
-  thanhKienNhan(g, x + 16, y - 5, THE_DT - (nac(v.ti) === 1 ? 148 : 120), v.ti);
+const CAO_DON_DT = 92; // cao hơn thì thẻ dịch vụ dock 2 đè thẻ đơn dock 3 ở 962 x 325
+function hangCho(g, x, y, v, rong = THE_DT) {
+  chu(g, `${v.giay} giây`, x + rong - 12, y, { canh: 'right', mau: nac(v.ti) === 1 ? NGUY : MAU.chu });
+  thanhKienNhan(g, x + 16, y - 5, rong - (nac(v.ti) === 1 ? 148 : 120), v.ti);
 }
-function theDonDt(g, x, y, don, ma) {
-  nen(g, x, y, THE_DT, caoDonDt(don));
-  veMon(g, x + 26, y + 22, 13, don.key, ma);
-  chu(g, tenGon(don.ten), x + 48, y + 22, { dam: 700 });
-  const sao = chuSao(don);
-  if (sao) chu(g, sao, x + 48, y + 48, { mau: don.chet ? NGUY : MAU.chu });
-  hangCho(g, x, y + caoDonDt(don) - 22, don);
+// f: cỡ phóng của thẻ, hình và sao phải đúng px thật nên chia lại.
+function theDonDt(g, x, y, tau, f) {
+  const { don } = tau;
+  const u = pxMay() / f;
+  nen(g, x, y, THE_DT, CAO_DON_DT);
+  veMon(g, x + 8 + 22 * u, y + 6 + 22 * u, (44 * u) / 2.7, don.key);
+  const tx = x + 16 + 44 * u;
+  chu(g, tenGon(don.ten), tx, y + 22, { dam: 700 });
+  if (don.sao) veSao(g, tx, y + 50, don.sao, 16 * u);
+  else if (don.chet) chu(g, '✕ Chết', tx, y + 50, { mau: NGUY });
+  if (tau.voi) dauVoi(g, x + THE_DT - 18, y + 18, 7 * u);
+  hangCho(g, x, y + CAO_DON_DT - 15, don);
 }
 const caoDvDt = (d) => 72 + (d.rieng ? 26 : 0) + (d.tienDo !== null ? 24 : 0);
 // Nút việc, nút Từ chối và dòng gợi ý đã nói cách làm, thẻ chỉ còn việc gì, tới đâu, trả bao nhiêu.
@@ -550,7 +583,7 @@ function theViec(g, x, y, v) {
 }
 
 // Thẻ đơn và thẻ dịch vụ nằm ngoài vách, cạnh khung dock, không che lối đi. Dock 2 nằm dưới ô Tally, kể cả chữ 125%. px tính từ chỗ tàu đậu, ở cỡ khung của cảng.
-const CHO_THE = [{ don: [-521, -128], viec: [-770, 16] }, { don: [177, -96], viec: [197, 48] }, { don: [165, 74], viec: [165, 218] }];
+const CHO_THE = [{ don: [-521, -128], viec: [-770, 28] }, { don: [177, -96], viec: [197, 60] }, { don: [165, 74], viec: [165, 230] }];
 // Ngắt dòng theo từ, đo bằng canvas.
 function ngatDong(g, s, rong, co) {
   g.font = phongCanvas(co);
@@ -589,7 +622,7 @@ function oBong(s, dt, px, phai) {
 }
 
 /** tauO: chỗ tàu đậu { x, z } theo thứ tự dock, do cang.mjs tính. */
-export function veChuCang(g, cam, ctx, tauO) {
+export function veChuCang(g, cam, ctx, tauO, tayO = null) {
   const t = ctx.trade;
   const m = moHinhVat(ctx);
   const { layout } = t;
@@ -598,7 +631,6 @@ export function veChuCang(g, cam, ctx, tauO) {
   const dt = mayManCham();
   const [f, px] = [phongDt(), pxMay()];
   const co = 20 * f;
-  const hinh = (key) => (dt ? maTrong(ctx, key) : null);
   const hien = (p) => !dt || isNear(t.player, p); // điện thoại: nhãn trên sàn chỉ hiện khi đứng gần
 
   // Điện thoại lệch phải. Riêng dock 2 có thẻ bên phải tàu: chỉ lệch khi không thẻ, hoặc cảng một dock thì thẻ né xuống dưới bóng.
@@ -616,7 +648,7 @@ export function veChuCang(g, cam, ctx, tauO) {
   // Khu máy: quanh máy chỉ có thanh dọc, vòng tiến độ và dấu tam giác ở đúng chỗ phải tới. Chữ ở bảng máy.
   const fab = at(layout.fab);
   if (m.nhiet) thanhDoc(g, fab.x - 0.6 * k - 92, fab.y - 84, 112, m.nhiet, 'doc-nhiet');
-  if (dt) bangMayDt(g, m, f, hinh); else bangMay(g, m);
+  if (dt) bangMayDt(g, m, f); else bangMay(g, m);
   if (m.may.dang) {
     const s = at(layout.fab, 1.2);
     g.lineWidth = 8;
@@ -624,7 +656,7 @@ export function veChuCang(g, cam, ctx, tauO) {
     g.beginPath(); g.arc(s.x, s.y, 30, 0, Math.PI * 2); g.stroke();
     g.strokeStyle = m.may.xau ? NGUY : MAU.dat;
     g.beginPath(); g.arc(s.x, s.y, 30, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * m.may.dang.tienDo); g.stroke();
-    veMon(g, s.x, s.y, dt ? 20 : 14, m.may.dang.key, hinh(m.may.dang.key));
+    veMon(g, s.x, s.y, dt ? 20 : 14, m.may.dang.key);
   }
   if (m.may.xau) { const s = at(layout.fab, 1.2); tamGiac(g, s.x, s.y - 62, 56); }
   const cool = at(layout.cooling);
@@ -642,21 +674,28 @@ export function veChuCang(g, cam, ctx, tauO) {
   // Quầy: tên hàng bên phải ô, để ba ô không đè chữ nhau.
   const nguoi = at(t.player, 0.5);
   const cach = layout.counter.map((c) => Math.hypot(c.x - t.player.x, c.z - t.player.z));
+  // Quầy và ô cất: đĩa nền, hình, rồi mới tới sao của mọi ô để ô bên cạnh không che được.
+  const [cMon, cSao] = [coOMon(), dt ? 9 * px : 16];
+  const veO = [...m.quay.map((q, i) => q && { q, s: at(layout.counter[i], 0.65) }).filter(Boolean),
+    ...m.cat.map((q, i) => { const s = at(layout.stash, 0.6); return { q, s: { x: s.x + (i - (m.cat.length - 1) / 2) * (cMon + 8), y: s.y } }; })];
+  for (const { q, s } of veO) {
+    dia(g, s.x, s.y, cMon / 2 + (dt ? 3 * px : 3), MAU.vien); // nền tối, hình không lẫn vào mặt quầy sáng
+    veMon(g, s.x, s.y, cMon / 2.7, q.key);
+  }
+  for (const { q, s } of veO) if (q.sao) saoDuoi(g, s.x, s.y + cMon / 2, q.sao, cSao);
   m.quay.forEach((q, i) => {
     if (!q) return;
     const s = at(layout.counter[i], 0.65);
-    if (dt) dia(g, s.x, s.y, 33, MAU.vien); // nền tối, hình không lẫn vào mặt quầy sáng
-    veMon(g, s.x, s.y, dt ? 22 : 14, q.key, hinh(q.key)); // điện thoại: cang.mjs không vẽ thùng ở quầy, hình này đứng một mình
-    if (dt && q.sao) chu(g, `${q.sao}★`, s.x, s.y + 0.35 * k, { co, canh: 'center' });
     if (dt && !(!m.nhac && hien(layout.counter[i]) && cach[i] === Math.min(...cach.filter((_, j) => m.quay[j])))) return; // chữ 14 px thật cao bằng khe giữa hai ô: chỉ ghi ô gần nhất, đã có lời nhắc thì thôi
     // Người đứng sau chữ thì chữ mờ đi, không che người (GDM 2026-12-25).
-    const [ten, x] = [dt ? tenGon(q.ten) : `${q.ten} ${chuSao(q)}`.trim(), s.x + 0.4 * k + 10];
+    const [ten, x] = [dt ? tenGon(q.ten) : `${q.ten}${q.chet ? ' ✕ Chết' : ''}`, s.x + Math.max(0.4 * k, cMon / 2) + 10];
     g.font = phongCanvas(co, 600);
     const de = nguoi.x + 0.3 * k > x && nguoi.x - 0.3 * k < x + rongChu(g, ten, co) && Math.abs(nguoi.y - s.y) < 0.5 * k;
     g.globalAlpha = de ? 0.4 : 1;
     chu(g, ten, x, s.y + 4, { co });
     g.globalAlpha = 1;
   });
+  if (m.tay?.sao && tayO) saoDuoi(g, tayO.x, tayO.y + cMon / 2, m.tay.sao, cSao); // sau chữ ở quầy, không gì che sao
   const giua = at(layout.counter[1]);
   const dauQuay = at(layout.counter[0], 0.5);
   const satQuay = cach.some((d) => d < 1.5);
@@ -668,15 +707,15 @@ export function veChuCang(g, cam, ctx, tauO) {
     const s = at(tauO[i]);
     if (dt) {
       const w = THE_DT * f;
-      const caoDon = tau.don ? caoDonDt(tau.don) * f + 8 : 0;
+      const caoDon = tau.don ? CAO_DON_DT * f + 8 : 0;
       // Dock 1 bên trái tàu. Dock 2 dưới ô Tally, lùi sang trái chừa nút việc và nút Từ chối (cham.mjs) mà không che tàu và điểm hở. Dock 3 dưới nút việc.
       const [x, y] = [[s.x - 221 - w, s.y - 128], [kep(SCREEN_W - 172 * px - w, s.x + (tau.dichVu?.diem ? 150 : 60), s.x + 177), tau.bong && lechPhai(i) ? Math.max(50 * px, duoiBong(i) + 8) : 50 * px], [s.x + 165, SCREEN_H - 143 * px + 8]][i];
-      if (tau.don) phong(g, x, y, f, (a, b) => theDonDt(g, a, b, tau.don, hinh(tau.don.key)));
+      if (tau.don) phong(g, x, y, f, (a, b) => theDonDt(g, a, b, tau, f));
       if (tau.dichVu) phong(g, i ? x : Math.max(x - 209, choBang.x + BANG_DT.rong * f + 20), trongDt(y + caoDon, caoDvDt(tau.dichVu) * f), f, (a, b) => theDichVuDt(g, a, b, tau.dichVu));
       return;
     }
     const { don, viec } = CHO_THE[i];
-    if (tau.don) theDon(g, trongMan(s.x + don[0], THE_DON), trongCao(s.y + don[1], 132), tau);
+    if (tau.don) theDon(g, trongMan(s.x + don[0], THE_DON), trongCao(s.y + don[1], CAO_DON), tau);
     if (tau.dichVu) theDichVu(g, trongMan(s.x + viec[0], THE_DV), trongCao(s.y + viec[1], caoTheDichVu(tau.dichVu)), tau.dichVu);
   });
 
