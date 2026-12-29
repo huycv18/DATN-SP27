@@ -4,7 +4,7 @@ Project: game-moi | Vai giữ: GDM | Trạng thái: hiện hành từ 2026-12-23
 
 ## Tóm tắt
 
-Chương 1 là toàn bộ MVP. Người chơi tỉnh dậy trên Station Ember đang trôi, học bay và khai thác, cứu Ingrid rồi Linh trong Station Cinder, dựng lại cảng, bán chuyến hàng đầu tiên, rồi vừa kiếm tiền vừa chuẩn bị hạ Scrapmaw để sửa động cơ giai đoạn 1. File này chỉ nối các hệ thống thành một chương. Luật chi tiết nằm ở từng GDD được link.
+Chương 1 là toàn bộ MVP. Người chơi tỉnh dậy trên Station Ember đang trôi, học bay và khai thác, sửa Khoang neo sau đúng một chuyến, bán chuyến hàng đầu tiên ngay tối ngày 1, cứu Ingrid rồi Linh trong Station Cinder, dựng lại cả cảng, rồi vừa kiếm tiền vừa chuẩn bị hạ Scrapmaw để sửa động cơ giai đoạn 1. File này chỉ nối các hệ thống thành một chương. Luật chi tiết nằm ở từng GDD được link.
 
 ## Hiện hành
 
@@ -12,7 +12,7 @@ Chương 1 là toàn bộ MVP. Người chơi tỉnh dậy trên Station Ember �
 |---|---|---|
 | Thời lượng Solo | 90 đến 120 phút | LOCKED D-ECO-04 |
 | Một Expedition | 4 đến 6 phút | LOCKED D-EXP-66 |
-| Điều kiện qua chương | Tutorial Giờ giao thương, van tiết lưu, loot Scrapmaw, vật liệu động cơ | LOCKED D-ECO-02, D-C1-03 |
+| Điều kiện qua chương | Phiên hướng dẫn Giờ giao thương, van tiết lưu, loot Scrapmaw, vật liệu động cơ | LOCKED D-ECO-02, D-C1-03 |
 | Thứ không bao giờ khóa chương | Số ngày, số phiên bán, Hạng cảng, nâng cấp trang bị | LOCKED D-ECO-01, D-C1-19 |
 | Dữ liệu từng vật phẩm, công thức, giá | Có số thử ở [bộ số chương 1](../../config/chuong-1/README.md) | PROPOSED |
 
@@ -20,16 +20,17 @@ Chương 1 là toàn bộ MVP. Người chơi tỉnh dậy trên Station Ember �
 
 ```mermaid
 flowchart TD
-  A["Tỉnh dậy, bay thử, nhặt phế liệu"] --> B["Sửa Khoang neo, Ember ngừng trôi"]
+  A["Tỉnh dậy, chuyến đầu đủ đồ sửa neo"] --> B["Sửa Khoang neo, Ember ngừng trôi, trời tối"]
+  B --> H["Tối ngày 1: giao đơn đầu cho Tikko, Cảng chạy tạm một dock"]
   B --> C["Vào Station Cinder, cứu Ingrid"]
+  H --> T["Các tối sau: bán tạm một dock"]
   C --> D["Ingrid tỉnh trong ngày, sửa Xưởng"]
   D --> E["Chế Bộ kích nguồn"]
   E --> F["Mở khu trong của Cinder, cứu Linh"]
   F --> G["Linh tỉnh trong ngày, sửa Khoang liên lạc và Cảng"]
-  G --> H["Tutorial Giờ giao thương: giao thành công đơn đầu"]
-  H --> I["Tikko kể manh mối, mở khu Scrapmaw"]
-  H --> J["Shop bán van tiết lưu"]
-  H --> K["Mở Night Expedition, tùy chọn"]
+  F --> I["Đã giao đơn đầu và Linh đã về: mở khu Scrapmaw"]
+  H --> I
+  G --> J["Đủ ba dock, Shop bán van tiết lưu"]
   I --> L["Hạ Scrapmaw, lấy loot nhiệm vụ"]
   J --> M["Kiếm Tally, mua van"]
   N["Gom vật liệu động cơ"] --> O["Lắp động cơ giai đoạn 1"]
@@ -38,16 +39,16 @@ flowchart TD
   O --> P["Bắt được sóng của Lantern, sang chương 2"]
 ```
 
-Hai nhánh sau tutorial chạy song song. Người chơi tự chọn kiếm tiền trước, đánh boss trước, hay xen kẽ.
+Hai nhánh sau khi Linh về chạy song song. Người chơi tự chọn kiếm tiền trước, đánh boss trước, hay xen kẽ.
 
 | Mốc | Đạt khi | Mở ra | Nguồn |
 |---|---|---|---|
-| C1.2 | Khoang neo hoạt động | Lối vào Cinder, khu Ingrid | D-C1-05 |
+| C1.2 | Khoang neo hoạt động | Lối vào Cinder, khu Ingrid. Trời tối ngay, phiên hướng dẫn mở | D-C1-05, GD-166 |
+| C1.8 | Giao thành công đơn hướng dẫn | Bán tạm một dock mỗi tối. Cùng C1.6 thì mở khu Scrapmaw. Cùng C1.5 thì mở Night Expedition. Van vào danh mục Shop | D-C1-01, 02, 03, 07 |
 | C1.4 | Ingrid về tới Ember | Ingrid tỉnh cùng ngày, quest sửa Xưởng | D-ST-05 |
-| C1.5 | Xưởng hoạt động | Chế Bộ kích nguồn (hai máy cắt mua sau phiên bán đầu) | D-C1-16 |
-| C1.6 | Linh về tới Ember | Linh tỉnh cùng ngày, quest sửa Khoang liên lạc và Cảng | D-ST-05 |
-| C1.7 | Khoang liên lạc và Cảng hoạt động | Phiên tutorial, mở được ngay trong ngày nếu đang ở pha Tối | D-C1-04 |
-| C1.8 | Giao thành công đơn tutorial | Manh mối và khu Scrapmaw, van ở Shop, Night Expedition | D-C1-01, 02 |
+| C1.5 | Xưởng hoạt động | Chế Bộ kích nguồn, mua hai máy cắt khi đã giao đơn đầu | D-C1-16 |
+| C1.6 | Linh về tới Ember | Linh tỉnh cùng ngày, quest sửa Khoang liên lạc và Cảng, đọc hình vẽ của Tikko | D-ST-05 |
+| C1.7 | Khoang liên lạc và Cảng hoạt động | Đủ ba dock, Shop, bảy hoạt động mở dần | D-C1-04 |
 | C1.9 | Lắp xong động cơ giai đoạn 1 | Chương 2 | D-C1-03 |
 
 Định nghĩa đầy đủ của mốc nằm ở [cot-truyen.md](cot-truyen.md). Hỏng đơn tutorial thì đặt lại cho tới khi giao được, người chơi không thể kẹt ở bước này.
@@ -113,6 +114,7 @@ Mỗi điều kiện truyện phải tới được bằng thứ người chơi 
 | Sửa neo, Xưởng | Thiếu dụng cụ để lấy vật liệu | Vật liệu nằm trong nhóm nhặt tay, Drill, container |
 | Mở khu Linh | Bộ kích nguồn cần băng hoặc xác gắn cứng | Công thức chỉ dùng vật liệu của bước trước |
 | Đơn tutorial | Không có nguyên liệu, giao hỏng | Đơn dựng sẵn, thử lại được, Tikko mang đủ nguyên liệu cho 1 suất (LOCKED P-GDM-13) |
+| Sau chuyến đầu | Vật liệu vừa đủ sửa neo, không còn gì để bán | Tikko mang nguyên liệu của đơn đầu. Đồ bảo đảm lặp lại nếu chuyến đầu thua |
 | Mua van | Hết hàng ở Shop | Linh kiện bắt buộc luôn có hàng (LOCKED D-ST-07) |
 | Hạ Scrapmaw | Không có trang bị đủ mạnh | Thắng được bằng trang bị cơ bản. Sim đạt với cả người mới, cần thử trên build (TBD-C1-03) |
 | Mất loot boss | Chuyến thất bại sau khi hạ boss | Loot nhiệm vụ xuất hiện lại ở khu boss (LOCKED D-EXP-32) |
@@ -128,9 +130,9 @@ Mỗi điều kiện truyện phải tới được bằng thứ người chơi 
 
 Bộ số chương 1 bản đầu đã có ở [bộ số chương 1](../../config/chuong-1/README.md): node, loài, sản phẩm, công thức, giá, trang bị, Shop, boss, phiên bán. Còn thiếu: Milestone, Quest và Condition (TBD-C1-01), Shape map, bảng tài nguyên riêng ban đêm và sim chuyến đêm (TBD-C1-02), tham số riêng của Recharging, Hull Repair, Diagnostics (TBD-C1-06).
 
-Mốc theo sim, người chơi trung bình, mua Oxy trước (phút): Khoang neo 16, cứu Ingrid 23, Xưởng 34, cứu Linh 41, Cảng 48, xong đơn hướng dẫn 55, hạ Scrapmaw 65, mua van 108, kết chương 112.
+Mốc theo sim, người chơi trung bình, mua Oxy trước (phút, P50): sửa neo 9, đơn đầu 11, cứu Ingrid 18, Xưởng 32, cứu Linh 41, đủ ba dock 55, hạ Scrapmaw 76, mua van 107, kết chương 112. Trước GD-166 đơn đầu ở phút 60. Đoạn mở truyện 5 phút là giả định, chưa đo.
 
-Thứ tự boss trước van không bắt buộc. Trong khoảng từ phút 65 tới 108, người chơi đã xong boss và chỉ còn kiếm tiền van. Đây là đoạn dễ thấy lặp nhất của chương, nên playtest phải hỏi riêng.
+Đoạn đã hạ boss, đủ vật liệu và chỉ chờ Tally: 12 phút ở P50, 17 ở P90. Người mới còn dài hơn mục tiêu của chương vì trận Scrapmaw, đang xử ở GD-164.
 
 ## Lịch sử thay đổi
 
@@ -140,3 +142,4 @@ Thứ tự boss trước van không bắt buộc. Trong khoảng từ phút 65 t
 | 2026-12-23 | Thêm bộ số chương 1 và mốc phút theo sim | GD-087 |
 | 2026-12-24 | Chép lại mốc phút theo sim trên map 6 x 4 chunk | `map.md` mục 8 |
 | 2026-12-24 | Chép lại mốc phút theo sim trên map 12 x 8 chunk | `map.md` mục 8 |
+| 2026-12-29 | Một chuyến là đủ sửa neo, đơn đầu tối ngày 1, khu Scrapmaw cần thêm Linh đã về (GD-166) | Lead 2026-12-29, `briefs/dot68-onboarding-ban-som.md` |
