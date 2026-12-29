@@ -24,7 +24,7 @@ Phụ thuộc: vật phẩm và công thức (gd-items), giá và nâng cấp (g
 | Xưởng | Tinh chế, chế, nâng cấp tức thời, làm hàng loạt, có Craft Missing | LOCKED D-ST-03, 04 | MVP |
 | Shop | Giá cố định, stock chung làm mới theo ngày trong game, không mua lại hàng người chơi | LOCKED D-ST-07 | MVP |
 | Mở phiên | Buổi tối, chọn một trong ba: Giờ giao thương, Night Expedition, bỏ qua | LOCKED R02-DAY, D-C1-07 | MVP |
-| Cảng chạy tạm | Từ lúc sửa xong khoang neo: 1 dock, chỉ Delivery, chỉ hàng phế liệu, tối đa 5 suất, bán hết thì đóng (B12b) | PROPOSED GD-166 | MVP |
+| Cảng chạy tạm | Từ lúc sửa xong khoang neo: 1 dock, chỉ Delivery, chỉ hàng phế liệu, tối đa 3 suất, bán hết thì đóng (B12b) | PROPOSED GD-166 | MVP |
 | Chuẩn bị | Menu gồm loại sản phẩm và số lượng tối đa, nạp đủ nguyên liệu lúc mở | LOCKED D-TRADE-09 đến 11 | MVP |
 | Sản xuất | 1 Fabricator, 1 sản phẩm mỗi lúc, theo thứ tự đơn đến | LOCKED D-TRADE-01 đến 04 | MVP |
 | Đơn | Mỗi tàu 1 đơn, mỗi đơn 1 sản phẩm. Giao cho bất kỳ tàu nào đang gọi đúng loại và phẩm cấp | LOCKED D-TRADE-08, 21 | MVP |
@@ -674,7 +674,7 @@ Ngân sách thời gian, từ lúc bảng chuẩn bị hiện ra tới lúc đó
 | Đọc bong bóng, máy chế 7 giây chạy cùng lúc | 10 (ước) |
 | Lấy hàng, đi, giao | 20 (ước) |
 | Tikko đưa hình vẽ, tàu rời | 10 (ước) |
-| Báo cáo và nhận bình Oxy | 40 (ước) |
+| Báo cáo và mua bình Oxy | 40 (ước) |
 | Tổng, làm trôi chảy | 115 |
 | Tổng, để lỡ hết một lượt kiên nhẫn 52 giây (45 giây, lệch tối đa 15%) | 167 |
 
@@ -686,12 +686,12 @@ Cảng hỏng nhưng còn một dock sáng đèn. Người chơi được bán n
 
 - G79: Cảng chạy tạm có hiệu lực từ lúc KH04 Hoạt động tới lúc KH06 và KH07 cùng Hoạt động. Mới xong một trong hai khoang thì vẫn chạy tạm. Trạng thái suy từ khoang đã sửa và mốc C1.8, không lưu cờ riêng.
 - G80: chỉ dock 2 nhận tàu, vì nó đối diện máy, đi một đường thẳng. Dock 1, dock 3, van làm mát và máy nén tối đèn, đứng gần không hiện phím. Bố cục cảng không đổi, vẫn là 3 dock chữ U (LOCKED D-TRADE-22): `PortLayout.DockCount` giữ 3, dock 1 và dock 3 ở trạng thái đóng, không nhận tàu.
-- G81: chỉ bán CGO-101, tối đa 5 suất. Kho có hàng khác cũng không chọn được, màn chuẩn bị ghi "Sửa xong cảng mới bán được". Chỉ Delivery bật. Máy không nóng, khay không đầy, khóa neo không kẹt, tàu không nhờ dịch vụ (G48).
+- G81: chỉ bán CGO-101, tối đa 3 suất (`TempPort.MaxOrders`). Kho có hàng khác cũng không chọn được, màn chuẩn bị ghi "Sửa xong cảng mới bán được". Chỉ Delivery bật. Máy không nóng, khay không đầy, khóa neo không kẹt, tàu không nhờ dịch vụ (G48).
 - G82: tàu nối nhau vào dock ngay khi dock trống, không theo giờ đến. Bán hết suất đã nạp thì phiên đóng (G62). Vì vậy chơi bình thường thì không thừa nguyên liệu, không có tàu bỏ đi từ hàng chờ. Trần 180 giây, tới trần thì đóng theo B14. Không báo trước có bao nhiêu tàu, đúng D-TRADE-14.
 - G83: tàu đầu mỗi tối là TA01, các tàu sau là TA02. Giá, tip, kiên nhẫn theo luật thường.
 - G84: phiên tạm và phiên hướng dẫn không cộng, không trừ RP. Uy tín bắt đầu tính từ phiên đủ ba dock đầu tiên. Báo cáo của phiên tạm bỏ hàng Dịch vụ và hàng Uy tín.
-- G85: số suất điền sẵn là phần phế liệu dư sau khi chừa đủ cho khoang đang cần sửa, chia 4 rồi làm tròn xuống, tối đa 5. Người chơi tăng được, khi đó màn hình ghi số Mảnh vỏ còn thiếu cho khoang đó. Điền sẵn ra 0 thì vẫn mở màn để người chơi tự chọn.
-- G86: hết phiên, Tikko bán bình Oxy nhỏ CON-101 ngay ở màn báo cáo, giá Shop, chung mức giới hạn ngày với Shop (hiện 80 Tally, 2 bình). Tối hướng dẫn thì Tikko tặng 1 bình thay vì bán, vì đơn đầu chỉ trả 35 Tally, không mua nổi. Bỏ qua phiên thì tối đó không có. Khi Shop mở thì mục này tắt.
+- G85: số suất điền sẵn là phần phế liệu dư sau khi chừa đủ cho việc bắt buộc kế tiếp, chia 4 rồi làm tròn xuống, tối đa 3. Việc bắt buộc kế tiếp là khoang đang cần sửa, hoặc Bộ kích nguồn RCP-205 (8 Mảnh vỏ) khi Xưởng đã xong mà chưa chế nó. Người chơi tăng được, khi đó màn hình ghi số Mảnh vỏ còn thiếu cho việc đó. Điền sẵn ra 0 thì vẫn mở màn để người chơi tự chọn.
+- G86: hết phiên, kể cả phiên hướng dẫn, Tikko bán bình Oxy nhỏ CON-101 ngay ở màn báo cáo. Mỗi tối 1 bình (`TempPort.OxygenStock`), giá Shop, hiện là 35 Tally, bằng đúng tiền đơn hướng dẫn nên tối đầu mua được luôn. Đổi giá một bên thì phải đổi bên kia. Không mua cũng được. Bỏ qua phiên thì tối đó không có. Khi Shop mở thì mục này tắt, mua ở Shop.
 - G87: 2 người dùng cùng số suất, cùng một dock. Một dock là nút thắt nên thêm tàu không giúp ai có thêm việc.
 - G88: sửa xong khoang thứ hai trong KH06 và KH07 thì hai dock tối sáng lên, khu máy sáng, phiên kế tiếp là giai đoạn 1 ở B11. Không đổi giữa phiên vì không sửa khoang được trong phiên.
 
@@ -700,7 +700,7 @@ Cảng hỏng nhưng còn một dock sáng đèn. Người chơi được bán n
 | Có khi | KH04 xong, chưa C1.8 | C1.8 xong, KH06 và KH07 chưa cùng Hoạt động | C1.8 xong, KH06 và KH07 cùng Hoạt động |
 | Dock nhận tàu | 1 (dock 2) | 1 (dock 2) | 3 |
 | Hàng | CGO-101 | CGO-101 | Mọi loại đã tìm ra, tối đa 4 loại |
-| Suất | 1 | 1 đến 5 | Theo kho |
+| Suất | 1 | 1 đến 3 | Theo kho |
 | Tàu | 1, TA01 | Bằng số suất, TA01 rồi TA02 | 25, dao động 15% |
 | Trần thời gian | 180 giây | 180 giây | 300 giây |
 | Hoạt động | Delivery | Delivery | Giai đoạn 1, rồi 2 (B11) |
@@ -711,14 +711,16 @@ Số đo bằng `node projects/game-moi/sim/cang-tam.mjs` (300 lượt mỗi hà
 
 | Hồ sơ | Suất | Giây tới khi tàu cuối rời | Tally, gồm tip | Mảnh vỏ đã dùng |
 |---|---|---|---|---|
-| Người mới | 5 | 95 | 205 | 20 |
-| Trung bình | 5 | 86 | 207 | 20 |
-| Giỏi | 5 | 79 | 209 | 20 |
+| Người mới | 3 | 56 | 123 | 12 |
 | Trung bình | 3 | 51 | 124 | 12 |
+| Giỏi | 3 | 47 | 125 | 12 |
+| Trung bình | 2 | 34 | 83 | 8 |
 
 Vì sao không để tàu tới theo giờ như phiên thường: chạy script trên với `--theo-gio`, 6 tàu trong 120 giây với một dock, thì 1,4 tàu bỏ đi, 1,4 suất mất trắng và người chơi đứng không 81% thời gian. Lần đầu tự bán mà mất khách vì lỗi của cảng là bài học sai.
 
-Ví dụ: tối ngày 2, kho có 30 Mảnh vỏ, Xưởng cần 14. Màn chuẩn bị điền sẵn 4 suất (16 chia 4). Việt mở phiên, bốn tàu lần lượt vào dock 2, hơn một phút là xong, được khoảng 166 Tally, cộng 35 của tối hướng dẫn là 201. Tikko chìa ra 2 bình Oxy, Việt mua cả hai hết 160, còn 41.
+Trần 3 suất do gd-economy chọn (GD-166): người chơi bán hết cỡ, không chừa đồ sửa, thì trần 3 vẫn xong Xưởng ở phút 33, còn trần 4 hoặc 5 lùi tới phút 44, 45.
+
+Ví dụ: tối đầu Việt nhận 35 Tally, mua luôn một bình Oxy. Tối ngày 2, kho có 20 Mảnh vỏ, Xưởng cần 8. Màn chuẩn bị điền sẵn 3 suất (12 chia 4). Việt mở phiên, ba tàu lần lượt vào dock 2, chưa đầy một phút là xong, được khoảng 124 Tally. Việt mua thêm một bình 35 Tally, còn 89.
 
 ### B13. Bố cục cảng
 
@@ -1055,7 +1057,7 @@ Số dock của MVP là 3 (LOCKED D-TRADE-22). Bảng `PortLayout.DockCount` tro
 | Sửa xong cảng mà chưa sửa liên lạc, hoặc ngược lại | Vẫn chạy tạm (G79). Khoang đã sửa vẫn dùng được chức năng riêng, ví dụ Shop | PROPOSED GD-166 |
 | Tối bán tạm mà kho không đủ 4 Mảnh vỏ | Nút mở khóa, ghi còn thiếu bao nhiêu. Bỏ qua tối đó, không mất gì | PROPOSED GD-166 |
 | Đơn bán tạm hết kiên nhẫn | Tàu rời, suất trả lại, tàu sau gọi được suất đó. Không trừ RP (G84) | PROPOSED GD-166 |
-| Dùng tối bán tạm để kiếm đủ tiền van mà không sửa cảng | Van chỉ bán ở Shop nên vẫn phải sửa KH06. 2.000 Tally cần khoảng 10 tối bán tạm, chậm hơn hẳn sửa cảng | PROPOSED GD-166, theo dõi |
+| Dùng tối bán tạm để kiếm đủ tiền van mà không sửa cảng | Van chỉ bán ở Shop nên vẫn phải sửa KH06. 2.000 Tally cần khoảng 16 tối bán tạm, chậm hơn hẳn sửa cảng | PROPOSED GD-166, theo dõi |
 | Rớt mạng ngay lúc xác nhận sửa khoang | Hoặc trừ đủ và khoang Hoạt động, hoặc không có gì xảy ra | PROPOSED I-CFG-10 |
 | Cả nhóm thất bại chuyến khi đang kéo buồng | Buồng về chỗ cũ, cứu lại được | LOCKED |
 | Thoát game giữa phiên khi chơi một mình | Pha Tối tính là đã dùng, nguyên liệu đã nạp bị mất | LOCKED P-GDM-14 |
@@ -1296,3 +1298,4 @@ Tham chiếu: Dave the Diver (quán sushi ban đêm). Chỉ lấy cấu trúc.
 | 2026-12-26 | Điền số cho Recharging, Hull Repair, Diagnostics và thứ tự giới thiệu ba dịch vụ | GD-137, chạy trên bản web 125 | GDM |
 | 2026-12-29 | GD-146: A1 thêm luật trạm liền mạch (mở nóc tại chỗ, camera một cỡ 5,7, bỏ cỡ 5,1 của phòng nhỏ) theo bản web 133 | `ux/tram-di-lai.md`, commit 4aa19a08, GDM duyệt | gd-ux |
 | 2026-12-29 | GD-166: bán chuyến đầu ngay tối ngày sửa xong khoang neo. Thêm B12b Cảng chạy tạm (G79 đến G88), T9b, G51b. Sửa T27, T40, T41, G1, G49, G51, G52, G75, bảng giai đoạn B11, chuỗi sửa A3, trường hợp biên. Thứ tự dạy D-GDD-04 giữ nguyên | Lead 2026-12-29, `briefs/dot68-onboarding-ban-som.md`, số từ `sim/cang-tam.mjs` | gd-quan |
+| 2026-12-29 | GD-166: trần bán tạm 5 xuống 3 suất, Tikko bán 1 bình Oxy giá 35 mỗi tối (bỏ cách tặng tối đầu), điền sẵn chừa cả Bộ kích nguồn | gd-economy chốt, `TempPort` ở `config/chuong-1/ThamSoDon.csv` | gd-quan |

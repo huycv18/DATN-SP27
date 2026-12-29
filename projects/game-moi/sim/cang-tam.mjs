@@ -29,7 +29,7 @@ if (process.argv.includes('--theo-gio')) {
   console.log(`Tàu bỏ đi ${tb(x => x.boDi)}, suất thừa ${tb(x => x.chuaDung)}, rảnh ${tb(x => x.ranh)}, Tally ${tb(x => x.tien)}`); process.exit(0);
 }
 console.log(`| Số người | Hồ sơ | Suất | Giây tới khi tàu cuối rời | Tally P50, gồm tip |\n|---|---|---|---|---|`);
-for (const [n, h, s] of [[1, 'moi_can_than', 1], ...['moi_can_than', 'tb_can_than', 'gioi_can_bang'].map(h => [1, h, 5]), [1, 'tb_can_than', 3], [1, 'tb_can_than', 4], [1, 'tb_can_than', 6], [2, 'tb_can_than', 5]]) {
+for (const [n, h, s] of [[1, 'moi_can_than', 1], ...['moi_can_than', 'tb_can_than', 'gioi_can_bang'].map(h => [1, h, 3]), ...[1, 2, 4, 5].map(s => [1, 'tb_can_than', s]), [2, 'tb_can_than', 3]]) {
   const r = tam(s, h, n); assert.equal(r.dv, 0); assert(r.giay < TRAN);
   console.log(`| ${n} | ${h} | ${s} | ${r.giay} | ${r.tien} |`);
 }
