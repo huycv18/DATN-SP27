@@ -574,7 +574,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
     const mo = goiY() && !trang.che && !trang.cheat ? chiDan.goi(trang.man?.loai ?? (trang.banDoMo ? 'bando' : null), performance.now() / 1000, laMayTinh(nhapDang())) : null;
     thanh?.capNhat(mo, trang.man ? (trang.man.loai === 'tram' ? 'tram' : 'man') : ctx.game?.where === 'port' ? 'cang' : dangDanhBoss(ctx) ? 'tran' : 'bay', nhapDang());
     const oCang = ctx.game?.where === 'port'; // cảnh cảng vẽ bằng máy quay riêng, người là người trong cảng
-    if (mo?.dich && !trang.man && !ctx.phim?.dang()) veDich(g, oCang ? portCamera(view.camera) : view.camera, oCang ? ctx.trade.player : view.player, mo.dich, mo.nhay, view.time, giamChuyenDong(), oHud(ctx.render.canvas), oCang ? 3 : 0);
+    if (mo?.dich && !trang.man && !ctx.phim?.dang()) veDich(g, oCang ? portCamera(view.camera) : view.camera, oCang ? ctx.trade.player : view.player, mo.dich, mo.nhay, view.time, giamChuyenDong(), oHud(ctx.render.canvas), mayManCham() ? 3 : 0); // điện thoại: vòng dày ít nhất 3 px trên màn
   });
 
   ctx.render.addOverlay((g) => {
