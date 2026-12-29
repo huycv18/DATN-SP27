@@ -37,7 +37,7 @@ const NGUOI = [
 const NGUOI_PHU = [
   ['ingrid', 'Ingrid', chanDung('ingrid'), 'Kỹ sư', 'Phụ trách @KH05. Cứu được Ingrid thì sửa Xưởng để tinh chế, chế tạo và nâng cấp.'],
   ['linh', 'Linh', chanDung('linh'), 'Thông dịch viên', 'Cứu được Linh thì sửa được @KH06 và @KH07. Linh dịch lời thương nhân.'],
-  ['tikko', 'Tikko', '', 'Thương nhân người Oru', 'Khách quen đầu tiên, lái tàu Loose Bolt. Mê đồ Trái Đất. Bán @CON-101 cho bạn.'],
+  ['tikko', 'Tikko', 'anh/tikko.webp', 'Thương nhân người Oru', 'Khách quen đầu tiên, lái tàu Loose Bolt. Mê đồ Trái Đất. Bán @CON-101 cho bạn.'],
   ['bram', 'Bram', icon('STY-111'), 'Giọng qua bộ đàm', 'Lắp xong giai đoạn 1 của @KH13 thì nghe được Bram gọi từ Station Lantern.'],
 ];
 
@@ -257,6 +257,7 @@ export function dungDuLieu(c1, map = docMap()) {
   ];
 
   // Cách chơi
+  const veNgay = `Giữ nút về ${so(map.ExtractionProfile[0].RecallHoldDuration)} giây, trúng đòn thì phải giữ lại`;
   const bang = (ten, khoa) => muc(ten, ten, '', khoa);
   const choi = [
     muc('vong', 'Một ngày', '', [
@@ -265,7 +266,7 @@ export function dungDuLieu(c1, map = docMap()) {
       ['Buổi tối', 'Mở cảng bán hàng lấy Tally, rồi ngủ'],
       ['Đi đêm', 'Mở khi đã giao đơn đầu và sửa Xưởng. Đêm gặp Driftlife với tỉ lệ khác ban ngày'],
       ['Tiếp Oxy', `Điểm tiếp Oxy ngoài bãi hồi ${P('OxygenCache', 'cache_c1', 'RestoreAmount')} Oxy. Mỗi chuyến ${P('OxygenCache', 'cache_c1', 'UseLimitPerTrip')} điểm, mỗi điểm dùng một lần`],
-      ['Recall Beacon', 'Gặp ngoài bãi thì giữ nút về để về trạm ngay'],
+      ['Recall Beacon', `Gặp ngoài bãi thì về trạm được. ${veNgay}`],
       ['Hết Oxy', 'Thua chuyến, chỉ giữ lại được một món'],
       ['Bắt sống', `Bắn bằng Tether, giữ ngắm tới khi đầy vòng. ${BAT_YEU}`],
     ]),
@@ -274,7 +275,7 @@ export function dungDuLieu(c1, map = docMap()) {
       [PHIM_TAY.move, 'Bay, đi'], [PHIM_TAY.tool, 'Dùng đồ đang cầm'], [PHIM_TAY.interact, 'Nhặt, mở, thao tác'], [PHIM_TAY.dash, 'Dash, giữ để chạy trong trạm'],
       [PHIM_TAY.recall, 'Giữ ở Beacon để về'], [PHIM_TAY.map, 'Bản đồ'], [PHIM_TAY.bag, 'Túi đồ'], [`${PHIM_TAY.slot} trái, phải`, 'Đổi ô đồ'], [`${PHIM_TAY.slot} xuống`, 'Giữ: dùng bình Oxy'], ['X', 'Từ chối ở cảng'], ['Start', 'Tạm dừng, Sổ tay'],
     ]),
-    bang('Điện thoại', [['Cầm máy', CACH_CHAM.dau], ...CACH_CHAM.muc, ['Về trạm', `${CACH_CHAM.ve[1]} ${CACH_CHAM.ve[2]}`], ['Bình Oxy', CACH_CHAM.ve[3]]]),
+    bang('Điện thoại', [['Cầm máy', CACH_CHAM.dau], ...CACH_CHAM.muc, ['Về trạm', `${CACH_CHAM.ve[1]} Ở Recall Beacon: ${veNgay.toLowerCase()}`], ['Bình Oxy', CACH_CHAM.ve[3]]]),
   ];
 
   // Hazard

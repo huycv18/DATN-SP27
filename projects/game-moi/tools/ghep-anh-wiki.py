@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-# Ghép hình đứng yên của Scrapmaw từ tấm bộ phận trong game ra wiki/anh/. Chạy lại khi Art đổi tấm: python -B tools/ghep-anh-wiki.py
+# Làm ảnh riêng cho wiki (Scrapmaw ghép từ tấm bộ phận, chân dung Tikko) ra wiki/anh/. Chạy lại khi Art đổi tấm: python -B tools/ghep-anh-wiki.py
 import json, os
 from PIL import Image
 
@@ -17,3 +17,6 @@ for ma in ['BS-1-p1', 'BS-1-p2']:
     hinh.thumbnail((720, 720))
     hinh.save(os.path.join(GOC, 'wiki/anh', ma + '.webp'), quality=86)
     print(ma, hinh.size)
+
+# Chân dung Tikko (Lead duyệt), thu nhỏ cho web.
+Image.open(os.path.join(GOC, '../../art/C/34-mo-dau/chan-dung-tikko-vui.png')).save(os.path.join(GOC, 'wiki/anh/tikko.webp'), quality=86)
