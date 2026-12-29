@@ -36,6 +36,19 @@ test('công tắc lúc bay có tác dụng và tắt đi thì số về như cũ
   assert.equal(ctx.cargo.capKg, goc['CargoStats.CapacityKg']);
 });
 
+test('không hết đạn: bắn bao nhiêu băng vẫn đầy', async () => {
+  const v = await moVan('C1.5');
+  v.bam('het');
+  diBay(v);
+  const ids = Object.keys(v.ctx.gear.ammo);
+  assert.ok(ids.length, 'có súng tính đạn');
+  const day = { ...v.ctx.gear.ammo };
+  v.bam('bat:dan');
+  for (const id of ids) v.ctx.gear.ammo[id] = 0;
+  v.chay();
+  assert.deepEqual(v.ctx.gear.ammo, day);
+});
+
 test('tới ngay, gọi một con, một phát là hạ', async () => {
   const v = await moVan('C1.5');
   diBay(v);
