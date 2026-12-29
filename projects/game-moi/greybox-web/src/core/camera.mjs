@@ -74,24 +74,19 @@ export function createCamera({ x = 0, z = 0, size = BASE_SIZE, smoothTime = 0.25
 
 // GD-156: màn chạm dùng số riêng, đọc ở bảng Camera (greybox-map.json). Số ở đây chỉ là mặc định khi data thiếu.
 const CHAM = {
-  Size: 3.6, StationSize: 4.2, BossSize: 5, PortSize: 5.4, DeadZone: 0, LookAhead: 1.9, LookAheadCalm: 0.6, AimPan: 2.6, StationDown: 150,
-  SizeFar: 4.2, AimPanFar: 3.5, FarHold: 0.5, // đang ngắm Stasis Gun hay Plasma Rifle thì lùi ra, bỏ ngắm chừng này giây mới về
+  Size: 3.6, StationSize: 4.2, BossSize: 5, PortSize: 5.4, DeadZone: 0, StationDown: 150,
+  // GD-160: camera bám sát người. Không nhìn trước, không trượt theo ngắm, vì tâm nhìn chạy qua lại làm chóng mặt.
+  SmoothTime: 0, // khóa thẳng vào người: làm mượt 0,1 giây thì Dash (15 u/s) kéo người trượt trên màn hơn 700 px mỗi giây
+  SizeFar: 4.2, SizeSwap: 0.8, // cầm Stasis Gun hay Plasma Rifle thì khung SizeFar, đổi món thì đổi êm trong SizeSwap giây
+  BossDrift: 190, // px ảo mỗi giây (chừng 57 px thật ở màn cao 325), trần độ trôi khi lệch về Scrapmaw
 };
 /** Số riêng của màn chạm, máy tính trả null nên nơi gọi viết `soCham(...) ?? số máy tính`. */
 export const soCham = (ctx, ten) => (mayManCham() ? param(ctx, `Camera.${ten}Touch`, CHAM[ten]) : null);
-/** Màn chạm: bù phần camera tụt sau người (tre giây x vận tốc) rồi dời thêm, bay hết tốc thì tâm nhìn nằm trước người `truoc` u. */
-export function nhinTruoc(p, tre, truoc, tocDa) {
-  const v = Math.hypot(p.vx ?? 0, p.vz ?? 0);
-  const k = v ? Math.min(1, tocDa / v) * (tre + truoc / tocDa) : 0; // Dash nhanh hơn tốc đa không đẩy xa hơn
-  return { x: (p.vx ?? 0) * k, z: (p.vz ?? 0) * k };
-}
-
 const TRUOT = 4; // u, camera trượt tối đa (ky-thuat.md luật 35)
 const QUA_TAM = 0.7; // u, để cả thân con vật ở cuối tầm nằm trong khung
-/** Cầm súng bắn xa hơn mép màn mà ngắm ra gần mép thì camera trượt về phía con trỏ. tam: tầm súng (u). null là không trượt.
- *  tran: trần trượt của màn chạm. Cần ngắm chỉ cho hướng, nên súng nào cũng trượt đủ ngay. */
-export function truotNgam(camera, p, input, tam, tran = null) {
-  if (!input.aimActive || !(tam > (tran === null ? 10 : 0))) return null; // máy tính chỉ Plasma Rifle bắn xa hơn mép màn
+/** Cầm súng bắn xa hơn mép màn mà ngắm ra gần mép thì camera trượt về phía con trỏ (chỉ máy tính). tam: tầm súng (u). null là không trượt. */
+export function truotNgam(camera, p, input, tam) {
+  if (!input.aimActive || !(tam > 10)) return null; // chỉ Plasma Rifle bắn xa hơn mép màn
   const [dx, dz] = [input.aimX - p.x, input.aimZ - p.z];
   const d = Math.hypot(dx, dz);
   if (!d) return null;
@@ -99,8 +94,7 @@ export function truotNgam(camera, p, input, tam, tran = null) {
   const phan = (x, y) => Math.max(Math.abs(x) / (RONG_CHUAN / 2), Math.abs(y) / (SCREEN_H / 2)); // khung 16:9 ở giữa: tỉ lệ màn không đổi cách trượt
   const P = camera.proj();
   const mep = 1 / (camera.scale() * phan(P.X(dx / d, dz / d), P.Y(dx / d, dz / d))); // u, từ người tới mép màn theo hướng ngắm
-  const can = Math.min(tran ?? TRUOT, Math.max(0, tam + QUA_TAM - mep));
-  if (tran !== null) return can ? { x: (dx / d) * can, z: (dz / d) * can } : null;
+  const can = Math.min(TRUOT, Math.max(0, tam + QUA_TAM - mep));
   // Theo chỗ con trỏ trên màn, không theo khoảng cách tới người: camera trượt không làm số này đổi nên không nhảy.
   const tro = camera.toScreen(input.aimX, input.aimZ);
   const k = can * Math.min(1, Math.max(0, (phan(tro.x - SCREEN_W / 2, tro.y - SCREEN_H / 2) - 0.55) / 0.35));

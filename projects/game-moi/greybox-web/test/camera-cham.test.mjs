@@ -1,7 +1,9 @@
 // GD-156: camera gần hơn trên màn chạm. Máy tính phải ra y hệt bản 138.
 import { test, assert, gan, docJson } from './khung.mjs';
 import { createWorld } from '../src/core/world.mjs';
-import { createCamera, truotNgam, soCham } from '../src/core/camera.mjs';
+import { createCamera, soCham } from '../src/core/camera.mjs';
+import { createGongSuc } from '../src/core/gong-suc.mjs';
+import { DT } from '../src/core/loop.mjs';
 import { datManCham, napCaiDat } from '../src/data/cai-dat.mjs';
 import { coKhung } from '../src/tram/index.mjs';
 import { portCamera } from '../src/render/cang.mjs';
@@ -35,17 +37,13 @@ test('máy tính: size 5,7, vùng chết 1 u, camera tụt sau như bản 138, s
   assert.equal(portCamera({ x: 0, z: 0, size: 4.2 }).size, 6.5);
 });
 
-test('màn chạm: size 3,6 ở ngoài, trạm 4,2, bay đều thì tâm nhìn trước người 1,9 u, thả cần về giữa', async () => {
+test('màn chạm: size 3,6 ở ngoài, trạm 4,2, camera nằm đúng trên người, đọc số từ config', async () => {
   const t = await thu(true);
   t.bay(4.6, 0, 4);
   assert.equal(t.ctx.camera.size, 3.6);
   assert.equal(coKhung(t.ctx, 'KH05'), 4.2);
   assert.equal(coKhung(t.ctx, null), 4.2);
-  gan(t.truoc(), 1.9, 0.1, 'trước người');
-  t.bay(0, 0, 3);
-  gan(t.truoc(), 0, 0.05, 'đứng lại');
-  t.bay(13.8, 0, 0.3); // Dash
-  assert.ok(t.truoc() < 2, `Dash đẩy tâm tới ${t.truoc()}`);
+  gan(t.truoc(), 0, 0.01, 'không nhìn trước, không tụt sau');
   t.ctx.params['Camera.SizeTouch'] = 4.8; // một chỗ, đọc từ config
   t.bay(0, 0, 0.1);
   assert.equal(t.ctx.camera.size, 4.8);
@@ -53,35 +51,105 @@ test('màn chạm: size 3,6 ở ngoài, trạm 4,2, bay đều thì tâm nhìn t
   assert.equal(coKhung(t.ctx, null), 5);
 });
 
-test('màn chạm: Giảm chuyển động thì nhìn trước 0,6 u, đang ngắm thì không nhìn trước', async () => {
+test('màn chạm: cỡ khung theo món đang cầm, đổi món mới đổi và đổi trong 0,8 giây, ngắm không đổi gì', async () => {
   const t = await thu(true);
-  giam(true);
-  t.bay(4.6, 0, 4);
-  gan(t.truoc(), 0.6, 0.1);
-  giam(false);
-  t.bay(4.6, 0, 4, { aimActive: true, aimX: 1e3, aimZ: 0 });
-  gan(t.truoc(), 0, 0.1, 'ngắm không súng: người ở giữa');
+  const cam = t.ctx.camera;
+  const cam_ = (sung, giay, input = {}) => { t.ctx.gear = { slots: [sung], active: 0 }; t.bay(0, 0, giay, input); return cam.size; };
+  const ngam = { aimActive: true, aimX: 8, aimZ: 8 };
+  gan(cam_('TOL-601', 1, ngam), 3.6, 1e-9, 'Tether');
+  gan(cam.x - t.ctx.player.x, 0, 0.01, 'ngắm không trượt');
+  const nua = cam_('TOL-603', 0.4);
+  assert.ok(nua > 3.7 && nua < 4.1, `đang đổi ${nua}`);
+  gan(cam_('TOL-603', 0.45), 4.2, 1e-9, 'Rifle cầm trên tay, chưa ngắm');
+  gan(cam_('TOL-603', 1, ngam), 4.2, 1e-9);
+  gan(cam_('TOL-602', 1), 4.2, 1e-9, 'Stasis');
+  gan(cam_('TOL-601', 0.85), 3.6, 1e-9, 'về khung gần');
 });
 
-test('màn chạm: ngắm Stasis hay Rifle thì lùi ra 4,2, bỏ ngắm 0,5 s mới về 3,6', async () => {
-  const t = await thu(true);
-  const ngam = (sung, giay, co = true) => { t.ctx.gear = { slots: [sung], active: 0 }; t.bay(0, 0, giay, co ? { aimActive: true, aimX: 8, aimZ: 8 } : {}); return t.ctx.camera.size; };
-  gan(ngam('TOL-601', 2), 3.6, 1e-9, 'Tether giữ khung gần');
-  gan(ngam('TOL-602', 2), 4.2, 0.01, 'Stasis');
-  gan(ngam('TOL-603', 2), 4.2, 0.01, 'Rifle');
-  gan(ngam('TOL-603', 0.4, false), 4.2, 0.01, 'mới bỏ ngắm, còn giữ');
-  gan(ngam('TOL-603', 2, false), 3.6, 0.01, 'về khung gần');
+// Đích đo của GD-160, mã game thật và người chơi thật, quy ra px ở màn 962 x 325.
+const PX = 325 / 1080;
+const CA = {
+  'bay qua lại': ['TOL-601', (t) => ({ moveX: Math.floor(t) % 2 ? -1 : 1 })],
+  'vừa bay vừa bắn': ['TOL-603', (t, i, p) => { const d = Math.floor(t) % 2 ? -1 : 1; return { moveX: d, aimActive: t % 1 < 0.35, aimX: p.x - d * 8, aimZ: p.z + 3, fire: i % 50 === 0 }; }],
+  'Dash liên tiếp': ['TOL-601', (t, i) => ({ moveX: Math.floor(t / 2) % 2 ? -1 : 1, dash: i % 40 === 0 })],
+  'bay vòng tròn': ['TOL-601', (t) => ({ moveX: Math.cos(t * 2.1), moveZ: Math.sin(t * 2.1) })],
+};
+async function doLac([sung, phim]) {
+  datManCham(true);
+  const w = await createWorld(DATA, { seed: 3 });
+  const c = w.ctx;
+  Object.assign(c.map, { blockers: [], solids: [] });
+  c.gear = { slots: [sung], active: 0 };
+  c.events.emit('player:teleport', { x: c.player.x + 20, z: c.player.z + 20 }); // xa trạm
+  w.step({});
+  const nguoi = [], may = [];
+  let dash = 0;
+  c.events.on('player:dash', () => dash++);
+  for (let i = 0; i < 600; i++) {
+    w.step(phim(i * DT, i, c.player));
+    if (i < 150) continue;
+    const s = c.camera.toScreen(c.player.x, c.player.z);
+    const k = c.camera.scale() * PX;
+    const P = c.camera.proj();
+    nguoi.push({ x: s.x * PX, y: s.y * PX, X: P.X(c.player.x, c.player.z) * k, Y: P.Y(c.player.x, c.player.z) * k });
+    may.push({ X: P.X(c.camera.x, c.camera.z) * k, Y: P.Y(c.camera.x, c.camera.z) * k });
+  }
+  let lac = 0;
+  for (const p of nguoi) for (const q of nguoi) lac = Math.max(lac, Math.hypot(p.x - q.x, p.y - q.y));
+  const buoc = (ds, x, y) => ds.slice(1).map((d, i) => Math.hypot(d[x] - ds[i][x], d[y] - ds[i][y]) / DT);
+  const giat = (ds) => ds.slice(2).map((d, i) => Math.hypot(d.X - 2 * ds[i + 1].X + ds[i].X, d.Y - 2 * ds[i + 1].Y + ds[i].Y) / DT / DT);
+  datManCham(false);
+  return {
+    dash, lac, troi: Math.max(...buoc(nguoi, 'x', 'y')),
+    toc: [Math.max(...buoc(may, 'X', 'Y')), Math.max(...buoc(nguoi, 'X', 'Y'))],
+    giat: [Math.max(...giat(may)), Math.max(...giat(nguoi))],
+  };
+}
+
+test('màn chạm: bốn ca lắc không quá 45 px, trôi không quá 90 px/s, camera không giật hơn chính người chơi', async () => {
+  for (const [ten, ca] of Object.entries(CA)) {
+    const r = await doLac(ca);
+    assert.ok(r.lac <= 45, `${ten}: lắc ${r.lac.toFixed(0)} px`);
+    assert.ok(r.troi <= 90, `${ten}: trôi ${r.troi.toFixed(0)} px/s`);
+    assert.ok(r.toc[0] <= r.toc[1] + 1, `${ten}: camera nhanh ${r.toc[0].toFixed(0)}, người ${r.toc[1].toFixed(0)} px/s`);
+    assert.ok(r.giat[0] <= r.giat[1] + 1, `${ten}: camera giật ${r.giat[0].toFixed(0)}, người ${r.giat[1].toFixed(0)} px/s2`);
+    if (ten === 'Dash liên tiếp') assert.ok(r.dash >= 5, `mới Dash ${r.dash} lần`);
+  }
 });
 
-test('màn chạm: ngắm súng nào trượt cho thấy tầm súng đó, trần 3,5 u', () => {
-  const cam = createCamera({ size: 4.2 });
-  const p = { x: 0, z: 0 };
-  const ngam = (x, z, tam, tran = 3.5) => Math.hypot(...Object.values(truotNgam(cam, p, { aimActive: true, aimX: x, aimZ: z }, tam, tran) ?? { x: 0, z: 0 }));
-  const len = 8 * Math.SQRT1_2; // thẳng lên màn
-  gan(ngam(len, len, 8), 2.76, 0.05, 'Tether cấp 2, ngắm lên');
-  gan(ngam(len, len, 11), 3.5, 1e-9, 'Rifle chạm trần');
-  gan(ngam(len, -len, 7), 0.23, 0.05, 'Tether cấp 1, ngắm ngang');
-  assert.equal(truotNgam(cam, p, { aimActive: true, aimX: len, aimZ: len }, 8), null, 'máy tính: súng tầm 8 không trượt');
+test('màn chạm: lệch về Scrapmaw trôi không quá 60 px/s, lúc vào trận lẫn lúc hết trận', async () => {
+  const t = await thu(true);
+  t.ctx.map = { scene: 'cinder' };
+  const p = Object.assign(t.ctx.player, { x: 30, z: 12 });
+  let cu = null, nhanh = 0;
+  const chay = (boss, giay) => {
+    t.ctx.boss = boss;
+    for (let i = 0; i < giay * 50; i++) {
+      t.step({});
+      const s = t.ctx.camera.toScreen(p.x, p.z);
+      if (cu && i > 0) nhanh = Math.max(nhanh, (Math.hypot(s.x - cu.x, s.y - cu.y) * PX) / DT);
+      cu = s;
+    }
+    return Math.hypot(t.ctx.camera.x - p.x, t.ctx.camera.z - p.z);
+  };
+  t.ctx.camera.userSize = 5; // đứng yên cỡ khung, chỉ đo phần lệch
+  gan(chay({ state: 'p1', x: p.x + 8, z: p.z - 8 }, 6), 4, 0.05, 'lệch đủ 4 u');
+  chay({ state: 'p1', x: p.x - 8, z: p.z + 8 }, 6); // boss lao sang bên kia
+  gan(chay({ state: 'dead' }, 6), 0, 0.05, 'hết trận về giữa');
+  assert.ok(nhanh <= 60, `trôi ${nhanh.toFixed(0)} px/s`);
+});
+
+test('màn chạm: kéo Tether chỉ phóng khung, không kéo camera khỏi người', () => {
+  const lech = (giuTam) => {
+    const g = createGongSuc();
+    const cam = createCamera({ size: 3.6 });
+    const con = { id: 'c', x: 6, z: 0 }, pl = { x: 0, z: 0 };
+    for (let i = 0; i < 100; i++) g.buoc(DT, { tia: { state: 'holding', progress: i / 100 }, con, pl });
+    g.dat(cam, { pl, con, giuTam });
+    return Math.hypot(cam.x, cam.z);
+  };
+  assert.ok(lech(false) > 1, 'máy tính vẫn kéo tâm');
+  assert.ok(lech(true) < 0.1, `màn chạm lệch ${lech(true)} u`);
 });
 
 test('màn chạm: Cảng 5,4, máy tính giữ 6,5', async () => {

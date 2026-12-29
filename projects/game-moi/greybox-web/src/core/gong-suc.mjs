@@ -55,10 +55,11 @@ export function createGongSuc() {
       s.tam = s.tu.tam * (1 - em(Math.max(0, k)));
     },
     /** Đặt phần phóng lên camera vừa bám người xong. giam: Giảm rung và chuyển động. bien: biên tâm camera. */
-    dat(cam, { pl, con = null, bien = null, giam = false }) {
+    dat(cam, { pl, con = null, bien = null, giam = false, giuTam = false }) {
       if (s.id === null && !s.ve) return;
-      cam.x = kep(cam.x + s.dx * s.tam, bien?.minX, bien?.maxX);
-      cam.z = kep(cam.z + s.dz * s.tam, bien?.minZ, bien?.maxZ);
+      const tam = giuTam ? 0 : s.tam; // màn chạm: người đứng yên giữa màn (GD-160), chỉ phóng
+      cam.x = kep(cam.x + s.dx * tam, bien?.minX, bien?.maxX);
+      cam.z = kep(cam.z + s.dz * tam, bien?.minZ, bien?.maxZ);
       // Người, con vật và vòng tiến độ (chừa 1 u) luôn trong khung.
       let xa = 0;
       for (const v of [pl, con]) {

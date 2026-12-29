@@ -1628,7 +1628,7 @@
     {"ShadowVisualProfileID": "default", "MaxReceiverDistance": 5, "SizeFloor": 0.5, "SizeDistanceDivisor": 10, "OpacityFloor": 0.2, "OpacityBase": 0.353, "OpacityDistanceDivisor": 11, "BlurBase": 3, "BlurPerUnit": 3.3, "ShipLookDistance": 4, "HeightGain": 6, "StrengthMultiplier": 2.1, "PlayerRingRadius": 0.4, "ReceiverTransition": 0.25, "OffsetPerHeight": 0.16, "OffsetDirection": [1,-1]}
   ],
   "Camera": [
-    {"CameraID": "iso_default", "Size": 5.7, "SmoothTime": 0.25, "DeadZone": 1, "SizeTouch": 3.6, "StationSizeTouch": 4.2, "StationDownTouch": 150, "BossSizeTouch": 5, "PortSizeTouch": 5.4, "DeadZoneTouch": 0, "LookAheadTouch": 1.9, "LookAheadCalmTouch": 0.6, "AimPanTouch": 2.6, "SizeFarTouch": 4.2, "AimPanFarTouch": 3.5, "FarHoldTouch": 0.5, "EulerAngles": [45,45,0], "ReferenceResolution": [1920,1080]}
+    {"CameraID": "iso_default", "Size": 5.7, "SmoothTime": 0.25, "DeadZone": 1, "SizeTouch": 3.6, "StationSizeTouch": 4.2, "StationDownTouch": 150, "BossSizeTouch": 5, "PortSizeTouch": 5.4, "DeadZoneTouch": 0, "SmoothTimeTouch": 0, "SizeFarTouch": 4.2, "SizeSwapTouch": 0.8, "BossDriftTouch": 190, "EulerAngles": [45,45,0], "ReferenceResolution": [1920,1080]}
   ],
   "GreyboxShape": [
     {"GreyboxShapeID": "Player", "Shape": "Circle", "Radius": 0.4, "Size": null, "Height": 1, "Color": "#FFFFFF", "Collides": true},

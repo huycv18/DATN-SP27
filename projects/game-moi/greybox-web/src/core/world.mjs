@@ -1,7 +1,7 @@
 // createWorld: trình duyệt và bộ test dùng chung. Không đụng DOM, không fetch, không đồng hồ thật.
 import { createEvents } from './events.mjs';
 import { createRng } from './rng.mjs';
-import { createCamera, createFollow, truotNgam, truotVeTram, bienCamera, tranhMep, soCham, nhinTruoc } from './camera.mjs';
+import { createCamera, createFollow, truotNgam, truotVeTram, bienCamera, tranhMep, soCham } from './camera.mjs';
 import { createGongSuc, dichOMep } from './gong-suc.mjs';
 import { DT } from './loop.mjs';
 import { param } from './params.mjs';
@@ -91,9 +91,11 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
   const follow = createFollow(camera);
   const gong = createGongSuc();
   ctx.events.on('creature:captured', ({ id }) => gong.batDuoc(id));
-  let [giuXa, xaHon] = [0, 0]; // màn chạm: giây còn giữ khung xa, và độ đã lùi ra 0 tới 1
+  let xaHon = null; // màn chạm: 0 là khung thường, 1 là khung súng xa. null thì lấy thẳng theo món đang cầm
+  let [lx, lz] = [0, 0]; // màn chạm: phần đang lệch về Scrapmaw
   const snapToPlayer = () => {
-    giuXa = xaHon = 0;
+    xaHon = null;
+    lx = lz = 0;
     const p = ctx.player;
     if (p) { follow.snap(p.x, p.z, bienCamera(ctx.map)); tranhMep(camera, bienCamera(ctx.map)?.mep); }
     else {
@@ -110,7 +112,7 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
 
   const applyCameraParams = () => {
     camera.size = camera.userSize ?? (soCham(ctx, 'Size') ?? param(ctx, 'Camera.Size', 5)) + (ctx.debug?.wideView ? wideBy(ctx.map?.wide, ctx.player) : 0);
-    camera.smoothTime = param(ctx, 'Camera.SmoothTime', 0.25);
+    camera.smoothTime = soCham(ctx, 'SmoothTime') ?? param(ctx, 'Camera.SmoothTime', 0.25);
     camera.deadZone = soCham(ctx, 'DeadZone') ?? param(ctx, 'Camera.DeadZone', 1);
   };
   applyCameraParams();
@@ -125,6 +127,15 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
     for (const name of MODULE_ORDER) {
       if (runs(name) && mods[name]?.step) mods[name].step(ctx, DT);
     }
+    // GD-160: màn chạm lấy cỡ khung theo món đang cầm, không theo việc ngắm.
+    const xaCo = soCham(ctx, 'SizeFar'); // null là máy tính
+    if (xaCo !== null && where === 'trip' && !camera.userSize) {
+      const sung = ctx.gear?.slots?.[ctx.gear.active];
+      const dich = sung === STASIS || sung === RIFLE ? 1 : 0;
+      const buoc = DT / soCham(ctx, 'SizeSwap');
+      xaHon = xaHon === null ? dich : xaHon + Math.max(-buoc, Math.min(buoc, dich - xaHon));
+      camera.size += (xaCo - camera.size) * xaHon * xaHon * (3 - 2 * xaHon);
+    }
     // Cảng: camera đứng giữa sàn và lùi ra, để cả sàn 15 x 10 u cùng tàu nằm lọt giữa các dòng HUD.
     if ((ctx.game?.where ?? where) === 'port') {
       camera.size = Math.max(camera.size, soCham(ctx, 'PortSize') ?? PORT_CAMERA_SIZE);
@@ -137,36 +148,26 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
       const boss = bossDangDanh(ctx);
       dauTruong += ((boss ? 1 : 0) - dauTruong) * Math.min(1, DT / 0.5);
       if (!camera.userSize) camera.size += Math.max(0, (soCham(ctx, 'BossSize') ?? BOSS_CAMERA_SIZE) - camera.size) * dauTruong;
-      let tran = soCham(ctx, 'AimPan'); // null là máy tính
-      if (tran !== null) {
-        const xa = ctx.input.aimActive && (sung === STASIS || sung === RIFLE);
-        giuXa = xa ? soCham(ctx, 'FarHold') : Math.max(0, giuXa - DT);
-        xaHon += ((giuXa > 0 ? 1 : 0) - xaHon) * (1 - Math.exp(-DT / 0.2));
-        if (!camera.userSize) camera.size += (soCham(ctx, 'SizeFar') - camera.size) * xaHon;
-        tran += (soCham(ctx, 'AimPanFar') - tran) * xaHon;
-      }
       let truot;
-      let tau;
-      if (boss) truot = truotVeBoss(ctx.player, boss);
-      else if (tran === null) truot = truotNgam(camera, ctx.player, ctx.input, Number(tam)) ?? truotVeTram(ctx.map, ctx.player);
+      if (xaCo === null) truot = boss ? truotVeBoss(ctx.player, boss) : truotNgam(camera, ctx.player, ctx.input, Number(tam)) ?? truotVeTram(ctx.map, ctx.player);
       else {
-        // GD-156: đang ngắm thì ngắm thắng, không cộng nhìn trước. Phần bù độ tụt thì giữ để người vẫn ở giữa.
-        const ngam = !!ctx.input.aimActive;
-        const truoc = ngam ? 0 : soCham(ctx, giamChuyenDong() ? 'LookAheadCalm' : 'LookAhead');
-        const cac = [
-          truotNgam(camera, ctx.player, ctx.input, Number(tam), tran),
-          truotVeTram(ctx.map, ctx.player, camera.size / param(ctx, 'Camera.Size', 5.7)), // khung gần thì phần lệch nhỏ theo
-          nhinTruoc(ctx.player, camera.smoothTime, truoc, param(ctx, 'PlayerMovement.MaxMoveSpeed', 4.6)),
-        ];
-        truot = cac.reduce((a, b) => ({ x: a.x + (b?.x ?? 0), z: a.z + (b?.z ?? 0) }), { x: 0, z: 0 });
-        tau = ngam ? undefined : 0.26; // vào ra khoảng 0,6 giây
+        // GD-160: chỉ còn lệch về Scrapmaw và về cửa trạm, cả hai đổi chậm. Lệch boss đi có trần tốc độ, kể cả lúc hết trận.
+        const dich = boss ? truotVeBoss(ctx.player, boss) : { x: 0, z: 0 };
+        const [ex, ez] = [dich.x - lx, dich.z - lz];
+        const P = camera.proj();
+        const xa = Math.hypot(P.X(ex, ez), P.Y(ex, ez)) * camera.scale(); // px ảo
+        const k = xa ? Math.min(1, (soCham(ctx, 'BossDrift') * DT) / xa) : 0;
+        lx += ex * k;
+        lz += ez * k;
+        const ve = truotVeTram(ctx.map, ctx.player, camera.size / param(ctx, 'Camera.Size', 5.7)); // khung gần thì phần lệch nhỏ theo
+        truot = { x: lx + (ve?.x ?? 0), z: lz + (ve?.z ?? 0) };
       }
-      follow.update(ctx.player.x, ctx.player.z, DT, truot, bienCamera(ctx.map), tau);
+      follow.update(ctx.player.x, ctx.player.z, DT, truot, bienCamera(ctx.map));
       // Người bị hạ thì trang bị ngừng cập nhật, luồng cũ còn nguyên: chỉ tính lúc còn đang bay.
       const tia = ctx.game && ctx.trip?.state === 'flying' && ctx.gear?.beam?.state !== 'idle' ? ctx.gear?.beam : null;
       const con = tia && ctx.creatures?.find((c) => c.id === tia.targetId);
       gong.buoc(DT, { tia, con, pl: ctx.player, coDich: !!con && dichOMep(camera, ctx.creatures, con.id) });
-      gong.dat(camera, { pl: ctx.player, con, bien: bienCamera(ctx.map), giam: giamChuyenDong() });
+      gong.dat(camera, { pl: ctx.player, con, bien: bienCamera(ctx.map), giam: giamChuyenDong(), giuTam: xaCo !== null });
       tranhMep(camera, bienCamera(ctx.map)?.mep);
     }
     if (where !== 'trip') gong.xoa();
