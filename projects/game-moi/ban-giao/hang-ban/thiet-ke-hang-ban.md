@@ -4,19 +4,18 @@ gd-quan chủ trì, gd-story góp phần khách, 2026-12-29. Trạng thái: PROP
 
 ## Tóm tắt cho Lead
 
-**Trạm mình là gì, một câu:** Ember là ngọn đèn duy nhất đứng yên trong bãi vỡ. Ai hỏng thì ghé vào, ai trôi thì mình ra kéo về.
+**Ember là ngọn đèn duy nhất đứng yên trong bãi vỡ. Ai hỏng thì ghé vào, ai trôi thì mình ra kéo về.**
 
-**Vì sao có người ghé:** dân Oru sống luôn trên tàu, lang thang trong bãi vỡ nhiều tuần, không có cảng nhà để quay về. Tàu nhỏ không có xưởng. Ember có máy chế, và lấy được thứ nơi khác không có: xác Cradle và Driftlife.
+Khách là dân Oru: sống luôn trên tàu, lang thang nhiều tuần, không có cảng nhà, tàu nhỏ không có xưởng. Ember có máy chế và lấy được thứ nơi khác không có: xác Cradle và Driftlife.
 
-**Ba việc của trạm:**
+| Vai | Tàu tới vì | Người chơi làm | Thấy gì |
+|---|---|---|---|
+| Bán | Sắp thiếu một thứ | Giao đúng món | Tàu đi tiếp được |
+| Sửa | Đang hỏng | Giao phụ tùng, lắp giúp nếu tàu nhờ | Chỗ hỏng lành ngay trước mắt |
+| Cứu | Không tự tới được | Ban ngày kéo tàu trôi về, tối nó thành khách | Con tàu tối đen sáng đèn lại |
+| Khách VIP | Không thiếu gì, chỉ muốn một thứ | Hiểu ra họ thật sự cần gì, làm món riêng | Một người đổi khác, và một mẩu chuyện |
 
-| Vai | Người chơi làm gì | Thấy gì |
-|---|---|---|
-| Bán | Giao đúng thứ con tàu đang thiếu | Tàu đi tiếp được |
-| Sửa | Giao đúng phụ tùng, rồi lắp giúp nếu tàu nhờ | Chỗ hỏng lành ngay trước mắt |
-| Cứu | Ban ngày gặp tàu chết máy thì kéo về, tối nó thành khách | Con tàu tối đen sáng đèn trở lại |
-
-**Tám món:**
+**Tám món.** Mỗi món có một dấu hiệu nhìn thấy trên tàu:
 
 | Món | Vai | Tàu đang bị gì | Làm từ |
 |---|---|---|---|
@@ -27,34 +26,23 @@ gd-quan chủ trì, gd-story góp phần khách, 2026-12-29. Trạng thái: PROP
 | Bình đẩy | Bán | Trôi nghiêng, ống đuôi chỉ khạc tia lửa | Băng, mảnh vỏ |
 | Cáp kéo tàu | Bán | Kéo một khối xác bằng sợi dây sắp đứt | Dây cáp, quặng sắt |
 | Thuốc tê | Bán | Tàu bay giật từng nhịp như lái một tay, cửa treo tấm vải sọc | Sting Krill, băng |
-| Hòm hai đáy | Bán | Tikko hé cửa hầm hàng, ngó trước ngó sau | Đồ Trái Đất, mảnh vỏ |
+| Hòm hai đáy | Bán | Tikko hé cửa hầm hàng, ngó trước ngó sau. Đây là hàng lén, chỉ Tikko dám mua | Đồ Trái Đất, mảnh vỏ |
 
-Hòm hai đáy là hàng lén: có lệnh cấm chở đồ của loài người ra khỏi bãi vỡ, nên chỉ Tikko dám mua.
+**Giỏi lên ở đâu:** tàu cập bến chỉ hiện chỗ hỏng, chưa hiện tên món. Nhận ra và giao luôn thì được thưởng. Không nhận ra thì bấm hỏi, tàu nói ngay, chỉ mất phần thưởng. Về sau có tàu mang hai dấu hiệu, phải nghĩ xem cái nào gây ra cái nào.
 
-**Trong phiên có gì để giỏi lên:** tàu cập bến chỉ hiện chỗ hỏng, chưa hiện tên món. Đọc đúng và giao trước khi tàu phải nói ra thì được thưởng thêm 10% giá món. Không đọc được thì bấm hỏi, tàu nói ngay, chỉ mất phần thưởng đó. Khoảng 8 trên 10 lần giao hàng có từ hai tàu đang chờ, nên câu "món này của tàu nào" luôn có thật.
+**Khách VIP đầu tiên là Moa:** bà xin một ngọn đèn cháy thật lâu, thật ra để được thôi canh xác tàu của chồng.
 
-**Khách đặc biệt** không thiếu gì cả. Họ muốn một thứ, vì chuyện đời họ. Đề xuất một người cho chương 1: bà Moa xin một ngọn đèn cháy thật lâu, thật ra để được thôi canh xác tàu của chồng (mục 8).
-
-**Số đo:** người chơi trung bình giao 18 tới 20 đơn mỗi phiên, trong khoảng hiện nay (16 tới 21). Người mới với menu nặng nhất giao khoảng 16. Menu nặng nhất còn 0,2 đơn hỏng, hiện nay là 1,8, nhờ rút ngắn giây chế. Đây là phép tính trên mô hình, và mô hình luôn biết tàu cần gì, nên nó **không** chứng minh việc giấu tên món là chơi được.
-
-**Chỗ chưa xong, nói thẳng:** với giá thử, một phiên ra 1.800 tới 3.100 Tally, gấp 1,5 tới 2,7 lần mức đích (khoảng 1.170). Nếu Lead duyệt ý, gd-economy phải hạ giá trước khi làm. Chưa ai chơi thử việc đọc tàu, nên cần một bản thử thô trước khi vẽ.
-
-**Làm lúc nào:**
-
-| Phần | Đề xuất |
-|---|---|
-| Tám món, dấu hiệu, chữa tàu, bốn nghề, nối dịch vụ | Làm trong chương 1, sau một bản thử thô |
-| Pim, một tàu trôi dựng sẵn để cứu | Làm trong chương 1. Nội dung mới. Luật kéo đã có, nhưng mã hiện chỉ kéo được trong Station Cinder nên phải làm thêm |
-| Moa, một khách đặc biệt | Làm nếu còn sức. Thiếu thời gian thì cắt đầu tiên |
-| Tàu trôi mỗi ngày một chiếc, khách đặc biệt thứ hai trở đi | Sau MVP |
+**Nói thẳng:**
+- Giá thử đang ra gấp 1,5 tới 2,7 lần mức Tally đích. Phải hạ trước khi làm.
+- Số đơn giao vẫn ngang hiện nay, nhưng đó là phép tính. Chưa ai chơi thử việc đọc tàu, và nghiên cứu chưa tìm thấy game bán hàng nào làm kiểu này. Cần một bản thử thô trước khi vẽ.
 
 **Cần Lead quyết:**
 
 | # | Câu hỏi | Đề xuất |
 |---|---|---|
-| 1 | Tám món này đã đúng hướng "người ta ghé vào mua vì cần" chưa | Duyệt cả tám. Hòm hai đáy là món duy nhất khách muốn chứ không thiếu, giữ vì có chuyện để kể |
-| 2 | Tàu cập bến có hiện ngay tên món như hiện nay không | Không. **Hiện ngay:** dễ, nhưng dấu hiệu trên tàu thành trang trí. **Bấm hỏi mới hiện:** nhận ra tàu thành kỹ năng, được thêm khoảng 6 tới 8% Tally, đổi lại người mới phải bấm thêm một nút. GDM nghiêng về hiện ngay |
-| 3 | Có thêm Pim và Moa vào MVP không, vì đây là nội dung mới | Thêm Pim. Moa để cuối, cắt được |
+| 1 | Tám món này đã đúng là thứ người ta ghé vào mua vì cần chưa | Duyệt cả tám. Hòm hai đáy là món duy nhất khách muốn chứ không thiếu, giữ vì có chuyện để kể |
+| 2 | Tàu cập bến có hiện ngay tên món như nay không | Không, bấm hỏi mới hiện. **Hiện ngay** thì dễ, nhưng dấu hiệu thành trang trí. **Bấm hỏi** thì nhận ra tàu thành kỹ năng, đổi lại người mới phải bấm thêm một nút. GDM nghiêng về hiện ngay |
+| 3 | Thêm nội dung mới nào vào MVP | Làm: tám món, dấu hiệu, nối dịch vụ, và Pim (một tàu trôi để cứu). Còn sức thì làm Moa. Sau MVP: Nuri, Hoku, tàu trôi mỗi ngày |
 
 ## 1. Ai ghé
 
@@ -126,6 +114,22 @@ Mỗi món vẫn được gọi nhiều như nhau. Người chơi thì thấy "t
 - **Dạy không cần chữ:** lần đầu gặp một dấu hiệu, tàu nói ra món luôn. Người chơi thấy hai thứ cạnh nhau một lần, từ lần sau tự đọc. Lần đầu đó vẫn được thưởng.
 - **Đừng lẫn với dịch vụ:** dịch vụ đi theo món (mục 7.1) và phần lớn chỉ hiện sau khi giao, lúc chỗ hỏng đã lành. Dấu dịch vụ giữ biểu tượng cũ ở mép dock.
 
+### 3.4. Dấu phụ: cùng một dấu hiệu, khác câu trả lời
+
+Nếu một dấu hiệu luôn là một món thì thuộc xong là hết chơi. Từ phiên đủ ba dock thứ ba, một số tàu mang hai dấu hiệu cùng lúc. Chỉ một cái là gốc, cái kia do nó gây ra. Chữa phần ngọn thì hỏng lại.
+
+| Nhìn thấy | Dễ tưởng là | Thật ra cần | Vì sao |
+|---|---|---|---|
+| Tối đèn, kính vàng đục | Pin khởi động | Lõi lọc khí | Máy nghẹt bụi nên tự tắt |
+| Vỏ thủng xì hơi, mép lỗ còn đỏ | Bộ vá vỏ | Tấm chắn nhiệt | Vá vào thì lại cháy thủng |
+| Trôi nghiêng, dây kéo đứt quấn ở đuôi | Bình đẩy | Cáp kéo tàu | Ống đẩy bị dây kẹt, không phải hết hơi |
+
+- Chỉ có ba cặp, không thêm nữa ở chương 1. Người chơi suy ra được, không phải tra cứu.
+- Chỉ hiện khi menu có cả hai món của cặp đó, vì thiếu một món thì không có gì để nhầm.
+- Lần đầu gặp mỗi cặp, tàu tự nói ra món, như luật dạy ở 3.3.
+- Món vẫn được rút đều trước. Game chỉ chọn cách hiện: tàu cần Lõi lọc khí thì có lúc hiện một dấu, có lúc hiện hai.
+- Tỉ lệ thử: một phần tư số tàu có thể mang cặp. Chưa đo, phải chơi thử.
+
 ## 4. Món, sao và chuyến đi ngày mai
 
 ### 4.1. Công thức
@@ -196,7 +200,12 @@ Tỉ lệ là phần trong số nhóm Driftlife của khu, lấy từ `config/ch
 | Giao ngay hay hỏi cho chắc | Giao đúng khi chưa hỏi thì được thưởng. Giao sai thì tàu lắc đầu và nói ra món, hàng còn trên tay, chỉ mất thưởng |
 | Rảnh tay làm gì | Nhìn ba dock là biết máy sắp làm gì. Đang có tàu tối đèn thì máy bận 16 giây với Pin: đi làm mát hoặc nhận dịch vụ. Toàn món nhanh thì đứng gần quầy |
 
-**Thưởng đọc đúng:** thử 10% giá món, cộng vào tip. Trong mô hình, người trung bình có 77 tới 99% số đơn giao được trước khi tàu tự nói ra (kiên nhẫn còn 25%), nên người đọc giỏi được thêm khoảng 6 tới 8% Tally cả phiên. Đủ để thấy, không đủ để ai không đọc bị nghèo.
+**Thưởng cho giao kịp, không chỉ cho món đắt.** Hai khoản, đều nằm ở tip:
+
+- **Tip theo kiên nhẫn**, như hiện nay: giao càng sớm càng nhiều, tối đa 25% giá món.
+- **Thưởng đọc đúng**, mới: một số cố định cho mỗi tàu, thử 5 Tally, món rẻ hay đắt như nhau. Nhờ vậy nhận ra một tàu cần Bộ vá cũng đáng như nhận ra tàu cần Pin.
+
+Trong mô hình, người trung bình giao được 77 tới 99% số đơn trước khi tàu tự nói ra (kiên nhẫn còn 25%). Tính ra người đọc giỏi được thêm khoảng 70 tới 100 Tally một phiên, tức 6 tới 9% mức đích. Đủ để thấy, không đủ để ai không đọc bị nghèo.
 
 | Trường hợp | Có thưởng không |
 |---|---|
@@ -215,7 +224,7 @@ Tỉ lệ là phần trong số nhóm Driftlife của khu, lấy từ `config/ch
 | Có dấu hiệu, thẻ hiện ngay như nay | Đẹp hơn, không được gì thêm | Không đổi | Dấu hiệu thành trang trí, sau vài tối người chơi lại chỉ đọc thẻ |
 | Thấy chỗ hỏng từ ngoài xa, tự chọn tàu nào vào trước | Xếp món nhanh, món lâu xen nhau | Tally đổi từ -2 tới +5% | Bỏ. Cuối cùng tàu nào cũng được phục vụ |
 | Có dấu hiệu, cho máy chế trước | Hàng có sẵn khi tàu vừa cập | Đoán đúng hết: một người +5 tới 9%, hai người +1 tới 3% | Bỏ ở chương 1. Trái D-TRADE-01 (máy chỉ chế khi có đơn) và co-op gần như không được gì |
-| **Có dấu hiệu, giấu tên món tới khi hỏi** | Thưởng cho người nhận ra đúng tàu | +6 tới 8% cho người đọc đúng | **Đề xuất** |
+| **Có dấu hiệu, giấu tên món tới khi hỏi** | Thưởng cho người nhận ra đúng tàu | Khoảng +6 tới 9% cho người đọc đúng | **Đề xuất** |
 
 Ai không để ý vẫn chơi bình thường: tới gần tàu, bấm hỏi là thẻ hiện như cũ. Cài đặt có mục "Luôn hiện thẻ đơn" cho người khó nhìn hoặc không thích đoán, chỉ mất phần thưởng.
 
@@ -256,7 +265,7 @@ Người mới không bị phạt vì không biết. Họ thua ở chỗ chạy 
 
 **Giá phải trả:** tàu ở lại dock thêm 1 giây, từ 2 thành 3. Đã đo: gần như không đổi số đơn và Tally.
 
-**Việc cho Art, nếu Lead duyệt:** một dấu hiệu là một lớp vẽ đè bật tắt được, "chữa" chủ yếu là tắt lớp đó. Cần tám lớp chỗ hỏng, bốn bộ đồ gắn theo nghề, và vài mảnh còn lại sau khi chữa (tấm vá, cáp mới, lớp da). Tám hình món vẽ sau. Dễ lẫn nhất là Bộ vá và Bình đẩy, vì đều có thứ phụt ra khỏi tàu: hơi vá ở giữa thân và đi ra liên tục, tia lửa ở đuôi và ngắt quãng.
+**Việc cho Art, nếu Lead duyệt:** một dấu hiệu là một lớp vẽ đè bật tắt được, "chữa" chủ yếu là tắt lớp đó. Cần tám lớp chỗ hỏng, bốn bộ đồ gắn theo nghề, và vài mảnh còn lại sau khi chữa (tấm vá, cáp mới, lớp da). Tám hình món vẽ sau. Tàu của Pim rộng không quá 3 u, dài không quá 5 u để kéo lọt. Dấu hiệu dễ lẫn nhất là Bộ vá và Bình đẩy, vì đều có thứ phụt ra khỏi tàu: hơi vá ở giữa thân và đi ra liên tục, tia lửa ở đuôi và ngắt quãng.
 
 ## 7. Ba vai: Bán, Sửa, Cứu
 
@@ -335,17 +344,17 @@ Cách này không cần đơn đặt trước, không chiếm suất bán, khôn
 | Công thức | 1 Driftmoth còn sống 3 sao, 1 mảnh vỏ tàu Teo | 2 dây dẫn bện, 2 thỏi sắt | 1 đồ Trái Đất, 1 bo mạch, 1 Arc Eel |
 | Khó ở đâu | Phải tìm đúng một xác tàu, và bắt một con không làm nó đau | Hai bước: tinh chế ở Xưởng rồi mới bện. Dùng đúng thứ mình cần cho động cơ và nâng cấp | Gom ba thứ hiếm cùng lúc |
 | Vật mới phải làm | Xác tàu Teo, mảnh vỏ | Không | Không |
-| Đề xuất | **Chương 1, nếu còn sức** | Sau MVP | Sau MVP, còn dính nội dung chưa duyệt về đêm Cradle vỡ |
+| Đề xuất | **Người đầu tiên, chương 1 nếu còn sức** | Người thứ hai. Tôi nghiêng về sau MVP | Sau MVP, còn dính nội dung chưa duyệt về đêm Cradle vỡ |
 
 **Vì sao Moa trước:** khó vì phải để ý và nhẹ tay, không phải vì cày. Driftmoth là loài dễ nhất, người mới cũng bắt được 3 sao trong 85% số lần. Cái khó là nghĩ ra phải đi tìm con tàu của Teo.
 
-**Chỗ của xác tàu Teo:** trong Bãi Tàu Vỡ, cách cửa khí 242 u, giữ phím nhặt tay, không cần dụng cụ phải mua, lấy được cả ngày lẫn đêm (gd-world). Đèn trên xác tàu không thấy được từ xa, vì khung hình chỉ rộng khoảng 8 tới 10 u quanh người chơi. Vì vậy Moa phải nói tên Bãi Tàu Vỡ, và bản đồ có dấu.
+**Chỗ của xác tàu Teo:** trong Bãi Tàu Vỡ, cách cửa khí 242 u, giữ phím nhặt tay khoảng 3 giây, không cần dụng cụ phải mua, lấy được cả ngày lẫn đêm (gd-world). Đèn trên xác tàu không thấy được từ xa, vì khung hình chỉ rộng khoảng 8 tới 10 u quanh người chơi. Vì vậy Moa phải nói tên Bãi Tàu Vỡ, và bản đồ có dấu. Mảnh vỏ là vật nhiệm vụ: lấy một lần, thua chuyến thì nó về lại chỗ cũ.
 
 **Khi nào gặp:** tối sau phiên đủ ba dock đầu tiên, khoảng ngày 5 tới 6. Không chặn mốc nào nên không kéo dài chương với người bỏ qua. Người làm hết tốn thêm khoảng một chuyến.
 
-**Thưởng:** tiếng tăm (RP) và một mẩu chuyện, không trả nhiều Tally hơn.
+**Thưởng:** thứ không mua được. Tiếng tăm (RP), một mẩu chuyện, và ngọn đèn của Moa: ra khỏi cửa khí là thấy một chấm sáng đứng yên. Không trả nhiều Tally hơn.
 
-**Một chỗ phải sửa trong kịch bản:** "từ đó cửa sổ trạm có một chấm sáng" không diễn được, vì tranh các phòng trạm không có cửa sổ. Đề nghị chấm sáng thấy được khi bay ra khỏi cửa khí.
+**Lưu ý khi dựng:** xác tàu Teo cách cửa khí 242 u, xa hơn khung hình rất nhiều. Chấm sáng thấy lúc ra khỏi cửa khí phải vẽ ở lớp nền xa, không phải ngọn đèn thật.
 
 **Nói thẳng:** nếu nhóm chỉ đủ sức cho một thứ, chọn Pim, bỏ Moa. Pim dạy người chơi rằng ban ngày cứu được khách cho ban đêm, việc đó đổi cách chơi. Moa để lại cảm xúc, nhưng phần lớn người chơi chỉ có 2 tới 4 phiên đủ ba dock, dễ xong chương trước khi gặp lại bà.
 
@@ -371,13 +380,13 @@ Nói thật trước: theo mô hình, người trung bình xong chương 1 kho�
 | Các tối bán tạm | Tàu kéo xác, tàu Oru đầu tiên không phải Tikko, cùng một chỗ hỏng | Luật đã có |
 | Đủ ba dock, lần 1 | Năm món làm được ngay, sáu nếu đã hạ được Arc Eel. Chọn bốn. Bốn nghề xuất hiện. Dấu hiệu nào gặp lần đầu cũng có tàu nói hộ | Mới |
 | Lần 2 | Dấu hiệu gặp rồi thì phải tự đọc. Tàu bắt đầu nhờ lắp giúp sau khi giao. Ban ngày có thể gặp tàu của Pim | Giai đoạn hoạt động đã có, cộng Pim |
-| Lần 3 | Bình đẩy và Thuốc tê nếu đã mua Thermal Cutter | Mốc nâng cấp đã có |
+| Lần 3 | Tàu hai dấu hiệu. Bình đẩy và Thuốc tê nếu đã mua Thermal Cutter | Mục 3.4, mốc nâng cấp đã có |
 | Lần 4 trở đi | Pin khởi động có sao nếu đã có Tether cấp 2 | Mốc nâng cấp đã có |
 
 Hai thứ nhỏ giữ cho những tối sau không giống nhau:
 
 - **Khách quen:** tàu từng được chữa quay lại với dấu cũ còn trên thân, ví dụ tấm vá hay lớp da tím ở mũi. Không có luật gì thêm, chỉ để người chơi thấy việc mình làm còn ở đó.
-- **Tàu nặng hơn:** sau khi hạ Scrapmaw, khu trong mở ra và tàu dám đi sâu hơn. Một số tàu có thêm vết xước, vết cháy cũ cạnh chỗ hỏng thật. Chỗ hỏng thật luôn đang động, vết cũ thì đứng yên. Đây là bậc khó cao nhất, cần thử tay trước khi giữ.
+- **Tàu hai dấu hiệu:** từ phiên thứ ba, ba cặp ở mục 3.4. Hợp truyện: tàu dám đi sâu hơn thì về nát hơn.
 
 ## 10. Món đã loại
 
@@ -407,7 +416,7 @@ Chạy lại bằng `node projects/game-moi/ban-giao/hang-ban/do-phien.mjs`. Scr
 | Pin, Hòm, Chắn nhiệt, Thuốc tê | 1, người mới | 15,8 | 0,6 | 8,6 | 67% | 2.719 |
 | Pin, Hòm, Chắn nhiệt, Thuốc tê | 2 | 20,0 | 0,1 | 13,8 | 84% | 3.530 |
 
-Hạn chế: mô hình coi người chơi luôn biết món của từng tàu, nên chưa tính thời gian đọc hay nhầm. Kiên nhẫn và tốc độ đọc phải thử bằng tay. Mô hình cũng chưa có luật chỉ một Tikko. Hai nhóm số không chạy lại được từ script này, vì phải sửa hàm phiên trong bản sao: phần thưởng 6 tới 8% ở mục 5.2 và bảng so bốn cách ở mục 5.3.
+Hạn chế: mô hình coi người chơi luôn biết món của từng tàu, nên chưa tính thời gian đọc hay nhầm. Kiên nhẫn và tốc độ đọc phải thử bằng tay. Mô hình cũng chưa có luật chỉ một Tikko. Hai nhóm số không chạy lại được từ script này, vì phải sửa hàm phiên trong bản sao: tỉ lệ 77 tới 99% ở mục 5.2 và bảng so bốn cách ở mục 5.3.
 
 ### 11.2. Quyết định khóa đã soát
 
@@ -451,6 +460,6 @@ Nguồn đầy đủ ở `nghien-cuu-hang-ban.md`.
 | Chưa thấy game bán hàng nào cho nhìn tàu từ ngoài rồi đoán món | Là chỗ trống, cũng có nghĩa là **chưa ai chứng minh nó vui**. Phải làm bản thử trước khi vẽ đủ tám món |
 | Game mà mỗi dấu hiệu chỉ có một đáp án thì thuộc rồi là hết chơi | Rủi ro thật của thiết kế này, xem dưới |
 
-**Rủi ro thuộc bài:** tám dấu hiệu, mỗi phiên bốn, người chơi thuộc hết sau chừng ba phiên. Ở chương 1 thì vừa đủ, vì phần lớn chỉ có 2 tới 4 phiên. Sang chương 2 thì thiếu. Ba thứ giữ cho nó chưa cạn: chẩn đoán với tàu không có dấu hiệu, vết hư cũ để đánh lạc, và món mới theo chương. Nếu bản thử cho thấy chán sớm hơn thì tăng phần chẩn đoán, không thêm dấu hiệu.
+**Rủi ro thuộc bài:** tám dấu hiệu, mỗi phiên bốn, người chơi thuộc hết sau chừng ba phiên. Ở chương 1 thì vừa đủ, vì phần lớn chỉ có 2 tới 4 phiên. Sang chương 2 thì thiếu. Ba thứ giữ cho nó chưa cạn: ba cặp dấu phụ (mục 3.4), chẩn đoán với tàu không có dấu hiệu, và món mới theo chương. Nếu bản thử cho thấy chán sớm hơn thì tăng phần chẩn đoán, không thêm dấu hiệu.
 
 **Bản thử nên làm trước:** bốn dấu hiệu trên hai hình tàu đang có, vẽ thô, bật tắt được thẻ đơn. Hỏi người chơi một câu: có thấy mình đang cứu tàu không, hay chỉ thấy thẻ bị giấu đi.
