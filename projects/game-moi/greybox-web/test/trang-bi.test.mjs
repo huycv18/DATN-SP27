@@ -8,7 +8,7 @@ import { chamThan } from '../src/gear/geometry.mjs';
 import { createCamera, datRong, RONG_CHUAN, PX_U } from '../src/core/camera.mjs';
 import { datManCham } from '../src/data/cai-dat.mjs';
 import { createArrows, conDich } from '../src/render/hazard.mjs';
-import { thayTrenMan } from '../src/render/nhan.mjs';
+import { coDoc, thayTrenMan } from '../src/render/nhan.mjs';
 import { dungBang } from '../src/params/index.mjs';
 
 const DT = 1 / 50;
@@ -718,6 +718,58 @@ function dienThoai(viec) {
   datManCham(true);
   try { return viec(); } finally { datManCham(false); datRong(RONG_CHUAN); [globalThis.innerWidth, globalThis.innerHeight] = cu; }
 }
+test('Dấu lõi Scrapmaw ở bốn mép và dưới ô trang bị, nhường chỗ cho HUD', () => {
+  const thu = (rong, hud) => {
+    const cam = createCamera({ size: 5.4 });
+    const arrows = createArrows();
+    const boss = { exposed: true, exposedTime: 2, staggered: true };
+    const le = 0.9 * PX_U * cam.scale();
+    const [x, y] = [rong / 2, CAO / 2];
+    const ve = (u, v, giam = false, dich = null) => {
+      const { x, z } = cam.toWorld(u, v - cam.proj().Y(0, 0, 0.67) * cam.scale());
+      Object.assign(boss, { x, z });
+      const g = {
+        translate(a, b) { this.x = a; this.y = b; },
+        rotate(a) { this.a = a; },
+        scale(k) { this.k = k; },
+      };
+      const but = new Proxy(g, { get: (o, ten) => o[ten] ?? gCam[ten] });
+      g.dau = arrows.draw(but, cam, [], null, rong, CAO, 1, DT, [], () => hud, dich, boss, giam);
+      return g;
+    };
+    assert.deepEqual(ve(x, y).dau, []);
+    assert.deepEqual(ve(x, le + 1).dau, []);
+    assert.deepEqual(ve(x, le - 1).dau, ['loi']);
+    const mep = 48 * coDoc(26) / 26;
+    for (const [u, v] of [[-1, y], [rong + 1, y], [x, -1], [rong - 300, CAO + 1]]) {
+      const d = ve(u, v);
+      assert.deepEqual(d.dau, ['loi']);
+      gan(d.x, Math.max(mep, Math.min(rong - mep, u)), 0.1);
+      gan(d.y, Math.max(mep, Math.min(CAO - mep, v)), 0.1);
+      gan(Math.cos(d.a - Math.atan2(v - d.y, u - d.x)), 1, 0.001);
+    }
+    const d = ve(x, CAO - 150);
+    assert.deepEqual(d.dau, ['loi']);
+    assert.ok(thayTrenMan(d, rong, CAO, hud));
+    gan(Math.cos(d.a - Math.atan2(CAO - 150 - d.y, x - d.x)), 1, 0.001);
+    assert.deepEqual(ve(x, y).dau, []);
+    const dich = { speciesId: 'BS-1', id: 'b', x: 100, z: 100 };
+    assert.deepEqual(ve(x, -1, false, dich).dau, ['loi']);
+    boss.exposedTime = 0.5;
+    assert.notEqual(ve(x, -1).k, ve(x, -1, true).k);
+    const k = ve(x, -1, true).k;
+    boss.exposedTime = 0.25;
+    assert.equal(ve(x, -1, true).k, k);
+    boss.exposedTime = 0;
+    assert.deepEqual(ve(x, -1).dau, []);
+    boss.exposed = false;
+    boss.exposedTime = 1;
+    assert.deepEqual(ve(x, -1, false, dich).dau, ['dich:b']);
+  };
+  thu(1920, [{ l: 700, t: 850, r: 1220, b: CAO, trangBi: true }]);
+  dienThoai(() => thu(RONG_DT, [...HUD_DT.slice(0, 2), { ...HUD_DT[2], trangBi: true }]));
+});
+
 /** Bắn một phát theo hướng u. Trả con mất máu, con có dấu, và các dấu vẽ ra khung ngay sau phát đó. */
 function banThu(creatures, u, { o = 3, map = {}, ngam = true } = {}) {
   const ctx = tao({ creatures, map });

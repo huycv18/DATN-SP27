@@ -5,6 +5,8 @@ import { createRng, hashSeed } from '../core/rng.mjs';
 import { FLY, creatureHeight, mauDon } from './song.mjs';
 import { coDoc, thayTrenMan } from './nhan.mjs';
 import { anhVat, maMau } from '../ui/hinh-vat.mjs';
+import { PX_U } from '../core/camera.mjs';
+import { choLoi, nhipLoi } from './hieu-ung-song.mjs';
 
 // Chỉ đọc type, không đọc id: mã chunk G-H01, G-H02 cũng chứa chữ H01, H02.
 export function hazardKind(h) {
@@ -216,6 +218,44 @@ export function dauDich(cam, c, screenW, screenH, hud = [], mui = [], canh = nul
   return canh ? tranhO({ x: canh.x, y: canh.y }, [...hud, ...mui], screenW, screenH) : epMep(p, screenW, screenH, [...hud, ...mui]);
 }
 
+function dauLoi(cam, boss, rong, cao, hud, mui) {
+  const { x, z, h } = choLoi(boss, boss);
+  const p = cam.toScreen(x, z, h);
+  const cach = Math.min(p.x, rong - p.x, p.y, cao - p.y);
+  const che = !thayTrenMan(p, rong, cao, hud.filter((o) => o.trangBi));
+  if (!che && cach >= 0.9 * PX_U * cam.scale()) return null;
+  const mep = { ...p };
+  if (cach === p.x) mep.x = 0;
+  else if (cach === rong - p.x) mep.x = rong;
+  else mep.y = cach === p.y ? 0 : cao;
+  const q = epMep(mep, rong, cao, [...hud, ...mui]);
+  return { ...q, a: Math.atan2(p.y - q.y, p.x - q.x) };
+}
+
+function veDauLoi(g, { x, y, a }, con, giam) {
+  const k = phongMui();
+  const dap = giam ? 1 : 0.8 + 0.2 * Math.cos(2 * Math.PI * nhipLoi(con));
+  g.save();
+  g.translate(x, y);
+  g.rotate(a);
+  g.scale(k, k);
+  g.beginPath();
+  g.moveTo(34, 0); g.lineTo(19, 10); g.lineTo(19, -10);
+  g.closePath();
+  g.fillStyle = '#FFF5A0';
+  g.strokeStyle = MAU.ink;
+  g.lineWidth = 3;
+  g.fill(); g.stroke();
+  g.scale(dap, dap);
+  g.beginPath();
+  g.moveTo(15, 0); g.lineTo(-6, 21); g.lineTo(-27, 0); g.lineTo(-6, -21);
+  g.closePath();
+  g.shadowColor = '#FFCF55';
+  g.shadowBlur = 12 * k;
+  g.fill(); g.stroke();
+  g.restore();
+}
+
 /** Dời mũi tên ra khỏi các ô bị che, tới chỗ trống gần nhất. Đang ở mép màn thì ưu tiên trượt dọc mép. Kín hết thì để nguyên. */
 export function tranhO(spot, o, screenW, screenH) {
   const [nua, le] = [36 * phongMui(), LE_MUI * phongMui()];
@@ -300,7 +340,7 @@ export function createArrows() {
   return {
     /** creatures: con đang ra đòn thì có mũi tên. hud(): các ô HUD đang che màn, chỉ gọi khi cần.
      * dich: con đang bị ngắm trúng, khuất thì có dấu. Trả id đã vẽ, dấu là 'dich:' kèm id. */
-    draw(g, cam, hazards, player, screenW, screenH, lead, dt, creatures = [], hud = () => [], dich = null) {
+    draw(g, cam, hazards, player, screenW, screenH, lead, dt, creatures = [], hud = () => [], dich = null, boss = null, giam = false) {
       const target = { x: player?.vx ?? 0, z: player?.vz ?? 0 };
       const k = vel ? 1 - Math.exp(-dt / SMOOTH) : 1;
       vel = { x: (vel?.x ?? 0) + (target.x - (vel?.x ?? 0)) * k, z: (vel?.z ?? 0) + (target.z - (vel?.z ?? 0)) * k };
@@ -329,6 +369,13 @@ export function createArrows() {
         if (c.id === dich?.id) canh = q;
         paintArrow(g, q, mauDon(c.attack));
         shown.push(c.id);
+      }
+      const loi = boss?.exposed && boss.exposedTime > 0 && dauLoi(cam, boss, screenW, screenH, hud(), mui);
+      if (loi) {
+        veDauLoi(g, loi, boss.exposedTime, giam);
+        shown.push('loi');
+        mui.push(o(loi));
+        if (dich?.speciesId === 'BS-1') return shown;
       }
       const dau = dich && dauDich(cam, dich, screenW, screenH, hud(), mui, canh);
       if (dau) { paintDich(g, dau, dich); shown.push(`dich:${dich.id}`); }

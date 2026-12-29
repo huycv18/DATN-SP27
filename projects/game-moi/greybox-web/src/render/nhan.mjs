@@ -20,8 +20,8 @@ export function oHud(canvas) {
   if (luc - hudCu.luc < 250) return hudCu.o; // đo lại 4 lần mỗi giây là đủ, đỡ dựng lại trang giữa trận
   const c = canvas.getBoundingClientRect();
   const k = SCREEN_W / (c.width || SCREEN_W);
-  const o = [...document.querySelectorAll(O_HUD)].map((e) => [e.getBoundingClientRect(), e.className === 'dt-o' ? 16 : 0]).filter(([r]) => r.width && r.height) // dải ô dụng cụ có tai khóa thò ra 16 px mỗi bên
-    .map(([r, tai]) => ({ l: (r.left - tai - c.left) * k, t: (r.top - c.top) * k, r: (r.right + tai - c.left) * k, b: (r.bottom - c.top) * k }));
+  const o = [...document.querySelectorAll(O_HUD)].map((e) => [e.getBoundingClientRect(), e.className === 'dt-o' ? 16 : 0, e.matches('.dt-o,.ui-hud-slot')]).filter(([r]) => r.width && r.height) // dải ô dụng cụ có tai khóa thò ra 16 px mỗi bên
+    .map(([r, tai, trangBi]) => ({ l: (r.left - tai - c.left) * k, t: (r.top - c.top) * k, r: (r.right + tai - c.left) * k, b: (r.bottom - c.top) * k, trangBi }));
   hudCu = { luc, o };
   return o;
 }
