@@ -1,0 +1,29 @@
+{
+ "ghi_chu": "GD-166. Mỗi ô 240 x 132 px màn, hình nét gấp 2, xếp dọc theo thứ tự o. Chót đuôi ở (30, 127) của ô. Lật ngang nền thì hình bên trong cũng lật, nên tàu ở bên phải thì vẽ ô bên trái tàu, đừng lật.",
+ "file": "ui/bong-tikko.webp",
+ "o": [
+  "ghe",
+  "xin",
+  "cho",
+  "tra",
+  "oxy",
+  "ve",
+  "chao"
+ ],
+ "rong": 240,
+ "cao": 132,
+ "net": 2,
+ "duoi": [
+  30,
+  127
+ ],
+ "nghia": {
+  "ghe": "thấy đèn cửa neo nên ghé",
+  "xin": "xin Hàng phế liệu",
+  "cho": "đang chờ",
+  "tra": "cảm ơn, trả Tally",
+  "oxy": "mời mua bình Oxy",
+  "ve": "đưa tờ hình vẽ",
+  "chao": "chào đi"
+ }
+}

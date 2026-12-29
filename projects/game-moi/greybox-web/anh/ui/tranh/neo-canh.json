@@ -1,0 +1,496 @@
+{
+ "dai": 8.8,
+ "khung": [
+  2000,
+  1160
+ ],
+ "cuaSo": [
+  294,
+  273,
+  1704,
+  610
+ ],
+ "lop": [
+  {
+   "ten": "xa",
+   "hinh": "splash/ngu-dong-xa.webp",
+   "lap": 2000,
+   "latXen": true,
+   "x": [
+    [
+     0,
+     2860
+    ],
+    [
+     2.2,
+     220,
+     "deu"
+    ],
+    [
+     3.3,
+     -20,
+     "cham"
+    ],
+    [
+     3.6,
+     8,
+     "mem"
+    ],
+    [
+     3.9,
+     0,
+     "mem"
+    ]
+   ],
+   "ghiChu": "xếp nhiều tấm nối nhau, tấm lẻ lật ngang. Bãi vỡ lướt qua nên thấy trạm đang xoay"
+  },
+  {
+   "ten": "vun",
+   "hinh": "splash/nhin-tren-gan.webp",
+   "lap": 2600,
+   "x": [
+    [
+     0,
+     5400
+    ],
+    [
+     2.2,
+     420,
+     "deu"
+    ],
+    [
+     3.3,
+     -38,
+     "cham"
+    ],
+    [
+     3.6,
+     15,
+     "mem"
+    ],
+    [
+     3.9,
+     0,
+     "mem"
+    ]
+   ],
+   "dy": -60
+  },
+  {
+   "ten": "cap",
+   "o": "cap",
+   "tu": [
+    930,
+    640
+   ],
+   "toi": "mong",
+   "tuGiay": 1.8,
+   "ghiChu": "dây kéo thẳng từ điểm tu tới chuôi móng, lặp hình theo chiều dài"
+  },
+  {
+   "ten": "mong",
+   "o": "mong",
+   "xoay": -17,
+   "chuoi": [
+    -142,
+    8
+   ],
+   "x": [
+    [
+     0,
+     980
+    ],
+    [
+     1.8,
+     980
+    ],
+    [
+     2.2,
+     1612,
+     "nhanh"
+    ],
+    [
+     3.3,
+     1372,
+     "cham"
+    ],
+    [
+     3.6,
+     1400,
+     "mem"
+    ],
+    [
+     3.9,
+     1392,
+     "mem"
+    ]
+   ],
+   "y": [
+    [
+     0,
+     760
+    ],
+    [
+     1.8,
+     760
+    ],
+    [
+     2.2,
+     476,
+     "nhanh"
+    ],
+    [
+     3.3,
+     490,
+     "cham"
+    ]
+   ],
+   "ghiChu": "chuoi: chỗ dây nối vào, tính từ tâm hình lúc chưa xoay. Từ 2,2 giây móng dính vào xác tàu, cùng độ dời với lớp xa"
+  },
+  {
+   "ten": "dock",
+   "o": "dock",
+   "x": [
+    [
+     0,
+     462
+    ]
+   ],
+   "y": [
+    [
+     0,
+     446
+    ]
+   ],
+   "ghiChu": "gắn với trạm nên đứng yên"
+  },
+  {
+   "ten": "toiNgoai",
+   "mau": "#0A0820",
+   "a": [
+    [
+     0,
+     0
+    ],
+    [
+     3.9,
+     0
+    ],
+    [
+     5.0,
+     0.5,
+     "mem"
+    ]
+   ],
+   "vung": "cuaSo"
+  },
+  {
+   "ten": "tau",
+   "o": "tau",
+   "x": [
+    [
+     0,
+     2000
+    ],
+    [
+     5.9,
+     2000
+    ],
+    [
+     7.5,
+     848,
+     "cham"
+    ]
+   ],
+   "y": [
+    [
+     0,
+     452
+    ],
+    [
+     5.9,
+     452
+    ],
+    [
+     7.5,
+     484,
+     "mem"
+    ]
+   ],
+   "nhun": [
+    3,
+    2.4
+   ],
+   "ghiChu": "nhun: biên độ px, chu kỳ giây"
+  },
+  {
+   "ten": "den",
+   "quang": [
+    608,
+    333
+   ],
+   "mau": "#FFB45A",
+   "r": [
+    30,
+    420
+   ],
+   "a": [
+    [
+     0,
+     0
+    ],
+    [
+     5.2,
+     0
+    ],
+    [
+     5.24,
+     0.9,
+     "deu"
+    ],
+    [
+     5.3,
+     0.15,
+     "deu"
+    ],
+    [
+     5.42,
+     1,
+     "deu"
+    ],
+    [
+     5.5,
+     0.5,
+     "deu"
+    ],
+    [
+     5.62,
+     1,
+     "deu"
+    ]
+   ],
+   "ghiChu": "quầng sáng cộng màu ở đèn dock. r: lõi trắng ấm và vầng ngoài"
+  },
+  {
+   "ten": "phong",
+   "hinh": "splash/ngu-dong-giua.webp",
+   "x": [
+    [
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "ten": "denBao",
+   "o": [
+    "denTat",
+    "denBat"
+   ],
+   "x": [
+    936,
+    1000,
+    1064
+   ],
+   "y": 666,
+   "bat": [
+    1,
+    0,
+    0
+   ],
+   "tuGiay": 5.42,
+   "ghiChu": "ba đèn báo trên vách, mỗi đèn một dock: đèn đầu bật cùng đèn dock, hai đèn sau còn tối"
+  },
+  {
+   "ten": "toiTrong",
+   "mau": "#120C2C",
+   "a": [
+    [
+     0,
+     0
+    ],
+    [
+     2.22,
+     0
+    ],
+    [
+     2.26,
+     0.5,
+     "deu"
+    ],
+    [
+     2.34,
+     0.1,
+     "deu"
+    ],
+    [
+     2.46,
+     0.4,
+     "deu"
+    ],
+    [
+     2.6,
+     0,
+     "deu"
+    ],
+    [
+     3.9,
+     0
+    ],
+    [
+     5.1,
+     0.4,
+     "mem"
+    ]
+   ],
+   "vung": "phong",
+   "ghiChu": "nháy một nhịp lúc neo cắm, rồi tối khi đêm xuống"
+  },
+  {
+   "ten": "hatVao",
+   "quang": [
+    620,
+    560
+   ],
+   "mau": "#FF9A3C",
+   "r": [
+    0,
+    760
+   ],
+   "a": "den*0.45",
+   "ghiChu": "ánh đèn dock hắt vào phòng qua cửa sổ, cộng màu, lên trên mọi thứ"
+  },
+  {
+   "ten": "bong",
+   "hinh": "ui/bong-tikko.webp",
+   "oBong": "ghe",
+   "x": [
+    [
+     0,
+     790
+    ]
+   ],
+   "y": [
+    [
+     0,
+     412
+    ]
+   ],
+   "phong": [
+    [
+     0,
+     0
+    ],
+    [
+     7.7,
+     0
+    ],
+    [
+     7.92,
+     1.68,
+     "nhanh"
+    ],
+    [
+     8.06,
+     1.5,
+     "mem"
+    ]
+   ],
+   "ghiChu": "x, y là chót đuôi, cũng là gốc phóng"
+  }
+ ],
+ "mayQuay": {
+  "phong": [
+   [
+    0,
+    1.3
+   ],
+   [
+    3.9,
+    1.3
+   ],
+   [
+    5.6,
+    1.12,
+    "mem"
+   ],
+   [
+    7.9,
+    1.34,
+    "mem"
+   ]
+  ],
+  "nhinX": [
+   [
+    0,
+    1000
+   ],
+   [
+    5.6,
+    1000
+   ],
+   [
+    7.9,
+    830,
+    "mem"
+   ]
+  ],
+  "nhinY": [
+   [
+    0,
+    448
+   ]
+  ],
+  "rung": {
+   "luc": 2.2,
+   "bien": 16,
+   "tat": 0.75,
+   "nhip": 0.055
+  },
+  "ghiChu": "phong 1 là bề ngang 1920 của tờ vừa khít bề ngang màn. Màn dẹt hơn 16:9 thì bề ngang giữ nguyên, bề đứng cắt đều hai phía quanh nhinY"
+ },
+ "giamChuyenDong": "vẽ thẳng khung cuối, không chạy phim",
+ "boQua": "bấm là nhảy tới khung cuối, bấm lần nữa mới đóng",
+ "tam": {
+  "file": "ui/tranh/neo-canh.webp",
+  "net": 1.35,
+  "o": {
+   "dock": [
+    0,
+    0,
+    481,
+    410
+   ],
+   "tau": [
+    487,
+    0,
+    608,
+    269
+   ],
+   "mong": [
+    487,
+    273,
+    394,
+    194
+   ],
+   "cap": [
+    487,
+    471,
+    294,
+    21
+   ],
+   "denTat": [
+    787,
+    471,
+    59,
+    59
+   ],
+   "denBat": [
+    850,
+    471,
+    59,
+    59
+   ]
+  }
+ }
+}
