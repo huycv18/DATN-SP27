@@ -1612,7 +1612,8 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
 
       for (const h of hzGan) drawHazardOutline(g, cam, h, time, itNhay());
       const lead = param(ctx, 'HazardMotion.H01.EdgeArrowLeadTime', 1);
-      arrows.draw(g, cam, hazards, pl, SCREEN_W, SCREEN_H, lead, dt, ctx.game && !view.trinhChieu ? ctx.creatures : [], () => oHud(ctx.render.canvas));
+      arrows.draw(g, cam, hazards, pl, SCREEN_W, SCREEN_H, lead, dt, ctx.game && !view.trinhChieu ? ctx.creatures : [], () => oHud(ctx.render.canvas),
+        ctx.game && !view.trinhChieu && ctx.gear?.dich ? ctx.creatures.find((v) => v.id === ctx.gear.dich && v.hp > 0) : null);
       if (pl && !view.trinhChieu && (hidden.size || l0.list.some((v) => covers(v, chest)))) playerOutline(cam, pl);
       nhac(g, cam, ctx, !!(ctx.boss && findImage(['BS-1'], { state: 'p1' })));
 

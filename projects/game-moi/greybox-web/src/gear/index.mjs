@@ -6,6 +6,7 @@ import { emptyCargo, addStack, takeStack, addSpecimen, takeSpecimen, addDrop, tr
 import { rayCircle, chamThan, blocked } from './geometry.mjs';
 import { toolReason, handRule } from './nguon.mjs';
 import { SCREEN_W, SCREEN_H } from '../core/camera.mjs';
+import { mayManCham } from '../data/cai-dat.mjs';
 
 const states = new WeakMap();
 const fresh = () => ({ cooldown: {}, beam: null, mine: { nodeId: null, ticks: 0 }, noticeTicks: 0, dropSeq: 0, uidSeq: 0, dt: 1 / 50 });
@@ -42,7 +43,7 @@ function reset(ctx, state) {
     const cap = id ? num(weaponStats(ctx, id)?.AmmoCapacity) : null;
     if (cap !== null) ammo[id] = cap; // nạp đầy đầu chuyến
   }
-  ctx.gear = { slots, active: 0, cooldown: 0, ammo, beam: { state: 'idle', targetId: null, progress: 0, grace: 0, graceMax: 0 }, mining: { nodeId: null }, notice: null, feedback: [], tick: 0 };
+  ctx.gear = { slots, active: 0, cooldown: 0, ammo, beam: { state: 'idle', targetId: null, progress: 0, grace: 0, graceMax: 0 }, mining: { nodeId: null }, dich: null, notice: null, feedback: [], tick: 0 };
   ctx.drops = [];
   emptyCargo(ctx, ctx.params['CargoStats.CapacityKg'] ?? Infinity);
 }
@@ -160,8 +161,7 @@ function baoBan(ctx, id, hit) {
   ctx.events.emit('gear:shot', { id, dirX: u.x, dirZ: u.z, hitId: hit?.id ?? null });
 }
 
-function fireTether(ctx, state, stats) {
-  const hit = firstHit(ctx, Number(stats.EffectiveRange));
+function fireTether(ctx, state, stats, hit) {
   if (!state.beam) baoBan(ctx, TETHER, hit); // đang giữ luồng thì không giật theo nhịp 0,8 giây
   if (state.beam && state.beam.id !== hit?.id) escape(ctx, state);
   if (!hit) return;
@@ -257,7 +257,7 @@ function mine(ctx, state, id, dt) {
 }
 
 // Phát bắn của trang bị đang cầm. Súng mỗi lần nhấn một phát, dụng cụ giữ để chạy.
-function use(ctx, state, id, dt) {
+function use(ctx, state, id, dt, hit) {
   const input = ctx.input;
   if (TOOL_NAMES[id]) {
     if (input.fireHeld) mine(ctx, state, id, dt);
@@ -267,11 +267,10 @@ function use(ctx, state, id, dt) {
   state.mine = { nodeId: null, ticks: 0 };
   const stats = id && weaponStats(ctx, id);
   // Giữ chuột trên Scrapmaw thì Tether bắn tiếp theo nhịp: ở đây không có con nào để giữ luồng, bắt bấm từng phát là tưởng súng hỏng.
-  const ban = input.fire || (id === TETHER && input.fireHeld && !state.beam && stats && firstHit(ctx, Number(stats.EffectiveRange))?.speciesId === BOSS_SPECIES);
+  const ban = input.fire || (id === TETHER && input.fireHeld && !state.beam && hit?.speciesId === BOSS_SPECIES);
   if (!ban || !stats || state.cooldown[id] > 0 || !spend(ctx, state, id)) return;
   state.cooldown[id] = Math.round(Number(stats.FireInterval) / dt);
-  if (id === TETHER) { fireTether(ctx, state, stats); return; }
-  const hit = firstHit(ctx, Number(stats.EffectiveRange), id === RIFLE);
+  if (id === TETHER) { fireTether(ctx, state, stats, hit); return; }
   baoBan(ctx, id, hit);
   if (!hit) return;
   if (id === RIFLE) { damage(ctx, state, hit.id, Number(stats.DamagePerHit), RIFLE); return; }
@@ -358,6 +357,7 @@ export function init(ctx) {
     on(name, (_, state) => {
       endBeam(ctx, state);
       state.mine = { nodeId: null, ticks: 0 };
+      ctx.gear.dich = null;
       if (name === 'scene:changed') ctx.gear.feedback = []; // vị trí thuộc cảnh cũ
       publish(ctx, state);
       recount(ctx);
@@ -381,7 +381,13 @@ export function step(ctx, dt) {
   switchSlot(ctx, state);
   const stunned = ctx.player.stunTime > 0;                 // Choáng: chặn dùng trang bị
   const reeling = stunned || ctx.player.hitStun > 0;       // khựng do đòn: không bắn phát mới, luồng vẫn bám
-  if (!reeling) use(ctx, state, ctx.gear.slots[ctx.gear.active], dt);
+  // Phát bắn và dấu đích ở mép màn (render/hazard.mjs) lấy chung con này. Màn chạm đang ngắm thì có dấu báo, Rifle trúng cả con ngoài khung.
+  const id = ctx.gear.slots[ctx.gear.active];
+  const stats = id && !TOOL_NAMES[id] && weaponStats(ctx, id);
+  const coDau = mayManCham() && ctx.input.aimActive;
+  const hit = stats ? firstHit(ctx, Number(stats.EffectiveRange), id === RIFLE && !coDau) : null;
+  ctx.gear.dich = coDau ? hit?.id ?? null : null;
+  if (!reeling) use(ctx, state, id, dt, hit);
   else state.mine = { nodeId: null, ticks: 0 };
   updateBeam(ctx, state, dt, stunned);
   troiDrops(ctx, dt);

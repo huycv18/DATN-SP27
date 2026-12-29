@@ -3,7 +3,10 @@ import { readFileSync } from 'node:fs';
 import { test, assert, gan, docJson, busGia } from './khung.mjs';
 import * as gear from '../src/gear/index.mjs';
 import * as player from '../src/player/index.mjs';
-import { createCamera, datRong } from '../src/core/camera.mjs';
+import { createCamera, datRong, RONG_CHUAN } from '../src/core/camera.mjs';
+import { datManCham } from '../src/data/cai-dat.mjs';
+import { createArrows } from '../src/render/hazard.mjs';
+import { thayTrenMan } from '../src/render/nhan.mjs';
 import { dungBang } from '../src/params/index.mjs';
 
 const DT = 1 / 50;
@@ -699,4 +702,78 @@ test('37c khung rộng (GD-152): con ở ngoài khung 16:9 mà trong khung 3:1 v
   const day = hp(1920);
   assert.equal(day, con('moth').hp);
   assert.ok(hp(3240) < day, 'khung rộng thấy con vật thì phải bắn trúng');
+});
+
+// 2.10 "Dấu đích ở mép màn": điện thoại 962 x 325, khung 4,2, camera khóa vào người.
+const CAO = 1080;
+const RONG_DT = Math.round((CAO * 962) / 325);
+const HUD_DT = [{ l: 0, t: 0, r: 830, b: 300 }, { l: RONG_DT - 630, t: 0, r: RONG_DT, b: 300 }, { l: 1100, t: 860, r: 2100, b: CAO }]; // cụm Oxy, bản đồ, dãy ô trang bị
+const gCam = new Proxy({}, { get: () => () => {}, set: () => true });
+function dienThoai(viec) {
+  const cu = [globalThis.innerWidth, globalThis.innerHeight];
+  Object.assign(globalThis, { innerWidth: 962, innerHeight: 325 });
+  datRong(RONG_DT);
+  datManCham(true);
+  try { return viec(); } finally { datManCham(false); datRong(RONG_CHUAN); [globalThis.innerWidth, globalThis.innerHeight] = cu; }
+}
+/** Bắn một phát theo hướng u. Trả con mất máu, con có dấu, và các dấu vẽ ra khung ngay sau phát đó. */
+function banThu(creatures, u, { o = 3, map = {}, ngam = true } = {}) {
+  const ctx = tao({ creatures, map });
+  ctx.camera = createCamera({ x: 100, z: 100, size: 4.2 });
+  Object.assign(ctx.player, { faceX: u.x, faceZ: u.z });
+  cam(ctx, o);
+  const truoc = new Map(ctx.creatures.map((c) => [c.id, c.hp]));
+  const luc = ctx.creatures.map((c) => ({ ...c }));
+  chay(ctx, 1, { fire: true, aimActive: ngam, aimX: 100 + u.x * 8, aimZ: 100 + u.z * 8 });
+  const trung = [...truoc].filter(([id, hp]) => (ctx.creatures.find((c) => c.id === id)?.hp ?? 0) < hp).map(([id]) => id);
+  const dich = luc.find((c) => c.id === ctx.gear.dich) ?? null;
+  const ve = createArrows().draw(gCam, ctx.camera, [], ctx.player, RONG_DT, CAO, 1, DT, luc, () => HUD_DT, dich);
+  return { ctx, trung, dich: ctx.gear.dich, ve };
+}
+const LEN = { x: Math.SQRT1_2, z: Math.SQRT1_2 };
+const XUONG = { x: -Math.SQRT1_2, z: -Math.SQRT1_2 };
+const o11 = (loai, u, d = 11) => con(loai, 100 + u.x * d, 100 + u.z * d);
+
+test('dấu đích: màn chạm ngắm thẳng lên và xuống, Rifle trúng con ở 11 u và có dấu', () => dienThoai(() => {
+  for (const u of [LEN, XUONG]) {
+    const r = banThu([o11('eel', u)], u);
+    assert.deepEqual([r.trung, r.dich, r.ve], [['eel'], 'eel', ['dich:eel']]);
+    // Không ngắm: không dấu, vẫn chặn như 37c.
+    const k = banThu([o11('eel', u)], u, { ngam: false });
+    assert.deepEqual([k.trung, k.dich, k.ve], [[], null, []]);
+    // Vật cản chặn đường: không dấu, không trúng.
+    const c = banThu([o11('eel', u)], u, { map: { solids: [{ shape: 'circle', x: 100 + u.x * 4, z: 100 + u.z * 4, r: 1 }] } });
+    assert.deepEqual([c.trung, c.dich, c.ve], [[], null, []]);
+    // Con đứng trước che con đứng sau: trúng con trước, đang thấy nên không dấu.
+    const t = banThu([o11('eel', u), o11('ray', u, 3)], u);
+    assert.deepEqual([t.trung, t.ve], [['ray'], []]);
+    // Tether và Stasis cũng có dấu, dụng cụ thì không.
+    for (const o of [1, 2]) assert.deepEqual(banThu([o11('eel', u, 7)], u, { o }).ve, ['dich:eel']);
+    assert.equal(banThu([o11('eel', u, 7)], u, { o: 4 }).dich, null);
+  }
+  // Thôi ngắm là tắt ngay.
+  const { ctx } = banThu([o11('eel', LEN)], LEN);
+  chay(ctx, 1, { aimActive: false });
+  assert.equal(ctx.gear.dich, null);
+}));
+
+test('dấu đích: quét mọi hướng và quãng, Rifle không trúng con khuất nào mà thiếu dấu, có dấu thì trúng', () => dienThoai(() => {
+  let khuat = 0;
+  for (let a = 0; a < 360; a += 6) for (let d = 1; d <= 12; d += 0.5) for (const lech of [0, 4]) {
+    const [r, n] = [(a * Math.PI) / 180, ((a + lech) * Math.PI) / 180];
+    const c = o11('eel', { x: Math.cos(r), z: Math.sin(r) }, d);
+    const kq = banThu([c], { x: Math.cos(n), z: Math.sin(n) });
+    const thay = thayTrenMan(kq.ctx.camera.toScreen(c.x, c.z), RONG_DT, CAO, HUD_DT);
+    const [trung, dau] = [kq.trung.length > 0, kq.ve.includes('dich:eel')];
+    assert.equal(dau, trung && !thay, `góc ${a} lệch ${lech} cách ${d}: trúng ${trung}, thấy ${thay}, dấu ${dau}`);
+    if (dau) khuat += 1;
+  }
+  assert.ok(khuat > 200, `chỉ ${khuat} lượt khuất`);
+}));
+
+test('dấu đích: máy tính giữ nguyên 37c, không có dấu', () => {
+  for (const u of [LEN, XUONG]) {
+    const r = banThu([o11('eel', u)], u);
+    assert.deepEqual([r.trung, r.dich], [[], null]);
+  }
 });

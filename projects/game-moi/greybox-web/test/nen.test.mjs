@@ -934,6 +934,20 @@ test('mũi tên đòn sinh vật (luật 54): ngoài khung thì ở đúng cạn
   const nhay = con('n', 9, 9);
   const dem = Array.from({ length: 12 }, (_, i) => { Object.assign(nhay, i % 2 ? { x: 1, z: 1 } : { x: 9, z: 9 }); return ve([nhay]).length; });
   assert.ok(dem.every((n) => n === 1), dem.join(''));
+
+  // Con vừa ra đòn vừa bị ngắm: mũi tên giữ chỗ như khi không có dấu, dấu đứng cạnh, không chồng.
+  const { dauDich } = await import('../src/render/hazard.mjs');
+  for (const [x, z] of [[9, 9], [-9, -9], [12, -12], [-12, 12]]) {
+    const c = con('b', x, z);
+    for (const hud of [[], [{ l: 700, t: 850, r: 1220, b: 1080 }]]) { // ô thứ hai: dãy ô trang bị ở giữa đáy
+      const m = attackSpot(cam, c, 1920, 1080, hud);
+      const d = dauDich(cam, c, 1920, 1080, hud, [{ l: m.x - 26, t: m.y - 26, r: m.x + 26, b: m.y + 26 }], m);
+      const cach = Math.max(Math.abs(d.x - m.x), Math.abs(d.y - m.y));
+      assert.ok(cach >= 62 && cach < 140, `${x},${z}: ${JSON.stringify([m, d])}`);
+    }
+    assert.deepEqual(createArrows().draw(g, cam, [], { x: 0, z: 0 }, 1920, 1080, 1, DT, [c], () => [], c), ['b', 'dich:b']);
+  }
+  assert.equal(dauDich(cam, con('b', 1, 1), 1920, 1080), null, 'đang thấy thì không dấu');
 });
 
 test('camera theo góc: 45, 45 ra đúng số cũ, toWorld là nghịch đảo ở mọi góc, W và D đúng hướng', async () => {
