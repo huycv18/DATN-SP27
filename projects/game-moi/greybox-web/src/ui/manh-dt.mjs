@@ -8,7 +8,7 @@ export const MANH_DT = [
   'dt-dai-ranh', 'dt-dai-nga', 'dt-dai-cam', 'dt-dai-day', 'dt-dai-khoa', 'dt-quai', 'dt-khoa-cai', 'dt-ba-lo', 'dt-ba-lo-rong',
   'dt-nut-thuong', 'dt-nut-bam', 'dt-nut-khoa', 'dt-nut-vai-thuong', 'dt-nut-vai-bam', 'dt-the-chon', 'dt-the-ngang', 'dt-the-ngang-chon',
   'dt-tru-thuong', 'dt-tru-khoa', 'dt-cong-thuong', 'dt-cong-khoa', 'dt-h-tha',
-  'sao-dac', 'huy-hieu-can-sua', 'huy-hieu-khoa',
+  'sao-dac', 'huy-hieu-can-sua', 'huy-hieu-khoa', 'dau-chon',
   // HUD bay
   'dt-oxy-vo-du', 'dt-oxy-vo-nguy', 'dt-oxy-khi-du', 'dt-oxy-khi-thap', 'dt-oxy-khi-nguy', 'dt-tam', 'dt-tam-tron',
   'dt-de-nghi', 'dt-de-giu', 'dt-num-bay-nghi', 'dt-num-bay-giu', 'dt-num-ngam-nghi', 'dt-num-ngam-giu',

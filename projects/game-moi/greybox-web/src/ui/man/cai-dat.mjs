@@ -6,6 +6,7 @@ import { nenTranh } from '../hinh-vat.mjs';
 import { CO_GIAO_DIEN, DO_SANG, MAC_DINH, datCaiDat, doSang, heSoSang, chatLuong, tuChonMuc, coGiaoDien, giuHayBam, dieuKhienCham, goiY, giamChuyenDong, giamNhapNhay, mucAm, tocDo, tiLe, TI_LE, bangCheat } from '../../data/cai-dat.mjs';
 import { toanManHinhBiChan, xinToanManHinh } from '../khung.mjs';
 import { phimTach, veLai, laFocus } from './chung.mjs';
+import { laDtMay, dungCaiDat } from '../man-dt.mjs';
 
 export const id = 'cai-dat';
 
@@ -88,8 +89,15 @@ export function dung(mo, lam = {}) {
   const nen = tuHome && nenTranh('nen-mo-dau', '50% 50%');
   const sangNen = () => { if (nen) nen.style.filter = `brightness(${heSoSang()})`; };
   sangNen();
-  const giai = el('p', 'giai');
   const muc = TRANG[n].muc.filter((m) => m.co?.() ?? true);
+  if (laDtMay()) { // màn chạm (GD-154): cùng mục và cùng phép đổi, không có bảng phím
+    const goc = dungCaiDat({
+      muc: muc.map((m) => (m.id === 'giu' ? { ...m, ds: m.ds.map(([k, v]) => [k, v.replace('phím', 'nút')]) } : m)),
+      trang: n, cacTrang: TRANG.map((t) => t.ten), nen, he: coGiaoDien,
+    }, { trang: (i) => { trang = i; veLai(goc, dung({}, lam)); }, doi: sangNen, dong: lam.dongCaiDat });
+    return goc;
+  }
+  const giai = el('p', 'giai');
   let dang = null;
   const hang = muc.map((m) => {
     const b = dongChinh({ ...m, khoa: m.id, dat: (v) => { m.dat(v); sangNen(); } });

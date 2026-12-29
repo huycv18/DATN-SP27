@@ -1,6 +1,6 @@
 // GD-154: Kho, Đã về trạm, Xưởng, Shop trên màn chạm (ux/dien-thoai.md 3c). Một khung chung: đầu khung, lưới ô 56 px,
 // cột phải 260 px, nút phụ Đóng và nút chính ở cùng một chỗ trên mọi màn. Dữ liệu và thao tác dùng chung với bản PC.
-import { el } from './bo.mjs';
+import { el, giaKe, giaTai } from './bo.mjs';
 import { hinhVat, hinhMa } from './hinh-vat.mjs';
 import { napManhDt } from './manh-dt.mjs';
 import { PHONG } from './mau.mjs';
@@ -112,6 +112,44 @@ ${M} .hoi .ten{font-size:18px;font-weight:800;line-height:22px}
 ${M} .hoi button{bottom:14px;height:54px;width:180px;left:30px}
 ${M} .hoi .chinh{left:auto;right:30px}
 ${M} .che-man{inset:0;background:var(--ui-nen-mo);pointer-events:auto}
+/* Cài đặt (3d): mọi hàng trên một tấm, ngăn bằng nét chỉ khâu. */
+${M} .ui-nen-tranh{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+${M} .tam{left:calc(var(--ml) + 14px);right:calc(var(--mr) + 274px);top:46px;bottom:calc(var(--mb) + 67px)}
+${M} .tam::before{content:'';position:absolute;inset:0;${vien('dt-khung-nap', 42, '21px', '5px')}}
+${M} .cuon{inset:0;overflow-x:hidden;overflow-y:auto;pointer-events:auto;touch-action:pan-y;overscroll-behavior:contain}
+${M} .cuon::-webkit-scrollbar{width:3px}
+${M} .cuon::-webkit-scrollbar-thumb{background:var(--ui-chu-phu);border-radius:2px}
+${M} .hang{position:relative;display:flex;align-items:center;gap:8px;min-height:calc(49px*max(1,var(--co,1)));padding:0 14px 0 26px;pointer-events:auto;color:var(--ui-muc);font-size:calc(14px*var(--co,1))}
+${M} .hang+.hang::after{content:'';position:absolute;left:12px;right:12px;top:0;height:1px;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--ui-muc) 45%,transparent) 0 5px,transparent 5px 9px)}
+${M} .hang.chon::before{content:'';position:absolute;left:6px;top:calc(50% - 9px);width:14px;height:18px;background:var(--dau-chon) center/contain no-repeat}
+${M} .hang.chon .ten-hang{font-weight:800}
+${M} .hang.mo{opacity:.45}
+${M} .hang .ten-hang{position:static;flex:1}
+${M} .dk{position:static;display:flex;align-items:center}
+${M} .dk button{position:relative;flex:none;width:48px;height:48px}
+${M} .dk button.gia{width:150px;font-weight:800}
+${M} .dk .buoc{font-size:24px;font-weight:800}
+${M} .dk .vai::before{inset:4px}
+${M} .dk :is(.tru,.cong)::before{inset:-1px}
+${M} .ranh{position:relative;width:120px;height:48px;margin:0 6px;pointer-events:auto;touch-action:pan-y}
+@media (min-width:900px){${M} .ranh{width:150px}}
+${M} .ranh::before{content:'';position:absolute;left:0;right:0;top:15px;height:18px;${vien('dt-dai-ranh', '22 18', '11px 9px', '2px')}}
+${M} .ranh .da{left:0;top:15px;height:18px;width:calc(100%*var(--ti));background:var(--dt-dai-cam) left/48px 18px repeat-x}
+${M} .ranh .num{left:calc((100% - 12px)*var(--ti));top:10px;width:12px;height:28px;background:var(--dt-dai-khoa) 0 0/100% 100%}
+${M} .dk .so{position:static;min-width:42px;margin-left:8px;text-align:right;font-weight:800}
+${M} .cot.giai{padding-top:12px;gap:10px}
+${M}.cai-dat .hang-chip .vai{padding:0 10px} /* bốn thẻ trang: tên dài xuống hai dòng, không chạm chỉ khâu */
+${M} .md{right:calc(var(--mr) + 16px);bottom:calc(var(--mb) + 8px);width:236px;height:54px;font-size:18px}
+/* Đang kéo Độ sáng: mọi thứ mờ đi để thấy cảnh phía sau, trừ hàng đang kéo. */
+${M}.soi{background:transparent}
+${M}.soi>:not(.tam,.ui-nen-tranh),${M}.soi .tam::before,${M}.soi .hang:not(.dang-keo){opacity:.25}
+/* Tạm dừng (3d). */
+${M} .khung-dung{left:calc(50% - 160px);width:320px;top:calc(50% - 138px);height:290px;${vien('dt-khung-bat', 66, '33px', '5px')}}
+${M} .nap-dung{left:calc(50% - 98px);width:196px;top:calc(50% - 156px);height:36px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;${vien('dt-khung-nap', 42, '21px', '5px')}}
+${M} .cot-dung{left:calc(50% - 130px);width:260px;top:calc(50% - 110px);display:flex;flex-direction:column;gap:8px}
+${M} .cot-dung button{position:relative;right:auto;bottom:auto;width:260px;height:54px;font-size:18px}
+/* Nút đồng ý của hộp hỏi không được nằm đè chỗ nút Về màn mở đầu. */
+${M}.tam-dung .hoi{top:calc(50% - 14px)}
 `;
 
 const nutM = (lop, khoa, con, lam, tat) => {
@@ -213,6 +251,102 @@ export function dungCheat(mo, lam = {}) {
     el('div', 'cot', mo.giu ? [el('div', 'ten', 'Ván thật đang giữ'), nutM('vai cheat', 've', 'Về ván thật', lam.ve), nutM('vai cheat', 'giu', 'Giữ ván cheat', lam.giu)] : [el('div', null, 'Cheat đầu tiên sẽ giữ lại ván thật trước khi sửa.')]),
     chip(the), dong(lam.dong),
   ]);
+}
+
+/**
+ * Cài đặt (ux/dien-thoai.md 3d). Hàng sửa tại chỗ, không vẽ lại: thay phần tử giữa lúc kéo thì đứt cú kéo.
+ * muc: các mục của trang đang mở (id, ten, ta, gia(), dat(v), ds hay keo, md, mo()). he: cỡ chữ đang đặt.
+ */
+export function dungCaiDat({ muc, trang, cacTrang, nen, he }, lam = {}) {
+  const tenMuc = el('div', 'ten'); const ta = el('div');
+  let dang; let goiCaiDat;
+  const hang = muc.map((m) => {
+    const ten = el('span', 'ten-hang', m.ten);
+    let h; let chu; let ray;
+    const chon = () => {
+      dang = { m, h };
+      for (const x of hang) x.h.classList.toggle('chon', x.h === h);
+      tenMuc.textContent = m.ten;
+      ta.textContent = m.ta;
+    };
+    const capNhat = () => {
+      const v = m.gia();
+      chu.textContent = m.keo ? m.keo.chu(v) : m.ds.find(([k]) => k === v)?.[1] ?? '';
+      ray?.style.setProperty('--ti', (v - m.keo.min) / (m.keo.max - m.keo.min));
+      h.classList.toggle('mo', !!m.mo?.());
+      goiCaiDat.style.setProperty('--co', he());
+    };
+    const dat = (v) => { chon(); if (v !== m.gia()) { m.dat(v); lam.doi?.(); } capNhat(); };
+    const buoc = (n) => dat(giaKe(m, m.gia(), n));
+    const nutB = (lop, duoi, con, n, tenDoc) => {
+      const b = nutM(lop, `${m.id}${duoi}`, con, () => buoc(n));
+      b.doiSo = buoc; // phím trái phải, tay cầm
+      if (tenDoc) b.setAttribute('aria-label', `${tenDoc} ${m.ten}`);
+      return b;
+    };
+    let dk;
+    if (m.keo) {
+      chu = el('b', 'so');
+      ray = el('div', 'ranh', [el('i', 'da'), el('i', 'num')]);
+      // Kéo ngang quá 6 px mới là chỉnh, kéo dọc thì trình duyệt cuộn và hủy con trỏ. Chạm một cái thì nhảy tới chỗ chạm.
+      let x0 = null; let keo = false;
+      const toi = (x) => { const r = ray.getBoundingClientRect(); dat(giaTai(m.keo, (x - r.left) / r.width)); };
+      const soi = (bat) => { if (m.id !== 'sang') return; goiCaiDat.classList.toggle('soi', bat); h.classList.toggle('dang-keo', bat); };
+      const nha = () => { x0 = null; soi(false); };
+      ray.addEventListener('pointerdown', (e) => { x0 = e.clientX; keo = false; });
+      ray.addEventListener('pointermove', (e) => {
+        if (x0 === null || (!keo && Math.abs(e.clientX - x0) < 6)) return;
+        if (!keo) { keo = true; ray.setPointerCapture?.(e.pointerId); soi(true); }
+        toi(e.clientX);
+      });
+      ray.addEventListener('pointerup', (e) => { if (x0 !== null) toi(e.clientX); nha(); });
+      ray.addEventListener('pointercancel', nha);
+      dk = [nutB('tru', ':lui', [], -1, 'Giảm'), ray, nutB('cong', ':toi', [], 1, 'Tăng'), chu];
+    } else {
+      const giua = nutB('gia', '', [], 1);
+      chu = giua;
+      dk = [nutB('vai buoc', ':lui', '‹', -1, 'Giá trị trước của'), giua, nutB('vai buoc', ':toi', '›', 1, 'Giá trị sau của')];
+    }
+    h = el('div', 'hang', [ten, el('div', 'dk', dk)]);
+    h.addEventListener('pointerdown', chon); // không nghe click: cú click của lần chạm mở màn rơi vào hàng nằm đúng chỗ đó
+    h.capNhat = capNhat;
+    return { m, h, chon, capNhat };
+  });
+  const cuon = el('div', 'cuon', hang.map((x) => x.h));
+  cuon.dataset.cuon = `cai-dat:${trang}`;
+  const md = nutM('vai md', 've-md', 'Về mặc định', () => { dang.m.dat(dang.m.md); lam.doi?.(); for (const x of hang) x.capNhat(); });
+  goiCaiDat = goc([
+    nen, el('i', 'bat'), dau('Cài đặt'), el('div', 'tam', cuon), el('i', 'hong'), el('div', 'cot giai', [tenMuc, ta]), md,
+    chip(cacTrang.map((t, i) => ({ ten: t, khoa: `trang:${i}`, chon: i === trang, lam: () => lam.trang?.(i) }))), dong(lam.dong),
+  ]);
+  goiCaiDat.classList.add('cai-dat');
+  for (const x of hang) x.capNhat();
+  hang[0]?.chon();
+  // Toàn màn hình đổi xong mới có sự kiện.
+  const theoManHinh = () => {
+    if (!goiCaiDat.isConnected) { document.removeEventListener('fullscreenchange', theoManHinh); return; }
+    for (const x of hang) x.capNhat();
+    ta.textContent = dang.m.ta;
+  };
+  globalThis.document?.addEventListener?.('fullscreenchange', theoManHinh);
+  return goiCaiDat;
+}
+
+/** Tạm dừng (3d): một cột bốn nút giữa màn, hỏi bỏ chuyến dùng hộp hỏi chung. */
+export function dungTamDung(mo, lam = {}) {
+  let e;
+  if (mo.hoi) {
+    e = goc([el('i', 'bat'), el('div', 'hoi', [el('div', 'ten', mo.hoi.ten), ...mo.hoi.heQua.map((c) => el('div', null, c)),
+      nutM('vai', 'quay', 'Quay lại', lam.thoiBo), nutM('chinh', 'dong-y', mo.hoi.dongY, lam.boVeMoDau)])]);
+  } else {
+    const tiep = nutM('chinh', 'tiep', 'Tiếp tục', lam.tiepTuc);
+    tiep.dataset.lui = '1';
+    e = goc([el('i', 'khung-dung'), el('div', 'nap-dung', 'Tạm dừng'), el('div', 'cot-dung', [
+      tiep, nutM('vai', 'sotay', 'Sổ tay', lam.soTay), nutM('vai', 'caidat', 'Cài đặt', lam.caiDat), nutM('vai', 'vemodau', 'Về màn mở đầu', lam.veMoDau),
+    ])]);
+  }
+  e.classList.add('tam-dung');
+  return e;
 }
 
 export function dungShop(mo, lam = {}) {

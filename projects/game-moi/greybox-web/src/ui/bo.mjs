@@ -138,6 +138,11 @@ export function oDeo({ so, ten, coDinh, chon, lam }) {
  * Dòng cài đặt (mau-cai-dat-v3): tên trái, ‹ giá trị › hoặc thanh kéo bên phải. ← → đổi qua doiSo.
  * gia(): đọc giá trị đang đặt. ds: [[giá trị, chữ]], vòng ở hai đầu. keo: { min, max, buoc, chu }. dat(v): đặt giá trị.
  */
+/** Giá trị cách v đúng n bước. Thanh kéo thì kẹp hai đầu, danh sách thì quay vòng. */
+export const giaKe = ({ ds, keo }, v, n) => (keo ? Math.max(keo.min, Math.min(keo.max, v + n * keo.buoc)) : ds[(ds.findIndex(([k]) => k === v) + n + ds.length) % ds.length][0]);
+/** Giá trị của thanh kéo ở chỗ ti (0 tới 1), tròn theo bước. */
+export const giaTai = ({ min, max, buoc }, ti) => Math.round((min + Math.max(0, Math.min(1, ti)) * (max - min)) / buoc) * buoc;
+
 export function dongChinh({ ten, khoa, gia, ds, keo, dat }) {
   const so = el('b');
   const ray = keo && el('i', 'ray');
@@ -150,15 +155,11 @@ export function dongChinh({ ten, khoa, gia, ds, keo, dat }) {
     ray?.style.setProperty('--ti', (v - keo.min) / (keo.max - keo.min));
   };
   const datMoi = (v) => { if (v !== gia()) dat(v); b.capNhat(); };
-  b.doiSo = (n) => {
-    if (keo) { datMoi(Math.max(keo.min, Math.min(keo.max, gia() + n * keo.buoc))); return; }
-    datMoi(ds[(ds.findIndex(([k]) => k === gia()) + n + ds.length) % ds.length][0]);
-  };
+  b.doiSo = (n) => datMoi(giaKe({ ds, keo }, gia(), n));
   if (keo) {
     const theoChuot = (e) => {
       const r = ray.getBoundingClientRect();
-      const v = keo.min + Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * (keo.max - keo.min);
-      datMoi(Math.round(v / keo.buoc) * keo.buoc);
+      datMoi(giaTai(keo, (e.clientX - r.left) / r.width));
     };
     o.addEventListener('pointerdown', (e) => { o.setPointerCapture(e.pointerId); theoChuot(e); });
     o.addEventListener('pointermove', (e) => { if (o.hasPointerCapture(e.pointerId)) theoChuot(e); });

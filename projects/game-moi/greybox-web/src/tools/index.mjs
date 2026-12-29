@@ -550,8 +550,8 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
   const thanh = typeof document === 'undefined' ? null : taoThanh(); // test chạy DOM giả thì không dựng thanh
   if (thanh) lopChung(man).goc.append(thanh);
   ctx.render.addOverlay((g, _, view) => {
-    const mo = goiY() && !trang.che ? chiDan.goi(trang.man?.loai ?? (trang.banDoMo ? 'bando' : null), performance.now() / 1000) : null;
-    thanh?.capNhat(mo, trang.man ? 'man' : ctx.game?.where === 'port' ? 'cang' : dangDanhBoss(ctx) ? 'tran' : 'bay', nhapDang());
+    const mo = goiY() && !trang.che && !trang.cheat ? chiDan.goi(trang.man?.loai ?? (trang.banDoMo ? 'bando' : null), performance.now() / 1000) : null;
+    thanh?.capNhat(mo, trang.man ? (trang.man.loai === 'tram' ? 'tram' : 'man') : ctx.game?.where === 'port' ? 'cang' : dangDanhBoss(ctx) ? 'tran' : 'bay', nhapDang());
     if (mo?.dich && !trang.man) veDich(g, view.camera, view.player, mo.dich, mo.nhay, view.time, giamChuyenDong(), oHud(ctx.render.canvas));
   });
 

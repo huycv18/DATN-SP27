@@ -5,6 +5,7 @@ import { MANH_DT } from '../src/ui/manh-dt.mjs';
 import { KIEU_TUI, chiChamTrenNut } from '../src/ui/tui.mjs';
 import { hinhViec } from '../src/ui/cham.mjs';
 import { dongShop, dongXuong } from '../src/ui/man-dt.mjs';
+import { giaKe, giaTai } from '../src/ui/bo.mjs';
 
 test('mảnh nào khai trong MANH_DT cũng có file, mảnh nào CSS túi gọi cũng được khai', () => {
   for (const t of MANH_DT) assert.ok(existsSync(new URL(`../anh/ui/${t}.webp`, import.meta.url)), t);
@@ -43,4 +44,12 @@ test('thẻ ngang: Shop ghi giá, đỏ khi thiếu Tally, hết hàng ghi Hết
   assert.deepEqual(dongXuong({ trangThai: '930 Tally', muc: 'thieu' }), { chu: 'Thiếu', thieu: true });
   assert.deepEqual(dongXuong({ trangThai: '300 Tally', khoa: true }), { chu: 'Thiếu', thieu: true });
   assert.deepEqual(dongXuong({ trangThai: 'Đủ', muc: 'dat' }), { chu: 'Đủ', thieu: false });
+});
+
+test('Cài đặt: nút bước của thanh kẹp hai đầu, danh sách quay vòng, chỗ chạm trên thanh tròn theo bước', () => {
+  const keo = { min: 50, max: 150, buoc: 10 };
+  assert.deepEqual([giaKe({ keo }, 150, 1), giaKe({ keo }, 50, -1), giaKe({ keo }, 100, -1)], [150, 50, 90]);
+  const ds = [['tu', 'Tự động'], ['60', '60'], ['man', 'Theo màn hình']];
+  assert.deepEqual([giaKe({ ds }, 'man', 1), giaKe({ ds }, 'tu', -1)], ['tu', 'man']);
+  assert.deepEqual([giaTai(keo, -0.2), giaTai(keo, 0.44), giaTai(keo, 1.3)], [50, 90, 150]);
 });

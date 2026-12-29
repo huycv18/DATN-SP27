@@ -3,11 +3,13 @@ import { el, xacNhan, thanhDay, phimDay } from '../bo.mjs';
 import { laFocus } from './chung.mjs';
 import { moCaiDat } from './cai-dat.mjs';
 import { nutGoc, chonNut } from './mo-dau.mjs';
+import { laDtMay, dungTamDung } from '../man-dt.mjs';
 
 export const id = 'tam-dung';
 let vuaCaiDat = false; // đóng Cài đặt thì focus về đúng mục đó
 
 export function dung(mo, lam = {}) {
+  if (laDtMay()) return dungTamDung(mo, { ...lam, caiDat: () => { moCaiDat(false); lam.caiDat?.(); } }); // màn chạm (GD-154)
   if (mo.hoi) {
     return xacNhan({ ten: mo.hoi.ten, heQua: mo.hoi.heQua, dongY: { chu: mo.hoi.dongY, lam: lam.boVeMoDau }, quayLai: { lam: lam.thoiBo } });
   }

@@ -23,8 +23,7 @@ const KIEU = `.cheat-nut,.cheat-van{${bienCss()};position:fixed;z-index:31}
 .ui-man-lop .dt-man .cheat:disabled{opacity:.55}
 .ui-man-lop .dt-man .cheat-tin{position:static;width:100%;text-align:center;font-weight:800;font-size:16px;color:var(--ui-chu)}
 .ui-man-lop .dt-man .cot button.cheat{position:relative;width:200px;height:48px;margin-top:10px}
-.ui-cheat .ui-luoi{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
-body:has(.cheat-luoi,.ui-cheat) .ui-chi-dan{visibility:hidden}`;
+.ui-cheat .ui-luoi{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}`;
 
 /** viec: { ve(), veMoDau(), choiTiep() } của trang. duoc(): đang ở chỗ hiện được nút. dung(mo): tạm dừng hay chạy lại. */
 export function moCheat({ ctx, trang, viec, luu, khung, duoc, dung }) {

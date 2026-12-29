@@ -26,7 +26,7 @@ export function taoThanh() {
   e.setAttribute('role', 'status');
   e.hidden = true;
   let cu = '';
-  /** o: 'bay', 'tran' (đang đánh Scrapmaw), 'cang' hay 'man', để thanh không đè lên thứ khác trên màn. */
+  /** o: 'bay', 'tran' (đang đánh Scrapmaw), 'cang', 'tram' (đang đi trong trạm) hay 'man', để thanh không đè lên thứ khác trên màn. */
   e.capNhat = (mo, o, kieu) => {
     e.hidden = !mo;
     if (!mo) { cu = ''; return; }

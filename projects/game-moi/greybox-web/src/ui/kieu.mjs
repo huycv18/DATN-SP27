@@ -103,7 +103,7 @@ export const KIEU = `${NAP_PHONG}
 .ui-sao{display:inline-flex;gap:2px;vertical-align:-3px}
 .ui-sao i{width:22px;height:22px;background:url(anh/ui/sao-dac.webp) center/contain no-repeat}
 .ui-sao i.rong{background-image:url(anh/ui/sao-rong.webp)}
-.ui-chi-dan[data-o=man]{bottom:20px}
+.ui-chi-dan[data-o=man],.ui-chi-dan[data-o=tram]{bottom:20px}
 .ui-chi-dan[data-o=cang]{bottom:54px}
 .ui-goc:has(>.ui-chi-dan:not([hidden])) .ui-cang-goi{display:none}
 .ui-chi-dan.canh{color:var(--ui-canh-bao)}
@@ -118,6 +118,9 @@ html.cham .ui-goc.dt-may .ui-cang-menu .mon .ui-icon{width:calc(20px*var(--px));
 html.cham .ui-goc.dt-may .ui-cang-menu .mon :is(b,small){font-size:inherit}
 html.cham .ui-chi-dan{font-size:calc(14px*var(--px))}
 html.cham .ui-chi-dan kbd{all:unset;font-weight:800;color:var(--ui-amber)}
+/* Trạm: nằm giữa cần trái và hàng bốn nút (ui/cham.mjs .dt-tram), câu dài thì xuống dòng. */
+html.cham .ui-chi-dan[data-o=tram]{display:block;white-space:normal;text-align:center;transform:none;width:fit-content;margin:0 auto;padding:calc(6px*var(--px)) calc(14px*var(--px));
+  left:calc((150px + env(safe-area-inset-left))*var(--px));right:calc((300px + env(safe-area-inset-right))*var(--px))}
 html.cham .ui-chi-dan[data-o=bay]{bottom:calc((74px + max(16px,env(safe-area-inset-bottom)))*var(--px))}
 /* Đánh Scrapmaw: camera kẹp người xuống thấp, thanh ở đáy đè lên chân nên đưa lên dưới nhãn tên khu. */
 html.cham .ui-chi-dan[data-o=tran]{top:calc((40px + env(safe-area-inset-top))*var(--px));bottom:auto}
