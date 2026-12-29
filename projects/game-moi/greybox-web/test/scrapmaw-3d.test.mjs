@@ -5,7 +5,7 @@ import * as T from '../thu-vien/three.module.js';
 import { taoDoNghe } from '../src/nhan-vat/khoi.mjs';
 import { taoKhoi, duongThan, gocXucTu, vongXucTu, DAI_THAN, NHOM, SO } from '../src/trum-3d/khoi.mjs';
 
-const NEO = [{ id: 'NEO-N', x: 0, z: 6, h: 1.3 }, { id: 'NEO-S', x: 0, z: -6, h: 1.3 }, { id: 'NEO-E', x: 8, z: 0, h: 1.3 }];
+const NEO = Object.entries(SO.neo).map(([id, [x, z, h]]) => ({ id, x, z, h }));
 const RA_CAMERA = (-135 * Math.PI) / 180;
 
 test('Khối thô không quá 18 nghìn tam giác kể cả vỏ viền, mặt quay ra ngoài ở mọi hướng nhìn, đỉnh nào cũng có nhóm', () => {

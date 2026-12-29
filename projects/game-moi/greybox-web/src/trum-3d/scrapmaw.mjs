@@ -8,7 +8,6 @@ import { taoKhoi } from './khoi.mjs';
 const RAD = Math.PI / 180;
 const TRAN = 1024; // px, cạnh khung lớn nhất trên điện thoại
 const NET = 0.042; // u: 4 px ở 1920x1080 lúc đánh trùm (cỡ khung 5,7), camera gần thì dày theo như viền của hình 2D
-export const CAO_NEO = 1.3; // u, tâm tấm neo trên vách, đo từ tranh neo 2D trong game
 const KHUNG = { x: 3.2, len: 4.9, xuong: 2.4 }; // u quanh trụ trên màn, đủ thân và đầu ở mọi hướng quay
 const BONG = 'void main() { vec4 w = modelMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * viewMatrix * vec4(w.x + 0.12 * w.y, 0.01, w.z - 0.12 * w.y, 1.0); }';
 
@@ -71,35 +70,40 @@ export function taoScrapmaw({ T, gl, k }, makeCanvas, hv = {}) {
     /**
      * b: ctx.boss. nhin: hướng đầu, radian trong hệ game. tho: giây của nhịp thở, null là đứng yên.
      * nguoi: { x, z, hinh }, hinh là khung người vừa vẽ (nhanVat.hinh), hàm này tự đặt nó lên g. tru(g): vẽ tranh trụ lõi.
-     * phong: { minX, maxX, minZ, maxZ } để đặt tấm neo sát vách, thiếu thì lấy chỗ neo.
+     * tam(g, neo): vẽ tranh tấm neo. Tấm bắc và đông nằm sau xúc tu, tấm nam đứng trước tất cả vì vách đó gần camera nhất.
      */
-    ve(g, cam, b, { nhin = 0, tho = null, nguoi = null, phong = null, tru = () => {} } = {}) {
-      const kep = (v, a, z) => (v <= a + 1 ? a : v >= z - 1 ? z : v);
-      khoi.dat({ nhin, tho, neo: b.anchors.map((n) => ({ id: n.id, broken: n.broken, h: CAO_NEO, x: (phong ? kep(n.x, phong.minX, phong.maxX) : n.x) - b.x, z: (phong ? kep(n.z, phong.minZ, phong.maxZ) : n.z) - b.z })) });
+    ve(g, cam, b, { nhin = 0, tho = null, nguoi = null, tru = () => {}, tam: veTam = () => {} } = {}) {
+      khoi.dat({ nhin, tho, neo: b.anchors });
+      const nam = (n) => n.z < b.z - 3;
       const s = PX_U * cam.scale();
       const p = cam.toScreen(b.x, b.z, 0);
       const o = { x0: p.x - KHUNG.x * s, x1: p.x + KHUNG.x * s, y0: p.y - KHUNG.len * s, y1: p.y + KHUNG.xuong * s };
-      for (const n of b.anchors) if (!n.broken) { const q = cam.toScreen(n.x, n.z, CAO_NEO); o.x0 = Math.min(o.x0, q.x - 1.8 * s); o.x1 = Math.max(o.x1, q.x + 1.8 * s); o.y0 = Math.min(o.y0, q.y - 1.8 * s); o.y1 = Math.max(o.y1, q.y + 1.8 * s); }
+      for (const n of b.anchors) if (!n.broken) { const q = cam.toScreen(n.x, n.z, 1.3); o.x0 = Math.min(o.x0, q.x - 1.8 * s); o.x1 = Math.max(o.x1, q.x + 1.8 * s); o.y0 = Math.min(o.y0, q.y - 1.8 * s); o.y1 = Math.max(o.y1, q.y + 1.8 * s); }
       Object.assign(o, { x0: Math.max(0, o.x0), y0: Math.max(0, o.y0), x1: Math.min(SCREEN_W, o.x1), y1: Math.min(SCREEN_H, o.y1) });
+      for (const n of b.anchors) if (!nam(n)) veTam(g, n);
       tru(g);
       const net = g.canvas.width / SCREEN_W;
       let tl = net;
       if (mayManCham()) tl = Math.min(tl, TRAN / Math.max(o.x1 - o.x0, o.y1 - o.y0));
       if (o.x1 - o.x0 >= 1 && o.y1 - o.y0 >= 1) ve(g, cam, b, o, tl);
-      if (!nguoi) return;
-      const h = nguoi.hinh;
-      const canhPx = Math.ceil(h.canh * net);
-      if (tam.width !== canhPx) tam.width = tam.height = canhPx;
-      const m = tam.getContext('2d');
-      m.setTransform(net, 0, 0, net, -h.x * net, -h.y * net);
-      m.globalCompositeOperation = 'copy';
-      m.drawImage(h.anh, h.x, h.y, h.canh, h.canh);
-      m.globalCompositeOperation = 'destination-out';
-      const P = cam.proj();
-      if (P.depth(b.x, b.z) < P.depth(nguoi.x, nguoi.z)) tru(m); // người ở sau trụ thì trụ cũng che
-      const giao = { x0: Math.max(o.x0, h.x), y0: Math.max(o.y0, h.y), x1: Math.min(o.x1, h.x + h.canh), y1: Math.min(o.y1, h.y + h.canh) };
-      if (giao.x1 - giao.x0 >= 1 && giao.y1 - giao.y0 >= 1) ve(m, cam, b, giao, tl, nguoi);
-      g.drawImage(tam, h.x, h.y, canhPx / net, canhPx / net);
+      if (nguoi) datNguoi(g, cam, b, o, tl, net, nguoi, tru);
+      for (const n of b.anchors) if (nam(n)) veTam(g, n);
     },
   };
+
+  function datNguoi(g, cam, b, o, tl, net, nguoi, tru) {
+    const h = nguoi.hinh;
+    const canhPx = Math.ceil(h.canh * net);
+    if (tam.width !== canhPx) tam.width = tam.height = canhPx;
+    const m = tam.getContext('2d');
+    m.setTransform(net, 0, 0, net, -h.x * net, -h.y * net);
+    m.globalCompositeOperation = 'copy';
+    m.drawImage(h.anh, h.x, h.y, h.canh, h.canh);
+    m.globalCompositeOperation = 'destination-out';
+    const P = cam.proj();
+    if (P.depth(b.x, b.z) < P.depth(nguoi.x, nguoi.z)) tru(m); // người ở sau trụ thì trụ cũng che
+    const giao = { x0: Math.max(o.x0, h.x), y0: Math.max(o.y0, h.y), x1: Math.min(o.x1, h.x + h.canh), y1: Math.min(o.y1, h.y + h.canh) };
+    if (giao.x1 - giao.x0 >= 1 && giao.y1 - giao.y0 >= 1) ve(m, cam, b, giao, tl, nguoi);
+    g.drawImage(tam, h.x, h.y, canhPx / net, canhPx / net);
+  }
 }

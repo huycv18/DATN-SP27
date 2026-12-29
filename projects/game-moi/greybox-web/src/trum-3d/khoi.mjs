@@ -17,20 +17,21 @@ const MAU = {
   giac: '#B1DCFC', // vật cảnh
 };
 /** Nhóm khối, ghi ở thuộc tính nhom của từng đỉnh, để sau này chớp trắng riêng từng bộ phận (dot67 phần B). */
-export const NHOM = ['than', 'duoi', 'dau', 'vo', 'NEO-N', 'NEO-S', 'NEO-E', 'tam'];
+export const NHOM = ['than', 'duoi', 'dau', 'vo', 'NEO-N', 'NEO-S', 'NEO-E'];
 
 export const SO = {
   than: [[-1.0, 0.3, -0.5, 0.06], [-1.3, 0.34, 0.3, 0.2], [-0.85, 0.42, 1.1, 0.34], [0.2, 0.52, 1.42, 0.46], [1.2, 0.6, 0.8, 0.54], [1.42, 0.66, -0.2, 0.58], [0.82, 0.7, -1.16, 0.58], [-0.2, 0.82, -1.38, 0.6], [-1.12, 1.1, -0.88, 0.66], [-1.42, 1.56, 0.1, 0.72], [-1.0, 2.12, 1.02, 0.78], [0.05, 2.7, 1.3, 0.83], [0.38, 3.08, 0.62, 0.85], [0.12, 3.18, -0.12, 0.85], [0, 3.2, -0.72, 0.8]],
   // Miệng ngửa thêm về camera, răng to và thưa hơn số của Art (GDM).
   dau: { tam: [0, 3.24, -0.76], ngua: 0.44, r: 0.88, veCamera: 0.42, lech: 0.4 }, // veCamera: radian, nhìn ngang thì mặt lệch về phía camera chừng này để còn thấy họng. lech: cổ vươn lệch sang bên chừng này, mặt vẫn nhìn đúng hướng, để không che vòng quấn
-  hong: { sau: 1.15, dau: 0.78, cuoi: 0.14, rangTo: [11, 0.86, 0.4, 0.098], rangNho: [9, 0.56, 0.2, 0.055, 0.3] }, // số cái, cách tâm, dài, nửa bề ngang, lùi vào họng
+  hong: { sau: 1.15, dau: 0.78, cuoi: 0.14, rangTo: [10, 0.86, 0.38, 0.105], rangNho: [8, 0.55, 0.23, 0.065, 0.26] }, // số cái, cách tâm, dài, nửa bề ngang, lùi vào họng
   tru: [[1.2, 0], [1.2, 0.35], [0.9, 0.35], [0.9, 0.65], [0.74, 0.65], [0.74, 1.49], [0.87, 1.49], [0.87, 1.62], [0.74, 1.62], [0.74, 2.32], [0.87, 2.32], [0.87, 2.45], [0.01, 2.45]],
   ngan: [0.33, 0.405, 0.48, 0.56, 0.64, 0.715, 0.79, 0.86, 0.925], // chỗ trên thân, 0 là chót đuôi, 1 là miệng
   vo: [[0.53, 35, 0.5, 45], [0.915, -8, 0.48, 58], [0.8, 25, 0.42, 40]], // chỗ trên thân, góc quanh ống (0 là đỉnh, dương ra ngoài trụ), nửa dài u, nửa góc
   dom: [[0.28, 80], [0.36, 70], [0.42, 95], [0.485, 100], [0.565, 80], [0.6, 50], [0.64, 100], [0.69, 70], [0.745, 50], [0.86, 85], [0.895, -80], [0.955, 80], [0.955, -82]],
   cap: [[[-0.75, 2.9, 1.5], [-0.6, 3.6, 1.1], [-0.3, 4.02, 0.6], [0, 4.08, 0.35]], [[0, 4.08, 0.35], [0.35, 4.0, 0.55], [0.72, 3.6, 0.85], [0.75, 2.8, 1.2]], [[-0.4, 3.55, 0.15], [-0.82, 3.15, 0], [-0.9, 2.65, -0.2], [-0.74, 2.3, -0.35]]],
   xucTu: { r: [[0.62, 0.66], [0.78, 0.55], [1.05, 0.45], [1.5, 0.38], [3, 0.32]], ngon: 0.22, ngan: [0.95, 1.15, 1.5, 2.2, 3, 4], vong: 0.25 }, // vong: giữa đường võng xuống. Gốc loe hơn số của Art và bỏ hai nếp sát thân, vì ống 3D đâm qua da ở 0,6 u
-  tam: { canh: 0.95, day: 0.1 }, // nửa cạnh, nửa dày của tấm neo, bằng tranh 2D
+  // Ngọn xúc tu, tính từ trụ (trục game) và độ cao, đo trên ba tranh tấm neo BS-1_NEO-*_tam trong game: đúng tâm vành giác hút trên màn.
+  neo: { 'NEO-N': [0, 6.26, 1.24], 'NEO-E': [8.23, 0, 1.36], 'NEO-S': [0.53, -5.7, 1.3] },
   lech: 60, // độ, đầu quay quá chừng này so với đuôi thì cả thân mới trượt quanh trụ
 };
 const NO = 1.15; // cả thân to hơn số của Art 1,15 lần, trụ và vùng va chạm giữ nguyên (GDM)
@@ -135,14 +136,14 @@ void main() {
   vec3 c = mix(vec3(1.0), v, coHinh) * vM;
   float d = dot(normalize(vN), normalize(vec3(-0.5, 0.55, 0.67)));
   float ho = 1.0 - smoothstep(0.5, 0.75, vT);
-  c *= mix(vec3(1.0), vec3(1.14, 1.12, 1.06), smoothstep(0.72, 0.75, d) * ho);
-  c *= mix(vec3(1.0), vec3(1.16, 1.15, 1.1), smoothstep(0.93, 0.95, d) * step(vT, 0.12));
-  c *= mix(vec3(0.6, 0.55, 0.64), vec3(1.0), smoothstep(0.2, 0.24, d - vT * 0.7));
+  c *= mix(vec3(1.0), vec3(1.14, 1.08, 1.03), smoothstep(0.55, 0.58, d) * ho);
+  c *= mix(vec3(1.0), vec3(1.2, 1.17, 1.12), smoothstep(0.93, 0.95, d) * step(vT, 0.12));
+  c *= mix(vec3(0.7, 0.6, 0.7), vec3(1.0), smoothstep(0.2, 0.24, d - vT * 0.7));
   float nep = abs(fract(vU.y * 5.0 + 0.1 * sin(vU.x * 12.566)) - 0.5) * 2.0; // nếp cách 0,3 u, đậm ở mặt trong khúc uốn, mờ hết ở mặt ngoài
   c *= 1.0 - 0.5 * smoothstep(0.76, 0.9, nep) * smoothstep(0.05, 0.4, vI);
   c *= mix(1.0, 0.4, smoothstep(0.52, 0.58, vI)); // thành trong tối hẳn
   float a = 0.35 * smoothstep(0.5, 0.54, vA) + 0.65 * smoothstep(0.72, 0.76, vA); // ánh lõi hai nấc, ranh cứng như bóng
-  c += vec3(0.46, 0.22, 0.03) * a * (0.35 + c) * ho;
+  c += vec3(0.5, 0.32, 0.03) * a * (0.45 + 0.8 * c) * ho;
   c *= mix(1.0, 0.32, smoothstep(0.66, 0.78, vT));
   c = mix(c, vec3(0.114, 0.098, 0.188), smoothstep(0.88, 0.93, vT)); // nét mực ở chỗ khúc này đè khúc kia
   gl_FragColor = vec4(min(c, 1.0), 1.0);
@@ -156,11 +157,10 @@ export function taoKhoi(T, k, hv = {}) {
     const anh = hv[ten] ?? null;
     const hinh = new T.Texture(anh);
     Object.assign(hinh, { flipY: false, wrapS: T.RepeatWrapping, wrapT: T.RepeatWrapping, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter, anisotropy: 4, needsUpdate: !!anh });
-    return new T.ShaderMaterial({ vertexShader: DINH, fragmentShader: MANH, side: T.DoubleSide, uniforms: { hinh: { value: hinh }, coHinh: { value: anh ? 1 : 0 }, nenHinh: { value: new T.Vector3(...(rgb[ten] ?? [1, 1, 1])) }, damHinh: { value: { da: 2.4, loi: 1.7 }[ten] ?? 1.3 } } });
+    return new T.ShaderMaterial({ vertexShader: DINH, fragmentShader: MANH, side: T.DoubleSide, uniforms: { hinh: { value: hinh }, coHinh: { value: anh ? 1 : 0 }, nenHinh: { value: new T.Vector3(...(rgb[ten] ?? [1, 1, 1])) }, damHinh: { value: { da: 1.7, loi: 1.7 }[ten] ?? 1.3 } } });
   })());
   // Hoa văn đã mang màu mặt thường, nên đỉnh chỉ nhân tỉ lệ so với màu đó.
-  const AM_DA = [1.04, 1.0, 0.96]; // da ấm lên theo đèn phòng, tranh 2D cũng ấm hơn bảng màu
-  const mauDinh = (ten, nen) => (nen && hv[nen] ? rgb[ten].map((v, i) => v / rgb[nen][i]) : rgb[ten]).map((v, i) => (nen === 'da' ? v * AM_DA[i] : v));
+  const mauDinh = (ten, nen) => (nen && hv[nen] ? rgb[ten].map((v, i) => v / rgb[nen][i]) : rgb[ten]);
 
   // Lưới từ danh sách đỉnh. mau, nhom, uv: theo số thứ tự đỉnh. nen: tên hoa văn.
   const luoi = (cha, { P, N, ix, mau, nhom, uv = () => [0, 0], nen = null }, net = true) => {
@@ -208,10 +208,10 @@ export function taoKhoi(T, k, hv = {}) {
   };
 
   // Ánh hổ phách từ lõi (tâm kính cao 1,55 u): mặt nào quay về lõi và ở gần thì sáng.
-  const anhLoi = (x, y, z, nx, ny, nz) => {
+  const anhLoi = (x, y, z, nx, ny, nz, vong = 0.1) => { // vong: ánh vòng qua mép khối bao nhiêu
     const h = 1.55 - y;
     const xa = Math.sqrt(x * x + h * h + z * z) || 1;
-    return Math.max(0, (ny * h - nx * x - nz * z) / xa + 0.1) * Math.max(0, Math.min(1, 1.75 - xa / 1.7));
+    return Math.max(0, (ny * h - nx * x - nz * z) / xa + vong) * Math.max(0, Math.min(1, 1.75 - xa / 1.7));
   };
 
   // Ống theo các vòng [{ p, r }]. dat() tính lại tại chỗ. Phía trong khúc uốn gắt thì ép bán kính lại cho da không gập nếp.
@@ -405,6 +405,7 @@ export function taoKhoi(T, k, hv = {}) {
     return g.rotateZ(Math.PI).translate(0, ban, 0);
   };
   const vanh = ([so, tam, dai, day, lui = 0], doc) => Array.from({ length: so }, (_, i) => [nanh(tam * r, dai, day, doc).translate(0, 0, 0.17 - lui).rotateZ(((i + (lui ? 0.5 : 0)) / so) * Math.PI * 2), 'rang']);
+  const gLoi = mieng.children[0].geometry;
   const rang = [vanh(h.rangTo, 4), vanh(h.rangNho, 2)].map((ds, i) => { const g = new T.Group(); gop(g, ds, 'dau', { nen: 'rang' }).attributes.toi.array.fill(i ? 0.5 : 0); mieng.add(g); return g; }); // hai vòng riêng để co bóp, vòng trong tối hơn một nấc
   const gCap = gop(dau, SO.cap.map((ds) => [new T.TubeGeometry(new T.CatmullRomCurve3(ds.map(([x, y, z]) => new T.Vector3(x, y, -z))), 10, 0.075, 6), 'cap']), 'vo', { uv: (g, i) => [0, Math.floor(i / 7) * 0.24] });
   gCap.attributes.trong.array.fill(0.45); // ống dẫn có gân: mượn nếp của shader
@@ -415,34 +416,25 @@ export function taoKhoi(T, k, hv = {}) {
   const [pd, nd, nm] = [new T.Vector3(), new T.Vector3(), new T.Matrix3()];
   dau.traverse((m) => {
     const g = m.geometry;
-    if (!g?.attributes.am || g.attributes.nhom.getX(0) !== NHOM.indexOf('dau')) return;
+    if (g !== gLoi) return; // chỉ mặt ngoài của lợi: chiếu vào họng thì họng thành nâu sáng, mất chiều sâu (Art)
     nm.getNormalMatrix(m.matrixWorld);
     for (let i = 0; i < g.attributes.am.count; i++) {
+      if (i % mat.length > 4) continue;
       pd.fromBufferAttribute(g.attributes.position, i).applyMatrix4(m.matrixWorld);
       nd.fromBufferAttribute(g.attributes.normal, i).applyMatrix3(nm).normalize();
-      g.attributes.am.array[i] = Math.min(1, 2.6 * anhLoi(pd.x, pd.y, pd.z, nd.x, nd.y, nd.z));
+      g.attributes.am.array[i] = Math.min(1, 2.6 * anhLoi(pd.x, pd.y, pd.z, nd.x, nd.y, nd.z, 0.42));
     }
   });
 
-  // ---- Xúc tu và tấm neo. Tranh neo 2D vẽ dính cả khúc xúc tu nên tấm neo cũng dựng khối. ----
+  // ---- Xúc tu. Tấm neo là tranh 2D, scrapmaw.mjs đặt. ----
   const neo = [];
-  const themNeo = (n) => {
+  const themNeo = ({ id }) => {
+    const [x, z, h] = SO.neo[id];
+    const n = { id, x, z, h };
     const nhom = new T.Group();
     goc.add(nhom);
     const mau = vongXucTu(duongThan(0, 0), n);
     const datTu = ong(nhom, mau.length, 11, { mau: (i) => (mau[i].lom ? 'daNgan' : 'da'), nhom: () => n.id, lap: 1, nua: true });
-    const { canh, day } = SO.tam;
-    const tam = new T.Group();
-    const lat = n.z < -3; // neo nam: giác hút quay ra camera như tranh 2D để đọc được chỗ bắn, dù mặt đó ở phía ngoài phòng (GDM)
-    tam.position.set(n.x, n.h, -n.z);
-    tam.rotation.y = Math.atan2(-n.x, n.z) + (lat ? Math.PI : 0); // +z của tấm quay về trụ
-    nhom.add(tam);
-    gop(tam, [[hop([canh, canh, day]), 'vo']], 'tam', { nen: 'vo' });
-    gop(tam, [[hop([0.64, 0.64, 0.08], 2.6).translate(0, 0, 0.11), 'loi']], 'tam', { nen: 'loi' });
-    const vongGiac = 0.44;
-    gop(tam, [...Array.from({ length: 10 }, (_, i) => { const a = (i / 10) * Math.PI * 2; return [hop([0.115, 0.115, 0.05], 2.2).translate(Math.cos(a) * vongGiac, Math.sin(a) * vongGiac, 0.18), 'giac']; }),
-      ...(lat ? [[hop([0.26, 0.26, 0.04], 2.2).translate(0, 0, 0.18), 'hongSau']] : []),
-      ...[[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([a, b]) => [new T.SphereGeometry(0.09, 6, 3).translate(a * canh * 0.78, b * canh * 0.78, 0.1), 'dinh'])], 'tam', { net: false });
     neo.push({ ...n, nhom, datTu });
   };
 
@@ -461,7 +453,7 @@ export function taoKhoi(T, k, hv = {}) {
   let gDuoi = null;
   return {
     goc, neo, rang, sau,
-    /** neo: [{ id, x, z, h, broken }], trục game, tính từ trụ. nhin: hướng đầu, radian trong hệ game. tho: giây của nhịp thở, null là đứng yên. */
+    /** neo: [{ id, broken }]. nhin: hướng đầu, radian trong hệ game. tho: giây của nhịp thở, null là đứng yên. */
     dat({ neo: ds, nhin, tho = null }) {
       const gDau = nhin - SO.dau.veCamera * Math.sin(nhin - huongCam) + SO.dau.lech + Math.PI / 2; // trục game sang trục của Art lúc miệng nhìn về -Z
       gDuoi ??= huongCam + SO.dau.lech * 0.5 + Math.PI / 2; // lúc nghỉ miệng nhìn thẳng ra camera
