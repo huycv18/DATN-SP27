@@ -5,6 +5,9 @@ import { HANG, LOAI } from '../game/so-tam.mjs';
 import { weaponStats } from '../gear/c1.mjs';
 import { TETHER } from '../gear/so-tam.mjs';
 import { isFree } from '../creature/geometry.mjs';
+import { trongVien } from '../map/vien.mjs';
+import { penetration } from '../player/collision.mjs';
+import { BUONG } from '../game/so-tam.mjs';
 import { products, planMenu, so, stageOf, cangHong } from '../trade/menu.mjs';
 import { SO_TAM } from '../trade/so-tam.mjs';
 import { KHOA_THAT } from '../data/cai-dat.mjs';
@@ -127,7 +130,7 @@ const capChu = (cap) => (cap ? `bậc ${cap}` : 'chưa có');
 
 const LON = 1e6; // đủ để hạ mọi thứ
 const KG_DAY = 9999; // ô Cargo trên màn chỉ đủ chỗ cho bốn chữ số
-export const CONG_TAC = [['oxy', 'Không mất Oxy'], ['dan', 'Không hết đạn'], ['cargo', 'Cargo không giới hạn'], ['motPhat', 'Một phát là hạ'], ['nhanh', 'Bay nhanh gấp đôi'], ['banDo', 'Mở hết bản đồ']];
+export const CONG_TAC = [['oxy', 'Không mất Oxy'], ['dan', 'Không hết đạn'], ['cargo', 'Cargo không giới hạn'], ['motPhat', 'Một phát là hạ'], ['nhanh', 'Bay nhanh gấp đôi'], ['banDo', 'Mở hết bản đồ'], ['dich', 'Dịch chuyển trên bản đồ']];
 const gocCua = new WeakMap(); // ctx -> số gốc của các khóa đang đổi tạm
 function datTam(ctx, khoa, bat, gia) {
   const goc = gocCua.get(ctx) ?? gocCua.set(ctx, {}).get(ctx);
@@ -171,17 +174,47 @@ function choTrong(ctx, { x, z }) {
   }
   return { x, z };
 }
-const dat = (ctx, diem) => Object.assign(ctx.player, choTrong(ctx, diem), { vx: 0, vz: 0 });
+// Trong viền map (map không viền thì biên đã nằm trong va chạm). Hành lang về trạm luôn tính là trong.
+const trongMap = ({ rim, corridor: c }, x, z) => !rim?.vien || trongVien(rim.vien, x, z) || (!!c && x >= c.minX && x <= c.maxX && z >= c.minZ && z <= c.maxZ);
+
+/** Chỗ đáp khi dịch chuyển: chỗ người đứng được gần điểm chọn nhất trong 6 u, không có thì null. */
+export function choDap(ctx, { x, z }) {
+  const r = ctx.player.radius;
+  for (let xa = 0; xa <= 6; xa += 0.25) {
+    const n = Math.max(1, Math.ceil(xa * 16));
+    for (let k = 0; k < n; k++) {
+      const p = { x: x + Math.cos((k / n) * Math.PI * 2) * xa, z: z + Math.sin((k / n) * Math.PI * 2) * xa };
+      if (trongMap(ctx.map, p.x, p.z) && penetration(ctx.map, p.x, p.z, r) <= 0) return p;
+    }
+  }
+  return null;
+}
+
+/** Dịch người tới chỗ trống gần điểm chọn (GD-171): vận tốc về 0, camera nhảy theo, buồng đang kéo đi cùng, không tốn Oxy.
+ *  Đổi cảnh thì game vẫn thả buồng như khi bay qua cổng: buồng chỉ có trong Cinder. */
+export function dichToi(ctx, diem) {
+  const p = choDap(ctx, diem);
+  if (!p) return tu('Không có chỗ trống trong 6 u quanh điểm này');
+  const kem = ctx.tow.attachedId;
+  ctx.events.emit('player:teleport', p);
+  const pod = ctx.tow.pods.find((o) => o.id === kem);
+  if (pod) { ctx.tow.attachedId = kem; Object.assign(pod, p); }
+  return { ok: true };
+}
 const giua = (o) => ({ x: (o.minX + o.maxX) / 2, z: (o.minZ + o.maxZ) / 2 });
 const sangCanh = (ctx, to) => { if (ctx.map.scene !== to) ctx.events.emit('scene:request', { to }); };
 const beaconGan = (ctx) => (ctx.map.beacons ?? []).filter((b) => b.active !== false)
   .sort((a, b) => Math.hypot(a.x - ctx.player.x, a.z - ctx.player.z) - Math.hypot(b.x - ctx.player.x, b.z - ctx.player.z))[0];
 
-function vaoPhongBoss(ctx) {
+function vaoCinder(ctx) {
   sangCanh(ctx, 'cinder');
   for (const d of ctx.map.doors) ctx.events.emit('door:open', { id: d.id }); // không kẹt sau cửa
+}
+
+function vaoPhongBoss(ctx) {
+  vaoCinder(ctx);
   const phong = ctx.map.zones.find((z) => z.id === 'C6');
-  dat(ctx, { x: phong.minX + 2, z: giua(phong).z });
+  return dichToi(ctx, { x: phong.minX + 2, z: giua(phong).z });
 }
 
 function theLucBay(ctx, bat) {
@@ -191,11 +224,16 @@ function theLucBay(ctx, bat) {
   const toi = (id, chu, lyDo, sua) => ({ id, chu, lyDo, sua, dong: true });
   return [
     ...CONG_TAC.map(([k, chu]) => ({ id: `bat:${k}`, chu: `${chu}: ${bat[k] ? 'Bật' : 'Tắt'}`, lyDo: null, sua: () => { bat[k] = !bat[k]; } })),
+    // Tới nơi (GD-171), đang ở cảnh khác thì game tự chuyển cảnh.
+    toi('toi:ember', 'Tới hành lang về trạm', lyBay, () => { sangCanh(ctx, 'wake'); return dichToi(ctx, { x: ctx.map.corridor.x, z: ctx.map.spawn.z }); }),
+    toi('toi:beacon', 'Tới Recall Beacon gần nhất', lyBay ?? (beaconGan(ctx) ? null : 'Chỗ này không có Beacon'), () => dichToi(ctx, beaconGan(ctx))),
+    toi('toi:cinder', 'Tới cửa Cinder', lyBay, () => { sangCanh(ctx, 'wake'); return dichToi(ctx, giua(ctx.map.portals.find((p) => p.to === 'cinder'))); }),
+    ...Object.entries(BUONG).map(([id, b]) => toi(`toi:${id}`, `Tới buồng của ${b.ten}`, khoa, () => {
+      vaoCinder(ctx);
+      return dichToi(ctx, ctx.tow.pods.find((o) => o.id === id && !o.delivered) ?? ctx.map.props.find((o) => o.id === id));
+    })),
+    toi('toi:boss', 'Tới cửa phòng Scrapmaw', khoa, () => vaoPhongBoss(ctx)),
     { id: 'oxy-day', chu: 'Đầy Oxy ngay', lyDo: lyBay, sua: () => { ctx.player.oxygen = ctx.player.oxygenMax; } },
-    toi('toi:ember', 'Tới cửa Ember', lyBay, () => { sangCanh(ctx, 'wake'); dat(ctx, ctx.map.spawn); }),
-    toi('toi:cinder', 'Tới cửa Cinder', lyBay, () => { sangCanh(ctx, 'wake'); dat(ctx, giua(ctx.map.portals.find((p) => p.to === 'cinder'))); }),
-    toi('toi:beacon', 'Tới Recall Beacon gần nhất', lyBay ?? (beaconGan(ctx) ? null : 'Chỗ này không có Beacon'), () => dat(ctx, beaconGan(ctx))),
-    toi('toi:boss', 'Tới phòng Scrapmaw', khoa, () => vaoPhongBoss(ctx)),
     ...Object.entries(LOAI).map(([speciesId, ten]) => toi(`goi:${speciesId}`, `Gọi ${ten}`, lyBay, () => {
       const p = ctx.player;
       // Phía trên người trên màn hình (cả hai trục tăng): phía dưới và hai bên dễ rơi sau cần gạt, hàng nút.

@@ -24,8 +24,16 @@ export function dung(mo) {
       return el('div', 'dong-giai', [dau, el('span', null, c.ten)]);
     }),
   });
+  // Cheat dịch chuyển (GD-171): đã ghim thì có nút ở đáy khung, src/tools/index.mjs nghe.
+  const dich = mo.ghim && el('button', 'nut-map chu', 'Dịch tới đây');
+  if (dich) {
+    dich.type = 'button';
+    dich.dataset.dich = '1';
+    Object.assign(dich.style, { left: `calc(${khung.style.left} + ${khung.style.width} / 2)`, top: `calc(${khung.style.top} + ${khung.style.height} - var(--nut-cham) * 1.8)`, width: 'auto', padding: '0 32px', fontSize: 'max(22px, calc(var(--nut-cham) * .25))', transform: 'translateX(-50%)', whiteSpace: 'nowrap' });
+  }
   return el('div', 'ui-ban-do', [
     khung,
+    dich,
     chan,
     cham ? nutCham(giai) : [
       el('h1', null, 'Bản đồ'),

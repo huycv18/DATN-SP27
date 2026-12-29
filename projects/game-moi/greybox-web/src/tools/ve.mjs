@@ -1,6 +1,6 @@
 // Vẽ HUD, bản đồ và lớp công cụ lên canvas 1920 x 1080. Chỉ đọc ctx.
 import { MAU, MAU_CANVAS, PHONG } from '../ui/mau.mjs';
-import { vatTrenBanDo, xoayBanDo, khungBanDo, KHUNG_TRANH, mauBanDo, thuocDo, diaDanhDaBiet, xepNhan, tamWorldMap, TRON_MAP, khoaPhong, phongNay } from './logic.mjs';
+import { vatTrenBanDo, xoayBanDo, khungBanDo, KHUNG_TRANH, mauBanDo, thuocDo, diaDanhDaBiet, xepNhan, tamWorldMap, TRON_MAP, khoaPhong, phongNay, vatBanDo } from './logic.mjs';
 import { capNhatHud } from '../ui/hud.mjs';
 import { anhMan, cacVung } from '../ui/hinh-vat.mjs';
 import { nhanVat } from '../data/cai-dat.mjs';
@@ -261,6 +261,22 @@ function veBanDo(g, ctx, trang, id, tam, p = TRON_MAP) {
   g.imageSmoothingEnabled = true;
   const suong = phuNho ?? (nen ? tamSuong(trang, k, chuaPhong) : null);
   if (suong) phu(suong);
+  if (id === 'world_map' && trang.dangDich?.()) { // cheat dịch chuyển: vật cản lớn hiện mờ cả chỗ chưa mở, để biết mà chọn
+    g.save();
+    g.transform(ex.x, ex.y, ez.x, ez.y, goc.x, goc.y);
+    g.globalAlpha = 0.45;
+    g.fillStyle = mauBanDo(ctx, 'Obstacle');
+    for (const v of vatBanDo(ctx.map, k.coNhoNhat)) {
+      g.save();
+      g.translate(v.x - su.minX, v.z - su.minZ);
+      g.beginPath();
+      if (v.shape === 'circle') g.arc(0, 0, v.r, 0, Math.PI * 2);
+      else { g.rotate(((v.rotDeg ?? 0) * Math.PI) / 180); g.rect(-v.w / 2, -v.d / 2, v.w, v.d); }
+      g.fill();
+      g.restore();
+    }
+    g.restore();
+  }
   const vat = vatTrenBanDo(ctx, su.thay);
   for (const v of vat) {
     const mau = mauBanDo(ctx, v.loai);
@@ -421,7 +437,25 @@ export function veMinimap(g, ctx, trang) {
 }
 
 export function veWorldMap(g, ctx, trang) {
-  veBanDo(g, ctx, trang, 'world_map', tamWorldMap(ctx, trang.suong), phongNay(trang.phongMap?.[khoaPhong(ctx.map)], performance.now() / 1000));
+  const tam = tamWorldMap(ctx, trang.suong);
+  const p = phongNay(trang.phongMap?.[khoaPhong(ctx.map)], performance.now() / 1000);
+  veBanDo(g, ctx, trang, 'world_map', tam, p);
+  if (!trang.ghim || !trang.dangDich?.()) return;
+  // Ghim chỗ định dịch tới (GD-171): đầu nhọn đặt đúng điểm đã chọn.
+  const k = khungBanDo(ctx, 'world_map');
+  const d = xoayBanDo(trang.ghim.x - tam.x, trang.ghim.z - tam.z, k.tiLe, ctx.camera?.yawDeg ?? 45);
+  const [x, y] = [k.x + p.x + (k.w / 2 + d.x) * p.ti, k.y + p.y + (k.h / 2 + d.y) * p.ti];
+  g.save();
+  g.fillStyle = MAU.amber;
+  g.strokeStyle = MAU_CANVAS.muc;
+  g.lineWidth = 3;
+  g.beginPath();
+  g.moveTo(x, y);
+  g.arc(x, y - 30, 14, Math.PI * 0.75, Math.PI * 0.25);
+  g.closePath();
+  g.fill();
+  g.stroke();
+  g.restore();
 }
 
 // Chữ HUD là DOM (src/ui/hud.mjs). Lời nhắc và vòng giữ cạnh người do src/render/nhac.mjs vẽ.

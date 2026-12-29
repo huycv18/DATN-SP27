@@ -4,7 +4,7 @@ import { el, man as manPc, panel, nut, tab, xacNhan } from '../bo.mjs';
 import { laDtMay, dungCheat } from '../man-dt.mjs';
 import { bienCss, PHONG } from '../mau.mjs';
 import { bangCheat } from '../../data/cai-dat.mjs';
-import { cacThe, cheat, nhay, traVanThat, giuVanCheat, dangGiu, giuCongTac, noiMotPhat } from '../../tools/cheat.mjs';
+import { cacThe, cheat, nhay, traVanThat, giuVanCheat, dangGiu, giuCongTac, noiMotPhat, dichToi } from '../../tools/cheat.mjs';
 import { MAU } from '../../tools/cheat-mau.mjs';
 
 const HOI = {
@@ -30,6 +30,8 @@ export function moCheat({ ctx, trang, viec, luu, khung, duoc, dung }) {
   let the = 'tien'; let chon = 0; let hoi = null; let loi = null;
   let bat = {}; // công tắc lúc bay, không lưu: tải lại trang là tắt
   noiMotPhat(ctx, () => bat);
+  trang.batCheat = () => bat; // bản đồ hỏi công tắc dịch chuyển (GD-171)
+  trang.dichToi = (diem) => dichToi(ctx, diem);
   setInterval(() => {
     if (!bangCheat() || (ctx.game && !ctx.game.flags.cheat)) bat = {}; // ván thật không bao giờ dính công tắc
     giuCongTac(ctx, bat);

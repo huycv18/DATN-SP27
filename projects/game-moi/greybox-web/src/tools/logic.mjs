@@ -190,6 +190,15 @@ export function phongNgon(p, k, truoc, sau) {
   const [a, b] = [giua(truoc), giua(sau)];
   return phongQuanh({ ti: p.ti, x: p.x + b.x - a.x, y: p.y + b.y - a.y }, k, truoc.length > 1 && cach(truoc) > 0 ? cach(sau) / cach(truoc) : 1, b.x, b.y);
 }
+/** Điểm màn (sx, sy) trên World Map đang phóng p, đổi về tọa độ map. Ngược của phép vẽ ở tools/ve.mjs. */
+export function diemTuBanDo(ctx, su, p, sx, sy) {
+  const k = khungBanDo(ctx, 'world_map');
+  const tam = tamWorldMap(ctx, su);
+  const [X, Y] = [(sx - k.x - p.x) / p.ti - k.w / 2, (sy - k.y - p.y) / p.ti - k.h / 2];
+  const [a, b] = [xoayBanDo(1, 0, k.tiLe, ctx.camera?.yawDeg ?? 45), xoayBanDo(0, 1, k.tiLe, ctx.camera?.yawDeg ?? 45)];
+  const det = a.x * b.y - b.x * a.y;
+  return { x: tam.x + (X * b.y - Y * b.x) / det, z: tam.z + (Y * a.x - X * a.y) / det };
+}
 /** Chỗ nhớ mức phóng: ngoài trời và Cinder nhớ riêng. */
 export const khoaPhong = (map) => (trongCinder(map) ? 'cinder' : 'ngoai');
 /** Mức phóng đang thấy, đổi êm từ o.tu sang o.dich. */

@@ -7,7 +7,7 @@ import { trongVien } from '../map/vien.mjs';
 import { SCREEN_W, SCREEN_H } from '../core/camera.mjs';
 import { cacVung } from '../ui/hinh-vat.mjs';
 import { laDev } from '../data/dev.mjs';
-import { trongCinder, taoSuong, moSuong, bienCanh, bienSuong, vatBanDo, oCuaVat, khungBanDo, mauBanDo, docMapChon, cuaTheoPhim, diaDanhMoi, diaDanhDaBiet, xoayBanDo, tamWorldMap, TRON_MAP, giuTrongMap, phongQuanh, phongNay, khoaPhong, nenSuong, giaiSuong, phongNgon } from './logic.mjs';
+import { trongCinder, taoSuong, moSuong, bienCanh, bienSuong, vatBanDo, oCuaVat, khungBanDo, mauBanDo, docMapChon, cuaTheoPhim, diaDanhMoi, diaDanhDaBiet, xoayBanDo, tamWorldMap, TRON_MAP, giuTrongMap, phongQuanh, phongNay, khoaPhong, nenSuong, giaiSuong, phongNgon, diemTuBanDo } from './logic.mjs';
 import { veCongCu, veHud, veMinimap, veWorldMap } from './ve.mjs';
 import { taoBang } from './bang.mjs';
 import { moHinhTram, hanhDong, lamCho, moBanDo, cauBoChuyen } from './tram.mjs';
@@ -245,6 +245,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
   function banDo(mo) {
     if (mo === trang.banDoMo) return;
     trang.banDoMo = mo;
+    trang.ghim = null;
     const cu = trang.anhVat?.world_map;
     if (!mo && cu) { cu.canvas.width = cu.canvas.height = 0; delete trang.anhVat.world_map; }
     else if (mo && trang.suong && trang.anhVat && !trang.anhVat.world_map) lamAnhVat('world_map');
@@ -269,7 +270,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
     if (!lop) return;
     if (trang.cheat) lop.mo('cheat', trang.cheat.mo(), trang.cheat.dung);
     else if (m?.man) lop.mo(m.loai, m.mo, (mo) => m.man.dung(mo, lamCho(m.man, lamChung)));
-    else if (trang.banDoMo) lop.mo('bando', moBanDo(ctx, trang.suong?.thay), (mo) => manBanDo.dung(mo));
+    else if (trang.banDoMo) lop.mo('bando', { ...moBanDo(ctx, trang.suong?.thay), ghim: !!trang.ghim }, (mo) => manBanDo.dung(mo));
     else lop.dong();
   };
   let napCheat = null; // chỉ nạp bảng cheat khi Cài đặt bật
@@ -399,6 +400,15 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
     return d.x >= k.x && d.x <= k.x + k.w && d.y >= k.y && d.y <= k.y + k.h ? d : null;
   };
   let keoMap = null;
+  let bamMap = null; // chỗ chuột vừa nhấn, nhả gần đó là một cú bấm
+
+  // Cheat dịch chuyển (GD-171): bấm hay chạm một điểm thì ghim, nút "Dịch tới đây" mới dịch.
+  trang.dangDich = () => !!trang.batCheat?.().dich && ctx.game?.where === 'trip' && ctx.trip?.state === 'flying';
+  const chamGhim = (d) => {
+    if (!trang.dangDich() || !trang.suong) return;
+    trang.ghim = diemTuBanDo(ctx, trang.suong, phongNay(trang.phongMap[khoaPhong(ctx.map)], performance.now() / 1000), d.x, d.y);
+    viec.ve();
+  };
   cua.addEventListener('wheel', (e) => {
     const d = e.deltaY && !ctx.camera.panelOpen && troMap(e);
     if (!d) return;
@@ -410,7 +420,12 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
     const d = e.button === 0 && troMap(e);
     if (!d) return;
     e.stopImmediatePropagation();
-    keoMap = d;
+    if (!e.target?.closest?.('button')) keoMap = bamMap = d;
+  }, true);
+  cua.addEventListener('mouseup', (e) => {
+    const [d, dau] = [sangMan(e), bamMap];
+    bamMap = null;
+    if (dau && trang.banDoMo && Math.hypot(d.x - dau.x, d.y - dau.y) < 8) chamGhim(d);
   }, true);
 
   // Màn chạm (GD-158): một ngón kéo, hai ngón chụm, chạm hai lần về trọn, nút + và -. Ngón trên bản đồ không tới lớp dưới.
@@ -439,13 +454,19 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
     const luc = performance.now();
     if (e.type === 'pointerup' && luc - chamMoi.luc < 300) {
       if (chamTruoc && luc - chamTruoc.luc < 400 && Math.hypot(d.x - chamTruoc.d.x, d.y - chamTruoc.d.y) < 160) { datMap(TRON_MAP); chamTruoc = null; }
-      else chamTruoc = { d, luc };
+      else { chamTruoc = { d, luc }; chamGhim(d); }
     }
     chamMoi = null;
   };
   cua.addEventListener('pointerup', nhaNgon, true);
   cua.addEventListener('pointercancel', nhaNgon, true);
   cua.addEventListener('click', (e) => {
+    if (e.target?.closest?.('[data-dich]') && trang.ghim && trang.dangDich()) {
+      const r = trang.dichToi(trang.ghim);
+      if (r.ok) banDo(false);
+      else nhac(r.lyDo);
+      return;
+    }
     const lan = Number(e.target?.closest?.('[data-phong]')?.dataset.phong);
     if (lan && trang.banDoMo && ctx.map) datMap(phongQuanh(dichMap(), khungMap(), lan));
   });
@@ -533,6 +554,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
   ctx.events.on('params:changed', ({ key = '' } = {}) => { if (key.startsWith('MapDisplay.')) trang.mapCu = null; });
   // Cửa mở hay sang cảnh khác thì vẽ lại vật cản trên bản đồ. Sương giữ nguyên.
   for (const name of ['door:open', 'scene:changed', 'rim:set']) ctx.events.on(name, () => { trang.mapCu = null; });
+  ctx.events.on('scene:changed', () => { trang.ghim = null; }); // ghim là tọa độ của cảnh cũ
   for (const name of ['trip:reset', 'map:loaded']) {
     ctx.events.on(name, () => {
       ghiBanDo();
