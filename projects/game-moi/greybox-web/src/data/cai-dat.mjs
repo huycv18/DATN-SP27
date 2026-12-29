@@ -1,4 +1,5 @@
 // Cài đặt của máy (UI-51). Lưu khóa riêng, tách khỏi bản lưu thế giới.
+export const KHOA_THAT = 'novent.choi.that'; // ván thật giữ lại trước khi cheat (GD-159)
 export const KHOA_CAI_DAT = 'novent.caidat';
 export const CO_GIAO_DIEN = [0.9, 1, 1.1, 1.25];
 export const DO_SANG = { min: 40, max: 100, buoc: 10 }; // 60 là đúng màu Art vẽ
@@ -11,7 +12,7 @@ export const TOC_DO = ['tu', '60', 'man']; // Tự động, khoảng 60, Theo m�
 export const TI_LE = ['tu', '16:9', '18:9', '21:9']; // tỉ lệ khung hình (ui/khung.mjs)
 // giamChuyenDong null: theo thiết lập giảm chuyển động của máy. Toàn màn hình không lưu: trình duyệt chỉ cho bật khi người chơi bấm.
 export const MAC_DINH = Object.freeze({ coGiaoDien: 1, giamChuyenDong: null, nhanVat: 'viet', goiY: true, doSang: 60,
-  chatLuong: 'vua', chatTay: false, tocDo: 'tu', nhapNhay: false, giuBam: 'giu', dieuKhienCham: 'tu', tiLe: 'tu', amTong: 80, amNhac: 70, amHieuUng: 80, amCanhBao: 90, amGiong: 100 });
+  chatLuong: 'vua', chatTay: false, tocDo: 'tu', nhapNhay: false, giuBam: 'giu', dieuKhienCham: 'tu', tiLe: 'tu', bangCheat: false, amTong: 80, amNhac: 70, amHieuUng: 80, amCanhBao: 90, amGiong: 100 });
 const AM = ['amTong', 'amNhac', 'amHieuUng', 'amCanhBao', 'amGiong'];
 let hien = { ...MAC_DINH };
 let noiLuu = null;
@@ -27,6 +28,7 @@ export function napCaiDat(storage) {
     if (CO_GIAO_DIEN.includes(d.coGiaoDien)) hien.coGiaoDien = d.coGiaoDien;
     if (typeof d.giamChuyenDong === 'boolean') hien.giamChuyenDong = d.giamChuyenDong;
     if (typeof d.goiY === 'boolean') hien.goiY = d.goiY;
+    if (typeof d.bangCheat === 'boolean') hien.bangCheat = d.bangCheat;
     if (Number.isFinite(d.doSang) && d.doSang >= DO_SANG.min && d.doSang <= DO_SANG.max) hien.doSang = d.doSang;
     if (NHAN_VAT.some(([id]) => id === d.nhanVat)) hien.nhanVat = d.nhanVat;
     if (Object.hasOwn(CHAT_LUONG, d.chatLuong)) hien.chatLuong = d.chatLuong;
@@ -43,6 +45,7 @@ export function napCaiDat(storage) {
 export const coGiaoDien = () => hien.coGiaoDien;
 export const nhanVat = () => hien.nhanVat; // chỉ đổi hình, va chạm và chỉ số như nhau
 export const goiY = () => hien.goiY; // chỉ dẫn người mới
+export const bangCheat = () => hien.bangCheat; // GD-159
 export const doSang = () => hien.doSang; // độ sáng cảnh, 40 đến 100
 /** Hệ số nhân sáng của cảnh. */
 export const heSoSang = () => hien.doSang / 60;

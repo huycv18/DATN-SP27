@@ -111,7 +111,7 @@ function theGioiMoi(mo, lam, sang) {
   chon ??= nhanVat();
   const batDau = () => {
     if (mo.lyDoMoi) return;
-    if (mo.luu === 'co' || mo.luu === 'hong') { lam.hoiGhiDe?.(); return; }
+    if (mo.luu === 'co' || mo.luu === 'hong' || mo.giu) { lam.hoiGhiDe?.(); return; }
     datCaiDat({ nhanVat: chon });
     xem = null;
     lam.choiMoi?.();
@@ -175,9 +175,10 @@ export function dung(mo, lam = {}) {
   goc = el('div', `ui-k4 ui-mo-dau${giamChuyenDong() ? ' tinh' : ''}`, con);
   if (mo.hoi) {
     goc.append(xacNhan({
-      ten: 'Ghi đè bản lưu cũ?',
-      heQua: [tomTat(mo.ghiChu).luu, 'Thế giới mới sẽ xóa bản lưu này, không lấy lại được'],
-      dongY: { chu: 'Ghi đè', lam: () => { datCaiDat({ nhanVat: chon ?? nhanVat() }); xem = null; lam.choiMoi?.(); } },
+      ten: mo.giu ? 'Xóa cả ván thật đang giữ?' : 'Ghi đè bản lưu cũ?',
+      heQua: mo.giu ? ['Chơi mới sẽ xóa ván cheat và ván thật đang giữ, không lấy lại được', 'Muốn lấy lại ván thật: Chơi tiếp, mở Cheat, bấm Về ván thật']
+        : [tomTat(mo.ghiChu).luu, 'Thế giới mới sẽ xóa bản lưu này, không lấy lại được'],
+      dongY: { chu: mo.giu ? 'Xóa cả hai' : 'Ghi đè', lam: () => { datCaiDat({ nhanVat: chon ?? nhanVat() }); xem = null; lam.choiMoi?.(); } },
       quayLai: { lam: lam.thoiGhiDe },
     }));
   }

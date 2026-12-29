@@ -359,6 +359,7 @@ function ketThuc(ctx, c, endReason) {
   c.ended = true;
   for (const id of [...c.dangNgang.keys()]) dongLuot(c, id);
   c.file = dungFile(ctx, c, endReason);
+  if (ctx.game?.flags.cheat) return; // ván đã cheat không tính vào số đo người chơi (GD-159)
   ctx.metrics.done.push(c.file);
   ctx.metrics.nextIndex++;
 }

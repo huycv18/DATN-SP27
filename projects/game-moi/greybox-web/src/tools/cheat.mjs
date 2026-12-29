@@ -3,8 +3,9 @@
 import { KHOA_LUU, TRANG_BI, docBanLuu, loiLuu, tenVat } from '../game/index.mjs';
 import { HANG } from '../game/so-tam.mjs';
 import { weaponStats } from '../gear/c1.mjs';
+import { KHOA_THAT } from '../data/cai-dat.mjs';
 
-export const KHOA_THAT = 'novent.choi.that';
+export { KHOA_THAT };
 const DAY = 99; // "đầy" vật liệu
 const tu = (lyDo) => ({ ok: false, lyDo });
 
@@ -143,8 +144,8 @@ export function cacThe(ctx, chon = 0) {
     day('tinh', 'Đầy đồ tinh chế', 'RefinedMaterial'),
     nut('bv', 'Mở hết bản vẽ', (v) => { for (const t of Object.values(TRANG_BI)) if (t.blueprint && !v.blueprints.includes(t.blueprint)) v.blueprints.push(t.blueprint); }),
     ...HANG.map((rp, i) => nut(`hang:${i + 1}`, `Hạng cảng ${i + 1}`, (v) => { v.rp = rp; v.hangCaoNhat = i + 1; })),
-    { id: 'mon-truoc', chu: '‹ Món trước', buoc: -1, lyDo: null },
     { id: 'mon', chu: `${tenVat(ctx, mon)}: ${g.storage.items[mon] ?? 0}`, tin: true },
+    { id: 'mon-truoc', chu: '‹ Món trước', buoc: -1, lyDo: null },
     { id: 'mon-sau', chu: 'Món sau ›', buoc: 1, lyDo: null },
     nut('mon:-10', '−10', (v) => them(v, mon, -10)), nut('mon:-1', '−1', (v) => them(v, mon, -1)),
     nut('mon:1', '+1', (v) => them(v, mon, 1)), nut('mon:10', '+10', (v) => them(v, mon, 10)),

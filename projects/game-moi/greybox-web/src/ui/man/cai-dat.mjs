@@ -3,7 +3,7 @@
 import { el, thanhDay, phimDay, phim, dongChinh } from '../bo.mjs';
 import { bienCss, CO } from '../mau.mjs';
 import { nenTranh } from '../hinh-vat.mjs';
-import { CO_GIAO_DIEN, DO_SANG, MAC_DINH, datCaiDat, doSang, heSoSang, chatLuong, tuChonMuc, coGiaoDien, giuHayBam, dieuKhienCham, goiY, giamChuyenDong, giamNhapNhay, mucAm, tocDo, tiLe, TI_LE } from '../../data/cai-dat.mjs';
+import { CO_GIAO_DIEN, DO_SANG, MAC_DINH, datCaiDat, doSang, heSoSang, chatLuong, tuChonMuc, coGiaoDien, giuHayBam, dieuKhienCham, goiY, giamChuyenDong, giamNhapNhay, mucAm, tocDo, tiLe, TI_LE, bangCheat } from '../../data/cai-dat.mjs';
 import { toanManHinhBiChan, xinToanManHinh } from '../khung.mjs';
 import { phimTach, veLai, laFocus } from './chung.mjs';
 
@@ -67,6 +67,8 @@ const TRANG = [
       ta: 'Cần và nút trên màn cảm ứng. Đổi xong mở lại trang.' },
   ] },
   { ten: 'Hỗ trợ', muc: [
+    { id: 'cheat', ten: 'Bảng cheat', gia: bangCheat, md: MAC_DINH.bangCheat, ds: TAT_BAT, dat: dat('bangCheat'),
+      ta: 'Để thử game: thêm nút Cheat cạnh tạm dừng (PC: F7). Ván thật được giữ lại trước cheat đầu tiên.' },
     { id: 'goi-y', ten: 'Gợi ý cho người mới', gia: goiY, md: MAC_DINH.goiY, ds: TAT_BAT, dat: dat('goiY'),
       ta: 'Hiện một dòng chỉ cách làm khi gặp việc mới.' },
     { id: 'giam', ten: 'Giảm rung và chuyển động', gia: giamChuyenDong, md: MAC_DINH.giamChuyenDong, ds: TAT_BAT, dat: dat('giamChuyenDong'),

@@ -1,7 +1,7 @@
 // HUD, bản đồ, công cụ trên màn. Trang gọi init() sau createWorld. Test và phát lại không nạp file này.
 //   init(ctx, { document, canvas, toCanvas })   toCanvas(event) trả tọa độ màn 1920 x 1080
 // Mọi lần vẽ đi qua ctx.render.addOverlay. Phím công cụ tự nghe ở đây, không vào mô phỏng.
-import { napCaiDat, coGiaoDien, giamChuyenDong, goiY, mayManCham } from '../data/cai-dat.mjs';
+import { napCaiDat, coGiaoDien, giamChuyenDong, goiY, mayManCham, bangCheat, KHOA_THAT } from '../data/cai-dat.mjs';
 import { apCoGiaoDien } from '../ui/man/cai-dat.mjs';
 import { trongVien } from '../map/vien.mjs';
 import { SCREEN_W, SCREEN_H } from '../core/camera.mjs';
@@ -259,7 +259,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
   // Có module game (ctx.game là null hoặc dữ liệu) thì mới có màn mở đầu và màn trạm.
   const coGame = ctx.game !== undefined;
   // Cargo và lúc đi trong trạm không dừng thời gian (ux-ui.md 2.14), mọi màn khác thì dừng.
-  const capNhatDung = () => { ctx.debug.paused = trang.che || !!trang.dangMo || (trang.man !== null && !['cargo', 'tram'].includes(trang.man.loai)); };
+  const capNhatDung = () => { ctx.debug.paused = trang.che || !!trang.cheat || !!trang.dangMo || (trang.man !== null && !['cargo', 'tram'].includes(trang.man.loai)); };
   const lop = doc === globalThis.document ? lopChung(man) : null; // cùng lớp với HUD. Test dùng document giả thì không dựng
   if (lop) Object.assign(viec, { cheMo: lop.che, dai: lop.dai, quaNgay: (o) => lop.quaNgay({ ...o, tinh: giamChuyenDong(), phat: (mo) => ctx.events.emit('game:sleep', { mo }) }) });
   const lamChung = hanhDong(ctx, trang, viec);
@@ -269,14 +269,18 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
     const khoa = m?.man ? m.loai : trang.banDoMo ? 'bando' : null;
     if (khoa !== manCu) { ctx.events.emit('ui:man', { tu: manCu, den: khoa }); manCu = khoa; }
     if (!lop) return;
-    if (m?.man) lop.mo(m.loai, m.mo, (mo) => m.man.dung(mo, lamCho(m.man, lamChung)));
+    if (trang.cheat) lop.mo('cheat', trang.cheat.mo(), trang.cheat.dung);
+    else if (m?.man) lop.mo(m.loai, m.mo, (mo) => m.man.dung(mo, lamCho(m.man, lamChung)));
     else if (trang.banDoMo) lop.mo('bando', moBanDo(ctx, trang.suong?.thay), (mo) => manBanDo.dung(mo));
     else lop.dong();
   };
+  let napCheat = null; // chỉ nạp bảng cheat khi Cài đặt bật
   viec.ve = () => {
     trang.man = coGame ? moHinhTram(ctx, trang, viec) : null;
     ctx.render.tramMo = trang.man?.loai === 'tram' ? trang.man.mo : null; // dấu và tên phòng vẽ trên cảnh
     ctx.render.thoaiTen = trang.man?.loai === 'thoai' ? trang.man.mo.ten : null; // cảnh trạm nhích theo người đang nói
+    if (lop && bangCheat() && !napCheat) napCheat = import('../ui/man/cheat.mjs').then((c) => c.moCheat({ ctx, trang, viec, luu: cua.localStorage, khung: man, dung: capNhatDung,
+      duoc: () => !trang.moDau && !trang.che && !trang.dangMo && (!trang.man || ['tram', 'cargo'].includes(trang.man.loai)) })).catch((e) => console.warn(`Bảng cheat không nạp được: ${e.message}`));
     veLop();
     capNhatDung();
   };
@@ -316,6 +320,9 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
       viec.ve();
     },
     dongCargo() { trang.cargo = false; viec.ve(); },
+    // Ván thật bảng cheat đang giữ (GD-159).
+    dangGiu: () => { try { return cua.localStorage.getItem(KHOA_THAT) !== null; } catch { return false; } },
+    boGiu: () => { try { cua.localStorage.removeItem(KHOA_THAT); } catch { /* bị chặn thì cũng không có bản giữ */ } },
   });
 
   // Che màn để hỏi người thử trạm ở hướng nào (TH-LOST-1). Vòng lặp đọc ctx.debug.paused.
@@ -466,7 +473,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
 
   const CHI_DEV = /^(F[1-8]|KeyB|KeyH)$/;
   cua.addEventListener('keydown', (e) => {
-    if (e.ctrlKey || e.metaKey || e.altKey || trang.dangMo) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || trang.dangMo || trang.cheat) return;
     if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName ?? '') && e.code !== 'F8' && e.code !== 'Escape') return;
     const lop = trang.chonLop && /^(Digit|Numpad)([0234])$/.exec(e.code);
     if (lop) { const l = `L${lop[2]}`; ctx.debug.layers[l] = !ctx.debug.layers[l]; nhac(`Lớp ${l}: ${ctx.debug.layers[l] ? 'bật' : 'tắt'}`); bang.ve(); return; }

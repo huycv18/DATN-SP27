@@ -62,6 +62,7 @@ function moMoDau(ctx, ui, viec) {
     dev: laDev(),
     lyDoMoi: ctx.c1 ? null : 'Chưa đọc được bộ số chương 1',
     hoi: !!ui.hoiGhiDe,
+    giu: !!viec.dangGiu?.(), // đang giữ ván thật của bảng cheat
   };
 }
 
@@ -438,7 +439,7 @@ export function hanhDong(ctx, ui, viec) {
 
   return {
     // Màn mở đầu
-    choiMoi: () => lam(() => viec.choiMoi(), () => { ui.canhMo = true; }), // thế giới mới mở bằng cảnh tỉnh dậy
+    choiMoi: () => lam(() => { const r = viec.choiMoi(); if (r.ok) viec.boGiu?.(); return r; }, () => { ui.canhMo = true; }), // thế giới mới mở bằng cảnh tỉnh dậy
     boCanh() {
       if (!ui.canhMo) return;
       doi({ canhMo: false });

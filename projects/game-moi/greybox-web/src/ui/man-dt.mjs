@@ -193,6 +193,28 @@ export function dungKho(mo, lam = {}) {
   ], [chip(loc), dong(lam.dong)]);
 }
 
+/** Bảng cheat (GD-159): khung màn Kho, thẻ ở đáy, mọi nút cao từ 48 px. */
+export function dungCheat(mo, lam = {}) {
+  if (mo.hoi) {
+    const nutHoi = (chinh, khoa, chu, lamNut) => nutM(chinh ? 'chinh' : 'vai', khoa, chu, lamNut);
+    return goc([el('i', 'bat'), el('div', 'hoi', [el('div', 'ten', mo.hoi.ten), el('div', null, mo.hoi.heQua),
+      nutHoi(false, 'quay', 'Quay lại', lam.quay), nutHoi(true, 'dong-y', mo.hoi.dongY, lam.dongY)])]);
+  }
+  const o = mo.nut.map((n) => {
+    if (n.tin) return el('div', 'cheat-tin', n.chu);
+    const b = nutM('vai cheat', n.id, [n.chu, n.lyDo && el('small', null, n.lyDo)], () => lam.bam?.(n.id), !!n.lyDo);
+    return b;
+  });
+  const giua = el('div', 'giua cheat-luoi', o);
+  giua.dataset.cuon = `cheat:${mo.the}`;
+  const the = mo.cacThe.map((t) => ({ ten: t.ten, khoa: `the:${t.id}`, chon: mo.the === t.id, lam: () => lam.the?.(t.id) }));
+  return goc([
+    el('i', 'bat'), dau('Cheat', mo.loi), el('i', 'ngan'), giua, el('i', 'hong'),
+    el('div', 'cot', mo.giu ? [el('div', 'ten', 'Ván thật đang giữ'), nutM('vai cheat', 've', 'Về ván thật', lam.ve), nutM('vai cheat', 'giu', 'Giữ ván cheat', lam.giu)] : [el('div', null, 'Cheat đầu tiên sẽ giữ lại ván thật trước khi sửa.')]),
+    chip(the), dong(lam.dong),
+  ]);
+}
+
 export function dungShop(mo, lam = {}) {
   if (!mo.ds.length) return goc([el('i', 'bat'), dau('Shop', `${mo.tally} Tally`), el('div', 'mot-cau', 'Hôm nay không có hàng'), dong(lam.dong)]);
   const ct = mo.chiTiet;
