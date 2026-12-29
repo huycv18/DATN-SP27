@@ -324,6 +324,8 @@ Luật Giờ giao thương ở [tram-va-cang.md](tram-va-cang.md), giá và Tall
 
 #### Buổi trong ngày (HTR-02, HUD-22, GD-178, PROPOSED)
 
+**Đang đổi, chưa giao Dev:** Lead 2026-12-29 muốn mặt đồng hồ ở góc thay cho thẻ ba hình dưới đây. Hai phương án ở `ux/wireframe-png/hud-buoi/`, chờ Lead chọn rồi viết lại mục này.
+
 Đơn giản như Dave the Diver (Lead 2026-12-29): chỉ nói ngày mấy và buổi nào. Không kết quả chuyến, không biểu tượng việc làm, không dòng giải thích, ngày 1 không có gì riêng. Hình: `ux/wireframe-png/hud-buoi/`.
 
 Một thẻ: "Ngày {n}" rồi ba hình Sáng (mặt trời mọc), Chiều (mặt trời), Tối (trăng), dùng hình ở `ban-giao/art/hud-buoi.md`.
