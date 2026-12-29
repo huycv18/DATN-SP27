@@ -208,7 +208,7 @@ Luật chơi của Oxy, ngạt, Cargo và Toolbelt nằm ở [nguoi-choi.md](ngu
 
 | ID | Phần tử | Vị trí | Hiện khi | Nội dung và số | Tín hiệu không dựa vào màu |
 |---|---|---|---|---|---|
-| HUD-01 | Thanh Oxy | Trên trái | Luôn | Thanh cyan (chỉ của mình) và số Oxy hiện có trên tổng (330 bậc đầu, 450 sau một nâng cấp, REFERENCE). Không ước lượng thời gian còn hay Oxy để về (LOCKED D-EXP-05, D-EXP-49). Hao nhanh hơn thường thì có dấu "›" cạnh số mét (HUD-22) | Số, biểu tượng |
+| HUD-01 | Thanh Oxy | Trên trái | Luôn | Thanh cyan (chỉ của mình) và số Oxy hiện có trên tổng (360 bậc đầu, 480 sau một nâng cấp, từ bản 148). Không ước lượng thời gian còn hay Oxy để về (LOCKED D-EXP-05, D-EXP-49). Hao nhanh hơn thường thì có dấu "›" cạnh số mét (HUD-22) | Số, biểu tượng |
 | HUD-21 | Cảnh báo ngưỡng Oxy | Trên HUD-01 và viền màn | Khi Oxy chạm ngưỡng | 50%: tam giác, cột Oxy có sọc và một tiếng báo. 25%: chữ "Oxy thấp", bốn góc màn viền vàng đứt nét, bíp lặp mỗi 1,5 giây. 10%: chữ "Sắp hết Oxy", viền màn đỏ theo nhịp, tối đa 3 lần mỗi giây, bíp lặp mỗi 0,7 giây, tiếng thở dốc. Cảnh báo lùi lại khi Oxy hồi qua ngưỡng. Ngưỡng PROTOTYPE, âm TBD | Chữ, âm, hình viền |
 | HUD-03 | Cargo | Dưới HUD-01 | Luôn | "x / 30 kg" (40 sau nâng cấp, PROTOTYPE) kèm thanh. Đầy hiện chữ Đầy. Túi đầy không làm chậm và không tăng hao Oxy, chỉ không nhặt thêm (LOCKED D-EXP-02) | Số, chữ |
 | HUD-05 | Toolbelt | Dưới giữa | Luôn | 4 ô cố định, ô đang cầm to hơn kèm phím 1 đến 4. Ô 1 là Plasma Tether, không có số đạn. Vũ khí phụ hiện số đạn còn lại, hết đạn gạch chéo ô và chữ "Hết đạn". Không thanh nhiệt hay năng lượng | Số phím, số đạn, gạch chéo |
@@ -230,7 +230,7 @@ Luật chơi của Oxy, ngạt, Cargo và Toolbelt nằm ở [nguoi-choi.md](ngu
 1280x720, lề an toàn 64 x 36 px
 +----------------------------------------------------------------------+
 | HUD-21 Oxy thấp                                      HUD-19 [minimap] |
-| HUD-01 OXY [########......] 187/330   HUD-15 bình x2                  |
+| HUD-01 OXY [########......] 187/360   HUD-15 bình x2                  |
 | HUD-03 CARGO [######....] 18/30 kg    HUD-11 Vành đai ngoài          HUD-13 Sửa Khoang neo |
 | HUD-07 (o) An  [####.] 61                                HUD-09 +2 kg |
 |        (^) Bo  NGẠT (vòng)                                            |
@@ -387,7 +387,7 @@ Kim ngắn, không đè hình buổi. Giữa hai lần đổi buổi kim đứng
 
 Chữ nhỏ nhất 13 px ở 962x325, 20,8 px ở 1080p (sàn 20 px). Đồng hồ thuộc vùng HUD: thẻ phòng đang đứng trượt xuống dưới nó.
 
-Hao nhanh: chỉ dùng dấu "›" cạnh số mét, không chữ. Mức thường không có dấu, hao tăng rõ một dấu "›", gần mức cao nhất hai dấu "››". Đọc được không cần màu. Ngưỡng lấy từ đường cong của gd-world khi luật hao theo độ xa (GD-179 phần B) được chốt. Bản 147: hiện một dấu "›" khi đang hao nhanh theo luật đang có (đang kéo đồ, hoặc hệ số Oxy của môi trường trên 1). Hao theo độ xa và hai dấu chờ luật. Chỗ quãng cách đang ẩn (trong Cinder) thì dấu vẫn đứng ở đúng chỗ đó.
+Hao nhanh: chỉ dùng dấu "›" cạnh số mét, không chữ. Đọc được không cần màu. Từ bản 148 ngưỡng tính trên tổng hệ số hao thật (quãng cách, kéo vật, môi trường nhân với nhau, sau khi Suit bớt): từ 1,1 một dấu "›", từ 1,2 hai dấu "››" (GD-179, luật ở [nguoi-choi.md](nguoi-choi.md) 2.2 ý 2b). Chỉ tính quãng cách thì chưa có Suit là một dấu từ 240 m, hai dấu từ 400 m. Có Suit cấp 1 là một dấu từ 400 m và không bao giờ hai dấu. Kéo vật (1,25) lên hai dấu khi chưa có Suit. Dấu và luật hao lên cùng một bản. Bản 147 chỉ có một dấu, hiện khi đang kéo đồ hoặc hệ số môi trường trên 1. Chỗ quãng cách đang ẩn (trong Cinder) thì dấu vẫn đứng ở đúng chỗ đó.
 
 Cửa khí (UI-11), đầu bảng: "Chuyến sáng", "Chuyến chiều" hoặc "Chuyến đêm".
 
@@ -630,6 +630,7 @@ Bảy hoạt động mở theo tình huống và mốc, không theo ngày hay H�
 | T63 | Còn một phần tư thì về | Oxy 25%, lần nào cũng hiện | Không dựng riêng | Chỉ nhìn dòng "Oxy sắp hết. Về ngay!" | Sau 8 giây hoặc đã về | D-EXP-05, PROPOSED chờ người chơi thử |
 | T32 | Bản đồ chỉ hiện thứ đã thấy | Chuyến sau khi sửa neo | Lối tới Cinder mở | Mở World Map | Mở 1 lần | D-EXP-49 |
 | T67 | Ban ngày có hai chuyến | Ngày 2, buổi sáng, trong trạm, lần đầu có đủ hai chuyến ban ngày | Mũi tên chỉ vào đồng hồ buổi HTR-02 | Chỉ nhìn | Sau 8 giây hoặc khi rời trạm | R02-DAY, PROPOSED |
+| T68 | Càng xa trạm, Oxy hao càng nhanh | Lần đầu cách cửa khí quá 80 m, ngoài Cinder, từ bản 148 | Số mét (HUD-22) sáng viền | Chỉ nhìn | Sau 8 giây. Một lần mỗi bản lưu | nguoi-choi.md 2.2 ý 2b |
 | T13 | Tether gây sát thương và giữ con vật | Driftlife đầu tiên trong tầm, sau khi đã sửa neo | Một Driftmoth, hiền | Ngắm, giữ nút dùng | Bám trúng 1 lần | D-EXP-15, D-EXP-16 |
 | T19 | Bắt sống hơn bắn chết | Vòng bắt đầu đầy lần đầu | Cùng con hoặc con kế | Giữ tới khi đầy vòng | Bắt được 1 con, hoặc sau lần chết đầu | D-C1-14 |
 | T39 | Lệch thì còn kịp kéo lại | Lần lệch đầu tiên | Không dựng riêng | Bẻ ngắm theo con vật | Kéo lại được, hoặc thoát | D-EXP-20 |
@@ -1076,6 +1077,7 @@ Mỗi key một dòng. Giới hạn là số ký tự tối đa của chuỗi g�
 | tut.t12 | Đủ vật liệu thì xác nhận sửa | 40 | T12 |
 | tut.t32 | {map} mở bản đồ | 40 | T32 |
 | tut.t67 | Hôm nay bay được 2 chuyến trước khi tối | 40 | T67 |
+| tut.t68 | Càng xa trạm, Oxy hao càng nhanh. | 40 | T68 |
 | toast.phase.noon | Buổi chiều | 12 | HTR-02 |
 | toast.phase.eve | Buổi tối | 12 | HTR-02 |
 | lbl.gate.morning | Chuyến sáng | 16 | UI-11 |
