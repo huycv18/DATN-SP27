@@ -1,10 +1,10 @@
 STT	Item name	Type	Nguồn nhận	Nguồn tiêu	Note	Phiên bản
-1	Mảnh vỏ Cradle	Phế liệu	Mảnh vỡ trôi, Hòm kỹ thuật vỡ, Tấm vỏ lớn, Hòm kỹ thuật Seed	Ép tấm thép, Chế Bộ kích nguồn, Sửa: Khoang neo, Sửa: Xưởng, Sửa: Cảng, Chế Hàng phế liệu	Hull Shard. Thường, 0,5 kg, Vành đai ngoài, MVP	MVP
-2	Dây cáp đứt	Phế liệu	Mảnh vỡ trôi, Hòm kỹ thuật vỡ, Hòm kỹ thuật Seed	Bện dây dẫn, Phục hồi mạch, Chế Bộ kích nguồn, Sửa: Khoang neo, Sửa: Xưởng, Sửa: Khoang liên lạc, Sửa: Cảng, Chế Hàng cáp	Frayed Cable. Thường, 0,4 kg, Vành đai ngoài, MVP	MVP
-3	Quặng sắt thiên thạch	Khoáng	Mạch quặng sắt, Kho hàng Seed gia cố	Luyện thỏi sắt, Sửa: Xưởng, Sửa: Khoang liên lạc, Chế Hàng quặng, Sửa: Cảng	Meteoric Iron Ore. Thường, 1,2 kg, Vành đai ngoài, MVP	MVP
-4	Bo mạch cháy	Linh kiện	Hòm kỹ thuật vỡ, Hòm kỹ thuật Seed, Kho hàng Seed gia cố, Hòm Cradle	Phục hồi mạch, Chế Bộ kích nguồn, Sửa: Khoang neo, Sửa: Xưởng, Sửa: Khoang liên lạc, Sửa: Cảng	Scorched Circuit. Ít gặp, 0,3 kg, Vành đai ngoài, MVP	MVP
-5	Băng nước đục	Băng	Tảng băng trôi	Lọc băng, Chế Hàng băng	Murky Ice. Thường, 1 kg, Vành đai ngoài, MVP	MVP
-6	Đồ Trái Đất vụn	Phế liệu	Hòm kỹ thuật vỡ, Hòm kỹ thuật Seed, Kho hàng Seed gia cố	Chế Hàng đồ Trái Đất	Earth Trinkets. Ít gặp, 0,5 kg, Vành đai ngoài, MVP	MVP
+1	Mảnh vỏ Cradle	Phế liệu	Mảnh vỡ trôi, Hòm kỹ thuật vỡ, Tấm vỏ lớn, Hòm kỹ thuật Seed	Ép tấm thép, Chế Bộ kích nguồn, Sửa: Khoang neo, Sửa: Xưởng, Sửa: Cảng, Chế Bộ vá vỏ, Chế Bình đẩy, Chế Tấm chắn nhiệt	Hull Shard. Thường, 0,5 kg, Vành đai ngoài, MVP	MVP
+2	Dây cáp đứt	Phế liệu	Mảnh vỡ trôi, Hòm kỹ thuật vỡ, Hòm kỹ thuật Seed	Bện dây dẫn, Phục hồi mạch, Chế Bộ kích nguồn, Sửa: Khoang neo, Sửa: Xưởng, Sửa: Khoang liên lạc, Sửa: Cảng, Chế Cáp kéo tàu	Frayed Cable. Thường, 0,4 kg, Vành đai ngoài, MVP	MVP
+3	Quặng sắt thiên thạch	Khoáng	Mạch quặng sắt, Kho hàng Seed gia cố	Luyện thỏi sắt, Sửa: Xưởng, Sửa: Khoang liên lạc, Sửa: Cảng, Chế Cáp kéo tàu, Chế Lõi lọc khí	Meteoric Iron Ore. Thường, 1,2 kg, Vành đai ngoài, MVP	MVP
+4	Bo mạch cháy	Linh kiện	Hòm kỹ thuật vỡ, Hòm kỹ thuật Seed, Kho hàng Seed gia cố, Hòm Cradle	Phục hồi mạch, Chế Bộ kích nguồn, Sửa: Khoang neo, Sửa: Xưởng, Sửa: Khoang liên lạc, Sửa: Cảng, Chế Pin khởi động	Scorched Circuit. Ít gặp, 0,3 kg, Vành đai ngoài, MVP	MVP
+5	Băng nước đục	Băng	Tảng băng trôi	Lọc băng, Chế Bình đẩy, Chế Thuốc tê	Murky Ice. Thường, 1 kg, Vành đai ngoài, MVP	MVP
+6	Đồ Trái Đất vụn	Phế liệu	Hòm kỹ thuật vỡ, Hòm kỹ thuật Seed, Kho hàng Seed gia cố	Món đặt riêng cho khách VIP (chưa cấp mã)	Earth Trinkets. Ít gặp, 0,5 kg, Vành đai ngoài, MVP	MVP
 7	Hợp kim nóng chảy	Phế liệu	Hòm Cradle, Tấm hợp kim trôi	Ép tấm hợp kim chịu nhiệt	Fused Alloy. Ít gặp, kg chưa chốt, Vành đai trong, Sau MVP	Sau MVP
 8	Quặng cobalt	Khoáng	Mạch quặng cobalt	Luyện thỏi cobalt, Sửa: Khoang dẫn đường và bến Skiff, Sửa: Phòng nghiên cứu	Cobalt Ore. Ít gặp, kg chưa chốt, Vành đai trong, Sau MVP	Sau MVP
 9	Băng tinh	Băng	Tảng băng tinh	Pha dung dịch lạnh, Sửa: Phòng nghiên cứu, Sửa: Khoang sinh quyển	Clear Ice. Ít gặp, kg chưa chốt, Vành đai trong, Sau MVP	Sau MVP
@@ -15,17 +15,17 @@ STT	Item name	Type	Nguồn nhận	Nguồn tiêu	Note	Phiên bản
 14	Lõi năng lượng nguội	Linh kiện	Hòm Warden	Nạp lõi nguội, Sửa: Bến mở rộng và tiện ích cảng	Cold Core. Hiếm, kg chưa chốt, Vùng trung tâm, Sau MVP	Sau MVP
 15	Linh kiện Warden	Linh kiện	Boss chương 3 và đơn vị The Wardens	Sửa: Động cơ chính, giai đoạn 4, Sửa: Động cơ chính, giai đoạn 5, Chế Hàng linh kiện Warden	Warden Part. Hiếm, kg chưa chốt, Vùng trung tâm, Sau MVP	Sau MVP
 16	Linh kiện Cradle	Linh kiện	Boss chương 4 và Cradle Interior	Nâng Oxy cấp 4, Nâng Cargo cấp 4, Nâng Suit cấp 3, Sửa: Động cơ chính, giai đoạn 4, Sửa: Động cơ chính, giai đoạn 5, Chế Hàng linh kiện Cradle	Cradle Part. Đặc biệt, kg chưa chốt, Cradle Interior, Sau MVP	Sau MVP
-17	Mẫu chết Driftmoth	Mẫu chết	Driftmoth bị hạ	Pha thức ăn nuôi Vành đai ngoài, Chế Hàng Driftmoth	Driftmoth Carcass. Ít gặp, 1 đến 1,6 kg, Vành đai ngoài, MVP	MVP
-18	Mẫu sống Driftmoth	Mẫu sống	Bắt sống Driftmoth bằng Plasma Tether	Nuôi (chương 2), Chế Hàng Driftmoth	Driftmoth Live Specimen. Ít gặp, 1 đến 1,6 kg, Vành đai ngoài, MVP	MVP
+17	Mẫu chết Driftmoth	Mẫu chết	Driftmoth bị hạ	Pha thức ăn nuôi Vành đai ngoài, Chế Lõi lọc khí	Driftmoth Carcass. Ít gặp, 1 đến 1,6 kg, Vành đai ngoài, MVP	MVP
+18	Mẫu sống Driftmoth	Mẫu sống	Bắt sống Driftmoth bằng Plasma Tether	Nuôi (chương 2), Chế Lõi lọc khí	Driftmoth Live Specimen. Ít gặp, 1 đến 1,6 kg, Vành đai ngoài, MVP	MVP
 19	Sản phẩm nuôi Driftmoth	Sản phẩm nuôi	Khoang sinh quyển nuôi Mẫu sống Driftmoth	Sản phẩm của loài (cấp mã khi làm chương)	Driftmoth Farm Yield. Thường, kg chưa chốt, Vành đai ngoài, Sau MVP	Sau MVP
-20	Mẫu chết Skitter Ray	Mẫu chết	Skitter Ray bị hạ	Pha thức ăn nuôi Vành đai ngoài, Chế Hàng Skitter Ray	Skitter Ray Carcass. Ít gặp, 1,4 đến 2,2 kg, Vành đai ngoài, MVP	MVP
-21	Mẫu sống Skitter Ray	Mẫu sống	Bắt sống Skitter Ray bằng Plasma Tether	Nuôi (chương 2), Chế Hàng Skitter Ray	Skitter Ray Live Specimen. Ít gặp, 1,4 đến 2,2 kg, Vành đai ngoài, MVP	MVP
+20	Mẫu chết Skitter Ray	Mẫu chết	Skitter Ray bị hạ	Pha thức ăn nuôi Vành đai ngoài, Chế Tấm chắn nhiệt	Skitter Ray Carcass. Ít gặp, 1,4 đến 2,2 kg, Vành đai ngoài, MVP	MVP
+21	Mẫu sống Skitter Ray	Mẫu sống	Bắt sống Skitter Ray bằng Plasma Tether	Nuôi (chương 2), Chế Tấm chắn nhiệt	Skitter Ray Live Specimen. Ít gặp, 1,4 đến 2,2 kg, Vành đai ngoài, MVP	MVP
 22	Sản phẩm nuôi Skitter Ray	Sản phẩm nuôi	Khoang sinh quyển nuôi Mẫu sống Skitter Ray	Sản phẩm của loài (cấp mã khi làm chương)	Skitter Ray Farm Yield. Thường, kg chưa chốt, Vành đai ngoài, Sau MVP	Sau MVP
-23	Mẫu chết Sting Krill	Mẫu chết	Sting Krill bị hạ	Trộn Keo vá, Pha thức ăn nuôi Vành đai ngoài, Chế Hàng Sting Krill	Sting Krill Carcass. Ít gặp, 0,8 đến 1,2 kg, Vành đai ngoài, MVP	MVP
-24	Mẫu sống Sting Krill	Mẫu sống	Bắt sống Sting Krill bằng Plasma Tether	Nuôi (chương 2), Chế Hàng Sting Krill	Sting Krill Live Specimen. Ít gặp, 0,8 đến 1,2 kg, Vành đai ngoài, MVP	MVP
+23	Mẫu chết Sting Krill	Mẫu chết	Sting Krill bị hạ	Trộn Keo vá, Pha thức ăn nuôi Vành đai ngoài, Chế Thuốc tê	Sting Krill Carcass. Ít gặp, 0,8 đến 1,2 kg, Vành đai ngoài, MVP	MVP
+24	Mẫu sống Sting Krill	Mẫu sống	Bắt sống Sting Krill bằng Plasma Tether	Nuôi (chương 2), Chế Thuốc tê	Sting Krill Live Specimen. Ít gặp, 0,8 đến 1,2 kg, Vành đai ngoài, MVP	MVP
 25	Sản phẩm nuôi Sting Krill	Sản phẩm nuôi	Khoang sinh quyển nuôi Mẫu sống Sting Krill	Sản phẩm của loài (cấp mã khi làm chương)	Sting Krill Farm Yield. Thường, kg chưa chốt, Vành đai ngoài, Sau MVP	Sau MVP
-26	Mẫu chết Arc Eel	Mẫu chết	Arc Eel bị hạ	Lắp Cầu chì dự phòng, Pha thức ăn nuôi Vành đai ngoài, Chế Hàng Arc Eel	Arc Eel Carcass. Ít gặp, 6 đến 9 kg, Vành đai ngoài, MVP	MVP
-27	Mẫu sống Arc Eel	Mẫu sống	Bắt sống Arc Eel bằng Plasma Tether cấp 2	Nuôi (chương 2), Chế Hàng Arc Eel	Arc Eel Live Specimen. Ít gặp, 6 đến 9 kg, Vành đai ngoài, MVP	MVP
+26	Mẫu chết Arc Eel	Mẫu chết	Arc Eel bị hạ	Lắp Cầu chì dự phòng, Pha thức ăn nuôi Vành đai ngoài, Chế Pin khởi động	Arc Eel Carcass. Ít gặp, 6 đến 9 kg, Vành đai ngoài, MVP	MVP
+27	Mẫu sống Arc Eel	Mẫu sống	Bắt sống Arc Eel bằng Plasma Tether cấp 2	Nuôi (chương 2), Chế Pin khởi động	Arc Eel Live Specimen. Ít gặp, 6 đến 9 kg, Vành đai ngoài, MVP	MVP
 28	Sản phẩm nuôi Arc Eel	Sản phẩm nuôi	Khoang sinh quyển nuôi Mẫu sống Arc Eel	Sản phẩm của loài (cấp mã khi làm chương)	Arc Eel Farm Yield. Thường, kg chưa chốt, Vành đai ngoài, Sau MVP	Sau MVP
 29	Mẫu chết Latchjaw	Mẫu chết	Latchjaw bị hạ	Sản phẩm của loài (cấp mã khi làm chương), Pha thức ăn nuôi Vành đai ngoài	Latchjaw Carcass. Ít gặp, kg chưa chốt, Vành đai ngoài, Sau MVP	Sau MVP
 30	Mẫu sống Latchjaw	Mẫu sống	Bắt sống Latchjaw bằng Plasma Tether	Sản phẩm của loài (cấp mã khi làm chương), Phòng nghiên cứu (chương 2)	Latchjaw Live Specimen. Ít gặp, kg chưa chốt, Vành đai ngoài, Sau MVP	Sau MVP
@@ -59,7 +59,7 @@ STT	Item name	Type	Nguồn nhận	Nguồn tiêu	Note	Phiên bản
 58	Dây dẫn bện	Vật liệu tinh chế	Bện dây dẫn	Nâng Cargo cấp 1, Nâng Plasma Tether cấp 2, Nâng Mining Drill cấp 2, Nâng Cargo cấp 2, Chế Hàng điện tử, Mua Thermal Cutter, Mua Salvage Cutter, Nâng Thermal Cutter cấp 2, Nâng Stasis Gun cấp 2	Braided Conductor. Thường, 1,2 kg, Vành đai ngoài, MVP	MVP
 59	Thỏi sắt	Vật liệu tinh chế	Luyện thỏi sắt	Mua Stasis Gun, Nâng Thruster cấp 1, Nâng Plasma Tether cấp 2, Nâng Mining Drill cấp 2, Nâng Mining Drill cấp 3, Sửa: Động cơ chính, giai đoạn 1, Mua Plasma Rifle, Nâng Salvage Cutter cấp 2, Nâng Plasma Rifle cấp 2	Iron Ingot. Thường, 2,4 kg, Vành đai ngoài, MVP	MVP
 60	Mạch phục hồi	Vật liệu tinh chế	Phục hồi mạch	Mua Stasis Gun, Chế mạch cảm biến, Lắp Cầu chì dự phòng, Chế Kim sinh thiết, Sao bản dữ liệu, Chế Máy cắt thân tàu, Nâng Thruster cấp 1, Nâng Plasma Tether cấp 2, Nâng Cargo cấp 3, Mua Plasma Rifle, Nâng Stasis Gun cấp 2, Nâng Plasma Rifle cấp 2	Restored Circuit. Thường, 1 kg, Vành đai ngoài, MVP	MVP
-61	Nước tinh khiết	Vật liệu tinh chế	Lọc băng	Nạp Bình Oxy nhỏ, Chế Kim sinh thiết, Nâng Oxy cấp 1, Chế Hàng nước tinh khiết, Nâng Suit cấp 1	Purified Water. Thường, 2 kg, Vành đai ngoài, MVP	MVP
+61	Nước tinh khiết	Vật liệu tinh chế	Lọc băng	Nạp Bình Oxy nhỏ, Chế Kim sinh thiết, Nâng Oxy cấp 1, Nâng Suit cấp 1	Purified Water. Thường, 2 kg, Vành đai ngoài, MVP	MVP
 62	Tấm hợp kim chịu nhiệt	Vật liệu tinh chế	Ép tấm hợp kim chịu nhiệt	Nâng Oxy cấp 2, Nâng Cargo cấp 2, Sửa: Động cơ chính, giai đoạn 2, Chế Hàng hợp kim	Heat Alloy Plate. Hiếm, kg chưa chốt, Vành đai trong, Sau MVP	Sau MVP
 63	Thỏi cobalt	Vật liệu tinh chế	Luyện thỏi cobalt	Nâng Thruster cấp 2, Nâng Mining Drill cấp 3, Nâng Plasma Tether cấp 3, Sửa: Động cơ chính, giai đoạn 2	Cobalt Ingot. Hiếm, kg chưa chốt, Vành đai trong, Sau MVP	Sau MVP
 64	Mạch cảm biến	Vật liệu tinh chế	Chế mạch cảm biến	Ghép Lõi dẫn hướng rời bãi vỡ, Nâng Thruster cấp 2, Nâng Plasma Tether cấp 3, Nâng Suit cấp 2, Chế Hàng cảm biến	Sensor Circuit. Hiếm, kg chưa chốt, Vành đai trong, Sau MVP	Sau MVP
@@ -75,66 +75,63 @@ STT	Item name	Type	Nguồn nhận	Nguồn tiêu	Note	Phiên bản
 74	Thức ăn nuôi Vành đai ngoài	Thức ăn nuôi	Pha thức ăn nuôi Vành đai ngoài	Nuôi Driftlife	Near Feed. Thường, kg chưa chốt, Vành đai ngoài, Sau MVP	Sau MVP
 75	Thức ăn nuôi Vành đai trong	Thức ăn nuôi	Pha thức ăn nuôi Vành đai trong	Nuôi Driftlife	Mid Feed. Thường, kg chưa chốt, Vành đai trong, Sau MVP	Sau MVP
 76	Thức ăn nuôi Vùng trung tâm	Thức ăn nuôi	Pha thức ăn nuôi Vùng trung tâm	Nuôi Driftlife	Far Feed. Thường, kg chưa chốt, Vùng trung tâm, Sau MVP	Sau MVP
-77	Hàng phế liệu	Sản phẩm bán	Fabricator (Chế Hàng phế liệu)	Bán ở Giờ giao thương	Scrap Goods. Thường, Vành đai ngoài, MVP	MVP
-78	Hàng cáp	Sản phẩm bán	Fabricator (Chế Hàng cáp)	Bán ở Giờ giao thương	Cable Goods. Thường, Vành đai ngoài, MVP	MVP
-79	Hàng quặng	Sản phẩm bán	Fabricator (Chế Hàng quặng)	Bán ở Giờ giao thương	Ore Goods. Thường, Vành đai ngoài, MVP	MVP
-80	Hàng băng	Sản phẩm bán	Fabricator (Chế Hàng băng)	Bán ở Giờ giao thương	Ice Goods. Thường, Vành đai ngoài, MVP	MVP
-81	Hàng đồ Trái Đất	Sản phẩm bán	Fabricator (Chế Hàng đồ Trái Đất)	Bán ở Giờ giao thương	Earth Trinket Goods. Thường, Vành đai ngoài, MVP	MVP
-82	Hàng nước tinh khiết	Sản phẩm bán	Fabricator (Chế Hàng nước tinh khiết)	Bán ở Giờ giao thương	Purified Water Goods. Thường, Vành đai ngoài, MVP	MVP
-83	Hàng Driftmoth	Sản phẩm bán	Fabricator (Chế Hàng Driftmoth)	Bán ở Giờ giao thương	Driftmoth Goods. Thường, Vành đai ngoài, MVP	MVP
-84	Hàng Skitter Ray	Sản phẩm bán	Fabricator (Chế Hàng Skitter Ray)	Bán ở Giờ giao thương	Skitter Ray Goods. Thường, Vành đai ngoài, MVP	MVP
-85	Hàng Sting Krill	Sản phẩm bán	Fabricator (Chế Hàng Sting Krill)	Bán ở Giờ giao thương	Sting Krill Goods. Thường, Vành đai ngoài, MVP	MVP
-86	Hàng Arc Eel	Sản phẩm bán	Fabricator (Chế Hàng Arc Eel)	Bán ở Giờ giao thương	Arc Eel Goods. Thường, Vành đai ngoài, MVP	MVP
-87	Hàng cơ khí	Sản phẩm bán	Fabricator (Chế Hàng cơ khí)	Bán ở Giờ giao thương	Mechanical Goods. Hiếm, Vành đai ngoài, Sau MVP	Sau MVP
-88	Hàng điện tử	Sản phẩm bán	Fabricator (Chế Hàng điện tử)	Bán ở Giờ giao thương	Electronics Goods. Hiếm, Vành đai ngoài, Sau MVP	Sau MVP
-89	Hàng hợp kim	Sản phẩm bán	Fabricator (Chế Hàng hợp kim)	Bán ở Giờ giao thương	Alloy Goods. Hiếm, Vành đai trong, Sau MVP	Sau MVP
-90	Hàng cảm biến	Sản phẩm bán	Fabricator (Chế Hàng cảm biến)	Bán ở Giờ giao thương	Sensor Goods. Hiếm, Vành đai trong, Sau MVP	Sau MVP
-91	Hàng dung dịch lạnh	Sản phẩm bán	Fabricator (Chế Hàng dung dịch lạnh)	Bán ở Giờ giao thương	Coolant Goods. Hiếm, Vành đai trong, Sau MVP	Sau MVP
-92	Hàng giáp	Sản phẩm bán	Fabricator (Chế Hàng giáp)	Bán ở Giờ giao thương	Armor Goods. Hiếm, Vùng trung tâm, Sau MVP	Sau MVP
-93	Hàng plasma	Sản phẩm bán	Fabricator (Chế Hàng plasma)	Bán ở Giờ giao thương	Plasma Goods. Hiếm, Vùng trung tâm, Sau MVP	Sau MVP
-94	Hàng lõi nguội	Sản phẩm bán	Fabricator (Chế Hàng lõi nguội)	Bán ở Giờ giao thương	Cold Core Goods. Hiếm, Vùng trung tâm, Sau MVP	Sau MVP
-95	Hàng linh kiện Cradle	Sản phẩm bán	Fabricator (Chế Hàng linh kiện Cradle)	Bán ở Giờ giao thương	Cradle Parts Goods. Hiếm, Vùng trung tâm, Sau MVP	Sau MVP
-96	Hàng linh kiện Warden	Sản phẩm bán	Fabricator (Chế Hàng linh kiện Warden)	Bán ở Giờ giao thương	Warden Parts Goods. Hiếm, Vùng trung tâm, Sau MVP	Sau MVP
-97	Bản sao dữ liệu	Sản phẩm bán	Khoang liên lạc (Sao bản dữ liệu), Sao bản dữ liệu	Bán ở Giờ giao thương	Data Copy. Hiếm, Vành đai ngoài, Sau MVP	Sau MVP
-98	Hàng tin mật	Sản phẩm bán	Fabricator (Chế Hàng tin mật)	Giao mạng lưới ở Giờ giao thương	Dispatch Goods. Hiếm, Vùng trung tâm, Sau MVP	Sau MVP
-99	Van tiết lưu	Linh kiện động cơ	Shop	Sửa: Động cơ chính, giai đoạn 1	Throttle Valve. Đặc biệt, 5 kg, MVP	MVP
-100	Buồng đốt tái chế	Linh kiện động cơ	Shop	Sửa: Động cơ chính, giai đoạn 2	Recycled Combustor. Đặc biệt, kg chưa chốt, Sau MVP	Sau MVP
-101	Cuộn ổn định từ	Linh kiện động cơ	Shop	Sửa: Động cơ chính, giai đoạn 3	Magnetic Stabilizer. Đặc biệt, kg chưa chốt, Sau MVP	Sau MVP
-102	Bơm nhiên liệu Veyl	Linh kiện động cơ	Shop	Sửa: Động cơ chính, giai đoạn 4	Veyl Fuel Pump. Đặc biệt, kg chưa chốt, Sau MVP	Sau MVP
-103	Lõi dẫn hướng rời bãi vỡ	Linh kiện động cơ	Ghép Lõi dẫn hướng rời bãi vỡ	Sửa: Động cơ chính, giai đoạn 5	Exit Guide Core. Đặc biệt, kg chưa chốt, Sau MVP	Sau MVP
-104	Blueprint Máy cắt thân tàu	Blueprint	Hòm ở Station Flint	Mở Chế Máy cắt thân tàu	Hull Cutter Blueprint. Hiếm, Sau MVP	Sau MVP
-105	Blueprint tiện ích cảng	Blueprint	Nhiệm vụ của Trưởng cảng	Sửa: Bến mở rộng và tiện ích cảng	Port Utility Blueprint. Hiếm, Sau MVP	Sau MVP
-106	Blueprint Stasis Gun	Blueprint	Station Cinder	Mở Mua Stasis Gun	Stasis Gun Blueprint. Ít gặp, Vành đai ngoài, MVP	MVP
-107	Blueprint Plasma Rifle	Blueprint	Station Cinder	Mở Mua Plasma Rifle	Plasma Rifle Blueprint. Ít gặp, Vành đai ngoài, MVP	MVP
-108	Nhật ký trạm	Vật manh mối	Station Cinder	Sổ tay	Station Log. Đặc biệt, MVP	MVP
-109	Mảnh lõi dẫn đường Cinder	Vật nhiệm vụ	Station Cinder	Nộp về trạm, Sửa: Khoang dẫn đường và bến Skiff	Cinder Nav Core Fragment. Đặc biệt, kg chưa chốt, MVP	MVP
-110	Mảnh lõi dẫn đường Wick	Vật nhiệm vụ	Station Wick	Nộp về trạm	Wick Nav Core Fragment. Đặc biệt, kg chưa chốt, Sau MVP	Sau MVP
-111	Manh mối lõi dẫn đường Flint	Vật manh mối	Station Flint	Sổ tay	Flint Nav Core Clue. Đặc biệt, Sau MVP	Sau MVP
-112	Manh mối lõi dẫn đường Cradle	Vật manh mối	Cradle Interior	Sổ tay	Cradle Nav Core Clue. Đặc biệt, Sau MVP	Sau MVP
-113	Bản tin trong máy liên lạc Cinder	Vật manh mối	Station Cinder	Sổ tay	Cinder Comm Message. Đặc biệt, MVP	MVP
-114	Mảng vỏ thân Wick	Vật manh mối	Station Wick	Sổ tay	Wick Hull Panel. Đặc biệt, Sau MVP	Sau MVP
-115	Sổ trực Lantern	Vật manh mối	Station Lantern	Sổ tay	Lantern Watch Log. Đặc biệt, Sau MVP	Sau MVP
-116	Bản Lodestar Survey treo tường ở Lantern	Vật manh mối	Station Lantern	Sổ tay	Lantern Lodestar Survey Copy. Đặc biệt, Sau MVP	Sau MVP
-117	Mẫu mang dấu săn bắt Wardens	Vật nhiệm vụ	Station Flint	Nộp về trạm	Hunt-marked Sample. Đặc biệt, kg chưa chốt, Sau MVP	Sau MVP
-118	Bản ghi chuyển tin The Lattice và sổ hải trình	Vật manh mối	Cốt truyện	Sổ tay	Lattice Relay Record. Đặc biệt, Sau MVP	Sau MVP
-119	Lời tuyên bố khu bảo hộ	Vật manh mối	Cốt truyện	Sổ tay	Protected Zone Declaration. Đặc biệt, Sau MVP	Sau MVP
-120	Xác máy thu hoạch	Vật manh mối	Cốt truyện	Sổ tay	Harvester Wreck. Đặc biệt, Sau MVP	Sau MVP
-121	Hộp ghi hành trình Cradle	Vật nhiệm vụ	Cradle Interior	Nộp về trạm, Ghép Lõi dẫn hướng rời bãi vỡ	Cradle Flight Recorder. Đặc biệt, kg chưa chốt, Sau MVP	Sau MVP
-122	Vết vũ khí trên vỏ Cradle	Vật manh mối	Cradle Interior	Sổ tay	Weapon Scars on Cradle Hull. Đặc biệt, Sau MVP	Sau MVP
-123	Hiến chương định cư United Accord	Vật manh mối	Cradle Interior	Sổ tay	United Accord Settlement Charter. Đặc biệt, Sau MVP	Sau MVP
-124	Bản gốc Lodestar Survey	Vật manh mối	Cradle Interior	Sổ tay	Original Lodestar Survey. Đặc biệt, Sau MVP	Sau MVP
-125	Bản đồ sao thật	Vật nhiệm vụ	Warden Rig	Nộp về trạm, Ghép Lõi dẫn hướng rời bãi vỡ	True Star Chart. Đặc biệt, kg chưa chốt, Sau MVP	Sau MVP
-126	Lệnh phục kích Cradle mang dấu Daskel	Vật manh mối	Warden Rig	Sổ tay	Daskel-Marked Ambush Order. Đặc biệt, Sau MVP	Sau MVP
-127	Thẻ tên buồng ngủ đông	Vật manh mối	Station Cinder	Treo ở khoang ngủ đông	Cryo Pod Nameplate. Đặc biệt, MVP	MVP
-128	Gói tin mật	Vật nhiệm vụ	Khoang liên lạc	Fabricator (Chế Hàng tin mật), Chế Hàng tin mật	Sealed Dispatch. Đặc biệt, kg chưa chốt, Sau MVP	Sau MVP
-129	Buồng ngủ đông (có người)	Vật kéo	Station Cinder	Đưa về trạm để cứu người	Cryo Pod. Đặc biệt, Vành đai ngoài, MVP	MVP
-130	Kén thoát hiểm của Ilsume	Vật kéo	Cốt truyện chương 3	Đưa về trạm để cứu Sevra	Ilsume Escape Pod. Đặc biệt, Vùng trung tâm, Sau MVP	Sau MVP
-131	Plasma Tether	Trang bị	Có từ đầu	Vũ khí mặc định: gây damage và bắt	Plasma Tether. Mỗi người, ô 1 bắt buộc, MVP	MVP
-132	Stasis Gun	Trang bị	Blueprint Stasis Gun rồi Mua Stasis Gun, hoặc tìm thấy	Làm tê liệt, không sát thương	Stasis Gun. Cá nhân, MVP	MVP
-133	Plasma Rifle	Trang bị	Blueprint Plasma Rifle rồi Mua Plasma Rifle, hoặc tìm thấy	Vũ khí combat	Plasma Rifle. Cá nhân, MVP	MVP
-134	Mining Drill	Trang bị	Có từ đầu	Khai thác khoáng	Mining Drill. Cá nhân, MVP	MVP
-135	Thermal Cutter	Trang bị	Mua Thermal Cutter sau phiên bán đầu	Khai thác băng	Thermal Cutter. Cá nhân, MVP	MVP
-136	Salvage Cutter	Trang bị	Mua Salvage Cutter sau phiên bán đầu	Cắt xác gắn cứng, mở hòm gia cố	Salvage Cutter. Cá nhân, MVP	MVP
-137	Containment Gun	Trang bị	chưa chốt	Bắt loài chuyên dụng	Containment Gun. Cá nhân, Sau MVP	Sau MVP
-138	Bộ kích nguồn	Trang bị	Chế Bộ kích nguồn	Chìa mở cửa khóa nguồn ở Cinder	Bộ kích nguồn. Chung cả nhóm, MVP	MVP
-139	Máy cắt thân tàu	Trang bị	Blueprint Máy cắt thân tàu, Chế Máy cắt thân tàu	Chìa vào Cradle Interior	Máy cắt thân tàu. Chung cả nhóm, Sau MVP	Sau MVP
+77	Bộ vá vỏ	Sản phẩm bán	Fabricator (Chế Bộ vá vỏ)	Bán ở Giờ giao thương	Hull Patch Kit. Thường, Vành đai ngoài, MVP	MVP
+78	Cáp kéo tàu	Sản phẩm bán	Fabricator (Chế Cáp kéo tàu)	Bán ở Giờ giao thương	Tow Cable. Thường, Vành đai ngoài, MVP	MVP
+79	Bình đẩy	Sản phẩm bán	Fabricator (Chế Bình đẩy)	Bán ở Giờ giao thương	Thrust Tank. Thường, Vành đai ngoài, MVP	MVP
+80	Lõi lọc khí	Sản phẩm bán	Fabricator (Chế Lõi lọc khí)	Bán ở Giờ giao thương	Air Filter Core. Thường, Vành đai ngoài, MVP	MVP
+81	Tấm chắn nhiệt	Sản phẩm bán	Fabricator (Chế Tấm chắn nhiệt)	Bán ở Giờ giao thương	Heat Shield Plate. Thường, Vành đai ngoài, MVP	MVP
+82	Thuốc tê	Sản phẩm bán	Fabricator (Chế Thuốc tê)	Bán ở Giờ giao thương	Numbing Serum. Thường, Vành đai ngoài, MVP	MVP
+83	Pin khởi động	Sản phẩm bán	Fabricator (Chế Pin khởi động)	Bán ở Giờ giao thương	Starter Battery. Thường, Vành đai ngoài, MVP	MVP
+84	Hàng cơ khí	Sản phẩm bán	Fabricator (Chế Hàng cơ khí)	Bán ở Giờ giao thương	Mechanical Goods. Hiếm, Vành đai ngoài, Sau MVP	Sau MVP
+85	Hàng điện tử	Sản phẩm bán	Fabricator (Chế Hàng điện tử)	Bán ở Giờ giao thương	Electronics Goods. Hiếm, Vành đai ngoài, Sau MVP	Sau MVP
+86	Hàng hợp kim	Sản phẩm bán	Fabricator (Chế Hàng hợp kim)	Bán ở Giờ giao thương	Alloy Goods. Hiếm, Vành đai trong, Sau MVP	Sau MVP
+87	Hàng cảm biến	Sản phẩm bán	Fabricator (Chế Hàng cảm biến)	Bán ở Giờ giao thương	Sensor Goods. Hiếm, Vành đai trong, Sau MVP	Sau MVP
+88	Hàng dung dịch lạnh	Sản phẩm bán	Fabricator (Chế Hàng dung dịch lạnh)	Bán ở Giờ giao thương	Coolant Goods. Hiếm, Vành đai trong, Sau MVP	Sau MVP
+89	Hàng giáp	Sản phẩm bán	Fabricator (Chế Hàng giáp)	Bán ở Giờ giao thương	Armor Goods. Hiếm, Vùng trung tâm, Sau MVP	Sau MVP
+90	Hàng plasma	Sản phẩm bán	Fabricator (Chế Hàng plasma)	Bán ở Giờ giao thương	Plasma Goods. Hiếm, Vùng trung tâm, Sau MVP	Sau MVP
+91	Hàng lõi nguội	Sản phẩm bán	Fabricator (Chế Hàng lõi nguội)	Bán ở Giờ giao thương	Cold Core Goods. Hiếm, Vùng trung tâm, Sau MVP	Sau MVP
+92	Hàng linh kiện Cradle	Sản phẩm bán	Fabricator (Chế Hàng linh kiện Cradle)	Bán ở Giờ giao thương	Cradle Parts Goods. Hiếm, Vùng trung tâm, Sau MVP	Sau MVP
+93	Hàng linh kiện Warden	Sản phẩm bán	Fabricator (Chế Hàng linh kiện Warden)	Bán ở Giờ giao thương	Warden Parts Goods. Hiếm, Vùng trung tâm, Sau MVP	Sau MVP
+94	Bản sao dữ liệu	Sản phẩm bán	Khoang liên lạc (Sao bản dữ liệu), Sao bản dữ liệu	Bán ở Giờ giao thương	Data Copy. Hiếm, Vành đai ngoài, Sau MVP	Sau MVP
+95	Hàng tin mật	Sản phẩm bán	Fabricator (Chế Hàng tin mật)	Giao mạng lưới ở Giờ giao thương	Dispatch Goods. Hiếm, Vùng trung tâm, Sau MVP	Sau MVP
+96	Van tiết lưu	Linh kiện động cơ	Shop	Sửa: Động cơ chính, giai đoạn 1	Throttle Valve. Đặc biệt, 5 kg, MVP	MVP
+97	Buồng đốt tái chế	Linh kiện động cơ	Shop	Sửa: Động cơ chính, giai đoạn 2	Recycled Combustor. Đặc biệt, kg chưa chốt, Sau MVP	Sau MVP
+98	Cuộn ổn định từ	Linh kiện động cơ	Shop	Sửa: Động cơ chính, giai đoạn 3	Magnetic Stabilizer. Đặc biệt, kg chưa chốt, Sau MVP	Sau MVP
+99	Bơm nhiên liệu Veyl	Linh kiện động cơ	Shop	Sửa: Động cơ chính, giai đoạn 4	Veyl Fuel Pump. Đặc biệt, kg chưa chốt, Sau MVP	Sau MVP
+100	Lõi dẫn hướng rời bãi vỡ	Linh kiện động cơ	Ghép Lõi dẫn hướng rời bãi vỡ	Sửa: Động cơ chính, giai đoạn 5	Exit Guide Core. Đặc biệt, kg chưa chốt, Sau MVP	Sau MVP
+101	Blueprint Máy cắt thân tàu	Blueprint	Hòm ở Station Flint	Mở Chế Máy cắt thân tàu	Hull Cutter Blueprint. Hiếm, Sau MVP	Sau MVP
+102	Blueprint tiện ích cảng	Blueprint	Nhiệm vụ của Trưởng cảng	Sửa: Bến mở rộng và tiện ích cảng	Port Utility Blueprint. Hiếm, Sau MVP	Sau MVP
+103	Blueprint Stasis Gun	Blueprint	Station Cinder	Mở Mua Stasis Gun	Stasis Gun Blueprint. Ít gặp, Vành đai ngoài, MVP	MVP
+104	Blueprint Plasma Rifle	Blueprint	Station Cinder	Mở Mua Plasma Rifle	Plasma Rifle Blueprint. Ít gặp, Vành đai ngoài, MVP	MVP
+105	Nhật ký trạm	Vật manh mối	Station Cinder	Sổ tay	Station Log. Đặc biệt, MVP	MVP
+106	Mảnh lõi dẫn đường Cinder	Vật nhiệm vụ	Station Cinder	Nộp về trạm, Sửa: Khoang dẫn đường và bến Skiff	Cinder Nav Core Fragment. Đặc biệt, kg chưa chốt, MVP	MVP
+107	Mảnh lõi dẫn đường Wick	Vật nhiệm vụ	Station Wick	Nộp về trạm	Wick Nav Core Fragment. Đặc biệt, kg chưa chốt, Sau MVP	Sau MVP
+108	Manh mối lõi dẫn đường Flint	Vật manh mối	Station Flint	Sổ tay	Flint Nav Core Clue. Đặc biệt, Sau MVP	Sau MVP
+109	Manh mối lõi dẫn đường Cradle	Vật manh mối	Cradle Interior	Sổ tay	Cradle Nav Core Clue. Đặc biệt, Sau MVP	Sau MVP
+110	Bản tin trong máy liên lạc Cinder	Vật manh mối	Station Cinder	Sổ tay	Cinder Comm Message. Đặc biệt, MVP	MVP
+111	Mảng vỏ thân Wick	Vật manh mối	Station Wick	Sổ tay	Wick Hull Panel. Đặc biệt, Sau MVP	Sau MVP
+112	Sổ trực Lantern	Vật manh mối	Station Lantern	Sổ tay	Lantern Watch Log. Đặc biệt, Sau MVP	Sau MVP
+113	Bản Lodestar Survey treo tường ở Lantern	Vật manh mối	Station Lantern	Sổ tay	Lantern Lodestar Survey Copy. Đặc biệt, Sau MVP	Sau MVP
+114	Mẫu mang dấu săn bắt Wardens	Vật nhiệm vụ	Station Flint	Nộp về trạm	Hunt-marked Sample. Đặc biệt, kg chưa chốt, Sau MVP	Sau MVP
+115	Bản ghi chuyển tin The Lattice và sổ hải trình	Vật manh mối	Cốt truyện	Sổ tay	Lattice Relay Record. Đặc biệt, Sau MVP	Sau MVP
+116	Lời tuyên bố khu bảo hộ	Vật manh mối	Cốt truyện	Sổ tay	Protected Zone Declaration. Đặc biệt, Sau MVP	Sau MVP
+117	Xác máy thu hoạch	Vật manh mối	Cốt truyện	Sổ tay	Harvester Wreck. Đặc biệt, Sau MVP	Sau MVP
+118	Hộp ghi hành trình Cradle	Vật nhiệm vụ	Cradle Interior	Nộp về trạm, Ghép Lõi dẫn hướng rời bãi vỡ	Cradle Flight Recorder. Đặc biệt, kg chưa chốt, Sau MVP	Sau MVP
+119	Vết vũ khí trên vỏ Cradle	Vật manh mối	Cradle Interior	Sổ tay	Weapon Scars on Cradle Hull. Đặc biệt, Sau MVP	Sau MVP
+120	Hiến chương định cư United Accord	Vật manh mối	Cradle Interior	Sổ tay	United Accord Settlement Charter. Đặc biệt, Sau MVP	Sau MVP
+121	Bản gốc Lodestar Survey	Vật manh mối	Cradle Interior	Sổ tay	Original Lodestar Survey. Đặc biệt, Sau MVP	Sau MVP
+122	Bản đồ sao thật	Vật nhiệm vụ	Warden Rig	Nộp về trạm, Ghép Lõi dẫn hướng rời bãi vỡ	True Star Chart. Đặc biệt, kg chưa chốt, Sau MVP	Sau MVP
+123	Lệnh phục kích Cradle mang dấu Daskel	Vật manh mối	Warden Rig	Sổ tay	Daskel-Marked Ambush Order. Đặc biệt, Sau MVP	Sau MVP
+124	Thẻ tên buồng ngủ đông	Vật manh mối	Station Cinder	Treo ở khoang ngủ đông	Cryo Pod Nameplate. Đặc biệt, MVP	MVP
+125	Gói tin mật	Vật nhiệm vụ	Khoang liên lạc	Fabricator (Chế Hàng tin mật), Chế Hàng tin mật	Sealed Dispatch. Đặc biệt, kg chưa chốt, Sau MVP	Sau MVP
+126	Buồng ngủ đông (có người)	Vật kéo	Station Cinder	Đưa về trạm để cứu người	Cryo Pod. Đặc biệt, Vành đai ngoài, MVP	MVP
+127	Kén thoát hiểm của Ilsume	Vật kéo	Cốt truyện chương 3	Đưa về trạm để cứu Sevra	Ilsume Escape Pod. Đặc biệt, Vùng trung tâm, Sau MVP	Sau MVP
+128	Plasma Tether	Trang bị	Có từ đầu	Vũ khí mặc định: gây damage và bắt	Plasma Tether. Mỗi người, ô 1 bắt buộc, MVP	MVP
+129	Stasis Gun	Trang bị	Blueprint Stasis Gun rồi Mua Stasis Gun, hoặc tìm thấy	Làm tê liệt, không sát thương	Stasis Gun. Cá nhân, MVP	MVP
+130	Plasma Rifle	Trang bị	Blueprint Plasma Rifle rồi Mua Plasma Rifle, hoặc tìm thấy	Vũ khí combat	Plasma Rifle. Cá nhân, MVP	MVP
+131	Mining Drill	Trang bị	Có từ đầu	Khai thác khoáng	Mining Drill. Cá nhân, MVP	MVP
+132	Thermal Cutter	Trang bị	Mua Thermal Cutter sau phiên bán đầu	Khai thác băng	Thermal Cutter. Cá nhân, MVP	MVP
+133	Salvage Cutter	Trang bị	Mua Salvage Cutter sau phiên bán đầu	Cắt xác gắn cứng, mở hòm gia cố	Salvage Cutter. Cá nhân, MVP	MVP
+134	Containment Gun	Trang bị	chưa chốt	Bắt loài chuyên dụng	Containment Gun. Cá nhân, Sau MVP	Sau MVP
+135	Bộ kích nguồn	Trang bị	Chế Bộ kích nguồn	Chìa mở cửa khóa nguồn ở Cinder	Bộ kích nguồn. Chung cả nhóm, MVP	MVP
+136	Máy cắt thân tàu	Trang bị	Blueprint Máy cắt thân tàu, Chế Máy cắt thân tàu	Chìa vào Cradle Interior	Máy cắt thân tàu. Chung cả nhóm, Sau MVP	Sau MVP

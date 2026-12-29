@@ -24,7 +24,7 @@ Phụ thuộc: vật phẩm và công thức (gd-items), giá và nâng cấp (g
 | Xưởng | Tinh chế, chế, nâng cấp tức thời, làm hàng loạt, có Craft Missing | LOCKED D-ST-03, 04 | MVP |
 | Shop | Giá cố định, stock chung làm mới theo ngày trong game, không mua lại hàng người chơi | LOCKED D-ST-07 | MVP |
 | Mở phiên | Buổi tối, chọn một trong ba: Giờ giao thương, Night Expedition, bỏ qua | LOCKED R02-DAY, D-C1-07 | MVP |
-| Cảng chạy tạm | Từ lúc sửa xong khoang neo: 1 dock, chỉ Delivery, chỉ hàng phế liệu, tối đa 3 suất, bán hết thì đóng (B12b) | PROPOSED GD-166 | MVP |
+| Cảng chạy tạm | Từ lúc sửa xong khoang neo: 1 dock, chỉ Delivery, chỉ Bộ vá vỏ, tối đa 3 suất, bán hết thì đóng (B12b) | PROPOSED GD-166 | MVP |
 | Chuẩn bị | Menu gồm loại sản phẩm và số lượng tối đa, nạp đủ nguyên liệu lúc mở | LOCKED D-TRADE-09 đến 11 | MVP |
 | Sản xuất | 1 Fabricator, 1 sản phẩm mỗi lúc, theo thứ tự đơn đến | LOCKED D-TRADE-01 đến 04 | MVP |
 | Đơn | Mỗi tàu 1 đơn, mỗi đơn 1 sản phẩm. Giao cho bất kỳ tàu nào đang gọi đúng loại và phẩm cấp | LOCKED D-TRADE-08, 21 | MVP |
@@ -86,11 +86,8 @@ Màn chuẩn bị gom sản phẩm theo nhóm để danh sách không dài (PROP
 
 | ID nhóm | Nhóm menu | Họ sản phẩm (gd-items) | Phẩm cấp | Phạm vi |
 |---|---|---|---|---|
-| HC01 | Phế liệu và cáp | CGO-101, CGO-102 | Không có | MVP |
-| HC02 | Quặng | CGO-103 | Không có | MVP |
-| HC03 | Băng và nước | CGO-104, CGO-113 | Không có | MVP |
-| HC05 | Driftlife Vành đai ngoài | CGO-151, CGO-152, CGO-153, CGO-154 | Tối đa 4 mỗi họ | MVP |
-| HC10 | Đồ Trái Đất | CGO-109 | Không có | MVP |
+| HC01 | Vật tư cho tàu | CGO-101, CGO-115, CGO-116 | Không có | MVP |
+| HC05 | Món từ Driftlife | CGO-161, CGO-162, CGO-163, CGO-164 | Tối đa 4 mỗi họ | MVP |
 | HC04 | Linh kiện | CGO-111, CGO-112 | Không có | Sau MVP |
 | HC09 | Dữ liệu | CGO-131 (xem mục 10 câu 13) | Không có | Sau MVP |
 | HC12 | Hàng tinh Vành đai trong | CGO-211, CGO-212, CGO-213 | Không có | Sau MVP |
@@ -109,7 +106,7 @@ Bốn phẩm cấp của họ Driftlife là chết, sống 1 sao, sống 2 sao, 
 - Trạm phải nhanh và rõ việc (LOCKED R04-HUB). Không thêm việc chỉ để kéo dài thời gian ở trạm.
 - Nhịp Giờ giao thương là Balanced Pressure (LOCKED D-TRADE-36): có đoạn kiểm soát được, có đoạn cao điểm. Thua một đơn thì người chơi hiểu vì sao.
 
-Lời người chơi mong nghe được: "Tối nay tôi bắt được hai con Driftmoth sao cao nên nạp ít phế liệu lại. Giữa phiên máy nóng, tôi bỏ qua một tàu nhờ sạc để hạ nhiệt trước, kịp giao cả ba tàu đang chờ."
+Lời người chơi mong nghe được: "Tối nay tôi bắt được hai con Driftmoth sao cao nên nạp Lõi lọc khí, bớt Bộ vá lại. Giữa phiên máy nóng, tôi bỏ qua một tàu nhờ sạc để hạ nhiệt trước, kịp giao cả ba tàu đang chờ."
 
 ## 2. Luật
 
@@ -329,9 +326,10 @@ Hình khối quyết định của người chơi:
 - G6 (LOCKED D-TRADE-09, MVP): người chơi chọn loại sản phẩm và số lượng tối đa cho từng loại. Với họ Driftlife thì đặt số lượng theo từng phẩm cấp (PROPOSED I-C1-03). Loại bán được mở dần khi người chơi tìm ra nguyên liệu và mở chức năng, không cần Blueprint cho từng món, không khóa bằng Hạng cảng (PROPOSED I-C1-09).
 - G7 (REFERENCE, MVP): menu tối đa 4 loại. Đếm theo họ, một loài có 4 phẩm cấp chỉ chiếm một chỗ (LOCKED D-GDD-03). Số lượng tối thiểu mỗi loại là 1 (PROTOTYPE).
 - G8 (LOCKED D-TRADE-10, lúc giữ suất GD-183, MVP): số lượng là trần cứng. Tàu được gọi vào dock thì giữ một suất ngay, trước khi cập. Đơn hủy, hoặc phiên đóng khi tàu còn đang vào, thì suất được trả lại. Đã bán cộng đang giữ không bao giờ vượt trần.
-- G9 (PROPOSED EC-01 của R05, MVP): dùng thành phẩm tồn kho trước, chỉ nạp nguyên liệu cho phần còn thiếu. Ví dụ menu 10 suất phế liệu, kho còn 3 thành phẩm từ phiên trước, người chơi chỉ nạp nguyên liệu cho 7 suất.
+- G9 (PROPOSED EC-01 của R05, MVP): dùng thành phẩm tồn kho trước, chỉ nạp nguyên liệu cho phần còn thiếu. Ví dụ menu 10 suất Bộ vá vỏ, kho còn 3 thành phẩm từ phiên trước, người chơi chỉ nạp nguyên liệu cho 7 suất.
 - G10 (LOCKED D-TRADE-11, MVP): bấm mở phiên thì nguyên liệu của mọi suất cần chế bị trừ khỏi kho một lần và chuyển vào Fabricator. Chưa bấm thì chưa trừ gì.
 - G11 (PROPOSED EC-02 của R05, MVP): nhiều công thức dùng chung một nguyên liệu thì cộng dồn trước khi kiểm. Tổng vượt kho thì không mở được và màn hình chỉ rõ nguyên liệu nào thiếu bao nhiêu.
+- G11b (PROPOSED GD-183, MVP): phần lớn món trộn hai nguyên liệu. Mỗi món hiện đủ nguyên liệu kèm số cần trên số có. Hai món dùng chung một thứ thì tăng món này, số suất tối đa của món kia giảm theo ngay. Khi động cơ giai đoạn 1 chưa lắp, màn chuẩn bị ghi "còn cần cho động cơ" cạnh Mảnh vỏ và Quặng sắt, vì hai thứ này dễ bị món bán hút hết nhất.
 - G12 (LOCKED D-TRADE-12, D-ST-02, MVP): hết phiên, nguyên liệu đã nạp mà chưa dùng mất 100%, kể cả mẫu sống. Không hoàn lại Tally hay vật phẩm. Màn chuẩn bị luôn hiện câu cảnh báo này cạnh nút mở.
 - G13 (REFERENCE R05 EC-08, MVP): menu trống thì nút mở bị khóa. Bán đúng một loại là hợp lệ, không phải lỗi cần chặn.
 - G14 (PROPOSED, MVP): menu chốt lúc mở phiên, không sửa và không nạp thêm giữa phiên.
@@ -355,7 +353,7 @@ Nhờ vậy đơn nào đã nhận thì chắc chắn có đủ hàng hoặc ngu
 - G21 (LOCKED D-TRADE-05, MVP): kiên nhẫn bắt đầu chạy khi tàu đặt đơn. Đơn mở lúc đã cập xong, dù suất đã giữ từ lúc được gọi (GD-183).
 - G22 (LOCKED D-TRADE-31, MVP): không còn loại nào còn suất thì không gọi tàu mới vào dock, và không bị tính thất bại. Suất được trả lại do một đơn hủy thì tàu tới sau gọi được.
 
-Ví dụ G20: menu có phế liệu 8, quặng 6, Driftmoth sống 1 sao 1 và 2 sao 2. Có 3 họ nên mỗi họ có một phần ba cơ hội. Tàu rút trúng Driftmoth thì mỗi phẩm cấp có một nửa cơ hội.
+Ví dụ G20: menu có Bộ vá vỏ 8, Cáp kéo tàu 6, Lõi lọc khí 1 sao 1 và 2 sao 2. Có 3 họ nên mỗi họ có một phần ba cơ hội. Tàu rút trúng Lõi lọc khí thì mỗi phẩm cấp có một nửa cơ hội.
 
 ### B5. Vòng đời một đơn hàng
 
@@ -396,7 +394,7 @@ stateDiagram-v2
 ### B6. Fabricator và hàng đợi
 
 - G23 (LOCKED D-TRADE-01, 03, MVP): Fabricator tự chế khi có đơn hợp lệ. Người chơi không bấm chế, không chọn món cho máy. Máy không chế trước khi có đơn.
-- G24 (LOCKED D-TRADE-02, 07, MVP): một máy, một sản phẩm mỗi lúc. Mỗi sản phẩm có thời gian chế riêng. Chương 1 thử 7 đến 20 giây (PROPOSED), bảng ở [vat-pham.md](vat-pham.md) mục 2.6. Dải mẫu cũ 3 đến 8 giây làm máy luôn nhanh hơn tàu tới.
+- G24 (LOCKED D-TRADE-02, 07, MVP): một máy, một sản phẩm mỗi lúc. Mỗi sản phẩm có thời gian chế riêng. Chương 1 thử 7 đến 16 giây (PROPOSED), bảng ở [vat-pham.md](vat-pham.md) mục 2.6. Dải mẫu cũ 3 đến 8 giây làm máy luôn nhanh hơn tàu tới.
 - G25 (LOCKED D-TRADE-04, PROPOSED I-CFG-14 cho cách tính, MVP): máy xét các đơn đang mở theo thứ tự đặt. Với mỗi loại và phẩm cấp, thành phẩm đang có và job đang chế được tính cho các đơn đặt sớm nhất trước. Đơn đầu tiên chưa có gì che là món máy chế tiếp.
 - G26 (LOCKED D-TRADE-21, MVP): thứ tự chế không ép thứ tự giao. Thành phẩm làm ra vì đơn của tàu này giao được cho tàu khác gọi đúng loại. Sau mỗi lần giao, máy tính lại G25 để không chế trùng và không bỏ sót.
 - G27 (LOCKED D-TRADE-06, MVP): đơn hủy thì yêu cầu chưa chế bị bỏ. Món đang chế dở vẫn chế cho xong và thành phẩm được giữ.
@@ -422,7 +420,7 @@ stateDiagram-v2
   VeKho --> [*]
 ```
 
-Ví dụ: Loose Bolt đặt phế liệu, rồi một tàu vội cũng đặt phế liệu và sắp hết kiên nhẫn. Phế liệu đầu tiên ra quầy, người chơi đem cho tàu vội. Máy tính lại, thấy Loose Bolt vẫn chưa có hàng nên chế tiếp một phế liệu nữa, đúng chỗ của Loose Bolt trong hàng đợi.
+Ví dụ: Loose Bolt đặt Bộ vá vỏ, rồi một tàu kéo xác cũng đặt Bộ vá vỏ và sắp hết kiên nhẫn. Bộ vá đầu tiên ra quầy, người chơi đem cho tàu kéo xác. Máy tính lại, thấy Loose Bolt vẫn chưa có hàng nên chế tiếp một Bộ vá nữa, đúng chỗ của Loose Bolt trong hàng đợi.
 
 Ca quầy bị nghẽn: 3 tàu bỏ đi sau khi hàng đã chế xong thì 3 chỗ quầy đầy hàng không ai gọi, và máy đứng vì không còn chỗ. Cạnh quầy có ô cất (LOCKED P-GDM-08, số ô TBD-27). Người chơi cầm một thành phẩm thừa bỏ vào ô cất thì món đó về phần tồn, chỗ quầy trống lại. Có tàu gọi đúng loại thì món ra quầy theo G29.
 
@@ -622,6 +620,7 @@ Tín hiệu lỗi phải nhìn ra được, không phải đoán mò (PROPOSED I
 - G42 (PROPOSED I-CFG-16, MVP): mỗi dịch vụ có trạng thái rõ là Mời, Đã nhận, Xong, Từ chối, Thất bại. Chỉ Đã nhận mới có thể thành Thất bại.
 - G43 (PROPOSED, MVP): không bấm gì thì tính như từ chối, không phạt.
 - G44 (PROPOSED, MVP): dịch vụ đã nhận mà thất bại mất 2 RP. Tàu nhờ trước khi giao 15%, sau khi giao 25%. Mỗi dịch vụ xong trả 20 Tally. Trọng số ba loại dịch vụ: ra đều nhau (PROPOSED, TBD-26). Ba lần mời đầu tiên của bản lưu lần lượt là Recharging, Hull Repair, Diagnostics để giới thiệu từng loại (PROPOSED).
+- G44b (PROPOSED GD-183, MVP): dịch vụ nhờ sau khi giao đi theo món vừa giao, tần suất không đổi. Bộ vá vỏ, Tấm chắn nhiệt, Cáp kéo tàu thì nhờ Hull Repair. Pin khởi động, Bình đẩy thì nhờ Recharging. Lõi lọc khí thì nhờ Diagnostics. Thuốc tê không kéo theo dịch vụ. Dịch vụ nhờ trước khi giao vẫn chọn đều trong cả ba loại.
 - G45 (LOCKED D-TRADE-15, MVP): chỉ loại dịch vụ đã mở theo B11 mới xuất hiện.
 
 | Tình huống | Đồng hồ | Tiền hàng | RP | Tàu làm gì |
@@ -632,7 +631,7 @@ Tín hiệu lỗi phải nhìn ra được, không phải đoán mò (PROPOSED I
 | Xong sau giao | Tắt | Giữ nguyên, thêm tiền dịch vụ | Tăng | Rời |
 | Đã nhận, hết đồng hồ sau giao | Hết | Giữ nguyên | Giảm 2 (PROPOSED) | Rời |
 
-Ví dụ: tàu vội vừa vào dock, nhờ vá vỏ 4 điểm trong lúc chờ quặng. Người chơi thấy kiên nhẫn đã vào mức cảnh báo nên bấm Từ chối, chạy đi lấy quặng. Tàu nhận quặng, không ai bị phạt.
+Ví dụ: một tàu vừa cập, nhờ vá vỏ 4 điểm trong lúc chờ Cáp kéo tàu. Người chơi thấy kiên nhẫn đã vào mức cảnh báo nên bấm Từ chối, chạy đi lấy cáp. Tàu nhận cáp, không ai bị phạt.
 
 ### B11. Mở dần bảy hoạt động
 
@@ -662,7 +661,7 @@ Phiên đủ ba dock đầu tiên là giai đoạn 1. Nén và làm mát mỗi t
 | Phiên thường, đủ ba dock | C1.8 và C1.7 (KH06, KH07 cùng Hoạt động) |
 
 - G50 (PROPOSED I-C1-06, MVP): đơn đầu được thiết kế sẵn, điều kiện chuẩn bị nói rõ, thử lại được.
-- G51 (PROPOSED, MVP): phiên hướng dẫn chọn sẵn một loại phế liệu CGO-101, số lượng 1, một tàu là TA01, vào dock 2. Chỉ Delivery bật. Hết kiên nhẫn thì Tikko hiện bong bóng sốt ruột và đặt lại đúng đơn đó, tàu không rời, món đã chế vẫn giao được, không trừ RP. Quá 180 giây mà chưa giao thì phiên đóng, tối sau Tikko quay lại. Bỏ qua tối đó thì tối sau Tikko vẫn tới. Lặp tới khi giao được. Kho thiếu phế liệu thì game cấp đủ nguyên liệu cho đúng 1 suất, Tikko mang theo (LOCKED P-GDM-13).
+- G51 (PROPOSED, MVP): phiên hướng dẫn chọn sẵn Bộ vá vỏ CGO-101, số lượng 1, một tàu là TA01, vào dock 2. Chỉ Delivery bật. Hết kiên nhẫn thì Tikko hiện bong bóng sốt ruột và đặt lại đúng đơn đó, tàu không rời, món đã chế vẫn giao được, không trừ RP. Quá 180 giây mà chưa giao thì phiên đóng, tối sau Tikko quay lại. Bỏ qua tối đó thì tối sau Tikko vẫn tới. Lặp tới khi giao được. Kho thiếu phế liệu thì game cấp đủ nguyên liệu cho đúng 1 suất, Tikko mang theo (LOCKED P-GDM-13).
 - G51b (PROPOSED GD-166, MVP): trước khi Linh tỉnh (C1.6), mọi tàu chỉ dùng bong bóng hình và tiếng líu ríu, không chữ, không câu có giọng. Nội dung từng bong bóng ở [cot-truyen.md](cot-truyen.md). Giao xong đơn đầu, tàu đứng yên: bong bóng trả Tally hiện 2 giây, bong bóng đưa tờ hình vẽ hiện 3 giây, rồi Tikko mới chào và rời bến. Đồng hồ phiên dừng trong 5 giây đó. Các đơn sau giữ nhịp thường.
 - G52 (PROPOSED): đơn hướng dẫn trả đúng giá CGO-101, hiện là 35 Tally, không có tip. Số 60 Tally trong mô hình cũ của gói không còn dùng.
 
@@ -874,21 +873,21 @@ Số trong ví dụ là REFERENCE hoặc PROTOTYPE của gói ghép lại để 
 
 Việt chơi một mình. Phiên thường đầu tiên, giai đoạn 1 nên có Waste và Cooling, chưa có dịch vụ.
 
-1. Chuẩn bị. Menu 22 suất, 4 loại: phế liệu 8, quặng 6, băng 6, Driftmoth sống 2 sao 2. Kho còn 3 phế liệu thành phẩm từ trước nên Việt chỉ nạp nguyên liệu cho 19 suất. Việt giữ lại phần quặng còn thiếu để sửa đồ, không nạp hết.
-2. Giây 5. Loose Bolt vào dock 1, gọi phế liệu. Có hàng tồn nên món ra quầy ngay. Việt giao, còn gần đầy kiên nhẫn, tip cao.
-3. Giây 40. Hai tàu vào gần nhau, gọi quặng và băng. Máy chế quặng trước vì đơn quặng tới sớm hơn.
+1. Chuẩn bị. Menu 22 suất, 4 loại: Bộ vá vỏ 8, Cáp kéo tàu 6, Tấm chắn nhiệt 6, Lõi lọc khí 2 sao 2. Kho còn 3 Bộ vá thành phẩm từ trước nên Việt chỉ nạp nguyên liệu cho 19 suất. Việt chừa lại Mảnh vỏ và quặng cho động cơ, không nạp hết.
+2. Giây 5. Loose Bolt vào dock 1, vỏ xì hơi, gọi Bộ vá vỏ. Có hàng tồn nên món ra quầy ngay. Việt giao, còn gần đầy kiên nhẫn, tip cao.
+3. Giây 40. Hai tàu vào gần nhau, gọi Cáp kéo tàu và Tấm chắn nhiệt. Máy chế cáp trước vì đơn cáp tới sớm hơn.
 4. Giây 95. Máy ở mức cảnh báo nhiệt, khay chất thải 70%. Cả 3 dock có tàu. Việt giao xong món trên quầy rồi mới giữ van làm mát 2 giây, máy trở lại tốc độ thường.
-5. Giây 130. Một tàu vội gọi băng, trong khi băng vừa chế xong là cho tàu khác. Việt đem cho tàu vội trước. Máy tự xếp lại một băng cho tàu kia.
-6. Giây 170. Khay đầy, máy đứng. Việt đang ở dock 3 nên chạy về nén mất vài giây. Hai tàu hết kiên nhẫn trong lúc đó, một món quặng làm xong không còn ai gọi.
+5. Giây 130. Một tàu vội gọi Cáp kéo tàu, trong khi sợi cáp vừa chế xong là cho tàu khác. Việt đem cho tàu vội trước. Máy tự xếp lại một sợi cho tàu kia.
+6. Giây 170. Khay đầy, máy đứng. Việt đang ở dock 3 nên chạy về nén mất vài giây. Hai tàu hết kiên nhẫn trong lúc đó, một Cáp kéo tàu làm xong không còn ai gọi.
 7. Giây 225. Không còn tàu mới. Việt giao nốt.
-8. Giây 300. Còn một tàu chưa giao, một Driftmoth đang chế dở.
+8. Giây 300. Còn một tàu chưa giao, một Lõi lọc khí đang chế dở.
 
 | Kết toán | Phép tính | Kết quả |
 |---|---|---|
 | Đơn đã nhận | 18 giao xong, 3 hết kiên nhẫn, 1 chưa giao lúc hết giờ | 22 |
 | Tiền hàng | 18 x 65 Tally (giá trung bình mô hình) | 1.170 Tally |
 | Tip | 15% (giả định mô hình) | khoảng 176 Tally |
-| Thành phẩm về kho | 1 quặng trên quầy, 1 Driftmoth từ job đang chế | 2 |
+| Thành phẩm về kho | 1 Cáp kéo tàu trên quầy, 1 Lõi lọc khí từ job đang chế | 2 |
 | Nguyên liệu mất | 22 - 18 - 2 | 2 suất |
 | RP | 18 x 2, cộng 10 đơn giao nhanh, trừ 4 x 4 | +30 |
 
@@ -1007,7 +1006,7 @@ Số chương 1 lấy từ [bộ số chương 1](../../config/chuong-1/README.m
 | `Menu.UnusedMaterialLossRatio` | 1 | LOCKED | Không đổi | Không đổi |
 | `Fabricator.ConcurrentJobLimit` | 1 job | LOCKED | Không đổi | Không đổi |
 | `Fabricator.OutputCapacity` | 3 chỗ | REFERENCE | Ít nghẽn quầy | Phải giao đều tay |
-| `TradeProduct.ProductionDuration` | 7 đến 20 giây tùy họ, bảng ở [vat-pham.md](vat-pham.md) mục 2.6 | PROPOSED | Máy là nút thắt | Người là nút thắt |
+| `TradeProduct.ProductionDuration` | 7 đến 16 giây tùy món, bảng ở [vat-pham.md](vat-pham.md) mục 2.6 | PROPOSED | Máy là nút thắt | Người là nút thắt |
 | `PatienceProfile.BaseOrderPatience` | 45 giây, dao động 15% | PROPOSED | Dễ, tip cao | Nhiều đơn hỏng |
 | `PatienceProfile.PostServicePatience` | 25 giây | PROPOSED | Dịch vụ dễ | Ít ai nhận dịch vụ |
 | `ServiceProfile.PreDeliveryRequestChance` | 0.15 | PROPOSED | Nhiều dịch vụ lúc chờ | Ít dịch vụ |
@@ -1302,4 +1301,4 @@ Tham chiếu: Dave the Diver (quán sushi ban đêm). Chỉ lấy cấu trúc.
 | 2026-12-29 | GD-146: A1 thêm luật trạm liền mạch (mở nóc tại chỗ, camera một cỡ 5,7, bỏ cỡ 5,1 của phòng nhỏ) theo bản web 133 | `ux/tram-di-lai.md`, commit 4aa19a08, GDM duyệt | gd-ux |
 | 2026-12-29 | GD-166: bán chuyến đầu ngay tối ngày sửa xong khoang neo. Thêm B12b Cảng chạy tạm (G79 đến G88), T9b, G51b. Sửa T27, T40, T41, G1, G49, G51, G52, G75, bảng giai đoạn B11, chuỗi sửa A3, trường hợp biên. Thứ tự dạy D-GDD-04 giữ nguyên | Lead 2026-12-29, `briefs/dot68-onboarding-ban-som.md`, số từ `sim/cang-tam.mjs` | gd-quan |
 | 2026-12-29 | GD-166: trần bán tạm 5 xuống 3 suất, Tikko bán 1 bình Oxy giá 35 mỗi tối (bỏ cách tặng tối đầu), điền sẵn chừa cả Bộ kích nguồn | gd-economy chốt, `TempPort` ở `config/chuong-1/ThamSoDon.csv` | gd-quan |
-| 2026-12-29 | GD-183: rút món và giữ suất lúc tàu được gọi vào dock, trước khi cập (G8, G17, G19, G20, G21, G62, sơ đồ B5). Thêm G14b đổi hàng cũ trong bản lưu, G20b chọn hình tàu theo món, G34b tàu lành trước mắt. Tên, giá, công thức bảy món vào sau khi có giá | Lead duyệt bảy món, GDM và Tech Lead chốt | gd-quan |
+| 2026-12-29 | GD-183: rút món và giữ suất lúc tàu được gọi vào dock, trước khi cập (G8, G17, G19, G20, G21, G62, sơ đồ B5). Thêm G14b đổi hàng cũ trong bản lưu, G20b chọn hình tàu theo món, G34b tàu lành trước mắt. Đưa bảy món vào nhóm menu, ví dụ và B19. Thêm G11b (hiện đủ nguyên liệu), G44b (dịch vụ theo món) | Lead duyệt bảy món, GDM và Tech Lead chốt | gd-quan |

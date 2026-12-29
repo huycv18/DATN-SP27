@@ -128,6 +128,8 @@ Trong khoảng 3 giây tàu trượt vào, nếu suất vừa rút bị tàu kh�
 | Thuốc tê | 1 Sting Krill, 1 băng | 10 | 100 | Có Thermal Cutter |
 | Pin khởi động | 1 Arc Eel, 1 bo mạch | 16 | 275 | Hạ được Arc Eel. Muốn có sao thì cần Tether cấp 2 |
 
+**Giá đã cân** (gd-economy, PROPOSED) nằm ở `gdd/he-thong/kinh-te-tien-trinh.md` mục 3.3, thấp hơn cột giá thử. Cột giá thử giữ lại để đọc số đo ở mục 11.1.
+
 Giá thử là tổng giá bán riêng nguyên liệu cộng khoảng 30%, trừ Bộ vá giữ giá hiện nay. Món có Driftlife tính 2 sao. Bo mạch hiện không có món bán riêng nên tạm lấy 35. Giá này chỉ để chạy mô hình.
 
 Đơn đầu của Tikko vẫn là 4 mảnh vỏ, 35 Tally, giữ nguyên.

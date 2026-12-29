@@ -157,107 +157,98 @@ Thời gian: tức thời"		Sau MVP
 		Output	"1 x Lõi dẫn hướng rời bãi vỡ
 Thời gian: tức thời"		Sau MVP
 		Unlock	Chương 5. Nhãn: Sau MVP		Sau MVP
-29	Chế Hàng phế liệu	Type	Fabricator	vat-pham.md mục 2.6	MVP
+29	Chế Bộ vá vỏ	Type	Fabricator	vat-pham.md mục 2.6	MVP
 		Ingredients	4 x Mảnh vỏ Cradle		MVP
-		Output	"1 x Hàng phế liệu
+		Output	"1 x Bộ vá vỏ
 Thời gian: 7 giây (đề xuất)"		MVP
 		Unlock	Mở dần khi khám phá nguyên liệu. Nhãn: MVP		MVP
-30	Chế Hàng cáp	Type	Fabricator	vat-pham.md mục 2.6	MVP
-		Ingredients	4 x Dây cáp đứt		MVP
-		Output	"1 x Hàng cáp
-Thời gian: 7 giây (đề xuất)"		MVP
-		Unlock	Mở dần khi khám phá nguyên liệu. Nhãn: MVP		MVP
-31	Chế Hàng quặng	Type	Fabricator	vat-pham.md mục 2.6	MVP
-		Ingredients	2 x Quặng sắt thiên thạch		MVP
-		Output	"1 x Hàng quặng
-Thời gian: 10 giây (đề xuất)"		MVP
-		Unlock	Mở dần khi khám phá nguyên liệu. Nhãn: MVP		MVP
-32	Chế Hàng băng	Type	Fabricator	vat-pham.md mục 2.6	MVP
-		Ingredients	2 x Băng nước đục		MVP
-		Output	"1 x Hàng băng
+30	Chế Cáp kéo tàu	Type	Fabricator	vat-pham.md mục 2.6	MVP
+		Ingredients	"3 x Dây cáp đứt
+1 x Quặng sắt thiên thạch"		MVP
+		Output	"1 x Cáp kéo tàu
 Thời gian: 8 giây (đề xuất)"		MVP
 		Unlock	Mở dần khi khám phá nguyên liệu. Nhãn: MVP		MVP
-33	Chế Hàng đồ Trái Đất	Type	Fabricator	vat-pham.md mục 2.6	MVP
-		Ingredients	1 x Đồ Trái Đất vụn		MVP
-		Output	"1 x Hàng đồ Trái Đất
-Thời gian: 15 giây (đề xuất)"		MVP
-		Unlock	Mở dần khi khám phá nguyên liệu. Nhãn: MVP		MVP
-34	Chế Hàng nước tinh khiết	Type	Fabricator	vat-pham.md mục 2.6	MVP
-		Ingredients	1 x Nước tinh khiết		MVP
-		Output	"1 x Hàng nước tinh khiết
-Thời gian: 11 giây (đề xuất)"		MVP
-		Unlock	Mở dần khi khám phá nguyên liệu. Nhãn: MVP		MVP
-35	Chế Hàng Driftmoth	Type	Fabricator	vat-pham.md mục 2.6	MVP
-		Ingredients	1 x Mẫu chết Driftmoth (ra hàng cấp chết) hoặc Mẫu sống Driftmoth 1, 2, 3 sao (ra hàng đúng số sao)		MVP
-		Output	"1 x Hàng Driftmoth
-Thời gian: 7 giây (đề xuất)"		MVP
-		Unlock	Mở dần khi khám phá nguyên liệu. Nhãn: MVP		MVP
-36	Chế Hàng Skitter Ray	Type	Fabricator	vat-pham.md mục 2.6	MVP
-		Ingredients	1 x Mẫu chết Skitter Ray (ra hàng cấp chết) hoặc Mẫu sống Skitter Ray 1, 2, 3 sao (ra hàng đúng số sao)		MVP
-		Output	"1 x Hàng Skitter Ray
-Thời gian: 14 giây (đề xuất)"		MVP
-		Unlock	Mở dần khi khám phá nguyên liệu. Nhãn: MVP		MVP
-37	Chế Hàng Sting Krill	Type	Fabricator	vat-pham.md mục 2.6	MVP
-		Ingredients	1 x Mẫu chết Sting Krill (ra hàng cấp chết) hoặc Mẫu sống Sting Krill 1, 2, 3 sao (ra hàng đúng số sao)		MVP
-		Output	"1 x Hàng Sting Krill
+31	Chế Bình đẩy	Type	Fabricator	vat-pham.md mục 2.6	MVP
+		Ingredients	"2 x Băng nước đục
+2 x Mảnh vỏ Cradle"		MVP
+		Output	"1 x Bình đẩy
 Thời gian: 10 giây (đề xuất)"		MVP
 		Unlock	Mở dần khi khám phá nguyên liệu. Nhãn: MVP		MVP
-38	Chế Hàng Arc Eel	Type	Fabricator	vat-pham.md mục 2.6	MVP
-		Ingredients	1 x Mẫu chết Arc Eel (ra hàng cấp chết) hoặc Mẫu sống Arc Eel 1, 2, 3 sao (ra hàng đúng số sao)		MVP
-		Output	"1 x Hàng Arc Eel
-Thời gian: 20 giây (đề xuất)"		MVP
+32	Chế Lõi lọc khí	Type	Fabricator	vat-pham.md mục 2.6	MVP
+		Ingredients	"1 x Mẫu chết Driftmoth (ra hàng cấp chết) hoặc Mẫu sống Driftmoth 1, 2, 3 sao (ra hàng đúng số sao)
+1 x Quặng sắt thiên thạch"		MVP
+		Output	"1 x Lõi lọc khí
+Thời gian: 8 giây (đề xuất)"		MVP
 		Unlock	Mở dần khi khám phá nguyên liệu. Nhãn: MVP		MVP
-39	Chế Hàng cơ khí	Type	Fabricator	vat-pham.md mục 2.6	Sau MVP
+33	Chế Tấm chắn nhiệt	Type	Fabricator	vat-pham.md mục 2.6	MVP
+		Ingredients	"1 x Mẫu chết Skitter Ray (ra hàng cấp chết) hoặc Mẫu sống Skitter Ray 1, 2, 3 sao (ra hàng đúng số sao)
+2 x Mảnh vỏ Cradle"		MVP
+		Output	"1 x Tấm chắn nhiệt
+Thời gian: 12 giây (đề xuất)"		MVP
+		Unlock	Mở dần khi khám phá nguyên liệu. Nhãn: MVP		MVP
+34	Chế Thuốc tê	Type	Fabricator	vat-pham.md mục 2.6	MVP
+		Ingredients	"1 x Mẫu chết Sting Krill (ra hàng cấp chết) hoặc Mẫu sống Sting Krill 1, 2, 3 sao (ra hàng đúng số sao)
+1 x Băng nước đục"		MVP
+		Output	"1 x Thuốc tê
+Thời gian: 10 giây (đề xuất)"		MVP
+		Unlock	Mở dần khi khám phá nguyên liệu. Nhãn: MVP		MVP
+35	Chế Pin khởi động	Type	Fabricator	vat-pham.md mục 2.6	MVP
+		Ingredients	"1 x Mẫu chết Arc Eel (ra hàng cấp chết) hoặc Mẫu sống Arc Eel 1, 2, 3 sao (ra hàng đúng số sao)
+1 x Bo mạch cháy"		MVP
+		Output	"1 x Pin khởi động
+Thời gian: 16 giây (đề xuất)"		MVP
+		Unlock	Mở dần khi khám phá nguyên liệu. Nhãn: MVP		MVP
+36	Chế Hàng cơ khí	Type	Fabricator	vat-pham.md mục 2.6	Sau MVP
 		Ingredients	Chưa chốt số lượng: Tấm thép nén		Sau MVP
 		Output	"1 x Hàng cơ khí
 Thời gian: chưa chốt"		Sau MVP
 		Unlock	Theo chương. Nhãn: Sau MVP		Sau MVP
-40	Chế Hàng điện tử	Type	Fabricator	vat-pham.md mục 2.6	Sau MVP
+37	Chế Hàng điện tử	Type	Fabricator	vat-pham.md mục 2.6	Sau MVP
 		Ingredients	Chưa chốt số lượng: Dây dẫn bện		Sau MVP
 		Output	"1 x Hàng điện tử
 Thời gian: chưa chốt"		Sau MVP
 		Unlock	Theo chương. Nhãn: Sau MVP		Sau MVP
-41	Chế Hàng hợp kim	Type	Fabricator	vat-pham.md mục 2.6	Sau MVP
+38	Chế Hàng hợp kim	Type	Fabricator	vat-pham.md mục 2.6	Sau MVP
 		Ingredients	Chưa chốt số lượng: Tấm hợp kim chịu nhiệt		Sau MVP
 		Output	"1 x Hàng hợp kim
 Thời gian: chưa chốt"		Sau MVP
 		Unlock	Theo chương. Nhãn: Sau MVP		Sau MVP
-42	Chế Hàng cảm biến	Type	Fabricator	vat-pham.md mục 2.6	Sau MVP
+39	Chế Hàng cảm biến	Type	Fabricator	vat-pham.md mục 2.6	Sau MVP
 		Ingredients	Chưa chốt số lượng: Mạch cảm biến		Sau MVP
 		Output	"1 x Hàng cảm biến
 Thời gian: chưa chốt"		Sau MVP
 		Unlock	Theo chương. Nhãn: Sau MVP		Sau MVP
-43	Chế Hàng dung dịch lạnh	Type	Fabricator	vat-pham.md mục 2.6	Sau MVP
+40	Chế Hàng dung dịch lạnh	Type	Fabricator	vat-pham.md mục 2.6	Sau MVP
 		Ingredients	Chưa chốt số lượng: Dung dịch lạnh		Sau MVP
 		Output	"1 x Hàng dung dịch lạnh
 Thời gian: chưa chốt"		Sau MVP
 		Unlock	Theo chương. Nhãn: Sau MVP		Sau MVP
-44	Chế Hàng giáp	Type	Fabricator	vat-pham.md mục 2.6	Sau MVP
+41	Chế Hàng giáp	Type	Fabricator	vat-pham.md mục 2.6	Sau MVP
 		Ingredients	Chưa chốt số lượng: Tấm giáp Warden		Sau MVP
 		Output	"1 x Hàng giáp
 Thời gian: chưa chốt"		Sau MVP
 		Unlock	Theo chương. Nhãn: Sau MVP		Sau MVP
-45	Chế Hàng plasma	Type	Fabricator	vat-pham.md mục 2.6	Sau MVP
+42	Chế Hàng plasma	Type	Fabricator	vat-pham.md mục 2.6	Sau MVP
 		Ingredients	Chưa chốt số lượng: Cuộn plasma		Sau MVP
 		Output	"1 x Hàng plasma
 Thời gian: chưa chốt"		Sau MVP
 		Unlock	Theo chương. Nhãn: Sau MVP		Sau MVP
-46	Chế Hàng lõi nguội	Type	Fabricator	vat-pham.md mục 2.6	Sau MVP
+43	Chế Hàng lõi nguội	Type	Fabricator	vat-pham.md mục 2.6	Sau MVP
 		Ingredients	Chưa chốt số lượng: Lõi nguội nạp		Sau MVP
 		Output	"1 x Hàng lõi nguội
 Thời gian: chưa chốt"		Sau MVP
 		Unlock	Theo chương. Nhãn: Sau MVP		Sau MVP
-47	Chế Hàng linh kiện Cradle	Type	Fabricator	vat-pham.md mục 2.6	Sau MVP
+44	Chế Hàng linh kiện Cradle	Type	Fabricator	vat-pham.md mục 2.6	Sau MVP
 		Ingredients	Chưa chốt số lượng: Linh kiện Cradle		Sau MVP
 		Output	"1 x Hàng linh kiện Cradle
 Thời gian: chưa chốt"		Sau MVP
 		Unlock	Theo chương. Nhãn: Sau MVP		Sau MVP
-48	Chế Hàng linh kiện Warden	Type	Fabricator	vat-pham.md mục 2.6	Sau MVP
+45	Chế Hàng linh kiện Warden	Type	Fabricator	vat-pham.md mục 2.6	Sau MVP
 		Ingredients	Chưa chốt số lượng: Linh kiện Warden		Sau MVP
 		Output	"1 x Hàng linh kiện Warden
 Thời gian: chưa chốt"		Sau MVP
 		Unlock	Theo chương. Nhãn: Sau MVP		Sau MVP
-49	Chế Hàng tin mật	Type	Fabricator	vat-pham.md mục 2.6	Sau MVP
+46	Chế Hàng tin mật	Type	Fabricator	vat-pham.md mục 2.6	Sau MVP
 		Ingredients	"1 x sản phẩm Vùng trung tâm
 1 x Gói tin mật"		Sau MVP
 		Output	"1 x Hàng tin mật

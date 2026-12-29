@@ -1,32 +1,29 @@
 STT	Item List	Quantity	Unit	Value	Price (Tally)	New Price (Tally)	Note	Phiên bản
-1	Phế liệu	1	sản phẩm	-	42	35	Tàu trả, giá cố định (số đề xuất). Cột Price là số của hệ bán hàng cũ, đơn vị bán khi đó khác, chỉ để tham khảo.	MVP
-2	Cáp	1	sản phẩm	-	40	35	Tàu trả, giá cố định (số đề xuất). Cột Price là số của hệ bán hàng cũ, đơn vị bán khi đó khác, chỉ để tham khảo.	MVP
-3	Quặng	1	sản phẩm	-	40	45	Tàu trả, giá cố định (số đề xuất). Cột Price là số của hệ bán hàng cũ, đơn vị bán khi đó khác, chỉ để tham khảo.	MVP
-4	Băng	1	sản phẩm	-	42	40	Tàu trả, giá cố định (số đề xuất). Cột Price là số của hệ bán hàng cũ, đơn vị bán khi đó khác, chỉ để tham khảo.	MVP
-5	Đồ Trái Đất	1	sản phẩm	-	76	65	Tàu trả, giá cố định (số đề xuất). Cột Price là số của hệ bán hàng cũ, đơn vị bán khi đó khác, chỉ để tham khảo.	MVP
-6	Nước tinh khiết	1	sản phẩm	-	64	50	Tàu trả, giá cố định (số đề xuất). Cột Price là số của hệ bán hàng cũ, đơn vị bán khi đó khác, chỉ để tham khảo. Phải tinh chế ở Xưởng trước.	MVP
-7	Driftmoth, mẫu chết	1	sản phẩm	-	-	20	Tàu trả, giá cố định (số đề xuất). Giá thấp hơn sống 1 sao	MVP
-8	Driftmoth, sống 1 sao	1	sản phẩm	-	65	30	Tàu trả, giá cố định (số đề xuất). Bắt khi HP dưới 30%. Cột Price là số của hệ cũ, chỉ để tham khảo	MVP
-9	Driftmoth, sống 2 sao	1	sản phẩm	-	-	40	Tàu trả, giá cố định (số đề xuất). Bắt khi HP từ 30% đến dưới 70%. Hệ số tham chiếu 1,25 lần sống 1 sao	MVP
-10	Driftmoth, sống 3 sao	1	sản phẩm	-	-	45	Tàu trả, giá cố định (số đề xuất). Bắt khi HP từ 70% trở lên. Hệ số tham chiếu 1,5 lần sống 1 sao	MVP
-11	Skitter Ray, mẫu chết	1	sản phẩm	-	-	35	Tàu trả, giá cố định (số đề xuất). Giá thấp hơn sống 1 sao	MVP
-12	Skitter Ray, sống 1 sao	1	sản phẩm	-	75	60	Tàu trả, giá cố định (số đề xuất). Bắt khi HP dưới 30%. Cột Price là số của hệ cũ, chỉ để tham khảo	MVP
-13	Skitter Ray, sống 2 sao	1	sản phẩm	-	-	75	Tàu trả, giá cố định (số đề xuất). Bắt khi HP từ 30% đến dưới 70%. Hệ số tham chiếu 1,25 lần sống 1 sao	MVP
-14	Skitter Ray, sống 3 sao	1	sản phẩm	-	-	90	Tàu trả, giá cố định (số đề xuất). Bắt khi HP từ 70% trở lên. Hệ số tham chiếu 1,5 lần sống 1 sao	MVP
-15	Sting Krill, mẫu chết	1	sản phẩm	-	-	30	Tàu trả, giá cố định (số đề xuất). Giá thấp hơn sống 1 sao	MVP
-16	Sting Krill, sống 1 sao	1	sản phẩm	-	55	45	Tàu trả, giá cố định (số đề xuất). Bắt khi HP dưới 30%. Cột Price là số của hệ cũ, chỉ để tham khảo	MVP
-17	Sting Krill, sống 2 sao	1	sản phẩm	-	-	55	Tàu trả, giá cố định (số đề xuất). Bắt khi HP từ 30% đến dưới 70%. Hệ số tham chiếu 1,25 lần sống 1 sao	MVP
-18	Sting Krill, sống 3 sao	1	sản phẩm	-	-	70	Tàu trả, giá cố định (số đề xuất). Bắt khi HP từ 70% trở lên. Hệ số tham chiếu 1,5 lần sống 1 sao	MVP
-19	Arc Eel, mẫu chết	1	sản phẩm	-	-	90	Tàu trả, giá cố định (số đề xuất). Giá thấp hơn sống 1 sao	MVP
-20	Arc Eel, sống 1 sao	1	sản phẩm	-	400	140	Tàu trả, giá cố định (số đề xuất). Bắt khi HP dưới 30%. Cột Price là số của hệ cũ, chỉ để tham khảo.	MVP
-21	Arc Eel, sống 2 sao	1	sản phẩm	-	-	175	Tàu trả, giá cố định (số đề xuất). Bắt khi HP từ 30% đến dưới 70%. Hệ số tham chiếu 1,25 lần sống 1 sao	MVP
-22	Arc Eel, sống 3 sao	1	sản phẩm	-	-	210	Tàu trả, giá cố định (số đề xuất). Bắt khi HP từ 70% trở lên. Hệ số tham chiếu 1,5 lần sống 1 sao	MVP
-23	Van tiết lưu (động cơ giai đoạn 1)	1	cái	-	1850	2000	Shop bán. Hiện ra sau khi giao thành công đơn hướng dẫn, luôn còn hàng, không cần Hạng cảng. Khoản Tally bắt buộc duy nhất của chương 1. 2.000 là số thử nghiệm, 1.850 là số tham chiếu cũ	MVP
-24	Vật tư thường	1	theo món	-	-	Xem Note	Shop bán, giá và số mỗi ngày (đề xuất): Mảnh vỏ Cradle 15, 8 cái. Dây cáp đứt 15, 8 cái. Quặng sắt thiên thạch 40, 4 cái. Băng nước đục 40, 4 cái. Bo mạch cháy 60, 2 cái. Bình Oxy nhỏ 35, 2 cái. Sang ngày mới thì về mức đặt sẵn, không cộng dồn	MVP
-25	Buồng đốt tái chế (động cơ giai đoạn 2)	1	cái	-	-	Chưa có	Shop bán. Mở theo mốc truyện chương 2, luôn còn hàng, không cần Hạng cảng. Giá cũ hết hiệu lực vì thang thu nhập đã đổi	Sau MVP
-26	Cuộn ổn định từ (động cơ giai đoạn 3)	1	cái	-	-	Chưa có	Shop bán. Mở theo mốc truyện chương 3, luôn còn hàng, không cần Hạng cảng. Giá cũ hết hiệu lực vì thang thu nhập đã đổi	Sau MVP
-27	Bơm nhiên liệu Veyl (động cơ giai đoạn 4)	1	cái	-	-	Chưa có	Shop bán. Mở theo mốc truyện chương 4, luôn còn hàng, không cần Hạng cảng. Giá cũ hết hiệu lực vì thang thu nhập đã đổi	Sau MVP
-28	Sản phẩm của chương 2 đến 5	-	sản phẩm	-	-	Chưa có	Tàu trả. Giá cũ hết hiệu lực vì thang thu nhập đã đổi. Danh sách ở tab ITEM LIST	Sau MVP
+1	Bộ vá vỏ	1	sản phẩm	-	-	35	Tàu trả, giá cố định (số đề xuất).	MVP
+2	Cáp kéo tàu	1	sản phẩm	-	-	50	Tàu trả, giá cố định (số đề xuất).	MVP
+3	Bình đẩy	1	sản phẩm	-	-	55	Tàu trả, giá cố định (số đề xuất).	MVP
+4	Lõi lọc khí, mẫu chết	1	sản phẩm	-	-	30	Tàu trả, giá cố định (số đề xuất). Làm từ mẫu chết Driftmoth, giá thấp hơn sống 1 sao	MVP
+5	Lõi lọc khí, sống 1 sao	1	sản phẩm	-	-	40	Tàu trả, giá cố định (số đề xuất). Bắt Driftmoth khi HP dưới 30%.	MVP
+6	Lõi lọc khí, sống 2 sao	1	sản phẩm	-	-	50	Tàu trả, giá cố định (số đề xuất). Bắt Driftmoth khi HP từ 30% đến dưới 70%.	MVP
+7	Lõi lọc khí, sống 3 sao	1	sản phẩm	-	-	55	Tàu trả, giá cố định (số đề xuất). Bắt Driftmoth khi HP từ 70% trở lên.	MVP
+8	Tấm chắn nhiệt, mẫu chết	1	sản phẩm	-	-	45	Tàu trả, giá cố định (số đề xuất). Làm từ mẫu chết Skitter Ray, giá thấp hơn sống 1 sao	MVP
+9	Tấm chắn nhiệt, sống 1 sao	1	sản phẩm	-	-	60	Tàu trả, giá cố định (số đề xuất). Bắt Skitter Ray khi HP dưới 30%.	MVP
+10	Tấm chắn nhiệt, sống 2 sao	1	sản phẩm	-	-	75	Tàu trả, giá cố định (số đề xuất). Bắt Skitter Ray khi HP từ 30% đến dưới 70%.	MVP
+11	Tấm chắn nhiệt, sống 3 sao	1	sản phẩm	-	-	90	Tàu trả, giá cố định (số đề xuất). Bắt Skitter Ray khi HP từ 70% trở lên.	MVP
+12	Thuốc tê, mẫu chết	1	sản phẩm	-	-	40	Tàu trả, giá cố định (số đề xuất). Làm từ mẫu chết Sting Krill, giá thấp hơn sống 1 sao	MVP
+13	Thuốc tê, sống 1 sao	1	sản phẩm	-	-	55	Tàu trả, giá cố định (số đề xuất). Bắt Sting Krill khi HP dưới 30%.	MVP
+14	Thuốc tê, sống 2 sao	1	sản phẩm	-	-	70	Tàu trả, giá cố định (số đề xuất). Bắt Sting Krill khi HP từ 30% đến dưới 70%.	MVP
+15	Thuốc tê, sống 3 sao	1	sản phẩm	-	-	80	Tàu trả, giá cố định (số đề xuất). Bắt Sting Krill khi HP từ 70% trở lên.	MVP
+16	Pin khởi động, mẫu chết	1	sản phẩm	-	-	110	Tàu trả, giá cố định (số đề xuất). Làm từ mẫu chết Arc Eel, giá thấp hơn sống 1 sao	MVP
+17	Pin khởi động, sống 1 sao	1	sản phẩm	-	-	150	Tàu trả, giá cố định (số đề xuất). Bắt Arc Eel khi HP dưới 30%.	MVP
+18	Pin khởi động, sống 2 sao	1	sản phẩm	-	-	185	Tàu trả, giá cố định (số đề xuất). Bắt Arc Eel khi HP từ 30% đến dưới 70%.	MVP
+19	Pin khởi động, sống 3 sao	1	sản phẩm	-	-	220	Tàu trả, giá cố định (số đề xuất). Bắt Arc Eel khi HP từ 70% trở lên.	MVP
+20	Van tiết lưu (động cơ giai đoạn 1)	1	cái	-	1850	2000	Shop bán. Hiện ra sau khi giao thành công đơn hướng dẫn, luôn còn hàng, không cần Hạng cảng. Khoản Tally bắt buộc duy nhất của chương 1. 2.000 là số thử nghiệm, 1.850 là số tham chiếu cũ	MVP
+21	Vật tư thường	1	theo món	-	-	Xem Note	Shop bán, giá và số mỗi ngày (đề xuất): Mảnh vỏ Cradle 15, 8 cái. Dây cáp đứt 15, 8 cái. Quặng sắt thiên thạch 40, 4 cái. Băng nước đục 40, 4 cái. Bo mạch cháy 60, 2 cái. Bình Oxy nhỏ 35, 2 cái. Sang ngày mới thì về mức đặt sẵn, không cộng dồn	MVP
+22	Buồng đốt tái chế (động cơ giai đoạn 2)	1	cái	-	-	Chưa có	Shop bán. Mở theo mốc truyện chương 2, luôn còn hàng, không cần Hạng cảng. Giá cũ hết hiệu lực vì thang thu nhập đã đổi	Sau MVP
+23	Cuộn ổn định từ (động cơ giai đoạn 3)	1	cái	-	-	Chưa có	Shop bán. Mở theo mốc truyện chương 3, luôn còn hàng, không cần Hạng cảng. Giá cũ hết hiệu lực vì thang thu nhập đã đổi	Sau MVP
+24	Bơm nhiên liệu Veyl (động cơ giai đoạn 4)	1	cái	-	-	Chưa có	Shop bán. Mở theo mốc truyện chương 4, luôn còn hàng, không cần Hạng cảng. Giá cũ hết hiệu lực vì thang thu nhập đã đổi	Sau MVP
+25	Sản phẩm của chương 2 đến 5	-	sản phẩm	-	-	Chưa có	Tàu trả. Giá cũ hết hiệu lực vì thang thu nhập đã đổi. Danh sách ở tab ITEM LIST	Sau MVP
 	Ghi chú: Tally chỉ đến từ giờ giao thương. Mỗi sản phẩm và mỗi phẩm cấp có một giá cố định						Giá không đổi theo ngày, theo loại tàu, theo Hạng cảng và theo số người chơi	MVP
 	Ghi chú: Shop không bán đồ hiếm, không bán đồ boss, không mua lại hàng của người chơi						Stock dùng chung cả nhóm. Thoát game, vào lại hay về từ chuyến đi không làm mới stock	MVP
 	Ghi chú: cột Price (Tally) là số cũ để tham khảo, cột New Price (Tally) là số đang dùng						Chưa có nghĩa là chưa có số, không phải miễn phí. Giá nâng cấp ở tab Upgrade	MVP

@@ -88,18 +88,18 @@ Ví dụ: "Mũi khoan chạm mạch cobalt, tóe lửa rồi bật ra, màn hìn
 - Bắt được: 1 mẫu sống của loài đó, số sao theo HP còn lại.
 - Cá thể không vào được Cargo vì quá kg: cách xử lý TBD (TBD-12).
 
-**M2. Bốn cấp phẩm (D-C1-12 đến 14. LOCKED cấu trúc).** Mẫu chết thường, sống 1 sao, sống 2 sao, sống 3 sao. Sản phẩm làm ra mang đúng cấp của mẫu đầu vào. Cùng một model, chỉ đổi viền màu, sao và nhãn (I-C1-10, PROPOSED). Ở chương 1 cả bốn loài có đủ 4 cấp, Arc Eel cần Tether cấp 2 (LOCKED D-GDD-02). Loài của chương sau không mặc định có đủ.
+**M2. Bốn cấp phẩm (D-C1-12 đến 14. LOCKED cấu trúc).** Mẫu chết thường, sống 1 sao, sống 2 sao, sống 3 sao. Sản phẩm làm ra mang đúng cấp của mẫu đầu vào, dù có trộn thêm đồ thô: con vật càng lành lúc bắt thì món dùng càng lâu. Cùng một model, chỉ đổi viền màu, sao và nhãn (I-C1-10, PROPOSED). Ở chương 1 cả bốn loài có đủ 4 cấp, Arc Eel cần Tether cấp 2 (LOCKED D-GDD-02). Loài của chương sau không mặc định có đủ.
 
 <!--B:LONG-->
 | Họ sản phẩm | Loài | Chết | Sống 1 sao | Sống 2 sao | Sống 3 sao | Nhãn |
 |---|---|---|---|---|---|---|
-| CGO-151 | Driftmoth | SMP-111 | LIV-111, HP dưới 30% | LIV-111, HP 30 đến dưới 70% | LIV-111, HP từ 70% | MVP |
-| CGO-152 | Skitter Ray | SMP-112 | LIV-112, HP dưới 30% | LIV-112, HP 30 đến dưới 70% | LIV-112, HP từ 70% | MVP |
-| CGO-153 | Sting Krill | SMP-113 | LIV-113, HP dưới 30% | LIV-113, HP 30 đến dưới 70% | LIV-113, HP từ 70% | MVP |
-| CGO-154 | Arc Eel | SMP-114 | LIV-114, HP dưới 30% | LIV-114, HP 30 đến dưới 70% | LIV-114, HP từ 70% | MVP |
+| CGO-161 | Driftmoth | SMP-111 | LIV-111, HP dưới 30% | LIV-111, HP 30 đến dưới 70% | LIV-111, HP từ 70% | MVP |
+| CGO-162 | Skitter Ray | SMP-112 | LIV-112, HP dưới 30% | LIV-112, HP 30 đến dưới 70% | LIV-112, HP từ 70% | MVP |
+| CGO-163 | Sting Krill | SMP-113 | LIV-113, HP dưới 30% | LIV-113, HP 30 đến dưới 70% | LIV-113, HP từ 70% | MVP |
+| CGO-164 | Arc Eel | SMP-114 | LIV-114, HP dưới 30% | LIV-114, HP 30 đến dưới 70% | LIV-114, HP từ 70% | MVP |
 <!--/B:LONG-->
 
-Ví dụ: "Con Skitter Ray còn hơn 70% HP khi dính tether, vào Cargo là 3 sao. Chiều nay tàu gọi Hàng Skitter Ray 3 sao thì tôi có sẵn nguyên liệu."
+Ví dụ: "Con Skitter Ray còn hơn 70% HP khi dính tether, vào Cargo là 3 sao. Tối nay tàu gọi Tấm chắn nhiệt 3 sao thì tôi có sẵn nguyên liệu."
 
 **M3. Sinh thiết và nuôi (Sau MVP, REFERENCE).** Loài cỡ L không bắt sống, lấy mẫu sinh thiết (BPS) bằng Kim sinh thiết. Nuôi Driftlife cho sản phẩm nuôi (BIO) và cần thức ăn (FED), luật khoang ở [tram-va-cang.md](tram-va-cang.md) (K16). Thức ăn làm từ mẫu chết bất kỳ loài của dải (PROPOSED).
 
@@ -228,16 +228,13 @@ Ví dụ: "Mua Stasis Gun thiếu hai thỏi sắt. Tôi bấm Craft Missing, th
 | RCP-141 | Sao bản dữ liệu | Khoang liên lạc | 1 x COM-104 | 1 x CGO-131 | Chương 3 | Sau MVP |
 | RCP-206 | Chế Máy cắt thân tàu | Xưởng | 1 x COM-301, 1 x COM-303, 1 x COM-104 | 1 x TOL-402 | BPR-105 | Sau MVP |
 | RCP-207 | Ghép Lõi dẫn hướng rời bãi vỡ | Xưởng | 1 x STY-501, 1 x STY-401, 2 x COM-203 | 1 x ENG-105 | Chương 5 | Sau MVP |
-| RCP-601 | Chế Hàng phế liệu | Fabricator | 4 x RES-101 | 1 x CGO-101 | Khám phá nguyên liệu | MVP |
-| RCP-602 | Chế Hàng cáp | Fabricator | 4 x RES-102 | 1 x CGO-102 | Khám phá nguyên liệu | MVP |
-| RCP-603 | Chế Hàng quặng | Fabricator | 2 x RES-103 | 1 x CGO-103 | Khám phá nguyên liệu | MVP |
-| RCP-604 | Chế Hàng băng | Fabricator | 2 x RES-105 | 1 x CGO-104 | Khám phá nguyên liệu | MVP |
-| RCP-609 | Chế Hàng đồ Trái Đất | Fabricator | 1 x RES-106 | 1 x CGO-109 | Khám phá nguyên liệu | MVP |
-| RCP-613 | Chế Hàng nước tinh khiết | Fabricator | 1 x COM-105 | 1 x CGO-113 | Khám phá nguyên liệu | MVP |
-| RCP-651 | Chế Hàng Driftmoth | Fabricator | 1 x SMP-111 hoặc LIV-111 | 1 x CGO-151 | Khám phá nguyên liệu | MVP |
-| RCP-652 | Chế Hàng Skitter Ray | Fabricator | 1 x SMP-112 hoặc LIV-112 | 1 x CGO-152 | Khám phá nguyên liệu | MVP |
-| RCP-653 | Chế Hàng Sting Krill | Fabricator | 1 x SMP-113 hoặc LIV-113 | 1 x CGO-153 | Khám phá nguyên liệu | MVP |
-| RCP-654 | Chế Hàng Arc Eel | Fabricator | 1 x SMP-114 hoặc LIV-114 | 1 x CGO-154 | Khám phá nguyên liệu | MVP |
+| RCP-601 | Chế Bộ vá vỏ | Fabricator | 4 x RES-101 | 1 x CGO-101 | Khám phá nguyên liệu | MVP |
+| RCP-615 | Chế Cáp kéo tàu | Fabricator | 3 x RES-102, 1 x RES-103 | 1 x CGO-115 | Khám phá nguyên liệu | MVP |
+| RCP-616 | Chế Bình đẩy | Fabricator | 2 x RES-105, 2 x RES-101 | 1 x CGO-116 | Khám phá nguyên liệu | MVP |
+| RCP-661 | Chế Lõi lọc khí | Fabricator | 1 x SMP-111 hoặc LIV-111, 1 x RES-103 | 1 x CGO-161 | Khám phá nguyên liệu | MVP |
+| RCP-662 | Chế Tấm chắn nhiệt | Fabricator | 1 x SMP-112 hoặc LIV-112, 2 x RES-101 | 1 x CGO-162 | Khám phá nguyên liệu | MVP |
+| RCP-663 | Chế Thuốc tê | Fabricator | 1 x SMP-113 hoặc LIV-113, 1 x RES-105 | 1 x CGO-163 | Khám phá nguyên liệu | MVP |
+| RCP-664 | Chế Pin khởi động | Fabricator | 1 x SMP-114 hoặc LIV-114, 1 x RES-104 | 1 x CGO-164 | Khám phá nguyên liệu | MVP |
 | RCP-711 | Chế Hàng cơ khí | Fabricator | TBD x COM-101 | 1 x CGO-111 | Theo chương | Sau MVP |
 | RCP-712 | Chế Hàng điện tử | Fabricator | TBD x COM-102 | 1 x CGO-112 | Theo chương | Sau MVP |
 | RCP-721 | Chế Hàng hợp kim | Fabricator | TBD x COM-201 | 1 x CGO-211 | Theo chương | Sau MVP |
@@ -255,23 +252,20 @@ Ví dụ: "Mua Stasis Gun thiếu hai thỏi sắt. Tôi bấm Craft Missing, th
 
 **P1. Một công thức, một sản phẩm (K13, D-TRADE-01, 08. LOCKED).** Fabricator chế từng sản phẩm một theo đơn. Người chơi nạp nguyên liệu trước phiên. Menu, đơn, giao hàng và dịch vụ ở [tram-va-cang.md](tram-va-cang.md). Giá cố định theo loại và cấp, ở [kinh-te-tien-trinh.md](kinh-te-tien-trinh.md).
 
-**P2. Họ sản phẩm (D-C1-12. LOCKED cấu trúc, danh sách chương 1 PROPOSED).** Họ phi sinh học theo vật liệu, họ sinh học theo loài. Menu nhóm theo họ và hiện số lượng từng cấp, đơn đã chọn cấp thì giao đúng cấp (I-C1-03, PROPOSED). `alloy_crate_demo` và hai dòng cạnh nó trong ReferenceValues chỉ là ví dụ minh họa, không phải danh sách.
+**P2. Họ sản phẩm (D-C1-12. LOCKED cấu trúc, danh sách chương 1 PROPOSED).** Họ phi sinh học theo món, họ sinh học theo loài. Chương 1 có bảy món đi từ chỗ hỏng thấy được trên tàu (LOCKED Lead 2026-12-29, GD-183): mỗi loài đúng một món, sáu món trộn hai nguyên liệu. Lý do từng món ở `ban-giao/hang-ban/thiet-ke-hang-ban.md`. Menu nhóm theo họ và hiện số lượng từng cấp, đơn đã chọn cấp thì giao đúng cấp (I-C1-03, PROPOSED). `alloy_crate_demo` và hai dòng cạnh nó trong ReferenceValues chỉ là ví dụ minh họa, không phải danh sách.
 
 **P3. Mở công thức bán (I-C1-09. PROPOSED).** Công thức mở dần khi khám phá nguyên liệu và chức năng. Không cần Blueprint cho từng món, không khóa bằng Hạng cảng.
 
 <!--B:CGOTHUNG-->
 | Sản phẩm | Tên | Recipe ID | Nguyên liệu vào | Số lượng | Giây chế | Nhãn |
 |---|---|---|---|---|---|---|
-| CGO-101 | Hàng phế liệu | RCP-601 | RES-101 | 4 | 7 | MVP |
-| CGO-102 | Hàng cáp | RCP-602 | RES-102 | 4 | 7 | MVP |
-| CGO-103 | Hàng quặng | RCP-603 | RES-103 | 2 | 10 | MVP |
-| CGO-104 | Hàng băng | RCP-604 | RES-105 | 2 | 8 | MVP |
-| CGO-109 | Hàng đồ Trái Đất | RCP-609 | RES-106 | 1 | 15 | MVP |
-| CGO-113 | Hàng nước tinh khiết | RCP-613 | COM-105 | 1 | 11 | MVP |
-| CGO-151 | Hàng Driftmoth | RCP-651 | SMP-111 hoặc LIV-111 | 1 | 7 | MVP |
-| CGO-152 | Hàng Skitter Ray | RCP-652 | SMP-112 hoặc LIV-112 | 1 | 14 | MVP |
-| CGO-153 | Hàng Sting Krill | RCP-653 | SMP-113 hoặc LIV-113 | 1 | 10 | MVP |
-| CGO-154 | Hàng Arc Eel | RCP-654 | SMP-114 hoặc LIV-114 | 1 | 20 | MVP |
+| CGO-101 | Bộ vá vỏ | RCP-601 | RES-101 | 4 | 7 | MVP |
+| CGO-115 | Cáp kéo tàu | RCP-615 | RES-102, RES-103 | 3, 1 | 8 | MVP |
+| CGO-116 | Bình đẩy | RCP-616 | RES-105, RES-101 | 2, 2 | 10 | MVP |
+| CGO-161 | Lõi lọc khí | RCP-661 | SMP-111 hoặc LIV-111, RES-103 | 1, 1 | 8 | MVP |
+| CGO-162 | Tấm chắn nhiệt | RCP-662 | SMP-112 hoặc LIV-112, RES-101 | 1, 2 | 12 | MVP |
+| CGO-163 | Thuốc tê | RCP-663 | SMP-113 hoặc LIV-113, RES-105 | 1, 1 | 10 | MVP |
+| CGO-164 | Pin khởi động | RCP-664 | SMP-114 hoặc LIV-114, RES-104 | 1, 1 | 16 | MVP |
 | CGO-111 | Hàng cơ khí | RCP-711 | COM-101 | TBD | TBD | Sau MVP |
 | CGO-112 | Hàng điện tử | RCP-712 | COM-102 | TBD | TBD | Sau MVP |
 | CGO-211 | Hàng hợp kim | RCP-721 | COM-201 | TBD | TBD | Sau MVP |
@@ -367,17 +361,17 @@ stateDiagram-v2
 | kg sáu tài nguyên Vành đai ngoài | Xem bảng ITEM | PROTOTYPE | ReferenceValues ItemDefinition |
 | kg vật phẩm khác | Chương 1: xem bảng ITEM. Chương 2 đến 5: TBD | PROPOSED, TBD-17 | `config/chuong-1/ItemDefinition.csv`, `CreatureStats.csv` |
 | Độ bền node, Mining Damage, thời gian giữ hòm | 90 đến 120, 10 mỗi 0,5 giây, 3 giây | PROPOSED | `config/chuong-1/ResourceNode.csv`, `MiningToolStats.csv` |
-| Số lượng nguyên liệu, giây chế mỗi sản phẩm | Chương 1: bảng ở mục 2.6, từ 7 đến 20 giây. Chương 2 đến 5: TBD | PROPOSED, TBD-23 | `config/chuong-1/TradeProduct.csv` |
+| Số lượng nguyên liệu, giây chế mỗi sản phẩm | Chương 1: bảng ở mục 2.6, từ 7 đến 16 giây. Chương 2 đến 5: TBD | PROPOSED, TBD-23 | `config/chuong-1/TradeProduct.csv` |
 
 ### Loài và vật phẩm của loài
 
 <!--B:SPECIES-->
 | Số | Mã gd-combat | Tên | Dải | Cỡ | Mẫu chết | Mẫu sống hoặc sinh thiết | Sản phẩm nuôi | Sản phẩm bán | Nhãn |
 |---|---|---|---|---|---|---|---|---|---|
-| 111 | DL-G01 | Driftmoth | Vành đai ngoài | S | SMP-111 | LIV-111 | BIO-111 | CGO-151 | MVP |
-| 112 | DL-G02 | Skitter Ray | Vành đai ngoài | S | SMP-112 | LIV-112 | BIO-112 | CGO-152 | MVP |
-| 113 | DL-G04 | Sting Krill | Vành đai ngoài | S | SMP-113 | LIV-113 | BIO-113 | CGO-153 | MVP |
-| 114 | DL-G05 | Arc Eel | Vành đai ngoài | M | SMP-114 | LIV-114 | BIO-114 | CGO-154 | MVP |
+| 111 | DL-G01 | Driftmoth | Vành đai ngoài | S | SMP-111 | LIV-111 | BIO-111 | CGO-161 | MVP |
+| 112 | DL-G02 | Skitter Ray | Vành đai ngoài | S | SMP-112 | LIV-112 | BIO-112 | CGO-162 | MVP |
+| 113 | DL-G04 | Sting Krill | Vành đai ngoài | S | SMP-113 | LIV-113 | BIO-113 | CGO-163 | MVP |
+| 114 | DL-G05 | Arc Eel | Vành đai ngoài | M | SMP-114 | LIV-114 | BIO-114 | CGO-164 | MVP |
 | 115 | DL-G03 | Latchjaw | Vành đai ngoài | M | SMP-115 | LIV-115 | - | cấp mã khi làm chương | Sau MVP |
 | 211 | DL-M01 | Shepherd Whale | Vành đai trong | L | - | BPS-211 | - | cấp mã khi làm chương | Sau MVP |
 | 212 | DL-M02 | Lumen Jelly | Vành đai trong | M | SMP-212 | LIV-212 | BIO-212 | cấp mã khi làm chương | Sau MVP |
@@ -458,12 +452,12 @@ UPG-ENV-1 (Suit cấp 1) là mốc chương 1 (LOCKED D-C1-17). Tác dụng: gi�
 <!--B:ITEM-->
 | Item ID | Tên (VI / EN [TẠM]) | Nhóm | Độ hiếm | kg | GTĐ | Dải | Nguồn nhận | Nguồn tiêu | Nhãn |
 |---|---|---|---|---|---|---|---|---|---|
-| RES-101 | Mảnh vỏ Cradle / Hull Shard | Phế liệu | Thường | 0,5 | 1,0 | Vành đai ngoài | SLV-101, SLV-104, SLV-105, SLV-111 | RCP-101, RCP-205, Sửa: Khoang neo, Sửa: Xưởng, Sửa: Cảng, RCP-601 | MVP |
-| RES-102 | Dây cáp đứt / Frayed Cable | Phế liệu | Thường | 0,4 | 1,2 | Vành đai ngoài | SLV-101, SLV-104, SLV-111 | RCP-102, RCP-104, RCP-205, Sửa: Khoang neo, Sửa: Xưởng, Sửa: Khoang liên lạc, Sửa: Cảng, RCP-602 | MVP |
-| RES-103 | Quặng sắt thiên thạch / Meteoric Iron Ore | Khoáng | Thường | 1,2 | 2,2 | Vành đai ngoài | SLV-102, SLV-112 | RCP-103, Sửa: Xưởng, Sửa: Khoang liên lạc, RCP-603, Sửa: Cảng | MVP |
-| RES-104 | Bo mạch cháy / Scorched Circuit | Linh kiện | Ít gặp | 0,3 | 3,0 | Vành đai ngoài | SLV-104, SLV-111, SLV-112, SLV-203 | RCP-104, RCP-205, Sửa: Khoang neo, Sửa: Xưởng, Sửa: Khoang liên lạc, Sửa: Cảng | MVP |
-| RES-105 | Băng nước đục / Murky Ice | Băng | Thường | 1 | 2,0 | Vành đai ngoài | SLV-103 | RCP-105, RCP-604 | MVP |
-| RES-106 | Đồ Trái Đất vụn / Earth Trinkets | Phế liệu | Ít gặp | 0,5 | 2,5 | Vành đai ngoài | SLV-104, SLV-111, SLV-112 | RCP-609 | MVP |
+| RES-101 | Mảnh vỏ Cradle / Hull Shard | Phế liệu | Thường | 0,5 | 1,0 | Vành đai ngoài | SLV-101, SLV-104, SLV-105, SLV-111 | RCP-101, RCP-205, Sửa: Khoang neo, Sửa: Xưởng, Sửa: Cảng, RCP-601, RCP-616, RCP-662 | MVP |
+| RES-102 | Dây cáp đứt / Frayed Cable | Phế liệu | Thường | 0,4 | 1,2 | Vành đai ngoài | SLV-101, SLV-104, SLV-111 | RCP-102, RCP-104, RCP-205, Sửa: Khoang neo, Sửa: Xưởng, Sửa: Khoang liên lạc, Sửa: Cảng, RCP-615 | MVP |
+| RES-103 | Quặng sắt thiên thạch / Meteoric Iron Ore | Khoáng | Thường | 1,2 | 2,2 | Vành đai ngoài | SLV-102, SLV-112 | RCP-103, Sửa: Xưởng, Sửa: Khoang liên lạc, Sửa: Cảng, RCP-615, RCP-661 | MVP |
+| RES-104 | Bo mạch cháy / Scorched Circuit | Linh kiện | Ít gặp | 0,3 | 3,0 | Vành đai ngoài | SLV-104, SLV-111, SLV-112, SLV-203 | RCP-104, RCP-205, Sửa: Khoang neo, Sửa: Xưởng, Sửa: Khoang liên lạc, Sửa: Cảng, RCP-664 | MVP |
+| RES-105 | Băng nước đục / Murky Ice | Băng | Thường | 1 | 2,0 | Vành đai ngoài | SLV-103 | RCP-105, RCP-616, RCP-663 | MVP |
+| RES-106 | Đồ Trái Đất vụn / Earth Trinkets | Phế liệu | Ít gặp | 0,5 | 2,5 | Vành đai ngoài | SLV-104, SLV-111, SLV-112 | Món đặt riêng cho khách VIP (chưa cấp mã) | MVP |
 | RES-201 | Hợp kim nóng chảy / Fused Alloy | Phế liệu | Ít gặp | TBD | 3,0 | Vành đai trong | SLV-203, SLV-204 | RCP-151 | Sau MVP |
 | RES-202 | Quặng cobalt / Cobalt Ore | Khoáng | Ít gặp | TBD | 6,0 | Vành đai trong | SLV-201 | RCP-152, Sửa: Khoang dẫn đường và bến Skiff, Sửa: Phòng nghiên cứu | Sau MVP |
 | RES-203 | Băng tinh / Clear Ice | Băng | Ít gặp | TBD | 5,0 | Vành đai trong | SLV-202 | RCP-154, Sửa: Phòng nghiên cứu, Sửa: Khoang sinh quyển | Sau MVP |
@@ -474,17 +468,17 @@ UPG-ENV-1 (Suit cấp 1) là mốc chương 1 (LOCKED D-C1-17). Tác dụng: gi�
 | RES-304 | Lõi năng lượng nguội / Cold Core | Linh kiện | Hiếm | TBD | 10,0 | Vùng trung tâm | SLV-303 | RCP-164, Sửa: Bến mở rộng và tiện ích cảng | Sau MVP |
 | RES-305 | Linh kiện Warden / Warden Part | Linh kiện | Hiếm | TBD | 12,0 | Vùng trung tâm | Boss BS-3 và đơn vị The Wardens | Sửa: Động cơ chính, giai đoạn 4, Sửa: Động cơ chính, giai đoạn 5, RCP-751 | Sau MVP |
 | RES-401 | Linh kiện Cradle / Cradle Part | Linh kiện | Đặc biệt | TBD | 20,0 | Cradle Interior | Boss BS-4 và Cradle Interior | UPG-OXY-4, UPG-BAG-4, UPG-ENV-3, Sửa: Động cơ chính, giai đoạn 4, Sửa: Động cơ chính, giai đoạn 5, RCP-741 | Sau MVP |
-| SMP-111 | Mẫu chết Driftmoth / Driftmoth Carcass | Mẫu chết | Ít gặp | 1 đến 1,6 | 4,0 | Vành đai ngoài | Driftmoth bị hạ | RCP-171, RCP-651 | MVP |
-| LIV-111 | Mẫu sống Driftmoth / Driftmoth Live Specimen | Mẫu sống | Ít gặp | 1 đến 1,6 | 5,1 | Vành đai ngoài | Bắt sống Driftmoth bằng TOL-601 | Nuôi (chương 2), RCP-651 | MVP |
+| SMP-111 | Mẫu chết Driftmoth / Driftmoth Carcass | Mẫu chết | Ít gặp | 1 đến 1,6 | 4,0 | Vành đai ngoài | Driftmoth bị hạ | RCP-171, RCP-661 | MVP |
+| LIV-111 | Mẫu sống Driftmoth / Driftmoth Live Specimen | Mẫu sống | Ít gặp | 1 đến 1,6 | 5,1 | Vành đai ngoài | Bắt sống Driftmoth bằng TOL-601 | Nuôi (chương 2), RCP-661 | MVP |
 | BIO-111 | Sản phẩm nuôi Driftmoth / Driftmoth Farm Yield | Sản phẩm nuôi | Thường | TBD | 3,0 | Vành đai ngoài | Khoang sinh quyển nuôi LIV-111 | Sản phẩm của loài (cấp mã khi làm chương) | Sau MVP |
-| SMP-112 | Mẫu chết Skitter Ray / Skitter Ray Carcass | Mẫu chết | Ít gặp | 1,4 đến 2,2 | 4,0 | Vành đai ngoài | Skitter Ray bị hạ | RCP-171, RCP-652 | MVP |
-| LIV-112 | Mẫu sống Skitter Ray / Skitter Ray Live Specimen | Mẫu sống | Ít gặp | 1,4 đến 2,2 | 5,7 | Vành đai ngoài | Bắt sống Skitter Ray bằng TOL-601 | Nuôi (chương 2), RCP-652 | MVP |
+| SMP-112 | Mẫu chết Skitter Ray / Skitter Ray Carcass | Mẫu chết | Ít gặp | 1,4 đến 2,2 | 4,0 | Vành đai ngoài | Skitter Ray bị hạ | RCP-171, RCP-662 | MVP |
+| LIV-112 | Mẫu sống Skitter Ray / Skitter Ray Live Specimen | Mẫu sống | Ít gặp | 1,4 đến 2,2 | 5,7 | Vành đai ngoài | Bắt sống Skitter Ray bằng TOL-601 | Nuôi (chương 2), RCP-662 | MVP |
 | BIO-112 | Sản phẩm nuôi Skitter Ray / Skitter Ray Farm Yield | Sản phẩm nuôi | Thường | TBD | 3,0 | Vành đai ngoài | Khoang sinh quyển nuôi LIV-112 | Sản phẩm của loài (cấp mã khi làm chương) | Sau MVP |
-| SMP-113 | Mẫu chết Sting Krill / Sting Krill Carcass | Mẫu chết | Ít gặp | 0,8 đến 1,2 | 4,0 | Vành đai ngoài | Sting Krill bị hạ | RCP-134, RCP-171, RCP-653 | MVP |
-| LIV-113 | Mẫu sống Sting Krill / Sting Krill Live Specimen | Mẫu sống | Ít gặp | 0,8 đến 1,2 | 4,0 | Vành đai ngoài | Bắt sống Sting Krill bằng TOL-601 | Nuôi (chương 2), RCP-653 | MVP |
+| SMP-113 | Mẫu chết Sting Krill / Sting Krill Carcass | Mẫu chết | Ít gặp | 0,8 đến 1,2 | 4,0 | Vành đai ngoài | Sting Krill bị hạ | RCP-134, RCP-171, RCP-663 | MVP |
+| LIV-113 | Mẫu sống Sting Krill / Sting Krill Live Specimen | Mẫu sống | Ít gặp | 0,8 đến 1,2 | 4,0 | Vành đai ngoài | Bắt sống Sting Krill bằng TOL-601 | Nuôi (chương 2), RCP-663 | MVP |
 | BIO-113 | Sản phẩm nuôi Sting Krill / Sting Krill Farm Yield | Sản phẩm nuôi | Thường | TBD | 3,0 | Vành đai ngoài | Khoang sinh quyển nuôi LIV-113 | Sản phẩm của loài (cấp mã khi làm chương) | Sau MVP |
-| SMP-114 | Mẫu chết Arc Eel / Arc Eel Carcass | Mẫu chết | Ít gặp | 6 đến 9 | 5,0 | Vành đai ngoài | Arc Eel bị hạ | RCP-135, RCP-171, RCP-654 | MVP |
-| LIV-114 | Mẫu sống Arc Eel / Arc Eel Live Specimen | Mẫu sống | Ít gặp | 6 đến 9 | 30,7 | Vành đai ngoài | Bắt sống Arc Eel bằng TOL-601 | Nuôi (chương 2), RCP-654 | MVP |
+| SMP-114 | Mẫu chết Arc Eel / Arc Eel Carcass | Mẫu chết | Ít gặp | 6 đến 9 | 5,0 | Vành đai ngoài | Arc Eel bị hạ | RCP-135, RCP-171, RCP-664 | MVP |
+| LIV-114 | Mẫu sống Arc Eel / Arc Eel Live Specimen | Mẫu sống | Ít gặp | 6 đến 9 | 30,7 | Vành đai ngoài | Bắt sống Arc Eel bằng TOL-601 | Nuôi (chương 2), RCP-664 | MVP |
 | BIO-114 | Sản phẩm nuôi Arc Eel / Arc Eel Farm Yield | Sản phẩm nuôi | Thường | TBD | 3,0 | Vành đai ngoài | Khoang sinh quyển nuôi LIV-114 | Sản phẩm của loài (cấp mã khi làm chương) | Sau MVP |
 | SMP-115 | Mẫu chết Latchjaw / Latchjaw Carcass | Mẫu chết | Ít gặp | TBD | 5,0 | Vành đai ngoài | Latchjaw bị hạ | Sản phẩm của loài (cấp mã khi làm chương), RCP-171 | Sau MVP |
 | LIV-115 | Mẫu sống Latchjaw / Latchjaw Live Specimen | Mẫu sống | Ít gặp | TBD | 16,9 | Vành đai ngoài | Bắt sống Latchjaw bằng TOL-601 | Sản phẩm của loài (cấp mã khi làm chương), Phòng nghiên cứu (chương 2) | Sau MVP |
@@ -518,7 +512,7 @@ UPG-ENV-1 (Suit cấp 1) là mốc chương 1 (LOCKED D-C1-17). Tác dụng: gi�
 | COM-102 | Dây dẫn bện / Braided Conductor | Vật liệu tinh chế | Thường | 1,2 | 4,7 | Vành đai ngoài | RCP-102 | UPG-BAG-1, UPG-TET-2, UPG-DRL-2, UPG-BAG-2, RCP-712, RCP-211, RCP-212, UPG-THC-2, UPG-STA-2 | MVP |
 | COM-103 | Thỏi sắt / Iron Ingot | Vật liệu tinh chế | Thường | 2,4 | 5,9 | Vành đai ngoài | RCP-103 | RCP-213, UPG-THR-1, UPG-TET-2, UPG-DRL-2, UPG-DRL-3, Sửa: Động cơ chính, giai đoạn 1, RCP-214, UPG-SVC-2, UPG-RIF-2 | MVP |
 | COM-104 | Mạch phục hồi / Restored Circuit | Vật liệu tinh chế | Thường | 1 | 10,4 | Vành đai ngoài | RCP-104 | RCP-213, RCP-153, RCP-135, RCP-137, RCP-141, RCP-206, UPG-THR-1, UPG-TET-2, UPG-BAG-3, RCP-214, UPG-STA-2, UPG-RIF-2 | MVP |
-| COM-105 | Nước tinh khiết / Purified Water | Vật liệu tinh chế | Thường | 2 | 5,2 | Vành đai ngoài | RCP-105 | RCP-131, RCP-137, UPG-OXY-1, RCP-613, UPG-ENV-1 | MVP |
+| COM-105 | Nước tinh khiết / Purified Water | Vật liệu tinh chế | Thường | 2 | 5,2 | Vành đai ngoài | RCP-105 | RCP-131, RCP-137, UPG-OXY-1, UPG-ENV-1 | MVP |
 | COM-201 | Tấm hợp kim chịu nhiệt / Heat Alloy Plate | Vật liệu tinh chế | Hiếm | TBD | 11,7 | Vành đai trong | RCP-151 | UPG-OXY-2, UPG-BAG-2, Sửa: Động cơ chính, giai đoạn 2, RCP-721 | Sau MVP |
 | COM-202 | Thỏi cobalt / Cobalt Ingot | Vật liệu tinh chế | Hiếm | TBD | 16,2 | Vành đai trong | RCP-152 | UPG-THR-2, UPG-DRL-3, UPG-TET-3, Sửa: Động cơ chính, giai đoạn 2 | Sau MVP |
 | COM-203 | Mạch cảm biến / Sensor Circuit | Vật liệu tinh chế | Hiếm | TBD | 27,2 | Vành đai trong | RCP-153 | RCP-207, UPG-THR-2, UPG-TET-3, UPG-ENV-2, RCP-722 | Sau MVP |
@@ -534,16 +528,13 @@ UPG-ENV-1 (Suit cấp 1) là mốc chương 1 (LOCKED D-C1-17). Tác dụng: gi�
 | FED-101 | Thức ăn nuôi Vành đai ngoài / Near Feed | Thức ăn nuôi | Thường | TBD | 0,8 | Vành đai ngoài | RCP-171 | Nuôi Driftlife | Sau MVP |
 | FED-201 | Thức ăn nuôi Vành đai trong / Mid Feed | Thức ăn nuôi | Thường | TBD | 2,0 | Vành đai trong | RCP-271 | Nuôi Driftlife | Sau MVP |
 | FED-301 | Thức ăn nuôi Vùng trung tâm / Far Feed | Thức ăn nuôi | Thường | TBD | 4,5 | Vùng trung tâm | RCP-371 | Nuôi Driftlife | Sau MVP |
-| CGO-101 | Hàng phế liệu / Scrap Goods | Sản phẩm bán | Thường | - | - | Vành đai ngoài | Fabricator (RCP-601) | Bán ở Giờ giao thương | MVP |
-| CGO-102 | Hàng cáp / Cable Goods | Sản phẩm bán | Thường | - | - | Vành đai ngoài | Fabricator (RCP-602) | Bán ở Giờ giao thương | MVP |
-| CGO-103 | Hàng quặng / Ore Goods | Sản phẩm bán | Thường | - | - | Vành đai ngoài | Fabricator (RCP-603) | Bán ở Giờ giao thương | MVP |
-| CGO-104 | Hàng băng / Ice Goods | Sản phẩm bán | Thường | - | - | Vành đai ngoài | Fabricator (RCP-604) | Bán ở Giờ giao thương | MVP |
-| CGO-109 | Hàng đồ Trái Đất / Earth Trinket Goods | Sản phẩm bán | Thường | - | - | Vành đai ngoài | Fabricator (RCP-609) | Bán ở Giờ giao thương | MVP |
-| CGO-113 | Hàng nước tinh khiết / Purified Water Goods | Sản phẩm bán | Thường | - | - | Vành đai ngoài | Fabricator (RCP-613) | Bán ở Giờ giao thương | MVP |
-| CGO-151 | Hàng Driftmoth / Driftmoth Goods | Sản phẩm bán | Thường | - | - | Vành đai ngoài | Fabricator (RCP-651) | Bán ở Giờ giao thương | MVP |
-| CGO-152 | Hàng Skitter Ray / Skitter Ray Goods | Sản phẩm bán | Thường | - | - | Vành đai ngoài | Fabricator (RCP-652) | Bán ở Giờ giao thương | MVP |
-| CGO-153 | Hàng Sting Krill / Sting Krill Goods | Sản phẩm bán | Thường | - | - | Vành đai ngoài | Fabricator (RCP-653) | Bán ở Giờ giao thương | MVP |
-| CGO-154 | Hàng Arc Eel / Arc Eel Goods | Sản phẩm bán | Thường | - | - | Vành đai ngoài | Fabricator (RCP-654) | Bán ở Giờ giao thương | MVP |
+| CGO-101 | Bộ vá vỏ / Hull Patch Kit | Sản phẩm bán | Thường | - | - | Vành đai ngoài | Fabricator (RCP-601) | Bán ở Giờ giao thương | MVP |
+| CGO-115 | Cáp kéo tàu / Tow Cable | Sản phẩm bán | Thường | - | - | Vành đai ngoài | Fabricator (RCP-615) | Bán ở Giờ giao thương | MVP |
+| CGO-116 | Bình đẩy / Thrust Tank | Sản phẩm bán | Thường | - | - | Vành đai ngoài | Fabricator (RCP-616) | Bán ở Giờ giao thương | MVP |
+| CGO-161 | Lõi lọc khí / Air Filter Core | Sản phẩm bán | Thường | - | - | Vành đai ngoài | Fabricator (RCP-661) | Bán ở Giờ giao thương | MVP |
+| CGO-162 | Tấm chắn nhiệt / Heat Shield Plate | Sản phẩm bán | Thường | - | - | Vành đai ngoài | Fabricator (RCP-662) | Bán ở Giờ giao thương | MVP |
+| CGO-163 | Thuốc tê / Numbing Serum | Sản phẩm bán | Thường | - | - | Vành đai ngoài | Fabricator (RCP-663) | Bán ở Giờ giao thương | MVP |
+| CGO-164 | Pin khởi động / Starter Battery | Sản phẩm bán | Thường | - | - | Vành đai ngoài | Fabricator (RCP-664) | Bán ở Giờ giao thương | MVP |
 | CGO-111 | Hàng cơ khí / Mechanical Goods | Sản phẩm bán | Hiếm | - | - | Vành đai ngoài | Fabricator (RCP-711) | Bán ở Giờ giao thương | Sau MVP |
 | CGO-112 | Hàng điện tử / Electronics Goods | Sản phẩm bán | Hiếm | - | - | Vành đai ngoài | Fabricator (RCP-712) | Bán ở Giờ giao thương | Sau MVP |
 | CGO-211 | Hàng hợp kim / Alloy Goods | Sản phẩm bán | Hiếm | - | - | Vành đai trong | Fabricator (RCP-721) | Bán ở Giờ giao thương | Sau MVP |
@@ -615,7 +606,7 @@ UPG-ENV-1 (Suit cấp 1) là mốc chương 1 (LOCKED D-C1-17). Tác dụng: gi�
 | Không công thức nào cho ra tài nguyên thô | Không có vòng lặp tạo giá trị |
 | Công cụ không được cần nguyên liệu mà chỉ chính nó khai thác được | Tránh khóa cứng. Thermal Cutter không được đòi băng hay nước tinh khiết |
 | Đồ thị công thức, sửa khoang và mốc truyện không có vòng | D-C1-16, kiểm bằng script khi điền số TBD |
-| Băng và nước tinh khiết chỉ có sau Thermal Cutter | Sản phẩm CGO-104, CGO-113, UPG-OXY-1 và UPG-ENV-1 chỉ có sau khi mua Thermal Cutter, tức sau phiên bán đầu |
+| Băng và nước tinh khiết chỉ có sau Thermal Cutter | Sản phẩm CGO-116, CGO-163, UPG-OXY-1 và UPG-ENV-1 chỉ có sau khi mua Thermal Cutter, tức sau phiên bán đầu |
 | Mỗi vật phẩm vật lý phải có kg lớn hơn 0 | Cargo chỉ giới hạn bằng kg |
 
 ## Co-op
@@ -712,3 +703,4 @@ Nghiệm thu (đạt hoặc không):
 | 2026-12-24 | Ba hòm SLV-104, 111, 112 nhỏ lại còn 0,8, 0,75 và 1,1 u | Đồ vật phải đúng tỉ lệ với người (Lead), bảng `ban-giao/art/ti-le-do-vat.md` | GDM |
 | 2026-12-24 | Đợt 26: giật lùi khi bắn, mỗi súng một lực (2.4). Số PROTOTYPE | Lead chơi bản web | gd-tech |
 | 2026-12-25 | GD-116: số Plasma Rifle theo dáng bắn tỉa (E3, E5, giật lùi), thêm E7 dáng bảy món và cách cầm hai tay, hiệu ứng Salvage Cutter là máy cưa đĩa. Luật mở hòm và số Tê liệt không đổi | Lead chốt dáng 25/12 | gd-combat |
+| 2026-12-29 | GD-183: bảy món bán mới thay mười hàng một nguyên liệu. CGO-101 đổi tên, sáu mã mới CGO-115, 116, 161 đến 164 với RCP-615, 616, 661 đến 664. Bỏ CGO-102, 103, 104, 109, 113, 151 đến 154. Đồ Trái Đất và nước tinh khiết không còn món bán thường | Lead duyệt, giá và giây chế của gd-economy | gd-quan |

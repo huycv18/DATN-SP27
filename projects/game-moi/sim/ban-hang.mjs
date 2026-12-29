@@ -12,8 +12,10 @@ const MON = { 'Bộ vá': [7, 35], 'Cáp': [8, 65], 'Lọc khí': [8, 80], 'Ch�
 // Nghề nào có thể mang món nào, mục 1 của tài liệu.
 const NGHE = { 'Tikko': ['Cáp', 'Lọc khí', 'Bộ vá'], 'Kéo xác': ['Cáp', 'Bộ vá', 'Chắn nhiệt'], 'Đẽo băng': ['Bình đẩy', 'Chắn nhiệt', 'Thuốc tê', 'Pin'], 'Chở cả nhà': ['Lọc khí', 'Thuốc tê', 'Bộ vá'], 'Nhặt vụn': ['Pin', 'Bình đẩy', 'Cáp'] };
 const G0 = PROD['CGO-101'];
-const CU = { 'Hiện nay: phế liệu, cáp, quặng, Driftmoth': { 'CGO-101': [6], 'CGO-102': [6], 'CGO-103': [5], 'CGO-151': [0, 0, 5, 0] }, 'Hiện nay: đồ Trái Đất, Skitter Ray, Sting Krill, Arc Eel': { 'CGO-109': [6], 'CGO-152': [0, 0, 6, 0], 'CGO-153': [0, 0, 5, 0], 'CGO-154': [0, 0, 5, 0] } };
-for (const [k, [g, p]] of Object.entries(MON)) PROD[k] = { ...G0, TradeProductID: k, ProductionDuration: g, PriceBase: p };
+const CU = { 'Hiện nay: phế liệu, cáp, quặng, Driftmoth': { 'CGO-101': [6], 'CGO-102': [6], 'CGO-103': [5], 'CGO-151': [5] }, 'Hiện nay: đồ Trái Đất, Skitter Ray, Sting Krill, Arc Eel': { 'CGO-109': [6], 'CGO-152': [6], 'CGO-153': [5], 'CGO-154': [5] } };
+// Hàng cũ đã bỏ khỏi config, giữ số ở đây để còn mốc so. [giây chế, giá], món có Driftlife lấy giá 2 sao.
+const HANG_CU = { 'CGO-101': [7, 35], 'CGO-102': [7, 35], 'CGO-103': [10, 45], 'CGO-109': [15, 65], 'CGO-151': [7, 40], 'CGO-152': [14, 75], 'CGO-153': [10, 55], 'CGO-154': [20, 175] };
+for (const [k, [g, p]] of Object.entries({ ...HANG_CU, ...MON })) PROD[k] = { ...G0, TradeProductID: k, ProductionDuration: g, PriceBase: p };
 const menu = ds => Object.fromEntries(ds.map((k, i) => [k, [i < 2 ? 6 : 5]]));
 const MENU = [['Bộ vá', 'Cáp', 'Lọc khí', 'Chắn nhiệt'], ['Chắn nhiệt', 'Lọc khí', 'Cáp', 'Bình đẩy'], ['Thuốc tê', 'Bình đẩy', 'Chắn nhiệt', 'Bộ vá'], ['Pin', 'Chắn nhiệt', 'Thuốc tê', 'Bình đẩy']];
 

@@ -44,18 +44,15 @@ STT	Task	Sub Task	Short Description	Ref	Phiên bản
 		Attribute	Nhịp kiên nhẫn: Dài, 60 giây (số thử, cần sim lại)		Sau MVP
 		Unlock	Phiên kế tiếp sau khi chương 3 đóng		Sau MVP
 12	Nhóm menu	Luật	- Nhóm chỉ để danh sách ở màn chuẩn bị gọn. Nhóm không ảnh hưởng tới việc tàu gọi gì\n- Đơn vị bán là 1 sản phẩm\n- Sản phẩm Driftlife theo loài, tối đa 4 phẩm cấp: chết, sống 1 sao, 2 sao, 3 sao. Cùng một model, khác viền màu, sao và nhãn\n- Giá ở tab ECONOMIC	tram-va-cang.md mục Nhóm menu	MVP
-		Phế liệu và cáp	Hàng phế liệu, Hàng cáp		MVP
-		Quặng	Hàng quặng		MVP
-		Băng và nước	Hàng băng, Hàng nước tinh khiết		MVP
-		Driftlife Vành đai ngoài	Hàng Driftmoth, Hàng Skitter Ray, Hàng Sting Krill, Hàng Arc Eel. Mỗi loài tối đa 4 phẩm cấp		MVP
-		Đồ Trái Đất	Hàng đồ Trái Đất		MVP
+		Vật tư cho tàu	Bộ vá vỏ, Cáp kéo tàu, Bình đẩy		MVP
+		Món từ Driftlife	Lõi lọc khí, Tấm chắn nhiệt, Thuốc tê, Pin khởi động. Mỗi món tối đa 4 phẩm cấp		MVP
 		Linh kiện	Hàng cơ khí, Hàng điện tử		Sau MVP
 		Dữ liệu	Bản sao dữ liệu, làm ở khoang liên lạc		Sau MVP
 		Hàng tinh Vành đai trong	Hàng hợp kim, Hàng cảm biến, Hàng dung dịch lạnh		Sau MVP
 		Hàng tinh Vùng trung tâm	Hàng giáp, Hàng plasma, Hàng lõi nguội		Sau MVP
 		Linh kiện đặc biệt	Hàng linh kiện Cradle, Hàng linh kiện Warden		Sau MVP
 		Tin mật	Hàng tin mật. Còn cần hay không đang chờ quyết		Sau MVP
-13	Luật Giờ giao thương	Mở phiên	- Buổi tối, từ ngày sửa xong khoang neo. Mỗi tối tối đa một phiên\n- Khoang liên lạc và cảng chưa cùng sửa xong thì cảng chạy tạm: 1 dock, chỉ hàng phế liệu, tối đa 3 suất, chỉ có việc giao hàng, bán hết thì đóng, không tính uy tín (đề xuất)\n- Cả hai khoang sửa xong thì đủ 3 dock, theo các luật dưới đây\n- Buổi tối chọn một trong ba: Giờ giao thương, Night Expedition (cần xong đơn hướng dẫn và Xưởng đã chạy), bỏ qua. Bỏ qua không mất gì\n- Co-op cần cả nhóm sẵn sàng	tram-va-cang.md Phần B	MVP
+13	Luật Giờ giao thương	Mở phiên	- Buổi tối, từ ngày sửa xong khoang neo. Mỗi tối tối đa một phiên\n- Khoang liên lạc và cảng chưa cùng sửa xong thì cảng chạy tạm: 1 dock, chỉ Bộ vá vỏ, tối đa 3 suất, chỉ có việc giao hàng, bán hết thì đóng, không tính uy tín (đề xuất)\n- Cả hai khoang sửa xong thì đủ 3 dock, theo các luật dưới đây\n- Buổi tối chọn một trong ba: Giờ giao thương, Night Expedition (cần xong đơn hướng dẫn và Xưởng đã chạy), bỏ qua. Bỏ qua không mất gì\n- Co-op cần cả nhóm sẵn sàng	tram-va-cang.md Phần B	MVP
 		Chuẩn bị menu	- Chọn loại sản phẩm và số lượng tối đa cho từng loại. Tối đa 4 loại (số thử), đếm theo họ sản phẩm\n- Thành phẩm có sẵn trong kho được dùng trước\n- Bấm mở thì nguyên liệu cho phần còn thiếu chuyển hết vào Fabricator\n- Không được biết trước tàu nào tới hay gọi gì		MVP
 		Nguyên liệu dư	Hết phiên, nguyên liệu đã nạp mà chưa dùng mất 100%, kể cả mẫu sống. Thành phẩm giữ lại		MVP
 		Tàu đến	- Trung bình 25 tàu cho 1 người, 34 cho 2 người, dao động 15% (số thử)\n- Phiên 300 giây, tàu đến trong 225 giây đầu (số thử)\n- 3 dock, mỗi dock một tàu. Dock bận thì tàu chờ ngoài, chờ lâu quá thì bỏ đi, không bị phạt		MVP

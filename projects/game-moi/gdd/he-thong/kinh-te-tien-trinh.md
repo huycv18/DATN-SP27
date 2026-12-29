@@ -191,16 +191,13 @@ Một sản phẩm là thứ Fabricator chế ra cho đúng một đơn (LOCKED 
 
 | ID họ | Họ sản phẩm | Phẩm cấp | Giá thử (Tally) | Tham khảo hệ cũ (REFERENCE) | Phạm vi |
 |---|---|---|---|---|---|
-| CGO-101 | Phế liệu | Một cấp | 35 | 42 | MVP |
-| CGO-102 | Cáp | Một cấp | 35 | 40 | MVP |
-| CGO-103 | Quặng | Một cấp | 45 | 40 | MVP |
-| CGO-104 | Băng | Một cấp | 40 | 42 | MVP |
-| CGO-109 | Đồ Trái Đất | Một cấp | 65 | 76 | MVP |
-| CGO-113 | Nước tinh khiết | Một cấp | 50 | 64 | MVP |
-| CGO-151 | Driftmoth | Chết, 1 sao, 2 sao, 3 sao | Chết 20, 1 sao 30, 2 sao 40, 3 sao 45 | Sống 1 sao 65, chết TBD | MVP |
-| CGO-152 | Skitter Ray | Chết, 1 sao, 2 sao, 3 sao | Chết 35, 1 sao 60, 2 sao 75, 3 sao 90 | Sống 1 sao 75, chết TBD | MVP |
-| CGO-153 | Sting Krill | Chết, 1 sao, 2 sao, 3 sao | Chết 30, 1 sao 45, 2 sao 55, 3 sao 70 | Sống 1 sao 55, chết TBD | MVP |
-| CGO-154 | Arc Eel | Chết, 1 sao, 2 sao, 3 sao | Chết 90, 1 sao 140, 2 sao 175, 3 sao 210 | Sống 1 sao 400, chết TBD | MVP |
+| CGO-101 | Bộ vá vỏ | Một cấp | 35 | 42, khi còn là phế liệu | MVP |
+| CGO-115 | Cáp kéo tàu | Một cấp | 50 | Không có, món mới | MVP |
+| CGO-116 | Bình đẩy | Một cấp | 55 | Không có, món mới | MVP |
+| CGO-161 | Lõi lọc khí | Chết, 1 sao, 2 sao, 3 sao | Chết 30, 1 sao 40, 2 sao 50, 3 sao 55 | Không có, món mới | MVP |
+| CGO-162 | Tấm chắn nhiệt | Chết, 1 sao, 2 sao, 3 sao | Chết 45, 1 sao 60, 2 sao 75, 3 sao 90 | Không có, món mới | MVP |
+| CGO-163 | Thuốc tê | Chết, 1 sao, 2 sao, 3 sao | Chết 40, 1 sao 55, 2 sao 70, 3 sao 80 | Không có, món mới | MVP |
+| CGO-164 | Pin khởi động | Chết, 1 sao, 2 sao, 3 sao | Chết 110, 1 sao 150, 2 sao 185, 3 sao 220 | Không có, món mới | MVP |
 | CGO-111 | Cơ khí | Một cấp | TBD-30 | Không dùng số cũ | Sau MVP |
 | CGO-112 | Điện tử | Một cấp | TBD-30 | Không dùng số cũ | Sau MVP |
 | CGO-211 | Hợp kim | Một cấp | TBD-30 | Không dùng số cũ | Sau MVP |
@@ -218,10 +215,10 @@ Hệ số giá theo phẩm cấp:
 
 | Phẩm cấp | Hệ số so với sống 1 sao | Ngưỡng HP lúc bắt | Nhãn |
 |---|---|---|---|
-| Chết | 0,58 đến 0,67 tùy loài | HP về 0 | PROPOSED |
+| Chết | 0,73 đến 0,75 tùy món | HP về 0 | PROPOSED |
 | Sống 1 sao | 1 | Dưới 30% | REFERENCE |
-| Sống 2 sao | 1,25 | Từ 30% đến dưới 70% | REFERENCE |
-| Sống 3 sao | 1,5 | Từ 70% trở lên | REFERENCE |
+| Sống 2 sao | 1,23 đến 1,27 tùy món | Từ 30% đến dưới 70% | PROPOSED, tham chiếu 1,25 |
+| Sống 3 sao | 1,38 đến 1,5 tùy món | Từ 70% trở lên | PROPOSED, tham chiếu 1,5 |
 
 Hệ số chỉ là công cụ để người thiết kế điền giá. Trong game, mỗi cấp là một giá cố định đã ghi sẵn.
 
