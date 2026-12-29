@@ -316,7 +316,7 @@ Luật Giờ giao thương ở [tram-va-cang.md](tram-va-cang.md), giá và Tall
 
 #### Hình kiện hàng ở cảng (HCH-04, 05, 06, 14, GD-180, PROPOSED)
 
-Mọi chỗ chỉ thành phẩm dùng chung một hình kiện CGO (`art/C/36-kien-hang/xuat`): thẻ đơn, quầy, đang cầm, ô cất, menu còn lại. Không dùng biểu tượng nguyên liệu thô.
+Cỡ và vị trí không phụ thuộc món (hình và tên món sẽ đổi ở GD-183, giữ tên file). Mọi chỗ chỉ thành phẩm dùng chung một hình CGO của món đó: thẻ đơn, quầy, đang cầm, ô cất, menu còn lại. Không dùng biểu tượng nguyên liệu thô.
 
 | Chỗ | Cỡ điện thoại 962x325 | Cỡ máy tính 1920x1080 |
 |---|---|---|
@@ -326,7 +326,10 @@ Mọi chỗ chỉ thành phẩm dùng chung một hình kiện CGO (`art/C/36-ki
 | Sao trên thẻ | 16 px | 26 px |
 | Sao ở quầy, đang cầm, ô cất | 9 px, dưới hình | 16 px, dưới hình |
 
-- Sao chỉ có ở hàng Driftlife (CGO-151 đến 154): vẽ 1 đến 3 sao đặc màu hổ phách, không vẽ sao rỗng, không viết số "3★". Hàng vật liệu không có sao. Mẫu chết giữ dấu "✕ Chết".
+- Sao chỉ có ở hàng làm từ Driftlife: vẽ 1 đến 3 sao đặc màu hổ phách, không vẽ sao rỗng, không viết số "3★". Hàng vật liệu không có sao. Mẫu chết giữ dấu "✕ Chết".
+- Sao luôn vẽ trên cùng, ô bên cạnh không che được.
+- Menu còn lại: tối đa 4 dòng (G7), mỗi dòng có hình, tên món và số còn (mục 2.13). Hết suất thì hình mờ, chữ "Hết suất" thay số, điện thoại thay cả tên và số.
+- Thanh kiên nhẫn trên thẻ giữ luật HCH-06 (đổi hình ở 50% và 25%), ảnh chỉ phác.
 - Tàu vội: máy tính giữ dòng "Dock {n}: Tàu vội" trên thẻ đơn. Điện thoại không thêm chữ, đặt dấu đồng hồ bấm giờ 16 px ở góc phải trên của thẻ.
 - Ảnh trước và sau: `ux/wireframe-png/kien-hang/`, dựng bằng `ux/ve-kien-hang.py`.
 
@@ -487,6 +490,53 @@ Luật chung:
 5. Không bước nào đòi vật liệu người chơi chưa chắc có (chuong-1.md mục 7).
 6. Chuỗi mốc (GD-166, PROPOSED): tỉnh dậy, bay và nhặt, khoan, sửa neo, đơn đầu cho Tikko ngay tối ngày 1, Cinder và kéo buồng Ingrid, Xưởng, Bộ kích nguồn, Linh đọc hình vẽ, Khoang liên lạc và Cảng đủ ba dock. Khu boss mở khi có Linh và đơn đầu, van ở Shop, đi đêm khi có đơn đầu và Xưởng. Mốc định nghĩa ở [chuong-1.md](chuong-1.md) và [cot-truyen.md](cot-truyen.md).
 7. Mỗi lúc một dòng. Hai bước cùng kích thì bước sau chờ bước trước tắt, cách 2 giây. Người chơi đã tự làm được việc nào thì không hiện dòng của việc đó. Cảnh báo Oxy (T62, T63) chen lên trước mọi dòng dạy.
+
+#### Bộ câu ngày 1 (GD-181, PROPOSED, vào bản 148)
+
+GDM duyệt 2026-12-29. Mục này thắng bảng kịch bản, bảng T và mục 2.13 cho các mã dưới đây. `strings.tsv` đổi cùng lúc với mã game ở bản 148 (test so chữ từng câu).
+
+Ngày 1 còn 5 câu dạy và 3 câu cảnh báo, mỗi câu tối đa 6 từ, mỗi lúc một câu, làm được là tắt.
+
+| Mã | Câu (máy tính) | Câu (điện thoại) | Tắt khi |
+|---|---|---|---|
+| T01 | {move} tới vòng sáng | Đi tới vòng sáng | Tới vòng |
+| T06 | Hết Oxy là thua chuyến | Hết Oxy là thua chuyến | 8 giây. Hiện ngay khi ra ngoài lần đầu, nhặt món không tắt |
+| T08 | Giữ {tool} tới khi vỡ | Giữ Khoan tới khi vỡ | Vỡ 1 node |
+| T09 | Bay về hành lang sáng | Bay về hành lang sáng | Về tới trạm |
+| T23 | Lấy hàng, giao cho tàu | Lấy hàng, giao cho tàu | Giao xong |
+| T62 | Oxy còn nửa. Tính đường về. | như máy tính | 8 giây |
+| T63 | Oxy sắp hết. Về ngay! | như máy tính | 8 giây hoặc đã về |
+| T60 | Xa quá bị đẩy vào | như máy tính | 8 giây |
+
+Ô mục tiêu khi cần sửa neo ghi "Sửa Khoang neo cho tàu ghé". Đây là mục tiêu, không tính là câu hướng dẫn.
+
+Bỏ chữ, thay bằng dấu hiệu trong cảnh:
+
+| Mã | Dấu hiệu |
+|---|---|
+| T02 | Ô mục tiêu nháy khi đổi |
+| T03 | Nút Sẵn sàng nhấp nháy |
+| T04 | Vòng sáng ở đích, điện thoại thêm cần trái nhấp nháy |
+| T07 | Nút việc nảy, món sáng viền |
+| T11 | Ô kg nảy mỗi lần nhặt |
+| demo.drill | Ô khoan nhấp nháy khi đứng cạnh quặng |
+| T38 | Vòng giữ đầy dần quanh nút |
+| T12 | Nút Sửa sáng, mũi tên ở Khoang neo |
+| T21 | Nút Mở bán nhấp nháy |
+| T23, T24 | Gộp thành T23, vòng sáng chuyển từ quầy sang dock |
+| T31 | Thanh Oxy nháy đoạn vừa mất |
+| T61 | Đèn ở miệng hốc |
+| T64 | Không có, nút đã ghi tên và giá |
+| T65 | Tờ hình bay vào nút Sổ tay |
+| demo.run | Nút Chạy nhấp nháy |
+
+Một ô phím tính là một từ. Điện thoại ở T09: nút Về trạm nhấp nháy khi vào hành lang.
+
+Không đổi: câu trong trận Scrapmaw (gồm T19, T39, T14, T63), chữ màn thua (T53). T14 ngoài trận hiện từ ngày 2, Driftmoth không có đòn.
+
+T22 (tàu chờ có hạn) dời sang phiên bán thường đầu tiên, vì đơn đầu không hết giờ.
+
+Ngày 2, con Driftmoth đầu tiên đứng yên để tập bắt (luật 45a ở [combat-driftlife.md](combat-driftlife.md)). Một câu T13 "Giữ {tool} tới đầy vòng", dấu trỏ ghim đúng con đó, tắt khi bắt được, con chết hoặc hết giờ. T19 và T39 bỏ ngoài trận boss.
 
 ```mermaid
 flowchart TD

@@ -52,18 +52,20 @@ for W,H in ((962,325),(1920,1080)):
     if ph:
         x,y,w_,d,c=152,180,132,34,30
     else:
-        x,y,w_,d,c=97,764,170,68,64
+        x,y,w_,d,c=60,764,224,68,64
     v.box(x,y,w_,d*4+8)
     for i,(ma,ten,so) in enumerate(ds):
         cy=y+4+d*i+d/2; v.hang(ma,x+6+c/2,cy,c)
         if ph: v.chu(x+c+12,cy,ten,13)
-        v.chu(x+w_-8,cy,so,13 if ph else 26,neo='rm')
+        else: v.chu(x+c+14,cy-13,ten,20)
+        v.chu(x+w_-8,cy if ph else cy+14,so,13 if ph else 24,neo='rm')
     # quầy và trên tay: hình to, sao đặt ngay dưới
     c,s_=(28,9) if ph else (56,16)
     vi=[(151,392,180,3),(104,414,196,0),(151,456,168,1)] if ph else [(151,714,585,3),(104,775,632,0),(151,885,560,1)]
     for ma,x,y,n in vi:
         r=c/2+3; v.d.ellipse(v.p(x-r,y-r,x+r,y+r),fill=NAVY,outline=NET,width=SS)   # đĩa nền như game đang vẽ
         v.hang(ma,x,y,c)
+    for ma,x,y,n in vi:   # sao vẽ sau mọi đĩa, không ô nào che được
         if n:
             w_=n*(s_+1)-1; v.d.rounded_rectangle(v.p(x-w_/2-3,y+c/2-1,x+w_/2+3,y+c/2+s_+2),4*SS,fill=NAVY,outline=NET,width=SS)
             v.sao(x-w_/2,y+c/2+1,n,s_)
