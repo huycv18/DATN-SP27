@@ -1,6 +1,6 @@
 # Giá bảy món (GD-183, bước cân giá)
 
-gd-economy, 2026-12-29. Trạng thái: PROPOSED, chờ GDM. Chưa sửa `config/chuong-1/`. Giá nâng cấp và van giữ nguyên.
+gd-economy, 2026-12-29. Trạng thái: chọn phương án A, đồ sửa trạm giữ như nay (Lead 2026-12-29 "Giữ như nay"). Phương án B bỏ. Chưa sửa `config/chuong-1/`. Giá nâng cấp và van giữ nguyên.
 
 **Kết luận:** bộ giá dưới đây đưa Tally mỗi phiên của người trung bình về 1.193 tới 1.290, bằng mức 10% quanh 1.170 (trần 1.287). Nhưng món trộn ăn thêm Mảnh vỏ và Quặng, nên chương dài thêm khoảng 11 tới 16 phút. Muốn giữ người trung bình mua Oxy dưới 120 phút thì phải giảm đồ sửa trạm (phương án B).
 
