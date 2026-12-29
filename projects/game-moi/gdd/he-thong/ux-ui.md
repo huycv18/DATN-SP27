@@ -151,7 +151,7 @@ Ví dụ: buổi tối bạn muốn bán, bạn bấm Giờ giao thương ở UI
 | UI-36 | Ở: đã thoát an toàn. Làm: xem loot mang về. Về: Tiếp tục. | Tiếp tục |
 | UI-37 | Ở: đã xong chuyến, nhóm còn người ngoài. Làm: theo dõi đồng đội, đổi người đang xem, không tương tác. Về: tự sang trạm khi cả nhóm xong. | Đổi người theo dõi |
 | UI-39 | Ở: cả nhóm vừa xong chuyến, chơi từ 2 người. Làm: xem từng người Thoát hay Thất bại, mang về và mất gì, thấy đồ đã vào kho chung đúng một lần. Về: Tiếp tục. | Tiếp tục |
-| UI-14 | Ở: cảng trước phiên. Làm: chọn loại sản phẩm, phẩm cấp và số lượng tối đa, xem nguyên liệu sẽ nạp. Cảng chạy tạm thì chỉ chọn được phế liệu, hàng khác ghi "Sửa xong cảng mới bán được". Về: Quay lại, chưa trừ gì. | Mở bán |
+| UI-14 | Ở: cảng trước phiên. Làm: chọn loại sản phẩm, phẩm cấp và số lượng tối đa, xem nguyên liệu sẽ nạp. Cảng chạy tạm thì chỉ chọn được Bộ vá vỏ, hàng khác ghi "Sửa xong cảng mới bán được". Về: Quay lại, chưa trừ gì. | Mở bán |
 | UI-40 | Ở: cảng đang bán, thời gian chạy. Làm: lấy thành phẩm, giao đúng loại, bảo trì, phục vụ dịch vụ. Về: hết giờ thì sang báo cáo. | Giao hàng |
 | UI-46 | Ở: UI nhỏ cạnh thiết bị hoặc tàu. Làm: thao tác bảo trì hoặc dịch vụ, có thể từ chối dịch vụ. Về: xong hoặc rời ra. | Làm thao tác |
 | UI-43 | Ở: phiên bán vừa đóng. Làm: xem doanh thu, dịch vụ, uy tín, nguyên liệu mất. Cảng chạy tạm thì bỏ dòng Dịch vụ và Uy tín, thêm ô Tikko bán 1 bình Oxy mỗi tối, kể cả tối đầu, giá Shop 35 Tally, mua hoặc không (khi Shop mở thì bỏ). Về: Tiếp tục. | Tiếp tục |
@@ -324,6 +324,7 @@ Luật Giờ giao thương ở [tram-va-cang.md](tram-va-cang.md), giá và Tall
 | Món có Driftlife | Mỗi mức sao đang có mẫu là một thẻ riêng (như đang chạy), sao đặc vẽ dưới hình Driftlife trong ô. Mẫu chết giữ dấu "✕ Chết" ở chỗ của sao, trên cả thẻ và ô Sẽ nạp. Sẽ nạp tách ô theo loài và sao |
 | Thành phẩm tồn | Số nhỏ ở góc hình món. Tồn dùng trước, ô nguyên liệu chỉ tính phần phải chế. Dòng "Dùng {n} có sẵn" giữ ở Sẽ nạp |
 | Sẽ nạp | Mỗi nguyên liệu một ô "cần/có", cộng dồn cả menu. Hai món chung nguyên liệu vào cùng một ô. Quá 8 ô thì cuộn |
+| Động cơ giai đoạn 1 chưa lắp (G11b) | Ô Mảnh vỏ và Quặng sắt rộng hết hai cột, bên phải số ghi "còn cần cho động cơ" |
 | Món chưa chọn, không đủ một suất | Hình món mờ, ô nguyên liệu thiếu viền đỏ, số đỏ, dấu "!", nút + tắt |
 | Món đã chọn, hết để thêm (hết cả tồn) | Ô nguyên liệu đã hết nền xám viền đậm, nút + tắt. Không đỏ, không "!" vì menu vẫn đủ |
 | Menu vượt kho (menu chọn sẵn mà kho đã đổi) | Ô ở Sẽ nạp đỏ, có "!", Mở bán tắt |
@@ -418,8 +419,8 @@ Không dự báo số tàu.
 ```
 +------------------------- CHUẨN BỊ PHIÊN BÁN ----------------------------+
 | SẢN PHẨM                        | MENU (2/4 loại)                        |
-| Driftmoth   chết x3   *2 x1     | Phế liệu        [-] 8 [+]     [Bỏ]     |
-| Phế liệu    có thể làm 12       | Driftmoth *2    [-] 1 [+]     [Bỏ]     |
+| Driftmoth   chết x3   *2 x1     | Bộ vá vỏ        [-] 8 [+]     [Bỏ]     |
+| Bộ vá vỏ    có thể làm 12       | Driftmoth *2    [-] 1 [+]     [Bỏ]     |
 |---------------------------------+----------------------------------------|
 | Nguyên liệu sẽ nạp: 6 suất mới, dùng 3 thành phẩm có sẵn                  |
 | (!) Nguyên liệu nạp mà không dùng sẽ mất                                  |
@@ -575,7 +576,7 @@ flowchart TD
   D --> K["Công cụ mới: T49, T59, T50"]
 ```
 
-Phiên bán đầu (PROPOSED I-C1-06, GD-166): mở ngay tối ngày sửa xong khoang neo, ở Cảng chạy tạm một dock ([tram-va-cang.md](tram-va-cang.md) B12b). Một đơn phế liệu CGO-101 chọn sẵn, Tikko không nói tiếng người, chỉ bong bóng hình. Tàu không rời khi người chơi chưa biết làm. Hết giờ thì tối sau Tikko quay lại, kho thiếu thì được cấp đủ 1 suất, người chơi không thể kẹt (LOCKED P-GDM-13). Giao xong: Tally đầu tiên, hình vẽ. Màn báo cáo mỗi tối, kể cả tối đầu, Tikko bán 1 bình Oxy giá 35 Tally. Từ tối ngày 2 là bán tạm (nhiều suất) tới khi KH06 và KH07 cùng Hoạt động.
+Phiên bán đầu (PROPOSED I-C1-06, GD-166): mở ngay tối ngày sửa xong khoang neo, ở Cảng chạy tạm một dock ([tram-va-cang.md](tram-va-cang.md) B12b). Một đơn Bộ vá vỏ CGO-101 chọn sẵn, Tikko không nói tiếng người, chỉ bong bóng hình. Tàu không rời khi người chơi chưa biết làm. Hết giờ thì tối sau Tikko quay lại, kho thiếu thì được cấp đủ 1 suất, người chơi không thể kẹt (LOCKED P-GDM-13). Giao xong: Tally đầu tiên, hình vẽ. Màn báo cáo mỗi tối, kể cả tối đầu, Tikko bán 1 bình Oxy giá 35 Tally. Từ tối ngày 2 là bán tạm (nhiều suất) tới khi KH06 và KH07 cùng Hoạt động.
 
 #### Kịch bản 20 phút đầu (GD-166, PROPOSED)
 
@@ -593,7 +594,7 @@ Mốc phút theo sim người mới (P50 ở `tools/ket-qua/sim-chuong-1.md`: s�
 | 8 tới 9 | Đủ đồ và đã mở hòm: dấu hướng chỉ hành lang, cạnh hòm thứ hai | Bay về | Lối về. Oxy còn 50% thì luôn chỉ về | T09 (hoặc T62) | Về tới trạm |
 | 10 tới 11 | Khoang neo sáng, đường đi ngắn | Sửa | Vật liệu làm trạm sống lại | T12 | Sửa xong |
 | 11 tới 12 | Cảnh: trạm ngừng xoay, trời tối, một dock sáng, tàu nhỏ gọi | Xem | Phần thưởng đầu | Không chữ (cot-truyen.md) | |
-| 12 | Màn chuẩn bị, 1 phế liệu chọn sẵn, nút Mở bán sáng | Mở bán | Nạp hàng | T21 | Mở bán |
+| 12 | Màn chuẩn bị, 1 Bộ vá vỏ chọn sẵn, nút Mở bán sáng | Mở bán | Nạp hàng | T21 | Mở bán |
 | 12 tới 14 | Tikko ở dock 2, bong bóng hình | Lấy thành phẩm, giao | Vòng bán hàng | T22, T23, T24 | Giao xong, thấy Tally |
 | 14 tới 15 | Báo cáo, Tikko chìa bình Oxy kèm đồng Tally rồi đưa tờ hình vẽ | Đọc, mua hoặc không, Tiếp tục | Có Tally, tiêu được ngay. Một điều chưa giải được | T64, T65 | Bấm Tiếp tục |
 | 15 tới 16 | Mục tiêu "Nghỉ ở Buồng ngủ đông", dấu hướng tới KH01 | Đi tới KH01, Ngủ | Một ngày | `lbl.goal_sleep` | Sang ngày 2 |
@@ -642,7 +643,7 @@ Bảy hoạt động mở theo tình huống và mốc, không theo ngày hay H�
 | T17 | Xưởng biến vật liệu thành đồ ngay | Xưởng vừa hoạt động | Một công thức đủ vật liệu | Chọn công thức, bấm Chế | Chế xong 1 món | D-ST-04 |
 | T40 | Bộ kích nguồn mở cửa khóa | Chế được Bộ kích nguồn, tới cửa khóa trong Cinder | Cửa khóa chắn lối tới khu trong | Tương tác cửa, chìa không chiếm ô Toolbelt | Cửa mở | chuong-1.md mục 1 |
 | T41 | Dụng cụ cho từng loại vật liệu | Mua xong Thermal Cutter hoặc Salvage Cutter | Node băng và xác gắn cứng trên đường | Đổi ô Toolbelt, khai thác | Khai thác 1 lần | D-EXP-13 |
-| T21 | Chọn Menu, nạp đủ nguyên liệu | Mở UI-14 lần đầu (tối ngày sửa xong neo) | Cảng chạy tạm, 1 phế liệu chọn sẵn, nút Mở bán sáng | Bấm Mở bán | Mở bán | D-TRADE-09, D-TRADE-11 |
+| T21 | Chọn Menu, nạp đủ nguyên liệu | Mở UI-14 lần đầu (tối ngày sửa xong neo) | Cảng chạy tạm, 1 Bộ vá vỏ chọn sẵn, nút Mở bán sáng | Bấm Mở bán | Mở bán | D-TRADE-09, D-TRADE-11 |
 | T22 | Tàu đặt đơn, kiên nhẫn chạy từ lúc đó | Tàu đầu tiên vào dock | Bong bóng trên tàu | Chỉ nhìn | Sau 8 giây hoặc lấy hàng | D-TRADE-05 |
 | T23 | Máy tự chế, bạn lấy thành phẩm | Thành phẩm đầu tiên xong | Quầy thành phẩm sáng | Bấm Lấy | Lấy được | D-TRADE-01 |
 | T24 | Giao đúng loại cho tàu đang gọi | Cầm thành phẩm đầu | Dock của tàu sáng | Đi tới, bấm Giao | Giao xong, thấy Tally | D-TRADE-21 |
