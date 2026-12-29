@@ -34,7 +34,7 @@ Link: https://claude.ai/artifact/DpJKfUbVkGY29EGuA6dXme (đăng 2026-11-26). M�
 
 ## Web công khai (GitHub Pages)
 
-**Lead bảo gỡ 2026-12-29** ("Gỡ trang wiki cũ trên GitHub Pages xuống đi"), CHƯA gỡ được: API GitHub trả 422 "Deactivating GitHub pages for this repository is not allowed". Muốn đăng lại phải được Lead bảo, dựng bản mới rồi mới bật Pages.
+**Lead bảo gỡ 2026-12-29** ("Gỡ trang wiki cũ trên GitHub Pages xuống đi"), đã thay bằng trang trống (e51ca32d trên `gh-pages`, Lead: "Đẩy trang trống"). GitHub không cho tắt hẳn Pages qua API (422). Muốn đăng lại phải được Lead bảo, dựng bản mới rồi mới bật Pages.
 
 Link: https://huycv18.github.io/DATN-SP27/ (bật 2026-11-26, Lead: "Cho đẩy và bật"). Ai có link cũng xem được, không cần đăng nhập. Trang chạy từ nhánh `gh-pages`, nhánh này chỉ chứa bản dựng, không có lịch sử chung với `main`.
 
