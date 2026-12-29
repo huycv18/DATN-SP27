@@ -153,6 +153,45 @@ Chương xuất hiện và chức năng K12 đầy đủ:
 | Amara | 2 | Nghiên cứu và nuôi Driftlife |
 | Yusuf | 3 | Thêm bến và tiện ích cảng |
 
+#### Sinh hoạt trong trạm (GD-182, đợt 82)
+
+Ingrid và Linh là model 3D và đi lại trong trạm (LOCKED, Lead 2026-12-29). Số và lịch là PROPOSED. Chỉ có sáu việc, không có nhu cầu, tâm trạng hay hệ mô phỏng.
+
+| # | Việc | Khi nào | Hết khi |
+|---|---|---|---|
+| 1 | Làm việc ở chỗ của mình | Mặc định | 25 đến 45 giây thì chọn việc 2 hoặc làm tiếp |
+| 2 | Đi một vòng: tới một chỗ hay tới, đứng 6 đến 12 giây, quay về | Sau mỗi 60 đến 90 giây làm việc | Về tới chỗ làm |
+| 3 | Gặp người kia: dừng, quay mặt nhìn nhau 3 giây | Cách nhau dưới 1,2 u, không quá một lần mỗi 60 giây | Hết 3 giây, làm tiếp việc đang dở |
+| 4 | Ngoái nhìn người chơi: chỉ xoay đầu, tối đa 70 độ, mất 0,3 giây, không dừng việc | Người chơi gần nhất dưới 2 u | Người chơi ra ngoài 2,5 u |
+| 5 | Nói chuyện: dừng, quay cả người về người hỏi trong 0,4 giây | Người chơi bấm nói | Đóng khung thoại, chờ 1 giây rồi làm tiếp |
+| 6 | Về Buồng ngủ đông, ngồi cạnh buồng của mình | Cuối ngày | Sang ngày mới |
+
+| Buổi | Ingrid | Linh |
+|---|---|---|
+| Sáng, Chiều | Ở Xưởng | Ở Khoang liên lạc |
+| Tối, có phiên bán | Ở Xưởng | Ở bàn liên lạc suốt phiên, không đi vòng |
+| Tối, xong phiên hoặc đã bỏ qua hay đi đêm về | Việc 6 | Việc 6 |
+| Phòng của người đó chưa sửa | Ở cạnh buồng của mình ở KH01 (GD-136), chỉ làm việc 3, 4, 5 và đứng hoặc ngồi nhìn quanh | Như Ingrid |
+
+| Nét | Ingrid | Linh |
+|---|---|---|
+| Chỗ làm | Cạnh bàn chế của Xưởng | Cạnh bàn liên lạc |
+| Động tác làm việc | Đập búa 4 đến 6 nhát, đo, thỉnh thoảng lau trán | Bấm bảng, áp tay vào tai nghe đứng nghe, gật đầu |
+| Chỗ hay tới | Trung tâm (nhìn về động cơ), cửa sổ gần nhất, Khoang liên lạc | Trung tâm, cửa sổ gần nhất, Xưởng |
+| Ở chỗ tới | Đứng chống hông nhìn, hoặc ngồi nghỉ | Đứng nghiêng đầu nhìn, hoặc ngồi xem máy bảng |
+| Dáng đi (nền GD-168, mục 7.4) | Theo cột Jonas nhưng nhanh và dứt hơn: 1,2 u/s, gót đặt nặng, tay vung ít, nhìn thẳng | Theo cột Niamh: 1,4 u/s, bước nhẹ, cứ 3 đến 5 giây ngoái nhìn một bên trong 0,6 giây |
+
+Không làm phiền người chơi:
+
+1. Chức năng phòng mở ở máy, NPC đang ở đâu cũng dùng được.
+2. Người chơi đi xuyên qua NPC (LOCKED T5). Bỏ vùng chặn tròn 0,45 u quanh NPC (GD-136) vì người đi lại mà chặn sẽ kẹt đường.
+3. Điểm đứng cách điểm bấm máy và cửa ít nhất 0,8 u. Đi ngang cửa thì đi thẳng, không dừng. Không NPC nào ở trong vùng đó quá 2 giây.
+4. Khi mũi tên mục tiêu chỉ vào một người hoặc người đó có thoại truyện chờ nói: đứng yên ở chỗ làm (phòng chưa sửa thì cạnh buồng), đi về đó nếu đang ở ngoài, mũi tên chỉ sẵn vào chỗ làm.
+5. Không tìm được đường hoặc quá giờ dự kiến 5 giây thì bỏ việc, về chỗ làm. Lúc vào cảnh trạm, NPC đã đứng sẵn ở chỗ theo buổi, không diễn đường đi.
+6. Co-op: máy host quyết chỗ đứng và việc đang làm, mọi máy thấy như nhau. Ngoái nhìn tính theo người chơi gần nhất.
+
+Ví dụ: chiều ngày 2, Ingrid gõ xong một lượt búa rồi đi ra Trung tâm. Gặp Linh ở giữa đường, hai người nhìn nhau 3 giây. Việt chạy tới, Ingrid chỉ liếc theo. Việt bấm nói thì Ingrid dừng và quay lại.
+
 ### 2b.3 Thương nhân The Veyl (TR-1 đến TR-5)
 
 Mỗi chủng một rig và hình khối riêng, để người chơi đọc chủng tộc từ xa rồi mới đến tên. Tính cách theo `cot-truyen.md`. Tính cách chỉ đổi lời, dáng và biểu cảm: không thương nhân nào có sở thích hàng, giá riêng hay mặc cả được. Món mỗi tàu gọi chọn đồng đều trong các loại còn khả dụng và giá cố định (LOCKED D-TRADE-13, D-TRADE-30, luật ở `tram-va-cang.md`). "Mặc cả" ở bảng clip là diễn, không phải cơ chế. Tàu: Tikko TA01, Ilsume TA04, Vaeth TA05, Dromm TA06, Nhem TA10, Maro TA08 (Bram TA03).
@@ -245,7 +284,7 @@ Lính The Wardens: một bộ giáp tông tối xanh tím đường lục acid d
 
 ## 7. Yêu cầu cho art, UI, tutorial, audio (gửi GDM để vào tab Assets)
 
-Yêu cầu chung: nhân vật người chơi là model 3D dựng từ tranh 2D (Lead 2026-12-24), NPC và thương nhân là 2D vector. Rig xương, bóng đổ phẳng 2 mức, viền theo màu tối của vùng, bảng màu theo mục 3. Thời lượng clip theo giây (ước), loop ghi chú.
+Yêu cầu chung: nhân vật người chơi là model 3D dựng từ tranh 2D (Lead 2026-12-24), Ingrid và Linh đứng trong trạm cũng là model 3D, cùng bộ xương và cách tô với người chơi, theo đúng tranh 2D đã duyệt, không mang màu slot (Lead 2026-12-29). Chân dung trong khung thoại và thương nhân (Tikko ở trên tàu) giữ 2D vector. Rig xương, bóng đổ phẳng 2 mức, viền theo màu tối của vùng, bảng màu theo mục 3. Thời lượng clip theo giây (ước), loop ghi chú.
 
 Nhân vật người chơi là model 3D quay theo hướng (`nguoi-choi.md` 7c), mỗi động tác làm một lần trên bộ xương chung, không nhân theo hướng vẽ (GD-150, `briefs/dot58-xuong-va-chuyen-dong.md`). Ngoài không gian nhân vật lơ lửng, không động tác nào có chân chạm sàn. Toàn bộ số trong 7.1 và 7.2 là PROPOSED, trừ thời gian và tốc độ đã có ở `nguoi-choi.md`, `vat-pham.md` và config.
 
@@ -458,8 +497,8 @@ Clip riêng NPC MVP (rig nhân loại cho Ingrid và Linh, rig Oru cho Tikko):
 
 | Nhân vật | Clip (giây, loop) | Số clip | Biểu cảm | Nhãn |
 |---|---|---|---|---|
-| Ingrid | Idle 2,0 loop, Đập búa 0,8 loop, Đo 0,6, Vui khi sửa được 1,0 | 4 | 5 (bình thường, bực, tập trung, vui, mệt) | MVP |
-| Linh | Idle 2,0 loop, Bấm bảng 0,8 loop, Đứng nghe 1,5 loop, Cười ngượng 0,8 | 4 | 5 (bình thường, lịch sự, bối rối, lo, cười ngượng) | MVP |
+| Ingrid | Idle 2,0 loop, Đập búa 0,8 loop, Đo 0,6, Vui khi sửa được 1,0, Đi (lặp), Ngồi nghỉ 3,0 loop | 6 | 5 (bình thường, bực, tập trung, vui, mệt) | MVP |
+| Linh | Idle 2,0 loop, Bấm bảng 0,8 loop, Đứng nghe 1,5 loop, Cười ngượng 0,8, Đi (lặp), Ngồi nghỉ 3,0 loop | 6 | 5 (bình thường, lịch sự, bối rối, lo, cười ngượng) | MVP |
 | Tikko | Idle 1,5 loop, Nói 1,0 loop, Mặc cả 0,8, Vui 0,8, Bối rối 0,8, Rời đi 1,2 | 6 | 5 (tò mò, mê mẩn, bối rối, mặc cả, vui) | MVP |
 
 Danh sách yêu cầu để GDM đưa vào tab Assets:
@@ -477,7 +516,7 @@ Danh sách yêu cầu để GDM đưa vào tab Assets:
 | CHR-ANIM | Động tác người chơi (bảng 7.1: trạm, không gian, dụng cụ) | 17, 18 và 9 | MVP |
 | CHR-ANIM-PC-IDLE | Clip idle riêng 4 preset (bảng 7.2) | 4 | MVP |
 | CHR-PROP-HOM | Hòm buồng ngủ đông của người đã mất: buồng đóng nắp kim loại kín, biển tên trên nắp, tên là chữ của game. Một asset dùng chung cho mọi buồng tắt | 1 | MVP |
-| CHR-ANIM-NPC | Clip riêng Ingrid, Linh, Tikko | 14 (bảng dưới) | MVP |
+| CHR-ANIM-NPC | Clip riêng Ingrid, Linh, Tikko | 18 (bảng dưới) | MVP |
 | CHR-RIG | Rig nhân loại, rig Oru (Tikko, TA02), rig trẻ em (Wren) | 2 MVP, 3 tổng | MVP |
 | CHR-TA02 | Biến thể màu Oru không tên cho TA02 | 1 | MVP |
 | CHR-FACE-B | Biến thể B của 4 preset cho người vào sau | 4 | Sau MVP |
@@ -572,3 +611,4 @@ Kiểm: không hồ sơ nào đổi theo số người ngoài số preset hiển
 | 2026-12-29 | GD-168: thêm mục 7.4, khoảng góc khớp đi, chạy nhẹ, chạy ở Cảng cho bốn người, độ trễ tay, tỉ lệ nhún đầu, kèm nguồn | Đợt 70, chạy nhẹ mà đùi nhấc như nước rút | gd-character |
 | 2026-12-29 | GD-172: động tác Phanh thành động tác hãm tự chạy khi thả tay | Lead bỏ phanh | gd-character |
 | 2026-12-29 | GD-168: nới hàng đạp và 8 ô theo số đo bản dựng 1469d47e | Chân và bàn chân model ngắn, giữ nhịp bước và không ngồi xổm | gd-character |
+| 2026-12-29 | GD-182: Ingrid và Linh thành model 3D, thêm luật sinh hoạt (2b.2), thêm clip đi và ngồi nghỉ | Lead 2026-12-29 | gd-character |
