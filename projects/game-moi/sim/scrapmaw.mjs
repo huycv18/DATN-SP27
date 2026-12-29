@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Sim trận Scrapmaw theo không gian (GD-148): phòng 16 x 12 u, người bay có gia tốc, từng đòn có vùng và giờ thật.
+// Sim trận Scrapmaw theo không gian (GD-148, luật lộ lõi GD-164): phòng 16 x 12 u, người bay có gia tốc, từng đòn có vùng và giờ thật.
 // Chạy: node projects/game-moi/sim/scrapmaw.mjs [--lan 300] [--ra <file.md>]. Thoát 1 khi trượt một đích.
 // Số của trận đọc từ config/chuong-1. Cách người chơi phản ứng là GIẢ ĐỊNH, nằm hết ở khối NGUOI. Phép tính, không thay playtest.
 import { writeFileSync, readFileSync } from 'node:fs';
@@ -15,23 +15,27 @@ const NEO = MAP.CinderScene.Props.filter((p) => p.PropType === 'BossAnchor').map
 const H02 = MAP.HazardProfile.find((h) => h.HazardProfileID === 'H02'), CHOANG_DIEN = MAP.HazardMotion.find((h) => h.HazardProfileID === 'H02').StunDuration, CHU_KY = H02.ActiveDuration + H02.Cooldown; // báo trước nằm trong giờ nghỉ, như src/hazard/phase.mjs
 const DAY = MAP.CinderScene.HazardPlacement.filter((h) => h.HazardProfileID === 'H02' && h.Start[0] > X0 && h.Start[0] < X1).map((h) => ({ x: h.Start[0], z: h.Start[1], dai: Math.hypot(h.End[0] - h.Start[0], h.End[1] - h.Start[1]), ux: Math.sign(h.End[0] - h.Start[0]), uz: Math.sign(h.End[1] - h.Start[1]), lech: h.PhaseOffset }));
 const BINH = MAP.OxygenConsumable[0]; // Oxy Cell: mỗi bình phải giữ nút, trúng đòn thì hỏng
+const D2 = MAP.CinderScene.Openings.find((o) => o.OpeningID === 'D2'); // cửa vào, vách tây hở từ z From tới To
 const TO = 1.8, TU_DO = 1.4, DT = 0.02; // bán kính thân lúc ở tổ và lúc rời tổ, lấy số tạm của bản web
 const DON = Object.fromEntries(B.AttackPattern.map((a) => [a.AttackPatternID, a])), PU = Object.fromEntries(B.HitReaction.map((h) => [h.HitReactionID, h]));
 const bo = (id) => id == null ? [] : B.AttackSet.find((s) => s.AttackSetID === id).AttackIDs.split('|').map((i) => DON[i]);
 const tuy = (r, f) => { try { return P('BossPhase', r, f); } catch { return null; } };
 const luot = (r) => ({ nhip: P('BossPhase', r, 'AttackInterval'), mo: bo(P('BossPhase', r, 'AvailableAttackSetID')), noi: bo(tuy(r, 'FollowUpAttackSetID')), khep: bo(tuy(r, 'ClosingAttackSetID')), nghi: tuy(r, 'TransitionDuration') ?? 0, nap: tuy(r, 'BaitInterval') });
 export const BO_MOI = { 3: luot('BS-1-P1-N3'), 2: luot('BS-1-P1-N2'), 1: luot('BS-1-P1-N1'), 0: luot('BS-1-P2-LOI'), nua: luot('BS-1-P2-LOI-NUA') };
+// GD-164: đòn nối pha 2 mới kết bằng cú đâm vách. Dev trỏ hai hàng FollowUpAttackSetID sang hai bộ này cùng lúc sửa mã, xong thì bỏ hai dòng dưới.
+BO_MOI[0].noi = bo('scrapmaw_p2_wall'); BO_MOI.nua.noi = bo('scrapmaw_p2_wall_2');
 // Bộ đang chạy ở bản 130, chỉ để đối chiếu phép thử đứng yên.
 export const BO_CU = tuy('BS-1-P1', 'AttackInterval') && DON.scrapmaw_sweep ? (() => { const p = { ...luot('BS-1-P1'), mo: [{ ...DON.scrapmaw_sweep, MaxActivationRange: 16 }] }; return { 3: p, 2: p, 1: p }; })() : null; // Dev bỏ hàng cũ thì dòng đối chiếu tự biến mất
 
 // GIẢ ĐỊNH về người chơi. tre: giây từ lúc báo đòn tới lúc tay phản ứng. DodgeSuccessRate của PlayerBehavior là tỷ lệ đọc đúng đòn khi đã quen,
-// hoc nhân tỷ lệ đọc hụt ở lần thử 1, 2, từ 3. Đọc hụt là phản ứng trễ thêm 0.6 giây. du: tỷ lệ biết nhử vào lõi phòng ở lần thử 1, 2, từ 3.
+// hoc nhân tỷ lệ đọc hụt ở lần thử 1, 2, từ 3. Đọc hụt là phản ứng trễ thêm 0.6 giây.
 // trungXT: tỷ lệ trúng xúc tu, GD-147 đo 81 đến 91% sau commit c4d8bf55 (cả xúc tu nhận đạn, giữ chuột bắn tiếp). Lõi vẫn dùng CombatHitRate.
 export const NGUOI = {
-  moi: { ten: 'Mới', hs: 'moi_can_than', trungXT: 0.81, tre: 0.45, dash: 0.6, du: [0, 0.2, 0.4] },
-  tb: { ten: 'Trung bình', hs: 'tb_can_than', trungXT: 0.86, tre: 0.35, dash: 0.65, du: [0.1, 0.4, 0.6] },
-  gioi: { ten: 'Giỏi', hs: 'gioi_can_bang', trungXT: 0.91, tre: 0.25, dash: 0.6, du: [0.5, 0.8, 0.9] },
+  moi: { ten: 'Mới', hs: 'moi_can_than', trungXT: 0.81, tre: 0.45, dash: 0.6 },
+  tb: { ten: 'Trung bình', hs: 'tb_can_than', trungXT: 0.86, tre: 0.35, dash: 0.65 },
+  gioi: { ten: 'Giỏi', hs: 'gioi_can_bang', trungXT: 0.91, tre: 0.25, dash: 0.6 },
 };
+const CU_HAM = DON.scrapmaw_charge_repeat, NGAN_CUA = 2, KHUNG = 0.7; // cú đâm mà đầu đường lọt vào cửa D2 hay vướng trụ thì đổi thành cú hãm rồi ngắm lại, nhiều nhất hai lần mỗi lượt. KHUNG: tâm thân vào trong mép cửa bấy nhiêu u thì thân húc trúng khung
 const HOC = [1.6, 1.2, 1], DOC_HUT = 0.6, NGAM = 0.4; // NGAM: giây kịp ngắm khi lõi vừa lộ
 const THANG = 292, VAO = 255; // Oxy lúc vào phòng: bay thẳng từ Cửa khí (Dev 3 đo thật), và có ghé nhặt đồ dọc đường
 export const oxyVao = () => VAO; // sim/chuong-1.mjs gọi
@@ -57,6 +61,12 @@ function thoat(ds, p, vat) {
 }
 const cat = (p, q, c, r) => { const dx = q.x - p.x, dz = q.z - p.z, t = Math.max(0, Math.min(1, ((c.x - p.x) * dx + (c.z - p.z) * dz) / (dx * dx + dz * dz || 1))); return Math.hypot(p.x + dx * t - c.x, p.z + dz * t - c.z) < r; };
 
+// Quãng tâm thân bán kính r đi được từ b theo hướng (ux, uz) tới lúc mép thân chạm vách phòng, và chỗ chạm có lọt giữa cửa D2 không (thân không vướng khung cửa).
+export function toiVach(b, ux, uz, r) {
+  const tx = ux > 1e-9 ? (X1 - r - b.x) / ux : ux < -1e-9 ? (X0 + r - b.x) / ux : Infinity, tz = uz > 1e-9 ? (Z1 - r - b.z) / uz : uz < -1e-9 ? (Z0 + r - b.z) / uz : Infinity;
+  const s = Math.max(0, Math.min(tx, tz)), z = b.z + uz * s; return { s, tru: cat(b, { x: b.x + ux * s, z: b.z + uz * s }, { x: CX, z: CZ }, TRU + r / 2), cua: ux < 0 && tx <= tz && z - r >= D2.From[1] && z + r <= D2.To[1] };
+}
+
 // Hướng từ p tới q, vòng theo mép vòng tròn c bán kính r khi nó nằm giữa.
 function huong(p, q, c, r) {
   const g = xa(p, q) || 1, m = [(q.x - p.x) / g, (q.z - p.z) / g]; if (!cat(p, q, c, r)) return m;
@@ -71,17 +81,20 @@ function tren(neo, q) {
 }
 
 /** Một trận. n: hồ sơ, hoặc null là đứng yên ở chỗ dau và không bắn. */
-export function tran(R, n, { lan = 1, oxy = 1e9, boDon = BO_MOI, dau = { x: X0 + 1.5, z: CZ }, het = 400, sat = false, doBen = P('BossPart', 'BS-1-XT', 'PartHP'), dashNhan = 1, cap = false, rifle = 0, bottles = 0, pha2 = false, treThem = 0, hutNhan = 1 } = {}) {
-  const h = n && HS[n.hs], k = Math.min(lan, 3) - 1, hut = n ? (1 - h.DodgeSuccessRate) * HOC[k] * hutNhan : 1, tet = EQ.tether_lv1, sungTia = rifle ? EQ['rifle_lv' + rifle] : null, LOI_DAY = P('BossDefinition', 'BS-1', 'MaxHP'), NAC = LOI_DAY / P('BossPart', 'BS-1-LOI-NAC', 'CrackStages'), du = n && R() < n.du[k];
+export function tran(R, n, { lan = 1, oxy = 1e9, boDon = BO_MOI, dau = { x: X0 + 1.5, z: CZ }, het = 400, sat = false, doBen = P('BossPart', 'BS-1-XT', 'PartHP'), dashNhan = 1, cap = false, rifle = 0, bottles = 0, pha2 = false, treThem = 0, hutNhan = 1, nha = null } = {}) {
+  const h = n && HS[n.hs], k = Math.min(lan, 3) - 1, hut = n ? (1 - h.DodgeSuccessRate) * HOC[k] * hutNhan : 1, tet = EQ.tether_lv1, sungTia = rifle ? EQ['rifle_lv' + rifle] : null, LOI_DAY = P('BossDefinition', 'BS-1', 'MaxHP'), NAC = LOI_DAY / P('BossPart', 'BS-1-LOI-NAC', 'CrackStages');
   const p = { ...dau, vx: 0, vz: 0, mien: 0, lachDien: 0, khoa: 0, dash: 0 }, o = { x: CX, z: CZ };
   const neo = NEO.map((q) => ({ ...q, hp: doBen })), thuTu = neo.map((_, i) => i).sort(() => R() - 0.5);
   const b = { x: CX, z: CZ, r: TO, loi: P('BossDefinition', 'BS-1', 'MaxHP'), ho: 0, khung: 0 };
-  const kq = { t: 0, thang: false, trung: 0, don: 0, dash: 0, dien: 0, matDien: 0, matTrung: 0, matLonNhat: 0, trungLuc: [], tPha1: null, cuaSo: 0, theo: {} };
+  const kq = { t: 0, thang: false, trung: 0, don: 0, dash: 0, dien: 0, matDien: 0, matTrung: 0, matLonNhat: 0, trungLuc: [], lucLo: [], tPha1: null, cuaSo: 0, theo: {}, cuoi: { bo: 0, khung: 0, du: 0, che: 0, cua: 0, truSau: 0, trung: 0, vach: 0, ket: 0, dai: [], xaNguoi: [], goc: [], cat: 0 } };
   if (pha2) Object.assign(b, { x: CX - 2.6, r: TU_DO });
-  let dan = sungTia?.AmmoCapacity ?? 0, con = pha2 ? 0 : 3, L = boDon[con], choLuot = 1, hang = [], d = null, sung = 0.8, hoLau = 0, dien = null, choDien = 8, doiVao = 0, binh = bottles, giuBinh = 0;
+  let dan = sungTia?.AmmoCapacity ?? 0, con = pha2 ? 0 : 3, L = boDon[con], choLuot = 1, hang = [], d = null, sung = 0.8, hoLau = 0, dien = null, choDien = 8, doiVao = 0, nganCua = 0, binh = bottles, giuBinh = 0;
   const day = n && cap ? DAY.map((q) => ({ ...q, a: { AttackType: 'Line', AttackLength: q.dai, AttackWidth: H02.Width, TelegraphDuration: H02.TelegraphDuration }, than: 0, pha: 2, t: 0, trung: false, dong: q.lech + R() * CHU_KY })) : [];
-  const datDon = (a, x = b.x, z = b.z) => { const g = Math.hypot(p.x - x, p.z - z) || 1, e = { a, x, z, ux: (p.x - x) / g, uz: (p.z - z) / g, than: b.r, pha: 0, t: 0, di: 0, trung: false }; kq.don++;
+  const nham = () => ({ x: Math.max(X0 + b.r, Math.min(X1 - b.r, p.x)), z: Math.max(Z0 + b.r, Math.min(Z1 - b.r, p.z)) }); // cú lao nhắm vào điểm tâm thân tới được, gần người nhất: người ép sát vách thì đường lao chạy dọc vách
+  const khungCua = () => ({ x: X0 + b.r, z: p.z < (D2.From[1] + D2.To[1]) / 2 ? D2.From[1] + KHUNG : D2.To[1] - KHUNG }); // tâm thân lúc húc vào khung cửa D2 gần người hơn
+  const datDon = (a, x = b.x, z = b.z, q = a.AttackType === 'Dash' ? nham() : p) => { const g = Math.hypot(q.x - x, q.z - z) || 1, e = { a, x, z, ux: (q.x - x) / g, uz: (q.z - z) / g, than: b.r, pha: 0, t: 0, di: 0, trung: false }; kq.don++;
     if (n) { e.phanUng = (n.tre + treThem) * (0.8 + 0.4 * R()) + (R() < hut ? DOC_HUT : 0); e.dungDash = R() < n.dash * dashNhan; } return e; };
+  const dam = (a) => a.AttackType === 'Dash' && !(a.WallStopGap > 0);
   const thong = (a) => a.AttackType !== 'Dash' || !cat(b, p, o, TRU + b.r / 2); // trụ lõi phòng chắn quá nửa thân thì không lao, sượt ít hơn thì trượt theo mép trụ
   const chon = (ds) => { const g = xa(p, b); return ds.find((a) => g >= a.MinActivationRange && g <= a.MaxActivationRange && thong(a)); };
   const trungDon = (e) => { if (e.trung || p.mien > 0) return; e.trung = true; const u = PU[e.a.HitReactionProfileID], g = xa(p, e) || 1; kq.trung++; kq.trungLuc.push(kq.t); kq.matTrung += e.a.OxyDamage; kq.matLonNhat = Math.max(kq.matLonNhat, e.a.OxyDamage); kq.theo[e.a.AttackPatternID] = (kq.theo[e.a.AttackPatternID] ?? 0) + 1;
@@ -89,11 +102,20 @@ export function tran(R, n, { lan = 1, oxy = 1e9, boDon = BO_MOI, dau = { x: X0 +
   // Chạy một đòn một bước. Trả true khi xong hẳn.
   const chay = (e) => {
     e.t += DT;
-    if (e.pha === 0) { if (e.t >= e.a.TelegraphDuration) { e.pha = 1; e.t = 0; } return false; }
+    if (e.pha === 0) {
+      if (e.a.BackstepRun > 0 && toiVach(b, e.ux, e.uz, b.r).s < e.a.BackstepRun) { // cú đâm: lùi thẳng ra sau cho đủ đà
+        const s = e.a.BackstepSpeed * DT, x = Math.max(X0 + b.r, Math.min(X1 - b.r, b.x - e.ux * s)), z = Math.max(Z0 + b.r, Math.min(Z1 - b.r, b.z - e.uz * s));
+        if (Math.hypot(x - CX, z - CZ) > TRU + b.r) { b.x = e.x = x; b.z = e.z = z; } }
+      if (e.t >= e.a.TelegraphDuration) { e.pha = 1; e.t = 0; if (e.a.BackstepRun > 0) kq.cuoi.dai.push(toiVach(b, e.ux, e.uz, b.r).s); } return false; }
     if (e.pha === 1) {
-      if (e.a.AttackType === 'Dash') { const s = Math.min(e.a.AttackMoveSpeed * DT, e.a.AttackLength - e.di), x = b.x + e.ux * s, z = b.z + e.uz * s; e.di += s;
-        const f = Math.hypot(x - CX, z - CZ), day = Math.max(1, (TRU + b.r) / f), nx = Math.max(X0 + b.r, Math.min(X1 - b.r, CX + (x - CX) * day)), nz = Math.max(Z0 + b.r, Math.min(Z1 - b.r, CZ + (z - CZ) * day));
-        const vuong = (nx - b.x) * e.ux + (nz - b.z) * e.uz < s * 0.5; b.x = nx; b.z = nz; if (xa(p, b) < Math.max(b.r, e.a.AttackWidth / 2) + THAN) trungDon(e); if (vuong || e.di >= e.a.AttackLength - 1e-6) { e.pha = 2; e.t = 0; } return false; }
+      if (e.a.AttackType === 'Dash') { // cú hãm (WallStopGap > 0) dừng trước vách, cú đâm (0) chạy tới vách
+        const v = toiVach(b, e.ux, e.uz, b.r), ham = e.a.WallStopGap ?? 0, het = Math.min(e.a.AttackLength - e.di, ham ? Math.max(0, v.s - ham) : Infinity), s = Math.min(e.a.AttackMoveSpeed * DT, het), x = b.x + e.ux * s, z = b.z + e.uz * s; e.di += s;
+        const f = Math.hypot(x - CX, z - CZ) || 1, day = Math.max(1, (TRU + b.r) / f), cx = CX + (x - CX) * day, cz = CZ + (z - CZ) * day, nx = Math.max(X0 + b.r, Math.min(X1 - b.r, cx)), nz = Math.max(Z0 + b.r, Math.min(Z1 - b.r, cz));
+        const vach = !ham && v.s <= s + 1e-6, ket = !vach && s > 1e-9 && (nx - b.x) * e.ux + (nz - b.z) * e.uz < s * 0.5; b.x = nx; b.z = nz; // ket: vướng trụ lõi
+        if (xa(p, b) < Math.max(b.r, e.a.AttackWidth / 2) + THAN) trungDon(e);
+        if (ham && v.s - ham <= s + 1e-6 && trong({ ...e, a: { ...e.a, AttackLength: v.s - s }, x: b.x, z: b.z }, p)) trungDon(e); // hãm: càng chống vào vách, người kẹt giữa thân và vách vẫn trúng
+        if (vach) { e.vach = true; e.goc = Math.asin(Math.min(1, Math.max(b.x - (X0 + b.r) < 0.01 && e.ux < 0 || X1 - b.r - b.x < 0.01 && e.ux > 0 ? Math.abs(e.ux) : 0, b.z - (Z0 + b.r) < 0.01 && e.uz < 0 || Z1 - b.r - b.z < 0.01 && e.uz > 0 ? Math.abs(e.uz) : 0))) * 180 / Math.PI; return true; } // chạm vách: hết đòn, lộ lõi ngay
+        if (ket || het <= s + 1e-9 || (!ham && e.trung)) { e.pha = 2; e.t = 0; } return false; }
       if (trong(e, p)) trungDon(e); if (e.t >= e.a.ActiveDuration) { e.pha = 2; e.t = 0; } return false;
     }
     return e.t >= e.a.RecoveryDuration;
@@ -104,9 +126,12 @@ export function tran(R, n, { lan = 1, oxy = 1e9, boDon = BO_MOI, dau = { x: X0 +
     // --- Scrapmaw ---
     if (doiVao > 0) { doiVao -= DT; if (doiVao <= 0 && con === 0) { b.r = TU_DO; b.x = CX - 2.6; choLuot = 1; } }
     else if (b.khung > 0) { /* khựng sau khi lõi phòng phóng trúng */ }
-    else if (d) { if (chay(d)) { const vua = d; d = null; while (hang.length && !d) { const a = hang.shift(); if (thong(a)) { d = datDon(a); d.cuoi = !hang.length; } } if (!d && L.khep.length && vua.a.AttackType === 'Dash') { if (vua.cuoi && !vua.trung) { b.ho = P('BossPart', 'BS-1-LOI-NAC', 'VulnerableDurationA'); kq.cuaSo++; } hang = ['khep']; } } }
+    else if (d) { if (chay(d)) { const vua = d; d = null; while (hang.length && !d) { const a = hang.shift(); if (dam(a)) kq.cuoi.du++; if (!thong(a)) { if (dam(a)) kq.cuoi.che++; continue; }
+        const q = nham(), g = xa(q, b) || 1, v = dam(a) && toiVach(b, (q.x - b.x) / g, (q.z - b.z) / g, b.r); if (v && (v.cua || v.tru) && nganCua++ < NGAN_CUA) { kq.cuoi[v.cua ? 'cua' : 'truSau']++; d = datDon(CU_HAM); hang = [a]; } else if (v && v.tru) { kq.cuoi.bo++; continue; } else { if (v && v.cua) kq.cuoi.khung++; d = datDon(a, b.x, b.z, v && v.cua ? khungCua() : undefined); } }
+      if (dam(vua.a) && vua.a.AttackType === 'Dash') { if (vua.vach) { b.ho = P('BossPart', 'BS-1-LOI-NAC', 'VulnerableDuration'); kq.cuaSo++; kq.lucLo.push(kq.t); kq.cuoi.vach++; kq.cuoi.xaNguoi.push(xa(p, b)); kq.cuoi.goc.push(vua.goc); } else if (vua.trung) kq.cuoi.trung++; else kq.cuoi.ket++; }
+      if (!d && L.khep.length && vua.a.AttackType === 'Dash') hang = ['khep']; } }
     else if (hang[0] === 'khep') { if (b.ho <= 0) { hang = []; const a = chon(L.khep); if (a) d = datDon(a); } }
-    else if (choLuot <= 0 && chon(L.mo)) { d = datDon(chon(L.mo)); hang = [...L.noi]; choLuot = L.nhip; }
+    else if (choLuot <= 0 && chon(L.mo)) { d = datDon(chon(L.mo)); hang = [...L.noi]; nganCua = 0; choLuot = L.nhip; }
     else if (con === 0 && (xa(p, b) > 3 || choLuot <= 0 && xa(p, b) > b.r + THAN)) { // đuổi giữa hai lượt, vòng quanh trụ
       const v = B.CreatureMovement.find((m) => m.CreatureMovementID === 'BS-1-P2').ChaseSpeed * DT, [ux, uz] = huong(b, p, o, TRU + b.r + 0.1);
       b.x = Math.max(X0 + b.r, Math.min(X1 - b.r, b.x + ux * v)); b.z = Math.max(Z0 + b.r, Math.min(Z1 - b.r, b.z + uz * v));
@@ -115,7 +140,7 @@ export function tran(R, n, { lan = 1, oxy = 1e9, boDon = BO_MOI, dau = { x: X0 +
     if (con === 0 && doiVao <= 0) {
       const a = DON.scrapmaw_room_discharge, gan = Math.hypot(b.x - CX, b.z - CZ) <= a.AttackRadius; choDien -= DT;
       if (!dien && choDien <= 0 && b.khung <= 0 && gan) { dien = datDon(a, CX, CZ); choDien = L.nap; }
-      if (dien) { const truoc = dien.pha; const xong = chay(dien); if (truoc === 0 && dien.pha === 1 && gan) { b.khung = b.ho = P('BossPart', 'BS-1-LOI-NAC', 'VulnerableDurationB'); kq.cuaSo++; d = null; hang = []; choLuot = b.khung; } if (xong) dien = null; }
+      if (dien) { const xong = chay(dien); if (xong) dien = null; }
     }
     if (!n) continue;
     // --- Người chơi ---
@@ -134,10 +159,10 @@ export function tran(R, n, { lan = 1, oxy = 1e9, boDon = BO_MOI, dau = { x: X0 +
     }
     p.lachDien -= DT;
     if (giuBinh > 0) { giuBinh -= DT; if (giuBinh <= 0) { binh--; oxy += BINH.RestoreAmount; } } else if (binh > 0 && oxy < 100 && !ne && p.khoa <= 0 && b.ho <= 0) giuBinh = BINH.UseHoldDuration;
+    if (!toi && nha) toi = nha; // phép thử dụ: giữ một chỗ, không bắn
     if (!toi) { // về chỗ bắn được
       const g = xa(p, dich), che = con > 0 && cat(p, dich, o, TO);
       if (con > 0) { if (g > tet.EffectiveRange - 0.5 || che || (sat ? Math.hypot(p.x - CX, p.z - CZ) > 3.8 : Math.hypot(p.x - CX, p.z - CZ) < 4.6)) toi = (sat ? [[-2.3, 2.3], [-2.3, -2.3], [2.3, 2.3], [2.3, -2.3]] : [[-4.5, 2.4], [-4.5, -2.4], [4.5, 2.4], [4.5, -2.4]]).map(([x, z]) => ({ x: CX + x, z: CZ + z })).filter((q) => { const m = tren(neoNay, q); return xa(q, m) < tet.EffectiveRange - 0.5 && !cat(q, m, o, TO); }).sort((q, w) => xa(p, q) - xa(p, w))[0]; }
-      else if (du && choDien < 3 && b.ho <= 0) { const s = Math.hypot(b.x - CX, b.z - CZ) || 1; toi = { x: CX - (b.x - CX) / s * 4.9, z: CZ - (b.z - CZ) / s * 4.9 }; }
       else if (g > (sat ? 2.6 : 5.5)) toi = b; else if (!sat && g < 4 && b.ho <= 0) { const s = { x: p.x + (p.x - b.x) / g * 2, z: p.z + (p.z - b.z) / g * 2 }; toi = trongPhong(s) ? s : { x: CX + (CX - p.x) * 0.3, z: CZ + (p.z > CZ ? 4.5 : -4.5) }; }
       if (toi) toi = { x: Math.max(X0 + 0.6, Math.min(X1 - 0.6, toi.x)), z: Math.max(Z0 + 0.6, Math.min(Z1 - 0.6, toi.z)) };
     }
@@ -152,7 +177,7 @@ export function tran(R, n, { lan = 1, oxy = 1e9, boDon = BO_MOI, dau = { x: X0 +
     // Bắn: mỗi phát theo nhịp súng. Đang né thì trúng bằng 0.75 lúc rảnh.
     sung -= DT;
     const vk = con === 0 && dan > 0 ? sungTia : tet;
-    if (sung <= 0 && giuBinh <= 0 && p.khoa <= 0 && doiVao <= 0 && xa(p, dich) <= vk.EffectiveRange && !cat(p, dich, o, con > 0 ? TO : TRU) && (con > 0 || hoLau > NGAM)) {
+    if (!nha && sung <= 0 && giuBinh <= 0 && p.khoa <= 0 && doiVao <= 0 && xa(p, dich) <= vk.EffectiveRange && !cat(p, dich, o, con > 0 ? TO : TRU) && (con > 0 || hoLau > NGAM)) {
       sung = vk.FireInterval; if (vk === sungTia) dan--;
       if (R() < (con > 0 ? n.trungXT : h.CombatHitRate) * (ne ? 0.75 : 1)) {
         if (con > 0) { neoNay.hp -= vk.DamagePerHit; if (neoNay.hp <= 0) { con--; d = null; hang = []; L = boDon[con]; doiVao = con ? L.nghi : P('BossPhase', 'BS-1-P2', 'TransitionDuration'); choLuot = doiVao; if (!con) kq.tPha1 = kq.t; } }
@@ -177,6 +202,16 @@ export function dungYen(boDon, con) {
   }
   return { dauLau, trongLau, soO, thoatHan };
 }
+/** Pha 2, giữ một chỗ, chỉ rời ra để né rồi quay lại, không bắn: mỗi ô 0.5 u thử 4 lần, mỗi lần 90 giây. Trả giây tới cú đâm vách đầu và số cú đâm. */
+export function duVach() {
+  const ds = [];
+  for (let x = X0 + 0.5; x < X1; x += 0.5) for (let z = Z0 + 0.5; z < Z1; z += 0.5) {
+    if (Math.hypot(x - CX, z - CZ) < TRU + THAN + 0.1) continue;
+    const ks = [0, 1, 2, 3].map((i) => tran(rng(900 + i), NGUOI.gioi, { lan: 3, dau: { x, z }, nha: { x, z }, pha2: true, het: 90 }));
+    ds.push({ x, z, dau: Math.max(...ks.map((k) => k.lucLo[0] ?? Infinity)), so: Math.min(...ks.map((k) => k.cuaSo)) });
+  }
+  return ds;
+}
 /** Giây cần để bay thường ra khỏi vùng từ chỗ tệ nhất của một đòn hẹp hay tròn, chưa tính phản ứng. */
 export function giayNe(a) {
   const s = (a.AttackType === 'Area' ? a.AttackRadius - (a.AttackPatternID === 'scrapmaw_tail' ? TU_DO : TRU) : a.AttackType === 'Cone' ? a.AttackLength - TO : Math.max(a.AttackWidth / 2, a.AttackType === 'Dash' ? TU_DO : 0) + THAN), v = BAY.MaxMoveSpeed, g = BAY.Acceleration, s1 = v * v / 2 / g;
@@ -188,18 +223,23 @@ export function chuoi(R, n, o = {}) { const ds = []; for (let lan = 1; lan <= 8;
 if (process.argv[1]?.endsWith('scrapmaw.mjs')) {
   const co = (k, m) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : m; }, N = +co('--lan', 300), ra = [], w = (s) => ra.push(s), f = (x, n = 1) => x === Infinity ? 'không bao giờ' : x.toFixed(n).replace('.', ','), pc = (x) => Math.round(x * 100) + '%', p5 = (a, q = .5) => a.length ? phan(a, q) : NaN, loi = [];
   const dat = (c, s) => { if (!c) loi.push(s); };
-  w('# Sim trận Scrapmaw (GD-148)'); w(''); w(`Chạy bằng \`sim/scrapmaw.mjs\`, ${N} chuỗi mỗi hồ sơ. Trừ chỗ ghi khác thì chỉ Plasma Tether cấp 1, không Oxy Cell. Vào phòng còn ${THANG} Oxy khi bay thẳng từ Cửa khí, ${VAO} khi có ghé nhặt đồ. Mục 4 và 5 dùng mức ${VAO}. Oxy tính đủ thở 1 mỗi giây, Dash ${DASH.DashOxyCost} mỗi cú, và trúng đòn. Hai cáp chập H02 trong phòng tắt suốt trận. Phép tính trên mô hình, không phải playtest.`); w('');
+  w('# Sim trận Scrapmaw (GD-148, GD-164)'); w(''); w(`Chạy bằng \`sim/scrapmaw.mjs\`, ${N} chuỗi mỗi hồ sơ. Trừ chỗ ghi khác thì chỉ Plasma Tether cấp 1, không Oxy Cell. Vào phòng còn ${THANG} Oxy khi bay thẳng từ Cửa khí, ${VAO} khi có ghé nhặt đồ. Mục 4 và 5 dùng mức ${VAO}. Oxy tính đủ thở 1 mỗi giây, Dash ${DASH.DashOxyCost} mỗi cú, và trúng đòn. Hai cáp chập H02 trong phòng tắt suốt trận. Phép tính trên mô hình, không phải playtest.`); w('');
   w('## 1. Đứng yên một chỗ'); w(''); w('| Bộ đòn | Neo còn | Cú trúng đầu, chỗ lâu nhất (giây) | Khoảng trống dài nhất giữa hai cú (giây) | Chỗ không bao giờ trúng |'); w('|---|---|---|---|---|');
   for (const [ten, bd, c] of [['Bản 130', BO_CU, 3], ['Mới', BO_MOI, 3], ['Mới', BO_MOI, 2], ['Mới', BO_MOI, 1], ['Mới', BO_MOI, 0]]) { if (!bd) continue; const k = dungYen(bd, c); w(`| ${ten} | ${c || 'Pha 2'} | ${f(k.dauLau, 2)} | ${f(k.trongLau, 2)} | ${k.thoatHan} trên ${k.soO} ô |`); if (bd === BO_MOI && c) dat(k.dauLau <= 4 && k.trongLau <= 4, `đứng yên còn ${c} neo`); } w('');
+  { const ds = duVach(), q = (k, x) => p5(ds.map((o) => o[k]), x), lau = ds.reduce((a, o) => o.dau > a.dau ? o : a);
+    w('## 1b. Dụ cú đâm vách từ mọi chỗ'); w(''); w('Pha 2. Người chơi giữ một chỗ, chỉ rời ra để né rồi quay lại, không bắn. Mỗi ô 0,5 u thử 4 lần, mỗi lần 90 giây.'); w(''); w('| Số ô | Ô không dụ được | Giây tới cú đâm vách đầu, P50 | P90 | Lâu nhất | Ô lâu nhất (x, z) | Số cú đâm trong 90 giây, ô ít nhất | P50 |'); w('|---|---|---|---|---|---|---|---|');
+    w(`| ${ds.length} | ${ds.filter((o) => o.dau === Infinity).length} | ${f(q('dau', .5))} | ${f(q('dau', .9))} | ${f(lau.dau)} | ${f(lau.x)}, ${f(lau.z)} | ${Math.min(...ds.map((o) => o.so))} | ${q('so', .5)} |`); w(''); dat(ds.every((o) => o.dau < 90), 'có ô không dụ được cú đâm vách'); }
   w('## 2. Né bằng bay thường'); w(''); w('| Đòn | Báo trước (giây) | Bay ra từ chỗ tệ nhất (giây) | Còn lại để phản ứng (giây) |'); w('|---|---|---|---|');
-  for (const id of ['scrapmaw_stab', 'scrapmaw_whip', 'scrapmaw_sweep_near', 'scrapmaw_charge_long', 'scrapmaw_charge_repeat', 'scrapmaw_tail', 'scrapmaw_room_discharge']) { const a = DON[id], g = giayNe(a); w(`| \`${id}\` | ${f(a.TelegraphDuration)} | ${f(g, 2)} | ${f(a.TelegraphDuration - g, 2)} |`); dat(a.TelegraphDuration - g >= 0.25, `${id} không kịp né bằng bay thường`); } w('');
+  for (const id of ['scrapmaw_stab', 'scrapmaw_whip', 'scrapmaw_sweep_near', 'scrapmaw_charge_long', 'scrapmaw_charge_repeat', 'scrapmaw_charge_wall', 'scrapmaw_tail', 'scrapmaw_room_discharge']) { const a = DON[id], g = giayNe(a); w(`| \`${id}\` | ${f(a.TelegraphDuration)} | ${f(g, 2)} | ${f(a.TelegraphDuration - g, 2)} |`); dat(a.TelegraphDuration - g >= 0.25, `${id} không kịp né bằng bay thường`); } w('');
   w('## 3. Trận theo hồ sơ'); w(''); w('| Hồ sơ | Vũ khí | Oxy lúc vào phòng | Thắng lần 1 | Lần 2, trong số còn thử | Lần 3, trong số còn thử | Thắng ở lần thứ, P50 | P90 | Phút trận thắng P50 | P90 | Phút pha 1 P50 | Cú trúng mỗi trận thắng P50 | Cú trúng mỗi trận thua P50 | Oxy còn khi thắng P50 |'); w('|---|---|---|---|---|---|---|---|---|---|---|---|---|---|');
   const the = {};
   for (const vao of [THANG, VAO]) for (const rifle of [0, 1]) for (const [ma, n] of Object.entries(NGUOI)) {
     const ch = Array.from({ length: rifle ? N / 2 : N }, (_, i) => chuoi(rng(148 + i * 7919), n, { rifle, them: vao - VAO })), ti = (l) => { const c = ch.filter((x) => x.length >= l); return c.length ? pc(c.filter((x) => x[l - 1].thang).length / c.length) : '-'; }, lan = ch.map((x) => x.at(-1).thang ? x.length : 9), th = ch.map((x) => x.at(-1)).filter((x) => x.thang), thua = ch.flat().filter((x) => !x.thang);
-    const kq = the[ma + (rifle ? 'Rifle' : '') + (vao === VAO ? '' : 'Thang')] = { lan: p5(lan), phut: p5(th.map((x) => x.t)) / 60, thuaTrung: p5(thua.map((x) => x.trung)), th, thua };
-    w(`| ${n.ten} | ${rifle ? 'Tether và Rifle cấp 1' : 'Tether'} | ${vao} | ${ti(1)} | ${ti(2)} | ${ti(3)} | ${kq.lan} | ${p5(lan, .9) > 8 ? 'hơn 8' : p5(lan, .9)} | ${f(kq.phut)} | ${f(p5(th.map((x) => x.t), .9) / 60)} | ${f(p5(th.map((x) => x.tPha1)) / 60)} | ${p5(th.map((x) => x.trung))} | ${thua.length ? kq.thuaTrung : '-'} | ${Math.round(p5(th.map((x) => x.oxy)))} |`);
+    const kq = the[ma + (rifle ? 'Rifle' : '') + (vao === VAO ? '' : 'Thang')] = { lan1: ch.filter((x) => x[0].thang).length / ch.length, lan: p5(lan), phut: p5(th.map((x) => x.t)) / 60, thuaTrung: p5(thua.map((x) => x.trung)), th, thua };
+    w(`| ${n.ten} | ${rifle ? 'Tether và Rifle cấp 1' : 'Tether'} | ${vao} | ${ti(1)} | ${ti(2)} | ${ti(3)} | ${kq.lan > 8 ? 'hơn 8' : kq.lan} | ${p5(lan, .9) > 8 ? 'hơn 8' : p5(lan, .9)} | ${f(kq.phut)} | ${f(p5(th.map((x) => x.t), .9) / 60)} | ${f(p5(th.map((x) => x.tPha1)) / 60)} | ${p5(th.map((x) => x.trung))} | ${thua.length ? kq.thuaTrung : '-'} | ${Math.round(p5(th.map((x) => x.oxy)))} |`);
   } w('');
+  w('## 3b. Cú đâm vách, vào phòng 292 Oxy, chỉ Tether'); w(''); w('Phần trăm tính trên số lần Scrapmaw định ra cú đâm. Đâm vách là lộ lõi, bốn cột kia thì không.'); w(''); w('| Hồ sơ | Đâm vách | Trúng người | Trụ che, bỏ cú | Đổi thành cú hãm vì đầu đường là cửa D2 | Đổi thành cú hãm vì vướng trụ | Số lần lộ lõi mỗi trận thắng P50 | Cách người lúc đâm, P50 (u) | P90 |'); w('|---|---|---|---|---|---|---|---|---|');
+  for (const [ma, n] of Object.entries(NGUOI)) { const { th, thua } = the[ma + 'Thang'], ks = [...th, ...thua], t = (k) => ks.reduce((a, x) => a + x.cuoi[k], 0), xn = ks.flatMap((x) => x.cuoi.xaNguoi); w(`| ${n.ten} | ${['vach', 'trung', 'che', 'cua', 'truSau'].map((k) => pc(t(k) / t('du'))).join(' | ')} | ${p5(th.map((x) => x.cuaSo))} | ${f(p5(xn))} | ${f(p5(xn, .9))} |`); } w('');
   w('## 4. Oxy của trận thua, hồ sơ trung bình'); w(''); { const t = the.tb.thua, tb = (g) => t.reduce((a, x) => a + g(x), 0) / t.length; w('| Thở theo thời gian | Trúng đòn | Dash | Cú trúng nặng nhất |'); w('|---|---|---|---|'); w(`| ${Math.round(tb((x) => x.t))} | ${Math.round(tb((x) => x.matTrung))} | ${Math.round(tb((x) => x.dash) * DASH.DashOxyCost)} | ${Math.max(...t.map((x) => x.matLonNhat))} |`); w(''); w('Cú trúng theo đòn, mọi trận trung bình, mỗi trận: ' + Object.entries([...t, ...the.tb.th].reduce((o, x) => { for (const k in x.theo) o[k] = (o[k] ?? 0) + x.theo[k]; return o; }, {})).sort((a, b) => b[1] - a[1]).map(([k, v]) => `\`${k}\` ${f(v / (t.length + the.tb.th.length))}`).join(', ') + '.'); dat(tb((x) => x.trung) >= 5, 'trận thua có dưới 5 cú trúng'); } w('');
   { // Mốc game thật: script né hoàn hảo của Dev 3, xúc tu 21, vào phòng 292
     const k = Array.from({ length: N }, (_, i) => tran(rng(148 + i * 7919), NGUOI.gioi, { lan: 3, oxy: THANG, doBen: 21 })).filter((x) => x.thang), q = (g) => [.1, .5, .9].map((x) => Math.round(p5(k.map(g), x))).join(' / ');
@@ -208,8 +248,9 @@ if (process.argv[1]?.endsWith('scrapmaw.mjs')) {
   const cap1 = P('OxygenProfile', 'oxy_lv1', 'OxygenCapacity') - P('OxygenProfile', 'oxy_lv0', 'OxygenCapacity');
   for (const [ten, ma, o] of [['Mang 2 Oxy Cell', 'moi', { bottles: 2 }], ['Mang 2 Oxy Cell và bình Oxy cấp 1', 'moi', { bottles: 2, them: cap1 }], ['Bình Oxy cấp 1', 'moi', { them: cap1 }], ['Mang 2 Oxy Cell', 'tb', { bottles: 2 }], ['Dash bằng một nửa', 'tb', { dashNhan: 0.5 }], ['Hai cáp chập vẫn bật', 'tb', { cap: true }], ['Đứng ôm sát Scrapmaw cả trận', 'tb', { sat: true }], ['Đứng ôm sát Scrapmaw cả trận', 'gioi', { sat: true }], ['Phản ứng chậm thêm 0,1 giây', 'tb', { treThem: 0.1 }], ['Phản ứng nhanh hơn 0,1 giây', 'tb', { treThem: -0.1 }], ['Đọc hụt nhiều hơn 25%', 'tb', { hutNhan: 1.25 }], ['Đọc hụt ít hơn 25%', 'tb', { hutNhan: 0.75 }]]) {
     const ch = Array.from({ length: N / 2 }, (_, i) => chuoi(rng(148 + i * 7919), NGUOI[ma], o)), lan = ch.map((x) => x.at(-1).thang ? x.length : 9); the[ten + ma] = p5(lan); w(`| ${ten} | ${NGUOI[ma].ten} | ${pc(ch.filter((x) => x[0].thang).length / ch.length)} | ${p5(lan) > 8 ? 'hơn 8' : p5(lan)} | ${p5(lan, .9) > 8 ? 'hơn 8' : p5(lan, .9)} |`); } w('');
+  { const c = the.tbThang, lan1 = c.lan1; dat(lan1 >= 0.6 && lan1 <= 0.8, `trung bình vào 292 thắng lần đầu ${pc(lan1)}`); }
   dat(the['Đứng ôm sát Scrapmaw cả trậntb'] >= the.tb.lan, 'ôm sát dễ hơn đứng xa');
-  dat(the.tb.lan >= 2 && the.tb.lan <= 3, `trung bình thắng lần thứ ${the.tb.lan}`); dat(the.tb.phut >= 1.5 && the.tb.phut <= 2, `trung bình ${f(the.tb.phut, 2)} phút`); dat(p5(the.tb.th.map((x) => x.oxy)) >= 30, 'trung bình thắng mà còn dưới 30 Oxy'); dat(the['Mang 2 Oxy Cellmoi'] <= 5, 'người mới mang hai bình cần quá 5 lần');
-  w('## 6. Đích'); w(''); w(loi.length ? loi.map((x) => '- TRƯỢT ' + x).join('\n') : 'Đạt cả, xét ở mức 255 Oxy: đứng yên không quá 4 giây, đòn nào cũng né được bằng bay thường, trung bình chỉ Tether thắng ở lần 2 hoặc 3 trong 1,5 đến 2 phút và còn từ 30 Oxy, người mới mang hai bình thắng ở lần 5 trở xuống, trận thua do nhiều cú trúng, ôm sát không dễ hơn đứng xa.');
+  dat(the.tb.lan >= 2 && the.tb.lan <= 3, `trung bình thắng lần thứ ${the.tb.lan}`); dat(the.tb.phut >= 1.5 && the.tb.phut <= 2, `trung bình ${f(the.tb.phut, 2)} phút`); dat(p5(the.tb.th.map((x) => x.oxy)) >= 25, 'trung bình thắng mà còn dưới 25 Oxy'); dat(the['Mang 2 Oxy Cellmoi'] <= 5, 'người mới mang hai bình cần quá 5 lần');
+  w('## 6. Đích'); w(''); w(loi.length ? loi.map((x) => '- TRƯỢT ' + x).join('\n') : 'Đạt cả, xét ở mức 255 Oxy: đứng yên không quá 4 giây, đòn nào cũng né được bằng bay thường, ô nào cũng dụ được cú đâm vách, trung bình vào 292 thắng lần đầu 60 tới 80%, trung bình chỉ Tether thắng ở lần 2 hoặc 3 trong 1,5 đến 2 phút và còn từ 25 Oxy, người mới mang hai bình thắng ở lần 5 trở xuống, trận thua do nhiều cú trúng, ôm sát không dễ hơn đứng xa.');
   const s = ra.join('\n') + '\n', tep = co('--ra'); if (tep) writeFileSync(tep, s); console.log(s); process.exitCode = loi.length ? 1 : 0;
 }

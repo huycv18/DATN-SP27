@@ -48,6 +48,7 @@ BossPart,BS-1-LOI,HitboxRadius,1.0,PROPOSED,Bán kính trúng đạn khi lõi l�
 BossPart,BS-1-LOI-NAC,CrackStages,4,PROPOSED,GD-148. Số nấc rạn của lõi. Rạn một nấc thì vỏ khép ngay và sát thương thừa bị bỏ
 BossPart,BS-1-LOI-NAC,VulnerableDurationA,4.8,PROPOSED,GD-148. Sau cú lao cuối trượt. Đủ 6 phát Tether là một nấc lõi
 BossPart,BS-1-LOI-NAC,VulnerableDurationB,6,PROPOSED,GD-148. Khi dụ vào vùng phóng điện. Bằng số cũ
+BossPart,BS-1-LOI-NAC,VulnerableDuration,5,PROPOSED,GD-164. Giây lộ lõi tính từ lúc đầu chạm vách. Thay VulnerableDurationA và VulnerableDurationB khi mã đổi
 BossPart,BS-1-XT,PartHP,27,PROPOSED,GD-148. Độ bền mỗi xúc tu. 9 phát Tether trúng
 BossPhase,BS-1-P2,TransitionDuration,2,REFERENCE,Chuyển sang pha lõi. Không ra đòn
 BossPhase,BS-1-P2,TransitionInvulnerability,2,REFERENCE,Giây miễn sát thương
@@ -153,3 +154,5 @@ PowerSocket,c1,HoldDuration,1.5,PROPOSED,Giây giữ E ở trụ cắm nguồn �
 PowerSocket,c1,UseRange,1.6,PROPOSED,Khoảng cách tới giữa trụ thì thao tác được. Trụ là vật cản nên không đứng sát hơn 0.8 u (GD-121)
 PowerSocket,c1,SlideDelay,0.8,PROPOSED,Giây từ lúc kích xong tới lúc hai cánh cửa bắt đầu trượt: hồ quang 0.3 rồi sóng sáng 0.5 (GD-121)
 PowerSocket,c1,SlideDuration,0.4,PROPOSED,Giây hai cánh trượt hết sang hai bên. Trượt được nửa thì cửa hết chặn (GD-121)
+TempPort,c1,MaxOrders,3,PROPOSED,Suất tối đa một tối Cảng chạy tạm. tram-va-cang.md G81 (GD-166)
+TempPort,c1,OxygenStock,1,PROPOSED,Số bình CON-101 Tikko bán mỗi tối Cảng chạy tạm. Giá theo ShopEntry (GD-166)

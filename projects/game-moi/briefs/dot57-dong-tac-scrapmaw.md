@@ -49,12 +49,12 @@ Người viết: gd-combat, 2026-12-29. Người dùng: Art Lead cắt lớp, De
 
 | Đòn | Lấy đà (báo trước) | Đánh | Thu |
 |---|---|---|---|
-| Lao cú một, vàng | 1,0 giây. Thân và đuôi co chữ S, ba càng gập sát thân, đầu chĩa đúng vệt, hàm mở | Tới 1 giây. Thân duỗi thẳng như `BS-1_p2_attack`, đuôi lượn trễ phía sau | 0,4 giây. Càng xòe ra hãm, thân trượt quay đầu |
-| Lao cú hai và cú ba, vàng | 1,0 giây. Như cú một nhưng gắt hơn, không về dáng nghỉ ở giữa | Như cú một | Trượt: đâm vách, thân dồn lại, rồi sang mở vỏ. Trúng: hãm như cú một trong 1 giây, vỏ không mở |
+| Cú hãm, vàng | 1,0 giây. Thân và đuôi co chữ S, ba càng gập sát thân, đầu chĩa đúng vệt, hàm mở | Tới 1 giây. Thân duỗi thẳng như `BS-1_p2_attack`, đuôi lượn trễ phía sau. Còn 1,5 u thì ba càng phóng ra chống vào vách, đầu khựng lại, không chạm | 0,4 giây ở cú một, 1 giây ở cú hai. Thân trượt quay đầu |
+| Đâm vách, vàng | 1,2 giây. Gầm, thu người sâu hơn hẳn cú hãm, lùi ra sau lấy đà tới 4 u, 0,2 giây cuối ghìm yên | Như cú hãm nhưng càng ép sát thân, không chống. Đầu húc sát vách, không hở. Đường lao xiên thì đầu ngoặt vào vách trong 0,1 giây | Chạm vách: thân dồn lại, vỏ nứt bung, choáng váng suốt 5 giây, rồi lắc đầu, sập vỏ. Trúng người: hãm ngay tại chỗ trong 1 giây, vỏ không mở |
 | Đâm càng, vàng | 1,0 giây. P2-C1 kéo về sau vai, hai càng kia xòe giữ thân | 0,25 giây. Càng đó phóng dọc vệt bằng đốt lặp | 0,5 giây. Rút từ gốc |
 | Quét đuôi, đỏ | 1,0 giây. Thân cuộn lại, đuôi quấn sát người, gai lưng dựng | 0,3 giây. Cả thân xoay một vòng quanh tâm, đuôi duỗi ra tới 3 u | 0,5 giây. Đuôi văng quá đà rồi thả lỏng |
 
-Lõi năng lượng phòng phóng điện là đòn của trụ, không cần động tác mới của Scrapmaw, chỉ cần dáng khựng dưới đây.
+Lõi năng lượng phòng phóng điện là đòn của trụ, không ảnh hưởng tới Scrapmaw (GD-164), không cần động tác mới.
 
 ## Pha 2, ngoài đòn
 
@@ -62,8 +62,7 @@ Lõi năng lượng phòng phóng điện là đòn của trụ, không cần đ
 |---|---|
 | Rời tổ, 2 giây | Thân tháo khỏi trụ, xúc tu cụt rụng, càng bung ra lần lượt |
 | Bay | Sóng uốn chạy từ đầu tới đuôi, nghiêng người khi đổi hướng, càng chèo lệch nhịp |
-| Mở vỏ, cửa sổ A 4,8 giây | P2-VO-T và P2-VO-P bật ra trong 0,2 giây, P2-LOI đập nhanh dần, 0,5 giây cuối hai mảnh vỏ rung báo sắp khép |
-| Khựng, cửa sổ B 6 giây | Cả thân co giật theo tia điện, càng buông thõng, vỏ mở hết. Dùng dáng `BS-1_p2_stagger` |
+| Lộ lõi sau khi đâm vách, 5 giây | Dùng dáng choáng `BS-1_p2_stagger`, càng buông thõng. P2-VO-T và P2-VO-P bật ra trong 0,2 giây, P2-LOI đập nhanh dần, 0,5 giây cuối hai mảnh vỏ rung báo sắp khép |
 | Lõi trúng đạn | P2-LOI chớp, đầu giật ngược |
 | Lõi rạn một nấc, ba lần trước khi vỡ | P2-LOI đổi sang lớp nứt kế tiếp, hai mảnh vỏ sập lại trong 0,15 giây, đầu ngửa lên |
 | Chết, 1,5 giây | Lõi vỡ, vỏ văng, thân duỗi dần rồi trôi. Dùng dáng `BS-1_dead` |
@@ -71,7 +70,7 @@ Lõi năng lượng phòng phóng điện là đòn của trụ, không cần đ
 ## Nối động tác
 
 - Đòn nối ngay sau đòn trước, nên phần thu của đòn trước được trộn vào phần lấy đà của đòn sau trong 0,15 giây.
-- Neo vỡ, vào cửa sổ B hoặc chết thì cắt mọi động tác đang chạy, trộn 0,1 giây sang động tác mới.
+- Neo vỡ, đâm vách hoặc chết thì cắt mọi động tác đang chạy, trộn 0,1 giây sang động tác mới.
 - Bật Giảm chuyển động thì bỏ rung, thở và vung loạn. Lấy đà, đánh, thu vẫn giữ vì đó là thông tin né đòn.
 
 ## Thứ tự làm nếu thiếu thời gian
