@@ -491,8 +491,14 @@ test('GD-166: chưa có Linh thì tàu dùng bong bóng hình theo lúc, có Lin
   dungO(ctx, t.layout.docks[don.dock]);
   chay(ctx, 1, { interact: true, interactHeld: true });
   assert.equal(bong(), 'tra');
-  cho(ctx, () => t.docks[don.dock].ship?.state === 'undocking');
+  chay(ctx, 1.9 / DT);
+  assert.equal(bong(), 'tra', 'ô trả Tally đủ 2 giây');
+  chay(ctx, 0.2 / DT);
   assert.equal(bong(), 've');
+  chay(ctx, 2.8 / DT);
+  assert.equal(bong(), 've', 'ô đưa hình đủ 3 giây');
+  cho(ctx, () => t.docks[don.dock].ship?.state === 'undocking');
+  assert.equal(bong(), 'chao', 'xong hai ô mới chào và đi');
   t.docks[don.dock].ship.daGiao = false;
   assert.equal(bong(), 'chao', 'đi mà chưa mua được');
   ctx.game.milestones['C1.6'] = 1;

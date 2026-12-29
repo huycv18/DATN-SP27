@@ -9,7 +9,9 @@ export const SO_TAM = {
   fastDeliveryRatio: 0.5,  // TẠM (TBD-26): "giao nhanh" là còn từ nửa kiên nhẫn
   tutorialShip: 'TA01',
   tutorialProduct: 'CGO-101',
-  tutorialStay: 1,         // log-gdm-tu-quyet 145: giây tàu hướng dẫn đậu thêm sau khi giao, chỉ ở phiên hướng dẫn
+  tutorialStay: 1,         // log-gdm-tu-quyet 145: giây tàu hướng dẫn đậu thêm sau khi giao khi đã có Linh
+  tutorialTra: 2,          // GD-166: chưa có Linh thì tàu đứng đủ hai ô bong bóng (trả Tally rồi đưa hình), đồng hồ phiên dừng
+  tutorialHinh: 3,
   firstShipRatio: 0.3,     // TẠM (TBD-24): tàu đầu tới trong 30% khoảng chia đầu
   tempDuration: 180,       // G82 và G51: trần phiên hướng dẫn và phiên bán tạm, chưa có dòng TempPort
   tempDock: 1,             // G80: cảng hỏng thì chỉ dock 2, đối diện máy, nhận tàu

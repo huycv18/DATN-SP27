@@ -104,6 +104,9 @@ function newService(ctx, st, when) {
   return { when, state: 'offered', wait: 0, patience: so(ctx, 'PatienceProfile', 'PostServicePatience'), ...taoViec(st.rngViec, kind) };
 }
 
+// Chưa có Linh: hai ô bong bóng của đơn đầu là manh mối đầu tiên, tàu đứng đủ và đồng hồ phiên dừng (GD-166).
+const chuaDich = (ctx) => !ctx.game.milestones?.['C1.6'];
+
 function leave(ctx, ship) {
   ship.state = 'undocking';
   ctx.events.emit('trade:leave', { dock: ship.dock });
@@ -165,7 +168,7 @@ function deliver(ctx, st, dock) {
   } else if (unlocked(st, 'service') && st.rng() < so(ctx, 'ServiceProfile', 'PostDeliveryRequestChance')) {
     ship.service = newService(ctx, st, 'post');
   } else if (st.tutorial) {
-    ship.timer = SO_TAM.tutorialStay;
+    ship.timer = chuaDich(ctx) ? SO_TAM.tutorialTra + SO_TAM.tutorialHinh : SO_TAM.tutorialStay;
   } else {
     leave(ctx, ship);
   }
@@ -507,7 +510,7 @@ export function step(ctx, dt) {
   const t = ctx.trade;
   if (t?.state !== 'open') return;
   const st = states.get(ctx);
-  t.time += dt;
+  if (!(st.tutorial && chuaDich(ctx) && t.docks.some((d) => d.ship?.state === 'done'))) t.time += dt;
   if (t.time >= t.duration - 1e-9) { close(ctx, st); return; }
   stepPlayer(ctx, st, dt);
   stepShips(ctx, st, dt);

@@ -89,9 +89,9 @@ export const BONG_HINH = { file: 'ui/bong-tikko.webp', o: ['ghe', 'xin', 'cho', 
 function bongCua(t, s, don) {
   if (s.state === 'docking') return 'ghe';
   if (s.state === 'waiting') return don && nac(don.patience / don.patienceMax) === 1 ? 'cho' : 'xin';
-  if (s.state === 'done') return 'tra';
-  if (!s.daGiao) return 'chao';
-  return t.stage === 'tutorial' ? 've' : 'tra'; // đơn đầu: đưa tờ hình vẽ rồi đi
+  // Đơn đầu: trả Tally, đưa tờ hình vẽ, rồi chào và đi.
+  if (s.state === 'done') return t.stage === 'tutorial' && s.timer <= SO_TAM.tutorialHinh ? 've' : 'tra';
+  return s.daGiao && t.stage !== 'tutorial' ? 'tra' : 'chao';
 }
 
 export function moHinhVat(ctx) {

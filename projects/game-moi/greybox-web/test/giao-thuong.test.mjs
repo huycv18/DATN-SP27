@@ -80,15 +80,32 @@ test('hướng dẫn: Tikko đặt một phế liệu, hết kiên nhẫn thì �
   toi(ctx, t.layout.docks[ship.dock]);
   bam(ctx);
   assert.equal(ship.state, 'done');
-  chay(ctx, 0.9 / DT);
-  assert.equal(ship.state, 'done', 'đậu thêm 1 giây cho kịp đọc lời Tikko');
+  const gio = t.time;
+  chay(ctx, 4.9 / DT);
+  assert.equal(ship.state, 'done', 'đứng đủ hai ô bong bóng: 2 giây trả Tally, 3 giây đưa hình');
+  assert.equal(t.time, gio, 'đồng hồ phiên dừng trong lúc đó');
   chay(ctx, 0.2 / DT);
   assert.equal(ship.state, 'undocking');
+  assert.ok(t.time > gio);
   cho(ctx, () => t.state === 'report');
   const kq = ketThuc(ctx);
   assert.equal(kq.tally, 35);
   assert.equal(kq.report.delivered, true);
   assert.equal(kq.report.done, 1);
+});
+
+test('GD-166: đã có Linh thì đơn hướng dẫn giữ nhịp cũ, đậu 1 giây và đồng hồ vẫn chạy', () => {
+  const ctx = tao({ milestones: { 'C1.6': 1 }, storage: { items: {}, specimens: [] } });
+  const t = mo(ctx, [{ key: 'CGO-101', qty: 1 }]);
+  cho(ctx, () => t.orders.length === 1);
+  const ship = t.docks.find((d) => d.ship).ship;
+  t.hand = 'CGO-101';
+  toi(ctx, t.layout.docks[ship.dock]);
+  bam(ctx);
+  const gio = t.time;
+  chay(ctx, 1.1 / DT);
+  assert.equal(ship.state, 'undocking');
+  assert.ok(t.time > gio + 1);
 });
 
 test('giao sai thì tàu không nhận, hàng còn trên tay, cất được vào ô cất', () => {
