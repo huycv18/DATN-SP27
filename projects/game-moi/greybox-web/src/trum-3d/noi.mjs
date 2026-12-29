@@ -15,6 +15,12 @@ export async function noiTrum3D({ ctx, makeCanvas }) {
     Promise.all(['da', 'vo', 'loi', 'rang'].map(async (t) => [t, await tai(`trum-3d/hv-${t}.webp`)])).then(Object.fromEntries),
     ...['_tam', '_broken', '_tam_cracked'].map((duoi) => Promise.all(ten.map(async (t) => [`NEO-${t}`, await tai(`tam-concept/D/BS-1_NEO-${t}${duoi}.webp`)])).then(Object.fromEntries)),
   ]);
+  const dat = (k, cam, im, x, z, px, len) => { const p = cam.toScreen(x, z, 0); const t = (108 * cam.scale()) / px; k.drawImage(im, p.x - (im.width * t) / 2, p.y + (len - im.height) * t, im.width * t, im.height * t); };
+  const truoc = (z) => z < ctx.boss.z - 3; // vách gần camera nhất
+  const tamNeo = (k, cam, kieu, x, z, tile) => { // tile: phần máu còn lại, 0 là vỡ
+    const v = tile <= 0;
+    dat(k, cam, (v ? vo : tile <= 0.5 ? nut : tam)[`NEO-${kieu}`], x, z, 108, v ? TAM.lenVo[kieu] ?? TAM.chungVo : TAM.len[kieu] ?? TAM.chung);
+  };
   let [trum, cua, cu, serial, donCu] = [null, null, null, 0, null];
   return {
     get trum() { return trum; },
@@ -24,6 +30,8 @@ export async function noiTrum3D({ ctx, makeCanvas }) {
       if (cua !== nv) { cua = nv; trum = taoScrapmaw(nv.doNghe, makeCanvas, hv); } // WebGL vừa dựng lại thì dựng lại con vật
       return true;
     },
+    truoc: (c) => truoc(c.z),
+    veTam(g, cam, c) { const rung = trum?.dang?.rungTam ?? 0; tamNeo(g, cam, c.id.slice(-1), c.x + rung, c.z + rung, c.hp / c.maxHp); },
     ve(g, cam, pl, time) {
       const b = ctx.boss;
       const con = ctx.creatures.filter((c) => c.groupId === b.id);
@@ -35,14 +43,12 @@ export async function noiTrum3D({ ctx, makeCanvas }) {
       const dt = cu === null ? 0 : Math.max(0, Math.min(0.1, time - cu));
       cu = time;
       const hinh = cua.hinh;
-      const s = cam.scale();
-      const dat = (k, im, x, z, px, len) => { const p = cam.toScreen(x, z, 0); const t = (108 * s) / px; k.drawImage(im, p.x - (im.width * t) / 2, p.y + (len - im.height) * t, im.width * t, im.height * t); };
       trum.ve(g, cam, b, {
         don, serial, mau: Object.fromEntries(Object.entries(neo).map(([id, c]) => [id, c.hp])), player: pl, time, dt, giam: giamChuyenDong(),
         D: (goc) => daiTrongPhong(12, phong, b.x, b.z, goc),
         nguoi: hinh && { x: pl.x, z: pl.z, hinh },
-        tru: (k) => dat(k, tru, b.x, b.z, TRU.px / NO, TRU.len),
-        tam: (k, n) => { const c = neo[n.id]; const kieu = n.id.slice(4); dat(k, (n.broken ? vo : c && c.hp <= c.maxHp / 2 ? nut : tam)[n.id], n.x, n.z, 108, n.broken ? TAM.lenVo[kieu] ?? TAM.chungVo : TAM.len[kieu] ?? TAM.chung); },
+        tru: (k) => dat(k, cam, tru, b.x, b.z, TRU.px / NO, TRU.len),
+        tam: (k, n) => { if (!truoc(n.z) && !n.broken) { const c = neo[n.id]; tamNeo(k, cam, n.id.slice(4), n.x, n.z, c ? c.hp / c.maxHp : 1); } }, // tấm vỡ thì cảnh đã vẽ
       });
     },
   };

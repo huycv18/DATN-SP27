@@ -849,7 +849,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       });
     };
     const addCreature = (goc, tam, alpha = 1) => {
-      if (trum3 && goc.part === 'anchor') return; // mẫu 3D tự vẽ xúc tu và tấm neo
+      if (trum3 && goc.part === 'anchor' && !trum3.truoc(goc)) return; // mẫu 3D tự vẽ xúc tu và tấm neo, riêng tấm sát vách gần camera xếp lượt riêng để nằm trên trụ điện
       const vo = goc.part === 'body' && ctx.boss?.state === 'transition';
       if (vo && !tam) { // 0,15 giây mờ chéo giữa hai tấm, lúc thân đang động
         const doi = time - bossCu.luc;
@@ -922,7 +922,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const tay = cr.part === 'body' && look.image ? tayCua(cam, cr) : null;
       const rut = cr.part === 'body' && look.image ? tayRut(cam, goc) : [];
       const veThan = tay || rut.length ? () => { for (const ve of rut) ve(); if (tay?.sau) tay.ve(); look.draw(); if (tay && !tay.sau) tay.ve(); } : look.draw;
-      const than = trum3 && cr.part === 'body' ? () => trum3.ve(g, cam, pl, time) : cr.part === 'body' && look.image ? () => trongPhong(cam, cr, 8, veThan, 3) : look.draw;
+      const than = trum3 && cr.part ? () => (cr.part === 'body' ? trum3.ve(g, cam, pl, time) : trum3.veTam(g, cam, cr)) : cr.part === 'body' && look.image ? () => trongPhong(cam, cr, 8, veThan, 3) : look.draw;
       add(poly, h, look.image ? () => { than(); if (ctx.boss?.state !== 'dead' || cr.part !== 'body') drawCreatureCue(g, cam, cr); } : look.draw, { box: look.box, sang: true, ...(cr.part === 'body' && look.image && { trum: true, id: 'TRUM', theoHinh: true, con: 0.45 }) }); // trùm che người thì khoét như vách
     };
 

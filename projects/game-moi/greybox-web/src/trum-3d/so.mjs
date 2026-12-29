@@ -8,7 +8,7 @@ export const NHOM = ['than', 'duoi', 'dau', 'vo', 'NEO-N', 'NEO-S', 'NEO-E', 'ca
 export const SO = {
   than: [[-1.0, 0.3, -0.5, 0.06], [-1.3, 0.34, 0.3, 0.2], [-0.85, 0.42, 1.1, 0.34], [0.2, 0.52, 1.42, 0.46], [1.2, 0.6, 0.8, 0.54], [1.42, 0.66, -0.2, 0.58], [0.82, 0.7, -1.16, 0.58], [-0.2, 0.82, -1.38, 0.6], [-1.12, 1.1, -0.88, 0.66], [-1.42, 1.56, 0.1, 0.72], [-1.0, 2.12, 1.02, 0.78], [0.05, 2.7, 1.3, 0.83], [0.38, 3.08, 0.62, 0.85], [0.14, 3.18, -0.05, 0.86], [0.05, 3.2, -0.62, 0.8]],
   dau: { tam: [0, 3.24, -0.9], ngua: 0.44, r: 0.9, veCamera: 0.42, lech: 0.72 }, // ngua: radian. veCamera: ngoài đòn mặt lệch về camera nhiều nhất chừng này để còn thấy họng. lech: cổ vươn sang một bên trụ, mặt vẫn nhìn đúng hướng
-  hong: { sau: 1.15, dau: 0.78, cuoi: 0.14, rangTo: [10, 0.86, 0.36, 0.1], rangNho: [8, 0.52, 0.22, 0.062, 0.12] }, // số cái, cách tâm, dài, nửa bề ngang, lùi vào họng
+  hong: { sau: 1.15, dau: 0.78, cuoi: 0.14, rangTo: [10, 0.86, 0.35, 0.105], rangNho: [8, 0.63, 0.27, 0.072, 0.24] }, // số cái, cách tâm (phần của bán kính), dài u, nửa bề ngang u, lùi vào họng u. Răng nhỏ mọc từ gờ lợi trong họng
   tru: [[1.2, 0], [1.2, 0.35], [0.9, 0.35], [0.9, 0.65], [0.74, 0.65], [0.74, 1.49], [0.87, 1.49], [0.87, 1.62], [0.74, 1.62], [0.74, 2.32], [0.87, 2.32], [0.87, 2.45], [0.01, 2.45]],
   ngan: [0.33, 0.405, 0.48, 0.56, 0.64, 0.715, 0.79, 0.86, 0.925], // chỗ trên thân, 0 là chót đuôi, 1 là miệng
   vo: [[0.53, 35, 0.5, 45], [0.915, -8, 0.48, 58], [0.8, 25, 0.42, 40]], // chỗ trên thân, góc quanh ống (0 là đỉnh, dương ra ngoài trụ), nửa dài u, nửa góc
@@ -71,17 +71,30 @@ export function bienThan({ gDau, gDuoi, van = 0, siet = 0, ha = 0, nga = [0, 0],
 }
 export const hangThan = (dang) => NGHI.map(bienThan(dang));
 
-/** Chỗ xúc tu mọc khỏi thân: khúc vừa gần hướng đó vừa ở cao. Lấy trung bình mềm nên đầu quay tới đâu gốc cũng trượt liền, không nhảy khúc. */
+/** Chỗ xúc tu mọc khỏi thân theo một hướng: thân quấn hơn một vòng nên hướng nào cũng cắt khúc trên, khúc dưới, hoặc cả hai.
+ *  Ưu tiên khúc trên. Gần đầu và gần đuôi thì trượt dần sang khúc kia, nên thân quay tới đâu gốc cũng đi liền, không nhảy khúc. */
 export function gocXucTu(hang, ux, uz) {
-  let [tong, x, y, z, r] = [0, 0, 0, 0, 0];
+  const cat = []; // [chỗ trên thân, xa trụ, cao, bán kính]
+  let truoc = null;
   hang.forEach((q, i) => {
-    if (NGHI[i].v < 0.3 || NGHI[i].v > 0.84 || CHO_THAN[i][1]) return;
-    const w = Math.exp((6 / NO) * (q[0] * ux + q[2] * uz + 0.35 * q[1]));
-    tong += w; x += q[0] * w; y += q[1] * w; z += q[2] * w; r += q[3] * w;
+    const { v } = NGHI[i];
+    if (v < 0.03 || v > 0.94) return;
+    const nay = [q[0] * ux + q[2] * uz, q[2] * ux - q[0] * uz, q, v]; // dọc và ngang so với hướng
+    if (truoc && (truoc[1] <= 0) !== (nay[1] <= 0) && truoc[0] + nay[0] > 0) {
+      const f = truoc[1] / (truoc[1] - nay[1]);
+      cat.push([truoc[3] + (v - truoc[3]) * f, ...[truoc[0] + (nay[0] - truoc[0]) * f, truoc[2][1] + (q[1] - truoc[2][1]) * f, truoc[2][3] + (q[3] - truoc[2][3]) * f]]);
+    }
+    truoc = nay;
   });
-  [x, y, z, r] = [x / tong, y / tong, z / tong, r / tong];
-  const thieu = Math.max(0, 1.25 * NO - Math.hypot(x, z)); // đang chuyển giữa hai khúc thì đẩy ra khỏi trụ
-  return [x + ux * thieu, y, z + uz * thieu, r];
+  let ra = cat[0];
+  let giua = 0; // 1 là đang nằm đúng giữa hai khúc
+  for (const c of cat.slice(1)) { // đi từ đuôi lên: khúc trên được chọn, trừ khi nó đã sát đầu, hoặc khúc dưới đã sát chót đuôi
+    const k = Math.max(1 - mem((c[0] - 0.66) / 0.2), (1 - mem((ra[0] - 0.03) / 0.19)) * (1 - mem((c[0] - 0.8) / 0.14)));
+    ra = tron(ra, c, k);
+    giua = 4 * k * (1 - k);
+  }
+  const xa = Math.max(1.25 * NO, ra[1]);
+  return [ux * xa, ra[2], uz * xa, Math.max(0.5 * NO, ra[3]) * (1 + 0.15 * giua)]; // nằm giữa hai khúc thì phình ra cho chạm cả hai
 }
 
 // Vòng của xúc tu, theo độ dài từ chỗ mọc. Hai nếp ở gốc, bốn nếp thưa dọc thân tay.

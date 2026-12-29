@@ -83,7 +83,7 @@ test('Báo dài hơn thì chỉ đoạn đầu giãn, giây chạm không đổi
   let toi = 0;
   const dai = (ds) => ds.reduce((a, q, i) => (i ? a + Math.hypot(q[0] - ds[i - 1][0], q[1] - ds[i - 1][1], q[2] - ds[i - 1][2]) : 0), 0);
   for (let T0 = 0; T0 < 2; T0 += 0.02) toi = Math.max(toi, dai(vongDam(T0, 10)), dai(vongQuet(T0)));
-  for (const T0 of [0.75, 0.95, 1.1, 1.3]) toi = Math.max(toi, dai(vongQuat(T0, 10, null, 0, 0)));
+  for (const T0 of [0.75, 0.95, 1.1, 1.3]) toi = Math.max(toi, dai(vongQuat(T0, 10, 0, 0)));
   assert.ok(toi < 10.5, `${toi}`);
 });
 
@@ -130,6 +130,54 @@ test('Neo vỡ: chớp một lần rồi thôi, dù mô phỏng đã bỏ neo kh
     cu = trang['NEO-N'];
   }
   assert.equal(so, 1);
+});
+
+// ---- Bảy bước làm động tác (docs/knowledge/indie/dong-tac-3d-7-buoc.md): chỗ tựa không trượt, không đốt nào nhảy, vòng thở khép kín ----
+const xa3 = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+
+test('Chỗ tựa không trượt: móng cắm vách, xúc tu nằm sàn, gốc xúc tu dính thân', () => {
+  for (const g of [183 * RAD, 250 * RAD, 20 * RAD]) {
+    let mong = null;
+    chay('scrapmaw_stab', g, { dai: 1.46 }, (t, r) => { if (t < 1.001 || t > 1.449) return; mong ??= r.cang.hang.at(-1); assert.ok(xa3(mong, r.cang.hang.at(-1)) < 0.02, `móng xê ở T ${t.toFixed(2)}`); });
+    let nam = null;
+    chay('scrapmaw_whip', g, { dai: 1.36 }, (t, r) => {
+      const ds = r.xucTu['NEO-N'];
+      if (t > 1.11 && t < 1.35) { nam ??= ds; ds.forEach((q, i) => { if (i > 6) { const [a, b] = [LECH(q, g), LECH(nam[i], g)]; assert.ok(Math.abs(a[0] - b[0]) < 0.12 && Math.abs(a[1] - b[1]) < 0.16 && Math.abs(a[2] - b[2]) < 0.05, `vòng ${i} trượt ở T ${t.toFixed(2)}`); } }); }
+    });
+    for (const ten of ['scrapmaw_stab', 'scrapmaw_whip']) chay(ten, g, {}, (t, r) => { for (const [id, ds] of Object.entries(r.xucTu)) assert.ok(r.hang.some((q) => xa3(q, ds[0]) < q[3] + 0.75 * ds[0][3]), `${id} rời thân ở T ${t.toFixed(2)}`); });
+  }
+});
+
+test('Không đốt nào nhảy trong một khung, kể cả lúc vào và ra đòn, đứt neo, hủy đòn', () => {
+  const do_ = (ten, chayNo, cua) => {
+    let cu = null;
+    chayNo((t, r) => {
+      const nay = { than: r.hang, cang: r.cang?.hang, ...r.xucTu };
+      for (const [k, ds] of Object.entries(nay)) {
+        const tr = cu?.[k];
+        if (!tr || !ds) continue;
+        const nhay = Math.max(...ds.map((q, i) => xa3(q, tr[i])));
+        const nhanh = cua.some(([a, b]) => t > a && t < b); // đang quăng: ngọn đi 8 u trong 0,08 giây, đầu chồm 2 u trong 0,07 giây
+        assert.ok(nhay < (k === 'than' ? (nhanh ? 1 : 0.45) : nhanh ? 4 : 0.62), `${ten}, ${k}, T ${t.toFixed(2)}: ${nhay.toFixed(2)} u`);
+      }
+      cu = nay;
+    });
+  };
+  for (const g of [183, 230, 300, 30]) {
+    do_(`Đâm ${g}`, (f) => chay('scrapmaw_stab', g * RAD, {}, f), [[0.87, 1.02], [1.44, 1.8]]);
+    do_(`Quật ${g}`, (f) => chay('scrapmaw_whip', g * RAD, {}, f), [[0.9, 1.14], [1.4, 2.2]]);
+    do_(`Quét ${g}`, (f) => chay('scrapmaw_sweep_near', g * RAD, {}, f), [[1.22, 1.62]]);
+    do_(`Đứt lúc 0,6 ${g}`, (f) => chay('scrapmaw_stab', g * RAD, { huyO: 0.6 }, f), [[0.58, 1.75]]);
+  }
+});
+
+test('Vòng thở khép kín và ngọn xúc tu trễ sau gốc', () => {
+  const dang = (tho) => hangThan({ gDau: 0, gDuoi: 0, tho }).flat();
+  for (const t of [0, 0.7, 1.9]) dang(t).forEach((v, i) => assert.ok(Math.abs(v - dang(t + 2.8)[i]) < 1e-9));
+  dang(2.7999).forEach((v, i) => assert.ok(Math.abs(v - dang(2.8001)[i]) < 1e-3));
+  // Lúc dựng, đốt nào gần gốc hơn thì đi được nửa đường sớm hơn.
+  const nua = [4, 14, 24, 31].map((i) => { const [a, b] = [vongQuat(0.1, 8, 0, 0)[i], vongQuat(0.74, 8, 0, 0)[i]]; for (let T0 = 0.1; ; T0 += 0.005) if (xa3(vongQuat(T0, 8, 0, 0)[i], a) > xa3(a, b) / 2) return T0; });
+  assert.ok(nua.every((v, i) => !i || v > nua[i - 1]), `${nua}`);
 });
 
 test('Mã chung không import tĩnh tới mẫu Scrapmaw 3D', () => {
