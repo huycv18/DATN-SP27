@@ -8,6 +8,7 @@ import { glow } from './dem.mjs';
 import { dinhKhungBat } from './bat.mjs';
 import { chamThan } from '../gear/geometry.mjs';
 import { anhVat, maMau } from '../ui/hinh-vat.mjs';
+import { coDoc, neHud } from './nhan.mjs';
 
 export const SPECIES = {
   'DL-G01': { name: 'Driftmoth', color: '#C9A0F0', height: 0.35 },
@@ -183,10 +184,12 @@ export function drawCreatureMarks(g, cam, creatures, giu = null, hienTen = new S
     const top = cam.toScreen(c.x, c.z, FLY + creatureHeight(c));
     const k = cam.scale();
     const y = c.id === giu || c.state === 'stasis' ? dinhKhungBat(cam, c, c.id === giu ? pl : null) - 14 : top.y - (108 * cam.proj().squash * c.radius) * k - 8;
-    if (hienTen.has(c.id)) tag(g, (SPECIES[c.speciesId] ?? UNKNOWN).name, top.x, y - 16, '#FFFFFF', 20);
+    const co = coDoc(20);
+    const ten = (SPECIES[c.speciesId] ?? UNKNOWN).name;
+    if (hienTen.has(c.id)) tag(g, ten, top.x, neHud(top.x, y - 0.8 * co, ten.length * co * 0.6, co), '#FFFFFF', co);
     if (c.hp < c.maxHp) bar(g, top.x, y - 8, 46, c.hp / c.maxHp, '#FF5A5A');
     const mark = MARK[c.state];
-    if (mark) tag(g, mark[0], top.x + 34, y, mark[1], 18);
+    if (mark) tag(g, mark[0], top.x + 34, y, mark[1], coDoc(18));
   }
 }
 
@@ -246,7 +249,7 @@ export function drawDrop(g, cam, drop, nhip = null, than = null) {
 
 export function drawDropLabel(g, cam, drop, text = dropLabel(drop)) {
   const p = cam.toScreen(drop.x, drop.z, 0.3);
-  tag(g, text, p.x, p.y - 24, '#D8E070', 20);
+  tag(g, text, p.x, p.y - 24, '#D8E070', coDoc(20));
 }
 
 // Độ bền node: chỉ hiện khi đã mẻ hoặc đang khoan. Tia và tia lửa ở dung-cu.mjs.

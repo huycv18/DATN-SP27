@@ -12,7 +12,7 @@ import { createCamera, datRong, RONG_CHUAN } from '../src/core/camera.mjs';
 import { createInput } from '../src/core/input.mjs';
 import { drawPort, shipSpot, promptSpot, CANH_CANG } from '../src/render/cang.mjs';
 import { datCaiDat, datManCham } from '../src/data/cai-dat.mjs';
-import { moHinhVat, hangDoiMay, nac, HINH, DICH_VU, datBangDt } from '../src/render/cang-hud.mjs';
+import { moHinhVat, hangDoiMay, nac, HINH, DICH_VU, datBangDt, maTrong } from '../src/render/cang-hud.mjs';
 import * as cang from '../src/ui/man/cang.mjs';
 import * as chuanBi from '../src/ui/man/chuan-bi-ban.mjs';
 import * as buoiToi from '../src/ui/man/buoi-toi.mjs';
@@ -120,6 +120,21 @@ test('cảnh cảng: ba tàu đều có đơn và dịch vụ cao nhất thì c�
       assert.ok(!de, `đứng ở dock ${dock + 1}: ${JSON.stringify([a, b])}`);
     }));
   }
+});
+
+test('điện thoại: mười món có mười hình riêng trong ô nhỏ, mẫu chết khác mẫu sống, thực đơn có tên ngắn (139)', () => {
+  const { icons } = JSON.parse(readFileSync(new URL('../anh/bang-anh.json', import.meta.url), 'utf8'));
+  const ctx = tao();
+  const ma = C1.TradeProduct.map(({ TradeProductID: id, PriceBase: gia }) => maTrong(ctx, gia === null ? `${id}:2` : id));
+  assert.equal(new Set(ma).size, C1.TradeProduct.length, ma.join(' '));
+  for (const m of [...ma, maTrong(ctx, 'CGO-151:0')]) assert.ok(icons[m], `thiếu icon ${m}`);
+  assert.notEqual(maTrong(ctx, 'CGO-151:0'), maTrong(ctx, 'CGO-151:3'));
+  mo(ctx, THUONG);
+  assert.equal(cang.moHinh(ctx).menu[0].ma, undefined, 'máy tính giữ thùng');
+  try {
+    datManCham(true);
+    assert.deepEqual(cang.moHinh(ctx).menu.map((m) => [m.ngan, m.ma]), [['Phế liệu', 'RES-101'], ['Quặng', 'RES-103']]);
+  } finally { datManCham(false); }
 });
 
 test('điện thoại 962 x 325: mọi chữ trong cảnh đủ 14 px thật, thẻ không đè nhau, nhãn sàn chỉ hiện khi đứng gần (138)', () => {

@@ -4,6 +4,7 @@ import { DT } from '../core/loop.mjs';
 import { SCREEN_W, SCREEN_H } from '../core/camera.mjs';
 import { MAU as UI, MAU_HUD as H, phongHud } from '../ui/mau.mjs';
 import { SPECIES, FLY, creatureHeight } from './song.mjs';
+import { coDoc } from './nhan.mjs';
 
 // Mã màu chỉ viết ở src/ui/mau.mjs. Xuất lại cho các phần vẽ khác bám theo vật trong cảnh.
 export const WHITE = UI.chu;
@@ -67,6 +68,7 @@ const widthOf = (g, text, size) => g.measureText?.(text)?.width ?? text.length *
 
 // Chữ đứng thẳng, viền tối để đọc được trên mọi nền, kẹp trong lề an toàn.
 export function words(g, text, x, y, color = H.chu, size = 22) {
+  size = coDoc(size);
   g.font = phongHud(size);
   g.textAlign = 'center';
   const half = widthOf(g, text, size) / 2;
@@ -114,7 +116,7 @@ function tamGiac(g, cx, cy, s, mau, dau) {
 // Thẻ tên trạng thái: ngay trên vòng, sát mép trên thì xuống dưới. Sắp thoát thì đảo màu.
 // duoi: dây Tether đi ngang chỗ đặt thẻ thì thẻ cũng xuống dưới.
 function stateLabel(g, text, x, y, r, kind, duoi = false) {
-  const size = kind === 'leaving' ? 36 : 32;
+  const size = coDoc(kind === 'leaving' ? 36 : 32);
   g.font = phongHud(size, 'rat');
   const warn = kind === 'leaving' || kind === 'slipping';
   const icon = warn ? 40 : 0;
@@ -247,13 +249,15 @@ const RING = {
   stasis() {}, // vòng cạn dần là lục giác của stasis_hex (vfx.mjs), ở đây chỉ còn thẻ chữ
 };
 
-const CARD = { w: 280, h: 112, lift: 64 };
+const THE = { w: 280, h: 112, lift: 64 };
 const stars = (n) => '★'.repeat(clamp(n, 0, 3)) + '☆'.repeat(3 - clamp(n, 0, 3));
 // Làm tròn 2 số như thanh Cargo của HUD, để thẻ và thanh cùng một số.
 const kgText = (kg) => `+${String(Math.round(kg * 100) / 100).replace('.', ',')} kg`;
 
 // Thẻ kết quả: đáy thẻ cách tâm con vật 64 px phía trên. taken giữ các thẻ đã đặt để không đè nhau.
 function card(g, x, y, item, taken) {
+  const e = coDoc(30) / 30; // màn chạm chữ to lên thì thẻ to theo
+  const CARD = { w: THE.w * e, h: THE.h * e, lift: THE.lift };
   const left = clamp(x - CARD.w / 2, SAFE.x, SCREEN_W - SAFE.x - CARD.w);
   let top = clamp(y - CARD.lift - CARD.h, SAFE.y, SCREEN_H - SAFE.y - CARD.h);
   const hits = () => taken.find((t) => left < t.left + CARD.w && t.left < left + CARD.w && top < t.top + CARD.h && t.top < top + CARD.h);
@@ -265,9 +269,9 @@ function card(g, x, y, item, taken) {
   taken.push({ left, top });
   tam(g, left, top, CARD.w, CARD.h, { vien: H.net, ray: H.chu, vat: 22 });
   const mid = left + CARD.w / 2;
-  words(g, item.label, mid, top + 34, H.chu, 30);
-  words(g, stars(item.star), mid, top + 70, H.chu, 30);
-  words(g, kgText(item.kg), mid, top + 101, H.chu, 24);
+  words(g, item.label, mid, top + 34 * e, H.chu, 30);
+  words(g, stars(item.star), mid, top + 70 * e, H.chu, 30);
+  words(g, kgText(item.kg), mid, top + 101 * e, H.chu, 24);
 }
 
 // Vòng quanh con vật: tâm và bán kính, px màn.
@@ -286,7 +290,7 @@ function dayQuaThe(cam, p, r, pl) {
 /** Mép trên của thẻ trạng thái nằm trên vòng, tên và máu đặt trên đó. Thẻ không nằm trên thì lấy mép vòng. pl: người đang giữ dây. */
 export function dinhKhungBat(cam, c, pl = null) {
   const { p, r } = vongQuanh(cam, c.x, c.z, c);
-  const the = p.y - r - 24 - 58;
+  const the = p.y - r - 24 - 26 - coDoc(32);
   return the < SAFE.y || dayQuaThe(cam, p, r, pl) ? p.y - r - 8 : the;
 }
 

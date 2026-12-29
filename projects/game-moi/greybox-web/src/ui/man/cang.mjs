@@ -3,14 +3,14 @@
 //   moHinh(ctx, giay, nho) -> mô hình | null   (null: không trong phiên)
 //   capNhatCang(ctx, giay)   gọi mỗi khung hình lúc ở cảng
 import { el, phim } from '../bo.mjs';
-import { hinhVat } from '../hinh-vat.mjs';
+import { hinhVat, hinhMa } from '../hinh-vat.mjs';
 import { lopChung } from '../lop.mjs';
 import { so, productName, parseKey } from '../../trade/menu.mjs';
 import { SO_TAM } from '../../trade/so-tam.mjs';
 import { giamChuyenDong, giamNhapNhay, mayManCham } from '../../data/cai-dat.mjs';
 import { nhanPhim } from '../../data/nhan-phim.mjs';
 import { le } from '../../core/camera.mjs';
-import { datBangDt } from '../../render/cang-hud.mjs';
+import { datBangDt, maTrong, tenGon as tenNgan } from '../../render/cang-hud.mjs';
 
 export const id = 'cang';
 export const hud = true;
@@ -112,7 +112,8 @@ export function moHinh(ctx, giay = 0, nho = {}) {
     cho: t.queue.length ? `Tàu chờ ngoài: ${t.queue.length}` : null,
     menu: gonMenu(Object.entries(t.menu).map(([key, tong]) => {
       const con1 = tong - (t.sold[key] ?? 0) - (t.reserved[key] ?? 0);
-      return { ten: tenGon(ctx, key), con: con1 > 0 ? `${con1}/${tong}` : 'Hết', het: con1 <= 0 };
+      const dt = mayManCham() && { ma: maTrong(ctx, key), ngan: tenNgan(productName(ctx, parseKey(key).productId)) }; // điện thoại: hình thứ bên trong kèm tên ngắn
+      return { ...dt, ten: tenGon(ctx, key), con: con1 > 0 ? `${con1}/${tong}` : 'Hết', het: con1 <= 0 };
     })),
     goiY: goiY(ctx),
     bang: moHinhBang(ctx),
@@ -195,7 +196,8 @@ export function taoHudCang(chon = () => {}) {
     menuCu = s;
     ds.replaceChildren(...mo.menu.map((m) => {
       const sao = /(\d★|✕ chết)$/.exec(m.ten)?.[0];
-      const h = el('div', `mon${m.het ? ' het' : ''}`, [hinhVat(m.ten) ?? el('span', null, m.ten), sao && el('small', null, sao), el('b', null, m.con)]);
+      const hinh = m.ngan ? [hinhMa(m.ma), el('span', null, m.ngan)] : [hinhVat(m.ten) ?? el('span', null, m.ten)];
+      const h = el('div', `mon${m.het ? ' het' : ''}`, [...hinh, sao && el('small', null, m.ngan ? sao.replace(' chết', '') : sao), el('b', null, m.con)]);
       h.setAttribute('aria-label', `${m.ten}, ${m.con}`);
       return h;
     }));

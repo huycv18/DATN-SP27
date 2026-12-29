@@ -2,7 +2,22 @@
 // Bay thử và lúc bật công cụ đo (ctx.debug.measuring) thì giữ mã cho người thử.
 import { tenVat } from '../game/index.mjs';
 import { nhanPhim } from '../data/nhan-phim.mjs';
-import { MAU_CANVAS, phongCanvas } from '../ui/mau.mjs';
+import { MAU_CANVAS, CO_CANVAS, phongCanvas } from '../ui/mau.mjs';
+import { mayManCham } from '../data/cai-dat.mjs';
+import { SCREEN_W, SCREEN_H } from '../core/camera.mjs';
+
+/** Một px thật của máy bằng mấy px khung. */
+export const pxMay = (cua = globalThis) => Math.max(SCREEN_H / (cua.innerHeight || SCREEN_H), SCREEN_W / (cua.innerWidth || SCREEN_W));
+/** Cỡ chữ trên canvas: màn chạm thì không nhỏ hơn 14 px thật, máy tính giữ nguyên. */
+export const coDoc = (co) => (mayManCham() ? Math.max(co, 14 * pxMay()) : co);
+
+/** Màn chạm: chữ canh giữa ở x, đáy ở y mà rơi vào cụm Oxy hay bản đồ nhỏ thì tụt xuống dưới cụm. Trả y. */
+export function neHud(x, y, rong, co) {
+  if (!mayManCham()) return y;
+  const px = pxMay();
+  const chan = x - rong / 2 < 250 * px || x + rong / 2 > SCREEN_W - 190 * px; // bề rộng hai cụm ở ui/cham.mjs
+  return chan ? Math.max(y, 90 * px + co) : y;
+}
 
 export const NEAR = 3; // u, tính từ người tới vật
 
@@ -38,7 +53,10 @@ export function beaconLines(beacon, player) {
 }
 
 export function writeName(g, text, x, y, align = 'left') {
-  g.font = phongCanvas('nhan');
+  const co = coDoc(CO_CANVAS.nhan);
+  const rong = text.length * co * 0.6;
+  y = neHud(align === 'left' ? x + rong / 2 : x, y, rong, co);
+  g.font = phongCanvas(co);
   g.textAlign = align;
   g.lineWidth = 4;
   g.strokeStyle = MAU_CANVAS.vienChu;

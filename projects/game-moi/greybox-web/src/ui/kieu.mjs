@@ -107,6 +107,18 @@ export const KIEU = `${NAP_PHONG}
 .ui-chi-dan[data-o=cang]{bottom:54px}
 .ui-goc:has(>.ui-chi-dan:not([hidden])) .ui-cang-goi{display:none}
 .ui-chi-dan.canh{color:var(--ui-canh-bao)}
+/* Màn chạm: 14 px thật (--px ở lop.mjs). Lúc bay đứng trên cả tam giác của ô dụng cụ đang cầm (ui/cham.mjs .dt-o). */
+/* Cảng: thực đơn nằm giữa cần trái và vách, có hình và tên ngắn. */
+html.cham .ui-goc.dt-may .ui-cang>*,html.cham .ui-goc.dt-may .ui-cang .dau-bang{font-size:calc(14px*var(--px))}
+html.cham .ui-goc.dt-may .ui-cang-menu{left:calc((120px + max(32px,env(safe-area-inset-left)))*var(--px) - var(--ria,0px));bottom:calc(8px*var(--px));padding:calc(3px*var(--px)) calc(8px*var(--px))}
+html.cham .ui-goc.dt-may .ui-cang-goi{left:calc((313px + max(32px,env(safe-area-inset-left)))*var(--px) - var(--ria,0px));transform:none;max-width:calc(300px*var(--px))}
+html.cham .ui-chi-dan[data-o=cang]{left:calc((313px + max(32px,env(safe-area-inset-left)))*var(--px));transform:none}
+html.cham .ui-goc.dt-may .ui-cang-menu .mon{min-height:calc(20px*var(--px));gap:calc(5px*var(--px));white-space:nowrap}
+html.cham .ui-goc.dt-may .ui-cang-menu .mon .ui-icon{width:calc(20px*var(--px));height:calc(20px*var(--px))}
+html.cham .ui-goc.dt-may .ui-cang-menu .mon :is(b,small){font-size:inherit}
+html.cham .ui-chi-dan{font-size:calc(14px*var(--px))}
+html.cham .ui-chi-dan kbd{all:unset;font-weight:800;color:var(--ui-amber)}
+html.cham .ui-chi-dan[data-o=bay]{bottom:calc((74px + max(16px,env(safe-area-inset-bottom)))*var(--px))}
 .ui-kem-icon{display:inline-flex;align-items:center;gap:12px}
 .ui-the .duoi,.ui-the-nut .duoi{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .ui-the .so,.ui-the-nut .so{font-weight:700}

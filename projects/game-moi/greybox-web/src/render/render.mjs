@@ -51,7 +51,7 @@ import { drawTram } from '../tram/ve.mjs';
 import { maCanh, PHONG } from '../tram/index.mjs';
 import { veNguoi, giuNguoi, coModel, co3d, mauNguoi } from './nguoi.mjs';
 import { nightLevel, nightFill, nightColor, sparseOut, glow } from './dem.mjs';
-import { showCodes, isNear, nameOf, dropName, beaconLines, writeName } from './nhan.mjs';
+import { showCodes, isNear, nameOf, dropName, beaconLines, writeName, coDoc } from './nhan.mjs';
 
 const ICON_VAT = { 'CLUE-M4': 'STY-101', 'CLUE-M3': 'STY-111', 'QUEST-V1': 'STY-102', 'BS-1': 'SMP-191' }; // vật truyện trong Cinder (cot-truyen.md) và lõi Scrapmaw mượn icon
 const HULLS = new Set(['Wreck', 'cluster', 'bank', 'keel']); // khóa hình vẽ thành thân tàu vỡ
@@ -1309,7 +1309,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const lines = beaconLines(b, pl);
       if (!lines.length) continue;
       const p = cam.toScreen(b.x, b.z, height);
-      lines.forEach((text, i) => writeName(g, text, p.x, p.y - 34 - (lines.length - 1 - i) * 20, 'center'));
+      lines.forEach((text, i) => writeName(g, text, p.x, p.y - 34 - (lines.length - 1 - i) * (coDoc(15) + 5), 'center'));
     }
   }
 

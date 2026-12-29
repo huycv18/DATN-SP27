@@ -19,6 +19,8 @@ export const parseKey = (key) => {
 
 const product = (ctx, productId) => ctx.c1.TradeProduct.find((p) => p.TradeProductID === productId);
 const recipe = (ctx, productId) => ctx.c1.Recipe.find((r) => r.RecipeID === product(ctx, productId)?.RecipeID);
+/** Mã nguyên liệu chính của món (dòng đầu công thức): RES-101, DL-G02... */
+export const nguyenLieuChinh = (ctx, productId) => recipe(ctx, productId)?.inputs[0]?.itemId ?? null;
 const specimenInput = (ctx, productId) => recipe(ctx, productId)?.inputs.find((i) => String(i.itemId).startsWith('DL-')) ?? null;
 
 export function price(ctx, key) {

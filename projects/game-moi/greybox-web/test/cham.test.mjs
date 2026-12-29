@@ -383,3 +383,26 @@ test('màn chạm: câu nào không đọc ra câu nói thì có câu viết ri�
   assert.deepEqual(tachChu('tut.t32', PHIM_CHAM, true), ['Chạm nút Bản đồ để xem bản đồ lớn']);
   assert.deepEqual(tachChu('tut.t32', {}), [{ phim: 'M' }, ' mở bản đồ'], 'máy tính giữ câu cũ');
 });
+
+test('màn chạm 962 x 325: tên vật trên cảnh đủ 14 px thật, thanh chỉ dẫn đứng trên ô dụng cụ, máy tính giữ cỡ cũ (139)', async () => {
+  const { coDoc, writeName, neHud } = await import('../src/render/nhan.mjs');
+  const { datManCham } = await import('../src/data/cai-dat.mjs');
+  const { KIEU } = await import('../src/ui/kieu.mjs');
+  const co = () => { const g = { strokeText() {}, fillText() {} }; writeName(g, 'Mạch quặng sắt', 0, 0); return Number(/([\d.]+)px/.exec(g.font)[1]); };
+  assert.deepEqual([co(), coDoc(20), neHud(100, 40, 80, 14)], [15, 20, 40]);
+  try {
+    Object.assign(globalThis, { innerWidth: 962, innerHeight: 325 });
+    datManCham(true);
+    gan(co() * 325 / 1080, 14, 1e-6);
+    const px = 1080 / 325;
+    assert.ok(neHud(100 * px, 40 * px, 80 * px, 14 * px) >= 100 * px, 'dưới cụm Oxy thì tụt xuống');
+    assert.equal(neHud(288 * px, 200 * px, 0, 14 * px), 200 * px);
+  } finally {
+    datManCham(false);
+    delete globalThis.innerWidth;
+    delete globalThis.innerHeight;
+  }
+  assert.match(KIEU, /html\.cham \.ui-chi-dan\{font-size:calc\(14px\*var\(--px\)\)\}/);
+  // Ô 48 px cách đáy 4 px cộng lề, tam giác nhô thêm 17 px: thanh phải cao hơn 69 px cộng lề.
+  assert.ok(Number(/html\.cham \.ui-chi-dan\[data-o=bay\]\{bottom:calc\(\((\d+)px/.exec(KIEU)[1]) > 48 + 4 + 17);
+});

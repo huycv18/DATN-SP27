@@ -15,7 +15,7 @@ import { veNguoi, giuNguoi, coModel, mauNguoi } from './nguoi.mjs';
 import { khungHinh } from './canh.mjs';
 import { dan } from './ghep-hinh.mjs';
 import { vatCua, vatTron } from './anh-sang.mjs';
-import { giamChuyenDong, mucDen } from '../data/cai-dat.mjs';
+import { giamChuyenDong, mucDen, mayManCham } from '../data/cai-dat.mjs';
 
 export const CANH_CANG = 'KH07-giao-thuong'; // cảnh của Art (GD-123)
 
@@ -167,7 +167,7 @@ export function drawPort(g, baseCam, ctx, time, { lot = null, vach = null, dat =
   if (!co) add(fab, () => dat(cam, 'PORT-FAB', fab, t.overheated ? 'hot' : null) || prism(g, cam, box(fab.x, fab.z, 1.2, 1.2), 1.2, t.overheated ? '#B0524A' : '#5C6B9A'));
   layout.counter.forEach((p, i) => add(p, () => {
     if (!co && !dat(cam, 'PORT-COUNTER', p)) prism(g, cam, box(p.x, p.z, 0.8, 0.8), 0.5, '#4B5680');
-    if (t.counter[i]) giuSang(() => goods(g, cam, p, t.counter[i], 0.5));
+    if (t.counter[i] && !mayManCham()) giuSang(() => goods(g, cam, p, t.counter[i], 0.5));
   }));
   if (!co) add(stash, () => dat(cam, 'PORT-STASH', stash) || prism(g, cam, box(stash.x, stash.z, 1, 0.8), 0.5, '#6B5A40'));
   if (!co) add(cool, () => dat(cam, 'PORT-COOL', cool) || cylinder(g, cam, cool.x, cool.z, 0.45, 0.9, '#4FA8C8'));
