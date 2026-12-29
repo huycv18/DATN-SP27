@@ -126,6 +126,7 @@ export function createAmThanh(ctx, {
   nghe('gear:shot', ({ hitId }) => { if (hitId === 'BS-1' && !ctx.boss?.exposed) may.phat('SFX_Boss_Armor_Clank'); });
   nghe('door:open', ({ by }) => { if (by === 'socket') may.phat('SFX_Door_Unlock'); });
   nghe('boss:down', () => may.phat('SFX_Core_Break'));
+  nghe('boss:vach', () => may.phat('SFX_Door_Thumping', { muc: 1 })); // đâm vách: mượn tiếng nện cửa (GD-164)
   nghe('creature:died', ({ speciesId }) => { if (speciesId in LOAI && speciesId !== 'BS-1') may.phat('SFX_Enemy_Defeated'); }); // thủ lĩnh có SFX_Core_Break
   nghe('creature:stasis', () => may.phat('SFX_Stun'));
   nghe('gear:tether-miss', () => may.phat('SFX_Tether_Weak_Hit'));

@@ -34,7 +34,6 @@ export function nghi(phia) {
     const xa = Math.hypot(than.x - p.x, than.z - p.z) || 1;
     if (neo) { const g = Math.atan2(6 - ngam.z, 48 - ngam.x) + ((phia % 3) - 1) * Math.PI / 5; dich = { x: ngam.x + Math.cos(g) * 3.5, z: ngam.z + Math.sin(g) * 3.5 }; }
     else if (b.exposed) dich = xa > 5.5 ? { x: than.x, z: than.z } : p;
-    else if (b.core.ready) dich = { x: 48 - (than.x - 48) * 1.5, z: 6 - (than.z - 6) * 1.5 };
     else if (xa < 4.5) dich = { x: p.x + (p.x - than.x), z: p.z + (p.z - than.z) };
     else if (xa > 6.5) dich = { x: than.x, z: than.z };
     else dich = { x: p.x - (than.z - p.z) / xa * (phia % 2 ? 1 : -1), z: p.z + (than.x - p.x) / xa * (phia % 2 ? 1 : -1) };

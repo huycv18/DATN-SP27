@@ -23,8 +23,6 @@ const bo = (id) => id == null ? [] : B.AttackSet.find((s) => s.AttackSetID === i
 const tuy = (r, f) => { try { return P('BossPhase', r, f); } catch { return null; } };
 const luot = (r) => ({ nhip: P('BossPhase', r, 'AttackInterval'), mo: bo(P('BossPhase', r, 'AvailableAttackSetID')), noi: bo(tuy(r, 'FollowUpAttackSetID')), khep: bo(tuy(r, 'ClosingAttackSetID')), nghi: tuy(r, 'TransitionDuration') ?? 0, nap: tuy(r, 'BaitInterval') });
 export const BO_MOI = { 3: luot('BS-1-P1-N3'), 2: luot('BS-1-P1-N2'), 1: luot('BS-1-P1-N1'), 0: luot('BS-1-P2-LOI'), nua: luot('BS-1-P2-LOI-NUA') };
-// GD-164: đòn nối pha 2 mới kết bằng cú đâm vách. Dev trỏ hai hàng FollowUpAttackSetID sang hai bộ này cùng lúc sửa mã, xong thì bỏ hai dòng dưới.
-BO_MOI[0].noi = bo('scrapmaw_p2_wall'); BO_MOI.nua.noi = bo('scrapmaw_p2_wall_2');
 // Bộ đang chạy ở bản 130, chỉ để đối chiếu phép thử đứng yên.
 export const BO_CU = tuy('BS-1-P1', 'AttackInterval') && DON.scrapmaw_sweep ? (() => { const p = { ...luot('BS-1-P1'), mo: [{ ...DON.scrapmaw_sweep, MaxActivationRange: 16 }] }; return { 3: p, 2: p, 1: p }; })() : null; // Dev bỏ hàng cũ thì dòng đối chiếu tự biến mất
 

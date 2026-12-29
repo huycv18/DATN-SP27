@@ -290,7 +290,7 @@ export function taoNguoiChoi({ ctx, toi, giuE, buoc }, game, { planMenu, product
     return null;
   };
 
-  // Đánh Scrapmaw trong C6: phá ba neo, rồi nhử lõi vào chỗ lõi phòng phóng điện.
+  // Đánh Scrapmaw trong C6: phá ba neo, rồi né cú đâm cho nó húc vách hay trụ, lõi lộ thì bắn.
   const phan = (id) => ctx.creatures.find((c) => c.id === id);
   const danhBoss = () => {
     if (ctx.map.scene !== 'cinder') chac(quaCua('cinder'), 'không vào được Cinder');
@@ -316,7 +316,6 @@ export function taoNguoiChoi({ ctx, toi, giuE, buoc }, game, { planMenu, product
           const h = Math.atan2(6 - ngam.z, 48 - ngam.x) + ((goc.k % 2 ? 1 : -1) * Math.ceil(goc.k / 2) * Math.PI) / 5;
           dich = { x: ngam.x + Math.cos(h) * 3.5, z: ngam.z + Math.sin(h) * 3.5 };
         } else if (ctx.boss.exposed) dich = xaThan > 5.5 ? { x: than.x, z: than.z } : p;
-        else if (ctx.boss.core.ready) dich = { x: 48 - (than.x - 48) * 1.5, z: 6 - (than.z - 6) * 1.5 };
         else if (xaThan < 4.5) dich = { x: p.x + (p.x - than.x), z: p.z + (p.z - than.z) };
         else if (xaThan > 6.5) dich = { x: than.x, z: than.z };
         else dich = { x: p.x - ((than.z - p.z) / xaThan) * phia, z: p.z + ((than.x - p.x) / xaThan) * phia };

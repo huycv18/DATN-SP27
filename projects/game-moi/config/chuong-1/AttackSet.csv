@@ -5,8 +5,6 @@ scrapmaw_p1_open,scrapmaw_stab|scrapmaw_sweep_near,PROPOSED,,combat-driftlife.md
 scrapmaw_p1_follow_1,scrapmaw_whip,PROPOSED,,combat-driftlife.md 2.12,GD-148. Nối lượt khi còn 2 neo
 scrapmaw_p1_follow_2,scrapmaw_whip|scrapmaw_whip,PROPOSED,,combat-driftlife.md 2.12,GD-148. Nối lượt khi còn 1 neo
 scrapmaw_p2_open,scrapmaw_charge_long|scrapmaw_stab,PROPOSED,,combat-driftlife.md 2.12,GD-148. Mở lượt pha 2. Đòn lao chỉ được chọn khi trụ lõi phòng không chắn đường
-scrapmaw_p2_follow,scrapmaw_charge_repeat,PROPOSED,,combat-driftlife.md 2.12,GD-148. Nối lượt pha 2. Trụ chắn đường thì bỏ
-scrapmaw_p2_follow_2,scrapmaw_charge_repeat|scrapmaw_charge_repeat,PROPOSED,,combat-driftlife.md 2.12,GD-148. Nối lượt pha 2 khi lõi còn từ nửa trở xuống
 scrapmaw_p2_close,scrapmaw_tail|scrapmaw_stab,PROPOSED,,combat-driftlife.md 2.12,GD-148. Khép lượt pha 2 sau cửa sổ A. Lấy đòn đầu tiên trong tầm từ trái sang
-scrapmaw_p2_wall,scrapmaw_charge_wall,PROPOSED,,combat-driftlife.md 2.12,GD-164. Nối lượt pha 2: cú đâm vách. Thay scrapmaw_p2_follow khi mã đổi
-scrapmaw_p2_wall_2,scrapmaw_charge_repeat|scrapmaw_charge_wall,PROPOSED,,combat-driftlife.md 2.12,GD-164. Nối lượt pha 2 khi lõi còn từ nửa trở xuống. Thay scrapmaw_p2_follow_2 khi mã đổi
+scrapmaw_p2_wall,scrapmaw_charge_wall,PROPOSED,,combat-driftlife.md 2.12,GD-164. Nối lượt pha 2: cú đâm vách
+scrapmaw_p2_wall_2,scrapmaw_charge_repeat|scrapmaw_charge_wall,PROPOSED,,combat-driftlife.md 2.12,GD-164. Nối lượt pha 2 khi lõi còn từ nửa trở xuống

@@ -197,17 +197,20 @@ function publishAttack(a) {
 }
 
 // Trúng một lần mỗi đòn. Đang miễn sát thương thì đòn sau chỉ đẩy (E2).
-function strike(ctx, st, a) {
+function strike(ctx, st, a, nose = 0) { // nose: đòn lao vừa hãm, người kẹt từ tâm thân tới chừng này vẫn trúng
   const { def, name, serial } = a.attack;
   const v = a.view;
   const p = ctx.player;
   if (a.attack.hit || !present(ctx) || p.invulnerable) return;
   const r = bodyRadius(p);
-  if (def.still) {
+  const inStrip = (len) => {
     const { dirX, dirZ } = a.attack;
     const doc = (p.x - v.x) * dirX + (p.z - v.z) * dirZ;
-    if (doc < -r || doc > reachOf(a, def) + r || Math.abs((p.x - v.x) * dirZ - (p.z - v.z) * dirX) > halfWidth(a, def) + r) return;
-  } else if (distTo(v, p) > r + (def.shape === 'line' ? halfWidth(a, def) : def.range)) return;
+    return doc >= -r && doc <= len + r && Math.abs((p.x - v.x) * dirZ - (p.z - v.z) * dirX) <= halfWidth(a, def) + r;
+  };
+  if (def.still) {
+    if (!inStrip(reachOf(a, def))) return;
+  } else if (distTo(v, p) > r + (def.shape === 'line' ? halfWidth(a, def) : def.range) && !(nose && inStrip(nose))) return;
   if (def.shape !== 'line' && !def.ignoreSight && !lineOfSight(ctx.map, v.x, v.z, p.x, p.z)) return;
   if (def.shape === 'cone') {
     const off = Math.abs(((Math.atan2(p.z - v.z, p.x - v.x) - Math.atan2(a.attack.dirZ, a.attack.dirX)) * DEG + 540) % 360 - 180);
@@ -238,9 +241,10 @@ export function attackStep(ctx, st, a, dt) {
     const lockNow = at.def.lock === 'StartTelegraph';
     if (present(ctx) && !(lockNow && at.locked)) {
       at.locked = true;
-      // Khóa từ đầu thì khóa thẳng vào người, không lấy hướng mặt mới xoay được một bước.
-      if (lockNow) v.faceDeg = Math.atan2(ctx.player.z - v.z, ctx.player.x - v.x) * DEG;
-      else face(a, ctx.player.x - v.x, ctx.player.z - v.z, dt);
+      const to = at.aimAt ?? ctx.player;
+      // Khóa từ đầu thì khóa thẳng vào đích, không lấy hướng mặt mới xoay được một bước.
+      if (lockNow) v.faceDeg = Math.atan2(to.z - v.z, to.x - v.x) * DEG;
+      else face(a, to.x - v.x, to.z - v.z, dt);
       at.dirX = Math.cos(v.faceDeg / DEG);
       at.dirZ = Math.sin(v.faceDeg / DEG);
     }
@@ -252,7 +256,9 @@ export function attackStep(ctx, st, a, dt) {
     }
   } else if (at.phase === 'active') {
     let dam = false;
-    if (at.def.shape === 'line' && !at.def.still) {
+    let move = null; // a.dash: con tự lo quãng lao (Scrapmaw), trả { stop, nose, ram, stopOnHit }
+    if (at.def.shape === 'line' && !at.def.still && a.dash) move = a.dash(at, dt);
+    else if (at.def.shape === 'line' && !at.def.still) {
       const far = Math.min(at.def.speed * dt, at.def.range - at.travel); // không lao quá AttackLength
       at.travel += far;
       const to = slide(ctx.map, v.x, v.z, at.dirX * far, at.dirZ * far, v.radius);
@@ -263,8 +269,14 @@ export function attackStep(ctx, st, a, dt) {
       v.x = to.x;
       v.z = to.z;
     }
-    strike(ctx, st, a);
-    if (dam || at.t >= at.def.active - 1e-9) {
+    strike(ctx, st, a, move?.nose);
+    if (move?.ram && !at.hit) { // đâm đầu vào vách hay trụ mà không trúng người: hết đòn ngay, không hồi
+      a.ram(at, move.ram);
+      ctx.events.emit('creature:bump', { id: v.id, speciesId: v.speciesId, x: move.ram.x, z: move.ram.z, dirX: at.dirX, dirZ: at.dirZ });
+      endAttack(a);
+      return;
+    }
+    if (dam || move?.stop || (move?.stopOnHit && at.hit) || at.t >= at.def.active - 1e-9) {
       at.phase = 'recover';
       at.t = dam ? -a.spec.wallStun : 0; // đâm vào vật cản: choáng thêm rồi mới tới pha Hồi
       if (dam) ctx.events.emit('creature:bump', { id: v.id, speciesId: v.speciesId, x: v.x + at.dirX * v.radius, z: v.z + at.dirZ * v.radius, dirX: at.dirX, dirZ: at.dirZ });

@@ -562,7 +562,7 @@ export function nhiemVu(ctx) {
   if (!g) return '';
   // Đang đánh Scrapmaw thì chỉ nói việc trước mắt.
   if (ctx.boss?.state === 'p1') return `Xúc tu còn ${ctx.boss.anchors.filter((a) => !a.broken).length}/${ctx.boss.anchors.length}`; // một dòng, không che miệng boss
-  if (ctx.boss?.state === 'p2') return 'Bắn lõi khi vỏ mở';
+  if (ctx.boss?.state === 'p2') return 'Dụ nó đâm vào tường rồi bắn lõi';
   if (!g.rooms.KH04) return 'Lấy Mảnh vỏ Cradle, Dây cáp, Bo mạch về sửa Khoang neo';
   if (!g.milestones['C1.4']) return 'Vào Station Cinder, móc buồng của Ingrid và kéo về Bến kéo';
   if (!g.rooms.KH05) return 'Sửa Xưởng';

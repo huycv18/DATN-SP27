@@ -2,13 +2,19 @@
 // (speciesId 'BS-1', part 'body' hoặc 'anchor'), trạng thái trận ở ctx.boss.
 import { BOSS } from './so-tam.mjs';
 import { attackDef, list, rowOf } from './bang.mjs';
-import { slide } from './geometry.mjs';
+import { isFree, slide } from './geometry.mjs';
 import { attackStep, bodyRadius } from './behavior.mjs';
 import { addBossLoot } from '../map/loot.mjs';
 
 const ID = 'BS-1';
 const TETHER = 'TOL-601';
 const DEG = 180 / Math.PI;
+const WALL = 0.2; // nửa bề dày vách Cinder: tâm thân không tới được sát mép phòng hơn bán kính cộng chừng này
+const PROBE = 0.05; // bước dò chỗ chạm, u
+const RE_AIM = 2; // cú đâm mà đầu đường lọt cửa D2: đổi thành cú hãm rồi ngắm lại, nhiều nhất chừng này lần mỗi lượt (69d)
+const FRAME = 0.7; // lần sau nữa thì húc vào khung cửa, tâm thân vào trong mép cửa chừng này
+const isDash = (def) => def.shape === 'line' && !def.still;
+const isRam = (def) => isDash(def) && !def.wallStop; // cú đâm vách: cú duy nhất được chạm
 
 /** Hướng đuổi từ v tới p, vòng quanh trụ tròn c bán kính r (đã cộng thân boss) khi trụ nằm giữa. Trả véc tơ đơn vị. */
 export function huongVong(v, p, c, r) {
@@ -46,22 +52,36 @@ export function createBoss(ctx, shared) {
     return {
       hp: def.MaxHP, resetDelay: def.ResetDelay, anchorHp: so.BossPart['BS-1-XT'].PartHP,
       anchorRadius: so.BossPart['BS-1-NEO'].HitboxRadius, coreRadius: so.BossPart['BS-1-LOI'].HitboxRadius,
-      stages: crack.CrackStages, windowA: crack.VulnerableDurationA, windowB: crack.VulnerableDurationB,
+      stages: crack.CrackStages, window: crack.VulnerableDuration, rebound: p2.ReboundDistance, reboundTime: p2.ReboundDuration,
       turns: { 3: turn('BS-1-P1-N3'), 2: turn('BS-1-P1-N2'), 1: turn('BS-1-P1-N1'), loi: turn('BS-1-P2-LOI'), nua: turn('BS-1-P2-LOI-NUA') },
-      core: attack('scrapmaw_room_discharge'),
+      core: attack('scrapmaw_room_discharge'), brake: attack('scrapmaw_charge_repeat'),
       transition: p2.TransitionDuration, chaseSpeed: fly.ChaseSpeed, turn: fly.TurnSpeed,
     };
   };
   const anchorsLeft = () => b.anchors.filter((a) => a.view.hp > 0).length;
   const turnNow = () => num.turns[b.state === 'p2' ? (b.body.view.hp <= num.hp / 2 ? 'nua' : 'loi') : anchorsLeft() || 1];
   const pillar = () => ctx.map.solids.find((s) => s.id === 'CINDER:CORE')?.r ?? 1;
-  // Trụ lõi phòng nằm trong nửa thân tính từ tâm đường lao thì không lao (2.12 luật 68e).
+  // Đường lao nhắm vào điểm tâm thân tới được gần người nhất: người ép sát vách thì đường chạy dọc vách (69e).
+  const nearest = () => {
+    const z = room.zone;
+    const m = b.body.view.radius + WALL;
+    return { x: Math.max(z.minX + m, Math.min(z.maxX - m, ctx.player.x)), z: Math.max(z.minZ + m, Math.min(z.maxZ - m, ctx.player.z)) };
+  };
+  // Quãng tâm thân đi tới lúc húc trụ, Infinity khi không húc: lệch tâm trụ quá nửa thân thì chỉ trượt theo mép (68e).
+  const toPillar = (x, z, dx, dz) => {
+    const r = b.body.view.radius;
+    const c = room.core;
+    const doc = (c.x - x) * dx + (c.z - z) * dz;
+    const lech = Math.abs((c.x - x) * dz - (c.z - z) * dx);
+    return doc > 0 && lech < pillar() + r / 2 ? Math.max(0, doc - Math.sqrt((pillar() + r) ** 2 - lech * lech)) : Infinity;
+  };
+  // Nấp sau trụ (thân húc trụ trước khi đầu tới người) thì không lao. Đứng trước trụ thì lao: dụ nó húc trụ.
   const blockedByPillar = (def) => {
     if (def.shape !== 'line' || def.still) return false;
     const v = b.body.view;
-    const [dx, dz] = [ctx.player.x - v.x, ctx.player.z - v.z];
-    const k = Math.max(0, Math.min(1, ((room.core.x - v.x) * dx + (room.core.z - v.z) * dz) / (dx * dx + dz * dz || 1)));
-    return Math.hypot(v.x + dx * k - room.core.x, v.z + dz * k - room.core.z) < pillar() + v.radius / 2;
+    const q = nearest();
+    const g = Math.hypot(q.x - v.x, q.z - v.z) || 1;
+    return toPillar(v.x, v.z, (q.x - v.x) / g, (q.z - v.z) / g) < g - v.radius - bodyRadius(ctx.player);
   };
   const pick = (set, d) => set.find((o) => d >= o.min && d <= o.max && !blockedByPillar(o));
   const down = () => !!ctx.game?.flags?.bossDown;
@@ -96,7 +116,7 @@ export function createBoss(ctx, shared) {
         const den = { x: core.x + ((q.x - core.x) / xa) * BOSS.nestRadius, z: core.z + ((q.z - core.z) / xa) * BOSS.nestRadius }; // xúc tu nối neo với thân, bắn chỗ nào trên đó cũng trúng
         return { propId: p.id, view: { ...view(`${ID}:${p.id}`, 'anchor', q.x, q.z, num.anchorRadius, num.anchorHp), den } };
       }),
-      next: 0, queue: [], roar: 0, transition: 0, exposed: 0, stagger: 0, coreIn: 0, empty: 0,
+      next: 0, queue: [], roar: 0, transition: 0, exposed: 0, stagger: 0, coreIn: 0, empty: 0, reAim: 0, rebound: null,
     };
   }
 
@@ -107,7 +127,7 @@ export function createBoss(ctx, shared) {
       id: ID, state: b.state, x: v.x, z: v.z, radius: v.radius, exposed: b.exposed > 0, exposedTime: b.exposed, staggered: b.stagger > 0,
       roar: b.roar, cracks: Math.floor(((num.hp - v.hp) / num.hp) * num.stages + 1e-9), // neo vừa vỡ đang gầm (giây), số nấc lõi đã rạn
       anchors: b.anchors.map((a) => ({ id: a.propId, x: a.view.x, z: a.view.z, broken: a.view.hp <= 0 })),
-      core: { x: b.core.view.x, z: b.core.view.z, range: num.core.range, ready: b.state === 'p2' && b.coreIn <= 0 && !b.core.attack, attack: b.core.view.attack },
+      core: { x: b.core.view.x, z: b.core.view.z, range: num.core.range, attack: b.core.view.attack },
     };
   }
 
@@ -186,6 +206,7 @@ export function createBoss(ctx, shared) {
     if (v.hp === 0) return die();
     b.exposed = 0;
     b.stagger = 0;
+    b.rebound = null;
     b.queue = [{ close: true }];
   }
 
@@ -232,8 +253,8 @@ export function createBoss(ctx, shared) {
     return ctx.map.scene === 'cinder' && !!p && p.x > z.minX && p.x < z.maxX && p.z > z.minZ && p.z < z.maxZ;
   };
 
-  const begin = (a, def) => {
-    a.attack = { name: def.id, def, phase: 'telegraph', t: 0, travel: 0, hit: false, serial: ++a.serial, dirX: -1, dirZ: 0 };
+  const begin = (a, def, aimAt = a === b.body && isDash(def) ? nearest() : undefined) => {
+    a.attack = { name: def.id, def, aimAt, phase: 'telegraph', t: 0, travel: 0, hit: false, serial: ++a.serial, dirX: -1, dirZ: 0 };
     attackStep(ctx, shared.st, a, 0); // khóa hướng và hiện vệt báo ngay bước này
   };
 
@@ -244,18 +265,127 @@ export function createBoss(ctx, shared) {
     q.z = Math.max(z.minZ + r, Math.min(z.maxZ - r, q.z));
   };
 
-  // Đòn vừa xong: đánh tiếp đòn nối. Hết lượt pha 2 mà vừa lao thì tới cửa sổ A (nếu cú lao cuối trượt) và đòn khép.
-  function after(done) {
-    while (b.queue[0]?.def) {
-      const { def, last } = b.queue.shift();
-      if (blockedByPillar(def)) continue;
-      begin(b.body, def);
-      b.body.attack.last = last;
-      return;
+  // Tâm thân đi được bao xa theo hướng (dx, dz) trước khi chạm, dò trong tầm max. noi: 'vach' (kể cả đồ sát vách),
+  // 'tru' (trụ lõi phòng), 'cua' (mép phòng ở chỗ cửa D2 không có vách).
+  function touch(x, z, dx, dz, max) {
+    const r = b.body.view.radius;
+    const c = room.core;
+    const rr = pillar() + r;
+    const tru = toPillar(x, z, dx, dz);
+    for (let s = PROBE; s - PROBE < Math.min(max, tru); s += PROBE) {
+      const q = { x: x + dx * s, z: z + dz * s };
+      if (Math.hypot(q.x - c.x, q.z - c.z) < rr) continue; // trụ đã tính riêng ở trên
+      if (!isFree(ctx.map, q.x, q.z, r - 0.01)) return { s: s - PROBE, noi: 'vach' };
+      const k = { ...q };
+      clampRoom(k);
+      if (Math.abs(k.x - q.x) + Math.abs(k.z - q.z) > 1e-9) return { s: s - PROBE, noi: 'cua' };
     }
-    if (b.state !== 'p2' || done.def.shape !== 'line' || done.def.still) return;
-    if (done.last && !done.hit) b.exposed = Math.max(b.exposed, num.windowA);
+    return tru <= max ? { s: tru, noi: 'tru' } : { s: Infinity, noi: null };
+  }
+
+  // Chỗ thân chạm vật cản, cho hình và tiếng.
+  function contactAt(v, dx, dz, noi) {
+    if (noi === 'tru') {
+      const d = Math.hypot(room.core.x - v.x, room.core.z - v.z) || 1;
+      return { x: v.x + ((room.core.x - v.x) / d) * v.radius, z: v.z + ((room.core.z - v.z) / d) * v.radius };
+    }
+    const kin = (x, z) => {
+      const k = { x, z };
+      clampRoom(k);
+      return k.x !== x || k.z !== z || !isFree(ctx.map, x, z, v.radius - 0.01);
+    };
+    const nx = dx && kin(v.x + Math.sign(dx) * 2 * PROBE, v.z) ? Math.sign(dx) : 0;
+    const nz = dz && kin(v.x, v.z + Math.sign(dz) * 2 * PROBE) ? Math.sign(dz) : 0;
+    const d = Math.hypot(nx, nz);
+    return d ? { x: v.x + (nx / d) * v.radius, z: v.z + (nz / d) * v.radius } : { x: v.x + dx * v.radius, z: v.z + dz * v.radius };
+  }
+
+  // Một bước lao. Cú hãm dừng cách vách hay trụ wallStop. Cú đâm chạy tới chạm, không hết đà giữa phòng.
+  function dash(at, dt) {
+    const v = b.body.view;
+    const { def, dirX, dirZ } = at;
+    const ram = isRam(def);
+    const step = ram ? def.speed * dt : Math.min(def.speed * dt, def.range - at.travel);
+    const hit = touch(v.x, v.z, dirX, dirZ, step + def.wallStop);
+    const stop = hit.s - def.wallStop <= step + 1e-9;
+    const far = stop ? Math.max(0, hit.s - def.wallStop) : step;
+    at.travel += far;
+    const to = slide(ctx.map, v.x, v.z, dirX * far, dirZ * far, v.radius);
+    clampRoom(to);
+    v.vx = (to.x - v.x) / dt;
+    v.vz = (to.z - v.z) / dt;
+    v.x = to.x;
+    v.z = to.z;
+    if (!ram) return { stop: stop || at.travel >= def.range - 1e-9, nose: stop ? hit.s - far + v.radius : 0 };
+    const noi = hit.noi === 'tru' ? 'tru' : 'vach';
+    return { stopOnHit: true, ram: stop ? { ...contactAt(v, dirX, dirZ, noi), noi } : null };
+  }
+
+  // Đầu húc trúng: báo cho hình và tiếng, rồi dội ngược (69g).
+  function ram(at, { x, z, noi }) {
+    at.rammed = true;
+    b.body.view.vx = 0;
+    b.body.view.vz = 0;
+    b.rebound = { dx: -at.dirX, dz: -at.dirZ, left: num.rebound };
+    ctx.events.emit('boss:vach', { x, z, dirX: at.dirX, dirZ: at.dirZ, noi });
+  }
+
+  // Dội ra khỏi chỗ húc, không gây sát thương. Vướng vách hay trụ thì dừng.
+  function rebound(dt) {
+    const v = b.body.view;
+    const r = b.rebound;
+    const s = Math.min(r.left, (num.rebound / num.reboundTime) * dt);
+    const q = { x: v.x + r.dx * s, z: v.z + r.dz * s };
+    const k = { ...q };
+    clampRoom(k);
+    const free = k.x === q.x && k.z === q.z && isFree(ctx.map, q.x, q.z, v.radius - 0.01);
+    if (free) Object.assign(v, q);
+    r.left -= s;
+    if (!free || r.left <= 1e-9) b.rebound = null;
+  }
+
+  // Cú đâm lấy đà: đường tới chỗ chạm ngắn hơn BackstepRun thì lùi thẳng ra sau, vướng vách hay trụ thì dừng.
+  function backstep(at, dt) {
+    const v = b.body.view;
+    if (touch(v.x, v.z, at.dirX, at.dirZ, at.def.backRun).s >= at.def.backRun) return;
+    const s = at.def.backSpeed * dt;
+    const q = { x: v.x - at.dirX * s, z: v.z - at.dirZ * s };
+    const k = { ...q };
+    clampRoom(k);
+    if (k.x === q.x && k.z === q.z && isFree(ctx.map, q.x, q.z, v.radius - 0.01)) Object.assign(v, q);
+  }
+
+  // Cửa D2 gần người hơn mép nào thì húc vào khung đó.
+  const doorFrame = () => {
+    const d = ctx.map.doors.find((o) => o.id === 'D2');
+    return { x: room.zone.minX + b.body.view.radius, z: ctx.player.z < d.z ? d.z - d.d / 2 + FRAME : d.z + d.d / 2 - FRAME };
+  };
+
+  const expose = () => {
+    b.exposed = b.stagger = num.window;
     b.queue = [{ close: true }];
+  };
+
+  // Đòn vừa xong: đâm vách thì lộ lõi (69), không thì đánh tiếp đòn nối, hết lượt pha 2 mà vừa lao thì tới đòn khép.
+  function after(done) {
+    if (done.rammed) return expose();
+    while (b.queue[0]?.def) {
+      const { def } = b.queue[0];
+      if (blockedByPillar(def)) { b.queue.shift(); continue; }
+      let aim;
+      if (isRam(def)) {
+        const v = b.body.view;
+        const q = nearest();
+        const d = Math.hypot(q.x - v.x, q.z - v.z) || 1;
+        if (touch(v.x, v.z, (q.x - v.x) / d, (q.z - v.z) / d, def.range).noi === 'cua') {
+          if (b.reAim++ < RE_AIM) return begin(b.body, num.brake); // cú đâm còn nằm trong hàng
+          aim = doorFrame();
+        }
+      }
+      b.queue.shift();
+      return begin(b.body, def, aim);
+    }
+    if (b.state === 'p2' && isDash(done.def)) b.queue = [{ close: true }];
   }
 
   // Một lượt: đòn mở, các đòn nối, rồi đòn khép (2.12 luật 68b). Lượt mới chờ đủ nhịp và chờ lượt cũ xong.
@@ -265,6 +395,7 @@ export function createBoss(ctx, shared) {
     let def;
     if (a.attack) {
       const cur = a.attack;
+      if (cur.phase === 'telegraph' && cur.def.backRun) backstep(cur, dt);
       attackStep(ctx, shared.st, a, dt);
       if (!a.attack) after(cur);
     } else if (b.queue[0]?.close) {
@@ -274,7 +405,8 @@ export function createBoss(ctx, shared) {
       }
     } else if (b.next <= 0 && (def = pick(L.open, d))) {
       begin(a, def);
-      b.queue = L.follow.map((o, i) => ({ def: o, last: i === L.follow.length - 1 }));
+      b.queue = L.follow.map((o) => ({ def: o }));
+      b.reAim = 0;
       b.next = L.every;
     } else if (b.state === 'p2' && (d > BOSS.chaseStop || (b.next <= 0 && d > a.view.radius + bodyRadius(ctx.player)))) {
       chase(dt);
@@ -296,24 +428,17 @@ export function createBoss(ctx, shared) {
     v.faceDeg = Math.atan2(p.z - v.z, p.x - v.x) * DEG;
   }
 
-  // Lõi năng lượng phòng: tự phóng khi Scrapmaw ở trong vùng. Trúng nó thì khựng và lộ lõi (cửa sổ B).
+  // Lõi năng lượng phòng: tự phóng khi Scrapmaw ở trong vùng. Chỉ đánh người chơi, lõi boss đang lộ thì thôi phóng (69f).
   function coreStep(dt) {
     const c = b.core;
+    if (b.exposed > 0) { c.attack = null; c.view.attack = null; return; }
     const near = () => Math.hypot(b.body.view.x - c.view.x, b.body.view.z - c.view.z) <= num.core.range;
     b.coreIn = Math.max(0, b.coreIn - dt);
-    if (!c.attack && b.coreIn <= 0 && b.stagger <= 0 && near()) {
+    if (!c.attack && b.coreIn <= 0 && near()) {
       begin(c, num.core);
       b.coreIn = turnNow().bait;
     }
-    if (!c.attack) return;
-    const before = c.attack.phase;
-    attackStep(ctx, shared.st, c, dt);
-    if (before === 'telegraph' && c.attack?.phase === 'active' && near()) {
-      b.stagger = num.windowB;
-      b.exposed = Math.max(b.exposed, num.windowB);
-      cancel();
-      b.next = num.windowB;
-    }
+    if (c.attack) attackStep(ctx, shared.st, c, dt);
   }
 
   function step(dt) {
@@ -342,14 +467,16 @@ export function createBoss(ctx, shared) {
       if (b.transition <= 0) {
         b.state = 'p2';
         v.radius = BOSS.freeRadius;
-        b.body.spec = { turn: num.turn, wallStun: 0 }; // cú lao chạm vách hay trụ thì dừng ngay
-        b.body.clamp = clampRoom;
+        b.body.spec = { turn: num.turn };
+        b.body.dash = dash;
+        b.body.ram = ram;
         v.x = room.core.x - 2.6; // rời tổ, ra phía cửa
         v.z = room.core.z;
         b.next = 1;
         b.coreIn = BOSS.coreDelay;
       }
     } else {
+      if (b.rebound) rebound(dt);
       if (b.stagger <= 0) fight(dt, d);
       v.state = b.stagger > 0 ? 'drift' : b.body.attack ? 'attack' : 'alert';
       if (b.state === 'p2') {
