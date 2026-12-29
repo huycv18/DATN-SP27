@@ -342,7 +342,14 @@ def rap(du, to, goc={}, hien=(), le=0, nghi=True, vien=True):
     return o
 
 
+def mong_tay():
+    """Móng ở ngọn tay Đâm càng (BS-1-tay-mong): lấy c1Mong của tấm khớp phase 2, xoay nằm ngang, vòng kim loại rộng bằng ống tay 96 px. Tâm dọc của ảnh trùng tâm ống."""
+    du = json.loads((RA / "BS-1-p2.json").read_text("utf8")); b = next(b for b in du["boPhan"] if b["ten"] == "c1Mong"); X, Y, w, h = b["o"]; im = Image.open(RA / "BS-1-p2.webp").convert("RGBA").crop((X, Y, X + w, Y + h)); jx, jy = b["xoay"][0] - b["dat"][0], b["xoay"][1] - b["dat"][1]; a = np.asarray(im)[..., 3] > 128; y, x = np.nonzero(a); i = np.hypot(x - jx, y - jy).argmax(); goc = np.arctan2(y[i] - jy, x[i] - jx) - np.radians(14); c, s = np.cos(goc), np.sin(goc); N = 300
+    lay = lambda k: im.convert("RGBa").transform((N, N), Image.AFFINE, (c / k, -s / k, jx - (c * 60 - s * N / 2) / k, s / k, c / k, jy - (s * 60 + c * N / 2) / k), Image.BICUBIC).convert("RGBA"); q = np.asarray(lay(1))[..., 3] > 128; vong = max(q[:, x].sum() for x in range(40, 80)); o = lay(100 / vong); g = o.getbbox(); nua = max(N / 2 - g[1], g[3] - N / 2); o = o.crop((g[0], round(N / 2 - nua), g[2], round(N / 2 + nua))); o.save(RA / "BS-1-tay-mong.webp", quality=90, alpha_quality=100, method=6); print("móng", o.size, "vòng gốc", vong, "px", (RA / "BS-1-tay-mong.webp").stat().st_size // 1024, "KB")
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "mong": mong_tay(); sys.exit()
     if sys.argv[2:] == ["nho"]:      # tấm nhẹ cho bộ hình điện thoại, 60 px mỗi u, xuat_nho.py lấy thay bản của máy tính
         RA = C / "31-hinh-dien-thoai/thay/sinh-vat"; CON[sys.argv[1]].update(mat=60, cu=str(C / CON[sys.argv[1]]["tranh"])); RA.mkdir(parents=True, exist_ok=True); xuat(sys.argv[1]); sys.exit()
     ma = sys.argv[1]; du, to, bo, co = xuat(ma)
