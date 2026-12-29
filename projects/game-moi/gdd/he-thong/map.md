@@ -698,6 +698,17 @@ Trong Vành đai ngoài, hai tỷ lệ SP-R và SP-D nhân thêm một hệ số
 
 Tên trường thật có đuôi Near, Mid, Far, ví dụ `DensityMultiplierNear`. Hệ số chỉ áp cho chunk động, không áp cho Ember Mooring và cụm mốc. Ember Mooring luôn giữ 6 SLV-101 và 1 nhóm Driftmoth. Riêng Driftlife ở khu Gần còn bớt thêm theo quãng cách trạm (mục 2.4 ý 13). Khi chơi 2 người, hệ số co-op ở mục 3.8 nhân thêm vào. Khu Gần và Giữa thưa hơn khu Xa để trả công cho quãng về dài. Khu Gần tối đa 1 đàn Sting Krill mỗi chunk. Mật độ tăng ở đợt 26 theo lời Lead "tăng mật độ và số lượng sinh vật hay tài nguyên" (PROTOTYPE). SP-D tăng lần nữa ở GD-125, tỷ lệ gốc 0,44 thành 0,69, vì Lead chơi thử thấy "Mật độ và số lượng quái cực ít và rất thấp" (PROPOSED). Tài nguyên giữ nguyên.
 
+**Thêm Quặng ở khu Gần và Giữa** (PROPOSED, GDM 2026-12-29, GD-183, từ bản 149). Rải xong mọi thứ và bù đủ `MinCount` rồi, mỗi khu thêm số node SLV-102 bằng số SLV-102 đang có trong khu nhân `OreBonus`, phần lẻ bốc ngẫu nhiên. Đếm cả node của cụm mốc và ngách.
+
+| Trường | Giá trị |
+|---|---|
+| `OreBonusNear` | 0,25 |
+| `OreBonusMid` | 0,25 |
+
+- Node thêm đặt vào marker tài nguyên còn trống của khu, cách node khác từ 4 u, cách cửa khí Ember từ 8 u, giữ khoảng cách với Beacon và Cache như node thường. Không đủ chỗ thì đặt ít hơn. Khu Xa không thêm.
+- Dùng luồng ngẫu nhiên riêng: mọi node, đàn và hòm khác giữ nguyên chỗ, ba buổi trong ngày có cùng node thêm.
+- Ví dụ: khu Gần có 12 node Quặng thì thêm 3.
+
 Tỷ lệ gốc của Vành đai ngoài thấp hơn bản cũ vì với 40% thì Cargo 30 kg đầy sau khoảng 3 phút, trước khi Oxy kịp thành áp lực. Tỷ lệ từng loại node theo loại chunk và từng loài theo khu, cả ban ngày và ban đêm, ở `config/chuong-1/SpawnEntry.csv` (PROPOSED, chép ở mục 3.9).
 
 Bốn trục độ khó của một chuyến, trọng số là REFERENCE: quãng bay ra 35%, mật độ sinh vật tấn công 30%, chunk có hazard 20%, môi trường 15%. Đường chính không bao giờ đặt hai chunk High liền nhau.
@@ -1488,3 +1499,4 @@ Nguồn: D-EXP-49, 51, 56, 58, 59, 62, 65. Không cửa, công tắc hay boss n�
 | 2026-12-29 | Map đổi theo ngày thay vì theo chuyến, thêm mục 2.9.1. `MinCount` lên 8 SLV-102 và 10 SLV-104 cho cả ngày. Vòng sáng thứ hai của chuyến đầu chỉ để dẫn đường | Lead: "Map sẽ làm mới sau 1 ngày chứ không phải là phiên" (GD-176), bỏ phanh (GD-172) | gd-world |
 | 2026-12-29 | Đo lại GD-176 trên bản vá của Dev: 200 ngày giống hệt ba buổi, 1500 ngày đủ mức tối thiểu (2.4 ý 5). Thêm luật tăng `BAN_GAME` (6.1) | Tech Lead nhờ | gd-world |
 | 2026-12-29 | GD-179, từ bản 148: Oxy hao và độ tối theo quãng cách trạm (3.2) | Lead đồng ý | gd-world |
+| 2026-12-30 | Từ bản 149 thêm 25% node SLV-102 ở khu Gần và Giữa (3.6) | GDM chốt theo sim của gd-economy (GD-183) | gd-world |
