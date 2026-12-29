@@ -189,7 +189,8 @@ export function createBoss(ctx, shared) {
     const lot = (x, y, r) => x - r > z.minX && x + r < z.maxX && y - r > z.minZ && y + r < z.maxZ && Math.hypot(x - c.x, y - c.z) > r + tru;
     const chan = (n) => BOSS.xac.map(([p, q, r]) => (n.guong ? [n.x + q, n.z + p, r] : [n.x + p, n.z + q, r]));
     const p = ctx.player;
-    const deNguoi = (n) => (p && chan(n).some(([x, y, r]) => Math.hypot(p.x - x, p.z - y) < r + 0.4) ? 1.2 : 0); // đổ trúng chỗ người đứng thì coi như phải trượt thêm chừng này
+    // Xác đè lên người hay che người trên màn thì coi như phải trượt thêm chừng này. Ống tròn bán kính r nằm sàn che tới 1,7 r trên màn, người đứng sau nó 2,4 r trở lên mới lộ.
+    const deNguoi = (n) => (p && chan(n).some(([x, y, r]) => { const d = (p.x - x + p.z - y) / Math.SQRT2; return d > -r - 0.4 && d < 2.4 * r - 0.4 && Math.abs(p.x - x - p.z + y) / Math.SQRT2 < r + 0.1; }) ? 1.8 : 0);
     let nam = null;
     for (const guong of [false, true]) for (let x = z.minX + 1; x < z.maxX; x += 0.2) for (let y = z.minZ + 1; y < z.maxZ; y += 0.2) {
       const n = { x, z: y, guong, xa: Math.hypot(x - v.x, y - v.z) };

@@ -67,7 +67,7 @@ const dat = (dt) => `(async()=>{
       step0({});
     }
     const q = c.creatures.find((o) => o.id === 'BS-1'); const a = q?.attack;
-    return (V.buoc * 0.02).toFixed(2) + ' ' + c.boss.state + (c.boss.exposed ? ' lộ ' + c.boss.exposedTime.toFixed(1) : '') + (a ? ' ' + a.name.slice(9) + ' ' + a.phase + ' ' + a.t.toFixed(2) : '') + ' rạn ' + c.boss.cracks + (c.boss.state === 'dead' ? ((n) => n ? ' thân ' + [c.boss.x, c.boss.z].map((v) => v.toFixed(1)) + ' lõi ' + [n.x, n.z].map((v) => v.toFixed(1)) : '')(c.map.nodes.find((o) => o.id === 'BS-1:LOOT')) : '');
+    return (V.buoc * 0.02).toFixed(2) + ' ' + c.boss.state + (c.boss.exposed ? ' lộ ' + c.boss.exposedTime.toFixed(1) : '') + (a ? ' ' + a.name.slice(9) + ' ' + a.phase + ' ' + a.t.toFixed(2) : '') + ' rạn ' + c.boss.cracks + (c.boss.state === 'dead' ? ((n) => n ? ' thân ' + [c.boss.x, c.boss.z].map((v) => v.toFixed(1)) + ' lõi ' + [n.x, n.z].map((v) => v.toFixed(1)) + ' người ' + [c.player.x, c.player.z].map((v) => v.toFixed(1)) + ' xác ' + [c.boss.xac.x, c.boss.xac.z, +c.boss.xac.guong, ...c.boss.xac.giap.flatMap((g) => [g.x, g.z])].map((v) => v.toFixed(1)) : '')(c.map.nodes.find((o) => o.id === 'BS-1:LOOT')) : '');
   };
   // Trận trọn vẹn bằng đúng nút của game: đi vào cửa, phá ba neo, né, bắn lõi, nhặt lõi. Oxy cạn thì công cụ tự bơm và đếm số lần.
   const DUONG = { S: [[44.2, 1.9]], E: [[48, 1.7], [52.6, 2.2], [53.4, 3.4]], N: [[54, 8], [52.4, 10.2]] };
