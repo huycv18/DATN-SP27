@@ -72,6 +72,7 @@ for (const [name, tayCua] of [['scrapmaw_stab', (r) => r.cang?.hang], ['scrapmaw
         if (t < bao + 0.02 || t > bao + danh - 0.02) return;
         const ds = tayCua(r).map((q) => LECH(VAO_SAN(q), g));
         const that = tayCua(r).map((q) => LECH(q, g));
+        if (name === 'scrapmaw_whip' && t > bao + 0.1) assert.ok(Math.max(...tayCua(r).filter((q, j) => that[j][0] > 2.7).map((q) => q[3])) > 0.4, 'chạm sàn mà tay không bẹt ra');
         const mui = ds.at(-1)[0] + (name === 'scrapmaw_stab' ? 1.09 : 0); // cổ tay cộng chiều dài móng lúc xòe
         assert.ok(Math.abs(mui - D(g)) < 0.2, `hướng ${i * 10}, T ${t.toFixed(2)}: ngọn ở ${mui.toFixed(2)}, cuối vệt ${D(g).toFixed(2)}`);
         ds.forEach((q, j) => { if (that[j][0] > 2.7) assert.ok(Math.abs(q[1]) < 0.2 && that[j][2] < 0.46, `hướng ${i * 10}, T ${t.toFixed(2)}: lệch ${q[1].toFixed(2)}, cao ${that[j][2].toFixed(2)}`); });

@@ -148,6 +148,16 @@ export function taoScrapmaw({ T, gl, k }, makeCanvas, hv = {}) {
       }
       const [ux, uz] = [Math.cos(c.goc), Math.sin(c.goc)];
       const quat = c.kieu === 'scrapmaw_whip';
+      const moBong = 1 - Math.max(0, time - c.luc - 0.35) / 0.3; // bóng tiếp xúc giữa dải, nhấc tay lên thì tan
+      if (sau && moBong > 0 && time >= c.luc) {
+        g.fillStyle = '#120B1C'; // vật cảnh
+        g.globalAlpha = 0.3 * moBong;
+        for (const nua of [0.78, 0.66, 0.54]) { // ba lớp chồng cho mép mềm
+          g.beginPath();
+          for (const [d, n] of [[2.4, 1], [c.D * 0.68, 0.9], [c.D, 0.12], [c.D, -0.12], [c.D * 0.68, -0.9], [2.4, -1]]) { const p = cam.toScreen(c.x + ux * d - uz * n * nua, c.z + uz * d + ux * n * nua, 0); g.lineTo(p.x, p.y); }
+          g.fill();
+        }
+      }
       const so = Math.round((c.D - 2.4) / 0.3);
       for (let i = 0; i < so * 2; i++) {
         if (ngau(i + 90) < 0.34) continue; // chỗ thưa chỗ dày

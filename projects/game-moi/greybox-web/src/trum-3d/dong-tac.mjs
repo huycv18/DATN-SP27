@@ -287,7 +287,7 @@ export function createDongTac() {
         }
         const kg = mem(u / 0.12); // gốc luôn dính thân
         const q = tron([g[0], g[1], g[2]], p, kg * rut);
-        return [q[0], Math.max(0.3, q[1]), q[2], dayTu(u * L, L, g[3], 0.3) * (1 - 0.88 * mem((u - 0.68) / 0.32)) * (0.25 + 0.75 * rut)]; // ngọn đứt vuốt thon về một điểm
+        return [q[0], Math.max(0.3, q[1]), q[2], dayTu(u * L, L, g[3], 0.3) * (1 - 0.88 * mem((u - 0.68) / 0.32)) * (0.25 + 0.75 * rut) * (1 + 0.3 * kVet)]; // chạm sàn thì bẹt ra to thêm 30%, ngọn đứt vuốt thon về một điểm
       });
     }
 
