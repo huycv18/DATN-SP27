@@ -312,8 +312,7 @@ Trước C1.6, Tikko không nói tiếng người: không phát câu có giọng
 | Gọi món | Kiện hàng phế liệu, dấu hỏi | Muốn mua hàng phế liệu |
 | Chờ lâu | Đồng hồ cát, mặt sốt ruột | Đang đợi |
 | Nhận hàng | Kiện hàng, đồng Tally, mặt cười | Trả tiền, hài lòng |
-| Hết phiên, màn báo cáo, khi bán | Bình Oxy, đồng Tally | Tikko bán lại bình Oxy, Tally tiêu được ngay |
-| Hết phiên, màn báo cáo, khi tặng | Bình Oxy chìa ra, mặt cười, không đồng Tally | Quà. Tối đầu tặng hay bán: chờ gd-economy và GDM chốt |
+| Hết phiên, màn báo cáo | Bình Oxy, đồng Tally | Tikko bán 1 bình Oxy mỗi tối, Tally tiêu được ngay |
 | Rời bến | Tờ hình vẽ đưa lại: con to ôm một quả cầu sáng, đứng sau một cánh cửa | Một lời nhắn chưa đọc được. Hình nằm trong Sổ tay |
 
 ##### Linh đọc hình vẽ (C1.10) `MVP`
