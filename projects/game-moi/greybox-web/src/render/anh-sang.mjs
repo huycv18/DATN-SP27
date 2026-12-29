@@ -501,11 +501,11 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
       g.globalAlpha *= n.muc;
       for (const [v, ds] of hinh) {
         for (const b of ds) {
-          const xa = v.nguoi ? 0 : Math.max(b.dai ?? 0, v.h * 2); // con vật bay: đẩy ra theo hướng sáng, ngay dưới bụng thì thân che mất
+          const xa = v.nguoi ? 0 : Math.max(b.dai ?? 0, v.h * 1.4); // con vật bay: đẩy ra theo hướng sáng, ngay dưới bụng thì thân che mất
           const [x, z] = [v.x + b.huong[0] * xa, v.z + b.huong[1] * xa];
           const p = cam.toScreen(x, z);
           const q = cam.toScreen(x + b.huong[0], z + b.huong[1]);
-          bongHinh(g, v.khoa, v.hinh, p.x, p.y, [q.x - p.x, q.y - p.y], { dam: Math.min(0.65, Math.max(v.nguoi ? 0.5 : 0.35, b.dam * 1.2)), nhoe: 4 });
+          bongHinh(g, v.khoa, v.hinh, p.x, p.y, [q.x - p.x, q.y - p.y], { dam: Math.min(v.nguoi ? 0.78 : 0.65, Math.max(v.nguoi ? 0.68 : 0.35, b.dam * 1.2)), nhoe: v.nguoi ? 2 : 4 }); // người: đậm, giữ được chân
         }
       }
       g.restore();
