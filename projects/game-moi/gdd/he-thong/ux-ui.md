@@ -314,6 +314,22 @@ Luật Giờ giao thương ở [tram-va-cang.md](tram-va-cang.md), giá và Tall
 | HCH-09 | Tally của nhóm | Trên phải ở UI-10 | Số Tally chung | Số |
 | HCH-10 | Sơ đồ trạm thu nhỏ | Góc phải ở UI-10 | Cụm module, phòng hỏng, người chơi | Hình phòng |
 
+#### Hình kiện hàng ở cảng (HCH-04, 05, 06, 14, GD-180, PROPOSED)
+
+Mọi chỗ chỉ thành phẩm dùng chung một hình kiện CGO (`art/C/36-kien-hang/xuat`): thẻ đơn, quầy, đang cầm, ô cất, menu còn lại. Không dùng biểu tượng nguyên liệu thô.
+
+| Chỗ | Cỡ điện thoại 962x325 | Cỡ máy tính 1920x1080 |
+|---|---|---|
+| Thẻ đơn | 44 px | 72 px |
+| Menu còn lại | 30 px | 64 px |
+| Quầy, đang cầm, ô cất | 28 px | 56 px |
+| Sao trên thẻ | 16 px | 26 px |
+| Sao ở quầy, đang cầm, ô cất | 9 px, dưới hình | 16 px, dưới hình |
+
+- Sao chỉ có ở hàng Driftlife (CGO-151 đến 154): vẽ 1 đến 3 sao đặc màu hổ phách, không vẽ sao rỗng, không viết số "3★". Hàng vật liệu không có sao. Mẫu chết giữ dấu "✕ Chết".
+- Tàu vội: máy tính giữ dòng "Dock {n}: Tàu vội" trên thẻ đơn. Điện thoại không thêm chữ, đặt dấu đồng hồ bấm giờ 16 px ở góc phải trên của thẻ.
+- Ảnh trước và sau: `ux/wireframe-png/kien-hang/`, dựng bằng `ux/ve-kien-hang.py`.
+
 | ID | Phần tử | Vị trí | Nội dung và số | Tín hiệu không dựa vào màu |
 |---|---|---|---|---|
 | HTR-01 | Xác nhận cả nhóm | Giữa trên | Danh sách người online kèm tick. Ai chưa Ready hiện tên, host thấy thêm nút Mời ra (LOCKED D-GDD-06). Một mình thì bỏ qua hộp này | Tick, chữ |
