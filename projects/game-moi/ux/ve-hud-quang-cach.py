@@ -25,14 +25,15 @@ def so_m(v,x,y,met,c,h):
 for W,H,k in ((962,325,1),(1920,1080,1.6)):
     ph=W==962
     nen=Image.open(f'{S}/o{W}.jpg').convert('RGBA').resize((W,H),Image.LANCZOS)
-    for ten,met,hao in (('thuong',45,False),('hao-nhanh',140,True)):
+    for ten,met,dau in (('thuong',45,''),('hao-1',140,'›'),('hao-2',210,'››')):
         v=V(W,H,k)
-        if ph:   # tấm 92 x 40 ngay phải thanh Oxy, cao bằng thanh
-            v.box(242,5,92,40)
-            rg=16+6+v.rong(f'{met} m',16); so_m(v,242+(92-rg)/2,16 if hao else 25,met,16,16)
-            if hao: v.chu(242+(92-v.rong('›› Hao nhanh',13))/2,35,'›› Hao nhanh',13,CAM)
-        else:    # trong bảng Oxy góc dưới trái, trên dòng kg (đơn vị 1,6)
-            x,y=131,561; wm=so_m(v,x,y,met,17,17)
-            if hao: v.chu(x+wm+14,y,'›› Hao nhanh',13,CAM)
+        if ph:   # tấm 104 x 40 ngay phải thanh Oxy, cao bằng thanh
+            v.box(242,5,104,40)
+            rg=22+v.rong(f'{met} m',16)+(5+v.rong(dau,20) if dau else 0); x=242+(104-rg)/2
+            wm=so_m(v,x,25,met,16,16)
+            if dau: v.chu(x+wm+5,23,dau,20,CAM)
+        else:    # trong bảng Oxy góc dưới trái, trên dòng kg (đơn vị 1,6), số gần bằng số Oxy
+            x,y=131,554; wm=so_m(v,x,y,met,28,22)
+            if dau: v.chu(x+wm+8,y-2,dau,32,CAM)
         a=nen.copy(); a.alpha_composite(v.im.resize(a.size,Image.LANCZOS))
         a.convert('RGB').quantize(256,dither=Image.Dither.FLOYDSTEINBERG).save(f'{OUT}{W}-{ten}.png',optimize=True)

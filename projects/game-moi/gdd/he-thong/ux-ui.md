@@ -208,7 +208,7 @@ Luật chơi của Oxy, ngạt, Cargo và Toolbelt nằm ở [nguoi-choi.md](ngu
 
 | ID | Phần tử | Vị trí | Hiện khi | Nội dung và số | Tín hiệu không dựa vào màu |
 |---|---|---|---|---|---|
-| HUD-01 | Thanh Oxy | Trên trái | Luôn | Thanh cyan (chỉ của mình) và số Oxy hiện có trên tổng (330 bậc đầu, 450 sau một nâng cấp, REFERENCE). Không ước lượng thời gian còn hay Oxy để về (LOCKED D-EXP-05, D-EXP-49). Ở môi trường hao nhanh thêm biểu tượng và chữ "Hao nhanh" | Số, biểu tượng |
+| HUD-01 | Thanh Oxy | Trên trái | Luôn | Thanh cyan (chỉ của mình) và số Oxy hiện có trên tổng (330 bậc đầu, 450 sau một nâng cấp, REFERENCE). Không ước lượng thời gian còn hay Oxy để về (LOCKED D-EXP-05, D-EXP-49). Hao nhanh hơn thường thì có dấu "›" cạnh số mét (HUD-22) | Số, biểu tượng |
 | HUD-21 | Cảnh báo ngưỡng Oxy | Trên HUD-01 và viền màn | Khi Oxy chạm ngưỡng | 50%: tam giác, cột Oxy có sọc và một tiếng báo. 25%: chữ "Oxy thấp", bốn góc màn viền vàng đứt nét, bíp lặp mỗi 1,5 giây. 10%: chữ "Sắp hết Oxy", viền màn đỏ theo nhịp, tối đa 3 lần mỗi giây, bíp lặp mỗi 0,7 giây, tiếng thở dốc. Cảnh báo lùi lại khi Oxy hồi qua ngưỡng. Ngưỡng PROTOTYPE, âm TBD | Chữ, âm, hình viền |
 | HUD-03 | Cargo | Dưới HUD-01 | Luôn | "x / 30 kg" (40 sau nâng cấp, PROTOTYPE) kèm thanh. Đầy hiện chữ Đầy. Túi đầy không làm chậm và không tăng hao Oxy, chỉ không nhặt thêm (LOCKED D-EXP-02) | Số, chữ |
 | HUD-05 | Toolbelt | Dưới giữa | Luôn | 4 ô cố định, ô đang cầm to hơn kèm phím 1 đến 4. Ô 1 là Plasma Tether, không có số đạn. Vũ khí phụ hiện số đạn còn lại, hết đạn gạch chéo ô và chữ "Hết đạn". Không thanh nhiệt hay năng lượng | Số phím, số đạn, gạch chéo |
@@ -340,11 +340,11 @@ Kim ngắn, không đè hình buổi. Giữa hai lần đổi buổi kim đứng
 | Phần tử | 962 x 325 | 1920 x 1080 (gấp 1,6) |
 |---|---|---|
 | Đồng hồ (HTR-02) | tâm L+40, 34, đường kính 56. Biển ngày 68 x 20, tâm thấp hơn tâm đồng hồ 34. Bỏ tên trạm | tâm 74, 64, đường kính 90. Tên trạm ngay bên phải |
-| Quãng cách (HUD-22) | tấm 92 x 40 ngay phải thanh Oxy, x 242, y 5, số 16 px | một dòng trong bảng Oxy góc dưới trái, trên dòng kg, số 27 px |
+| Quãng cách (HUD-22) | tấm 104 x 40 ngay phải thanh Oxy, x 242, y 5, số 16 px | một dòng trong bảng Oxy góc dưới trái, trên dòng kg, số 45 px (gần bằng số Oxy, dòng kg giữ nhỏ) |
 
 Chữ nhỏ nhất 13 px ở 962x325, 20,8 px ở 1080p (sàn 20 px). Đồng hồ thuộc vùng HUD: thẻ phòng đang đứng trượt xuống dưới nó.
 
-Hao nhanh: khi hao nhanh hơn mức thường, thêm chữ "›› Hao nhanh" (`hud.oxy.fast`), đọc được không cần màu. Điện thoại: dưới số mét. Máy tính: bên phải số mét. Chỗ quãng cách đang ẩn thì chữ vẫn đứng ở đó. Hao theo độ xa (GD-179 phần B) chưa chốt, nên chưa thêm nguồn bật mới.
+Hao nhanh: chỉ dùng dấu "›" cạnh số mét, không chữ. Mức thường không có dấu, hao tăng rõ một dấu "›", gần mức cao nhất hai dấu "››". Đọc được không cần màu. Ngưỡng lấy từ đường cong của gd-world khi luật hao theo độ xa (GD-179 phần B) được chốt. Bản 147 để tắt dấu này.
 
 Cửa khí (UI-11), đầu bảng: "Chuyến sáng", "Chuyến chiều" hoặc "Chuyến đêm".
 
@@ -666,7 +666,6 @@ Mỗi key một dòng. Giới hạn là số ký tự tối đa của chuỗi g�
 |---|---|---|---|
 | hud.oxy.label | Oxy | 8 | UI-30 |
 | hud.oxy.value | {n}/{m} | 12 | HUD-01 |
-| hud.oxy.fast | Hao nhanh | 10 | HUD-01 |
 | hud.oxy.low | Oxy thấp | 12 | HUD-21 |
 | hud.oxy.critical | Sắp hết Oxy | 16 | HUD-21 |
 | hud.oxy.refill | Còn hồi được {n} Oxy | 28 | HUD-15 |

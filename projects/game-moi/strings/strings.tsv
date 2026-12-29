@@ -1,7 +1,6 @@
 key	text	gioi_han	man
 hud.oxy.label	Oxy	8	UI-30
 hud.oxy.value	{n}/{m}	12	HUD-01
-hud.oxy.fast	Hao nhanh	10	HUD-01
 hud.oxy.low	Oxy thấp	12	HUD-21
 hud.oxy.critical	Sắp hết Oxy	16	HUD-21
 hud.oxy.refill	Còn hồi được {n} Oxy	28	HUD-15
