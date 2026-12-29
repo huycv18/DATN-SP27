@@ -88,6 +88,16 @@ const nutDt = (lop, khoa, con, lam) => {
   return b;
 };
 
+// Nút Đóng nằm đúng chỗ nút túi: click sinh ra từ cú chạm mở túi rơi vào đây và đóng ngay.
+// Nên chỉ nhận cú chạm đặt xuống từ chính nút này, click chỉ dành cho bàn phím (detail 0).
+export function chiChamTrenNut(b, lam) {
+  let xuong = false;
+  b.addEventListener('pointerdown', () => { xuong = true; });
+  b.addEventListener('pointercancel', () => { xuong = false; });
+  b.addEventListener('pointerup', () => { if (xuong) lam(); xuong = false; });
+  b.addEventListener('click', (e) => { if (!e.detail) lam(); });
+}
+
 // Giữ − + thì chạy. Mỗi lần đổi là màn vẽ lại và nút bị thay, nên nhả tay nghe ở window.
 let lap = null;
 const nhaLap = () => { clearTimeout(lap); lap = null; };
@@ -152,7 +162,8 @@ export function dungTui(mo, lam = {}, doc = document) {
   });
   const luoi = el('div', 'luoi', o);
   luoi.dataset.cuon = 'tui';
-  const dong = nutDt('dong', 'dong', [el('i'), el('span', null, 'Đóng')], () => lam.dong?.());
+  const dong = nutDt('dong', 'dong', [el('i'), el('span', null, 'Đóng')]);
+  chiChamTrenNut(dong, () => lam.dong?.());
   dong.dataset.lui = '1';
   const viTri = (lop, x) => { const e = el('i', lop); e.style.left = `${x}px`; return e; };
   const e = el('div', `dt-tui dt-anh${!doc.querySelector('.dt-tui') && !giamChuyenDong() ? ' vao' : ''}`, el('div', 'khoi', [

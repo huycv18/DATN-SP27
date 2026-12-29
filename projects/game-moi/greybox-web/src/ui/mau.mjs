@@ -20,6 +20,7 @@ export const MAU = {
   amberNhat: 'rgba(242,107,29,0.18)', // nền mục đang chọn
   sang: 'rgba(234,241,255,0.1)', // khoang đang trỏ trên tranh trạm
   nenTram: '#21204A',       // nền trời của tranh trạm, lót chỗ tranh dịch xuống
+  kgTui: '#6C78C8', kgTuiSang: '#CFD6F2', kgCamSang: '#FFD9B0', // ruột nút túi trên điện thoại, mép sáng khi thường và khi cam
   nenHud: 'rgba(18,18,54,0.76)', // nền thẻ HUD trên cảnh
 };
 
