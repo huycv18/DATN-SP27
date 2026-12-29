@@ -198,19 +198,21 @@ Thay ba dòng Kho, Xưởng, Shop ở bảng mục 3. Luật, số và máy tín
 |---|---|---|---|
 | Khung ngoài | `dt-khung-bat`, phủ vùng an toàn | x 32 tới 930 | x 47 tới 797 |
 | Đầu màn | `dt-khung-nap`: tên màn, Tally | y từ 5 | y từ 5 |
-| Lưới | `dt-khung-ngan`, ô `dt-o-*` 56, hở 6, cuộn dọc, thanh 3 px | 10 cột x 3 hàng | 7 cột x 4 hàng |
+| Lưới ô (Kho) | `dt-khung-ngan`, ô `dt-o-*` 56, hở 6, cuộn dọc, thanh 3 px | 10 cột x 3 hàng | 7 cột x 4 hàng |
+| Thẻ ngang (Shop, Xưởng) | `dt-khung-hong` cao 56, hở 6, chia đều bề ngang vùng trái, cuộn dọc khi quá hàng thấy được | 3 cột x 3 hàng, rộng khoảng 196 | 3 cột, rộng khoảng 152 |
 | Cột việc, rộng 260 | `dt-khung-hong`, chữ tối | x 670 tới 930 | x 537 tới 797 |
 | Đóng, một chỗ cho Kho, Xưởng, Shop | `dt-nut-vai-*` 120 x 54, ngay trái cột việc | x 544, y 247 | x 411, y 307 |
 | Thẻ lọc, thẻ tab | `dt-nut-vai-*`, đang chọn dùng `-bam`, chữ được xuống hai dòng | dải trái nút Đóng | như bên |
 | Nút chính | `dt-nut-thuong`, `-khoa`, 240 x 54, sát đáy cột | tâm x 800 | tâm x 667 |
 
-| Màn | Ô lưới | Cột việc | Nút chính | Thẻ |
+| Màn | Ô hoặc thẻ | Cột việc | Nút chính | Thẻ |
 |---|---|---|---|---|
 | Kho | hình, số ở `dt-nhan`, sao, `dt-chet` | hình 74, tên, Đang có, kg mỗi đơn vị, "Dùng cho" tối đa 3 dòng | không | Tất cả và các nhóm đang có đồ |
-| Xưởng, Chế | hình món. Thiếu vật liệu thì mờ 55% | hình 48 cạnh tên, "Trong kho đang có", hàng ô vật liệu, − số + | Chế. Chế phần thiếu được thì nút thành "Chế phần thiếu" | Chế, Nâng cấp |
-| Xưởng, Nâng cấp | hình. Thiếu thì mờ, khóa thêm `huy-hieu-khoa`, `dt-nhan` "Tối đa" | hình 48 cạnh tên, hiệu ứng, hàng ô vật liệu | "Nâng cấp - {x} Tally". Tinh chế phần thiếu được thì nút thành "Tinh chế phần thiếu", giá ghi ở dòng trên | như trên |
-| Shop | hình, giá ở `dt-nhan` (chữ đỏ khi không đủ Tally), hết hàng thì mờ kèm "Hết", `huy-hieu-can-sua` cho món cần cho động cơ | hình 74, tên, Trong kho đang có, "Có {x}, mua xong còn {y}" | "Mua - {x} Tally" | không |
+| Xưởng, Chế | thẻ: hình, tên, "Đủ" hay "Thiếu". Thiếu thì hình mờ 55% | hình 48 cạnh tên, "Trong kho đang có", hàng ô vật liệu, − số + | Chế. Chế phần thiếu được thì nút thành "Chế phần thiếu" | Chế, Nâng cấp |
+| Xưởng, Nâng cấp | thẻ: hình, tên, "Đủ", "Thiếu" hay "Tối đa". Khóa thêm `huy-hieu-khoa` | hình 48 cạnh tên, hiệu ứng, hàng ô vật liệu | "Nâng cấp - {x} Tally". Tinh chế phần thiếu được thì nút thành "Tinh chế phần thiếu", giá ghi ở dòng trên | như trên |
+| Shop | thẻ: hình, tên, giá (chữ đỏ khi không đủ Tally), hết hàng thì mờ, "Hết" thay giá, `huy-hieu-can-sua` cho món cần cho động cơ | hình 74, tên, Trong kho đang có, "Có {x}, mua xong còn {y}" | "Mua - {x} Tally" | không |
 
+- **Thẻ Shop, Xưởng:** hình 44 bên trái, bên phải là tên cỡ 14 (tối đa 2 dòng) và một dòng giá hoặc đủ thiếu. Đang chọn viền cam 4 px. Mỗi màn khoảng 7 món nên lưới ô 56 để trống phần lớn, còn thẻ cho đọc tên mà không phải chạm. Kho giữ lưới ô vì nhiều món.
 - **Ô vật liệu** (Xưởng): ô 56, tối đa bốn ô hở 4, `dt-nhan` ghi "có/cần". Món thiếu có viền đỏ `#B3261E` 3 px và số đỏ. Đủ thì không viền. Chạm ô hiện tên món. Dưới hàng ô là dòng đỏ sẵn có, ví dụ "Thiếu 810 Tally, 4 Tấm thép nén".
 - Hộp hỏi chế phần thiếu giữ nguyên nội dung, khung `dt-khung-bat`, nút đồng ý ở đúng chỗ nút chính.
 - Lúc mở chọn sẵn món đầu. Kho trống, Shop không có hàng: một câu giữa lưới, cột việc ẩn, Đóng giữ chỗ.
@@ -238,7 +240,7 @@ Câu chính lấy dòng đầu tiên đúng, chỉ đọc dữ liệu sẵn có 
 
 Mảnh: không cần mảnh mới. Viền đỏ và làm mờ là CSS. Hình vật phẩm ở 96 px: Art Lead đã soi 6 món ở nét 2, dùng được, hơi mềm. Máy nét 3 chưa soi.
 
-Chưa thử trên máy. Rủi ro: lưới Xưởng và Shop không ghi tên, người chơi nhận món bằng hình, chạm mới thấy tên.
+Chưa thử trên máy. Rủi ro: ở 844 chữ trong thẻ Shop, Xưởng chỉ rộng khoảng 90 px, tên dài có thể bị cắt.
 
 ## 4. Chữ nhắc và dạy đầu game
 
