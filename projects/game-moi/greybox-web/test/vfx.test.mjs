@@ -273,6 +273,16 @@ test('báo đòn: vạch chạy hết vùng đúng lúc đòn ra, màu khớp v�
   assert.ok(!co(3, '#FF3B30'));
 });
 
+test('vạch báo đầy theo giây báo thật của đòn, không theo số gốc trong bảng (luật 72a)', () => {
+  const ve = (t, telegraph) => {
+    const eel = { ...con, speciesId: 'DL-G05', hp: 10, maxHp: 10, attack: { name: 'eel_electric', shape: 'circle', x: 4, z: 0, range: 2.5, dirDeg: 0, phase: 'telegraph', t, telegraph } };
+    const dc = createDungCu(tao('TOL-603', { creatures: [eel], render: {} }), { calm: () => false });
+    const b = but(); dc.nhip(1); dc.veDuoi(b.g, cam, 1); dc.ve(b.g, cam, { x: 0, z: 0 }, 1); return JSON.stringify(b.log);
+  };
+  assert.equal(ve(1, 1.2), ve(0.5, 0.6), 'cùng tỉ lệ thì vạch ở cùng chỗ');
+  assert.notEqual(ve(1, 1.2), ve(1, 1), 'báo lâu hơn thì ở giây 1,0 vạch chưa tới mép');
+});
+
 test('thương tích: qua 70% và 30% thì văng giọt, dưới 30% thì rỉ, chết thì tắt dần rồi hết', () => {
   const thu = { ...con, hp: 10, maxHp: 10 };
   const ctx = tao('TOL-603', { creatures: [thu] });

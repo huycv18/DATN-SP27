@@ -223,7 +223,7 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
   function theoBoss(d) {
     if (!d.theo) return 1;
     if (!ctx.boss) return d.theo === 'CORE' ? 1 : 0;
-    if (d.theo === 'CORE') { const a = ctx.boss.core?.attack; return a?.phase === 'telegraph' ? 1 + 0.35 * Math.min(1, (a.t ?? 0) / 1.3) : a?.phase === 'active' ? 1.35 : 1; }
+    if (d.theo === 'CORE') { const a = ctx.boss.core?.attack; return a?.phase === 'telegraph' ? 1 + 0.35 * Math.min(1, (a.t ?? 0) / (a.telegraph || 1)) : a?.phase === 'active' ? 1.35 : 1; }
     const neo = ctx.boss.anchors.find((a) => a.id === d.theo);
     if (!neo || neo.broken || !['idle', 'p1'].includes(ctx.boss.state)) return 0;
     const con = (ctx.creatures ?? []).find((c) => c.id === `BS-1:${d.theo}`);

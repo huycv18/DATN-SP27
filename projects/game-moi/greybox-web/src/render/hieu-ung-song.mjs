@@ -57,16 +57,12 @@ export function createHieuUngSong(ctx, vfx, { calm, hinh = () => null, makeCanva
   let mucCu = new Map(); // con vật -> mức thương tích ở khung trước
   let chet = []; // con vừa chết, vẽ ở khung tới
   let dam = []; // con vừa lao trúng vật cản
-  let [gio, loi, giayBao] = [0, null, null]; // loi: { con: giây lõi còn lộ } ở khung trước
+  let [gio, loi] = [0, null]; // loi: { con: giây lõi còn lộ } ở khung trước
   ctx.events.on('creature:died', (o) => { if (ctx.game) chet.push(o); });
   ctx.events.on('creature:bump', (o) => { if (ctx.game) dam.push(o); });
   let vach = null; // Scrapmaw vừa đâm vách (GD-164)
   ctx.events.on('boss:vach', (o) => { if (ctx.game) vach = o; });
 
-  const baoTruoc = (ten) => {
-    if (!giayBao && ctx.c1?.AttackPattern) giayBao = new Map(ctx.c1.AttackPattern.map((r) => [r.AttackPatternID, r.TelegraphDuration]));
-    return giayBao?.get(ten) || 1;
-  };
   const phong = () => (ctx.boss?.core?.attack ? [{ id: 'LOI', x: ctx.boss.core.x, z: ctx.boss.core.z, radius: 1, attack: ctx.boss.core.attack }] : []); // lõi năng lượng của phòng
   const tam = (c) => (c.id === 'LOI' ? { x: c.x, z: c.z, h: 1 } : giua(c));
   const man = (cam, net) => net.map(([x, z]) => { const p = cam.toScreen(x, z, 0); return [p.x, p.y]; });
@@ -84,7 +80,7 @@ export function createHieuUngSong(ctx, vfx, { calm, hinh = () => null, makeCanva
       const toi = quanh(c, o.h, a, 1);
       const vua = phaCu.get(c.id) !== at.phase;
       if (at.phase === 'telegraph') {
-        const p = Math.min(1, at.t / baoTruoc(at.name));
+        const p = Math.min(1, at.t / (at.telegraph || 1)); // giây báo thật, đổi theo số lần thua (luật 72a)
         vfx.giu(g, 'creature:mark', at.name, ket, o, o, dt, { net: man(cam, vachBao(at, p, c.radius)) });
         // Hạt tụ về thân từ các phía, đổi chỗ theo nhịp để tia điện không nháy.
         vfx.giu(g, 'creature:telegraph', at.name, ket, quanh(c, o.h, Math.floor(time * (calm() ? 2 : 8)) * 2.4, c.radius + 0.45), o, dt, { dam: 0.4 + 0.6 * p });

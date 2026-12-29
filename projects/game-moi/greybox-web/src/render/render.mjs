@@ -284,8 +284,6 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   let thanCu = null; // thân Scrapmaw lần vẽ cuối, để còn hình lúc gục
   // Vỡ tổ: giây 1,2 tới 2 trượt khỏi trụ, cỡ thu dần. Đầu pha 1 to hơn đầu pha 2 chừng 1,66 lần.
   const truot = (time) => { const k = Math.max(0, Math.min(1, (time - bossCu.luc - 1.2) / 0.8)); return k * k * (3 - 2 * k); };
-  // Giờ lấy đà của từng đòn (bảng của Dev 3, GD-148): view đòn không mang theo.
-  const giayBao = (ten) => ctx.c1?.AttackPattern?.find((p) => p.AttackPatternID === ten)?.TelegraphDuration || 1;
   const trumTrung = createTrumTrung();
   let neoLuc = -9; let quayLuc = -9; let trumTrai = true; // Scrapmaw: lần cuối neo trúng đạn, đang quay sang bên nào
   const dungCu = createDungCu(ctx, { calm: giamChuyenDong, makeCanvas, hinh: (ten, opts) => findImage([ten], opts) });
@@ -877,7 +875,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         // Lấy đà và đánh chạy theo giờ của đòn, dáng khác theo đồng hồ chung. Giảm chuyển động vẫn giữ lấy đà và đánh vì đó là thông tin né.
         const tuLuc = d.startsWith('vo') ? 0 : d.startsWith('noi') ? 0.5 : d === 'gam' ? 1.2 : d === 'ru' ? 0.6 : ctx.boss.state === 'transition' ? 1.35 : null; // dáng chạy theo giờ vỡ tổ, chết
         const pha = tienDo && tuLuc !== null ? (doi - tuLuc) / giay
-          : d === 'ham' ? ham : tienDo && a ? a.t / (d.startsWith('bao') ? giayBao(a.name) : giay) : giam ? 0 : motLan ? tu / giay : time / giay;
+          : d === 'ham' ? ham : tienDo && a ? a.t / (d.startsWith('bao') ? a.telegraph || 1 : giay) : giam ? 0 : motLan ? tu / giay : time / giay;
         const khoa = tam ? `${cr.id}:${tam}` : cr.id; // lúc mờ chéo hai tấm nối dáng riêng
         const nho = noiCu.get(khoa) ?? noiCu.set(khoa, {}).get(khoa);
         if (ctx.boss.state === 'p2' && noiCu.has(`${cr.id}:p2`)) { Object.assign(nho, noiCu.get(`${cr.id}:p2`)); noiCu.delete(`${cr.id}:p2`); noiCu.delete(`${cr.id}:p1`); }
