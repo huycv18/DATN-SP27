@@ -41,7 +41,7 @@ class V:
             for dx in (-r*.5,r*.25): L([(x+dx-r*.25,y-r*.6),(x+dx+r*.3,y),(x+dx-r*.25,y+r*.6)],mau,c/7)
         elif ten=='neo':    # cờ lê: sửa neo
             L([(x-r*.7,y+r*.7),(x+r*.2,y-r*.2)],mau,c/4.5); s.d.arc(s.p(x-r*.1,y-r,x+r,y+r*.1),10,260,fill=mau,width=round(c/6*s.k))
-CHU_LY_DO={'ve':'Đã về','hong':'Thất bại','bo':'Bỏ qua','neo':'Sửa neo'}
+CHU_LY_DO={'ve':'Đã về','hong':'Thất bại','bo':'Bỏ qua','neo':'Sửa neo','dban':'Đã bán'}
 def dai(v,x,y,ngay,o,dong,dem=False):
     """o: 3 cặp (trạng thái, việc). trạng thái 'nay' | 'toi' | lý do đã dùng; việc: 'chuyen' | 'ban' | 'neo'"""
     ten=['Sáng','Chiều','Tối']; hinh=['sang','chieu','toi']
@@ -53,7 +53,7 @@ def dai(v,x,y,ngay,o,dong,dem=False):
         if tt=='nay':
             v.box(cx,y+2,w,48,fill=KEM,vien=CAM,net=3)
             v.hinh(hinh[i],cx+20,y+17,22,NAVY[:3]+(255,)); v.chu(cx+62,y+17,ten[i],17,NET,True)
-            if viec=='chuyen': chu_viec='1 chuyến'
+            if viec=='chuyen': chu_viec='Ra ngoài'
             elif viec=='neo': chu_viec='Sửa neo'
             else: chu_viec='Bán, đi đêm' if dem else 'Bán hàng'
             if dem and viec=='ban': v.chu(cx+w/2,y+37,chu_viec,13,NET,True)
@@ -68,8 +68,8 @@ def dai(v,x,y,ngay,o,dong,dem=False):
             v.chu(cx+w/2,y+36,ten[i],13,MO)
         else:
             v.box(cx,y+5,w,42,fill=(16,20,52,255),vien=(70,80,120,255),net=1.5)
-            mau={'ve':XANH,'neo':XANH,'hong':DO,'bo':MO}[tt]
-            v.hinh(hinh[i],cx+22,y+18,16,(120,130,170,255)); v.hinh(tt,cx+46,y+18,17,mau)
+            mau={'dban':XANH,'ve':XANH,'neo':XANH,'hong':DO,'bo':MO}[tt]
+            v.hinh(hinh[i],cx+22,y+18,16,(120,130,170,255)); v.hinh('ve' if tt=='dban' else tt,cx+46,y+18,17,mau)
             v.chu(cx+w/2,y+36,CHU_LY_DO[tt],13,mau)
         cx+=w+4
     if dong:
@@ -77,7 +77,7 @@ def dai(v,x,y,ngay,o,dong,dem=False):
         v.box(x,y+56,rg,24,r=6,net=1); v.chu(x+10,y+68,dong,14,SANG,True,'lm')
     return tong
 def chip(v,x,y,ngay,h):
-    v.box(x,y,60,40,r=10); v.hinh(h,x+19,y+20,22,CAM); v.chu(x+43,y+13,'Ngày',10,MO); v.chu(x+43,y+28,str(ngay),17,SANG,True)
+    v.box(x,y,64,40,r=10); v.hinh(h,x+13,y+20,20,CAM); v.chu(x+43,y+12,'Ngày',13,MO); v.chu(x+43,y+29,str(ngay),17,SANG,True)
 
 def nen(ten,w,h): return Image.open(f'{S}/{ten}.jpg').convert('RGBA').resize((w,h),Image.LANCZOS)
 def va(im,b,d): # vá chỗ có chữ cũ bằng mảng nền lân cận
@@ -90,7 +90,7 @@ O={'sang':[('nay','chuyen'),('toi','chuyen'),('toi','ban')],
    'toi':[('ve','chuyen'),('hong','chuyen'),('nay','ban')],
    'ngay1':[('ve','chuyen'),('neo','neo'),('nay','ban')]}
 DONG={'sang':'Còn 2 chuyến trước khi tối','chieu':'Còn 1 chuyến trước khi tối','toi':'Tối: mở cảng bán hàng','ngay1':'Tối: Tikko ghé cảng'}
-for W,H,k in ((962,325,1),(1920,1080,1.5)):
+for W,H,k in ((962,325,1),(1920,1080,1.6)):
     ph=W==962
     st=nen('s962' if ph else 's1920',W,H); fl=nen('f962' if ph else 'f1920',W,H)
     if ph:
@@ -98,7 +98,9 @@ for W,H,k in ((962,325,1),(1920,1080,1.5)):
         v=V(W,H,k); v.box(673,36,271,47,fill=NAVY[:3]+(255,)); v.chu(808,59,'Kiếm đồ cho tối nay',15,SANG,True); st.alpha_composite(v.im.resize(st.size,Image.LANCZOS))
         va(fl,(696,0,962,10),(-300,0)); v=V(W,H,k); v.box(754,8,48,48,r=10); v.l([(771,22),(771,42)],SANG,5); v.l([(785,22),(785,42)],SANG,5); fl.alpha_composite(v.im.resize(fl.size,Image.LANCZOS))
     else:
-        va(st,(1040,0,1920,34),(0,1040)); v=V(W,H,k); v.box(898,79,342,177,fill=NAVY[:3]+(255,)); v.chu(914,104,'Kiếm đồ cho tối nay',16,SANG,True,'lm'); [v.chu(914,y,t,14,MO,False,'lm') for y,t in ((134,'Phế liệu   0/6'),(160,'Dây cáp đứt   0/4'))]; st.alpha_composite(v.im.resize(st.size,Image.LANCZOS))
+        va(st,(1040,0,1920,34),(0,1040)); v=V(W,H,k); v.box(842,73,322,169,fill=NAVY[:3]+(255,)); v.chu(858,98,'Kiếm đồ cho tối nay',16,SANG,True,'lm'); [v.chu(858,y,t,14,MO,False,'lm') for y,t in ((128,'Phế liệu   0/6'),(154,'Dây cáp đứt   0/4'))]; st.alpha_composite(v.im.resize(st.size,Image.LANCZOS))
+    nhan,y_moi=((208,31,288,46),92) if ph else ((474,136,732,179),170)
+    the=st.crop(nhan); va(st,nhan,(0,190) if ph else (-300,0)); st.paste(the,(nhan[0],y_moi))
     X,Y=(44,6) if ph else (40,30)
     tienx=lambda: None
     for ten in O:
@@ -108,12 +110,12 @@ for W,H,k in ((962,325,1),(1920,1080,1.5)):
         v=V(W,H,k)
         if ph: dai(v,X,Y,1 if ten=='ngay1' else 2,O[ten],DONG[ten])
         else:
-            v.chu(X/k,58/k*1.0+2/k,'Station Ember',24,SANG,True,'lm')
-            dai(v,280,18,1 if ten=='ngay1' else 2,O[ten],DONG[ten])
+            v.chu(40/k,60/k,'Station Ember',22.5,SANG,True,'lm')
+            dai(v,262,17,1 if ten=='ngay1' else 2,O[ten],DONG[ten])
         luu(base,v,f'{W}-tram-{ten}')
     v=V(W,H,k)
-    if ph: chip(v,688,12,2,'sang')
-    else: chip(v,934,28,2,'sang')
+    if ph: chip(v,686,12,2,'sang')
+    else: chip(v,877,26,2,'sang')
     luu(fl,v,f'{W}-bay')
     base=st.copy(); base.alpha_composite(Image.new('RGBA',base.size,(6,8,30,150)))
     v=V(W,H,k); cw,chh=W/k,H/k
@@ -123,12 +125,12 @@ for W,H,k in ((962,325,1),(1920,1080,1.5)):
     v.box((cw-rg)/2,chh/2+24,rg,36); v.chu(cw/2,chh/2+42,t,18,SANG,True)
     luu(base,v,f'{W}-doi-buoi')
     # bảng trạng thái
-    hang=[('Ngày 1, chuyến đầu',1,[('nay','chuyen'),('toi','neo'),('toi','ban')],'Còn 1 chuyến, rồi sửa neo',False),
-      ('Ngày 1, đang sửa neo',1,[('ve','chuyen'),('nay','neo'),('toi','ban')],'Chiều nay: sửa Khoang neo',False),
+    hang=[('Ngày 1, chưa đủ đồ sửa',1,[('nay','chuyen'),('toi','chuyen'),('toi','ban')],'Còn 2 chuyến trước khi tối',False),
+      ('Neo chưa sửa, đủ đồ',1,[('ve','chuyen'),('nay','neo'),('toi','ban')],'Chiều nay: sửa Khoang neo',False),
       ('Đi đêm đã mở, buổi sáng',9,[('nay','chuyen'),('toi','chuyen'),('toi','ban')],'Còn 2 chuyến trước khi tối',True),
       ('Đi đêm đã mở, buổi tối',9,[('ve','chuyen'),('ve','chuyen'),('nay','ban')],'Tối: bán hàng hoặc đi đêm',True),
       ('Bỏ qua chiều',3,[('ve','chuyen'),('bo','chuyen'),('nay','ban')],'Tối: mở cảng bán hàng',False),
-      ('Hết ngày',4,[('hong','chuyen'),('ve','chuyen'),('ve','ban')],'Hết ngày. Về Buồng ngủ đông',False)]
+      ('Hết ngày, đã bán',4,[('hong','chuyen'),('ve','chuyen'),('dban','ban')],'Hết ngày. Về Buồng ngủ đông',False)]
     bw,bh=(720,len(hang)*96+10)
     v=V(int(bw*k),int(bh*k),k)
     for i,(nhan,ng,o,dong,dem) in enumerate(hang):
