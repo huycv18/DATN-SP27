@@ -1,4 +1,4 @@
-// Thêm Quặng ở khu Gần và Giữa (map.md 3.6, GD-183): bật hay tắt OreBonus thì mọi thứ khác giống hệt.
+// Thêm Quặng ở khu Gần và Giữa (map.md 3.6, GD-183). Config đang để 0 (GDM 2026-12-30), mã vẫn kiểm với 0,25.
 import { test, assert, docJson } from './khung.mjs';
 import { createWorld } from '../src/core/world.mjs';
 import * as game from '../src/game/index.mjs';
@@ -6,8 +6,11 @@ import { loadMapData } from '../src/map/load.mjs';
 import { buildShape } from '../src/map/dang.mjs';
 import { khuTai } from '../src/map/vien.mjs';
 import { cachVat } from '../src/metrics/duong.mjs';
+import { hashSeed } from '../src/core/rng.mjs';
 
 const DATA = { ...docJson('../ban-giao/greybox-web/greybox-map.json'), MapShape: docJson('../ban-giao/greybox-web/map-dang-a.json') };
+const voi = (so) => { const d = structuredClone(DATA); Object.assign(d.SpawnProfile[0], { OreBonusNear: so, OreBonusMid: so }); return d; };
+const BAT = voi(0.25);
 const TAT = structuredClone(DATA);
 delete TAT.SpawnProfile[0].OreBonusNear; // thiếu trường thì coi là 0
 delete TAT.SpawnProfile[0].OreBonusMid;
@@ -15,7 +18,7 @@ const nap = (d) => Object.assign(loadMapData(d), { MapShape: d.MapShape });
 const dung = (db, seed) => buildShape(db, { id: 'seed', seed, phase: 'Morning' }, { corridorWidth: 6, cacheValue: (c, f) => c[f] });
 
 test('300 seed: node cũ, đàn, hòm, Cache, Beacon giữ nguyên, chỉ thêm Quặng ở Gần và Giữa', () => {
-  const [bat, tat] = [nap(DATA), nap(TAT)];
+  const [bat, tat] = [nap(BAT), nap(TAT)];
   const rules = bat.SpawnRules[0];
   const dem = { Near: [0, 0], Mid: [0, 0] };
   for (let seed = 1; seed <= 300; seed++) {
@@ -40,7 +43,14 @@ test('300 seed: node cũ, đàn, hòm, Cache, Beacon giữ nguyên, chỉ thêm 
   }
 });
 
-test('chuyến đầu giữ nguyên đồ cố định, bản lưu 148 mở được', async () => {
+test('hệ số 0 ra đúng map của 148', () => {
+  const db = nap(voi(0));
+  const ds = Array.from({ length: 20 }, (_, i) => dung(db, i + 1).nodes.map((n) => [n.id, n.contentId, Math.round(n.x * 100), Math.round(n.z * 100)]));
+  // Dấu tính bằng mã ở 98ed511e^ (bản 148), chỉ trên node vì bản lưu bám vào node. Cố ý đổi cách rải thì tăng BAN_GAME rồi ghi lại dấu này.
+  assert.equal(hashSeed(0, JSON.stringify(ds)), 1881752795);
+});
+
+test('chuyến đầu giữ nguyên đồ cố định, bản lưu 148 giữ đồ đã lấy trong ngày', async () => {
   const chuyen = async (data) => {
     const { ctx, step } = await createWorld(data, { seed: 1 });
     game.choiMoi(ctx, { seed: 5, kho: game.khoBoNho() });
@@ -49,10 +59,10 @@ test('chuyến đầu giữ nguyên đồ cố định, bản lưu 148 mở đư
     const { chuyenDau, nodes } = ctx.map;
     return { g: ctx.game, ds: chuyenDau.map((id) => { const n = nodes.find((v) => v.id === id); return [n.id, n.x, n.z, n.contentId, n.loot]; }) };
   };
-  const [moi, cu] = [await chuyen(DATA), await chuyen(TAT)];
+  const [moi, cu] = [await chuyen(BAT), await chuyen(TAT)];
   assert.ok(moi.ds.length);
   assert.deepEqual(moi.ds, cu.ds);
   const luu = structuredClone(moi.g);
-  luu.mapNgay = { day: luu.day, seed: 1, ban: 1, wake: { lay: ['x'] } };
-  assert.deepEqual(game.docBanLuu(JSON.stringify(luu)).mapNgay, {});
+  luu.mapNgay = { day: luu.day, seed: game.seedChuyen(luu.saveSeed, luu.day, luu.rooms.KH04), ban: 1, wake: { lay: ['x'] } };
+  assert.deepEqual(game.docBanLuu(JSON.stringify(luu)).mapNgay, luu.mapNgay);
 });
