@@ -1,4 +1,4 @@
-"""ART-68: vỏ ngoài Station Cinder từ gpt/cinder-ngoai/cua-01, than-01. Giữ đúng khổ, mốc của ENV-18, ENV-19. python -B -X utf8 cinder_ngoai.py xuat | commit "lời"  (đang giữ khóa xuất)"""
+"""ART-68: vỏ ngoài Station Cinder từ gpt/cinder-ngoai/cua-01, than-01. Bốn khối nhỏ V1, V3, V5, V6 ở cinder_khoi.py. Giữ đúng khổ, mốc của ENV-18, ENV-19. python -B -X utf8 cinder_ngoai.py xuat | commit "lời"  (đang giữ khóa xuất)"""
 import json, subprocess as sp, sys, numpy as np
 from PIL import Image, ImageFilter
 from scipy import ndimage as nd
@@ -32,12 +32,8 @@ def xuat():
     # khung cửa vẽ đè lên thân: cắt đúng chỗ đó từ cùng tờ, trong bóng dáng cũ nên hai hình liền nhau
     cu = Image.open(D / "be-mat/cu-ENV-19_a.webp").convert("RGBA"); im = diu(cat_khung(*ds["cua"], (1045, 504, 339, 335), (round(cu.width * 1.5), round(cu.height * 1.5)))); m = nd.binary_dilation(np.asarray(cu.getchannel("A").resize(im.size)) > 90, iterations=3); im.putalpha(Image.fromarray(np.uint8(np.minimum(np.asarray(im.getchannel("A")), m * 255.)))); im.save(B / "ENV-19_a.webp", quality=84, method=6)
     if kb["ENV-19_a"]["pxPerU"] == 66: sua("ENV-19_a", "pxPerU", 99); sua("ENV-19_a", "anchorUp", 147)
-    nen = np.asarray(Image.open(D / "be-mat/than-top.png").convert("RGB"), np.float32); nen = nen / nen.mean((0, 1))
-    for i, ten in enumerate(("ENV-18_v1", "ENV-18_v3", "ENV-18_v5", "ENV-18_v6")):      # bốn khối nhỏ: giữ khối cũ, nhuộm về cùng tông, thêm khe tấm
-        o = Image.open(D / f"be-mat/cu-{ten}.webp").convert("RGBA"); o = o.resize((o.width * 2, o.height * 2), Image.LANCZOS); a = np.asarray(o, np.float32).copy(); L = a[..., :3].mean(2, keepdims=True); x = 120 + 230 * i; v = np.asarray(Image.fromarray(np.uint8(np.clip(nen * 128, 0, 255))).crop((x, 420, x + o.width, 420 + o.height)), np.float32) / 128; a[..., :3] = np.clip(L * np.array((.5, .45, .56)) * (.35 + .65 * v), 0, 255); Image.fromarray(np.uint8(a)).save(B / f"{ten}.webp", quality=84, method=6)
-        if kb[ten]["pxPerU"] == 33: sua(ten, "pxPerU", 66); sua(ten, "anchorUp", round(kb[ten]["anchorUp"] * 2, 1))
     json.loads(raw); f.write_bytes(raw.encode("utf8")); print(sp.run(["node", "tools/gop-anh.mjs"], cwd=G / "projects/game-moi", capture_output=True, text=True, encoding="utf8").stdout[-60:])
-KHOA = ("ENV-18_v1", "ENV-18_v2", "ENV-18_v3", "ENV-18_v4", "ENV-18_v5", "ENV-18_v6", "ENV-19_a")
+KHOA = ("ENV-18_v2", "ENV-18_v4", "ENV-19_a")
 if __name__ == "__main__":
     if sys.argv[1] == "xuat": xuat()
     if sys.argv[1] == "commit": commit(sys.argv[2], KHOA, KBF, [f"tam-concept/A/{k}.webp" for k in KHOA])

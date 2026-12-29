@@ -75,8 +75,8 @@
   "ENV-18_v1": {
    "type": "sprite",
    "file": "tam-concept/A/ENV-18_v1.webp",
-   "pxPerU": 66,
-   "anchorUp": 144.4,
+   "pxPerU": 99,
+   "anchorUp": 216.6,
    "base": {
     "w": 4,
     "d": 5
@@ -97,8 +97,8 @@
   "ENV-18_v3": {
    "type": "sprite",
    "file": "tam-concept/A/ENV-18_v3.webp",
-   "pxPerU": 66,
-   "anchorUp": 109.0,
+   "pxPerU": 99,
+   "anchorUp": 163.5,
    "base": {
     "w": 4,
     "d": 4
@@ -108,8 +108,8 @@
   "ENV-18_v5": {
    "type": "sprite",
    "file": "tam-concept/A/ENV-18_v5.webp",
-   "pxPerU": 66,
-   "anchorUp": 164.0,
+   "pxPerU": 99,
+   "anchorUp": 246.0,
    "base": {
     "w": 6,
     "d": 3
@@ -119,8 +119,8 @@
   "ENV-18_v6": {
    "type": "sprite",
    "file": "tam-concept/A/ENV-18_v6.webp",
-   "pxPerU": 66,
-   "anchorUp": 118.0,
+   "pxPerU": 99,
+   "anchorUp": 177.0,
    "base": {
     "w": 6,
     "d": 3

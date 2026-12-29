@@ -1,0 +1,15 @@
+Reference image 1 is a sheet of four rough flat dark blocks on a flat pure green background. Reference image 2 is finished art of the same 2.5D isometric game: the wrecked station these four blocks belong to. Match its line, paint, colors, materials and level of detail exactly.
+Paint the four blocks as finished art: same places, same outer shapes, same sizes, same heights, same rotation, same camera. Nothing may stick out past the outer shape of a block by more than a hair.
+
+THE PARTS, four broken-off modules of that dead station:
+1. Top left, thick square block: engine module. Riveted armor roof with one big round exhaust cap set low in a plate, short cooling fins beside it, side walls with plate seams and vent slots.
+2. Top right, long narrow block lying diagonally: cargo module. Roof with one long closed cargo hatch with a latch at each end, a clamped pipe along one edge, one dent and a short crack.
+3. Bottom left, long narrow block: tank module. Roof with two low flush tank lids and a grille, an orange painted stripe across one end, scorched corner.
+4. Bottom right, thick square block: relay module. Roof with one low square machine housing, one grille and a torn plate corner showing ribs.
+Side walls of all four show plate seams, rivets and a few thin dark window slits. No doors, no lights, no glow.
+
+BACKGROUND: one flat pure green, exactly the same green, no floor, no shadow on it, no green on the parts.
+CAMERA LOCK: orthographic isometric camera looking down at 45 degrees, same crop, no perspective. Wide 16:9 landscape.
+VALUE: medium dusty plum and slate grey, the same brightness as reference image 2, a few thin orange paint edges.
+STYLE: clean dark navy ink outlines, closed outer outline, flat matte colors with two or three tones, subtle paper grain. Light from the upper left.
+No people, no creatures, no text, no letters, no numbers, no logos, no frame, no big empty plain area.
