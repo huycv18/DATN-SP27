@@ -2,6 +2,8 @@
 
 Art Lead, 2026-12-29. Dành cho Dev 2. Tranh cũ không đổi file nào, mảnh chỉ nạp khi khung rộng hơn 16:9 (`rongHon: 1.78`).
 
+**Luật soi (GDM, 2026-12-29): mọi mảnh nối phải soi ở cỡ thật trước khi gửi.** Cắt riêng từng chỗ nối, xem ở 1:1 hoặc phóng gấp đôi, chạy hết chiều cao tranh. Ảnh thu nhỏ không tính: vết cắt ở Home đã lọt qua cả Art Lead và GDM vì chỉ xem ảnh thu nhỏ.
+
 | Cảnh | Mảnh | Cỡ px | Tải | Khi mở | Trần |
 |---|---|---|---|---|---|
 | Cảng | `canh/KH07-giao-thuong-rong/` trai, phai | 910 x 1498 mỗi mảnh | 150 KB | 10,9 MB | 12 MB |
