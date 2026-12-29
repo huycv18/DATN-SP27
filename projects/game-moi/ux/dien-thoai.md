@@ -262,9 +262,9 @@ Thay dòng Tạm dừng ở bảng mục 3 và phần Cài đặt ở đoạn d�
 |---|---|---|---|
 | Khung, đầu màn, cột phải, Đóng | như Kho (mục 3c). Đóng thay Quay lại, về đúng chỗ đã mở | Đóng x 544, y 247 | x 411, y 307 |
 | Thẻ trang | bốn thẻ ở dải dưới như thẻ lọc của Kho, đang chọn `dt-the-chon`. Thay Q, E | mỗi thẻ khoảng 118 x 54 | khoảng 84 x 54, chữ hai dòng |
-| Hàng | `dt-khung-nap` cao 48, hở 2, tên mục cỡ 14 bên trái, điều khiển bên phải. Cuộn dọc, thanh 3 px | y 45 tới 243, thấy 4 hàng | y 45 tới 303, thấy 5 hàng |
-| Chọn một trong vài giá trị | `‹` và `›` là `dt-nut-vai-*` 48 x 48, giá trị ở giữa rộng 150. Chạm giá trị cũng sang giá trị kế | | |
-| Thanh kéo | `dt-tru-*`, `dt-cong-*` 48 x 48 hai đầu, mỗi lần một bước. Thanh giữa vùng chạm cao 48, núm 28, kéo ngang là chỉnh, kéo dọc là cuộn. Số % ở ngoài bên phải | thanh 150 | thanh 120 |
+| Hàng | cả danh sách nằm trên một tấm `dt-khung-nap`, hàng cao 49 ngăn bằng nét chỉ khâu, tên mục cỡ 14 bên trái, điều khiển bên phải. Hàng đang chọn có `dau-chon` cam ở mép trái, tên đậm 800 (cột phải đang nói về mục này). Cuộn dọc trong tấm, thanh 3 px | tấm 610 x 196 ở y 46, thấy 4 hàng | y 46 tới 303, thấy 5 hàng |
+| Chọn một trong vài giá trị | `‹` và `›` là `dt-nut-vai-*` nhìn 40 x 40, vùng chạm 48 x 48, giá trị ở giữa rộng 150. Chạm giá trị cũng sang giá trị kế | | |
+| Thanh kéo | `dt-tru-*`, `dt-cong-*` hai đầu (nhìn 40, chạm 48), mỗi lần một bước. Giữa là rãnh `dt-dai-ranh`, phần đã kéo `dt-dai-cam`, núm `dt-dai-khoa` cao 28, vùng chạm cao 48, kéo ngang là chỉnh, kéo dọc là cuộn. Số % ngoài bên phải, cách nút + ít nhất 8 | thanh 150 | thanh 120 |
 | Cột phải | tên mục đang chọn, câu giải thích cỡ 14 (câu sẵn có). Đáy cột là "Về mặc định" (`dt-nut-vai-*` 240 x 54), thay phím R, áp cho mục đang chọn | | |
 | Đang kéo Độ sáng | khung và cột mờ còn 25% để thấy cảnh phía sau, hàng Độ sáng giữ rõ. Nhả tay thì hiện lại | | |
 
@@ -272,6 +272,8 @@ Thay dòng Tạm dừng ở bảng mục 3 và phần Cài đặt ở đoạn d�
 - Trang Điều khiển: trên màn chạm ẩn bảng phím. Chữ "Giữ phím", "Bấm phím" ghi là "Giữ nút", "Bấm nút".
 - Chế độ màn hình bị chặn thì hàng mờ, câu giải thích sẵn có ở cột phải.
 - Cỡ chữ và nút trên 100%: hàng được cao thêm, chấp nhận thấy ít hơn 4 hàng.
+
+Số và hình mẫu: `ban-giao/art/ui-dien-thoai.md` mục "Cài đặt, hàng và thanh kéo", `art/C/32-ui-dien-thoai/cai-dat.png`.
 
 #### Tạm dừng
 
