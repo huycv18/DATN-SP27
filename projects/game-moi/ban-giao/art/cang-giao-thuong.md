@@ -73,3 +73,18 @@ const CHAN_CANG = {
 | Trụ neo 2 phải | 6.46; -1.81 | 6.65; -1.75 |
 | Trụ neo 3 trái | 0.4; -4.41 | 0.85; -4.15 |
 | Trụ neo 3 phải | 4.02; -4.31 | 4.35; -4.15 |
+
+## Hai mảnh nối cho khung rộng (GD-155, 2026-12-29)
+
+Khung 3:1 rộng 4.212 px ở cỡ gốc, tranh cũ rộng 2.590. Hai mảnh ở `greybox-web/anh/canh/KH07-giao-thuong-rong/` lấp phần thiếu, tranh cũ không đổi file nào.
+
+| Mảnh | Cỡ px | Tải | Khi mở | `anchor` |
+|---|---|---|---|---|
+| `trai.webp` | 910 x 1498 | 96 KB | 5,5 MB | 2158, 749 |
+| `phai.webp` | 910 x 1498 | 52 KB | 5,5 MB | -1248, 749 |
+
+- Bản nhẹ thu nửa cỡ bằng `xuat_nho.py`, hai mảnh cộng lại 2,7 MB khi mở.
+- Bảng hình là `bang.json` trong cùng thư mục, khóa `tram:KH07-giao-thuong:rong`, trường `rongHon: 1.78` nghĩa là chỉ nạp khi khung rộng hơn 16:9. Để trong thư mục con vì `tools/gop-anh.mjs` tự nhặt mọi bảng nằm ngay trong `canh/`, lúc đó màn 16:9 cũng phải tải.
+- Vẽ ngay sau "Bến và mái Cradle", trước "Sàn Cảng". Mảnh phủ từ mép khung 16:9 (cách tâm 1.248 px), đè lên 47 px viền lật gương cũ mà màn 16:9 không thấy.
+- Có hai mảnh rồi thì bỏ `latMep` cho Cảng, nếu không sẽ bị tối thêm một lớp.
+- Dựng lại bằng `art/C/20-boi-canh/keo_cang.py`. Bên trái lấy từ tranh bến đã duyệt, bên phải GPT vẽ nối.

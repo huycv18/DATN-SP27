@@ -1,0 +1,12 @@
+Reference image 1 is the right part of one screen of a 2.5D isometric space game, seen from above at a 45 degree turn. The LEFT part of the picture is finished art: a lit platform with pale walls, and around it the dark roof of a dead mother ship: big flat hull plates with dashed panel seams, vents with black slots, thick pipes with square clamps, stepped channels between the plates. The RIGHT part is an empty flat dark violet area.
+Reference image 2 is finished art of the same ship roof, lit brighter. Use it only for the shapes, the line and the material of the plates, pipes and vents.
+
+TASK: fill the empty right area with the continuation of the same dark ship roof, so the two parts become one picture with no visible border.
+KEEP the finished left part exactly as it is: same place, same size, same color, same light. No zoom, no shift.
+CONTINUE every line that touches the border: the two thick parallel pipes on the right keep running down to the right in a straight line and end in a clamp block, the plate edges, the seams and the narrow pipe channels go on in the same direction at the same angle. All edges follow the same two isometric diagonals as the left part.
+CALM AND DARK: the new area is only background. It is as dark as the hull at the right edge of the finished part, and gets a little darker toward the right border of the picture. Large quiet plates, few details: two or three slotted vents, some seams, one small pipe bundle, some worn plate corners. Fewer details than the left part.
+Nothing that looks usable: no lamps, no lights, no glowing strips, no screens, no doors, no hatches, no consoles, no crates, no platforms, no machines.
+Do not mirror or repeat the left part. Make different plate sizes.
+CAMERA LOCK: orthographic isometric, same crop and scale, no perspective. Wide 16:9 landscape.
+STYLE: clean dark navy ink outlines of varied weight, flat matte colors with two or three tones, subtle paper grain, thin dashed seams.
+No people, no creatures, no ships, no sky, no stars, no text, no letters, no numbers, no logos, no interface, no frame.

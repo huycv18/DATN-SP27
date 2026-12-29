@@ -90,6 +90,6 @@ Một khung `dt-nut-*` 128 x 52 cho mọi việc, chỉ đổi hình và chữ. 
 
 ## Lưu ý
 
-- `artifact/gom.mjs` chỉ nhúng hình có tên trong `giaoDien` của `bang-anh.json`. Thêm 58 tên này vào đó, hoặc xếp vào một gói để máy tính không phải tải (nhúng thẳng thì bản gói nặng thêm khoảng 340 KB).
+- `artifact/gom.mjs` chỉ nhúng hình có tên trong `giaoDien` của `bang-anh.json`. Muốn vào đó thì thêm `ui/khai-bao-dt.json` vào danh sách bảng giao diện trong `tools/gop-anh.mjs`, bỏ `huy-hieu-can-sua` khỏi `CHUA_DUNG`, rồi chạy lại. Nhúng thẳng thì bản gói nặng thêm khoảng 340 KB. Muốn máy tính khỏi tải thì xếp 58 mảnh vào một gói.
 - Chưa chạy trong trình duyệt và chưa xem trên điện thoại thật. Phép ghép kiểm bằng Python theo đúng cách `border-image round` lát hình.
 - Hình đổi thì sửa `art/C/32-ui-dien-thoai/manh.py` rồi chạy lại, đừng sửa tay file webp.

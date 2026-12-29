@@ -1,7 +1,7 @@
 {
  "ghi_chu": "GD-154. Số là px màn thật, hình nét gấp 2. khung: border-image cat fill / vien / tran, round. cat tính bằng px hình.",
  "net": 2,
- "mon": {
+ "images": {
   "dt-khung-bat": {
    "file": "ui/dt-khung-bat.webp",
    "anh": [

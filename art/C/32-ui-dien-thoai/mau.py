@@ -5,7 +5,7 @@ D = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(D.parent / "
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from ve import keo, MUC, NGA, NAVY, CAM, OXY, CHU
-WEB = D.parents[2] / "projects/game-moi/greybox-web"; ANH = WEB / "anh"; KB = json.loads((ANH / "ui/khai-bao-dt.json").read_text("utf8")); K, MON = KB["net"], KB["mon"]; W, H = 962, 325
+WEB = D.parents[2] / "projects/game-moi/greybox-web"; ANH = WEB / "anh"; KB = json.loads((ANH / "ui/khai-bao-dt.json").read_text("utf8")); K, MON = KB["net"], KB["images"]; W, H = 962, 325
 mo = lambda f: Image.open(ANH / f).convert("RGBA")
 class Man:
     def __init__(s, nen): s.a = nen.convert("RGBA")

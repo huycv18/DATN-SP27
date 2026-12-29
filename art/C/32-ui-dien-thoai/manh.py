@@ -210,4 +210,4 @@ if __name__ == "__main__":
         if k.get("loai") == "khung":
             g, t = k.pop("goc"), k["tran"]; k["cat"] = [(a + b_) * K for a, b_ in zip(g, t)]; k["vien"] = [a + b_ for a, b_ in zip(g, t)]
         khai[ten] = dict(file=f"ui/{ten}.webp", anh=list(i.size), kb=round(b / 1024, 1), **k)
-    (ra / "khai-bao-dt.json").write_text(json.dumps(dict(ghi_chu="GD-154. Số là px màn thật, hình nét gấp 2. khung: border-image cat fill / vien / tran, round. cat tính bằng px hình.", net=K, mon=khai), ensure_ascii=False, indent=1), "utf8", newline="\n"); print(len(khai), "mảnh", round(tong / 1024), "KB")
+    (ra / "khai-bao-dt.json").write_text(json.dumps(dict(ghi_chu="GD-154. Số là px màn thật, hình nét gấp 2. khung: border-image cat fill / vien / tran, round. cat tính bằng px hình.", net=K, images=khai), ensure_ascii=False, indent=1), "utf8", newline="\n"); print(len(khai), "mảnh", round(tong / 1024), "KB")
