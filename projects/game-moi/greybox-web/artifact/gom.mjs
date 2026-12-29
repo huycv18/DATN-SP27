@@ -57,6 +57,10 @@ const icons = Object.fromEntries(Object.entries(bang.icons).map(([k, f]) => [k, 
 delete bang.icons;
 const TOI_DA_FILE = 512;
 
+// Hình và bảng của phần mở đầu (cảnh neo, tờ Tikko vẽ, bong bóng) dồn vào một file để đỡ tốn chỗ trong trần 512, urlHinh đọc từ đó.
+const MO_DAU = ['ui/tranh/neo-canh.webp', 'ui/tranh/neo-canh.json', 'ui/tranh/ve-tikko.webp', 'ui/bong-tikko.webp', 'ui/bong-tikko.json'];
+ghi('anh/mo-dau.json', JSON.stringify(Object.fromEntries(MO_DAU.map((f) => [f, f.endsWith('.json') ? JSON.parse(doc(WEB, 'anh', f)) : nhung(f)]))));
+
 const code = readdirSync(join(WEB, 'src'), { recursive: true }).map((p) => `src/${p.replaceAll('\\', '/')}`).filter((p) => p.endsWith('.mjs'));
 for (const p of code) {
   let chu = doc(WEB, p);
@@ -67,6 +71,7 @@ for (const p of code) {
     chu = thay(chu, "new URL('../../../config/chuong-1/', import.meta.url)", "fetch(new URL('../../du-lieu/chuong-1.json', import.meta.url), { cache: 'no-store' }).then((r) => { if (!r.ok) throw new Error(`Không đọc được bộ số (${r.status})`); return r.json(); })");
     chu = thay(chu, 'doc = docMacDinh', 'doc = async (ten) => (await GOC)[ten]');
   }
+  if (p === 'src/ui/hinh-vat.mjs') chu = thay(chu, 'const GOI_MO_DAU = [];', `const GOI_MO_DAU = ${JSON.stringify(MO_DAU)};`);
   if (p === 'src/ui/kieu.mjs') {
     chu = thay(chu, 'const hinhUi = (ten) => `anh/ui/${ten}.webp`;', `const HINH_UI = ${JSON.stringify(khungCss)};\nconst hinhUi = (ten) => HINH_UI[ten];`);
     chu = chu.replace(/url\((anh\/ui\/dau\/[\w-]+\.webp)\)/g, (_, f) => `url(${nhung(f.slice(4))})`);
@@ -98,8 +103,7 @@ ghi('anh/bang-anh.json', bangAnh);
 ghi('anh/icon.json', JSON.stringify(icons));
 const LOGO = 'the-novent-logo.png'; // màn mở đầu dùng thẳng, không qua bảng
 const goiCanh = {}; // cảnh -> { tên hình: data URI }, main.mjs đọc khi GOI_CANH bật
-const CANH_NEO = ['ui/tranh/neo-canh.webp', 'ui/tranh/neo-canh.json', 'ui/bong-tikko.webp', 'ui/bong-tikko.json']; // cảnh neo đọc thẳng file, không qua bảng
-for (const ten of new Set([LOGO, ...CANH_NEO, ...(bangAnh.match(/[^"\\]+\.(?:png|webp|jpg)/g) ?? [])])) {
+for (const ten of new Set([LOGO, ...(bangAnh.match(/[^"\\]+\.(?:png|webp|jpg)/g) ?? [])])) {
   if (ten.includes('..') || ten.includes(':') || ten.startsWith('/')) throw new Error(`Đường dẫn hình lạ: ${ten}`);
   const goc = nguon.get(ten) ?? ten;
   if (!existsSync(join(WEB, 'anh', goc))) { console.warn(`Bảng hình có ${ten} nhưng chưa có file, trang sẽ vẽ khối`); continue; }

@@ -25,7 +25,11 @@ export function napHinhVat(icons = {}, tenCua = () => null, loai = {}, bac = () 
 
 // Bộ hình nhẹ (GD-151): tre(file) hứa ra data URI khi hình nằm trong gói, null thì lấy file thường. Gói tải hỏng cũng lấy file thường.
 let tre = () => null;
-const tuGoi = (f) => tre(f)?.catch(() => duong(f));
+// Bản đóng gói dồn hình phần mở đầu vào anh/mo-dau.json, gom.mjs điền tên vào đây. Bảng .json trong đó là object, hình là data URI.
+const GOI_MO_DAU = [];
+let goiMoDau;
+const tuMoDau = (f) => GOI_MO_DAU.includes(f) && (goiMoDau ??= fetch('anh/mo-dau.json').then((r) => r.json())).then((g) => g[f]);
+const tuGoi = (f) => tuMoDau(f) || tre(f)?.catch(() => duong(f));
 const ganHinh = (e, f) => { const h = tuGoi(f); if (h) h.then((u) => { e.src = u; }); else e.src = duong(f); return e; };
 
 /** Tranh khoang và chân dung cho các màn. */

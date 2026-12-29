@@ -257,7 +257,10 @@ function moSoTay(ctx, ui) {
   } else if (idMuc === 'cachchoi') {
     ds = cachChoi();
   } else {
-    ds = [{ id: 'nay', ten: 'Mục tiêu hiện tại', noi: [mucTieu(ctx).viec] },
+    // Tờ Tikko vẽ xem lại được từ lúc giao đơn đầu (C1.8). Cứu Linh trước đơn đầu (bản lưu cũ) thì không có tờ này (cot-truyen.md, C1.10).
+    const moc = Object.keys(g.milestones), coHinh = g.milestones['C1.8'] && !(g.milestones['C1.6'] && moc.indexOf('C1.6') < moc.indexOf('C1.8'));
+    const veTikko = { id: 've-tikko', ten: 'Hình vẽ của Tikko', hinh: 'ui/tranh/ve-tikko.webp', noi: g.milestones['C1.6'] ? ['Linh đọc được: trong xác Cinder có Scrapmaw ôm cái lõi.'] : [] }; // câu ghi chú PROPOSED, chờ gd-story
+    ds = [{ id: 'nay', ten: 'Mục tiêu hiện tại', noi: [mucTieu(ctx).viec] }, ...(coHinh ? [veTikko] : []),
       ...Object.keys(g.milestones).filter((m) => MOC[m]).sort().map((m) => ({ id: m, ten: MOC[m], xong: true, noi: [`Đạt vào ngày ${g.milestones[m]}`] }))];
   }
   const dang = ds.find((d) => d.id === s.dong) ?? ds[0];
@@ -265,6 +268,7 @@ function moSoTay(ctx, ui) {
     muc: muc.map(([id, ten]) => ({ id, ten, chon: id === idMuc })),
     ds: ds.map((d) => ({ id: d.id, ten: d.ten, xong: !!d.xong, chon: d === dang })),
     noiDung: dang?.noi ?? [],
+    hinh: dang?.hinh,
   };
 }
 

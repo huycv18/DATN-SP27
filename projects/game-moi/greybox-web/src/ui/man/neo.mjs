@@ -19,7 +19,7 @@ export function gt(m, t) {
   return m.at(-1)[1];
 }
 
-const docBang = async (f) => (await fetch(await urlHinh(f))).json();
+const docBang = async (f) => { const u = await urlHinh(f); return typeof u === 'string' ? (await fetch(u)).json() : u; }; // bản đóng gói trả sẵn object
 const docHinh = async (f) => { const i = new Image(); i.src = await urlHinh(f); await i.decode(); return i; };
 // Bản sao một hình tô kín một màu, để làm tối đúng phần phòng mà không tối cửa sổ.
 const toMau = (im, mau) => {

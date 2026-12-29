@@ -1087,3 +1087,19 @@ test('cảnh neo: nội suy theo bảng của Art, mọi hình bảng gọi đ�
   const motFile = readFileSync(new URL('../artifact/mot-file.mjs', import.meta.url), 'utf8');
   for (const l of B.lop) if (l.hinh?.startsWith('splash/')) assert.ok(motFile.includes(l.hinh.split('/')[1].replace('.webp', '')), `bản một file thiếu ${l.hinh}`);
 });
+
+test('Sổ tay: hình vẽ của Tikko có từ đơn đầu, Linh đọc thì thêm một dòng, bản lưu cứu Linh trước đơn đầu thì không có', async () => {
+  const { ctx, g } = await moi();
+  const { ui, xem, lam } = man(ctx);
+  const coDong = (moc) => {
+    g.milestones = Object.fromEntries(moc.map((m) => [m, 1]));
+    g.flags.canh = undefined; g.where = 'station'; ui.phong = 'sotay'; ui.soTay = { dong: 've-tikko' };
+    const { mo } = xem();
+    return mo.ds.some((d) => d.id === 've-tikko') ? [mo.hinh, mo.noiDung.length] : null;
+  };
+  assert.equal(coDong(['C1.1', 'C1.2']), null, 'chưa giao đơn đầu');
+  assert.deepEqual(coDong(['C1.1', 'C1.2', 'C1.8']), ['ui/tranh/ve-tikko.webp', 0]);
+  assert.deepEqual(coDong(['C1.1', 'C1.2', 'C1.8', 'C1.4', 'C1.6']), ['ui/tranh/ve-tikko.webp', 1], 'Linh về sau đơn đầu');
+  assert.equal(coDong(['C1.1', 'C1.2', 'C1.4', 'C1.6', 'C1.8']), null, 'bản lưu cũ: Linh về trước đơn đầu');
+  assert.ok(lam);
+});

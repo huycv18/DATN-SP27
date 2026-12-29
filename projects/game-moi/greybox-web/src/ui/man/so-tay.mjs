@@ -1,10 +1,20 @@
 // UI-19 Sổ tay: mục, danh sách, nội dung.
 import { el, man, panel, hang } from '../bo.mjs';
+import { urlHinh } from '../hinh-vat.mjs';
 import { laFocus, nutDong } from './chung.mjs';
 
 export const id = 'so-tay';
 
 const HINH = { muctieu: 'RES-104', driftlife: 'LIV-114', congthuc: 'RES-106', cachchoi: 'TOL-601' };
+
+// Hình kèm một dòng sổ tay (tờ Tikko vẽ), nền trong, vừa bề ngang khung trắng.
+const hinhSo = (f) => {
+  const e = el('img');
+  Object.assign(e, { alt: '', draggable: false });
+  Object.assign(e.style, { width: '100%', height: 'auto' });
+  urlHinh(f).then((u) => { e.src = u; });
+  return e;
+};
 
 export function dung(mo, lam = {}) {
   return man({
@@ -16,7 +26,7 @@ export function dung(mo, lam = {}) {
         khoa: 'danh-sach', rong: 476,
         con: mo.ds.map((d) => hang({ nhan: d.ten, giaTri: d.xong ? '' : undefined, muc: d.xong ? 'dat' : undefined, chon: d.chon, khoa: `dong:${d.id}`, lam: () => lam.chonDong?.(d.id) })),
       }),
-      panel({ ten: mo.ds.find((d) => d.chon)?.ten, khoa: 'noi-dung', trang: true, con: mo.noiDung.map((c) => el('p', 'ui-doc', c)) }),
+      panel({ ten: mo.ds.find((d) => d.chon)?.ten, khoa: 'noi-dung', trang: true, con: [mo.hinh ? hinhSo(mo.hinh) : null, ...mo.noiDung.map((c) => el('p', 'ui-doc', c))] }),
     ],
   });
 }
