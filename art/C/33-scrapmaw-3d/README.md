@@ -66,7 +66,7 @@ Lead chê răng 3D không sắc (2026-12-29). Áp cho cả hai phase, soi bằng
 | `chan`, `troi` | Chân răng chôn trong vành lợi. Trong 16% đầu của chiều dài, răng trồi ra trước 0,24 rồi nằm trên mặt lợi |
 | `rong` | Bề ngang gốc chia chiều dài: 0,4, tức dài gấp 2,5 lần bề ngang |
 | `nhoRa`, `cup`, `moc` | Lưng nanh nhô ra trước, mũi chìm vào họng, mũi ngoặt sang bên. Mọi nanh ngoặt cùng một chiều |
-| `nho` | Vòng trong: 10 cái mảnh như kim, sâu trong họng, tối hơn |
+| `nho` | Vòng trong: 12 cây kim, mỗi cây đứng giữa khe hai nanh ngoài và vươn sâu hơn nanh. Chân tối (nhân 0,62), mũi sáng (nhân 1,3). Đừng cho khe tối phủ lên răng, nếu không vòng trong chìm mất |
 | `dan` | Màu ở chân nhân 0,8, ở mũi nhân 1,18 |
 
 - **Bán kính giảm thẳng** từ gốc về 0. Đừng nối cong bán kính, răng sẽ phình giữa và thành hạt.

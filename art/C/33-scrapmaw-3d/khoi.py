@@ -25,7 +25,7 @@ HONG_SAU = dict(sau=1.15, dau=.8, cuoi=.14, goLoi=(.68, .22, .06))      # họng
 # Răng (Lead 2026-12-29: phải sắc). Mọi số tính theo bán kính miệng. Mỗi nanh rộng nhất ở lợi rồi thon thẳng tới một điểm, không phình giữa, nằm gần theo mặt miệng.
 NANH = dict(to=[(2, .7), (31, .54), (60, .6), (91, .72), (122, .52), (150, .58), (180, .7), (210, .55), (238, .57), (268, .74), (299, .54), (330, .6)],      # góc quanh miệng (độ), dài
             chan=.97, rong=.4, day=0, troi=(.16, .24), nhoRa=.08, cup=-.34, moc=.1,      # chân ở đâu trên vành, bề ngang gốc chia dài, troi: chân chôn trong lợi, tới phần này của chiều dài thì trồi ra trước chừng này, lưng nanh nhô ra trước, mũi chìm vào họng, mũi ngoặt sang bên
-            nho=dict(so=10, chan=.68, dai=.4, rong=.2, lui=.2), dan=(.8, 1.18))      # vòng trong mảnh như kim. dan: màu ở chân và ở mũi
+            nho=dict(chan=.72, dai=.52, rong=.2, lui=.12, dan=(.62, 1.3)), dan=(.8, 1.18))      # vòng trong mảnh như kim, mỗi cây đứng giữa khe hai nanh ngoài. dan: màu ở chân và ở mũi
 # Mảnh vỏ: chỗ trên thân (0 đuôi, 1 miệng), góc quanh ống (0 là đỉnh, dương ra ngoài trụ), nửa dài (u), nửa góc (độ)
 VO_THAN = [(.53, 35, .5, 45), (.915, -8, .48, 58), (.80, 25, .42, 40)]
 DOM_THAN = [(.28, 80), (.36, 70), (.42, 95), (.485, 100), (.565, 80), (.60, 50), (.64, 100), (.69, 70), (.745, 50), (.86, 85), (.895, -80), (.955, 80), (.955, -82)]
@@ -104,11 +104,12 @@ def mieng(m, tam, h, r):
     m.dia(tam + h * (.12 - H["sau"] * r), 0, r * .2, h, HONG_TOI * .4)
     R, lui, b = H["goLoi"]; m.ong([(*vong(r * R, .1 - lui, g), b) for g in np.linspace(0, 2 * np.pi, 25)], HONG * .7, bit=False)
     V = NANH; S = V["nho"]
-    def nanh(g, chan, dai, rong, lui, nho, cup, moc, toi, tr):      # đường giữa cong nhẹ, bán kính giảm thẳng tới 0
+    def nanh(g, chan, dai, rong, lui, nho, cup, moc, mau, tr):      # đường giữa cong nhẹ, bán kính giảm thẳng tới 0
         q = [(*vong(r * (chan - dai * u), r * (tr * np.sin(np.pi / 2 * min(1, u / V["troi"][0])) + nho * np.sin(np.pi * u) + cup * u ** 2 - lui), g + moc * u ** 2 / max(chan - dai * u, .2)), max(r * dai * rong / 2 * (1 - u), .003)) for u in np.linspace(0, 1, 13)]
-        m.ong(q, RANG * toi, lambda c, u, *_: c.__imul__(np.interp(u, (0, 1), V["dan"])[:, None, None]), day=.006, bit=False)
-    for a, dai in V["to"]: nanh(np.radians(a), V["chan"], dai, V["rong"], V["day"], V["nhoRa"], V["cup"], V["moc"], 1, V["troi"][1])
-    for i in range(S["so"]): nanh(2 * np.pi * (i + .5) / S["so"], S["chan"], S["dai"], S["rong"], S["lui"], .06, .02, .05, .86, 0)
+        m.ong(q, RANG, lambda c, u, *_: c.__imul__(np.interp(u, (0, 1), mau)[:, None, None]), day=.006, bit=False)
+    for a, dai in V["to"]: nanh(np.radians(a), V["chan"], dai, V["rong"], V["day"], V["nhoRa"], V["cup"], V["moc"], V["dan"], V["troi"][1])
+    goc = [a for a, _ in V["to"]]
+    for a, b in zip(goc, goc[1:] + [goc[0] + 360]): nanh(np.radians((a + b) / 2 + 4), S["chan"], S["dai"], S["rong"], S["lui"], .06, .02, .05, S["dan"], 0)
 
 def dung(xoay=0., nga=0., xt=1.35):
     m = May(); th = [list(t) for t in THAN]; h = np.array(DAU["huong"], float)

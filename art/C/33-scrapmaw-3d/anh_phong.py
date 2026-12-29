@@ -32,7 +32,8 @@ def ve(cui, xoay, px, w, h, len_, neo=True):
     Z, P, N, A, Q = K.quet(m, lambda p: (W / 2 + p[:, 0] * px, H - len_ * px - (p[:, 1] * C + p[:, 2] * S) * px, p[:, 2] * C - p[:, 1] * S), W, H); del m; co = Q >= 0; la = (co & (A[:, 0] < 0)).reshape(H, W); P, N, A, HM = P[co], N[co], A[co], np.isin(Q[co], list(K_MIENG)); Z = Z.reshape(H, W)
     S_ = {k: np.float32(v) for k, v in SANG.items()}; P, N, A = (v.astype("f4") for v in (P, N, A)); L = np.array(SANG["huong"], "f4"); L = L / np.linalg.norm(L); d = N @ L; gan = np.zeros((H, W))
     for R in (.12, .3): e = Z - nd.minimum_filter(Z, int(R * px) | 1); gan = np.maximum(gan, np.clip((e - .12) / .25, 0, 1) * np.clip((2.2 - e) / .6, 0, 1) * (1 if R < .2 else .6))
-    gan = nd.gaussian_filter(gan, .03 * px).ravel()[co]; mat = d > .1 + .5 * gan; v = A * np.where(mat[:, None], S_["mat"], S_["khuat"]); v = np.where((d > .9)[:, None], v * S_["vet"], v)
+    gan = nd.gaussian_filter(gan, .03 * px).ravel()[co]; gan = np.where((A[:, 0] > 140) & (A[:, 1] > .72 * A[:, 0]) & HM, gan * .2, gan);      # răng không bị khe tối phủ, để mũi luôn sáng
+    mat = d > .1 + .5 * gan; v = A * np.where(mat[:, None], S_["mat"], S_["khuat"]); v = np.where((d > .9)[:, None], v * S_["vet"], v)
     yy = np.clip(P[:, 1], .7, 2.3); h_ = np.stack([-P[:, 0], yy - P[:, 1], -P[:, 2]], 1); xa = np.linalg.norm(h_, axis=1) + 1e-6; am = np.clip((N * h_).sum(1) / xa + .15, 0, 1) * np.clip(1 - (xa - .75) / 1.3, 0, 1)
     am[HM] = 0
     v = v + (am > .1)[:, None] * S_["loi1"] + (am > .34)[:, None] * S_["loi2"]; v = v * (1 - SANG["khe"] * gan)[:, None]
