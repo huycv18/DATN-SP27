@@ -1198,16 +1198,16 @@ Nội dung mỗi map, gồm cả Ember Mooring và cụm mốc:
 | Nhóm Driftlife | 31 đến 43 | 5 | 7 | 24 |
 | Chunk có hazard | 24 đến 35 | 1 | 12 | 16 |
 
-Vật liệu sửa Khoang neo và Xưởng ở khu Gần và Giữa (D-C1-16), chỉ tính SLV-101 nhặt tay, SLV-102 dùng Mining Drill và container SLV-104, gồm 6 SLV-101 của Ember Mooring và các cụm mốc ở hai khu. Số node mỗi chuyến: ít nhất 24, P10 27, P50 31.
+Vật liệu sửa Khoang neo và Xưởng ở khu Gần và Giữa (D-C1-16), chỉ tính SLV-101 nhặt tay, SLV-102 dùng Mining Drill và container SLV-104, gồm 6 SLV-101 của Ember Mooring và các cụm mốc ở hai khu. Số node mỗi chuyến: ít nhất 41, P10 48, P50 54 (sim chạy lại 2026-12-29).
 
 | Vật liệu | Cần cho Khoang neo | Cần cho Xưởng | Có mỗi chuyến, P10 | P50 |
 |---|---|---|---|---|
-| RES-101 | 14 | 14 | 21 | 29 |
-| RES-102 | 6 | 4 | 17 | 25 |
-| RES-103 | 0 | 7 | 12 | 16 |
-| RES-104 | 1 | 2 | 5 | 8 |
+| RES-101 | 6 | 14 | 31 | 40 |
+| RES-102 | 4 | 4 | 27 | 36 |
+| RES-103 | 0 | 7 | 30 | 40 |
+| RES-104 | 1 | 2 | 8 | 11 |
 
-Tỷ lệ map đủ mọi loại vật liệu trong một chuyến, rồi trong hai chuyến liền: Khoang neo 99% và 100%, Xưởng 98% và 100%.
+Tỷ lệ map đủ mọi loại vật liệu trong một chuyến, rồi trong hai chuyến liền: Khoang neo 100% và 100%, Xưởng 100% và 100%. Đây là đồ có trên map, không phải đồ một người nhặt kịp. Chuyến đầu có đồ bảo đảm riêng (mục 2.4.1).
 
 Chưa đo: chuyến đêm, 2 người, các dải sau.
 
