@@ -1,0 +1,68 @@
+// GD-163: chụp mẫu Scrapmaw 3D trong Khoang máy thật, cạnh Việt và cạnh bản 2D, ở 962 x 325 và 1920 x 1080, rồi đo thời gian vẽ.
+//   node projects/game-moi/tools/chup-man/scrapmaw-3d.mjs <thư mục ra>     mở một Edge, tự tắt sau 90 giây
+// Bản 3D chưa nối vào render: trang ẩn hình trùm 2D rồi vẽ đè bản 3D lên canvas sau mỗi khung.
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { GIUA, TRANG, moTrang } from './trang.mjs';
+
+if (!process.argv[2]) { console.log('Thiếu thư mục ra'); process.exit(1); }
+const RA = resolve(process.argv[2]); mkdirSync(RA, { recursive: true });
+// Hình 2D để so lấy ở bản đã commit: file vẽ trên đĩa có thể đang sửa dở.
+const daCommit = Object.fromEntries(['khop', 'dan', 'render'].map((f) => [`/render/${f}.mjs`, () => execFileSync('git', ['show', `HEAD:projects/game-moi/greybox-web/src/render/${f}.mjs`], { encoding: 'utf8', maxBuffer: 1e8 })]));
+const t = await moTrang({ hanGio: 90, sua: daCommit });
+const { e, h, doi, goc } = t;
+let ma = 0;
+const cho = {}; // chỗ Việt trên ảnh [x, y, bề rộng khung cắt], để cắt ảnh cận cảnh thứ tự che
+// Tâm trụ ở (48, 6). Mỗi cảnh: chỗ Việt đứng, tính từ trụ. Đầu trùm luôn nhìn về Việt.
+const CANH = { 'nhin-truoc': [-2.6, -2.4], 'nhin-trai': [-3.4, 1.0], 'nhin-phai': [2.0, -3.2], 'nhin-sau': [2.4, 2.6], 'truoc-xuc-tu-sau-than': [-0.45, 2.3], 'sau-xuc-tu': [0.9, -3.0], 'truoc-xuc-tu': [-0.9, -3.0] };
+const DAT = `(async()=>{
+  const { taoScrapmaw } = await import('/greybox-web/src/trum-3d/scrapmaw.mjs');
+  const c = greybox.ctx, nv = c.render.nhanVat, cv = document.querySelector('canvas'), g = cv.getContext('2d');
+  const V = window.V = { trum: null, dung3d: false, ms: [], moi: false };
+  const ds = c.creatures.filter((o) => o.speciesId === 'BS-1');
+  Object.defineProperty(c, 'creatures', { get: () => (V.dung3d ? [] : ds), set() {}, configurable: true });
+  for (const o of ds) Object.assign(o, { attack: null, state: 'drift' });
+  greybox.world.step = () => { c.tick++; }; // đứng hình mô phỏng, chỉ đồng hồ chạy
+  c.map.props = c.map.props.filter((p) => p.type !== 'BossAnchor');
+  V.dat = (x, z) => { const p = c.player; Object.assign(p, { x: 48 + x, z: 6 + z, vx: 0, vz: 0, oxygen: p.maxOxygen ?? 400 }); Object.assign(c.camera, { size: V.size, x: 48 + x * 0.35 + 0.4, z: 6 + z * 0.35 + 0.4 }); };
+  const ve = nv.ve; // chỉ vẽ đè ở khung mà game có vẽ lại cảnh
+  nv.ve = function (...a) { V.moi = true; return ve.apply(this, a); };
+  const vong = () => {
+    if (V.dung3d && V.moi) {
+      V.trum ??= taoScrapmaw(nv.doNghe);
+      const p = c.player, b = c.boss, hinh = nv.hinh, q = nv.doNghe.gl.getContext(), xa = () => q.readPixels(0, 0, 1, 1, q.RGBA, q.UNSIGNED_BYTE, new Uint8Array(4)); // chờ card vẽ xong
+      if (V.do) xa();
+      const t0 = performance.now();
+      V.trum.ve(g, V.eye ?? c.camera, b, { nhin: Math.atan2(p.z - b.z, p.x - b.x), phong: c.map.zones.find((z) => z.id === 'C6'), nguoi: { x: p.x, z: p.z, hinh, dat: (k) => k.drawImage(hinh.anh, hinh.x, hinh.y, hinh.canh, hinh.canh) } });
+      if (V.do) { const js = performance.now() - t0; xa(); V.ms.push([performance.now() - t0, js]); }
+    }
+    V.moi = false;
+    requestAnimationFrame(vong);
+  };
+  requestAnimationFrame(vong);
+  return 1;
+})()`;;
+try {
+  await e.lenh('Page.addScriptToEvaluateOnNewDocument', { source: "window.__loi=[];addEventListener('error',(e)=>__loi.push(e.message));addEventListener('unhandledrejection',(e)=>__loi.push(String(e.reason?.stack??e.reason)));const c=console.error;console.error=(...a)=>{__loi.push(a.map(String).join(' ').slice(0,300));c(...a)}" });
+  for (const [ten, w, hh, dt] of [['pc', 1920, 1080, 0], ['dt', 962, 325, 1]]) {
+    await e.lenh('Emulation.setDeviceMetricsOverride', { width: w, height: hh, deviceScaleFactor: dt ? 2 : 1, mobile: !!dt });
+    await e.lenh('Emulation.setTouchEmulationEnabled', { enabled: !!dt, maxTouchPoints: 5 });
+    await e.lenh('Page.navigate', { url: `${goc}?choi=1&cham=${dt}` });
+    await doi('window.greybox?.ctx?.c1', 'trang'); await h.js(TRANG); await doi('greybox.ctx.render?.nhanVat', 'nhân vật 3D', 40);
+    await h.js(`T.bay(${JSON.stringify(GIUA)})`); await h.cho(0.6);
+    await h.js("(()=>{const c=greybox.ctx;c.events.emit('scene:request',{to:'cinder'});c.events.emit('door:open',{id:'D2'});T.toi(44.4,4.6);return 1})()"); await h.cho(1.2);
+    await h.js(DAT); await h.js(`V.size=${dt ? 3.6 : 5.7};V.dat(${CANH['nhin-truoc']})`); await h.cho(dt ? 7 : 3); // cỡ khung thật trong trận, cầm Plasma Tether
+    const chup = async (f) => writeFileSync(join(RA, `${ten}-${f}.png`), await e.chup());
+    for (const f of ['nhin-truoc', 'nhin-trai', 'nhin-phai', 'nhin-sau']) { await h.js(`V.dat(${CANH[f]});1`); await h.cho(0.8); await chup(`2d-${f}`); }
+    await h.js('V.dung3d=true;1'); await h.cho(0.8);
+    for (const [f, o] of Object.entries(CANH)) {
+      await h.js(`V.dat(${o});1`); await h.cho(0.45); await chup(f);
+      if (f.includes('xuc-tu')) (cho[ten] ??= []).push(await h.js('(()=>{const c=greybox.ctx,q=c.camera.toScreen(c.player.x,c.player.z,0.5),k=document.querySelector("canvas").getBoundingClientRect().height*devicePixelRatio/1080;return [q.x*k,q.y*k,640*k].map(Math.round)})()'));
+    }
+    await h.js('V.ms=[];V.do=1;1'); await h.cho(2);
+    console.log(ten, await h.js("(()=>{const a=V.ms.map((v)=>v[0]).sort((x,y)=>x-y),js=V.ms.map((v)=>v[1]).sort((x,y)=>x-y);const gl=greybox.ctx.render.nhanVat.doNghe.gl;return JSON.stringify({khung:a.length,js:+js[js.length>>1]?.toFixed(2),giua:+a[a.length>>1]?.toFixed(1),p95:+a[Math.floor(a.length*.95)]?.toFixed(1),tamGiac:V.trum.khoi.tamGiac(),khungGL:[gl.domElement.width,gl.domElement.height],size:greybox.ctx.camera.size,canvas:[document.querySelector('canvas').width,document.querySelector('canvas').height],may:(()=>{const q=gl.getContext(),x=q.getExtension('WEBGL_debug_renderer_info');return x&&q.getParameter(x.UNMASKED_RENDERER_WEBGL)})(),loi:__loi})})()"));
+  }
+  writeFileSync(join(RA, 'cho.json'), JSON.stringify(cho));
+} catch (l) { console.log('LỖI', l.message, await h.js('JSON.stringify(window.__loi)').catch(() => '')); ma = 1; } finally { await t.dong(); }
+process.exit(ma);

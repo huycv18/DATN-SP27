@@ -126,7 +126,7 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
     ong.lookAt(0, 0.5, 0);
     for (const c of [goc2d, bong, ra]) if (c.width !== px) c.width = c.height = px;
     // Khung WebGL chỉ nới to: đổi cỡ tốn khoảng 30 ms, mà ra vào trạm hay camera phóng là px đổi (GD-130). Vẽ vào góc dưới trái đúng px.
-    if (gl.domElement.width < px) gl.setSize(px, px, false);
+    if (gl.domElement.width < px || gl.domElement.height < px) gl.setSize(Math.max(px, gl.domElement.width), Math.max(px, gl.domElement.height), false);
     gl.setViewport(0, 0, px, px);
     gl.setScissor(0, 0, px, px);
     gl.render(canh, ong);
@@ -148,6 +148,7 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
   }
 
   return {
+    doNghe: { T, gl, k }, // cho Scrapmaw 3D vẽ chung ngữ cảnh WebGL (trum-3d/)
     /** Dựng và vẽ thử sẵn cả hai bộ đồ của một người, để lần đầu bước ra ngoài không khựng. Chạy lúc Home đã hiện nên chia nhỏ, giữa các đoạn trả lượt cho khung hình. */
     async dungSan(id) {
       for (const bo of ['tram', 'ngoai']) {
