@@ -53,13 +53,13 @@ Lúc đang chạm (`-bam`), chữ và hình trong nút dời xuống 2 px.
 - Góc trên trái ô: `huy-hieu-can-sua` 21 px cho món đang cần, `sao-dac` 16 px cho Driftlife sống, `dt-chet` cho mẫu chết.
 - Dây đai: dưới 80% `dt-dai-nga`, từ 80% `dt-dai-cam`, đầy hẳn `dt-dai-day`. Ngưỡng 80% GDM đã duyệt.
 
-Cột phải ghi "Sẽ còn {x} kg": chỗ trống sau khi thả đúng số đang chọn (gd-ux chốt, `ux/dien-thoai.md` mục 3b). Hình món vẽ to nhất 96 px.
+Cột phải ghi "Trống {x} kg": chỗ trống sau khi thả đúng số đang chọn (GDM chốt, `ux/dien-thoai.md` mục 3b). Hình món vẽ to nhất 96 px.
 
 | Trạng thái | Đổi gì |
 |---|---|
-| Túi trống | chín ô trống, cột phải là `dt-ba-lo-rong` và chữ "Túi trống", không có nút Thả |
+| Túi trống | chín ô trống, cột phải là `dt-ba-lo-rong` chữ "Túi trống" và "Trống {x} kg", không có nút Thả |
 | Đầy hẳn | dây đai sọc vàng |
-| Thả bị khóa | `dt-nut-khoa` kèm `huy-hieu-khoa`, − + bản `-khoa`, lý do màu `#B3261E` thay dòng "Sẽ còn {x} kg" |
+| Thả bị khóa | `dt-nut-khoa` kèm `huy-hieu-khoa`, − + bản `-khoa`, lý do màu `#B3261E` thay dòng "Trống {x} kg" |
 | Mẫu chết | `dt-chet` ở góc ô và cạnh chữ "Mẫu chết" ở cột phải |
 
 ## HUD lúc bay

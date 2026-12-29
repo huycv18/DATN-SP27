@@ -73,11 +73,11 @@ def tui(m, mon, chon, kg, tran, so=1, khoa=None, dx=0):
         if them == "can": m.vat(ANH / "ui/huy-hieu-can-sua.webp", x + 8, y + 8, 21, False)
         if them == "chet": m.dat("dt-chet", x - 3, y - 3)
         if isinstance(them, int): [m.vat(ANH / "ui/sao-dac.webp", x + 5 + 12 * j, y + 5, 16, False) for j in range(them)]
-    if not mon: m.dat("dt-ba-lo-rong", X(809), 84); m.chu(X(847), 196, "Túi trống", 18, MUC, 800); m.chu(X(847), 220, f"Còn {tran} kg", 14, MUC, 600); return
+    if not mon: m.dat("dt-ba-lo-rong", X(809), 84); m.chu(X(847), 196, "Túi trống", 18, MUC, 800); m.chu(X(847), 220, f"Trống {tran} kg", 14, MUC, 600); return
     ma, n, ten, them = mon[chon]; ds = ngat(ten, 15, 800, 134); [m.chu(X(847), 52 + 18 * i, d, 15, MUC, 800) for i, d in enumerate(ds)]; y = 119 if len(ds) > 1 else 110; m.vat(ma, X(847), y, 74)
     if n > 1: m.dat("dt-nhan", X(882), y + 20, 26, 17); m.chu(X(895), y + 28.7, f"x{n}", 14, MUC, 800)
     if them == "chet": m.dat("dt-chet", X(782), y + 38); m.chu(X(806), y + 47.5, "Mẫu chết", 14, MUC, 700, "lm")
-    m.chu(X(847), 176, khoa or f"Sẽ còn {tran - kg + so * NANG[ma]:.1f} kg".replace(".", ",").replace(",0", ""), 14, "#B3261E" if khoa else MUC, 700 if khoa else 600)
+    m.chu(X(847), 176, khoa or f"Trống {tran - kg + so * NANG[ma]:.1f} kg".replace(".", ",").replace(",0", ""), 14, "#B3261E" if khoa else MUC, 700 if khoa else 600)
     if n > 1: m.dat("dt-tru-" + ("khoa" if so < 2 or khoa else "thuong"), X(776), 191); m.dat("dt-cong-" + ("khoa" if so >= n or khoa else "thuong"), X(868), 191); m.chu(X(846), 215.5, str(so), 24, MUC, 800)
     m.dat("dt-nut-" + ("khoa" if khoa else "thuong"), X(773), 247, 149, 54); m.vat(ANH / "ui/huy-hieu-khoa.webp", X(808), 274, 30, False) if khoa else m.dat("dt-h-tha", X(793), 259); m.chu(X(866), 274, "Thả", 20, MUC, 800)
 DO = [("RES-103", 5, "Quặng sắt thiên thạch", None), ("RES-105", 6, "Băng nước đục", None), ("RES-101", 8, "Mảnh vỏ Cradle", "can"), ("LIV-112", 1, "Skitter Ray", 2), ("ENG-101", 1, "Van tiết lưu", None), ("RES-104", 6, "Bo mạch cháy", None), ("RES-102", 3, "Dây cáp đứt", None), ("RES-106", 4, "Đồ Trái Đất vụn", None)]
