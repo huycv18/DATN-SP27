@@ -1,5 +1,7 @@
 # Đợt 62: camera gần hơn trên điện thoại (GD-156)
 
+**Phần nhìn trước, trượt theo ngắm và lùi khung khi ngắm đã BỎ vì làm Lead chóng mặt. Theo `dot65-camera-va-di-chay.md`.**
+
 Slug: `game-moi`. Giao: Tech Lead, Dev 1 làm. gd-combat soát trận Scrapmaw.
 
 Lead 2026-12-29, sau khi chơi bản 138 trên điện thoại: "Nhân vật bị nhỏ quá hãy chỉnh lại tỉ lệ cam và gameplay."
