@@ -22,7 +22,7 @@ Mục "Toàn màn hình" Tắt/Bật hiện có đổi thành "Chế độ màn 
 3. Đổi là thấy ngay, không phải mở lại trang. Vào hay thoát toàn màn hình, xoay máy, đổi cỡ cửa sổ cũng tính lại ngay.
 4. HUD bám mép khung thật. Màn đầy (Cảng, Kho, Xưởng, Shop, Sổ tay, Cài đặt, thoại) giữ bố cục 16:9 ở giữa, nền phủ kín ra hai bên. Tranh 16:9 (Home, truyện) phủ theo chiều cao, hai bên tối dần, không cắt chữ hay mặt người.
 5. Bấm chuột, ngắm, bấm sàn để đi, bản đồ nhỏ phải đúng ở mọi tỉ lệ.
-6. Luật chơi không đổi theo tỉ lệ: tầm phát hiện, điểm sinh, tầm bắn, đòn Scrapmaw tính bằng u, không tính theo mép màn. Chỗ nào đang tính theo mép màn thì báo GDM kèm tên file trước khi sửa.
+6. Luật chơi không đổi theo tỉ lệ: tầm phát hiện, điểm sinh, tầm bắn, đòn Scrapmaw tính bằng u, không tính theo mép màn. Ba chỗ đang tính theo mép màn, GDM chốt 2026-12-29: camera trượt khi ngắm (`core/camera.mjs:74-86`) và mức phóng lúc kéo Tether (`core/gong-suc.mjs:68, 89`) tính theo khung 16:9 ở giữa. Luật 37c (`gear/index.mjs:116`) giữ đúng chữ của luật, tính theo khung thật: thấy con vật và nó trong tầm thì bắn trúng. `tram/index.mjs:14` giữ cứng 1920.
 7. Mép map và ngoài trạm ở khung rộng không được lộ khoảng trống hay hình bị cắt.
 
 ## Đọc trước
@@ -35,7 +35,7 @@ Mục "Toàn màn hình" Tắt/Bật hiện có đổi thành "Chế độ màn 
 
 - Ảnh ở 844 x 390, 915 x 412, 962 x 325 (đúng vùng chơi của Lead), 1920 x 1080, 2560 x 1080, 1280 x 800. Mỗi cỡ: bay ngoài, trong trạm, Cảng đang bán, trận Scrapmaw, Cài đặt.
 - Nhịp khung và bộ nhớ hình ở 962 x 325 so với 16:9, bản hình nhẹ. Rớt quá 15% thì hạ độ nét vẽ, không thu hẹp cảnh.
-- Phép kiểm: cùng ván, cùng seed, cùng phím thì kết quả ở 16:9 và 3:1 giống nhau.
+- Phép kiểm: cùng ván, cùng seed, cùng phím thì kết quả ở 16:9 và 3:1 giống nhau, trừ phát bắn vào con vật chỉ khung rộng mới thấy (luật 37c). Thêm phép kiểm riêng: con vật ở ngoài khung 16:9 nhưng trong khung 3:1 và trong tầm thì trúng.
 - Thử thật: nút Toàn màn hình có dùng được trong khung của claude.ai không. Không thử được trong app thì ghi rõ, Lead thử.
 
 ## Giới hạn
