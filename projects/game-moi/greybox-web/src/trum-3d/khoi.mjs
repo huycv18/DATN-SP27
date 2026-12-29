@@ -101,7 +101,7 @@ void main() {
 #ifdef VIEN
   vP = vec3(999.0); gl_Position = projectionMatrix * modelViewMatrix * vec4(p + n * net, 1.0);
 #else
-  vP = vec3(999.0); vU = uvH; vM = mau * hamTru((modelMatrix * vec4(p, 1.0)).xyz); vT = toi; vA = am * (1.0 - pha); vI = trong; vS = nep; vG = nhom; vN = normalize(normalMatrix * n);
+  vP = vec3(999.0); vU = uvH; vec3 tru = hamTru((modelMatrix * vec4(p, 1.0)).xyz); vM = mau * tru; vT = toi; vA = am * (1.0 - pha); vI = trong; vS = nep; vG = nhom; vN = normalize(normalMatrix * n);
   gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
 #endif
 #endif
@@ -167,7 +167,7 @@ void main() {
   vP = p;
 #endif
 #if !defined(VIEN) && !defined(BONG)
-  vP = p; vN = normalize(normalMatrix * n); vM = mix(mau, vec3(1.0), 0.6 * pha * step(0.001, cho.w)) * hamTru(p);
+  vP = p; vN = normalize(normalMatrix * n); vec3 tru = hamTru(p); vM = mix(mau, vec3(1.0), 0.6 * pha * step(0.001, cho.w)) * tru; if (nhom == ${NHOM.indexOf('vo')}.0) vM.b *= 1.0 + 1.6 * (1.0 - tru.b); // giáp nền vàng nên dưới đèn trụ ngả vàng xanh, trả lại kênh lam
 #ifdef THAN
   vN = normalize(vN + vec3(-0.5, 0.55, 0.67) * 0.75 * pha * (1.0 - smoothstep(0.9, 2.6, u.w))); // chóp đuôi pha 2 cong gắt, nấc tối thành mảng bầu dục như cái lỗ
 #endif
@@ -623,7 +623,7 @@ export function taoKhoi(T, k, hv = {}, canh = 24) {
       return hang;
     },
     /** Pha 2. d: dang2(). vo: 0 vỏ ngực khép, 1 bật hết. nac: số nấc lõi đã rạn. tru: [x, z] trụ lõi phòng so với con vật. moc: gai, vỏ và càng đã mọc ra bao nhiêu. coTru: thân còn quấn trụ. giap1: còn mang giáp pha 1. */
-    datThan2(d, { mat: huong, cui = 0, ham = 1, xoe = 0, tho = null, vo = 0, nac = 0, tru = null, moc = 1, coTru = false, co = { tu: 0.8, lui: 0.2 * NO }, giap1 = false, xac = 0, sangLoi = 0.4 }) {
+    datThan2(d, { mat: huong, cui = 0, ham = 1, xoe = 0, tho = null, vo = 0, nac = 0, tru = null, moc = 1, coTru = false, co = { tu: 0.8, lui: 0.2 * NO }, giap1 = false, xac = 0, giapRoi = 0, sangLoi = 0.4 }) {
       doiPha(giap1 ? 0 : 1, coTru, false);
       const ngua = d.ngua - cui;
       const h = [Math.cos(huong) * Math.cos(ngua), Math.sin(ngua), Math.sin(huong) * Math.cos(ngua)];
@@ -637,7 +637,7 @@ export function taoKhoi(T, k, hv = {}, canh = 24) {
       mieng.rotation.set(-ngua, gocKep(huong + Math.PI / 2), 0, 'YXZ');
       datHam(ham, xoe, tho, xac);
       xin.value = xac;
-      if (!giap1) pha2.dat(d, { vo, nac, moc, nhay: Math.max(0, (sangLoi - 0.4) / 0.6) });
+      if (!giap1) pha2.dat(d, { vo, nac, moc, giapRoi, nhay: Math.max(0, (sangLoi - 0.4) / 0.6) });
       if (tru) truPhong.value.set(tru[0], 0, -tru[1]);
       return d.hang;
     },

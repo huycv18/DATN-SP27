@@ -250,6 +250,7 @@ export function createDongTac2() {
       than.m = than.m.map((q, i) => { const k = i > 6 ? wDau : w; return [...tron(q.slice(0, 3), XAC.than[i], k), q[3]]; });
       than.dau = tron(than.dau, XAC.dau, wDau);
       than.ngua += (XAC.ngua * RAD - than.ngua) * wDau;
+      than.ben = don(tron(than.ben, XAC.ben, w));
       for (const t of TEN) than.vai[t] = tron(than.vai[t], XAC.vai[t], w);
     }
     if (chet) doi = tron(chet.doi, boss.xac ? [boss.xac.x - boss.x, boss.xac.z - boss.z] : [0, 0], theoMoc(CHET.xac, tC)); // đổ vào chỗ đủ rộng, không chui vách
@@ -374,12 +375,13 @@ export function createDongTac2() {
     if (nhin === null) nhin = mat;
     if (chet) nhin = mat + XAC.quay * RAD * theoMoc(CHET.dauGuc, tC);
     if (dang?.name === 'scrapmaw_tail' && T > 0.4 && T < 0.92 && player) nhin = mat + kep(goc(Math.atan2(player.z - boss.z, player.x - boss.x) - mat), -0.7, 0.7);
+    if (chet) XAC.giap.forEach((q, i) => { cang[`giap${i}`] = [[...q, 1.1]]; });
     const d = dungDang2({ ...than, cang, g, doi, phong: P.phong, tho: giam || chet ? null : time * ((boss.cracks ?? 0) >= 2 ? 1.4 : 1), sauTho: (boss.cracks ?? 0) >= 2 ? 0.05 : 0.03 });
     const nhanhLoi = Math.min(3, [0.8, 1.4, 2.1, 3][Math.min(3, boss.cracks ?? 0)] * ((boss.exposedTime ?? 9) < 2 ? 1.5 : 1)); // lần mỗi giây, rạn càng nhiều nháy càng nhanh. Không quá 3 để khỏi hại mắt
     phaLoi = (phaLoi + nhanhLoi * dt) % 1; // cộng dồn để đổi nhịp không giật
     const nhip = lo ? 0.7 + 0.3 * muc * Math.sin(phaLoi * TAU) : 1;
     return {
-      dang: d, mat: nhin, ham: P.ham, xoe: P.rang * RAD, tho: giam || chet ? null : time, vo, nac: chet && tC > 0.1 ? 4 : Math.min(3, boss.cracks ?? 0), sangLoi: nhip, xac: chet ? theoMoc(CHET.xin, tC) : 0, cham, vet, rungTam: 0,
+      dang: d, mat: nhin, ham: P.ham, xoe: P.rang * RAD, tho: giam || chet ? null : time, vo, nac: chet && tC > 0.1 ? 4 : Math.min(3, boss.cracks ?? 0), sangLoi: nhip, giapRoi: chet ? theoMoc(CHET.giap, tC) : 0, xac: chet ? theoMoc(CHET.xin, tC) : 0, cham, vet, rungTam: 0,
       trang: { loi: mucChop(time - chop) * (giam ? 0.5 : 1) }, chan, huong, mo, P,
     };
   }

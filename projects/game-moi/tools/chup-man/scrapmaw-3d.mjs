@@ -214,6 +214,7 @@ try {
     if (process.argv[4]?.startsWith('tran')) {
       const [, boQua, n, moi = 4, ran = 0] = process.argv[4].split(':').map(Number);
       await h.js(`V.dung=true;greybox.world.step=()=>{};${process.argv[4].endsWith(':2d') ? '' : 'V.bat();'}T.toi(43.2,3.4);V.ran=${ran};1`); await h.cho(0.6);
+      if (process.env.DEN) await h.js("(()=>{const tr=V.t3.trum.khoi.trang;for(let i=0;i<tr.length;i++)Object.defineProperty(tr,i,{get:()=>1,set(){},configurable:true});return 1})()"); // DEN=1: cả con vật trắng xóa, để cắt lấy bóng dáng
       const nhat = [];
       if (boQua) for (let i = 0; i < boQua * 5; i++) await h.js('(async()=>{V.tran(10);await new Promise((r)=>requestAnimationFrame(r));return 1})()'); // vẫn vẽ để động tác chạy theo
       for (let i = 0; i < n; i++) {

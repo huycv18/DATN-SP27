@@ -180,11 +180,18 @@ export function themPha2({ T, goc, than, taoOng, da, gop, nhon, themLuoi, veVo, 
     vien.scale.set(1.12, 1.07, 1.12);
   }
 
+  const giap = SO2.canh.map((_, i) => { // tâm và hướng ngoài của từng cánh trong khung bản lề, để đặt nó nằm phẳng khi rời ra
+    const g = canhVo(i, 1);
+    const [p, q] = [g.attributes.position, g.attributes.normal];
+    const [tam, ra] = [V(), V()];
+    for (let j = 0; j < p.count; j++) { tam.add(V(p.getX(j), p.getY(j), p.getZ(j))); ra.add(V(q.getX(j), q.getY(j), q.getZ(j))); }
+    return { tam: tam.divideScalar(p.count), quay: new T.Quaternion().setFromUnitVectors(ra.normalize(), V(0, 1, 0)).premultiply(new T.Quaternion().setFromAxisAngle(V(0, 1, 0), i ? 2.2 : 0.5)) };
+  });
   return {
     loi: null,
     hien(p) { nhom.visible = p; for (const m of tren) m.visible = p; },
     /** d: dang2(). vo: 0 khép, 1 bật hết 64 độ. nac: số nấc lõi đã rạn, 0 tới 4. */
-    dat(d, { vo: mo, nac, moc = 1, nhay = 0 }) {
+    dat(d, { vo: mo, nac, moc = 1, giapRoi = 0, nhay = 0 }) {
       const to = Math.max(0.001, moc);
       tay.forEach(({ ten, ong }, i) => {
         const k = d.cang[ten];
@@ -198,6 +205,15 @@ export function themPha2({ T, goc, than, taoOng, da, gop, nhon, themLuoi, veVo, 
       SO2.gai.forEach(([v], i) => datDa(GAI + i, v, 0));
       SO2.cut.forEach(([v, a], i) => datDa(CUT + i, v, a));
       banLe.forEach(([v, a], i) => { datDa(CANH + i, v, a); if (d.phong && d.phong !== 1) maTran[CANH + i].scale(V(d.phong, d.phong, d.phong)); maTran[CANH + i].multiply(new T.Matrix4().makeRotationX(Math.sign(a) * n.vo * mo * RAD)); });
+      if (giapRoi > 0) giap.forEach(({ tam, quay }, i) => {
+        const [cho, xoay, to2] = [V(), new T.Quaternion(), V()];
+        const m = maTran[CANH + i];
+        const tu = tam.clone().applyMatrix4(m);
+        m.decompose(cho, xoay, to2);
+        const [x, y, z] = d.cang[`giap${i}`][0];
+        tu.lerp(V(x, y, -z), giapRoi).add(V(0, 1.2 * Math.sin(Math.PI * giapRoi), 0));
+        m.compose(tu, xoay.slerp(quay, giapRoi), V(1, 1, 1)).multiply(new T.Matrix4().makeTranslation(-tam.x, -tam.y, -tam.z));
+      });
       const ho = mo > 0.02;
       nguc.visible = ho;
       for (const m of voTrong) m.visible = ho;
