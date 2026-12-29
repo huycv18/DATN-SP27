@@ -179,3 +179,4 @@ Mã lớn nhất đã cấp: GD-129
 | GD-172 | game-moi | Bỏ phanh: thả tay là tự hãm trôi, có động tác, bỏ nút Phanh. Đề `projects/game-moi/briefs/dot74-bo-phanh.md` | Dev 2, gd-character, gd-ux | Không còn chữ Phanh trong game, Lead chơi | doing |  |
 | GD-173 | game-moi | Bóng đổ theo hình dáng thật cho người chơi và Driftlife, thay chấm tròn. Giữ luật to nhỏ đậm nhạt theo độ cao của GD-143, sau công tắc | Dev 3, Tech Lead giao | Lead xem ảnh trước và sau rồi mới bật, không giữ bản 146 | doing |  |
 | GD-174 | game-moi | Làm mới wiki: sửa công cụ sinh, nội dung chương 1 đang chơi được, không lộ truyện về sau. Đề `projects/game-moi/briefs/dot75-wiki.md` | gd-tech, gd-qa | Khớp config, GDM soi, Lead cho phép rồi mới đăng | doing |  |
+| GD-175 | game-moi | Viết lại lời thoại chương 1 theo góp ý của GPT đã lọc. Đề `projects/game-moi/briefs/dot76-viet-lai-thoai.md` | gd-story, gd-ux, rồi Dev và thu giọng | Lead đọc bảng câu cũ và mới rồi gật | doing |  |
