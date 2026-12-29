@@ -12,7 +12,7 @@ Lead nhắn thêm ở phiên Art Lead: "Cam di chuyển kiểu phim nữa". Bả
 
 | Bản | Làm |
 |---|---|
-| 149 | Đổi khung: nói chuyện, lộ lõi (khi gd-combat xác nhận). Cảnh phim: P3 hạ Scrapmaw, P4 lần đầu thấy một nơi. Sửa hai chỗ điện thoại đang vượt trần tốc độ |
+| 149 | Đổi khung: nói chuyện. Dòng lộ lõi **bỏ**, xem dưới. Cảnh phim: P3 hạ Scrapmaw, P4 lần đầu thấy một nơi. Sửa hai chỗ điện thoại đang vượt trần tốc độ |
 | Cùng lúc bật boss 3D | P1 vào trận, P2 rời tổ, vì hai cảnh này quay cận thân và răng Scrapmaw |
 | Cùng lúc bật NPC 3D | P5 Ingrid và Linh tỉnh dậy, vì cảnh quay cận người |
 | Sau đó | P6 tới P9, khi Lead xem đợt đầu và gật |
@@ -25,7 +25,11 @@ Luật thêm cho cảnh phim:
 - P4 không chạy khi còn con vật đang đuổi trong 8 u hay Oxy dưới mức báo thấp, để dành tới lúc yên.
 - Tắt app giữa cảnh P3 thì mở lại vẫn tính đã hạ boss và còn lõi.
 
-Mục "Chỗ phải sửa trong bảng" số 1 đã xong. Bốn clip nghiệm thu là: nói chuyện, lộ lõi, P3, P4.
+Mục "Chỗ phải sửa trong bảng" số 1 đã xong. Ba clip nghiệm thu là: nói chuyện, P3, P4.
+
+**Bỏ dòng lộ lõi (gd-combat, 2026-12-29):** lúc lộ lõi an toàn (43 lần lộ trên mã thật, 0 đòn) nhưng khoảng lộ hay khép sớm, Rifle cấp 2 có 82% số lần dưới 1,5 giây, camera sẽ vào ra liên tục. Vỏ khép là đòn khép báo sau 1 giây, trùng lúc camera đang lùi. Trên điện thoại lại gần còn cắt bớt tay và đuôi. Dấu lõi sáng đang có đủ để báo.
+
+P3: mã đang tự thu khung từ 5,4 về 3,6 khi hết trận, khoảng 3,6 cỡ mỗi giây, vượt trần. P3 thay đoạn đó, giữ phần camera lệch về thân tới hết cảnh. Không vào gần hơn 4,4 trên điện thoại để thấy trọn thân.
 
 ## Làm
 
@@ -49,7 +53,7 @@ Mục "Chỗ phải sửa trong bảng" số 1 đã xong. Bốn clip nghiệm th
 
 ## Xong khi
 
-- Bốn clip điện thoại 962 x 325 và máy tính 1920 x 1080, mỗi clip có trước và sau.
+- Ba clip (nói chuyện, P3, P4), điện thoại 962 x 325 và máy tính 1920 x 1080, mỗi clip có trước và sau.
 - Phép đo lắc GD-160 dưới 45 px, tốc độ đổi cỡ không vượt trần, có test.
 - Trong lúc camera lại gần không đòn nào tới từ ngoài khung mà thiếu mũi tên báo.
 - GDM xem clip rồi trình Lead. Số giữ PROTOTYPE tới khi Lead chơi.
