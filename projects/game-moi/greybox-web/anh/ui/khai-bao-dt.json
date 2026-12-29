@@ -1,0 +1,1322 @@
+{
+ "ghi_chu": "GD-154. Số là px màn thật, hình nét gấp 2. khung: border-image cat fill / vien / tran, round. cat tính bằng px hình.",
+ "net": 2,
+ "mon": {
+  "dt-khung-bat": {
+   "file": "ui/dt-khung-bat.webp",
+   "anh": [
+    260,
+    260
+   ],
+   "kb": 16.9,
+   "loai": "khung",
+   "tran": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "nho": [
+    56,
+    56
+   ],
+   "dung": "thân túi: vải bạt viền cam, khung ngoài của cả bảng",
+   "chu": "#1D2045",
+   "cat": [
+    66,
+    66,
+    66,
+    66
+   ],
+   "vien": [
+    33,
+    33,
+    33,
+    33
+   ]
+  },
+  "dt-khung-ngan": {
+   "file": "ui/dt-khung-ngan.webp",
+   "anh": [
+    212,
+    212
+   ],
+   "kb": 5.9,
+   "loai": "khung",
+   "tran": [
+    7,
+    7,
+    7,
+    7
+   ],
+   "nho": [
+    28,
+    28
+   ],
+   "dung": "miệng ngăn có răng khóa kéo: vùng chứa lưới ô hoặc danh sách",
+   "chu": "#EAF1FF",
+   "cat": [
+    42,
+    42,
+    42,
+    42
+   ],
+   "vien": [
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  "dt-khung-hong": {
+   "file": "ui/dt-khung-hong.webp",
+   "anh": [
+    228,
+    232
+   ],
+   "kb": 10.1,
+   "loai": "khung",
+   "tran": [
+    7,
+    7,
+    5,
+    7
+   ],
+   "nho": [
+    36,
+    40
+   ],
+   "dung": "túi hông trắng ngà có nẹp cam: chi tiết món, chữ tối",
+   "chu": "#1D2045",
+   "cat": [
+    58,
+    50,
+    46,
+    50
+   ],
+   "vien": [
+    29,
+    25,
+    23,
+    25
+   ]
+  },
+  "dt-khung-nap": {
+   "file": "ui/dt-khung-nap.webp",
+   "anh": [
+    212,
+    212
+   ],
+   "kb": 9.9,
+   "loai": "khung",
+   "tran": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "nho": [
+    32,
+    32
+   ],
+   "dung": "nắp vải trắng viền cam: đầu bảng, tên màn, dây đai cân",
+   "chu": "#1D2045",
+   "cat": [
+    42,
+    42,
+    42,
+    42
+   ],
+   "vien": [
+    21,
+    21,
+    21,
+    21
+   ]
+  },
+  "dt-tam": {
+   "file": "ui/dt-tam.webp",
+   "anh": [
+    204,
+    204
+   ],
+   "kb": 5.7,
+   "loai": "khung",
+   "tran": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "nho": [
+    28,
+    28
+   ],
+   "dung": "tấm nền HUD có chỉ khâu: Tạm dừng, bản đồ nhỏ, cảnh báo",
+   "chu": "#EAF1FF",
+   "cat": [
+    38,
+    38,
+    38,
+    38
+   ],
+   "vien": [
+    19,
+    19,
+    19,
+    19
+   ]
+  },
+  "dt-tam-tron": {
+   "file": "ui/dt-tam-tron.webp",
+   "anh": [
+    196,
+    196
+   ],
+   "kb": 4.5,
+   "loai": "khung",
+   "tran": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "nho": [
+    24,
+    24
+   ],
+   "dung": "tấm nền HUD trơn cho dòng chữ thấp: mục tiêu",
+   "chu": "#EAF1FF",
+   "cat": [
+    34,
+    34,
+    34,
+    34
+   ],
+   "vien": [
+    17,
+    17,
+    17,
+    17
+   ]
+  },
+  "dt-nut-thuong": {
+   "file": "ui/dt-nut-thuong.webp",
+   "anh": [
+    216,
+    216
+   ],
+   "kb": 8.1,
+   "loai": "khung",
+   "tran": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "nho": [
+    34,
+    34
+   ],
+   "dung": "nút cam: Thả và mọi nút ngữ cảnh",
+   "chu": "#1D2045",
+   "cat": [
+    44,
+    44,
+    44,
+    44
+   ],
+   "vien": [
+    22,
+    22,
+    22,
+    22
+   ]
+  },
+  "dt-nut-bam": {
+   "file": "ui/dt-nut-bam.webp",
+   "anh": [
+    216,
+    216
+   ],
+   "kb": 7.5,
+   "loai": "khung",
+   "tran": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "nho": [
+    34,
+    34
+   ],
+   "dung": "đang chạm, chữ và hình dời xuống 2 px",
+   "chu": "#1D2045",
+   "cat": [
+    44,
+    44,
+    44,
+    44
+   ],
+   "vien": [
+    22,
+    22,
+    22,
+    22
+   ]
+  },
+  "dt-nut-khoa": {
+   "file": "ui/dt-nut-khoa.webp",
+   "anh": [
+    216,
+    216
+   ],
+   "kb": 7.3,
+   "loai": "khung",
+   "tran": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "nho": [
+    34,
+    34
+   ],
+   "dung": "không bấm được, kèm lý do",
+   "chu": "#1D2045",
+   "cat": [
+    44,
+    44,
+    44,
+    44
+   ],
+   "vien": [
+    22,
+    22,
+    22,
+    22
+   ]
+  },
+  "dt-nut-vai-thuong": {
+   "file": "ui/dt-nut-vai-thuong.webp",
+   "anh": [
+    216,
+    216
+   ],
+   "kb": 11.9,
+   "loai": "khung",
+   "tran": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "nho": [
+    34,
+    34
+   ],
+   "dung": "nút phụ vải chàm: Đóng",
+   "chu": "#EAF1FF",
+   "cat": [
+    44,
+    44,
+    44,
+    44
+   ],
+   "vien": [
+    22,
+    22,
+    22,
+    22
+   ]
+  },
+  "dt-nut-vai-bam": {
+   "file": "ui/dt-nut-vai-bam.webp",
+   "anh": [
+    216,
+    216
+   ],
+   "kb": 12.5,
+   "loai": "khung",
+   "tran": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "nho": [
+    34,
+    34
+   ],
+   "dung": "nút phụ đang chạm",
+   "chu": "#EAF1FF",
+   "cat": [
+    44,
+    44,
+    44,
+    44
+   ],
+   "vien": [
+    22,
+    22,
+    22,
+    22
+   ]
+  },
+  "dt-tru-thuong": {
+   "file": "ui/dt-tru-thuong.webp",
+   "anh": [
+    116,
+    116
+   ],
+   "kb": 3.0,
+   "hop": [
+    48,
+    48
+   ],
+   "tran": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "dung": "nút trừ"
+  },
+  "dt-tru-khoa": {
+   "file": "ui/dt-tru-khoa.webp",
+   "anh": [
+    116,
+    116
+   ],
+   "kb": 2.6,
+   "hop": [
+    48,
+    48
+   ],
+   "tran": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "dung": "nút trừ khi hết mức"
+  },
+  "dt-cong-thuong": {
+   "file": "ui/dt-cong-thuong.webp",
+   "anh": [
+    116,
+    116
+   ],
+   "kb": 3.2,
+   "hop": [
+    48,
+    48
+   ],
+   "tran": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "dung": "nút cộng"
+  },
+  "dt-cong-khoa": {
+   "file": "ui/dt-cong-khoa.webp",
+   "anh": [
+    116,
+    116
+   ],
+   "kb": 2.7,
+   "hop": [
+    48,
+    48
+   ],
+   "tran": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "dung": "nút cộng khi hết mức"
+  },
+  "dt-o-co": {
+   "file": "ui/dt-o-co.webp",
+   "anh": [
+    132,
+    132
+   ],
+   "kb": 3.3,
+   "hop": [
+    56,
+    56
+   ],
+   "tran": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "icon": 46,
+   "dung": "ô có món"
+  },
+  "dt-o-chon": {
+   "file": "ui/dt-o-chon.webp",
+   "anh": [
+    132,
+    132
+   ],
+   "kb": 3.4,
+   "hop": [
+    56,
+    56
+   ],
+   "tran": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "icon": 46,
+   "dung": "ô đang chọn"
+  },
+  "dt-o-trong": {
+   "file": "ui/dt-o-trong.webp",
+   "anh": [
+    132,
+    132
+   ],
+   "kb": 5.0,
+   "hop": [
+    56,
+    56
+   ],
+   "tran": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "icon": 46,
+   "dung": "ô trống, lưới"
+  },
+  "dt-nhan": {
+   "file": "ui/dt-nhan.webp",
+   "anh": [
+    160,
+    160
+   ],
+   "kb": 1.2,
+   "loai": "khung",
+   "tran": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "nho": [
+    17,
+    17
+   ],
+   "dung": "nhãn số lượng ở góc ô, cao 17",
+   "chu": "#1D2045",
+   "cat": [
+    16,
+    16,
+    16,
+    16
+   ],
+   "vien": [
+    8,
+    8,
+    8,
+    8
+   ]
+  },
+  "dt-chet": {
+   "file": "ui/dt-chet.webp",
+   "anh": [
+    36,
+    36
+   ],
+   "kb": 0.8,
+   "hop": [
+    18,
+    18
+   ],
+   "dung": "dấu mẫu chết, góc trên trái của ô",
+   "tran": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "dt-day": {
+   "file": "ui/dt-day.webp",
+   "anh": [
+    36,
+    34
+   ],
+   "kb": 0.6,
+   "hop": [
+    18,
+    17
+   ],
+   "dung": "dấu tam giác khi túi đầy hẳn",
+   "tran": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "dt-dai-ranh": {
+   "file": "ui/dt-dai-ranh.webp",
+   "anh": [
+    164,
+    172
+   ],
+   "kb": 0.5,
+   "loai": "khung",
+   "tran": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "nho": [
+    24,
+    18
+   ],
+   "dung": "rãnh dây đai, cao 18",
+   "cat": [
+    22,
+    18,
+    22,
+    18
+   ],
+   "vien": [
+    11,
+    9,
+    11,
+    9
+   ]
+  },
+  "dt-dai-nga": {
+   "file": "ui/dt-dai-nga.webp",
+   "anh": [
+    96,
+    36
+   ],
+   "kb": 1.1,
+   "loai": "lat",
+   "hop": [
+    48,
+    18
+   ],
+   "dung": "ruột dây đai dưới 80%, lặp ngang, cắt theo kg",
+   "tran": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "dt-dai-cam": {
+   "file": "ui/dt-dai-cam.webp",
+   "anh": [
+    96,
+    36
+   ],
+   "kb": 1.5,
+   "loai": "lat",
+   "hop": [
+    48,
+    18
+   ],
+   "dung": "ruột dây đai từ 80%, lặp ngang, cắt theo kg",
+   "tran": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "dt-dai-day": {
+   "file": "ui/dt-dai-day.webp",
+   "anh": [
+    96,
+    36
+   ],
+   "kb": 1.7,
+   "loai": "lat",
+   "hop": [
+    48,
+    18
+   ],
+   "dung": "ruột dây đai đầy hẳn, lặp ngang, cắt theo kg",
+   "tran": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "dt-dai-khoa": {
+   "file": "ui/dt-dai-khoa.webp",
+   "anh": [
+    32,
+    64
+   ],
+   "kb": 0.6,
+   "hop": [
+    12,
+    28
+   ],
+   "tran": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "dung": "khóa trượt, tâm ở đúng mức kg"
+  },
+  "dt-quai": {
+   "file": "ui/dt-quai.webp",
+   "anh": [
+    36,
+    60
+   ],
+   "kb": 0.9,
+   "hop": [
+    18,
+    30
+   ],
+   "dung": "quai đeo, chạy từ mép trên màn xuống sau nắp",
+   "tran": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "dt-khoa-cai": {
+   "file": "ui/dt-khoa-cai.webp",
+   "anh": [
+    40,
+    94
+   ],
+   "kb": 1.0,
+   "hop": [
+    20,
+    47
+   ],
+   "dung": "dây cam và khóa cài trên nút Đóng",
+   "tran": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "dt-oxy-vo-du": {
+   "file": "ui/dt-oxy-vo-du.webp",
+   "anh": [
+    424,
+    100
+   ],
+   "kb": 6.8,
+   "hop": [
+    206,
+    41
+   ],
+   "tran": [
+    3,
+    3,
+    3,
+    3
+   ],
+   "long": [
+    44,
+    24.6,
+    140,
+    8
+   ],
+   "dung": "vỏ bình, thường. Số ở x 44, y 19 (chân chữ)"
+  },
+  "dt-oxy-vo-nguy": {
+   "file": "ui/dt-oxy-vo-nguy.webp",
+   "anh": [
+    424,
+    100
+   ],
+   "kb": 8.0,
+   "hop": [
+    206,
+    41
+   ],
+   "tran": [
+    3,
+    3,
+    3,
+    3
+   ],
+   "long": [
+    44,
+    24.6,
+    140,
+    8
+   ],
+   "dung": "vỏ bình, 10% trở xuống. Số ở x 44, y 19 (chân chữ)"
+  },
+  "dt-oxy-khi-du": {
+   "file": "ui/dt-oxy-khi-du.webp",
+   "anh": [
+    280,
+    16
+   ],
+   "kb": 1.4,
+   "hop": [
+    140,
+    8
+   ],
+   "dung": "khí, trên 50%. Cắt bề rộng theo bội 7 px, làm tròn lên",
+   "tran": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "dt-oxy-khi-thap": {
+   "file": "ui/dt-oxy-khi-thap.webp",
+   "anh": [
+    280,
+    16
+   ],
+   "kb": 2.9,
+   "hop": [
+    140,
+    8
+   ],
+   "dung": "khí, 50% trở xuống. Cắt bề rộng theo bội 7 px, làm tròn lên",
+   "tran": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "dt-oxy-khi-nguy": {
+   "file": "ui/dt-oxy-khi-nguy.webp",
+   "anh": [
+    280,
+    16
+   ],
+   "kb": 0.9,
+   "hop": [
+    140,
+    8
+   ],
+   "dung": "khí, 10% trở xuống. Cắt bề rộng theo bội 7 px, làm tròn lên",
+   "tran": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "dt-nut-tui-thuong": {
+   "file": "ui/dt-nut-tui-thuong.webp",
+   "anh": [
+    140,
+    140
+   ],
+   "kb": 3.2,
+   "hop": [
+    60,
+    60
+   ],
+   "tran": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "long": [
+    4,
+    4,
+    52,
+    37
+   ],
+   "dung": "nút túi"
+  },
+  "dt-nut-tui-day": {
+   "file": "ui/dt-nut-tui-day.webp",
+   "anh": [
+    140,
+    140
+   ],
+   "kb": 3.6,
+   "hop": [
+    60,
+    60
+   ],
+   "tran": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "long": [
+    4,
+    4,
+    52,
+    37
+   ],
+   "dung": "nút túi khi đầy hẳn, viền vàng"
+  },
+  "dt-ba-lo": {
+   "file": "ui/dt-ba-lo.webp",
+   "anh": [
+    72,
+    80
+   ],
+   "kb": 1.7,
+   "hop": [
+    36,
+    40
+   ],
+   "dung": "hình túi, đặt trên dải mức đầy và trên nút Đóng",
+   "tran": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "dt-ba-lo-rong": {
+   "file": "ui/dt-ba-lo-rong.webp",
+   "anh": [
+    152,
+    168
+   ],
+   "kb": 3.0,
+   "hop": [
+    76,
+    84
+   ],
+   "dung": "hình túi rỗng cho lúc chưa có gì",
+   "tran": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "dt-phanh": {
+   "file": "ui/dt-phanh.webp",
+   "anh": [
+    132,
+    132
+   ],
+   "kb": 4.8,
+   "hop": [
+    56,
+    56
+   ],
+   "tran": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "dung": "Phanh, chữ cỡ 14 ở tâm (28; 42,5)"
+  },
+  "dt-dash": {
+   "file": "ui/dt-dash.webp",
+   "anh": [
+    132,
+    132
+   ],
+   "kb": 4.8,
+   "hop": [
+    56,
+    56
+   ],
+   "tran": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "dung": "Dash, chữ như trên"
+  },
+  "dt-dash-khoa": {
+   "file": "ui/dt-dash-khoa.webp",
+   "anh": [
+    132,
+    132
+   ],
+   "kb": 4.5,
+   "hop": [
+    56,
+    56
+   ],
+   "tran": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "dung": "Dash khi không đủ Oxy"
+  },
+  "dt-de-nghi": {
+   "file": "ui/dt-de-nghi.webp",
+   "anh": [
+    264,
+    264
+   ],
+   "kb": 12.5,
+   "hop": [
+    112,
+    112
+   ],
+   "tran": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "dung": "đế cần lúc nghỉ, đã mờ sẵn, không đặt opacity"
+  },
+  "dt-num-bay-nghi": {
+   "file": "ui/dt-num-bay-nghi.webp",
+   "anh": [
+    112,
+    116
+   ],
+   "kb": 4.1,
+   "hop": [
+    48,
+    48
+   ],
+   "tran": [
+    4,
+    4,
+    6,
+    4
+   ],
+   "dung": "núm cần trái"
+  },
+  "dt-num-ngam-nghi": {
+   "file": "ui/dt-num-ngam-nghi.webp",
+   "anh": [
+    112,
+    116
+   ],
+   "kb": 4.2,
+   "hop": [
+    48,
+    48
+   ],
+   "tran": [
+    4,
+    4,
+    6,
+    4
+   ],
+   "dung": "núm cần phải"
+  },
+  "dt-de-giu": {
+   "file": "ui/dt-de-giu.webp",
+   "anh": [
+    264,
+    264
+   ],
+   "kb": 19.6,
+   "hop": [
+    112,
+    112
+   ],
+   "tran": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "dung": "đế cần lúc giữ, sáng viền"
+  },
+  "dt-num-bay-giu": {
+   "file": "ui/dt-num-bay-giu.webp",
+   "anh": [
+    112,
+    116
+   ],
+   "kb": 4.5,
+   "hop": [
+    48,
+    48
+   ],
+   "tran": [
+    4,
+    4,
+    6,
+    4
+   ],
+   "dung": "núm cần trái"
+  },
+  "dt-num-ngam-giu": {
+   "file": "ui/dt-num-ngam-giu.webp",
+   "anh": [
+    112,
+    116
+   ],
+   "kb": 4.6,
+   "hop": [
+    48,
+    48
+   ],
+   "tran": [
+    4,
+    4,
+    6,
+    4
+   ],
+   "dung": "núm cần phải"
+  },
+  "dt-dai-lung": {
+   "file": "ui/dt-dai-lung.webp",
+   "anh": [
+    472,
+    64
+   ],
+   "kb": 7.1,
+   "hop": [
+    236,
+    32
+   ],
+   "dung": "đai lưng sau bốn ô, tâm trùng tâm hàng ô",
+   "tran": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "dt-dc-thuong": {
+   "file": "ui/dt-dc-thuong.webp",
+   "anh": [
+    112,
+    142
+   ],
+   "kb": 3.2,
+   "hop": [
+    48,
+    48
+   ],
+   "tran": [
+    17,
+    4,
+    6,
+    4
+   ],
+   "icon": 38,
+   "dung": "ô dụng cụ"
+  },
+  "dt-dc-cam": {
+   "file": "ui/dt-dc-cam.webp",
+   "anh": [
+    112,
+    142
+   ],
+   "kb": 4.1,
+   "hop": [
+    48,
+    48
+   ],
+   "tran": [
+    17,
+    4,
+    6,
+    4
+   ],
+   "icon": 38,
+   "dung": "ô đang cầm"
+  },
+  "dt-dc-trong": {
+   "file": "ui/dt-dc-trong.webp",
+   "anh": [
+    112,
+    142
+   ],
+   "kb": 3.2,
+   "hop": [
+    48,
+    48
+   ],
+   "tran": [
+    17,
+    4,
+    6,
+    4
+   ],
+   "icon": 38,
+   "dung": "ô chưa có gì"
+  },
+  "dt-h-tha": {
+   "file": "ui/dt-h-tha.webp",
+   "anh": [
+    60,
+    60
+   ],
+   "kb": 1.2,
+   "hop": [
+    30,
+    30
+   ],
+   "dung": "Thả, Đặt, Cất",
+   "tran": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "dt-h-nhat": {
+   "file": "ui/dt-h-nhat.webp",
+   "anh": [
+    60,
+    60
+   ],
+   "kb": 1.2,
+   "hop": [
+    30,
+    30
+   ],
+   "dung": "Nhặt, Lấy, Nhận việc",
+   "tran": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "dt-h-bat": {
+   "file": "ui/dt-h-bat.webp",
+   "anh": [
+    60,
+    60
+   ],
+   "kb": 1.3,
+   "hop": [
+    30,
+    30
+   ],
+   "dung": "Bắt",
+   "tran": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "dt-h-mo": {
+   "file": "ui/dt-h-mo.webp",
+   "anh": [
+    60,
+    60
+   ],
+   "kb": 1.2,
+   "hop": [
+    30,
+    30
+   ],
+   "dung": "Mở, Mở Kho",
+   "tran": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "dt-h-keo": {
+   "file": "ui/dt-h-keo.webp",
+   "anh": [
+    60,
+    60
+   ],
+   "kb": 1.3,
+   "hop": [
+    30,
+    30
+   ],
+   "dung": "Kéo",
+   "tran": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "dt-h-nguon": {
+   "file": "ui/dt-h-nguon.webp",
+   "anh": [
+    60,
+    60
+   ],
+   "kb": 0.7,
+   "hop": [
+    30,
+    30
+   ],
+   "dung": "Cắm nguồn, Nạp",
+   "tran": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "dt-h-ve": {
+   "file": "ui/dt-h-ve.webp",
+   "anh": [
+    60,
+    60
+   ],
+   "kb": 0.9,
+   "hop": [
+    30,
+    30
+   ],
+   "dung": "Về trạm",
+   "tran": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  "dt-h-cong": {
+   "file": "ui/dt-h-cong.webp",
+   "anh": [
+    60,
+    60
+   ],
+   "kb": 0.8,
+   "hop": [
+    30,
+    30
+   ],
+   "dung": "Qua cổng, Vào cảng",
+   "tran": [
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ }
+}
