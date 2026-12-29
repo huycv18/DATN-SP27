@@ -90,6 +90,7 @@ test('nhảy mốc: Tỉnh dậy tới Hết chương, ván thật vẫn giữ',
   const that = v.luu.getItem(game.KHOA_LUU);
   for (const m of MOC_NHAY) {
     assert.equal(nhay(v.ctx, v.luu, MAU[m.mau], v).ok, true, m.ten);
+    assert.ok(JSON.parse(v.luu.getItem('novent.choi')).flags.canh.length <= 1, `${m.ten}: dồn nhiều cảnh truyện`);
     assert.equal(m.da(v.ctx.game), true, `${m.ten} chưa đạt`);
     assert.equal(v.ctx.game.flags.cheat, true);
     const ke = MOC_NHAY[MOC_NHAY.indexOf(m) + 1];

@@ -82,7 +82,8 @@ export function nhay(ctx, luu, mau, { roi, vao }) {
   const c = chepVanThat(ctx, luu);
   if (!c.ok) return c;
   roi(); // trước khi ghi: rời giữa chuyến thì game tự ghi ván đang chạy
-  try { luu.setItem(KHOA_LUU, JSON.stringify({ ...mau, flags: { ...mau.flags, cheat: true } })); } catch (err) { vao(); return tu(`Không lưu được: ${err.message}`); }
+  // Bản mẫu do máy chơi nên còn dồn mọi cảnh truyện: chỉ giữ cảnh của mốc này, khỏi phải xem lại từ đầu chương.
+  try { luu.setItem(KHOA_LUU, JSON.stringify({ ...mau, flags: { ...mau.flags, canh: (mau.flags.canh ?? []).slice(-1), cheat: true } })); } catch (err) { vao(); return tu(`Không lưu được: ${err.message}`); }
   return vao();
 }
 
