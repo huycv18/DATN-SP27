@@ -164,7 +164,7 @@ ${khung('.dt .tu-choi', 'dt-nut-vai-thuong', 44, '22px')}
 .dt .viec.khoa::before{border-image-source:var(--dt-nut-khoa)}
 .dt .viec.bam>*{transform:translateY(2px)}
 .dt .viec span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 11px}
-.dt .viec.co-hinh span{left:36px;padding:0 5px 0 0}
+.dt .viec.co-hinh span{left:42px;padding:0 6px 0 0} /* hình hết ở 42: chữ dài tới đâu cũng không đè */
 .dt .viec.dai span{font-size:14px}
 .dt .viec .dt-ic{position:absolute;left:7px;top:11px;width:30px;height:30px;background:center/contain no-repeat}
 .dt .viec img{position:absolute;left:6px;top:8px;width:36px;height:36px;object-fit:contain}
