@@ -274,6 +274,7 @@ function vaoTram(ctx, st) {
   const p0 = sangTranh(t);
   t.phong = phongTai(p0.x, p0.y);
   cua(t, ctx, st, 0);
+  t.cam.deadZone = soCham(ctx, 'DeadZone') ?? t.cam.deadZone; // màn chạm: camera đi sát theo người
   st.keo = createFollow(t.cam);
   st.keo.snap(t.x, t.z);
   keoKhung(t, ctx);

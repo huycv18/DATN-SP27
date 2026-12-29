@@ -73,7 +73,10 @@ export function createCamera({ x = 0, z = 0, size = BASE_SIZE, smoothTime = 0.25
 }
 
 // GD-156: màn chạm dùng số riêng, đọc ở bảng Camera (greybox-map.json). Số ở đây chỉ là mặc định khi data thiếu.
-const CHAM = { Size: 4.2, StationSize: 4.8, BossSize: 5, PortSize: 5.4, DeadZone: 0, LookAhead: 1.2, AimPan: 3.5, StationDown: 150 };
+const CHAM = {
+  Size: 3.6, StationSize: 4.2, BossSize: 5, PortSize: 5.4, DeadZone: 0, LookAhead: 1.9, LookAheadCalm: 0.6, AimPan: 2.6, StationDown: 150,
+  SizeFar: 4.2, AimPanFar: 3.5, FarHold: 0.5, // đang ngắm Stasis Gun hay Plasma Rifle thì lùi ra, bỏ ngắm chừng này giây mới về
+};
 /** Số riêng của màn chạm, máy tính trả null nên nơi gọi viết `soCham(...) ?? số máy tính`. */
 export const soCham = (ctx, ten) => (mayManCham() ? param(ctx, `Camera.${ten}Touch`, CHAM[ten]) : null);
 /** Màn chạm: bù phần camera tụt sau người (tre giây x vận tốc) rồi dời thêm, bay hết tốc thì tâm nhìn nằm trước người `truoc` u. */

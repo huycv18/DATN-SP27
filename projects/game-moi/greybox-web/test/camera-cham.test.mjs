@@ -35,17 +35,17 @@ test('máy tính: size 5,7, vùng chết 1 u, camera tụt sau như bản 138, s
   assert.equal(portCamera({ x: 0, z: 0, size: 4.2 }).size, 6.5);
 });
 
-test('màn chạm: size 4,2 ở ngoài, trạm 4,8, bay đều thì tâm nhìn trước người 1,2 u, thả cần về giữa', async () => {
+test('màn chạm: size 3,6 ở ngoài, trạm 4,2, bay đều thì tâm nhìn trước người 1,9 u, thả cần về giữa', async () => {
   const t = await thu(true);
   t.bay(4.6, 0, 4);
-  assert.equal(t.ctx.camera.size, 4.2);
-  assert.equal(coKhung(t.ctx, 'KH05'), 4.8);
-  assert.equal(coKhung(t.ctx, null), 4.8);
-  gan(t.truoc(), 1.2, 0.1, 'trước người');
+  assert.equal(t.ctx.camera.size, 3.6);
+  assert.equal(coKhung(t.ctx, 'KH05'), 4.2);
+  assert.equal(coKhung(t.ctx, null), 4.2);
+  gan(t.truoc(), 1.9, 0.1, 'trước người');
   t.bay(0, 0, 3);
   gan(t.truoc(), 0, 0.05, 'đứng lại');
   t.bay(13.8, 0, 0.3); // Dash
-  assert.ok(t.truoc() < 1.3, `Dash đẩy tâm tới ${t.truoc()}`);
+  assert.ok(t.truoc() < 2, `Dash đẩy tâm tới ${t.truoc()}`);
   t.ctx.params['Camera.SizeTouch'] = 4.8; // một chỗ, đọc từ config
   t.bay(0, 0, 0.1);
   assert.equal(t.ctx.camera.size, 4.8);
@@ -61,6 +61,16 @@ test('màn chạm: Giảm chuyển động thì nhìn trước 0,6 u, đang ng�
   giam(false);
   t.bay(4.6, 0, 4, { aimActive: true, aimX: 1e3, aimZ: 0 });
   gan(t.truoc(), 0, 0.1, 'ngắm không súng: người ở giữa');
+});
+
+test('màn chạm: ngắm Stasis hay Rifle thì lùi ra 4,2, bỏ ngắm 0,5 s mới về 3,6', async () => {
+  const t = await thu(true);
+  const ngam = (sung, giay, co = true) => { t.ctx.gear = { slots: [sung], active: 0 }; t.bay(0, 0, giay, co ? { aimActive: true, aimX: 8, aimZ: 8 } : {}); return t.ctx.camera.size; };
+  gan(ngam('TOL-601', 2), 3.6, 1e-9, 'Tether giữ khung gần');
+  gan(ngam('TOL-602', 2), 4.2, 0.01, 'Stasis');
+  gan(ngam('TOL-603', 2), 4.2, 0.01, 'Rifle');
+  gan(ngam('TOL-603', 0.4, false), 4.2, 0.01, 'mới bỏ ngắm, còn giữ');
+  gan(ngam('TOL-603', 2, false), 3.6, 0.01, 'về khung gần');
 });
 
 test('màn chạm: ngắm súng nào trượt cho thấy tầm súng đó, trần 3,5 u', () => {

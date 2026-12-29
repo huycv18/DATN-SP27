@@ -6,6 +6,7 @@ import { createGongSuc, dichOMep } from './gong-suc.mjs';
 import { DT } from './loop.mjs';
 import { param } from './params.mjs';
 import { weaponStats } from '../gear/c1.mjs';
+import { STASIS, RIFLE } from '../gear/so-tam.mjs';
 import { giamChuyenDong } from '../data/cai-dat.mjs';
 
 const PORT_CAMERA_SIZE = 6.5; // cảng giữ cỡ riêng, ba tàu phải vừa một màn
@@ -90,7 +91,9 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
   const follow = createFollow(camera);
   const gong = createGongSuc();
   ctx.events.on('creature:captured', ({ id }) => gong.batDuoc(id));
+  let [giuXa, xaHon] = [0, 0]; // màn chạm: giây còn giữ khung xa, và độ đã lùi ra 0 tới 1
   const snapToPlayer = () => {
+    giuXa = xaHon = 0;
     const p = ctx.player;
     if (p) { follow.snap(p.x, p.z, bienCamera(ctx.map)); tranhMep(camera, bienCamera(ctx.map)?.mep); }
     else {
@@ -134,7 +137,14 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
       const boss = bossDangDanh(ctx);
       dauTruong += ((boss ? 1 : 0) - dauTruong) * Math.min(1, DT / 0.5);
       if (!camera.userSize) camera.size += Math.max(0, (soCham(ctx, 'BossSize') ?? BOSS_CAMERA_SIZE) - camera.size) * dauTruong;
-      const tran = soCham(ctx, 'AimPan'); // null là máy tính
+      let tran = soCham(ctx, 'AimPan'); // null là máy tính
+      if (tran !== null) {
+        const xa = ctx.input.aimActive && (sung === STASIS || sung === RIFLE);
+        giuXa = xa ? soCham(ctx, 'FarHold') : Math.max(0, giuXa - DT);
+        xaHon += ((giuXa > 0 ? 1 : 0) - xaHon) * (1 - Math.exp(-DT / 0.2));
+        if (!camera.userSize) camera.size += (soCham(ctx, 'SizeFar') - camera.size) * xaHon;
+        tran += (soCham(ctx, 'AimPanFar') - tran) * xaHon;
+      }
       let truot;
       let tau;
       if (boss) truot = truotVeBoss(ctx.player, boss);
@@ -142,7 +152,7 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
       else {
         // GD-156: đang ngắm thì ngắm thắng, không cộng nhìn trước. Phần bù độ tụt thì giữ để người vẫn ở giữa.
         const ngam = !!ctx.input.aimActive;
-        const truoc = ngam ? 0 : soCham(ctx, 'LookAhead') * (giamChuyenDong() ? 0.5 : 1);
+        const truoc = ngam ? 0 : soCham(ctx, giamChuyenDong() ? 'LookAheadCalm' : 'LookAhead');
         const cac = [
           truotNgam(camera, ctx.player, ctx.input, Number(tam), tran),
           truotVeTram(ctx.map, ctx.player, camera.size / param(ctx, 'Camera.Size', 5.7)), // khung gần thì phần lệch nhỏ theo
