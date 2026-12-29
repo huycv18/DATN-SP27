@@ -179,6 +179,65 @@ Kiểm tay một ngón (ngón cái phải, ngón trái giữ cần bay suốt), 
 
 Rủi ro: lúc túi mở không Dash được, phải đóng trước (một chạm, 0,15 giây). Ô trên cùng bên trái của lưới là chỗ xa ngón nhất, khoảng 70 mm từ góc máy.
 
+### 3c. Kho, Đã về trạm, Xưởng, Shop (GD-154)
+
+Thay ba dòng Kho, Xưởng, Shop ở bảng mục 3. Luật, số và máy tính giữ nguyên. Khung lấy từ `ban-giao/art/ui-dien-thoai.md`.
+
+```
++--[ tên màn . Tally ]-------------------+-------------+
+| [o][o][o][o][o][o][o][o][o][o]         | hình, tên   |
+| [o][o][o][o][o][o][o][o][o][o]         | chi tiết    |
+| [o][o][o][o][o][o][o][o][o][o]         | [vật liệu]  |
+| [thẻ lọc ..................][  Đóng  ] | [NÚT CHÍNH] |
++----------------------------------------+-------------+
+```
+
+| Phần | Mảnh | 962 x 325 | 844 x 390 |
+|---|---|---|---|
+| Khung ngoài | `dt-khung-bat`, phủ vùng an toàn | x 32 tới 930 | x 47 tới 797 |
+| Đầu màn | `dt-khung-nap`: tên màn, Tally | y từ 5 | y từ 5 |
+| Lưới | `dt-khung-ngan`, ô `dt-o-*` 56, hở 6, cuộn dọc, thanh 3 px | 10 cột x 3 hàng | 7 cột x 4 hàng |
+| Cột việc, rộng 260 | `dt-khung-hong`, chữ tối | x 670 tới 930 | x 537 tới 797 |
+| Đóng, một chỗ cho Kho, Xưởng, Shop | `dt-nut-vai-*` 120 x 54, ngay trái cột việc | x 544, y 247 | x 411, y 307 |
+| Thẻ lọc, thẻ tab | `dt-nut-vai-*`, đang chọn dùng `-bam`, chữ được xuống hai dòng | dải trái nút Đóng | như bên |
+| Nút chính | `dt-nut-thuong`, `-khoa`, 240 x 54, sát đáy cột | tâm x 800 | tâm x 667 |
+
+| Màn | Ô lưới | Cột việc | Nút chính | Thẻ |
+|---|---|---|---|---|
+| Kho | hình, số ở `dt-nhan`, sao, `dt-chet` | hình 74, tên, Đang có, kg mỗi đơn vị, "Dùng cho" tối đa 3 dòng | không | Tất cả và các nhóm đang có đồ |
+| Xưởng, Chế | hình món. Thiếu vật liệu thì mờ 55% | hình 48 cạnh tên, "Trong kho đang có", hàng ô vật liệu, − số + | Chế. Chế phần thiếu được thì nút thành "Chế phần thiếu" | Chế, Nâng cấp |
+| Xưởng, Nâng cấp | hình. Thiếu thì mờ, khóa thêm `huy-hieu-khoa`, `dt-nhan` "Tối đa" | hình 48 cạnh tên, hiệu ứng, hàng ô vật liệu | "Nâng cấp - {x} Tally". Tinh chế phần thiếu được thì nút thành "Tinh chế phần thiếu", giá ghi ở dòng trên | như trên |
+| Shop | hình, giá ở `dt-nhan` (chữ đỏ khi không đủ Tally), hết hàng thì mờ kèm "Hết", `huy-hieu-can-sua` cho món cần cho động cơ | hình 74, tên, Trong kho đang có, "Có {x}, mua xong còn {y}" | "Mua - {x} Tally" | không |
+
+- **Ô vật liệu** (Xưởng): ô 56, tối đa bốn ô hở 4, `dt-nhan` ghi "có/cần". Món thiếu có viền đỏ `#B3261E` 3 px và số đỏ. Đủ thì không viền. Chạm ô hiện tên món. Dưới hàng ô là dòng đỏ sẵn có, ví dụ "Thiếu 810 Tally, 4 Tấm thép nén".
+- Hộp hỏi chế phần thiếu giữ nguyên nội dung, khung `dt-khung-bat`, nút đồng ý ở đúng chỗ nút chính.
+- Lúc mở chọn sẵn món đầu. Kho trống, Shop không có hàng: một câu giữa lưới, cột việc ẩn, Đóng giữ chỗ.
+
+#### Đã về trạm
+
+Không có Đóng, nút thoát duy nhất là Tiếp tục ở chỗ nút chính.
+
+| Phần | Luật |
+|---|---|
+| Đầu màn | "Đã về trạm - Ngày {n}", "Mang về kho: {x} kg" |
+| Đồ mang về | thẻ `dt-khung-hong` 120 x 130: hình 96, số, sao hoặc `dt-chet`. Xếp giữa vùng trái, một hàng tối đa 5 thẻ ở 962 (3 ở 844), hơn thì xuống hàng và cuộn |
+| Chuyến trống | `dt-ba-lo-rong` cỡ lớn giữa vùng trái, "Chuyến trống" |
+| Cột việc | "Giờ làm được gì", một câu chính, rồi mốc đạt và vật nhiệm vụ nếu có, nút Tiếp tục |
+| Chọn một món giữ lại | cùng khuôn: chạm thẻ để chọn (viền cam), cột việc ghi món giữ và "Các món còn lại sẽ mất", nút "Giữ món này" |
+
+Câu chính lấy dòng đầu tiên đúng, chỉ đọc dữ liệu sẵn có (`kiemSua`, công thức, nâng cấp), không thêm luật:
+
+| Thứ tự | Khi | Câu |
+|---|---|---|
+| 1 | Mục tiêu là sửa khoang và đủ đồ | "Đủ đồ sửa {khoang}." |
+| 2 | Mục tiêu là sửa khoang, còn thiếu | "Còn thiếu {n} {món} để sửa {khoang}." (món thiếu đầu tiên) |
+| 3 | Có nâng cấp đủ vật liệu và Tally | "Đủ đồ nâng cấp {tên}." |
+| 4 | Còn lại | "Đồ đã vào Kho." |
+
+Mảnh: không cần mảnh mới. Viền đỏ và làm mờ là CSS. Art Lead kiểm giúp một điều: hình vật phẩm có còn nét ở 96 px (192 px thật) không.
+
+Chưa thử trên máy. Rủi ro: lưới Xưởng và Shop không ghi tên, người chơi nhận món bằng hình, chạm mới thấy tên.
+
 ## 4. Chữ nhắc và dạy đầu game
 
 Giữ nguyên câu `tut.*`, chỉ đổi bảng tên phím (`data/chi-dan.mjs` `PHIM`, `tachChu` đã nhận bảng riêng). Ô phím vẽ thành hình nút giống trên màn.
