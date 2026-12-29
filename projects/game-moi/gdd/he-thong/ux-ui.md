@@ -222,7 +222,7 @@ Luật chơi của Oxy, ngạt, Cargo và Toolbelt nằm ở [nguoi-choi.md](ngu
 | HUD-14 | Vòng thao tác giữ | Quanh nhân vật | Khi giữ mở container, kéo, chia Oxy, trao đồ, lấy Oxy, bắt tay, kích Recall, dùng bình | Vòng đầy dần, chữ nêu cách hủy | Vòng, chữ |
 | HUD-11 | Tên khu và môi trường | Trên giữa | Qua ranh khu | Tên khu hiện 2 giây | Chữ |
 | HUD-13 | Mục tiêu | Dưới Minimap | Chương 1 | Một dòng mục tiêu hiện tại của Sổ tay | Chữ |
-| HUD-22 | Quãng cách tới trạm | Cạnh HUD-01 | Ngoài không gian, ẩn trong Cinder | Hình cửa khí và "{n} m". 1 u là 1 m, làm tròn 5 m, đo đường thẳng tới cửa khí. Không mũi tên, không ước lượng Oxy để về (LOCKED HUD-01). Co-op: mỗi người thấy số của mình | Hình, số |
+| HUD-22 | Quãng cách tới trạm | Cạnh HUD-01 | Ngoài không gian, ẩn trong Cinder | Hình cửa khí và "{n} m". 1 u là 1 m, làm tròn 5 m, đo đường thẳng tới cửa khí. Không mũi tên, không ước lượng Oxy để về (LOCKED D-EXP-05, D-EXP-49). Co-op: mỗi người thấy số của mình | Hình, số |
 | HUD-08 | Số ping còn | Dưới phải | Khi có ping đang hiện | "Ping {n}" | Chữ |
 | HUD-16 | Bánh ping | Quanh nhân vật | Khi giữ phím ping | Bốn ô có biểu tượng và chữ. Thả mà chưa chọn là hủy. Không dừng thời gian | Biểu tượng, chữ |
 
@@ -335,7 +335,7 @@ Lead 2026-12-29 chọn mặt đồng hồ ba múi và chỉ hiện trong trạm.
 
 Kim ngắn, không đè hình buổi. Giữa hai lần đổi buổi kim đứng yên: không rung, không nhích, vì đứng trong trạm không mất giờ. Xong việc buổi tối thì kim vẫn ở Tối cho tới khi ngủ.
 
-Đổi buổi (về tới trạm): kim quét sang múi kế trong 0,6 giây, múi mới sáng lên, chữ "Buổi chiều" hoặc "Buổi tối" hiện giữa màn 1,2 giây rồi tắt. Không tối màn, không câu giải thích, chạm là qua. Qua ngày dùng màn lật ngày đang có, xong thì kim ở Sáng và số ngày đã tăng. Cài đặt giảm chuyển động thì kim nhảy ngay.
+Đổi buổi (về tới trạm): kim quét theo chiều kim đồng hồ sang múi mới trong 0,6 giây (kể cả khi từ Sáng sang thẳng Tối), múi mới sáng lên, chữ "Buổi chiều" hoặc "Buổi tối" hiện giữa màn 1,2 giây rồi tắt. Không tối màn, không câu giải thích, chạm là qua. Qua ngày dùng màn lật ngày đang có, xong thì kim ở Sáng và số ngày đã tăng. Cài đặt giảm chuyển động thì kim nhảy ngay.
 
 | Phần tử | 962 x 325 | 1920 x 1080 (gấp 1,6) |
 |---|---|---|
@@ -344,7 +344,7 @@ Kim ngắn, không đè hình buổi. Giữa hai lần đổi buổi kim đứng
 
 Chữ nhỏ nhất 13 px ở 962x325, 20,8 px ở 1080p (sàn 20 px). Đồng hồ thuộc vùng HUD: thẻ phòng đang đứng trượt xuống dưới nó.
 
-Hao nhanh: chỉ dùng dấu "›" cạnh số mét, không chữ. Mức thường không có dấu, hao tăng rõ một dấu "›", gần mức cao nhất hai dấu "››". Đọc được không cần màu. Ngưỡng lấy từ đường cong của gd-world khi luật hao theo độ xa (GD-179 phần B) được chốt. Bản 147: hiện một dấu "›" khi đang hao nhanh theo luật đang có (đang kéo đồ, hoặc hệ số Oxy của môi trường trên 1). Hao theo độ xa và hai dấu chờ luật.
+Hao nhanh: chỉ dùng dấu "›" cạnh số mét, không chữ. Mức thường không có dấu, hao tăng rõ một dấu "›", gần mức cao nhất hai dấu "››". Đọc được không cần màu. Ngưỡng lấy từ đường cong của gd-world khi luật hao theo độ xa (GD-179 phần B) được chốt. Bản 147: hiện một dấu "›" khi đang hao nhanh theo luật đang có (đang kéo đồ, hoặc hệ số Oxy của môi trường trên 1). Hao theo độ xa và hai dấu chờ luật. Chỗ quãng cách đang ẩn (trong Cinder) thì dấu vẫn đứng ở đúng chỗ đó.
 
 Cửa khí (UI-11), đầu bảng: "Chuyến sáng", "Chuyến chiều" hoặc "Chuyến đêm".
 
