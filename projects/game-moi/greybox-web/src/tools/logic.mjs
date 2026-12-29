@@ -2,7 +2,7 @@
 // LOCKED (D-EXP-49, D-EXP-05): bản đồ không hiện node, Driftlife, đường đi; không chỗ nào hiện "Oxy cần để về".
 // Bản đồ chỉ vẽ từ vatTrenBanDo(), HUD chỉ vẽ từ moHinhHud(): muốn thêm thứ gì lên màn thì phải qua hai hàm này.
 
-import { giamChuyenDong } from '../data/cai-dat.mjs';
+import { giamChuyenDong, mayManCham } from '../data/cai-dat.mjs';
 import { SCREEN_W, le } from '../core/camera.mjs';
 import { nhiemVu, TEN_PHA, TRANG_BI } from '../game/index.mjs';
 import { khungVien } from '../map/vien.mjs';
@@ -41,6 +41,35 @@ export function moSuong(s, x, z, r) {
     }
   }
   return moi;
+}
+
+// Phần đã mở giữ qua chuyến, nằm trong ván lưu (GD-158). Ô 2 u theo bit: ô 1 u thì map ngoài hơn 30 KB.
+export function nenSuong({ minX, minZ, nx, nz, da, cu }) {
+  const w = Math.ceil(nx / 2);
+  const h = Math.ceil(nz / 2);
+  const bit = new Uint8Array(Math.ceil((w * h) / 8));
+  for (let n = 0; n < da.length; n++) {
+    if (!da[n] && !cu?.[n]) continue;
+    const k = Math.floor(Math.floor(n / nx) / 2) * w + Math.floor((n % nx) / 2);
+    bit[k >> 3] |= 1 << (k & 7);
+  }
+  return { x: minX, z: minZ, w, h, b: btoa(String.fromCharCode(...bit)) };
+}
+
+/** Các ô 1 u của lưới s đã mở ở chuyến trước. Dữ liệu thiếu hay hỏng thì coi như chưa mở gì. Ghép theo tọa độ, lưới đổi cỡ vẫn đúng chỗ. */
+export function giaiSuong(luu, s) {
+  const ra = new Uint8Array(s.nx * s.nz);
+  const { x, z, w, h, b } = luu ?? {};
+  if (!Number.isFinite(x) || !Number.isFinite(z) || !(Number.isInteger(w) && Number.isInteger(h) && w > 0 && h > 0 && w * h <= 1e6) || typeof b !== 'string') return ra;
+  let bit;
+  try { bit = atob(b); } catch { return ra; }
+  if (bit.length !== Math.ceil((w * h) / 8)) return ra;
+  for (let k = 0; k < w * h; k++) {
+    if (!(bit.charCodeAt(k >> 3) & (1 << (k & 7)))) continue;
+    const [i0, j0] = [Math.floor(x + (k % w) * 2 + 0.5 - s.minX), Math.floor(z + Math.floor(k / w) * 2 + 0.5 - s.minZ)];
+    for (let j = Math.max(0, j0); j < Math.min(s.nz, j0 + 2); j++) for (let i = Math.max(0, i0); i < Math.min(s.nx, i0 + 2); i++) ra[j * s.nx + i] = 1;
+  }
+  return ra;
 }
 
 export function daMo(s, x, z) {
@@ -125,8 +154,17 @@ export function khungBanDo(ctx, id) {
     doDuc: ctx.params[`MapDisplay.${id}.BackgroundOpacity`],
     coNhoNhat: ctx.params[`MapDisplay.${id}.MinObstacleSize`],
     ...(id === 'world_map' && { x: WORLD_MAP_X, y: WORLD_MAP_Y }),
-    ...(id === 'world_map' && ctx.map?.rim?.vien && { ...KHUNG_TRANH, x: KHUNG_TRANH.x + le() }),
+    ...(id === 'world_map' && ctx.map?.rim?.vien && khungTranh()),
   };
+}
+
+// Màn chạm: tranh to hết chiều cao màn, chừa cột Oxy và nút bên phải (GD-158).
+function khungTranh() {
+  if (!mayManCham()) return { ...KHUNG_TRANH, x: KHUNG_TRANH.x + le() };
+  const cho = le() + 1514; // từ mép trái màn (chừa 16 px) tới cột Oxy ở 1546 của khung giữa
+  const f = Math.min(1064 / KHUNG_TRANH.h, cho / KHUNG_TRANH.w);
+  const [w, h] = [KHUNG_TRANH.w * f, KHUNG_TRANH.h * f];
+  return { x: 16 + (cho - w) / 2, y: (1080 - h) / 2, w, h, tiLe: KHUNG_TRANH.tiLe.map((v) => v * f), tam: KHUNG_TRANH.tam };
 }
 
 /** Tâm của World Map, u. Map có hình thì theo tranh của Art, không thì giữa vùng sương. */
@@ -143,6 +181,13 @@ export function phongQuanh(p, k, lan, cx = k.x + k.w / 2, cy = k.y + k.h / 2) {
   const ti = Math.max(1, Math.min(PHONG_TOI_DA, p.ti * lan));
   const [dx, dy, r] = [cx - k.x, cy - k.y, ti / p.ti];
   return giuTrongMap({ ti, x: dx - (dx - p.x) * r, y: dy - (dy - p.y) * r }, k);
+}
+/** Một ngón kéo, hai ngón vừa chụm vừa dời (GD-158). truoc, sau: điểm màn của cùng một hay hai ngón. */
+export function phongNgon(p, k, truoc, sau) {
+  const giua = (d) => ({ x: (d[0].x + d.at(-1).x) / 2, y: (d[0].y + d.at(-1).y) / 2 });
+  const cach = (d) => Math.hypot(d[0].x - d.at(-1).x, d[0].y - d.at(-1).y);
+  const [a, b] = [giua(truoc), giua(sau)];
+  return phongQuanh({ ti: p.ti, x: p.x + b.x - a.x, y: p.y + b.y - a.y }, k, truoc.length > 1 && cach(truoc) > 0 ? cach(sau) / cach(truoc) : 1, b.x, b.y);
 }
 /** Chỗ nhớ mức phóng: ngoài trời và Cinder nhớ riêng. */
 export const khoaPhong = (map) => (trongCinder(map) ? 'cinder' : 'ngoai');
@@ -175,7 +220,7 @@ export function diaDanhMoi(ctx, thay) {
 
 /** Địa danh có tên trên World Map, từ tây sang đông: vùng đã vào, hẻm, cụm mốc và ngách đã biết. */
 export const diaDanhDaBiet = (ctx, su) => vatTrenBanDo(ctx, su?.thay)
-  .filter((v) => v.ten && v.loai !== 'ZoneBounds' && (v.loai !== 'AreaLabel' || su?.vung?.has(v.ten)))
+  .filter((v) => v.ten && v.loai !== 'ZoneBounds' && (v.loai !== 'AreaLabel' || su?.tenVung?.has(v.ten)))
   .sort((a, b) => a.x - b.x);
 
 /** Xếp nhãn không đè nhau. nhan: [{ x, y, w, h, can }] theo thứ tự ưu tiên, x y là chỗ của địa danh. chan: ô đã có hình.

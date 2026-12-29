@@ -7,7 +7,7 @@ import { trongVien } from '../map/vien.mjs';
 import { SCREEN_W, SCREEN_H } from '../core/camera.mjs';
 import { cacVung } from '../ui/hinh-vat.mjs';
 import { laDev } from '../data/dev.mjs';
-import { trongCinder, taoSuong, moSuong, bienCanh, bienSuong, vatBanDo, oCuaVat, khungBanDo, mauBanDo, docMapChon, cuaTheoPhim, diaDanhMoi, diaDanhDaBiet, xoayBanDo, tamWorldMap, TRON_MAP, giuTrongMap, phongQuanh, phongNay, khoaPhong } from './logic.mjs';
+import { trongCinder, taoSuong, moSuong, bienCanh, bienSuong, vatBanDo, oCuaVat, khungBanDo, mauBanDo, docMapChon, cuaTheoPhim, diaDanhMoi, diaDanhDaBiet, xoayBanDo, tamWorldMap, TRON_MAP, giuTrongMap, phongQuanh, phongNay, khoaPhong, nenSuong, giaiSuong, phongNgon } from './logic.mjs';
 import { veCongCu, veHud, veMinimap, veWorldMap } from './ve.mjs';
 import { taoBang } from './bang.mjs';
 import { moHinhTram, hanhDong, lamCho, moBanDo, cauBoChuyen } from './tram.mjs';
@@ -81,8 +81,8 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
   const canvasMoi = (w, h) => Object.assign(doc.createElement('canvas'), { width: w, height: h });
   trang.canvasMoi = canvasMoi;
 
-  // Chép một ô 1 u đã mở sương sang ảnh đang hiện.
-  function moO(k) {
+  // Chép một ô 1 u đã mở sương sang ảnh đang hiện. Ô mở chuyến này sáng, ô chỉ biết từ chuyến trước mờ hơn (GD-158).
+  function moO(k, moi = true) {
     const su = trang.suong;
     const i = k % su.nx;
     const j = Math.floor(k / su.nx);
@@ -92,11 +92,13 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
     const x = su.minX + i + 0.5;
     const z = su.minZ + j + 0.5;
     if (su.vien ? trongVien(su.vien, x, z) : !o || (x >= o.Min[0] && x <= o.Max[0] && z >= o.Min[1] && z <= o.Max[1])) {
-      g.fillStyle = 'rgba(255,255,255,0.12)';
+      g.clearRect(i, j, 1, 1);
+      // Trên tranh của Art thì ô cũ phủ một lớp sương mỏng, map trơn thì sáng nhạt hơn.
+      g.fillStyle = moi ? 'rgba(255,255,255,0.12)' : su.vien ? 'rgba(112,122,192,0.65)' : 'rgba(255,255,255,0.05)';
       g.fillRect(i, j, 1, 1);
     }
     trang.daMo.getContext('2d').fillRect(i, j, 1, 1);
-    for (const v of Object.values(trang.anhVat)) veO(v, k);
+    if (moi || trongCinder(ctx.map)) for (const v of Object.values(trang.anhVat)) veO(v, k);
   }
 
   // Vật cản trong một ô vừa mở, vẽ thẳng và cắt theo ô.
@@ -130,7 +132,8 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
   function lamAnhVat(id) {
     const su = trang.suong;
     const v = trang.anhVat[id] = { canvas: canvasMoi(su.nx * DO_PHAN_GIAI, su.nz * DO_PHAN_GIAI), theoO: oCuaVat(vatBanDo(ctx.map, khungBanDo(ctx, id).coNhoNhat), su) };
-    su.da.forEach((mo, k) => { if (mo) veO(v, k); });
+    // Vật cản ngoài trời đổi chỗ mỗi chuyến nên chỉ vẽ ở ô đã thấy chuyến này. Cinder dựng tay, giữ hết.
+    su.da.forEach((mo, k) => { if (mo || (trongCinder(ctx.map) && su.cu[k])) veO(v, k); });
   }
 
   // Dựng lại ảnh các ô đã mở. Gọi khi đổi map hay đổi số bản đồ.
@@ -141,7 +144,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
     trang.tamSuong = null;
     for (const { canvas } of Object.values(trang.anhVat ?? {})) canvas.width = canvas.height = 0; // 14 MB mỗi tấm, đợi trình duyệt tự dọn thì còn nằm lại cả phút
     trang.anhVat = {};
-    su.da.forEach((mo, k) => { if (mo) moO(k); });
+    su.da.forEach((mo, k) => { if (mo || su.cu[k]) moO(k, !!mo); });
     lamAnhVat('minimap');
     if (trang.banDoMo) lamAnhVat('world_map');
   }
@@ -149,26 +152,54 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
   function suongMoi() {
     const b = bienCanh(ctx);
     // World Map vẫn đặt tâm theo vùng của cảnh, sương thì phủ rộng hơn khi có rìa mở.
-    return Object.assign(taoSuong(bienSuong(ctx)), {
+    const su = taoSuong(bienSuong(ctx));
+    const nho = ctx.game?.flags?.banDo;
+    return Object.assign(su, {
+      van: ctx.game, cu: giaiSuong(nho?.[ctx.map.scene ?? 'wake'], su), tenVung: new Set(Array.isArray(nho?.vung) ? nho.vung : []), // tên khu đã vào
       rongU: b.maxX - b.minX, sauU: b.maxZ - b.minZ, tam: { x: (b.minX + b.maxX) / 2, z: (b.minZ + b.maxZ) / 2 },
       vung: ctx.map.scene === 'cinder' || ctx.map.rim?.vien ? null : ctx.data.MapBounds.OpenRim?.BaseArea ?? null,
       vien: ctx.map.rim?.vien ?? null,
     });
   }
 
+  // Ghi phần đã mở vào ván: 3 giây một lần khi đang mở thêm, lúc hết chuyến và lúc trang bị ẩn hay đóng.
+  let chuaGhi = false;
+  let lucGhi = 0;
+  function ghiBanDo() {
+    const g = ctx.game;
+    if (!g || !chuaGhi) return;
+    chuaGhi = false;
+    lucGhi = performance.now();
+    const cu = g.flags.banDo;
+    const moi = cu && typeof cu === 'object' ? { ...cu } : {};
+    const vung = new Set(Array.isArray(moi.vung) ? moi.vung : []);
+    for (const [canh, su] of Object.entries(trang.suongCanh)) {
+      if (su.van !== g || !su.lan) continue; // chưa mở thêm gì thì không ghi đè: lưới ở trạm có thể là của map dự phòng
+      moi[canh] = nenSuong(su);
+      for (const v of su.tenVung) vung.add(v);
+    }
+    g.flags.banDo = { ...moi, vung: [...vung] };
+    game.ghiLuu(ctx);
+  }
+
   // Mở sương theo chỗ người chơi đang đứng. Chỉ vẽ thêm các ô mới. Mỗi cảnh một lớp sương riêng.
   function capNhatSuong() {
-    const su = (trang.suongCanh[ctx.map.scene ?? 'wake'] ??= suongMoi());
+    const canh = ctx.map.scene ?? 'wake';
+    let su = trang.suongCanh[canh];
+    if (!su || su.van !== ctx.game) su = trang.suongCanh[canh] = suongMoi(); // thế giới mới hay ván vừa đọc lại
     if (trang.suong !== su) { trang.suong = su; trang.mapCu = null; }
     if (trang.mapCu !== ctx.map) { trang.mapCu = ctx.map; lamAnh(); }
     const p = ctx.player;
-    const moi = moSuong(trang.suong, p.x, p.z, ctx.params['NavigationProfile.RevealRadius']);
+    // Ở trạm thì không mở: map đang nạp có thể chưa phải map của ván này.
+    const moi = ctx.game && ctx.game.where !== 'trip' ? [] : moSuong(trang.suong, p.x, p.z, ctx.params['NavigationProfile.RevealRadius']);
     if (moi.length) {
       trang.suong.lan = (trang.suong.lan ?? 0) + 1;
       const v = cacVung().find((o) => o.vong.some((vong) => trongVien(vong, p.x, p.z)));
-      if (v && !trongCinder(ctx.map)) (trang.suong.vung ??= new Set()).add(v.ten);
+      if (v && !trongCinder(ctx.map)) trang.suong.tenVung.add(v.ten);
+      if (moi.some((k) => !trang.suong.cu[k])) chuaGhi = true;
     }
     for (const k of moi) moO(k);
+    if (performance.now() - lucGhi > 3000) ghiBanDo();
     // Địa danh vừa tới gần. Loại nhớ qua chuyến thì theo bản lưu.
     const nho = ctx.game?.flags;
     const thay = (trang.suong.thay ??= new Set(Object.keys(nho?.diaDanh ?? {})));
@@ -211,6 +242,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
     },
   };
   const bang = taoBang(doc, ctx, trang, viec);
+  const ngonMap = new Map(); // ngón đang đặt trên World Map: pointerId -> điểm màn
 
   function banDo(mo) {
     if (mo === trang.banDoMo) return;
@@ -219,6 +251,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
     if (!mo && cu) { cu.canvas.width = cu.canvas.height = 0; delete trang.anhVat.world_map; }
     else if (mo && trang.suong && trang.anhVat && !trang.anhVat.world_map) lamAnhVat('world_map');
     trang.chonMap = null;
+    ngonMap.clear();
     ctx.events.emit(mo ? 'map:open' : 'map:close', {});
     viec.ve?.(); // chú giải và màn trạm đổi theo World Map
   }
@@ -375,6 +408,43 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
     keoMap = d;
   }, true);
 
+  // Màn chạm (GD-158): một ngón kéo, hai ngón chụm, chạm hai lần về trọn, nút + và -. Ngón trên bản đồ không tới lớp dưới.
+  let chamMoi = null; // ngón đặt một mình, còn có thể là một cú chạm
+  let chamTruoc = null;
+  const haiNgon = () => [...ngonMap.values()].slice(0, 2);
+  cua.addEventListener('pointerdown', (e) => {
+    const d = e.pointerType && e.pointerType !== 'mouse' && !e.target?.closest?.('button') && troMap(e);
+    if (!d) return;
+    e.preventDefault(); // không sinh mousedown giả: không bắn, không kéo lần hai
+    e.stopImmediatePropagation();
+    ngonMap.set(e.pointerId, d);
+    chamMoi = ngonMap.size === 1 ? { d, luc: performance.now() } : null;
+  }, true);
+  cua.addEventListener('pointermove', (e) => {
+    if (!ngonMap.has(e.pointerId)) return;
+    const truoc = haiNgon();
+    const d = sangMan(e);
+    ngonMap.set(e.pointerId, d);
+    if (chamMoi && Math.hypot(d.x - chamMoi.d.x, d.y - chamMoi.d.y) > 40) chamMoi = null;
+    datMap(phongNgon(dichMap(), khungMap(), truoc, haiNgon()), false);
+  }, true);
+  const nhaNgon = (e) => {
+    if (!ngonMap.delete(e.pointerId) || !chamMoi) return;
+    const { d } = chamMoi;
+    const luc = performance.now();
+    if (e.type === 'pointerup' && luc - chamMoi.luc < 300) {
+      if (chamTruoc && luc - chamTruoc.luc < 400 && Math.hypot(d.x - chamTruoc.d.x, d.y - chamTruoc.d.y) < 160) { datMap(TRON_MAP); chamTruoc = null; }
+      else chamTruoc = { d, luc };
+    }
+    chamMoi = null;
+  };
+  cua.addEventListener('pointerup', nhaNgon, true);
+  cua.addEventListener('pointercancel', nhaNgon, true);
+  cua.addEventListener('click', (e) => {
+    const lan = Number(e.target?.closest?.('[data-phong]')?.dataset.phong);
+    if (lan && trang.banDoMo && ctx.map) datMap(phongQuanh(dichMap(), khungMap(), lan));
+  });
+
   // World Map mở thì mũi tên đi qua các địa danh, không lái người. Bắt trước phần đọc phím của game.
   cua.addEventListener('keydown', (e) => {
     const buoc = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.code];
@@ -446,6 +516,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
   ctx.events.on('trip:end', () => {
     const g = ctx.game;
     if (!g) return;
+    ghiBanDo();
     // Chuyến chơi không phải dữ liệu thử đường bay, đóng trang không cần nhắc tải file.
     const f = ctx.metrics?.done?.at(-1);
     if (f) trang.daTai.add(f);
@@ -459,6 +530,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
   for (const name of ['door:open', 'scene:changed', 'rim:set']) ctx.events.on(name, () => { trang.mapCu = null; });
   for (const name of ['trip:reset', 'map:loaded']) {
     ctx.events.on(name, () => {
+      ghiBanDo();
       trang.suong = null;
       trang.suongCanh = {};
       trang.mapCu = null;
@@ -510,7 +582,8 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
     viec.ve();
   };
   cua.addEventListener('blur', roiCuaSo);
-  doc.addEventListener?.('visibilitychange', () => { if (doc.hidden) roiCuaSo(); });
+  doc.addEventListener?.('visibilitychange', () => { if (doc.hidden) { ghiBanDo(); roiCuaSo(); } });
+  cua.addEventListener('pagehide', ghiBanDo); // tải lại hay đóng tab giữa chuyến
 
   napCaiDat(luuMay(cua));
   apCoGiaoDien(coGiaoDien(), cua.document);

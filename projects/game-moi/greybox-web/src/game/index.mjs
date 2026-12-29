@@ -73,6 +73,7 @@ function luu(ctx) {
   try { p.kho.ghi(JSON.stringify(ctx.game)); p.loiLuu = null; } catch (err) { p.loiLuu = `Không lưu được: ${err.message}`; }
 }
 export const loiLuu = (ctx) => cua(ctx).loiLuu;
+export { luu as ghiLuu }; // phần bản đồ đã mở ghi giữa chuyến (tools)
 
 function xong(ctx, them = {}) {
   luu(ctx);

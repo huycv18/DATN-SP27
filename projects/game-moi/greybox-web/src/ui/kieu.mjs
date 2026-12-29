@@ -301,6 +301,12 @@ html.cham .ui-chi-dan[data-o=bay]{bottom:calc((74px + max(16px,env(safe-area-ins
 .ui-ban-do .dong{position:absolute;left:300px;top:32px;line-height:64px}
 .ui-ban-do .chan{position:absolute;bottom:4px;display:flex;gap:28px;padding:4px 16px;background:var(--ui-panel);border-radius:12px}
 .ui-ban-do .ui-panel{position:absolute;left:1546px;top:184px;width:316px}
+.ui-ban-do .nut-map{position:absolute;pointer-events:auto;touch-action:manipulation;width:var(--nut-cham);height:var(--nut-cham);font:700 calc(var(--nut-cham)*.5)/1 ${PHONG};
+  color:var(--ui-muc);background:var(--ui-trang);background-clip:padding-box;border-radius:24px;${PHU}}
+.ui-ban-do .nut-map.chu{font-size:calc(var(--nut-cham)*.25)}
+.ui-ban-do .nut-map:active{background-color:var(--ui-amber)}
+.ui-goc.dt-may .ui-ban-do :is(.chan,.ui-panel,.ui-panel *){font-size:calc(var(--nut-cham)*.25)}
+.ui-goc.dt-may .ui-ban-do .ui-panel{width:420px;gap:8px}
 
 /* UI-10 HUD khi đi trong trạm */
 .ui-tram,.ui-thoai,.ui-tranh-tram{position:absolute;inset:0}
