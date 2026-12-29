@@ -37,11 +37,11 @@ Khách là dân Oru: sống luôn trên tàu, lang thang nhiều tuần, không 
 - **Độ khó:** số đơn giao ngang hiện nay, nhưng đó là phép tính, chưa chơi thật.
 - **Đọc tàu:** không cho lợi thế lớn, vì thẻ hiện ngay sau đó. Giá trị của nó là làm con tàu có chuyện, không phải làm khó người chơi.
 
-**Còn treo:** chưa chốt khách VIP thì đồ Trái Đất người chơi nhặt về chưa có chỗ dùng.
+**Còn treo:** đồ Trái Đất giờ có chỗ dùng là Lõi đẩy của Fizzo, nhưng chỉ 3 món. Cả chương nhặt được nhiều hơn thế, nên đề xuất cho rơi ít đi ở ngoài bãi (mục 8.6).
 
 **Cần Lead quyết:** bảy món này đã đúng là thứ người ta ghé vào mua vì cần chưa? Đề xuất duyệt cả bảy, rồi gd-economy cân giá.
 
-**Làm lúc nào:** bảy món, dấu hiệu, cảnh chữa tàu và nối dịch vụ làm trong chương 1. Cứu tàu trôi cần mã mới nên để sau MVP, trừ khi Tech Lead thấy rẻ.
+**Làm lúc nào:** bảy món, dấu hiệu, cảnh chữa tàu, nối dịch vụ và Fizzo làm trong chương 1. Fizzo thêm khoảng 3 phút (ước). Cứu tàu trôi cần mã mới nên để sau MVP, trừ khi Tech Lead thấy rẻ.
 
 ## 1. Ai ghé
 
@@ -79,7 +79,7 @@ Ba câu: (1) còn ba ngày mới tới chỗ kế, có chịu ghé và trả ti�
 
 Cả bảy qua được ba câu. Mạnh nhất là Cáp kéo tàu, Bộ vá vỏ và Lõi lọc khí.
 
-**Hệ quả cần biết:** Hòm hai đáy chuyển sang khách VIP, nên đồ Trái Đất không còn dùng cho món thường nào. Trong lúc phần VIP chưa chốt, đồ Trái Đất nhặt về chỉ nằm trong kho. Nếu phần VIP không làm trong chương 1 thì phải bớt đồ Trái Đất khỏi các hòm, hoặc tìm việc khác cho nó.
+**Hệ quả cần biết:** đồ Trái Đất không còn dùng cho món thường nào. Chỗ dùng duy nhất là Lõi đẩy của Fizzo (mục 8.6).
 
 **Vai trò riêng của bốn loài:** Driftmoth lọc bụi, Skitter Ray chịu nóng, Sting Krill làm tê, Arc Eel tích điện. Hai loài sau khớp với đòn đánh đã có trong game: gai Sting Krill làm người chơi khựng lại, Arc Eel phóng điện. Hai loài trước là đề xuất mới, gd-combat và gd-story cần xem.
 
@@ -289,22 +289,79 @@ Vì vậy dịch vụ chỉ đổi **nội dung**, không đổi **số lần**.
 
 **Xa hơn nữa:** mỗi ngày một tàu trôi khác nhau. Phần này cần nhiều tàu, nhiều chỗ đặt, luật chọn tàu nào, và cân tiền thưởng để kéo tàu không lời hơn đi nhặt đồ.
 
-## 8. Khách VIP
+## 8. Khách VIP: Fizzo, trùm tên lửa
 
-Đang chờ Lead chọn hướng. gd-story giữ phần người ở `khach-dac-biet.md`. Ở đây chỉ giữ những gì đúng với mọi hướng.
+Lead chốt người ngày 2026-12-29. Lời thoại và ngoại hình do gd-story giữ ở `khach-dac-biet.md`. Mục này là món, cách tới, cảnh và thưởng, đều PROPOSED.
 
-**Cách họ tới và quay lại:**
+Khách thường **thiếu**. Fizzo **muốn**: một cái lõi đẩy mạnh tới mức chính ông cũng sợ. Thứ ông thật sự cần là một người dám nói rằng ống xả lắp ngược.
 
-1. Một tối, sau bảng tổng kết, một con tàu lạ cập vào. Tối nào không bán thì cảnh chạy khi người chơi vào Buồng ngủ đông. Cảnh ngắn, không nằm trong giờ bán.
-2. Họ nói điều mình muốn rồi đi. Công thức hiện ra ở Xưởng, ghim được như mọi công thức.
-3. Món này **chế ở Xưởng**, không qua Fabricator, không vào menu. Làm xong thì nằm trong kho.
-4. Tối nào trong kho có món đó, họ quay lại nhận. Không hẹn ngày, không hạn, không phạt.
+### 8.1. Món: Lõi đẩy đặt riêng
 
-Cách này không cần đơn đặt trước, không chiếm suất bán, không chiếm thời gian phiên.
+| | |
+|---|---|
+| Công thức | 1 Arc Eel, 3 đồ Trái Đất, 1 bo mạch |
+| Làm ở đâu | Xưởng, làm một lần. Không qua Fabricator, không vào menu |
+| Mỗi thứ để làm gì | Arc Eel cho cú nổ máy. Bo mạch giữ nhịp. Đồ Trái Đất là mảnh máy của giống loài từng bay thật, cũng là thứ duy nhất trong tên lửa của Fizzo không tự chế |
+| Arc Eel mức nào | Con đã chết cũng được. Con sống 3 sao thì tên lửa bay hai vòng thay vì một |
 
-**Hòm hai đáy** (1 đồ Trái Đất, 2 mảnh vỏ) để dành cho phần này: hàng lén, vì có lệnh cấm chở đồ của loài người ra khỏi bãi vỡ. Đây cũng là chỗ dùng duy nhất còn lại của đồ Trái Đất.
+**Khác đề xuất của GDM ở hai chỗ:**
 
-### Ước lượng phần việc
+1. **Không ghép từ Pin khởi động và Bình đẩy.** Hai món này là hàng của Fabricator, chỉ ra lò khi có đơn trong giờ bán. Người chơi không chủ động làm ra được, chỉ có khi bán ế. Bắt ghép chúng là bắt người chơi cố ý bán hỏng. Dùng thẳng nguyên liệu thô thì cùng ý mà không kẹt.
+2. **Không bắt buộc Arc Eel 3 sao.** Bắt sống Arc Eel cần Tether cấp 2, giá 450 Tally. Trong mô hình, người mua Tether 2 trước van xong chương muộn hơn khoảng 5 phút (99 so với 94). Để 3 sao thành phần thưởng thêm thì người giỏi vẫn có lý do, còn người khác không bị kéo dài chương.
+
+**Khó ở đâu:** Arc Eel là con nguy hiểm nhất chương 1, và nặng 6 tới 9 kg trong túi 30 kg. Đồ Trái Đất nằm nhiều nhất trong Station Cinder: một hòm thường ở đó có 57% khả năng có, trung bình 0,86 món mỗi hòm. Tới lúc gặp Fizzo, người chơi đã vào Cinder hai lần nên thường đã có sẵn vài món.
+
+### 8.2. Tới lúc nào, đứng ở đâu
+
+| Lúc | Chuyện gì xảy ra |
+|---|---|
+| Lần đầu | Tối có phiên đủ ba dock đầu tiên, sau bảng tổng kết. Khoảng phút 50 với người trung bình |
+| Đứng ở đâu | Tên lửa lơ lửng **ngoài mép cảng**, sau dock 2, đuôi còn bốc khói. Không cập, không chiếm dock, vì chính Linh không cho cập |
+| Nói xong | Fizzo bay đi. Công thức hiện ở Xưởng, ghim được như mọi công thức |
+| Khi chưa có món | Ông **không quay lại hỏi**. Cứ vài tối, giữa giờ bán, có một tiếng nổ nhỏ và một vệt khói ở nền xa. Đủ để nhớ, không bắt bấm gì |
+| Khi kho đã có món | Tối đó, sau bảng tổng kết, ông tới nhận |
+| Tối không bán | Cảnh chạy khi người chơi vào Buồng ngủ đông, qua loa trạm |
+
+- Mỗi tối tối đa một cảnh. Có cảnh truyện chính thì Fizzo nhường sang tối sau.
+- Không hạn, không phạt. Kết chương mà chưa làm thì Fizzo vẫn chờ.
+- Không cần đơn đặt trước, không chiếm suất bán hay thời gian phiên.
+
+### 8.3. Giao xong thì thấy gì
+
+1. Ingrid bảo lật ống xả lại. Fizzo im một nhịp.
+2. Tên lửa nổ máy. Khung hình rung nhẹ, ai cũng chờ nó nổ.
+3. Nó **không nổ**. Nó bay thành một vòng gọn quanh cảng, kéo vệt sáng dài qua cả ba dock.
+4. Fizzo đứng nhìn, hơi thất vọng.
+
+Các lần ghé sau, tên lửa vẫn nổ một phát nhỏ lúc tới, phụt khói đen rồi bay tiếp. Chỉ để vui: không hỏng gì, không đẩy ai, không ngắt việc đang làm. Bật Giảm chuyển động thì bỏ rung.
+
+### 8.4. Thưởng
+
+Không trả Tally. Hai thứ không mua được:
+
+- **Vé số 18 đi Solace**, treo ở Trung tâm. Fizzo đã "thành công ngoài dự kiến" mười bảy lần, vé này là chỗ có ghế.
+- **Tiếng tăm:** ông đi khoe khắp bãi vỡ. Cộng một lần 15 RP (số thử). Hạng 2 cần 70 RP và một phiên thường được khoảng 45, nên 15 RP là một phần ba phiên: thấy được mà không nhảy hạng. RP không khóa truyện (D-ECO-01), nên người bỏ qua Fizzo không thiệt gì cho chương.
+
+Đã cân mà không chọn: cho Fizzo chở người chơi bay nhanh ra bãi. Rất hợp nhân vật, nhưng trùng việc của Skiff ở chương 2 và phải cân lại cả chuyến bay.
+
+### 8.5. Thêm bao nhiêu phút
+
+| Phần | Phút | Nguồn |
+|---|---|---|
+| Hai cảnh, 13 câu thoại và một vòng bay | 1,5 | Ước theo số câu |
+| Đi hạ một Arc Eel, ghép vào chuyến đang bay | 1 | Ước. Tether cấp 1 cần khoảng 21 giây bắn, cộng né đòn |
+| Chế và đi lại trong trạm | 0,5 | Ước |
+| **Cộng** | **khoảng 3** | Chưa đo bằng sim cả chương |
+
+Phần lớn rơi vào khoảng sau khi hạ boss, lúc người trung bình chỉ còn chờ đủ tiền mua van (đoạn này dài 13 tới 19 phút trong mô hình). Vì vậy với nhiều người Fizzo lấp chỗ trống chứ không kéo dài. Nếu giữ công thức bắt buộc 3 sao thì cộng thêm khoảng 5 phút nữa.
+
+### 8.6. Đồ Trái Đất: mới giải quyết một phần
+
+Fizzo dùng 3 món, một lần. Cả chương người chơi nhặt được nhiều hơn thế: mỗi chuyến trung bình khoảng 0,5 món, mười một chuyến là 5 tới 6, cộng các hòm trong Cinder. Phần còn lại vẫn nằm trong kho.
+
+Đề xuất: gd-items giảm tỉ lệ đồ Trái Đất trong hòm thường ngoài bãi, giữ nguyên trong Cinder. Như vậy nó thành thứ hiếm phải vào Cinder mới có, đúng với Fizzo hơn. Đổi cái gì vào chỗ trống đó thì gd-items và gd-economy quyết.
+
+### 8.7. Ước lượng phần việc của cả tài liệu
 
 Tính theo số thứ phải làm mới, chưa quy ra ngày. Tech Lead cần xem lại.
 
@@ -312,6 +369,7 @@ Tính theo số thứ phải làm mới, chưa quy ra ngày. Tech Lead cần xem
 |---|---|---|---|
 | Bảy món và dấu hiệu | Chọn nghề sau khi rút món, lớp chỗ hỏng, cảnh chữa | 7 lớp chỗ hỏng, 4 màu và đồ gắn, 7 hình món | Ít |
 | Nối dịch vụ | Bảng món đi với dịch vụ | Không | Không |
+| Fizzo | Công thức riêng ở Xưởng, cảnh sau tổng kết, chờ kho có món thì quay lại | 1 tên lửa, 1 chân dung, 1 hình lõi đẩy, 1 tấm vé, cảnh bay một vòng | 13 câu |
 | Pim (sau MVP) | Kéo vật ngoài bãi, đơn dựng sẵn, tàu đậu cạnh cảng | 1 tàu tối đèn, 1 chân dung | 2 tới 4 câu |
 | Tàu trôi mỗi ngày (sau MVP) | Bộ sinh tàu trôi, cân thưởng | Nhiều tàu | Nhiều |
 
@@ -341,7 +399,7 @@ Một thứ nhỏ giữ cho những tối sau không giống nhau:
 | Mắm krill, Khẩu phần | Lương thực hợp lý, nhưng ăn xong không thấy con tàu đổi gì |
 | Nước khoáng, Nước làm mát | Dấu hiệu trùng với Tấm chắn nhiệt (đều là nóng), và đọc ra vẫn là nguyên liệu đóng chai |
 | Lò sưởi khoang | Đủ ba câu, nhưng làm từ đồ Trái Đất thì vướng lệnh cấm. Hòm hai đáy dùng chính lệnh cấm đó nên hay hơn |
-| Hòm hai đáy | Là thứ khách muốn, không phải thứ khách thiếu. Chuyển sang khách VIP |
+| Hòm hai đáy | Là thứ khách muốn, không phải thứ khách thiếu. Cất lại, có thể dùng cho khách VIP sau |
 | Phao dẫn đường, Đèn hiệu | Khó hiểu nhất khi nhìn hình, và dấu hiệu "đèn quét loạn" dễ lẫn với Pin. gd-qa đọc bằng mắt người lạ cũng thấy gượng |
 
 ## 11. Phụ lục: số đo và việc phải làm
@@ -386,9 +444,9 @@ Có một chỗ phải sửa chữ, không phải sửa quyết định: `ho-so-
 | Vai | Việc |
 |---|---|
 | gd-economy | Cân lại giá để Tally mỗi phiên lệch không quá 10% so với 1.168 tới 1.189. `lapMenu()` trong sim chỉ đọc nguyên liệu đầu tiên của công thức, phải sửa trước khi đo |
-| gd-items | Đổi công thức, tên, mã CGO |
+| gd-items | Đổi công thức, tên, mã CGO. Công thức Lõi đẩy, tỉ lệ rơi đồ Trái Đất |
 | gd-ux | Bỏ chữ "Hàng ...", ghim món bán, ghi "còn cần cho động cơ" ở màn chuẩn bị |
-| gd-story | Bốn nghề, khách VIP |
+| gd-story | Bốn nghề, lời Fizzo. Soát giúp: Fizzo dùng đồ loài người ngay trong bãi vỡ thì có vướng lệnh cấm không |
 | gd-combat | Xem lý do sinh học của Driftmoth và Skitter Ray |
 | Dev | Món có Driftlife đang bỏ qua nguyên liệu thứ hai (`trade/menu.mjs`, hàm `craftable` và `planMenu`). Chọn món lúc tàu quay đầu vào dock. Lớp chỗ hỏng và cảnh chữa |
 | Art | Sau cùng, theo mục 6 |
@@ -402,7 +460,7 @@ Nguồn đầy đủ ở `nghien-cuu-hang-ban.md`.
 | Tàu và trạm thật thiếu nhất là lọc khí, vá rò khí, ắc quy khởi động, nhiên liệu sạch | Trùng bốn món: Lõi lọc khí, Bộ vá vỏ, Pin khởi động, Bình đẩy |
 | Tín hiệu ngoài đời nhìn một lần là phân biệt được, dùng cả hình lẫn màu | Mục 3.3 |
 | Chất lượng nên đến từ cách bắt | Mục 4.2 |
-| Khách đặc biệt nói một điều, cần một điều khác. Khó vì một việc cụ thể, không vì số lượng | Chờ hướng VIP, mục 8 |
+| Khách đặc biệt nói một điều, cần một điều khác. Khó vì một việc cụ thể, không vì số lượng | Fizzo, mục 8 |
 | Chưa thấy game bán hàng nào cho nhìn tàu từ ngoài rồi đoán món | Thiết kế không dựa vào việc đoán: thẻ vẫn hiện khi tàu cập, nên không đoán được cũng không sao |
 | Mỗi dấu hiệu chỉ có một đáp án thì thuộc rồi là hết chơi | Dấu hiệu ở đây là phần kể chuyện, không phải câu đố, nên thuộc rồi vẫn không mất gì. Cái mới đến từ món mở dần và khách quen (mục 9) |
 
