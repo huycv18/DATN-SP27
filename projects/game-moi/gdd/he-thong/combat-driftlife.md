@@ -214,6 +214,12 @@ Tên, cách mở, công thức và chỉ số từng cấp nằm ở [vat-pham.m
 43. **Bỏ đuổi theo loài** (LOCKED D-EXP-26). Mỗi loài có khoảng cách, độ trễ và cách quay về riêng (bảng 3.4).
 44. **HP đã mất không hồi trong chuyến** (LOCKED D-EXP-27), kể cả khi người chơi bỏ đi rồi quay lại. Bắn dở một con Arc Eel, chạy về lấy hơi rồi trở lại vẫn thấy vết thương cũ.
 45. **Đàn dùng hành vi nhóm nhẹ** (LOCKED D-EXP-33): tụ lại, cùng hướng, tránh chồng nhau, cùng báo động. Không mô phỏng hệ sinh thái.
+45a. **Con Driftmoth dạy bắt** (PROPOSED, GD-181). Ngoại lệ của luật 24 và 45, một lần mỗi thế giới, co-op dùng chung một lần.
+    - Chọn con: sau khi sửa Khoang neo và người chơi có mang Tether, con Driftmoth gần nhất lúc người chơi vào cách 7 u. Chọn rồi thì giữ đúng con đó, dấu hướng dẫn cũng chỉ vào nó.
+    - Đứng yên tối đa 20 giây, chỉ đếm khi người chơi ở trong 7 u. Hết giờ thì nó trở lại hành vi thường.
+    - Trong lúc đó nó không bỏ chạy, kể cả khi bị bắn, tuột luồng hay con cùng đám bị bắn. Các con khác trong đám vẫn tản ra. Nó không dẫn đàn.
+    - Đang bị giữ thì vẫn bị hút về phía người. HP, sát thương, thời gian giữ, Grace Period và sao theo luật thường, bắn quá tay thì vẫn chết.
+    - Tính là đã dùng khi con đó bị bắt, chết, hoặc hết 20 giây. Bay ngang rồi đi thì chuyến sau vẫn còn. Bản lưu cũ đã từng bắt Driftlife thì coi như đã dùng.
 46. **Số lượng trộn cá thể lẻ và đàn** theo loài và môi trường (LOCKED D-EXP-35). Nơi đặt và mật độ do [map.md](map.md) giữ. Nguyên tắc rải có kiểm soát theo zone là LOCKED D-EXP-50.
 47. **Đêm dùng đúng 4 loài của ngày**, đổi tỷ lệ và nơi xuất hiện, không mặc định nguy hiểm hơn (LOCKED D-C1-08, D-EXP-54).
 48. **Chọn mục tiêu**: mặc định nhắm người gần nhất (PROTOTYPE). Loài phản công nhắm người vừa đánh nó, nhớ trong 3 giây (REFERENCE).
@@ -974,6 +980,7 @@ Dữ kiện Dave the Diver từ `docs/knowledge/indie/06-dave-the-diver-cau-truc
 
 | Ngày | Thay đổi | Lý do | Ai |
 |---|---|---|---|
+| 2026-12-29 | Luật 45a: con Driftmoth đầu tiên sau khi sửa neo đứng yên tối đa 20 giây và không bỏ chạy, một lần mỗi thế giới. Số chưa sim, chưa chơi thử | Dạy bắt bằng tình huống thay cho câu chữ, GDM duyệt qua gd-ux (GD-181) | gd-combat |
 | 2026-12-29 | Luật 66d: chỉ chuột vào hình Scrapmaw ở pha 2 là ngắm vào tâm thân | Lõi của hình 3D cao 2,5 u, chỉ vào lõi mà bắn trượt. GDM duyệt cho bản 146 (GD-169) | gd-combat |
 | 2026-12-29 | Mục 2.12: vùng va chạm pha 2 to theo hình mới, bán kính thân 1,4 thành 2 u, vệt lao 4 u, lõi 1,6 u, quét đuôi 3,6 u. Báo cú hãm 1,0 thành 1,25 giây, cú đâm 1,1 thành 1,4. Trần luật 72a 0,2 thành 0,25 giây. Mục 2.10: khung điện thoại pha 2 là 5,4, lệch tối đa 6 u, thêm dấu lõi. Chạy lại sim | Lead chê pha 2 bé, không đáng sợ bằng pha 1 (GD-167) | gd-combat |
 | 2026-12-29 | Luật 72a: mỗi lần thua Scrapmaw thì lần sau báo đòn lâu hơn 0,05 giây, tối đa 0,2. Chạy lại bảng sim, lần đánh đầu không đổi | Sim chương cho người mới 9 tới 12 lần đánh, 4 tới 7% kẹt chương. GDM đặt đích không quá 5 lần và dưới 1% kẹt (GD-164) | gd-combat |
