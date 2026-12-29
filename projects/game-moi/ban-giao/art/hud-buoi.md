@@ -1,36 +1,24 @@
-# Hình dải buổi trong ngày (GD-178)
+# Đồng hồ buổi trên HUD trạm (GD-178)
 
-**Tạm dừng nối (2026-12-29):** Lead bỏ dải ba ô, đổi sang mặt đồng hồ ở góc, đang chờ chọn phương án. Ba hình buổi trong `buoi-h.webp` vẫn dùng lại.
+Lead chọn phương án A, ba múi, 2026-12-29. Chỉ hiện trong trạm. Xem trước: `art/C/35-hud-buoi/to-dong-ho.png`. Chỗ đặt và luật theo `ux-ui.md`.
 
-Đủ hình cho dải Sáng, Chiều, Tối và ô buổi lúc bay, vào bản 147. gd-ux và GDM duyệt 2026-12-29. Xem trước: `art/C/35-hud-buoi/to-buoi.png`, hàng dưới là cỡ thật trên điện thoại. Luật và chỗ đặt theo `ux-ui.md`, mục "Buổi trong ngày".
+Hình: `greybox-web/anh/ui/dong-ho-buoi.webp`, bảng máy đọc `dong-ho-buoi.json`. Một file sáu ô xếp ngang, mỗi ô 76 px ở 962 x 325, nét gấp 3. Máy tính nhân 1,6. Mặt đồng hồ đường kính 56 px nằm giữa ô.
 
-Số ghi theo px ở 962 x 325, máy tính nhân 1,6. Hình nét gấp 3. Bảng máy đọc: `greybox-web/anh/ui/buoi.json`.
+## Thứ tự vẽ
 
-| File trong `anh/ui/` | Là gì | Cách dùng |
+Các ô chồng đúng lên nhau, cùng tâm.
+
+| Lớp | Ô | Ghi chú |
 |---|---|---|
-| `buoi-h.webp` | 9 hình một màu, ô 24 px xếp ngang | Làm `mask-image`, tô màu bằng CSS |
-| `buoi-nay.webp` | Ô đang ở, nền kem viền cam | Khung co giãn, `cat` 45, `vien` 15, `tran` 4 |
-| `buoi-toi.webp` | Ô chưa tới | Như trên |
-| `buoi-xong.webp` | Ô đã dùng | Như trên |
-| `buoi-doi.webp` | Mũi tên lúc đổi buổi | 90 x 12 |
-
-Khung dài, tấm dòng chữ và ô buổi lúc bay dùng lại `dt-tam-tron.webp` đang có, không vẽ mới.
-
-## Màu
-
-| Chỗ | Màu |
-|---|---|
-| Hình và chữ ô đang ở | `#1D2045` |
-| Hình và chữ ô chưa tới | `#AAB6DC` |
-| Hình buổi ở ô đã dùng | `#6F78A8` |
-| Về được, đã bán, sửa neo | `#8FE0B0` |
-| Thất bại | `#FF9A5A` |
-| Bỏ qua | `#C6CDEB` |
+| 1 | `mat` | Vành đinh tán, ba múi đang tắt |
+| 2 | `sang`, `chieu` hoặc `toi` | Chỉ vẽ múi của buổi đang ở |
+| 3 | `kim` | Xoay quanh tâm ô: Sáng -60 độ, Chiều 60, Tối 180. 0 là chỉ lên, chiều dương theo kim đồng hồ |
+| 4 | `bien` | Dời xuống 34 px |
+| 5 | Chữ "Ngày {n}" | Cỡ 13, đậm 700, màu `#EAF1FF`, giữa biển |
 
 ## Lưu ý
 
-- Thứ tự hình trong `buoi-h`: sang, chieu, toi, chuyen, ban, ve, hong, bo, neo.
-- Cỡ trong danh sách là cỡ nét, ô có lề. Hình buổi 22 px thì đặt ô 24 px.
-- Ô đang ở rộng 100 px, hình việc bên trong 16 px.
-- Hình một màu không có viền mực, vì phải đổi màu trên cả nền kem lẫn nền chàm. Nét hơi run để cùng bộ với HUD.
-- Bản máy tính chưa nạp `dt-tam-tron`, Dev thêm vào lúc nối.
+- Kim đứng yên giữa hai lần đổi buổi, không rung, không nhích dần. Nếu không người chơi tưởng thời gian đang chạy.
+- Đổi buổi thì xoay kim theo chiều kim đồng hồ, múi cũ tắt, múi mới sáng.
+- Biển vừa tới "Ngày 99". Từ ngày 100 thì hạ cỡ chữ còn 12.
+- Hình dải ba ô cũ đã gỡ khỏi `anh/ui`, giữ ở `art/C/35-hud-buoi/dai-ba-o/`.

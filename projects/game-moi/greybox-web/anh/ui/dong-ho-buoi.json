@@ -1,0 +1,35 @@
+{
+ "ghi_chu": "GD-178. px ở 962 x 325, hình nét gấp 3, máy tính nhân 1,6. Mỗi ô 76 px, đồng hồ đường kính 56 nằm giữa ô.",
+ "file": "ui/dong-ho-buoi.webp",
+ "net": 3,
+ "o": 76,
+ "thuTu": [
+  "mat",
+  "sang",
+  "chieu",
+  "toi",
+  "kim",
+  "bien"
+ ],
+ "veTheoThuTu": [
+  "mat",
+  "múi đang ở",
+  "kim",
+  "bien",
+  "chữ"
+ ],
+ "gocKim": {
+  "sang": -60,
+  "chieu": 60,
+  "toi": 180
+ },
+ "bien": {
+  "xuong": 34,
+  "rong": 68,
+  "cao": 20,
+  "chu": "Ngày {n}",
+  "coChu": 13,
+  "dam": 700,
+  "mau": "#EAF1FF"
+ }
+}

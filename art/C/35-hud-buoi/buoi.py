@@ -1,5 +1,5 @@
-"""Hình dải buổi trong ngày trên HUD (GD-178, ART-94). Cùng bộ vẽ với mảnh điện thoại (32-ui-dien-thoai/manh.py), không sinh ảnh. Đơn vị là px ở 962 x 325, xuất gấp 3.
-python -B -X utf8 buoi.py -> greybox-web/anh/ui/buoi-*.webp, buoi.json, to-buoi.png để soi"""
+"""ĐÃ BỎ, Lead chọn đồng hồ ba múi (dong_ho.py, lấy hình mặt trời và trăng từ đây). Hình dải buổi trong ngày trên HUD (GD-178, ART-94). Cùng bộ vẽ với mảnh điện thoại (32-ui-dien-thoai/manh.py), không sinh ảnh. Đơn vị là px ở 962 x 325, xuất gấp 3.
+python -B -X utf8 buoi.py -> dai-ba-o/"""
 import sys, pathlib, json
 D = pathlib.Path(__file__).resolve().parent; sys.dont_write_bytecode = True; sys.path.insert(0, str(D.parent / "32-ui-dien-thoai"))
 import numpy as np, manh as M, ve
@@ -59,8 +59,8 @@ def to_soi(H, KH, mt, ra):
     o.paste(mt, (x + 20, 92 * K * 4 + 40), mt); dd.text((1040, 92 * K * 4 + 220), "1:1 trên điện thoại", "#FFFFFF", F(8, 600)); o.save(ra)
 
 if __name__ == "__main__":
-    ra = ANH / "ui"; H = {k: hinh(v[0]) for k, v in HINH.items()}; KH = {k: khung_(k) for k in KHUNG}; mt = mui_ten(); c = O * K; to = Image.new("RGBA", (c * len(H), c)); [to.paste(i, (n * c, 0)) for n, i in enumerate(H.values())]
+    ra = D / "dai-ba-o"; H = {k: hinh(v[0]) for k, v in HINH.items()}; KH = {k: khung_(k) for k in KHUNG}; mt = mui_ten(); c = O * K; to = Image.new("RGBA", (c * len(H), c)); [to.paste(i, (n * c, 0)) for n, i in enumerate(H.values())]
     luu = lambda i, t: i.save(ra / f"{t}.webp", quality=92, alpha_quality=100, method=6); luu(to, "buoi-h"); [luu(i, f"buoi-{k}") for k, i in KH.items()]; luu(mt, "buoi-doi")
     (ra / "buoi.json").write_text(json.dumps(dict(ghi_chu="GD-178. px ở 962 x 325, hình nét gấp 3, máy tính nhân 1,6.", net=K, hinh=dict(file="ui/buoi-h.webp", o=O, thuTu=list(H), co={k: v[1] for k, v in HINH.items()}, nghia={k: v[2] for k, v in HINH.items()}),
         khung={k: dict(file=f"ui/buoi-{k}.webp", cat=(G + 4) * K, vien=G + 4, tran=4, dung=v) for k, v in KHUNG.items()}, muiTen=dict(file="ui/buoi-doi.webp", rong=90, cao=12)), ensure_ascii=False, indent=1) + "\n", "utf8", newline="\n")
-    to_soi(H, KH, mt, D / "to-buoi.png"); print({f.name: f.stat().st_size for f in sorted(ra.glob("buoi*"))})
+    to_soi(H, KH, mt, ra / "to-buoi.png"); print({f.name: f.stat().st_size for f in sorted(ra.glob("buoi*"))})
