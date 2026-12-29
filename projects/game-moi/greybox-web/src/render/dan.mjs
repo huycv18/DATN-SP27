@@ -254,7 +254,6 @@ export function createPainter(g, makeCanvas) {
     g.drawImage(san, cho(box.x0, X(0), SCREEN_W / 2) / net, cho(box.y0, Y(0), SCREEN_H / 2) / net, san.width / net, san.height / net);
     return true;
   }
-  let dom = null; // tờ dùng lại cho đốm sáng quanh chỗ trúng
   // Khung này hết giờ thì trả hình rỗng, viền hiện ở khung sau.
   function ringOf(img, pad, mau = MAU.ink) {
     return phu.lay(img, `${pad}|${mau}`, () => (laLon(img) && globalThis.requestAnimationFrame ? vienLon(img, pad, mau) : hang.lam(() => {
@@ -282,16 +281,16 @@ export function createPainter(g, makeCanvas) {
       return nong.laTrong(san) || (ringed && laLon(san) && ringOf(san, leVien(san, box)) === rong);
     },
     // box là khung trong tọa độ màn cơ sở. ringed: thêm viền ngoài 2 px ở size 5.
-    // nhip: chuyển động của Driftlife { dx, dy, xoay, sx, sy, uon, pha } theo u, lat: lật ngang, loe: 0 đến 1 chớp trắng khi trúng đòn, tai: { x, y, r } px màn thì chỉ sáng quanh đó, vien: { mau, muc } viền sáng ngoài hình, sam: 0 đến 1 tối đi.
-    sprite(cam, img, box, alpha = 1, ringed = false, { nhip = null, lat = false, loe = 0, sam = 0, tai = null, vien = null } = {}) {
+    // nhip: chuyển động của Driftlife { dx, dy, xoay, sx, sy, uon, pha } theo u, lat: lật ngang, loe: 0 đến 1 chớp trắng khi trúng đòn, sanTrang: dựng sẵn tấm trắng cho loe (xúc tu, ảnh lớn dựng dần), vien: { mau, muc } viền sáng ngoài hình, sam: 0 đến 1 tối đi.
+    sprite(cam, img, box, alpha = 1, ringed = false, { nhip = null, lat = false, loe = 0, sam = 0, vien = null, sanTrang = false } = {}) {
       // Cả viền cũng làm từ bản đã giải nén, đừng bắt trình duyệt giải nén file gốc trong khung vẽ. Hình đã cắt mảnh thì để nguyên: qua nong() là ghép lại cả tấm mỗi khung.
       if (!img.manh && !img.song) img = laLon(img) ? nong.lay(img) : nong(img);
       if (nong.laTrong(img)) return;
       const { k, X, Y } = place(cam);
       const moCu = g.globalAlpha;
-      if (nhip || lat || loe || sam || vien || img.song) g.save(); // hình đứng yên chỉ đổi độ mờ, trả lại bằng tay: save() mỗi hình tích thành hàng trăm MB rác (GD-129)
+      if (nhip || lat || loe || sam || vien || sanTrang || img.song) g.save(); // hình đứng yên chỉ đổi độ mờ, trả lại bằng tay: save() mỗi hình tích thành hàng trăm MB rác (GD-129)
       g.globalAlpha = moCu * alpha;
-      if (nhip || lat || loe || sam || vien || img.song) {
+      if (nhip || lat || loe || sam || vien || sanTrang || img.song) {
         const unit = (box.x1 - box.x0) / img.width;
         const u = 108 * k;
         const n = nhip ?? { dx: 0, dy: 0, xoay: 0, sx: 1, sy: 1, uon: 0 };
@@ -325,25 +324,11 @@ export function createPainter(g, makeCanvas) {
         const toi = muc(night, 1);
         dat(!img.song ? nong(tinted(img, toi)) : toi ? phuMau(img, nightFill(toi), 1) : img, 0);
         if (sam && !img.song) { g.save(); g.globalAlpha *= sam; dat(ringOf(img, 0, MAU.sky), 0); g.restore(); } // hình ghép sống đã tô trong khop.mjs
+        if (sanTrang && !img.song) ringOf(img, 0, '#FFFFFF');
         if (loe) {
           g.globalAlpha *= loe;
           const trang = img.song ? phuMau(img, '#FFFFFF', 2) : ringOf(img, 0, '#FFFFFF');
-          if (!tai) dat(trang, 0);
-          else { // chỉ giữ phần trắng quanh chỗ trúng
-            dom ??= makeCanvas(1, 1);
-            if (dom.width < img.width || dom.height < img.height) { dom.width = Math.max(dom.width, img.width); dom.height = Math.max(dom.height, img.height); }
-            const c = dom.getContext('2d');
-            const [cx, cy, r] = [img.width / 2 + ((tai.x - gx) * (lat ? -1 : 1)) / (unit * k), img.height / 2 + (tai.y - gy) / (unit * k), tai.r / (unit * k)];
-            const nen = c.createRadialGradient(cx, cy, 0, cx, cy, r);
-            nen.addColorStop(0, '#FFFFFF');
-            nen.addColorStop(1, '#FFFFFF00');
-            c.globalCompositeOperation = 'copy';
-            c.fillStyle = nen;
-            c.fillRect(0, 0, img.width, img.height);
-            c.globalCompositeOperation = 'destination-in';
-            c.drawImage(trang, 0, 0);
-            g.drawImage(dom, 0, 0, img.width, img.height, (-img.width * unit * k) / 2, (-img.height * unit * k) / 2, img.width * unit * k, img.height * unit * k);
-          }
+          dat(trang, 0);
         }
         g.restore();
         return;

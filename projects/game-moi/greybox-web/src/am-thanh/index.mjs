@@ -123,7 +123,9 @@ export function createAmThanh(ctx, {
   nghe('gear:shot', ({ id }) => { if (BAN[id]) may.phat(BAN[id]); });
   let khoanO = null; let khoanNhip = false; // node đang khoan, và đã tới nhịp hư hại đầu chưa
   nghe('node:damage', () => { const ma = ctx.gear?.slots?.[ctx.gear.active]; if (ma === KHOAN) khoanNhip = true; else if (CAT[ma]) may.phat(CAT[ma]); });
-  nghe('gear:shot', ({ hitId }) => { if (hitId === 'BS-1' && !ctx.boss?.exposed) may.phat('SFX_Boss_Armor_Clank'); });
+  nghe('gear:shot', ({ id, hitId }) => { // bắn chỗ không ăn: vỏ đang khép, xúc tu bằng súng khác Tether (GD-165)
+    if ((hitId === 'BS-1' && !ctx.boss?.exposed) || (hitId?.startsWith?.('BS-1:') && id !== 'TOL-601')) may.phat('SFX_Boss_Armor_Clank');
+  });
   nghe('door:open', ({ by }) => { if (by === 'socket') may.phat('SFX_Door_Unlock'); });
   nghe('boss:down', () => may.phat('SFX_Core_Break'));
   nghe('boss:vach', () => may.phat('SFX_Door_Thumping', { muc: 1 })); // đâm vách: mượn tiếng nện cửa (GD-164)

@@ -82,17 +82,6 @@ export function drawAttackOutline(g, cam, attacks) {
   g.setLineDash([]);
 }
 
-// Vòng phóng của lõi khi nó sẵn sàng: chỗ cần dụ Scrapmaw vào.
-export function drawCoreRange(g, cam, boss) {
-  if (!boss?.core?.ready) return;
-  path(g, screenPoly(cam, circle(boss.core.x, boss.core.z, boss.core.range), 0));
-  g.setLineDash([6, 10]);
-  g.strokeStyle = 'rgba(232, 163, 61, 0.8)';
-  g.lineWidth = 2;
-  g.stroke();
-  g.setLineDash([]);
-}
-
 export const creatureHeight = (c) => (c.part === 'body' ? BOSS_BODY.height : c.part === 'anchor' ? BOSS_ANCHOR.height : (SPECIES[c.speciesId] ?? UNKNOWN).height);
 
 function creatureColor(c) {

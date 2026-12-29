@@ -184,7 +184,8 @@ test('khớp Scrapmaw: dáng theo pha, hướng và đòn. Lõi chỉ hiện khi
   assert.equal(p1(null, { trai: true, quay: 0.12 }), 'BS-1-p1 quayT');
   assert.equal(p1(null, { trai: true, quay: 0.2 }), 'BS-1-p1 troiT');
   assert.deepEqual(dangTrum({ state: 'p2', exposed: true }, { phase: 'active' }), ['BS-1-p2', 'mo']);
-  assert.deepEqual(dangTrum({ state: 'p2', staggered: true, exposed: true }, null), ['BS-1-p2', 'khung']);
+  assert.deepEqual(dangTrum({ state: 'p2', staggered: true, exposed: true }, null), ['BS-1-p2', 'mo']);
+  assert.deepEqual(dangTrum({ state: 'p2', staggered: true, exposed: true }, null, { vuaDam: true }), ['BS-1-p2', 'khung']);
   for (const ma of ['BS-1-p1', 'BS-1-p2']) {
     const rig = rigCua(ma);
     for (const [dang, d] of Object.entries(DANG[ma])) for (const ten of d.hien ?? []) assert.ok(rig.boPhan.find((b) => b.ten === ten)?.an, `${dang} ${ten}`);

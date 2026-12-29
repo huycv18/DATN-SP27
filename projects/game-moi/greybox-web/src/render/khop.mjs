@@ -92,6 +92,10 @@ const LAO_P2 = { than: 22, dau: -6, dot1: -16, duoi1: -26, duoi2: -28, duoi3: -2
 const MO_VO = { voT: [-6, -0.75], voP: [6, -0.8], dau: -8, c1Goc: -28, c2Goc: 18, c3Goc: 30 };
 const KHUNG = { than: -10, voT: [-10, -0.85], voP: [10, -0.9], dau: 14, dot1: 16, c1Goc: 30, c1Khuyu: 20, c2Khuyu: -14, c3Khuyu: -10, duoi1: 20, duoi2: 24, duoi3: 26 };
 const LOI = ['khoang', 'loi', 'nut1'];
+// Gấp rưỡi LAY_DA, chặn ở tầm khớp của tấm pha 2.
+const SAU = { than: 20, dau: -14, dot1: 22, duoi1: 28, duoi2: 30, duoi3: 35, c1Goc: 45, c1Khuyu: 50, c2Goc: 40, c2Khuyu: 49, c3Goc: 40, c3Khuyu: 44 };
+const HAM = { than: -8, dau: 10, c1Goc: -35, c1Khuyu: -30, c2Goc: 34, c2Khuyu: 20, c3Goc: -36, c3Khuyu: -24, duoi1: -20, duoi2: -24, duoi3: -26 };
+const LOI_TRUNG = [...LOI, 'nut2', 'nut3']; // bộ phận chớp trắng khi lõi mất máu
 const LAO_VOT = { ...LAO_P2, than: 28, duoi1: -32, duoi2: -34, duoi3: -26, c1Goc: 50, c2Goc: 46, c3Goc: 44 };
 // Vỡ tổ và chết (Art soi bản 132, GDM chốt): dựng bằng bộ phận hai pha, không thay cả con bằng một tranh đứng im.
 const GAM_P2 = { than: -16, dau: -14, dot1: -14, duoi1: -22, duoi2: -26, duoi3: -30, c1Goc: -40, c1Khuyu: -24, c2Goc: 34, c2Khuyu: 20, c3Goc: -36, c3Khuyu: -24 };
@@ -125,6 +129,10 @@ const P2 = {
   troi: { giay: 1.2, moc: [LEN_P2, XUONG_P2] },
   bao: { giay: 1, tienDo: true, moc: [nua(LAY_DA), { ...LAY_DA, duoi3: 34 }] },
   lao: { giay: 0.25, tienDo: true, moc: [LAO_VOT, LAO_P2] },
+  // Cú đâm vách: thu người sâu hơn hẳn cú hãm, ghìm yên ở mốc cuối (GD-164).
+  baoVach: { giay: 1, tienDo: true, moc: [LAY_DA, SAU, SAU] },
+  // Cú hãm sắp tới vách: ba càng phóng ra chống.
+  ham: { giay: 1, tienDo: true, moc: [LAO_P2, HAM] },
   // Mở vỏ và khựng: đuôi và đầu đung đưa rõ để không đứng im.
   mo: { giay: 0.9, moc: [{ ...MO_VO, duoi1: 10, duoi2: 12, duoi3: 14, dau: -14 }, { ...MO_VO, c1Goc: -20, c2Goc: 10, c3Goc: 22, duoi1: -6, duoi2: -8, duoi3: -8, dau: 0 }], hien: LOI },
   khung: { giay: 1.2, moc: [KHUNG, { ...KHUNG, than: -4, duoi1: 12, duoi2: 14, duoi3: 16, dau: 4 }], hien: [...LOI, 'nut2', 'nut3'] },
@@ -165,14 +173,17 @@ export const LE_RIENG = { 'DL-G05': [440, 130] };
 
 
 /** Tấm khớp và dáng của Scrapmaw. trai: đang quay sang trái màn hình. trung: neo vừa bị bắn. doi: giây từ lúc đổi trạng thái. tam: ép tấm lúc mờ chéo. */
-export function dangTrum({ state, staggered, exposed }, don, { trai = false, trung = false, quay = Infinity, doi = 0, tam } = {}) {
+export function dangTrum({ state, staggered, exposed }, don, { trai = false, trung = false, quay = Infinity, doi = 0, tam, vuaDam = false, ham = 0 } = {}) {
   const phase = don?.phase;
   if (state === 'transition') {
     if ((tam ?? (doi < 1.2 ? 'p1' : 'p2')) === 'p2') return ['BS-1-p2', doi < 1.35 ? 'gam' : 'lao'];
     return ['BS-1-p1', `${doi < 0.5 ? 'vo' : 'noi'}${trai ? 'T' : ''}`];
   }
   if (state === 'dead') return ['BS-1-p2', doi < 0.3 ? 'sung' : doi < GIAY_LOI_VO ? 'bung' : 'ru'];
-  if (state === 'p2') return ['BS-1-p2', staggered ? 'khung' : exposed ? 'mo' : phase === 'telegraph' ? 'bao' : phase === 'active' ? 'lao' : 'troi'];
+  if (state === 'p2') {
+    if (staggered || exposed) return ['BS-1-p2', vuaDam ? 'khung' : 'mo']; // dồn người vào vách rồi mới ngửa lên mở vỏ
+    return ['BS-1-p2', phase === 'telegraph' ? (don.name === 'scrapmaw_charge_wall' ? 'baoVach' : 'bao') : ham > 0 ? 'ham' : phase === 'active' ? 'lao' : 'troi'];
+  }
   if (trung) return ['BS-1-p1', 'trung'];
   if (quay < 0.18) return ['BS-1-p1', (quay < 0.09 ? !trai : trai) ? 'quayT' : 'quay'];
   const d = phase === 'telegraph' ? 'bao' : phase === 'active' ? 'danh' : 'troi';
@@ -274,7 +285,7 @@ export function themGoc(goc, ma, { tho = 0, rung = 0, vay = 0 }) {
  * Vẽ các bộ phận vào c, gốc tọa độ là góc trên trái của khung (mật độ của rig). Cùng phép ghép với rap() trong cat.py.
  * Có ảnh viền thì vẽ hết viền trước rồi mới vẽ ảnh thường. nhuom(b) trả hình thay thế cho bộ phận bị đổi màu, hoặc null.
  */
-export function ghepKhop(c, rig, anh, goc, { vien = null, nhuom = null, hien = [], sang = 0, nghi = 1 } = {}) { // sang: độ sáng cộng thêm của lõi. nghi: phần dáng nghỉ của dải uốn
+export function ghepKhop(c, rig, anh, goc, { vien = null, nhuom = null, chop = null, hien = [], sang = 0, nghi = 1 } = {}) { // chop: { bo, muc, hinh } phủ trắng bộ phận trúng đòn // sang: độ sáng cộng thêm của lõi. nghi: phần dáng nghỉ của dải uốn
   const ten = new Map(rig.boPhan.map((b) => [b.ten, b]));
   const bien = (b) => {
     if (b.cha) bien(ten.get(b.cha));
@@ -305,6 +316,11 @@ export function ghepKhop(c, rig, anh, goc, { vien = null, nhuom = null, hien = [
       bien(b);
       if (thay) c.drawImage(thay, b.dat[0], b.dat[1]);
       else c.drawImage(lop, x, y, w, h, b.dat[0], b.dat[1], w, h);
+      if (lop === anh && chop?.bo.includes(b.ten)) { // ngay sau bộ phận đó, phần che nó vẫn che được
+        c.globalAlpha = chop.muc;
+        c.drawImage(chop.hinh(b), b.dat[0], b.dat[1]);
+        c.globalAlpha = 1;
+      }
       if (sang && lop === anh && b.ten === 'loi') {
         c.globalCompositeOperation = 'lighter';
         c.globalAlpha = sang;
@@ -319,14 +335,14 @@ export function createKhop(makeCanvas) {
   const kho = new Map(); // khóa -> canvas ghép của một con, thứ tự chèn là thứ tự dùng gần nhất
   const soCua = new WeakMap(); // mục hình -> số, để hai mục cùng loài không đè nhau
   let soMuc = 0;
-  const toMau = (anh, { mau, bo }) => (b) => {
+  const toMau = (anh, { mau, bo, dam = 0.75 }) => (b) => {
     if (!bo.includes(b.ten)) return null;
     const [x, y, w, h] = b.o;
     const cv = makeCanvas(w, h);
     const c = cv.getContext('2d');
     c.drawImage(anh, x, y, w, h, 0, 0, w, h);
     c.globalCompositeOperation = 'source-atop';
-    c.globalAlpha = 0.75;
+    c.globalAlpha = dam;
     c.fillStyle = mau;
     c.fillRect(0, 0, w, h);
     return cv;
@@ -339,7 +355,7 @@ export function createKhop(makeCanvas) {
   };
   return {
     /** Ghép thẳng mỗi khung màn: cánh, thân, đuôi mượt cùng nhịp với thân trôi (GD-162). khoa: mỗi con một canvas. */
-    song(entry, ma, dang, pha, box, { sang, khoa = '', goc, hien, sam } = {}) {
+    song(entry, ma, dang, pha, box, { sang, khoa = '', goc, hien, sam, chop = 0 } = {}) {
       const d = DANG[ma][dang];
       const rig = entry.khop;
       const tiLe = entry.pxPerU / rig.pxPerU;
@@ -363,7 +379,8 @@ export function createKhop(makeCanvas) {
       c.translate(lx, ly);
       c.scale(tiLe, tiLe);
       const g = goc ?? gocCua(ma, dang, pha);
-      ghepKhop(c, rig, entry.khopAnh, g, { hien: hien ?? d.hien, sang, nghi: g.nghiDai?.[0], vien: entry.khopVien, nhuom: d.to && nhuomCu(entry, dang, d.to) });
+      const trang = chop ? { bo: LOI_TRUNG, muc: chop, hinh: nhuomCu(entry, 'chop', { mau: MAU.player, bo: LOI_TRUNG, dam: 1 }) } : null;
+      ghepKhop(c, rig, entry.khopAnh, g, { chop: trang, hien: hien ?? d.hien, sang, nghi: g.nghiDai?.[0], vien: entry.khopVien, nhuom: d.to && nhuomCu(entry, dang, d.to) });
       if (sam) { // mỗi con một độ tối, tô thẳng vào canvas cho đỡ một bản sao mỗi khung
         c.setTransform(1, 0, 0, 1, 0, 0);
         c.globalCompositeOperation = 'source-atop';

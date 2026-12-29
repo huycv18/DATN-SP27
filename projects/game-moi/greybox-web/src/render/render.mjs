@@ -13,7 +13,7 @@ import { createStreaks } from './bui.mjs';
 import { isCinder, cinderFloor, drawFloor, drawPortals, drawRope, PROP_SHAPES, UNKNOWN_PROP, SOLID_PROP_COLOR } from './cinder.mjs';
 import { hazardKind, stripPoly, drawHazardFloor, drawHazardOutline, createArrows, conDich } from './hazard.mjs';
 import {
-  attacksOf, trangLoi, drawAttackFill, drawAttackOutline, drawCoreRange, creatureHeight, drawCreature, drawCreatureMarks, createTenLoai,
+  attacksOf, trangLoi, drawAttackFill, drawAttackOutline, creatureHeight, drawCreature, drawCreatureMarks, createTenLoai,
   drawAnchorChains, drawDrop, drawDropLabel, drawNodeWear,
   SPECIES, FLY, drawCreatureCue, drawIcon,
 } from './song.mjs';
@@ -46,6 +46,7 @@ import { createTroi, SAO_TROI } from './troi.mjs';
 import { createDapDenh, lech } from './dap-denh.mjs';
 import { MAU_CANVAS, phongCanvas } from '../ui/mau.mjs';
 import { createNhac } from './nhac.mjs';
+import { createTrumTrung } from './trum-trung.mjs';
 import { drawPort, portCamera, CANH_CANG } from './cang.mjs';
 import { drawTram } from '../tram/ve.mjs';
 import { maCanh, PHONG } from '../tram/index.mjs';
@@ -284,7 +285,8 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   // Vỡ tổ: giây 1,2 tới 2 trượt khỏi trụ, cỡ thu dần. Đầu pha 1 to hơn đầu pha 2 chừng 1,66 lần.
   const truot = (time) => { const k = Math.max(0, Math.min(1, (time - bossCu.luc - 1.2) / 0.8)); return k * k * (3 - 2 * k); };
   // Giờ lấy đà của từng đòn (bảng của Dev 3, GD-148): view đòn không mang theo.
-  const GIAY_BAO = { scrapmaw_stab: 1, scrapmaw_sweep_near: 1.3, scrapmaw_whip: 1.1, scrapmaw_charge_long: 1, scrapmaw_charge_repeat: 1, scrapmaw_tail: 1 };
+  const giayBao = (ten) => ctx.c1?.AttackPattern?.find((p) => p.AttackPatternID === ten)?.TelegraphDuration || 1;
+  const trumTrung = createTrumTrung();
   let neoLuc = -9; let quayLuc = -9; let trumTrai = true; // Scrapmaw: lần cuối neo trúng đạn, đang quay sang bên nào
   const dungCu = createDungCu(ctx, { calm: giamChuyenDong, makeCanvas, hinh: (ten, opts) => findImage([ten], opts) });
   const anhSang = createAnhSang({ g, ctx, makeCanvas, itNhay });
@@ -805,12 +807,12 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       if (d?.dang !== dang) dangCu.set(cr.id, { dang, luc: d ? time : -1 });
       const doi = time - dangCu.get(cr.id).luc;
       if (nhip && !cr.part && !rig && !giamChuyenDong() && doi >= 0 && doi < 0.1) { const k = 0.85 + 1.5 * doi; nhip = { ...nhip, sx: nhip.sx * k, sy: nhip.sy * k }; }
-      // Trúng đòn: Driftlife sáng tối đa một nửa, Scrapmaw và neo chỉ sáng nhẹ quanh chỗ trúng (Art, GD-121). Viền sáng một nhịp.
-      const giay = cr.part ? 0.1 : 0.15;
-      const sangLen = t >= 0 && t < giay ? 1 - t / giay : 0;
-      const cho = sangLen && cr.part ? dungCu.choVua(cr.id) : null;
-      const diem = cr.part && cam.toScreen(cho?.x ?? cr.x, cho?.z ?? cr.z, cho?.h ?? 0.8);
-      return { nhip, lat: !cr.part && !!huongCu.get(cr.id), loe: (cr.part ? 0.25 : 0.5) * sangLen, tai: diem && { ...diem, r: 90 * cam.scale() }, vien: sangLen ? { mau: '#FFFFFF', muc: 0.7 * sangLen } : null, sam: cr.part ? 0 : 0.16 * rieng(`${cr.id}:sam`) };
+      // Trúng đòn: Driftlife sáng tối đa một nửa và viền sáng một nhịp (Art, GD-121). Scrapmaw và neo chớp trắng đúng bộ phận (GD-165):
+      // xúc tu là cả tấm của nó, thân có khớp thì phủ trong khop.mjs (song.khop.chop).
+      const sangLen = !cr.part && t >= 0 && t < 0.15 ? 1 - t / 0.15 : 0;
+      const { muc: chop, mat } = cr.part ? trumTrung.trung(cr.id, cr.hp, time, giamChuyenDong()) : { muc: 0, mat: false };
+      if (mat) dungCu.tia(cr.id); // trắng và tia trắng nghĩa là có mất máu (GD-165)
+      return { nhip, lat: !cr.part && !!huongCu.get(cr.id), loe: cr.part ? (rig ? 0 : chop) : 0.5 * sangLen, chop, sanTrang: cr.part === 'anchor', vien: sangLen ? { mau: '#FFFFFF', muc: 0.7 * sangLen } : null, sam: cr.part ? 0 : 0.16 * rieng(`${cr.id}:sam`) };
     };
     // Tay vươn theo vệt của đòn Đâm càng và Quật xúc tu. Chỉ về phía sau màn thì vẽ dưới thân.
     const tayCua = (cam, cr) => {
@@ -868,20 +870,25 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         if (Math.abs(ben) > 0.25 && trumTrai !== ben < 0 && time - quayLuc >= 0.4 && !ctx.boss.exposed) { trumTrai = ben < 0; quayLuc = time; }
         const tu = time - neoLuc;
         const doi = time - bossCu.luc; // giây từ lúc đổi trạng thái trùm
-        const [ma, d] = dangTrum(ctx.boss, a, { trai: trumTrai, trung: tu >= 0 && tu < 0.45, quay: time - quayLuc, doi, tam });
+        const { vuaDam, ham } = trumTrung.truoc(ctx, cr, time);
+        const [ma, d] = dangTrum(ctx.boss, a, { trai: trumTrai, trung: tu >= 0 && tu < 0.45, quay: time - quayLuc, doi, tam, vuaDam, ham });
         const { giay, motLan, tienDo } = DANG[ma][d];
         const giam = giamChuyenDong();
         // Lấy đà và đánh chạy theo giờ của đòn, dáng khác theo đồng hồ chung. Giảm chuyển động vẫn giữ lấy đà và đánh vì đó là thông tin né.
         const tuLuc = d.startsWith('vo') ? 0 : d.startsWith('noi') ? 0.5 : d === 'gam' ? 1.2 : d === 'ru' ? 0.6 : ctx.boss.state === 'transition' ? 1.35 : null; // dáng chạy theo giờ vỡ tổ, chết
         const pha = tienDo && tuLuc !== null ? (doi - tuLuc) / giay
-          : tienDo && a ? a.t / (d.startsWith('bao') ? (GIAY_BAO[a.name] ?? 1) : giay) : giam ? 0 : motLan ? tu / giay : time / giay;
+          : d === 'ham' ? ham : tienDo && a ? a.t / (d.startsWith('bao') ? giayBao(a.name) : giay) : giam ? 0 : motLan ? tu / giay : time / giay;
         const khoa = tam ? `${cr.id}:${tam}` : cr.id; // lúc mờ chéo hai tấm nối dáng riêng
         const nho = noiCu.get(khoa) ?? noiCu.set(khoa, {}).get(khoa);
         if (ctx.boss.state === 'p2' && noiCu.has(`${cr.id}:p2`)) { Object.assign(nho, noiCu.get(`${cr.id}:p2`)); noiCu.delete(`${cr.id}:p2`); noiCu.delete(`${cr.id}:p1`); }
         const goc0 = noiDang(nho, ma, d, pha, time) ?? gocCua(ma, d, pha);
-        const goc1 = giam ? goc0 : themGoc(goc0, ma, { tho: Math.sin(time * 2.4), rung: (d.startsWith('bao') && pha > 2 / 3) || d === 'gam' || d === 'sung' || /^(vo|noi)/.test(d) ? 1.5 * Math.sin(time * 45) : 0, vay: d === 'lao' ? Math.sin(time * 18) : d === 'gam' ? 2 * Math.sin(time * 12) : 0 });
-        song.khop = { ma, dang: d, pha, goc: goc1, hien: nho.hien, khoa };
+        const goc1 = giam ? goc0 : themGoc(goc0, ma, { tho: Math.sin(time * 2.4), rung: (d.startsWith('bao') && d !== 'baoVach' && pha > 2 / 3) || d === 'gam' || d === 'sung' || /^(vo|noi)/.test(d) ? 1.5 * Math.sin(time * 45) : 0, vay: d === 'lao' ? Math.sin(time * 18) : d === 'gam' ? 2 * Math.sin(time * 12) : 0 });
+        song.khop = { ma, dang: d, pha, goc: goc1, hien: nho.hien, khoa, chop: song.chop };
         song.lat = ma === 'BS-1-p2' && trumTrai; // pha 1 tự lật đầu trong dáng, pha 2 lật cả con
+        if (ma === 'BS-1-p2') { // cú đâm vách: hình húc sát, dồn lại, vỏ rung lúc sắp khép (GD-164)
+          const v = trumTrung.sau(ctx, cam, cr, rig.khop, goc1, { dang: d, time, lat: song.lat, giam, fly: FLY });
+          song.nhip = { ...song.nhip, dx: song.nhip.dx + v.dx, dy: song.nhip.dy + v.dy, sx: song.nhip.sx * v.sx, sy: song.nhip.sy * v.sy };
+        }
         if (d === 'mo' || d === 'khung') { // lõi đập, cửa sổ A (3,2 giây) đập nhanh dần
           const qua = Math.max(0, 3.2 - ctx.boss.exposedTime);
           song.khop.sang = giamChuyenDong() ? 0.2 : 0.22 + 0.2 * Math.sin(d === 'mo' ? qua * (5 + 4 * qua) : time * 9);
@@ -1575,7 +1582,6 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       }
 
       if (ctx.game) {
-        drawCoreRange(g, cam, ctx.boss);
         if (!ctx.boss || !findImage(['BS-1'], { state: 'p1' })) drawAnchorChains(g, cam, ctx.boss);
       }
 

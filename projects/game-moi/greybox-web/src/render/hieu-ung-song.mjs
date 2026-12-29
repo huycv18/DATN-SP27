@@ -60,6 +60,8 @@ export function createHieuUngSong(ctx, vfx, { calm, hinh = () => null, makeCanva
   let [gio, loi, giayBao] = [0, null, null]; // loi: { con: giây lõi còn lộ } ở khung trước
   ctx.events.on('creature:died', (o) => { if (ctx.game) chet.push(o); });
   ctx.events.on('creature:bump', (o) => { if (ctx.game) dam.push(o); });
+  let vach = null; // Scrapmaw vừa đâm vách (GD-164)
+  ctx.events.on('boss:vach', (o) => { if (ctx.game) vach = o; });
 
   const baoTruoc = (ten) => {
     if (!giayBao && ctx.c1?.AttackPattern) giayBao = new Map(ctx.c1.AttackPattern.map((r) => [r.AttackPatternID, r.TelegraphDuration]));
@@ -136,6 +138,11 @@ export function createHieuUngSong(ctx, vfx, { calm, hinh = () => null, makeCanva
     const b = ctx.boss;
     if (!v || !b) { loi = phaBoss = chetCho = null; xacCho = 0; return; }
     const p = ctx.player ?? b;
+    if (vach) { // mảnh vỡ và bụi bật ngược khỏi vách
+      const o = { x: vach.x, z: vach.z, h: 0.9 };
+      vfx.phat('boss:vach', 'BS-1', null, { x: o.x - vach.dirX, z: o.z - vach.dirZ, h: o.h }, o);
+      vach = null;
+    }
     if (chetCho && (chetCho.con -= dt) <= 0) { const { o } = chetCho; chetCho = null; vfx.phat('boss:death', 'BS-1', 'Core', { ...o, x: p.x, z: p.z }, o); }
     for (const f of v.fx) {
       const o = !f.neo && ['hurt', 'death'].includes(f.kind) ? choLoi(f, b) : { x: f.x, z: f.z, h: f.neo ? CAO_NEO : CAO_LOI };

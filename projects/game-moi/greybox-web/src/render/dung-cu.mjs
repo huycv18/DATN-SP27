@@ -215,8 +215,8 @@ export function createDungCu(ctx, { calm, hinh = () => null, makeCanvas = null }
     /** Rung màn hình lúc này, px: phát vừa bắn, trúng đòn nặng, boss đổi pha. */
     rung: () => Math.max(calm() ? 0 : (ban?.so.ShakePx ?? 0) * conLai(ban?.so.ShakeTime), vfx.rung() * 108),
     giuHinh: vfx.giuHinh,
-    /** Chỗ vừa trúng trên con id, { x, z, h }, null là con khác. */
-    choVua: (id) => (trung?.id === id ? trung.den : null),
+    /** Chùm tia trắng ở chỗ đạn vừa ăn vào con id (Scrapmaw, GD-165). */
+    tia(id) { if (trung?.id === id) vfx.phat('boss:trung', 'BS-1', null, { x: ctx.player.x, z: ctx.player.z, h: trung.den.h }, trung.den); },
     /** Con vừa trúng đạn xê theo hướng bắn rồi trả lại: { x, z } theo phần của HitShift, null là không xê. */
     xe(id, giay) {
       if (trung?.id !== id) return null;

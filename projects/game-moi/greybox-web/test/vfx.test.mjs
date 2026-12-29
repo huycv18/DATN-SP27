@@ -300,7 +300,7 @@ test('Scrapmaw: lõi đập không quá 3 lần mỗi giây, lộ và khép báo
   ctx.map.scene = 'cinder';
   const viec = [];
   for (const o of c1.VfxProfile) if (o.Event.startsWith('boss:')) viec.push(o.Event);
-  assert.deepEqual([...new Set(viec)].sort(), ['beat', 'break', 'close', 'crack', 'death', 'deflect', 'exposed', 'hurt', 'open', 'phase', 'recoil', 'regrow', 'roar'].map((k) => `boss:${k}`));
+  assert.deepEqual([...new Set(viec)].sort(), ['beat', 'break', 'close', 'crack', 'death', 'deflect', 'exposed', 'hurt', 'open', 'phase', 'recoil', 'regrow', 'roar', 'trung', 'vach'].map((k) => `boss:${k}`));
   const dc = createDungCu(ctx, { calm: () => false });
   const lenh = (dem) => { ctx.tick += 1; const t = ctx.tick / 50; const b = but(); dc.nhip(t); dc.veDuoi(b.g, cam, t); dc.ve(b.g, cam, ctx.player, t); return b.log.filter(([k]) => k === dem).length; };
   assert.equal(lenh('fill') + lenh('ellipse'), 0, 'lõi đóng thì không có gì');
