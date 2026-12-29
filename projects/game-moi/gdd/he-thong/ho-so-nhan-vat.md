@@ -164,7 +164,7 @@ Ingrid và Linh là model 3D và đi lại trong trạm (LOCKED, Lead 2026-12-29
 | 3 | Gặp người kia: dừng, quay mặt nhìn nhau 3 giây | Cách nhau dưới 1,2 u, không quá một lần mỗi 60 giây | Hết 3 giây, làm tiếp việc đang dở |
 | 4 | Ngoái nhìn người chơi: chỉ xoay đầu, tối đa 70 độ, mất 0,3 giây, không dừng việc | Người chơi gần nhất dưới 2 u | Người chơi ra ngoài 2,5 u |
 | 5 | Nói chuyện: dừng, quay cả người về người hỏi trong 0,4 giây | Người chơi bấm nói | Đóng khung thoại, chờ 1 giây rồi làm tiếp |
-| 6 | Về Buồng ngủ đông, ngồi cạnh buồng của mình | Cuối ngày | Sang ngày mới |
+| 6 | Nghỉ cuối ngày: đứng hoặc ngồi ở phòng của mình | Cuối ngày | Sang ngày mới |
 
 | Buổi | Ingrid | Linh |
 |---|---|---|
@@ -184,8 +184,8 @@ Ingrid và Linh là model 3D và đi lại trong trạm (LOCKED, Lead 2026-12-29
 Không làm phiền người chơi:
 
 1. Chức năng phòng mở ở máy, NPC đang ở đâu cũng dùng được.
-2. Người chơi đi xuyên qua NPC (LOCKED T5). Bỏ vùng chặn tròn 0,45 u quanh NPC (GD-136) vì người đi lại mà chặn sẽ kẹt đường.
-3. Điểm đứng cách điểm bấm máy và cửa ít nhất 0,8 u. Chỗ cấm dừng vẫn được đi ngang, không dừng quá 2 giây: ô in dấu chân trước bàn chế, khoảng sàn trước chỗ mua hàng, mọi cửa và bậc cửa, lối ra Cảng, trước buồng đang mở (chỗ bấm Ngủ). Cuối ngày ngồi cạnh tủ có chậu cây hoặc hộp cứu thương, không diễn cảnh nằm ngủ (T15). Trạm chưa có cửa sổ trong tranh nên không có việc nhìn ra cửa sổ.
+2. Người chơi đi xuyên qua NPC (LOCKED T5). Dev bỏ vùng chặn tròn 0,45 u quanh NPC (`CHAN_NPC`, GD-136) khi làm đợt này, vì người đi lại mà chặn sẽ chắn đường.
+3. Điểm đứng cách điểm bấm máy và cửa ít nhất 0,8 u. Chỗ cấm dừng vẫn được đi ngang, không dừng quá 2 giây: ô in dấu chân trước bàn chế, khoảng sàn trước chỗ mua hàng, mọi cửa và bậc cửa, lối ra Cảng, trước buồng đang mở (chỗ bấm Ngủ). Cuối ngày đứng hoặc ngồi, không diễn cảnh nằm ngủ (T15). Trạm chưa có cửa sổ trong tranh nên không có việc nhìn ra cửa sổ.
 4. Khi mũi tên mục tiêu chỉ vào một người hoặc người đó có thoại truyện chờ nói: đứng yên ở chỗ làm (phòng chưa sửa thì cạnh buồng), đi về đó nếu đang ở ngoài, mũi tên chỉ sẵn vào chỗ làm.
 5. Không tìm được đường hoặc quá giờ dự kiến 5 giây thì bỏ việc, về chỗ làm. Lúc vào cảnh trạm, NPC đã đứng sẵn ở chỗ theo buổi, không diễn đường đi.
 6. Co-op: máy host quyết chỗ đứng và việc đang làm, mọi máy thấy như nhau. Ngoái nhìn tính theo người chơi gần nhất.
