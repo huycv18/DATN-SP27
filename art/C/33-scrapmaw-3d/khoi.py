@@ -6,13 +6,13 @@ import sys, json, pathlib
 import numpy as np
 from PIL import Image
 D = pathlib.Path(__file__).resolve().parent
-PX = 170
+PX, TAM_THO = 170, True      # TAM_THO: vẽ đĩa thay tấm neo
 DA, DA_TOI, VO, RI, HONG, HONG_TOI, RANG, DOM, KIM, HO, CAP = [np.array([int(h[i:i + 2], 16) for i in (0, 2, 4)], float) for h in
     ("7A6885", "4A3E57", "AA927A", "B06A3A", "C77B7F", "4E2632", "EADCC0", "8E3440", "5C5560", "F0A92E", "8A7A6C")]
 
 # ---- Số đo. Mỗi mốc: X, Y, Z, bán kính ----
 THAN = [(-1.0, .3, -.5, .06), (-1.3, .34, .3, .2), (-.85, .42, 1.1, .34), (.2, .52, 1.42, .46), (1.2, .6, .8, .54), (1.42, .66, -.2, .58), (.82, .7, -1.16, .58), (-.2, .82, -1.38, .6), (-1.12, 1.1, -.88, .66), (-1.42, 1.56, .1, .72), (-1.0, 2.12, 1.02, .78), (.05, 2.7, 1.3, .83), (.38, 3.08, .62, .85), (.12, 3.18, -.12, .85), (0, 3.2, -.72, .86)]
-DAU = dict(tam=(0, 3.2, -.72), huong=(0, .22, -1), r=.86)          # tâm miệng, hướng miệng nhìn, bán kính vành
+DAU = dict(tam=(0, 3.24, -.74), huong=(0, .5, -1), r=1.)          # tâm miệng, hướng miệng nhìn, bán kính vành
 TRU = dict(r=.74, vong=.87, cao=2.45, bac=[(1.2, .35), (.9, .65)])      # theo hình CORE_phong_p1. bac: bán kính và độ cao mặt trên của hai bậc đế
 NEO = {"NEO-N": (-4.24, .8, 4.24), "NEO-E": (5.66, .8, 5.66), "NEO-S": (4.24, .8, -4.24)}
 GOC_XT = {"NEO-N": (-1.3, 2.0, .85), "NEO-E": (.6, 2.4, 1.3), "NEO-S": (1.3, .68, -.7)}     # chỗ xúc tu mọc khỏi thân
@@ -21,7 +21,7 @@ R_XT = [(.75, .5), (1.05, .43), (1.5, .38), (3, .32), (99, .22)]      # cách ch
 NGAN_XT = [.68, .9, 1.9, 3.6]      # nếp ở gốc và dọc xúc tu, mỗi nếp chỉ ôm nửa vòng, đừng cho chạy kín vòng kẻo thành ống ruột gà
 NGAN = [.33, .405, .48, .56, .64, .715, .79, .86, .925]      # ngấn chạy trọn vòng thân, sâu .035
 NEP = dict(cach=.3, sau=.055)      # nếp ở phía trong khúc uốn (sát trụ), mờ hết khi ra mặt ngoài
-HONG_SAU = dict(sau=1.15, dau=.8, cuoi=.14, rangTo=(12, .86, .31), rangNho=(10, .6, .27, .17))      # họng phễu, tính theo bán kính miệng. răng: số cái, cách tâm, dài, lùi vào họng
+HONG_SAU = dict(sau=1.15, dau=.8, cuoi=.14, rangTo=(10, .85, .34, 0, .15), rangNho=(8, .52, .25, .1, .095))      # họng phễu, tính theo bán kính miệng. răng: số cái, cách tâm, dài, lùi vào họng, nửa bề ngang
 # Mảnh vỏ: chỗ trên thân (0 đuôi, 1 miệng), góc quanh ống (0 là đỉnh, dương ra ngoài trụ), nửa dài (u), nửa góc (độ)
 VO_THAN = [(.53, 35, .5, 45), (.915, -8, .48, 58), (.80, 25, .42, 40)]
 DOM_THAN = [(.28, 80), (.36, 70), (.42, 95), (.485, 100), (.565, 80), (.60, 50), (.64, 100), (.69, 70), (.745, 50), (.86, 85), (.895, -80), (.955, 80), (.955, -82)]
@@ -88,7 +88,7 @@ def mieng(m, tam, h, r):
     H = HONG_SAU; g = np.linspace(0, 2 * np.pi, 1400, endpoint=False)[None, :, None]; k = np.linspace(0, 1, 420)[:, None, None]; R = r * (H["dau"] + .06 + (H["cuoi"] - H["dau"] - .06) * k ** .7); ra = o1 * np.cos(g) + o2 * np.sin(g)
     c = HONG * .8 * (1 - k ** .35) + HONG_TOI * k ** .35 * (1 - .6 * k); c = c * np.where(np.abs((k * 7 + .15 * np.sin(g * 5)) % 1 - .5) < .08, .6, 1.); m.them(tam + h * (.1 - k * H["sau"] * r) + ra * R, np.broadcast_to(-ra * .8 + h * .6, (420, 1400, 3)), np.broadcast_to(c, (420, 1400, 3)))
     m.dia(tam + h * (.12 - H["sau"] * r), 0, r * .2, h, HONG_TOI * .4)
-    for so, R, dai, lui, bk in ((*H["rangTo"], 0, .115), (*H["rangNho"], .08)):
+    for so, R, dai, lui, bk in (H["rangTo"], H["rangNho"]):
         for g in np.linspace(0, 2 * np.pi, so, endpoint=False) + (.26 if lui else 0): m.ong([(*vong(r * R, .08 - lui, g), bk), (*vong(r * R - dai * .35, .27 - lui, g), bk * .85), (*vong(r * R - dai * .8, .3 - lui, g), bk * .5), (*vong(r * R - dai, .2 - lui, g), .01)], RANG * (.8 if lui else 1), day=.005, bit=False)
 
 def dung(xoay=0., nga=0., xt=1.35):
@@ -108,7 +108,7 @@ def dung(xoay=0., nga=0., xt=1.35):
     for k, g0 in GOC_XT.items():
         g0, n0 = np.array(g0), np.array(NEO[k]); v = n0 - g0; L = np.linalg.norm(v); f = min(1, xt / L); r0 = R_THAN_XT[k]; het = min(xt, L); q = [(-.05, r0 * .9), (.2, r0 * .96), (.45, (r0 + .5) / 2)] + [(s, r) for s, r in R_XT if s < het]; q.append((het, np.interp(het, *zip(*[(min(a, L), b) for a, b in R_XT]))))
         cu = lambda c, u, g, dai, r, p, n: xep(c, np.meshgrid(g, u)[1] * dai - .05, np.meshgrid(g, u)[0], p, n, NGAN_XT, None, True); m.ong([(*(g0 + v / L * s), r) for s, r in q], DA, cu, day=.005)
-        if f == 1: m.dia(n0 - v / L * .02, 0, .62, -v / L, VO); m.dia(n0 - v / L * .06, .2, .42, -v / L, np.array([190., 215, 245]))
+        if f == 1 and TAM_THO: m.dia(n0 - v / L * .02, 0, .62, -v / L, VO); m.dia(n0 - v / L * .06, .2, .42, -v / L, np.array([190., 215, 245]))
     return m
 
 def dung2():

@@ -1469,6 +1469,63 @@
    },
    "state": "p1"
   },
+  "BS-1_NEO-N_tam": {
+   "type": "sprite",
+   "file": "tam-concept/D/BS-1_NEO-N_tam.webp",
+   "pxPerU": 108,
+   "anchorUp": 1.7,
+   "base": {
+    "r": 0.6
+   }
+  },
+  "BS-1_NEO-E_tam": {
+   "type": "sprite",
+   "file": "tam-concept/D/BS-1_NEO-E_tam.webp",
+   "pxPerU": 108,
+   "anchorUp": 1.7,
+   "base": {
+    "r": 0.6
+   }
+  },
+  "BS-1_NEO-S_tam": {
+   "type": "sprite",
+   "file": "tam-concept/D/BS-1_NEO-S_tam.webp",
+   "pxPerU": 108,
+   "anchorUp": 9.7,
+   "base": {
+    "r": 0.6
+   }
+  },
+  "BS-1_NEO-N_tam_cracked": {
+   "type": "sprite",
+   "file": "tam-concept/D/BS-1_NEO-N_tam_cracked.webp",
+   "pxPerU": 108,
+   "anchorUp": 1.7,
+   "base": {
+    "r": 0.6
+   },
+   "state": "cracked"
+  },
+  "BS-1_NEO-E_tam_cracked": {
+   "type": "sprite",
+   "file": "tam-concept/D/BS-1_NEO-E_tam_cracked.webp",
+   "pxPerU": 108,
+   "anchorUp": 1.7,
+   "base": {
+    "r": 0.6
+   },
+   "state": "cracked"
+  },
+  "BS-1_NEO-S_tam_cracked": {
+   "type": "sprite",
+   "file": "tam-concept/D/BS-1_NEO-S_tam_cracked.webp",
+   "pxPerU": 108,
+   "anchorUp": 10.7,
+   "base": {
+    "r": 0.6
+   },
+   "state": "cracked"
+  },
   "POD-INGRID": {
    "type": "sprite",
    "file": "tam-concept/D/POD-INGRID.webp",
@@ -34531,6 +34588,18 @@
    "BS-1_NEO-E",
    "BS-1_NEO-E_broken",
    "BS-1_NEO-E_cracked"
+  ],
+  "BS-1:NEO-N:tam": [
+   "BS-1_NEO-N_tam",
+   "BS-1_NEO-N_tam_cracked"
+  ],
+  "BS-1:NEO-E:tam": [
+   "BS-1_NEO-E_tam",
+   "BS-1_NEO-E_tam_cracked"
+  ],
+  "BS-1:NEO-S:tam": [
+   "BS-1_NEO-S_tam",
+   "BS-1_NEO-S_tam_cracked"
   ],
   "POD-INGRID": [
    "POD-INGRID"

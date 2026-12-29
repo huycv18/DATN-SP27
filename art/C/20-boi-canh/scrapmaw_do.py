@@ -1,5 +1,5 @@
 """ART-71 (GD-118): đồ trận Scrapmaw trong C6. Ba neo gắn vách ba trạng thái có xúc tu, trụ lõi phòng ba trạng thái, từ gpt/scrapmaw/neo-01, tru-01.
-Neo đông là gương của neo bắc. Xúc tu kéo dài tới thân Scrapmaw (kéo dọc trục, giữ bề ngang). python -B -X utf8 scrapmaw_do.py xuat | xuat-thap | commit "lời" """
+Neo đông là gương của neo bắc. Xúc tu kéo dài tới thân Scrapmaw (kéo dọc trục, giữ bề ngang). python -B -X utf8 scrapmaw_do.py xuat | xuat-thap | xuat-tam | commit "lời" """
 import json, subprocess as sp, sys, numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage as nd
@@ -38,6 +38,18 @@ def tru_thap(cao=2.45):
     e = lambda k, m: [v.pieslice([(cx - RX * k) * q, (c - R * k) * q, (cx + RX * k) * q, (c + R * k) * q], g, g + 180, fill=m) for R, g in ((RY, 0), (RX * DOC, 180))]      # nửa sau đúng góc 45 độ, để không hở với thân 3D
     e(1, "#1D1930"); e(.975, "#7A5F5B"); e(.87, "#1D1930"); e(.85, "#4E4059")
     o.alpha_composite(n.resize((W, H), Image.LANCZOS)); y0 = o.getbbox()[1]; return o.crop((0, y0, W, H)), up, px
+def tam_roi():
+    """Ba tấm neo không dính xúc tu cho Scrapmaw 3D (GD-163): cắt mặt tấm nam, tấm bắc cùng hướng, tấm đông là gương. Đặt đúng chỗ các hình BS-1_NEO cũ."""
+    im = cat(D / "gpt/scrapmaw/neo-01.png"); ra = {}
+    for i, tt in enumerate((None, "cracked")):
+        s = o_(im, i, 1); tx, ty = s.width - 91, s.height - 144; m = Image.new("L", s.size); ImageDraw.Draw(m).polygon([(tx + a, ty + b) for a, b in ((-94, -70), (94, -153), (94, 66), (-94, 148))], fill=255); a = np.array(s); a[..., 3] = np.minimum(a[..., 3], np.array(m)); q = Image.fromarray(a); b = q.getbbox(); q = q.crop(b); c = (tx - b[0], ty - b[1])
+        ra["NEO-N", tt] = dat(q, c, -.21 - LUI * R2, 1.05 + LUI / 2); ra["NEO-E", tt] = dat(q.transpose(Image.FLIP_LEFT_RIGHT), (q.width - c[0], c[1]), .21 + LUI * R2, 1.05 + LUI / 2); ra["NEO-S", tt] = dat(q, c, .18 + LUI * R2, 1.3 - LUI / 2)
+    return ra
+def xuat_tam():
+    f = A / KB; kb = json.loads(f.read_text("utf8"))
+    for (m, tt), (im, up) in tam_roi().items():
+        ten = f"BS-1_{m}_tam" + (f"_{tt}" if tt else ""); im.save(A / B / f"{ten}.webp", quality=84, method=6); e = {"type": "sprite", "file": f"{B}/{ten}.webp", "pxPerU": PX, "anchorUp": up, "base": {"r": .6}}; e.update({"state": tt} if tt else {}); e["nguon"] = "art/C/20-boi-canh/gpt/scrapmaw"; kb["images"][ten] = e; ds = kb["use"].setdefault(f"BS-1:{m}:tam", []); ten in ds or ds.append(ten)
+    f.write_text(json.dumps(kb, ensure_ascii=False, indent=1) + "\n", "utf8", newline="\n"); print(sp.run(["node", "tools/gop-anh.mjs"], cwd=G / "projects/game-moi", capture_output=True, text=True, encoding="utf8").stdout[-120:])
 def xuat_thap():
     im, up, px = tru_thap(); ten = "CORE_phong_p1"; im.save(A / B / f"{ten}.webp", quality=84, method=6); f = A / KB; kb = json.loads(f.read_text("utf8")); kb["images"][ten] = {"type": "sprite", "file": f"{B}/{ten}.webp", "pxPerU": px, "anchorUp": up, "base": {"r": 1}, "state": "p1", "nguon": "art/C/20-boi-canh/gpt/scrapmaw"}; ten in kb["use"]["CORE"] or kb["use"]["CORE"].append(ten)
     f.write_text(json.dumps(kb, ensure_ascii=False, indent=1) + "\n", "utf8", newline="\n"); print(sp.run(["node", "tools/gop-anh.mjs"], cwd=G / "projects/game-moi", capture_output=True, text=True, encoding="utf8").stdout[-300:])
@@ -50,6 +62,7 @@ def xuat():
 if __name__ == "__main__":
     if sys.argv[1] == "xuat": xuat()
     if sys.argv[1] == "xuat-thap": xuat_thap()
+    if sys.argv[1] == "xuat-tam": xuat_tam()
     if sys.argv[1] == "xem":
         o = Image.new("RGB", (1900, 1500), (84, 70, 110)); x = y = h = 0
         for (m, t), (im, up) in {**neo(), **tru()[0]}.items():
