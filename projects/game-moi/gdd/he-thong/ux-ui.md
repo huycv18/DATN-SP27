@@ -363,7 +363,7 @@ Chỗ đặt:
 
 Chữ nhỏ nhất: 13 px ở 962x325, kể cả nhãn "Ngày" trên HUD-22 (số ngày 22). Ở 1080p gấp 1,6 nên chữ nhỏ nhất 20,8 px, đạt sàn 20 px (mục trợ năng). Dải và dòng dưới nó thuộc vùng HUD: thẻ phòng đang đứng trượt xuống dưới mép dưới của dải, không nằm khuất sau nó.
 
-Lúc đổi buổi (sau báo cáo chuyến, về tới trạm): màn tối 60%, dải ra giữa màn, khung đang ở trượt sang ô kế trong 0,4 giây, một dòng chữ bên dưới. Tự tắt sau 1,8 giây, chạm hoặc bấm phím bất kỳ là qua. Cài đặt giảm chuyển động thì không trượt. Chữ: "Đã sang chiều. Còn 1 chuyến trước khi tối", "Trời tối. Ra cảng mở bán", đã mở đi đêm thì "Trời tối. Bán hàng hoặc đi đêm". Ngày 1 không chạy (đã có cảnh sửa neo), hết ngày dùng màn lật ngày đang có.
+Lúc đổi buổi (sau báo cáo chuyến, về tới trạm): màn tối 60%, dải ra giữa màn, khung đang ở trượt sang ô kế trong 0,4 giây, một dòng chữ bên dưới. Tự tắt sau 1,8 giây, chạm hoặc bấm phím bất kỳ là qua. Cài đặt giảm chuyển động thì không trượt. Chữ: "Đã sang chiều. Còn 1 chuyến trước khi tối", "Trời tối. Ra cảng mở bán", đã mở đi đêm thì "Trời tối. Bán hàng hoặc đi đêm". Không chạy khi đã có cảnh sửa neo (ngày 1 chưa sửa được neo mà sang chiều thì vẫn chạy), hết ngày dùng màn lật ngày đang có.
 
 Cửa khí (UI-11), dòng đầu bảng, kèm dòng nhỏ "Thất bại cũng mất buổi":
 
