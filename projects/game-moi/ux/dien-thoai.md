@@ -307,7 +307,7 @@ Thay bố cục máy tính thu nhỏ đang chạy (chữ 9 đến 10 px). Nội 
 | Nội dung | khung trắng, tên 16 đậm, chữ 14, cuộn dọc | phần còn lại | phần còn lại |
 | Dòng có hình | chữ đứng trên, hình đứng dưới, hình cao tối đa phần còn lại (ít nhất 120), chạm để phóng to trọn màn | | |
 
-Câu Linh dịch đứng trên tờ hình nên mở ra là thấy, không phải cuộn.
+Câu Linh dịch đứng trên tờ hình nên mở ra là thấy, không phải cuộn. Hình vật phẩm ở đầu dòng (dòng Công thức, Driftlife) giữ như đang chạy. Đóng nằm góc phải, lệch chỗ của Cài đặt và Kho vì màn này không có cột phải. Ảnh phác: `ux/wireframe-png/so-tay/962.png`, dựng bằng `ux/ve-so-tay.py`.
 
 ## 4. Chữ nhắc và dạy đầu game
 
