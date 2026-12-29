@@ -1459,6 +1459,16 @@
    },
    "state": "fire"
   },
+  "CORE_phong_p1": {
+   "type": "sprite",
+   "file": "tam-concept/D/CORE_phong_p1.webp",
+   "pxPerU": 162,
+   "anchorUp": 111.7,
+   "base": {
+    "r": 1
+   },
+   "state": "p1"
+  },
   "POD-INGRID": {
    "type": "sprite",
    "file": "tam-concept/D/POD-INGRID.webp",
@@ -34504,7 +34514,8 @@
   "CORE": [
    "CORE_phong",
    "CORE_phong_charge",
-   "CORE_phong_fire"
+   "CORE_phong_fire",
+   "CORE_phong_p1"
   ],
   "BS-1:NEO-N": [
    "BS-1_NEO-N",

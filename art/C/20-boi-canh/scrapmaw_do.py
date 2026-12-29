@@ -1,7 +1,7 @@
 """ART-71 (GD-118): đồ trận Scrapmaw trong C6. Ba neo gắn vách ba trạng thái có xúc tu, trụ lõi phòng ba trạng thái, từ gpt/scrapmaw/neo-01, tru-01.
-Neo đông là gương của neo bắc. Xúc tu kéo dài tới thân Scrapmaw (kéo dọc trục, giữ bề ngang). python -B -X utf8 scrapmaw_do.py xuat | commit "lời" """
+Neo đông là gương của neo bắc. Xúc tu kéo dài tới thân Scrapmaw (kéo dọc trục, giữ bề ngang). python -B -X utf8 scrapmaw_do.py xuat | xuat-thap | commit "lời" """
 import json, subprocess as sp, sys, numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage as nd
 from cat_xanh_nhe import cat
 from than_that import A, D, G, commit
@@ -29,6 +29,18 @@ def tru():
     for i, tt in enumerate((None, "charge", "fire")):
         q = im.crop((w * i, 0, w * (i + 1), im.height)); q = q.crop(q.getbbox()); a = np.asarray(q)[..., 3] > 128; day = a[-60:].any(0).nonzero()[0]; cx = (day.min() + day.max()) / 2; k = 1.95 * px / (day.max() - day.min()); q = q.resize((round(q.width * k), round(q.height * k)), Image.LANCZOS); cx *= k; W = round(2 * max(cx, q.width - cx)); to = Image.new("RGBA", (W, q.height)); to.alpha_composite(q, (round(W / 2 - cx), 0)); ra["CORE", tt] = to, round(.975 * DOC * px, 1)
     return ra, px
+def tru_thap(cao=2.45):
+    """Trụ lõi pha 1 (GD-163): hạ đỉnh CORE_phong xuống cho nằm dưới đầu Scrapmaw 3D. Đế, kính, vòng giữ nguyên điểm ảnh, vòng trên cùng dời xuống làm cổ, thêm mặt nắp phẳng."""
+    T, px = tru(); im, up = T["CORE", None]; a = np.array(im); H, W = a.shape[:2]; cx = W / 2; Y, X = np.mgrid[:H, :W]; RX, RY = .87 * px, .87 * px * .46      # vòng trong tranh vẽ dẹt hơn góc 45 độ
+    cung = np.sqrt(np.clip(1 - ((X - cx) / RX) ** 2, 0, 1)) * RY; c = H - up - cao * DOC * px; c1 = 356 - RY; day = 35      # c1: tâm mép trên của vòng trên cùng trong hình gốc, day: bề dày vòng
+    b = a.copy(); b[Y < c + cung] = 0; dy = int(round(c - c1)); vong = (Y >= c1 + cung) & (Y <= c1 + cung + day) & (np.abs(X - cx) <= RX + 3); r = np.where(vong[..., None], a, 0).astype("uint8")
+    o = Image.fromarray(b); o.alpha_composite(Image.fromarray(np.roll(r, dy, 0))); q = 4; n = Image.new("RGBA", (W * q, H * q)); v = ImageDraw.Draw(n)
+    e = lambda k, m: [v.pieslice([(cx - RX * k) * q, (c - R * k) * q, (cx + RX * k) * q, (c + R * k) * q], g, g + 180, fill=m) for R, g in ((RY, 0), (RX * DOC, 180))]      # nửa sau đúng góc 45 độ, để không hở với thân 3D
+    e(1, "#1D1930"); e(.975, "#7A5F5B"); e(.87, "#1D1930"); e(.85, "#4E4059")
+    o.alpha_composite(n.resize((W, H), Image.LANCZOS)); y0 = o.getbbox()[1]; return o.crop((0, y0, W, H)), up, px
+def xuat_thap():
+    im, up, px = tru_thap(); ten = "CORE_phong_p1"; im.save(A / B / f"{ten}.webp", quality=84, method=6); f = A / KB; kb = json.loads(f.read_text("utf8")); kb["images"][ten] = {"type": "sprite", "file": f"{B}/{ten}.webp", "pxPerU": px, "anchorUp": up, "base": {"r": 1}, "state": "p1", "nguon": "art/C/20-boi-canh/gpt/scrapmaw"}; ten in kb["use"]["CORE"] or kb["use"]["CORE"].append(ten)
+    f.write_text(json.dumps(kb, ensure_ascii=False, indent=1) + "\n", "utf8", newline="\n"); print(sp.run(["node", "tools/gop-anh.mjs"], cwd=G / "projects/game-moi", capture_output=True, text=True, encoding="utf8").stdout[-300:])
 def xuat():
     f = A / KB; kb = json.loads(f.read_text("utf8")); T, px = tru()
     for (m, tt), (im, up) in {**neo(), **T}.items():
@@ -37,6 +49,7 @@ def xuat():
     f.write_text(json.dumps(kb, ensure_ascii=False, indent=1) + "\n", "utf8", newline="\n"); print(sp.run(["node", "tools/gop-anh.mjs"], cwd=G / "projects/game-moi", capture_output=True, text=True, encoding="utf8").stdout[-300:])
 if __name__ == "__main__":
     if sys.argv[1] == "xuat": xuat()
+    if sys.argv[1] == "xuat-thap": xuat_thap()
     if sys.argv[1] == "xem":
         o = Image.new("RGB", (1900, 1500), (84, 70, 110)); x = y = h = 0
         for (m, t), (im, up) in {**neo(), **tru()[0]}.items():
