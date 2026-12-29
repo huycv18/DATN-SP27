@@ -207,6 +207,7 @@ ${hop('.dt .kg', 'dt-nut-tui-thuong', '-5px')}
 .dt .binh img{position:absolute;left:8px;top:6px;width:32px;height:32px;object-fit:contain}
 /* Số đạn và số bình nằm trong nhãn ở góc phải dưới, như số lượng trong túi. */
 .dt :is(.dt-o,.binh) b{position:absolute;box-sizing:border-box;right:-1px;bottom:-1px;height:17px;min-width:17px;padding:0 4px;font-size:14px;line-height:17px;font-weight:800;text-align:center;color:var(--ui-muc);${vien('dt-nhan', 16, '8px', '2px')}}
+.dt .binh b{bottom:2px} /* khung mục tiêu bên dưới không đè viền nhãn */
 .dt .dung{width:48px;height:48px}
 .dt .dung::after{content:'';position:absolute;left:16px;top:14px;width:5px;height:20px;background:var(--ui-chu);box-shadow:11px 0 var(--ui-chu)}
 ${khung('.dt .binh', 'dt-tam', 38, '19px')}

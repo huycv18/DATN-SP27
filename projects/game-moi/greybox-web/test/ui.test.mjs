@@ -166,7 +166,7 @@ test('Cargo: chỉ còn bình Oxy thì bình là ô được chọn, không "Tú
   assert.deepEqual(mo.mon.map((m) => [m.khoa, m.soLuong, m.binh, m.chon]), [['binh', 'x2', true, true]]);
   assert.equal(mo.chon.tha, null);
   const chu = [];
-  for (const [nhap, mong] of [['cham', 'Dùng nút bình'], ['tay', 'Dùng nút D-pad ↓'], ['phim', 'Dùng phím G']]) {
+  for (const [nhap, mong] of [['cham', 'Dùng nút bình'], ['tay', 'Dùng D-pad ↓'], ['phim', 'Dùng phím G']]) {
     datNhap(nhap);
     assert.equal(cargo.moHinh(ctx, {}).chon.phu, mong);
   }

@@ -43,7 +43,7 @@ function cacMon(ctx) {
 /** Cách dùng bình theo thiết bị đang cầm. */
 function cachDungBinh() {
   const p = nhanPhim('G');
-  return p ? `Dùng ${p === 'G' ? 'phím' : 'nút'} ${p}` : 'Dùng nút bình';
+  return p ? `Dùng ${p === 'G' ? 'phím ' : ''}${p}` : 'Dùng nút bình';
 }
 
 export function moHinh(ctx, ui = {}) {
