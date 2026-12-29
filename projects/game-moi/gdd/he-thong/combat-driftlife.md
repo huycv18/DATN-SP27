@@ -303,7 +303,7 @@ Theo đề `briefs/dot65-camera-va-di-chay.md` phần A: camera khóa thẳng v�
 5. **Có dấu thì trúng đủ tầm**: Plasma Rifle trúng tới 11 u ở mọi hướng. Chưa có dấu thì vẫn chặn như luật 37c.
 6. **Plasma Tether và Stasis Gun cũng hiện dấu**. Hai món này vốn đã trúng con chưa thấy, nên dấu chỉ để người chơi biết, không đổi tầm. Dụng cụ khai thác không có dấu.
 
-**Scrapmaw: đạt ở khung 5 của bản 141, và ở khung 4,2 dự tính cho bản 142** (PROPOSED). Bản 141 chạy khung 5 với điểm 2 dưới đây, chưa có điểm 3 và mức 1,5 u: 23.561 thế đứng trên mã thật, đòn nào cũng thấy ngay chỗ né, chân người chơi nằm dưới dãy ô trang bị 0,2% số thế đứng. Số ở khung 4,2 còn tính trên bản dựng lại. "Đạt" là lúc báo đòn thì người chơi ở trong khung và thấy ngay ít nhất một chỗ né. Cách đặt camera trong trận, chỉ cho màn chạm:
+**Scrapmaw, khung 4,2: đạt** (PROPOSED). Tính bằng mã thật `38eb2fd4`. "Đạt" là lúc báo đòn thì người chơi ở trong khung và thấy ngay ít nhất một chỗ né. Cách đặt camera trong trận, chỉ cho màn chạm:
 
 1. Lệch về phía Scrapmaw tối đa 4 u. Pha 2, khi người chơi đứng trong 4,4 u quanh lõi phòng thì tối đa 1,5 u, để thấy đường ra khỏi vùng phóng điện.
 2. Phần lệch trôi không quá 60 px thật mỗi giây.
@@ -311,16 +311,16 @@ Theo đề `briefs/dot65-camera-va-di-chay.md` phần A: camera khóa thẳng v�
 
 | Đòn | Thấy chỗ né ở 4,2 | Thấy thân Scrapmaw ở 4,2 |
 |---|---|---|
-| Đâm càng, pha 1 | 100% | 100% |
-| Đâm càng, pha 2 | 100% | 91% |
+| Đâm càng, pha 1 | 100% | 99% |
+| Đâm càng, pha 2 | 100% | 89% |
 | Quật xúc tu | 100% | 100% |
 | Quét càng | 100% | 100% |
-| Lao băng phòng, cú một | 100% | 89% |
-| Lao băng phòng, cú hai và cú ba | 100% | 84% |
+| Lao băng phòng, cú một | 100% | 88% |
+| Lao băng phòng, cú hai và cú ba | 100% | 80% |
 | Quét đuôi | 100% | 100% |
-| Lõi phòng phóng điện | 100% | 99% |
+| Lõi phòng phóng điện | 100% | 98% |
 
-Tính trên 47.190 thế đứng ngẫu nhiên: người đứng yên, đang bay, hoặc vừa Dash. Lúc thân Scrapmaw ở ngoài màn thì vệt báo vẫn chạy qua người chơi và có mũi tên của luật 54. Khung 3,6 với cùng cách đặt thì chưa đạt hẳn: 9 thế đứng chưa thấy ngay chỗ né khi lõi phòng phóng điện.
+Tính trên 47.190 thế đứng ngẫu nhiên: người đứng yên, đang bay, hoặc vừa Dash. Lúc thân Scrapmaw ở ngoài màn thì vệt báo vẫn chạy qua người chơi và có mũi tên của luật 54. Chân người chơi không lần nào nằm dưới dãy ô trang bị. Lõi phòng phóng điện: khoảng 0,2% thế đứng, khi người chơi vừa bay hoặc Dash vào vùng, thì chỗ né gần nhất hiện chậm tới 0,7 giây, nhưng lúc nào cũng thấy ngay một chỗ né khác xa hơn không quá 1,8 u. Bản 141 còn dùng khung 5, cũng đạt.
 
 ### 2.11 Luật chung của boss
 
@@ -886,6 +886,7 @@ Dữ kiện Dave the Diver từ `docs/knowledge/indie/06-dave-the-diver-cau-truc
 
 | Ngày | Thay đổi | Lý do | Ai |
 |---|---|---|---|
+| 2026-12-29 | Soát trận Scrapmaw khung 4,2 trên mã thật, đạt. Cập nhật bảng thấy thân | Dev 1 xong mã `38eb2fd4` (GD-156) | gd-combat |
 | 2026-12-29 | Soát camera điện thoại trên mã thật của bản 141, đạt | Dev 1 xong mã `6b53b218` (GD-160) | gd-combat |
 | 2026-12-29 | Luật 37c viết lại, thêm luật dấu đích ở mép màn cho màn chạm, đóng Q12 | GDM chọn cách bù tầm Plasma Rifle, Lead muốn bớt chi tiết thừa nên không ghi khoảng cách (GD-160) | gd-combat |
 | 2026-12-29 | Camera trên điện thoại bỏ nhìn trước và bỏ trượt theo ngắm, trận Scrapmaw khung 4,2. Thêm bảng tầm bắn thật và đề xuất dấu đích ở mép màn cho Rifle | Lead chóng mặt ở bản 140 (GD-160) | gd-combat |
