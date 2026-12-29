@@ -1,10 +1,14 @@
 // Chỉ dẫn người mới (demo-d4.md): chữ đúng nguồn, bước đúng lúc, học rồi thì thôi.
 import { test, assert, docJson } from './khung.mjs';
 import { readFileSync } from 'node:fs';
-import { CHU, PHIM } from '../src/data/chi-dan.mjs';
+import { CHU, CHU_CHAM, PHIM } from '../src/data/chi-dan.mjs';
 import { BUOC, createChiDan, vongSang } from '../src/tools/chi-dan.mjs';
 import { tachChu, veDich } from '../src/ui/chi-dan.mjs';
 import { createCamera, datRong, RONG_CHUAN } from '../src/core/camera.mjs';
+
+const DAU_HIEU = ['tut.t02', 'tut.t03', 'tut.t04', 'tut.t07', 'tut.t11', 'tut.t38', 'tut.t12', 'tut.t21', 'tut.t31', 'tut.t61', 'tut.t64', 'tut.t65', 'demo.run'];
+// Câu đang nói hoặc dấu hiệu đang hiện.
+const co = (r, ma) => r?.ma === ma || !!r?.hieu?.includes(ma);
 
 test('chữ: mã tut.* khớp strings.tsv, không câu nào quá 40 ký tự, phím nào cũng có tên', () => {
   const nguon = Object.fromEntries(readFileSync(new URL('../../strings/strings.tsv', import.meta.url), 'utf8').split(/\r?\n/).map((d) => d.split('\t')).map(([ma, chu]) => [ma, chu]));
@@ -13,8 +17,10 @@ test('chữ: mã tut.* khớp strings.tsv, không câu nào quá 40 ký tự, ph
     assert.ok(chu.length <= 40, `${ma}: ${chu.length}`);
     for (const [, k] of chu.matchAll(/\{(\w+)\}/g)) assert.ok(PHIM[k] || k === 'slot', k);
   }
-  for (const b of BUOC) assert.ok(CHU[b.id], b.id);
-  assert.deepEqual(tachChu('demo.drill', { slot: '2' }), ['Bấm ', { phim: '2' }, ' để cầm khoan']);
+  for (const b of BUOC) assert.equal(!CHU[b.id], DAU_HIEU.includes(b.id), `${b.id}: câu hay dấu hiệu`);
+  // GD-181: câu ngày 1 tối đa 6 từ, ô phím tính một từ.
+  for (const n of ['01', '06', '08', '09', '23', '60', '62', '63']) for (const c of [CHU[`tut.t${n}`], CHU_CHAM[`tut.t${n}`] ?? '']) assert.ok(c.split(/\s+/).length <= 6, c);
+  assert.deepEqual(tachChu('tut.t08'), ['Giữ ', { phim: 'Chuột trái' }, ' tới khi vỡ']);
 });
 
 test('T67 chỉ dạy sáng ngày 2 trong trạm, hết sau 8 giây hoặc khi rời trạm', () => {
@@ -39,6 +45,42 @@ test('T67 chỉ dạy sáng ngày 2 trong trạm, hết sau 8 giây hoặc khi r
   assert.equal(ctx.game.flags.daHoc['tut.t67'], 1);
 });
 
+test('GD-181: câu hết Oxy hiện ngay lần ra ngoài đầu, nhặt món không tắt, ngày 1 ngoài trận không nhắc né', () => {
+  const ctx = gia();
+  ctx.game.day = 1;
+  ctx.creatures = [{ id: 'c', hp: 5, x: 2, z: 0, attack: { phase: 'telegraph' } }];
+  const cd = createChiDan(ctx);
+  assert.equal(cd.goi(null, 0).ma, 'tut.t06');
+  ctx.events.emit('node:done', { nodeId: 'x' });
+  assert.equal(cd.goi(null, 0.1).ma, 'tut.t06');
+  ctx.creatures = [];
+  ctx.gear.beam.state = 'holding';
+  assert.ok(!['tut.t19', 'tut.t39'].includes(cd.goi(null, 0.2).ma), 'giữ bám ngoài trận boss không có câu');
+});
+
+test('GD-181: câu bắt sống ghim con dạy bắt, tắt khi cờ đã dùng', () => {
+  const ctx = gia();
+  ctx.game.flags.daHoc = { 'tut.t04': 1, 'tut.t06': 1, 'tut.t02': 1 };
+  const cd = createChiDan(ctx);
+  ctx.creatures = [{ id: 'a', hp: 5, x: 3, z: 1 }, { id: 'b', hp: 5, x: 6, z: 2, moiBat: true }];
+  const r = cd.goi(null, 0);
+  assert.deepEqual([r.ma, r.dich.x], ['tut.t13', 6]);
+  ctx.game.flags.moiBat = 1;
+  assert.notEqual(cd.goi(null, 0.1)?.ma, 'tut.t13');
+});
+
+test('GD-181: một câu lấy hàng giao cho tàu, giao xong thì tắt', () => {
+  const ctx = gia();
+  Object.assign(ctx.game, { where: 'port', rooms: { KH04: true }, milestones: {}, day: 1 });
+  ctx.trade = { counter: [{ id: 'm' }], hand: null, stats: { done: 0 }, docks: [{ ship: { state: 'waiting' } }] };
+  const cd = createChiDan(ctx);
+  assert.equal(cd.goi(null, 0).ma, 'tut.t23', 'đơn đầu không hết giờ: không nhắc tàu chờ có hạn');
+  Object.assign(ctx.trade, { counter: [null], hand: { id: 'm' } });
+  assert.equal(cd.goi(null, 0.1).ma, 'tut.t23');
+  ctx.trade.stats.done = 1;
+  assert.notEqual(cd.goi(null, 0.2)?.ma, 'tut.t23');
+});
+
 // ctx giả vừa đủ cho phần chỉ dẫn đọc.
 function gia(them = {}) {
   const nghe = {};
@@ -46,7 +88,7 @@ function gia(them = {}) {
     events: { on: (t, f) => (nghe[t] ??= []).push(f), emit: (t, d) => (nghe[t] ?? []).forEach((f) => f(d)) },
     c1: { Recipe: [] }, input: {}, cargo: { stacks: [] }, creatures: [], trip: { state: 'flying', time: 1 },
     gear: { slots: ['TOL-601', 'TOL-604', null, null], active: 0, beam: { state: 'idle' } },
-    game: { where: 'trip', tripIndex: 1, rooms: { KH04: true }, flags: {}, storage: { items: {} } },
+    game: { where: 'trip', day: 2, tripIndex: 1, rooms: { KH04: true }, flags: {}, storage: { items: {} } },
     player: { x: 0, z: 0, vx: 0, vz: 0, oxygen: 300, oxygenMax: 330 },
     map: { scene: 'wake', spawn: { x: 0, z: 0 }, solids: [], doors: [], nodes: [], beacons: [], pockets: [], corridor: null, bounds: { minX: -99, maxX: 99, minZ: -99, maxZ: 99 } },
     ...them,
@@ -57,24 +99,25 @@ test('chuyến đầu: vòng một, dừng trong vòng hai, nhặt, cầm khoan 
   const ctx = gia();
   const [a, b] = vongSang(ctx.map);
   assert.deepEqual([a.x, b.x], [12, 19]);
+  ctx.game.flags.daHoc = { 'tut.t06': 1 };
   const cd = createChiDan(ctx);
   let t = 0;
   const goi = (n = 1) => { let r; for (let i = 0; i < n; i++) r = cd.goi(null, t += 0.1); return r; };
   const sauNghi = () => goi(25); // giữa hai câu nghỉ 2 giây
-  assert.equal(goi().ma, 'tut.t04');
+  assert.deepEqual([goi().ma, goi().hieu, goi().dich.x], [null, ['tut.t04'], 12], 'chỉ có vòng sáng, không câu');
   assert.equal(goi(230).nhay, true, 'quá 20 giây thì đích nhấp nháy');
   Object.assign(ctx.player, { x: 12, vx: 5 });
-  assert.equal(goi(), null, 'câu cũ vừa tắt thì nghỉ một nhịp');
+  assert.deepEqual(goi().hieu, ['tut.t02'], 'tới vòng là tắt, ô mục tiêu nháy');
   Object.assign(ctx.player, { x: 19, vx: 0 });
   ctx.map.nodes = [{ id: 'p', kind: 'Loose', x: 20, z: 0 }, { id: 'q', kind: 'Node', contentId: 'SLV-102', x: 60, z: 0 }];
-  assert.equal(sauNghi().ma, 'tut.t07');
+  assert.ok(co(sauNghi(), 'tut.t07'));
   ctx.map.nodes[0].done = true;
   ctx.events.emit('node:done', { nodeId: 'p' });
-  assert.equal(sauNghi().ma, 'tut.t02');
+  assert.ok(co(sauNghi(), 'tut.t02'));
   assert.equal(goi(100), null);
   ctx.player.x = 58;
   sauNghi();
-  assert.deepEqual([goi().ma, goi().phim.slot], ['demo.drill', '2']);
+  assert.deepEqual([goi().hieu, goi().phim.slot], [['demo.drill'], '2']);
   ctx.gear.active = 1;
   assert.equal(goi().ma, 'tut.t08');
   ctx.map.nodes[1].done = true;
@@ -95,37 +138,37 @@ test('ở trạm nhắc cách chạy, chạy một lần là thôi (GD-161)', ()
   const ctx = gia();
   Object.assign(ctx.game, { where: 'station', flags: { daHoc: { 'tut.t32': 1 } } }); // câu mở bản đồ đứng trước, coi như đã học
   const cd = createChiDan(ctx);
-  assert.equal(cd.goi('tram', 0).ma, 'demo.run'); // 'tram' là màn lúc đang đi
-  assert.notEqual(cd.goi('khoang', 0.1)?.ma, 'demo.run', 'đang mở màn phòng thì không chen');
+  assert.ok(co(cd.goi('tram', 0), 'demo.run')); // 'tram' là màn lúc đang đi
+  assert.ok(!co(cd.goi('khoang', 0.1), 'demo.run'), 'đang mở màn phòng thì không chen');
   ctx.input.runHeld = true;
   cd.goi('tram', 0.2);
   ctx.input.runHeld = false;
-  assert.notEqual(cd.goi('tram', 0.3)?.ma, 'demo.run');
+  assert.ok(!co(cd.goi('tram', 0.3), 'demo.run'));
 });
 
 test('ngày đầu ở trạm và tối bán đầu: đi tới điểm sáng, mở bán, bình Oxy rồi hình vẽ, có Linh thì không', () => {
   const ctx = gia({ c1: { Recipe: [{ RecipeID: 'RPR-KH04', inputs: [{ itemId: 'RES-101', qty: 1 }] }], ItemDefinition: [] } });
-  Object.assign(ctx.game, { where: 'station', tripIndex: 0, rooms: { KH04: false }, milestones: {}, phase: 'morning' });
+  Object.assign(ctx.game, { where: 'station', day: 1, tripIndex: 0, rooms: { KH04: false }, milestones: {}, phase: 'morning' });
   const cd = createChiDan(ctx);
   assert.equal(cd.goi('tram', 0).ma, 'tut.t01');
   cd.goi('cuakhi', 0.1);
-  assert.equal(cd.goi('cuakhi', 3).ma, 'tut.t03');
+  assert.ok(co(cd.goi('cuakhi', 3), 'tut.t03'));
   Object.assign(ctx.game, { tripIndex: 1, rooms: { KH04: true }, phase: 'evening' });
   cd.goi('menu', 4);
-  assert.equal(cd.goi('menu', 7).ma, 'tut.t21');
+  assert.ok(co(cd.goi('menu', 7), 'tut.t21'));
   ctx.game.milestones['C1.8'] = 1;
   cd.goi('baocao', 8);
-  assert.equal(cd.goi('baocao', 11).ma, 'tut.t64');
+  assert.ok(co(cd.goi('baocao', 11), 'tut.t64'));
   for (let t = 11; t < 20; t += 0.4) cd.goi('baocao', t);
-  assert.equal(cd.goi('baocao', 23).ma, 'tut.t65');
+  assert.ok(co(cd.goi('baocao', 23), 'tut.t65'));
   // Đơn hết giờ, chưa giao được: không nói có hình vẽ. Mua bình Oxy rồi thì lời mời tắt ngay.
   const hut = gia();
   Object.assign(hut.game, { where: 'station', tripIndex: 1, rooms: { KH04: true }, milestones: {}, phase: 'sleep', lastTrade: {} });
   const ch = createChiDan(hut);
   ch.goi('baocao', 0);
-  assert.equal(ch.goi('baocao', 3).ma, 'tut.t64');
+  assert.ok(co(ch.goi('baocao', 3), 'tut.t64'));
   hut.game.lastTrade.oxy = 1;
-  for (let t = 3.4; t < 30; t += 0.4) assert.ok(!['tut.t64', 'tut.t65'].includes(ch.goi('baocao', t)?.ma), `giây ${t.toFixed(1)}`);
+  for (let t = 3.4; t < 30; t += 0.4) { const r = ch.goi('baocao', t); assert.ok(!co(r, 'tut.t64') && !co(r, 'tut.t65'), `giây ${t.toFixed(1)}`); }
   const cu = gia();
   Object.assign(cu.game, { where: 'station', rooms: { KH04: true }, milestones: { 'C1.6': 3 }, phase: 'sleep' });
   assert.equal(createChiDan(cu).goi('baocao', 0), null, 'bản lưu đã có Linh: không nói bình Oxy và hình vẽ');
@@ -136,7 +179,7 @@ test('GD-181: cạnh đồ nhặt được thì câu nhặt thắng câu bay t�
   ctx.map.nodes = [{ id: 'n1', kind: 'Loose', x: 8, z: 0 }];
   const cd = createChiDan(ctx);
   let t = 0;
-  const goi = (giay) => { let r; for (const het = t + giay; t < het;) r = cd.goi(null, t += 0.4); return r?.ma; };
+  const goi = (giay) => { let r; for (const het = t + giay; t < het;) r = cd.goi(null, t += 0.4); return r?.hieu?.find((m) => m !== 'tut.t02') ?? null; };
   assert.equal(goi(1), 'tut.t04');
   ctx.player.x = 6;
   assert.equal(goi(3), 'tut.t07');
@@ -149,7 +192,7 @@ test('GD-181: cạnh đồ nhặt được thì câu nhặt thắng câu bay t�
 test('đang đánh Scrapmaw chỉ hiện chỉ dẫn của trận, câu khác chờ xong trận', () => {
   const ctx = gia();
   Object.assign(ctx.map, { scene: 'cinder', beacons: [{ x: 2, z: 0 }] });
-  ctx.game.flags.daHoc = { 'tut.t04': 1, 'tut.t02': 1 };
+  ctx.game.flags.daHoc = { 'tut.t04': 1, 'tut.t02': 1, 'tut.t06': 1 };
   ctx.boss = { state: 'p2' };
   const cd = createChiDan(ctx);
   assert.equal(cd.goi(null, 0), null, 'đứng cạnh Beacon giữa trận thì không nhắc về trạm');
@@ -168,7 +211,7 @@ test('đã giao đơn đầu thì không dạy lại bài nhập môn', () => {
   const ctx = gia();
   ctx.map.nodes = [{ id: 'p', kind: 'Loose', x: 1, z: 0 }];
   ctx.game.flags.daHoc = { 'tut.t04': 1 };
-  assert.equal(createChiDan(ctx).goi(null, 0).ma, 'tut.t07');
+  assert.ok(co(createChiDan(ctx).goi(null, 0), 'tut.t07'));
   ctx.game.milestones = { 'C1.8': 3 };
   assert.equal(createChiDan(ctx).goi(null, 0), null);
 });
@@ -176,7 +219,7 @@ test('đã giao đơn đầu thì không dạy lại bài nhập môn', () => {
 test('cảnh báo chiếm thanh, câu cũ quay lại sau', () => {
   const ctx = gia();
   const cd = createChiDan(ctx);
-  assert.equal(cd.goi(null, 0).ma, 'tut.t04');
+  assert.ok(co(cd.goi(null, 0), 'tut.t04'));
   ctx.creatures = [{ id: 'c', hp: 5, x: 2, z: 0, attack: { phase: 'telegraph' } }];
   assert.deepEqual([cd.goi(null, 0.1).ma, cd.goi(null, 0.2).canh], ['tut.t14', true]);
   ctx.events.emit('player:dash');

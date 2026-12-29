@@ -1,6 +1,7 @@
 // Chủ của ctx.creatures: Driftlife ở cảnh đang đứng. Chỉ chạy ở chế độ Chơi (ctx.game khác null).
 import { createRng, hashSeed } from '../core/rng.mjs';
 import { TUNE } from './so-tam.mjs';
+import { TETHER } from '../gear/so-tam.mjs';
 import { attackDef, list, rowOf } from './bang.mjs';
 import { isFree, slide } from './geometry.mjs';
 import { attackStep, endAttack, heSoCham, provoke, separate, setMode, struggle, think } from './behavior.mjs';
@@ -180,6 +181,7 @@ export function init(ctx) {
   };
   const remove = (a, list) => {
     a.point.mat = (a.point.mat ?? 0) + 1;
+    if (a.view.moiBat) ctx.game.flags.moiBat = 1; // bắt được hay chết đều tính là đã dùng
     list.splice(list.indexOf(a), 1);
     publish(ctx, st);
   };
@@ -239,11 +241,32 @@ function xepDan(list) {
   const dan = new Map();
   for (const a of list) {
     a.dan = null;
-    if (a.mode !== 'idle' || a.held || a.stasisLeft > 0 || a.wakeLeft > 0 || a.attack) continue;
+    if (a.mode !== 'idle' || a.held || a.stasisLeft > 0 || a.wakeLeft > 0 || a.attack || a.view.moiBat) continue;
     const d = dan.get(a.view.groupId);
     if (!d) dan.set(a.view.groupId, { dau: a, so: 0 });
     else a.dan = { dau: d.dau, hang: ++d.so };
   }
+}
+
+const DAY_BAT = { loai: 'DL-G01', gan: 7, giay: 20 };
+
+// Con Driftmoth dạy bắt (combat-driftlife.md 45a): một lần mỗi thế giới, chọn con gần nhất lúc người vào 7 u, đứng yên tối đa 20 giây.
+function dayBat(ctx, list, dt) {
+  const g = ctx.game, p = ctx.player;
+  if (!p || g.flags.moiBat || !g.rooms?.KH04 || !ctx.gear?.slots?.includes(TETHER)) return;
+  const xa = (a) => Math.hypot(a.view.x - p.x, a.view.z - p.z);
+  let a = list.find((o) => o.view.moiBat);
+  if (!a) {
+    // shortcut: bản lưu không ghi đã từng bắt, suy từ kho còn mẫu hoặc đã học câu giữ bám. Cần đúng hơn thì ghi cờ lúc bắt.
+    if (g.storage?.specimens?.length || g.flags.daHoc?.['tut.t19']) { g.flags.moiBat = 1; return; }
+    a = list.filter((o) => o.view.speciesId === DAY_BAT.loai && xa(o) <= DAY_BAT.gan).sort((x, y) => xa(x) - xa(y))[0];
+    if (!a) return;
+    a.moiGiay = DAY_BAT.giay;
+    a.view.moiBat = true;
+    setMode(a, 'idle');
+  }
+  if (xa(a) <= DAY_BAT.gan) a.moiGiay -= dt;
+  if (a.moiGiay <= 0) { a.view.moiBat = false; g.flags.moiBat = 1; }
 }
 
 export function step(ctx, dt) {
@@ -251,6 +274,7 @@ export function step(ctx, dt) {
   const list = current(ctx, st);
   if (!ctx.game) return;
   st.time += dt;
+  dayBat(ctx, list, dt);
   const p = ctx.player;
   const thuc = list.filter((a) => a.mode !== 'idle' || !p || a.stasisLeft > 0 || a.wakeLeft > 0 || a.held || a.attack || Math.hypot(a.view.x - p.x, a.view.z - p.z) < TUNE.ngu);
   xepDan(thuc);

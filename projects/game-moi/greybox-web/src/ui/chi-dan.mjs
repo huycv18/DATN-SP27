@@ -28,6 +28,8 @@ export function taoThanh() {
   let cu = '';
   /** o: 'bay', 'tran' (đang đánh Scrapmaw), 'cang', 'tram' (đang đi trong trạm) hay 'man', để thanh không đè lên thứ khác trên màn. */
   e.capNhat = (mo, o, kieu) => {
+    const goc = e.ownerDocument?.documentElement;
+    if (goc) Object.assign(goc.dataset, { goiy: [mo?.ma, ...(mo?.hieu ?? [])].filter(Boolean).join(' '), goiyO: mo?.phim?.slot ?? '' });
     e.hidden = !mo?.ma;
     if (!mo?.ma) { cu = ''; return; }
     e.dataset.o = o;

@@ -308,20 +308,20 @@ story.box	{câu thoại}	80	UI-53
 story.bubble	{lời bong bóng}	60	UI-40
 notebook.line	{dòng Sổ tay}	60	UI-19
 notebook.ve_tikko	Linh dịch: trong xác Cinder có con vật quấn quanh lõi sáng. Tàu Oru gọi nó là Con Ôm Sáng.	120	UI-19
-tut.t01	{move} đi tới điểm sáng	40	T01
+tut.t01	{move} tới vòng sáng	40	T01
 tut.t02	Mục tiêu ở góc phải, {notebook} Sổ tay	40	T02
 tut.t03	Chọn đồ ở Cửa khí rồi Sẵn sàng	40	T03
 tut.t04	{move} để bay tới vòng sáng	40	T04
-tut.t06	Oxy vừa là thời gian, vừa là mạng	40	T06
+tut.t06	Hết Oxy là thua chuyến	40	T06
 tut.t07	{interact} để nhặt phế liệu	40	T07
 tut.t11	{bag} mở Cargo, tính bằng kg	40	T11
 tut.t10	Cargo đầy thì thả bớt hoặc quay về	40	T10
-tut.t08	Giữ {tool} để khoan cho tới khi vỡ	40	T08
+tut.t08	Giữ {tool} tới khi vỡ	40	T08
 tut.t38	Giữ {interact} để mở container	40	T38
-tut.t09	Bay vào hành lang thu hồi để về	40	T09
+tut.t09	Bay về hành lang sáng	40	T09
 tut.t12	Đủ vật liệu thì xác nhận sửa	40	T12
 tut.t32	{map} mở bản đồ	40	T32
-tut.t13	Giữ {tool} để Tether bám con vật	40	T13
+tut.t13	Giữ {tool} tới đầy vòng	40	T13
 tut.t19	Giữ bám tới khi đầy vòng để bắt	40	T19
 tut.t39	Vòng rung: ngắm theo trước khi thoát	40	T39
 tut.t14	Thấy báo đòn thì {dash} để né	40	T14
@@ -336,7 +336,7 @@ tut.t40	Bộ kích nguồn mở được cửa này	40	T40
 tut.t41	Đổi ô đúng dụng cụ cho từng vật liệu	40	T41
 tut.t21	Bấm Mở bán để đón khách	40	T21
 tut.t22	Tàu chờ có hạn, xem thanh trên tàu	40	T22
-tut.t23	{interact} lấy thành phẩm đã xong	40	T23
+tut.t23	Lấy hàng, giao cho tàu	40	T23
 tut.t24	{interact} giao cho tàu đúng món	40	T24
 tut.t26	Xem phần Mất để biết đã phí gì	40	T26
 tut.t64	Tikko bán bình Oxy. Mai bay xa hơn	40	T64
@@ -355,9 +355,9 @@ tut.t46	Vá từng điểm hỏng trên vỏ	40	T46
 tut.t47	Chọn module đang bất thường	40	T47
 tut.t49	Stasis Gun làm tê liệt, không sát thương	40	T49
 tut.t59	Giữ {interact} bắt con đang tê liệt	40	T59
-tut.t60	Xa quá bị dòng cuốn đẩy vào đấy.	40	T60
+tut.t60	Xa quá bị đẩy vào	40	T60
 tut.t61	Hốc có đèn là bên trong có đồ.	40	T61
-tut.t62	Oxy còn nửa. Tính đường về đi.	40	T62
+tut.t62	Oxy còn nửa. Tính đường về.	40	T62
 tut.t63	Oxy sắp hết. Về ngay!	40	T63
 tut.t35	Giữ {interact} để trao đồ cho bạn	40	T35
 tut.t50	Đạn đầy lại mỗi chuyến	40	T50

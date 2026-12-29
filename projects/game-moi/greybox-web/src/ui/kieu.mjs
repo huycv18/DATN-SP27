@@ -300,6 +300,21 @@ html.cham .ui-dai-pha{font-size:calc(22px*var(--px))}
 .ui-hud-man:not(.tinh) .nhip{animation:ui-nhip .66s steps(2,jump-none) infinite}
 .ui-hud-man:not(.tinh) .nhip.nhanh{animation-duration:.4s}
 @keyframes ui-nhip{50%{opacity:.45}}
+/* GD-181: dấu hiệu thay câu dạy, nút cần bấm nhấp nháy và viền cam */
+html[data-goiy~="tut.t03"] [data-khoa=di],
+html[data-goiy~="tut.t12"] [data-khoa=sua],
+html[data-goiy~="tut.t21"] [data-khoa=hoi-mo],
+html[data-goiy~="tut.t04"] .dt .dt-can:not(.phai),
+html[data-goiy~="tut.t07"] .dt .viec,
+html[data-goiy~="tut.t38"] .dt .viec,
+html[data-goiy~="tut.t09"] .dt .viec,
+html[data-goiy~="tut.t11"] .dt .kg,
+html[data-goiy~="demo.run"] .dt .chay,
+html[data-goiy~="demo.drill"][data-goiy-o="1"] .dt .dt-o button:nth-child(1),
+html[data-goiy~="demo.drill"][data-goiy-o="2"] .dt .dt-o button:nth-child(2),
+html[data-goiy~="demo.drill"][data-goiy-o="3"] .dt .dt-o button:nth-child(3),
+html[data-goiy~="demo.drill"][data-goiy-o="4"] .dt .dt-o button:nth-child(4){outline:3px solid var(--ui-amber);outline-offset:2px;animation:ui-nhip 1s infinite}
+@media (prefers-reduced-motion:reduce){html[data-goiy] button,html[data-goiy] .dt-can{animation:none!important}}
 /* Viền màn: chớp khi trúng đòn hay qua ngưỡng, bốn góc đứt ở 25%, khung sọc mảnh ở 10% */
 .ui-hud-vien{position:absolute;inset:0;border:12px solid var(--ui-hud-chu-y)}
 .ui-hud-vien.gap{border:0;background:repeating-linear-gradient(45deg,var(--ui-hud-mat) 0 22px,var(--ui-hud-lot) 22px 44px);

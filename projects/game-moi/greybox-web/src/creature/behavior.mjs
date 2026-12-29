@@ -301,7 +301,7 @@ export function provoke(ctx, a, group) {
     if (!waiting(a)) setMode(a, 'alert', s.aggroDelay);
     return;
   }
-  const free = (o) => o.view.state !== 'stasis' && o.view.state !== 'held';
+  const free = (o) => o.view.state !== 'stasis' && o.view.state !== 'held' && !o.view.moiBat; // con dạy bắt không bỏ chạy
   if (s.kind === 'swarm') {
     // Con thứ n tính theo khoảng cách tới con bị đánh phản công chậm n lần GroupAlertDelay.
     const others = s.groupAggro ? group.filter((o) => o !== a).sort((x, y) => distTo(a.view, x.view) - distTo(a.view, y.view)) : [];
@@ -327,6 +327,7 @@ export function think(ctx, a, group, dt) {
   const p = ctx.player;
   const spec = a.spec;
   a.time = Math.max(0, a.time - dt);
+  if (v.moiBat) { v.vx = 0; v.vz = 0; return; } // đứng yên để tập bắt
   if (a.mode === 'flee') {
     const d = away(ctx, a);
     move(ctx, a, d.x, d.z, spec.fleeSpeed, dt);
@@ -413,7 +414,7 @@ export function struggle(ctx, a, dt) {
   const p = ctx.player;
   const speed = spec.fleeSpeed ?? spec.chaseSpeed; // hệ số bị kéo nằm trong heSoCham
   if (!p) { v.vx = 0; v.vz = 0; return; }
-  if (spec.kind === 'passive') {
+  if (spec.kind === 'passive' || v.moiBat) {
     if (distTo(v, p) > 1) moveTo(ctx, a, p, spec.wanderSpeed, dt);
     else { v.vx = 0; v.vz = 0; }
     return;

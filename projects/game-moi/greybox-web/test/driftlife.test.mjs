@@ -751,3 +751,27 @@ test('72a: mỗi lần thua Scrapmaw thì lần sau mọi đòn báo lâu thêm 
   }
   assert.deepEqual(thay.map((t) => Math.round((t - thay[0]) * 100) / 100), [0, 0.05, 0.2, 0.25]);
 });
+
+test('con Driftmoth dạy bắt (45a): đứng yên, trúng đòn không bỏ chạy, hết 20 giây thì thôi và chỉ một lần', async () => {
+  const w = await full();
+  const g = w.ctx.game;
+  Object.assign(g, { flags: {}, storage: { specimens: [] } });
+  const con = of(w.ctx, 'DL-G01')[0];
+  w.ctx.gear = { slots: ['TOL-601'], beam: { state: 'idle' } };
+  place(w.ctx, con.x + 3, con.z);
+  w.run(0.5);
+  const moi = w.ctx.creatures.find((c) => c.moiBat);
+  assert.equal(moi?.speciesId, 'DL-G01');
+  const { x, z } = moi;
+  w.emit('creature:damage', { id: moi.id, amount: 1 });
+  w.run(3);
+  assert.ok(dist(moi, { x, z }) < 0.3 && moi.state !== 'flee', `${dist(moi, { x, z })} ${moi.state}`);
+  w.run(18);
+  assert.deepEqual([moi.moiBat, g.flags.moiBat], [false, 1]);
+  w.run(1);
+  assert.ok(!w.ctx.creatures.some((c) => c.moiBat));
+  g.flags = {};
+  w.run(0.5);
+  w.emit('creature:damage', { id: w.ctx.creatures.find((c) => c.moiBat).id, amount: 999 });
+  assert.equal(g.flags.moiBat, 1, 'con chết cũng tính là đã dùng');
+});

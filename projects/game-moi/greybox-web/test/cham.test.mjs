@@ -104,7 +104,7 @@ test('không phải màn chạm thì ra như bản PC: không HUD chạm, cú ch
 });
 
 test('màn chạm: câu chỉ dẫn nào cũng ghi tên nút trên màn, không còn tên phím', () => {
-  assert.deepEqual(tachChu('tut.t04', PHIM_CHAM), [{ phim: 'Cần trái' }, ' để bay tới vòng sáng']);
+  assert.deepEqual(tachChu('tut.t01', PHIM_CHAM), [{ phim: 'Cần trái' }, ' tới vòng sáng']);
   for (const ma of Object.keys(CHU)) for (const t of tachChu(ma, PHIM_CHAM)) if (t.phim) assert.ok(Object.values(PHIM_CHAM).includes(t.phim), `${ma}: ${t.phim}`);
 });
 
@@ -452,7 +452,7 @@ test('mở màn hay chuyển sang phím thì ẩn nút và nhả cần, nút ng�
 });
 
 test('câu chỉ dẫn ghi nút theo thứ đang cầm, chưa dùng gì thì theo máy', () => {
-  const cau = (kieu, manCham, ma = 'tut.t04') => tachChu(ma, phimTheo({}, kieu, manCham))[0].phim;
+  const cau = (kieu, manCham, ma = 'tut.t01') => tachChu(ma, phimTheo({}, kieu, manCham))[0].phim;
   assert.equal(cau('tay', false), 'Cần trái');
   assert.equal(cau('cham', true), 'Cần trái');
   assert.equal(cau('phim', true), 'W A S D', 'máy chạm cắm bàn phím thì ghi phím');
