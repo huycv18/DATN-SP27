@@ -351,7 +351,7 @@ Mỗi lần thua boss tốn thêm khoảng 4,4 phút (người trung bình) và 
 
 - Map theo ngày không làm kẹt ai: chuyến chiều chỉ mang về ít hơn khoảng 3 kg, dài gần bằng chuyến sáng. Buổi chiều cạn vật liệu bắt buộc gần như chỉ gặp ở người tham (16% lượt chơi), sang ngày sau là có lại.
 - Thu nhập giảm là do thưa Driftlife gần trạm. Mỗi chuyến đầu game mang về khoảng 6 mẫu thay vì 10, nên một phiên thu ít hơn khoảng 14%.
-- Đề xuất bù giá, chờ GDM duyệt, chưa áp: Oxy và Cargo cấp 1 từ 930 xuống 800, van từ 2.000 xuống 1.750. Sim thử 200 lượt: chỉ van 93, thêm Oxy 109, thêm Oxy và Cargo 120, người mới 124 phút. Đoạn chỉ kiếm tiền khi mua cả hai ở P90 còn 15 phút.
+- Phương án bù giá ở mục 10, câu 8. Giá hiện tại chưa đổi.
 - Từ hạ boss tới mua van khoảng 36 phút nếu người chơi đợi mua Oxy xong mới mua van. Phần lớn là đi lấy băng và vật liệu cho Oxy, không phải chờ tiền. Hạ van từ 2.000 xuống 1.700 chỉ rút được khoảng 1 phút, nên giá van giữ nguyên.
 - Bán tạm chỉ bán được trung bình 2 tối trước khi đủ ba dock, thu khoảng 164 đến 205 Tally. Bán hết cỡ mà không chừa đồ sửa thì trần 5 suất làm Xưởng xong muộn 12 phút, trần 3 suất thì không muộn. Vì vậy trần là 3 suất.
 - Mốc trên tính mở truyện 5 phút và phiên hướng dẫn 1,9 phút, đều là giả định. Muốn sửa neo trước phút 8 thì đoạn mở truyện phải còn khoảng 4 phút.
@@ -595,13 +595,14 @@ Tham chiếu là Dave the Diver, chỉ lấy cấu trúc.
 
 | # | Vấn đề | Phương án | Đề xuất | Ai quyết |
 |---|---|---|---|---|
-| 1 | Mua đủ van, Oxy, Cargo và Thruster ra 132 phút theo sim (gói ước lượng 129), quá mục tiêu 120 | A: chấp nhận, vì mục tiêu dành cho người chơi đi truyện. B: hạ giá Oxy và Cargo. C: tăng thu mỗi phiên | GDM chọn A, xem lại sau playtest | GDM |
+| 1 | Mua đủ van, Oxy, Cargo và Thruster ra 135 phút theo sim (gói ước lượng 129), quá mục tiêu 120 | A: chấp nhận, vì mục tiêu dành cho người chơi đi truyện. B: hạ giá Oxy và Cargo. C: tăng thu mỗi phiên | GDM chọn A, xem lại sau playtest | GDM |
 | 2 | Hai giả định của gói về tiền thưởng lệch nhau. Mục C1-07 dùng thưởng bằng 15% giá hàng. Nghiên cứu Giờ giao thương đặt hàng 65%, tip 15%, dịch vụ 20% tổng thu. Theo tỷ lệ sau thì một phiên là 1.800 Tally, không phải 1.346, và ca van với Oxy còn 2 phiên | A: dùng 15% cho phiên đầu khi chưa mở dịch vụ, 65/15/20 cho phiên đủ hoạt động. B: chọn một số chung | A | gd-quan, gd-economy sau khi có số dịch vụ (TBD-26) |
 | 3 | 18 đơn trên 25 tàu là 72%, thấp hơn mục tiêu đơn hoàn thành 85% | Định nghĩa 85% tính trên đơn đã nhận, còn 18 trên 25 tính trên số tàu tiềm năng | Ghi rõ mẫu số trong sim và event | gd-tech |
 | 4 | Đồ riêng tốn gấp đôi khi chơi 2 người, còn giá không được đổi theo số người | A: để vậy, nhóm tự chia vai. B: giảm giá mọi nâng cấp vũ khí và dụng cụ cho cả Solo | A, đo tiền chi cho đồ riêng trong sim | GDM sau sim |
 | 5 | Shop bán vật tư thường nào, bao nhiêu mỗi ngày | Danh sách thử ở mục 3.2 | Giữ danh sách thử tới khi có playtest | gd-items, gd-economy |
 | 6 | Linh kiện động cơ giai đoạn 5 là đồ chế hay mua | Giữ đồ chế nếu đúng nguồn truyện (D-ECO-01) | Giữ đồ chế | gd-story, gd-items (TBD-22) |
 | 7 | Chương 5 không còn món lớn để mua | A: chấp nhận. B: thêm món tùy chọn | A, xem lại khi làm chương 5 | GDM, Sau MVP |
+| 8 | Thưa Driftlife gần trạm (GD-177) làm một phiên thu ít hơn khoảng 14%. Mua Oxy và Cargo rồi mới mua van ra 125 phút, đoạn chỉ kiếm tiền ở P90 là 34 phút | A: giữ giá, chờ playtest. B: Oxy và Cargo cấp 1 từ 930 xuống 800, van từ 2.000 xuống 1.750. Sim thử 200 lượt: chỉ van 93, thêm Oxy 109, thêm Oxy và Cargo 120, người mới 124 phút, đoạn chỉ kiếm tiền ở P90 còn 15 | B | GDM |
 
 ## Lịch sử thay đổi
 
