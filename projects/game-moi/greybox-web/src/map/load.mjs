@@ -24,7 +24,7 @@ const LATER = {
   SpawnProfile: ['SpawnProfileID', ['ResourceMarkerFillRatio', 'CreatureMarkerFillRatio', 'DensityMultiplierNear', 'DensityMultiplierMid', 'DensityMultiplierFar', 'HazardChunkRatioNear', 'HazardChunkRatioMid', 'HazardChunkRatioFar', 'ScrapMaxRatio', 'MaxClusterSize', 'ClusterRadius']],
   SpawnEntry: ['SpawnEntryID', ['ContentType', 'ContentID', 'Weight', 'MinCount', 'RequiredHabitatTags', 'DepthTags']],
   SpawnEntryScope: ['SpawnEntryScopeID', ['SpawnEntryID']],
-  SpawnRules: ['SpawnRulesID', ['RngSalt', 'HazardFirstChunkType', 'HazardBeaconMinDistance', 'CacheDepthTags', 'CacheResourceMinDistance', 'RequiredNodes']],
+  SpawnRules: ['SpawnRulesID', ['RngSalt', 'HazardFirstChunkType', 'HazardBeaconMinDistance', 'CacheDepthTags', 'CacheResourceMinDistance', 'RequiredNodes', 'CreatureEmberRadius', 'CreatureEmberGroupMax', 'CreatureEmberGroupSize', 'CreatureFullDistance']],
   OxygenCachePoint: ['OxygenCachePointID', ['ChunkID', 'LocalPosition']],
   SightMark: ['SightMarkID', ['ChunkID', 'LocalPosition', 'Kind', 'Size', 'RotationDeg', 'Height']],
   CreatureToken: ['CreatureTokenID', ['GroupMin', 'GroupMax']],

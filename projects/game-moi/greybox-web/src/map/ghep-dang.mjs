@@ -414,6 +414,16 @@ function* thu(db, coDinh, base, r, phase) {
       count--;
     }
   }
+  // Gần trạm thì thưa (GD-177): quanh Ember chỉ vài nhóm Driftmoth nhỏ, khu Gần đông dần tới CreatureFullDistance.
+  // Bốc theo chỗ đứng, không dùng r, nên quặng và phần đặt sau không đổi. Đặt đủ rồi mới bớt để hai khu kia giữ nguyên.
+  const giu = [...creatures].sort((a, b) => cachCua(a.x, a.z) - cachCua(b.x, b.z)).reduce((ds, c) => {
+    const d = cachCua(c.x, c.z);
+    if (d < rules.CreatureEmberRadius) {
+      if (c.contentId === 'DL-G01' && ds.length < rules.CreatureEmberGroupMax) ds.push({ ...c, count: Math.min(c.count, rules.CreatureEmberGroupSize) });
+    } else if (khu(c.x, c.z) !== 'Near' || createRng((Math.imul(Math.round(c.x * 100), 73856093) ^ Math.imul(Math.round(c.z * 100), 19349663)) >>> 0)() < (d - rules.CreatureEmberRadius) / (rules.CreatureFullDistance - rules.CreatureEmberRadius)) ds.push(c);
+    return ds;
+  }, []);
+  creatures.splice(0, creatures.length, ...giu);
   // Điểm dọc đường bay ở sát ranh hai khu được chia lại theo từng khu nên có thể ra hai đàn cùng mã. Trùng mã thì đòn trúng nhầm con và tiếng trúng đòn kêu mãi.
   const daCo = new Set();
   for (const c of creatures) { while (daCo.has(c.id)) c.id += 'b'; daCo.add(c.id); }
