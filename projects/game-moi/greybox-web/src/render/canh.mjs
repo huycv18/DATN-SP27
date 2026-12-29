@@ -334,24 +334,20 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm, makeCanvas: t
   };
 }
 
-/** GD-152: tranh phòng hẹp hơn khung rộng thì soi gương mép tranh ra hai bên rồi tối dần, khỏi lộ mép cắt. x0, x1: mép tranh trên khung.
- * shortcut: mảng soi gương thấy được nếu nhìn kỹ, Art vẽ tranh trạm và Cảng rộng tới 3:1 thì bỏ. */
-export function latMep(g, x0, x1) {
-  const net = g.canvas.width / SCREEN_W;
-  // Lật quanh điểm lùi vào trong tranh một pixel vẽ: cột mép bị làm mịn nửa trong suốt, lật đúng mép thì hiện vệt.
-  const trong = [(Math.ceil(x0 * net) + 1) / net, (Math.floor(x1 * net) - 1) / net];
-  for (const [mep, rong, ra] of [[trong[0], x0 >= 1 ? trong[0] : 0, -1], [trong[1], SCREEN_W - x1 >= 1 ? SCREEN_W - trong[1] : 0, 1]]) {
-    if (!(rong >= 1 && net > 0)) continue;
-    const tu = ra < 0 ? mep : mep - rong; // dải trong tranh, sát mép
-    g.save();
-    g.translate(2 * mep, 0);
-    g.scale(-1, 1);
-    g.drawImage(g.canvas, tu * net, 0, rong * net, g.canvas.height, tu, 0, rong, SCREEN_H);
-    g.restore();
-    const n = g.createLinearGradient(mep, 0, mep + ra * rong, 0);
-    n.addColorStop(0, 'rgba(8,8,30,0.1)'); // vật cảnh
-    n.addColorStop(1, 'rgba(8,8,30,0.8)'); // vật cảnh
+/** GD-152: tranh phòng hẹp hơn khung rộng thì mép tranh tan dần vào nền tối, ngoài tranh chỉ còn nền. x0, x1: mép tranh trên khung.
+ * shortcut: che bằng nền tối, Art vẽ nối tranh trạm và Cảng rộng tới 3:1 (GD-155) thì bỏ. */
+export function tanMep(g, x0, x1) {
+  const [DAI, NEN] = [220, '#191628']; // vật cảnh: cùng màu tối ngoài vách của trạm
+  for (const [mep, ra] of [[x0, -1], [x1, 1]]) {
+    if (ra < 0 ? mep < 1 : mep > SCREEN_W - 1) continue;
+    const trong = mep - ra * DAI;
+    const n = g.createLinearGradient(trong, 0, mep, 0);
+    n.addColorStop(0, NEN + '00');
+    n.addColorStop(1, NEN);
     g.fillStyle = n;
-    g.fillRect(ra < 0 ? 0 : mep, 0, rong, SCREEN_H);
+    g.fillRect(Math.min(trong, mep), 0, DAI, SCREEN_H);
+    g.fillStyle = NEN;
+    if (ra < 0) g.fillRect(0, 0, mep + 1, SCREEN_H);
+    else g.fillRect(mep - 1, 0, SCREEN_W - mep + 1, SCREEN_H);
   }
 }

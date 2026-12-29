@@ -168,6 +168,8 @@ ${Object.entries(HINH_TRAM).map(([ten, d], i) => `.dt-tram button:nth-child(${i 
 .ui-goc.dt-may .ui-cang .ui-to{font-size:calc(var(--nut-cham)*.36)}
 .ui-goc.dt-may .ui-cang-tally{right:calc(var(--nut-cham)*1.6)}
 .ui-goc.dt-may .ui-cang-gio{left:calc(var(--nut-cham)*.2);top:calc(var(--nut-cham)*.2)}
+.ui-goc.dt-may.rong .ui-cang-gio{left:calc(var(--nut-cham)*.2 - var(--ria))}
+.ui-goc.dt-may.rong .ui-cang-tally{right:calc(var(--nut-cham)*1.6 - var(--ria))}
 .ui-goc.dt-may .ui-cang-menu{left:calc(var(--nut-cham)*.9);bottom:calc(var(--nut-cham)*.2);padding:calc(var(--nut-cham)*.08)}
 .ui-goc.dt-may .ui-cang-bang{left:50%;transform:translateX(-50%);bottom:calc(var(--nut-cham)*.9)}
 .ui-goc.dt-may .ui-cang-bang .ui-nut{min-height:var(--nut-cham);min-width:var(--nut-cham)}

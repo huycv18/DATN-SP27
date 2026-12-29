@@ -148,6 +148,8 @@ export const KIEU = `${NAP_PHONG}
 
 /* GD-152: khung rộng hơn 16:9. HUD bám mép khung thật. Màn đầy, Cảng và bản đồ giữ bố cục 16:9 ở giữa, chỉ nền phủ ra hai bên. */
 .ui-goc.rong{--ria:calc((var(--ui-co-rong) - 1920px) / 2)}
+.ui-goc.rong .ui-cang-gio{left:calc(96px - var(--ria))}
+.ui-goc.rong .ui-cang-tally{right:calc(96px - var(--ria))}
 .ui-goc.rong .ui-man-lop>:not([data-bay]),.ui-goc.rong .ui-cang,.ui-goc.rong .ui-hud-man.ban-do{left:var(--ria);right:var(--ria)}
 .ui-goc.rong .ui-man-lop>:not([data-bay]){isolation:isolate}
 .ui-goc.rong .ui-man,.ui-goc.rong .ui-hop-nen,.ui-goc.rong .ui-man-lop>.ui-tam-dung,.ui-goc.rong .ui-man-lop>.ui-mo-dau{background:none}

@@ -1,7 +1,7 @@
 // createWorld: trình duyệt và bộ test dùng chung. Không đụng DOM, không fetch, không đồng hồ thật.
 import { createEvents } from './events.mjs';
 import { createRng } from './rng.mjs';
-import { createCamera, createFollow, truotNgam, truotVeTram, bienCamera } from './camera.mjs';
+import { createCamera, createFollow, truotNgam, truotVeTram, bienCamera, tranhMep } from './camera.mjs';
 import { createGongSuc, dichOMep } from './gong-suc.mjs';
 import { DT } from './loop.mjs';
 import { param } from './params.mjs';
@@ -92,7 +92,7 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
   ctx.events.on('creature:captured', ({ id }) => gong.batDuoc(id));
   const snapToPlayer = () => {
     const p = ctx.player;
-    if (p) follow.snap(p.x, p.z, bienCamera(ctx.map));
+    if (p) { follow.snap(p.x, p.z, bienCamera(ctx.map)); tranhMep(camera, bienCamera(ctx.map)?.mep); }
     else {
       const start = data?.MapBounds?.PlayerStart;
       if (start) follow.snap(start[0], start[1]);
@@ -140,6 +140,7 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
       const con = tia && ctx.creatures?.find((c) => c.id === tia.targetId);
       gong.buoc(DT, { tia, con, pl: ctx.player, coDich: !!con && dichOMep(camera, ctx.creatures, con.id) });
       gong.dat(camera, { pl: ctx.player, con, bien: bienCamera(ctx.map), giam: giamChuyenDong() });
+      tranhMep(camera, bienCamera(ctx.map)?.mep);
     }
     if (where !== 'trip') gong.xoa();
     return ctx;

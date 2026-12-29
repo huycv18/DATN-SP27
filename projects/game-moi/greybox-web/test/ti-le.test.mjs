@@ -1,7 +1,7 @@
 // GD-152: tỉ lệ khung hình chỉ đổi cái nhìn thấy. Luật chơi ở 16:9 và 3:1 ra cùng kết quả,
 // trừ luật 37c (bắn vào con chỉ khung rộng mới thấy, phép kiểm ở trang-bi.test.mjs).
 import { test, assert, khoaNgauNhien } from './khung.mjs';
-import { createCamera, truotNgam, datRong, SCREEN_W } from '../src/core/camera.mjs';
+import { createCamera, truotNgam, datRong, SCREEN_W, bienCamera, tranhMep } from '../src/core/camera.mjs';
 import { rongKhung } from '../src/ui/khung.mjs';
 import { sangTranh, tuTranh } from '../src/tram/index.mjs';
 import { khungBanDo } from '../src/tools/logic.mjs';
@@ -34,4 +34,18 @@ test('camera trượt khi ngắm, gốc tranh trạm và chỗ bản đồ khôn
   const hep = [ngam(), diem(), meP()];
   assert.ok(hep[0].some(Boolean), 'phép thử không chạm tới đoạn trượt');
   assert.deepEqual(await oRong(3240, () => [ngam(), diem(), meP()]), hep);
+});
+
+test('bến Ember: khung rộng không lộ mép cắt trái của tranh sàn, 16:9 camera đứng yên', async () => {
+  const { mep } = bienCamera({ scene: 'wake', spawn: {} });
+  const mepKhung = () => {
+    const cam = createCamera({ x: 0, z: 36, size: 5.7 }); // chỗ xuất phát
+    cam.x = -2; // giới hạn trái sẵn có của bến
+    tranhMep(cam, mep);
+    return { x: cam.x, z: cam.z, trai: cam.proj().X(cam.x, cam.z) - SCREEN_W / 2 / cam.scale() };
+  };
+  assert.deepEqual((({ x, z }) => [x, z])(mepKhung()), [-2, 36]);
+  const rong = await oRong(3240, mepKhung);
+  assert.ok(rong.trai >= mep.x - 1e-6, `lộ mép: ${rong.trai} < ${mep.x}`);
+  assert.ok(rong.x > -2, 'phải đẩy camera sang phải');
 });

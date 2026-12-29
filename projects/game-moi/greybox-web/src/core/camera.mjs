@@ -98,7 +98,22 @@ export function truotVeTram(map, p) {
 }
 
 // Tâm camera dừng ở biên cảnh để màn hình luôn kín hình (Lead 2026-12-25, số ở boi-canh-tung-noi.md 1.1). Người đi tiếp ra mép màn.
-const BIEN = { wake: { minX: -2 }, cinder: { minX: 3, maxX: 61, minZ: 3, maxZ: 21 } };
+// GD-152: tranh sàn bến Ember cắt thẳng ở mép trái (px tranh 108 px một u, anh/bang-anh.json, đoạn cắt từ y0 tới y1).
+const MEP_BEN = { x: -4533, y0: -2177, y1: 223 };
+/** Khung rộng hơn 16:9 thì đẩy camera ngang màn cho khỏi lộ mép cắt, giữ nguyên chiều dọc. 16:9 đứng đúng chỗ cũ. */
+export function tranhMep(cam, mep) {
+  if (!mep || SCREEN_W <= RONG_CHUAN) return;
+  const k = cam.scale();
+  const p = cam.proj();
+  const X = p.X(cam.x, cam.z);
+  const Y = p.Y(cam.x, cam.z);
+  const ho = (rong) => Math.max(0, mep.x + rong / 2 / k - X);
+  const thay = Math.min(Y + SCREEN_H / 2 / k - mep.y0, mep.y1 - (Y - SCREEN_H / 2 / k)); // đoạn mép đang lọt vào khung
+  const u = ((ho(SCREEN_W) - ho(RONG_CHUAN)) * kep(thay / 400, 0, 1)) / (p.X(1, 0) - p.X(0, 1));
+  cam.x += u;
+  cam.z -= u;
+}
+const BIEN = { wake: { minX: -2, mep: MEP_BEN }, cinder: { minX: 3, maxX: 61, minZ: 3, maxZ: 21 } };
 export const bienCamera = (map) => (map?.spawn ? BIEN[map.scene] ?? null : null);
 const kep = (v, a = -Infinity, b = Infinity) => Math.max(a, Math.min(b, v));
 
