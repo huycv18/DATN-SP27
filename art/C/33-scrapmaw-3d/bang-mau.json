@@ -11,5 +11,9 @@
  "hoPhach": {"sang": "#FAB43E", "giua": "#E4922C", "toi": "#BE7230", "ke": "#52312C"},
  "khungTru": {"sang": "#AC8C7E", "giua": "#8D6B5E", "toi": "#624C4F", "ke": "#4B3437"},
  "giac": {"sang": "#D4ECFF", "giua": "#B1DCFC", "toi": "#8FB2DC", "ke": "#392E45"},
+ "khoang": {"sang": "#5A5064", "giua": "#3A2F45", "toi": "#2C2739", "ke": "#191929"},
+ "voTrong": {"sang": "#847373", "giua": "#6E5E60", "toi": "#4E4248", "ke": "#392E39"},
+ "loiPhaLe": {"sang": "#DCE6F4", "giua": "#B4C5DA", "toi": "#8BA3C9", "ke": "#738EB8"},
+ "gan": {"sang": "#CC837E", "giua": "#B9706C", "toi": "#7B454F", "ke": "#3B2C3D"},
  "net": "#1D1930"
 }

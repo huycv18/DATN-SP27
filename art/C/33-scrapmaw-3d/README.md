@@ -7,12 +7,14 @@ Dành cho Dev dựng mẫu 3D. Con vật giữ đúng tranh đã duyệt ở `..
 | `so-do-pha-1.json`, `so-do-pha-2.json` | Mốc thân, đầu, trụ, neo, càng, gai, vỏ, đốm. Đơn vị u. Ảnh và số lệch nhau thì lấy số |
 | `pha-1-bon-goc.png`, `pha-2-bon-goc.png` | Trước, nghiêng, sau, trên, có thước 1 u, kèm tranh duyệt |
 | `pha-1-anh-dich.png` | Đích cần đạt ở góc camera game, tô đúng theo khối. So mẫu 3D với ảnh này |
+| `pha-2-anh-dich.png` | Đích phase 2 ở góc camera game: rình và mở ngực |
 | `pha-1-dich-anh-phong.png` | Đích trong ánh phòng thật, đặt cạnh bản 2D |
 | `pha-1-mieng.png` | Miệng phóng to: bản 3D, bản 2D và đích |
 | `pha-1-ghep-tru.png` | Khối 3D ghép với tranh trụ lõi `CORE_phong_p1` |
 | `pha-*-bon-goc-tran.png` | Bản không chữ. Pha 1 là 102,4 px mỗi u, pha 2 là 83,3 px mỗi u |
 | `bang-mau.json`, `bang-mau.png` | Màu bốn nấc cho từng chất liệu, đo từ tranh duyệt |
 | `hv-da.webp`, `hv-vo.webp`, `hv-loi.webp`, `hv-rang.webp` | Hoa văn lặp kín, 512 px, 120 KB cả bốn |
+| `hv-khoang.webp`, `hv-voTrong.webp`, `hv-gan.webp`, `hv-ran.webp` | Phase 2: khoang ngực, mặt trong vỏ, gân treo lõi, bốn nấc rạn. Đã chép sẵn vào `anh/trum-3d/` |
 | `khoi.py`, `to_goc.py`, `hoa_van.py`, `anh_phong.py` | Script chụp khối, ghép tờ, làm hoa văn, dựng đích trong ánh phòng |
 
 ## Dán hoa văn
@@ -52,6 +54,28 @@ Số nằm ở `SANG` trong `anh_phong.py`, màu nhân theo đỏ, lục, lam.
 - **Vạch đen mảnh vắt ngang kính** trong ảnh đích và ảnh ghép là nét của khối thử, không vẽ.
 - **Đốm đỏ** có viền sẫm mảnh, hơi lồi.
 - **Mặt cắt ở ba xúc tu pha 1** chỉ để gọn tờ. Xúc tu thật kéo tới `neo`.
-- **Pha 2 có ba càng**, một bên phải và hai bên trái như bản đang chạy. Tranh rời tổ và mở ngực đã duyệt vẽ bốn càng.
-- **Pha 2, lúc mở ngực thân phải ngửa lên.** Ở camera 45 độ, đầu che gần hết vỏ ngực khi con vật bay ngang, nên không ngửa thì người chơi không thấy lõi để bắn.
 - **Phía sau, đuôi và gầm** không có trong tranh duyệt, phần này suy ra từ hướng quấn và dáng bay.
+
+## Phase 2 (GD-169)
+
+Số ở `so-do-pha-2.json`. **Nhân mọi số với `phong` (1,2)**, bằng phase 1. Nhìn từ camera game, dáng rình ra 6,0 x 6,7 u, dáng mở ngực ra 7,0 x 6,7 u. Đuôi và móng trong `pha-2-bon-goc.png` là bản cũ, đuôi thẳng, móng ngắn. Hai chỗ đó theo số và theo ảnh đích.
+
+| Trường | Nghĩa |
+|---|---|
+| `than`, `dau`, `cang` | Dáng rình, ba càng: một phải, hai trái |
+| `thanMoNguc`, `dauMoNguc`, `cangMoNguc` | Dáng mở ngực, thân ngửa ra sau. Cùng số mốc với dáng rình, trộn từng mốc là ra chuyển động |
+| `nguc.cho`, `nguc.r`, `nguc.sau` | Chỗ khoang ngực trên thân (góc 180 độ, tức mặt bụng), bán kính miệng khoang, độ sâu |
+| `nguc.vo` | Độ mỗi cánh vỏ bật ra, quay quanh mép ngoài của nó |
+| `nguc.loi`, `nguc.loiLui`, `nguc.gan` | Pha lê: nửa ngang, nửa cao, lùi sau mặt da. Số sợi gân treo nó |
+
+- **Lõi phải nhìn thấy trọn** lúc mở ngực ở mọi hướng quay thân có miệng về phía camera. Con vật quay lưng thì xoay cho ngực ló ra, không thì người chơi không có gì để bắn.
+- **Pha lê** là hai chóp sáu mặt úp đáy vào nhau, nhọn hai đầu. Tô bằng màu `loiPhaLe`, mỗi mặt một nấc, không cần hoa văn. Không nhân nấc đèn ấm, nếu không nó thành trắng.
+- **Vết rạn** `hv-ran.webp` là bốn ô 256 x 384 xếp ngang, nền trong suốt. Mỗi ô quấn một vòng quanh pha lê. Nấc sau giữ nguyên vết của nấc trước. Xoay pha lê cho cột 40% của ô hướng ra trước, vết đầu tiên nằm ở đó.
+- **Góc quanh ống** phải tính theo khung chạy dọc thân từ đuôi, đừng lấy hướng lên trời làm mốc. Lúc thân ngửa quá thẳng đứng, mốc hướng lên bị lật và vỏ nhảy ra sau lưng.
+- **Lúc rời tổ, thân phase 1 dài hơn nhiều.** Thân quấn trụ dài 14,4, thân bơi dài 6,1 (chưa nhân phóng). Muốn liền một con thì thân phải co lại như giun trong lúc tháo ra: ngắn đi và phình lên, không cắt bớt đuôi.
+
+| Hoa văn | Một ô phủ | Hướng |
+|---|---|---|
+| Khoang ngực | 1 u | Thớ chạy vòng quanh miệng khoang |
+| Mặt trong vỏ | 1,5 u | Tùy ý |
+| Gân | 0,6 u | Thớ chạy dọc sợi. Dùng luôn cho thịt ở ba gốc xúc tu đứt |

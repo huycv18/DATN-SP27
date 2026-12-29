@@ -7,8 +7,8 @@ import numpy as np
 from PIL import Image
 D = pathlib.Path(__file__).resolve().parent
 PX, TAM_THO = 170, True      # TAM_THO: vẽ đĩa thay tấm neo
-DA, DA_TOI, VO, RI, HONG, HONG_TOI, RANG, DOM, KIM, HO, CAP = [np.array([int(h[i:i + 2], 16) for i in (0, 2, 4)], float) for h in
-    ("7A6885", "4A3E57", "AA927A", "B06A3A", "C77B7F", "4E2632", "EADCC0", "8E3440", "5C5560", "F0A92E", "8A7A6C")]
+DA, DA_TOI, VO, RI, HONG, HONG_TOI, RANG, DOM, KIM, HO, CAP, KHOANG, PHA_LE, GAN, VO_TRONG = [np.array([int(h[i:i + 2], 16) for i in (0, 2, 4)], float) for h in
+    ("7A6885", "4A3E57", "AA927A", "B06A3A", "C77B7F", "4E2632", "EADCC0", "8E3440", "5C5560", "F0A92E", "8A7A6C", "3A2F45", "B4C5DA", "B9706C", "6E5E60")]
 
 # ---- Số đo. Mỗi mốc: X, Y, Z, bán kính ----
 THAN = [(-1.0, .3, -.5, .06), (-1.3, .34, .3, .2), (-.85, .42, 1.1, .34), (.2, .52, 1.42, .46), (1.2, .6, .8, .54), (1.42, .66, -.2, .58), (.82, .7, -1.16, .58), (-.2, .82, -1.38, .6), (-1.12, 1.1, -.88, .66), (-1.42, 1.56, .1, .72), (-1.0, 2.12, 1.02, .78), (.05, 2.7, 1.3, .83), (.38, 3.08, .62, .85), (.12, 3.18, -.12, .85), (0, 3.2, -.72, .86)]
@@ -27,13 +27,19 @@ VO_THAN = [(.53, 35, .5, 45), (.915, -8, .48, 58), (.80, 25, .42, 40)]
 DOM_THAN = [(.28, 80), (.36, 70), (.42, 95), (.485, 100), (.565, 80), (.60, 50), (.64, 100), (.69, 70), (.745, 50), (.86, 85), (.895, -80), (.955, 80), (.955, -82)]
 
 # ---- Pha 2: dáng bay nghỉ, ba càng như bộ đang chạy trong game (phải một, trái hai) ----
-THAN2 = [(0, 3.6, 3.3, .05), (0, 3.1, 3.0, .2), (0, 2.4, 2.5, .4), (0, 1.85, 1.65, .6), (0, 1.62, .7, .8), (0, 1.7, -.2, .97), (0, 2.2, -.78, .95), (0, 2.8, -1.1, .85), (0, 3.1, -1.4, .8)]
+THAN2 = [(-1.0, 3.7, 1.95, .05), (-1.1, 3.15, 2.2, .2), (-.85, 2.45, 2.2, .4), (-.4, 1.88, 1.6, .6), (-.05, 1.62, .7, .8), (0, 1.7, -.2, .97), (0, 2.2, -.78, .95), (0, 2.8, -1.1, .85), (0, 3.1, -1.4, .8)]
 DAU2 = dict(tam=(0, 3.1, -1.4), huong=(0, .85, -1), r=.8)
-CANG2 = {"C1": [(.55, 1.95, -.4, .34), (1.35, 2.3, -.5, .3), (1.95, 1.95, -.75, .27), (2.12, 1.45, -.95, .25), (1.95, .65, -1.0, .02)], "C2": [(-.5, 1.6, -.6, .34), (-1.0, 1.65, -1.05, .3), (-1.32, 1.25, -1.4, .27), (-1.4, .85, -1.55, .25), (-1.1, .02, -1.45, .02)], "C3": [(-.55, 1.7, .25, .34), (-1.4, 1.95, .2, .3), (-1.98, 1.5, .02, .27), (-2.12, 1.05, -.12, .25), (-1.85, .22, -.1, .02)]}      # vai, khuỷu, cẳng, cổ có vòng kim loại, đầu móng
+CANG2 = {"C1": [(.55, 1.95, -.4, .34), (1.35, 2.3, -.5, .3), (1.95, 1.95, -.75, .27), (2.12, 1.45, -.95, .25), (2.0, .75, -2.05, .02)], "C2": [(-.5, 1.6, -.6, .34), (-1.0, 1.65, -1.05, .3), (-1.32, 1.25, -1.4, .27), (-1.4, .85, -1.55, .25), (-1.25, .1, -2.6, .02)], "C3": [(-.55, 1.7, .25, .34), (-1.4, 1.95, .2, .3), (-1.98, 1.5, .02, .27), (-2.12, 1.05, -.12, .25), (-2.3, .3, -1.15, .02)]}      # vai, khuỷu, cẳng, cổ có vòng kim loại, đầu móng
 VO2 = [(.79, 134, .72, 43), (.79, -134, .72, 43), (.86, 62, .3, 24)]      # hai cánh vỏ ngực, tấm vai. Góc dương là bên trái màn
 DOM2 = [(.35, 80), (.35, -80), (.47, 55), (.47, -60), (.58, 90), (.60, -85), (.68, 60)]
 GAI2 = [(.27, .2), (.34, .28), (.41, .36), (.48, .44), (.55, .52), (.62, .58), (.69, .6)]      # chỗ trên sống lưng, dài
 CUT2 = [(.42, 62), (.55, -52), (.63, 40)]      # ba gốc xúc tu đứt
+PHONG2 = 1.2      # nhân mọi số đo pha 2 khi đặt vào game, bằng pha 1, ra cỡ GD-167
+# Dáng mở ngực: thân ngửa ra sau để camera 45 độ nhìn thẳng vào lõi. Cùng số mốc với THAN2, trộn từng mốc là ra chuyển động.
+THAN2_MO = [(-1.9, 2.3, 2.2, .05), (-1.75, 1.7, 2.45, .2), (-1.3, 1.15, 2.4, .4), (-.6, .88, 1.75, .6), (-.05, .95, .85, .8), (0, 1.55, .15, .97), (0, 2.35, .28, .95), (0, 3.05, .55, .85), (0, 3.5, .45, .8)]
+DAU2_MO = dict(tam=(0, 3.5, .45), huong=(0, 1, -.62), r=.8)
+CANG2_MO = {"C1": [(.6, 2.0, .1, .34), (1.4, 2.5, .2, .3), (2.05, 2.45, -.1, .27), (2.35, 2.1, -.35, .25), (2.55, 1.3, -1.45, .02)], "C2": [(-.55, 1.35, -.2, .34), (-1.15, 1.35, -.7, .3), (-1.55, .95, -.95, .27), (-1.62, .55, -1.1, .25), (-1.5, -.1, -2.15, .02)], "C3": [(-.6, 1.9, .3, .34), (-1.5, 2.3, .35, .3), (-2.15, 2.0, .2, .27), (-2.35, 1.6, .05, .25), (-2.55, .8, -1.0, .02)]}
+NGUC = dict(cho=.76, r=.76, sau=.68, vo=64, loi=(.33, .6), loiLui=.1, gan=6)      # khoang ngực: chỗ trên thân, bán kính, sâu. vo: độ cánh vỏ bật quanh mép ngoài. loi: nửa ngang, nửa cao của pha lê, loiLui: tâm nó lùi sau mặt da
 
 def cong(m, n):
     """Catmull-Rom qua các mốc, chia đều theo độ dài."""
@@ -49,13 +55,14 @@ class May:
     """Đám điểm trên mặt khối. Giữ số gọn và dựng từng khúc để đỉnh RAM dưới 1 GB (GDM, 2026-12-29)."""
     def __init__(s): s.p, s.n, s.c = [], [], []
     def them(s, p, n, c): s.p.append(p.reshape(-1, 3).astype("f4")); s.n.append(n.reshape(-1, 3).astype("f2")); s.c.append(np.broadcast_to(c, p.shape).reshape(-1, 3).astype("f2"))
-    def ong(s, m, mau, to=None, day=.006, bit=True, ben=False):
+    def ong(s, m, mau, to=None, day=.006, bit=True, ben=False, thung=None):
         _, dai = cong(m, 9); q, dai = cong(m, max(8, int(dai * 2.6 / day))); r = np.maximum(q[:, 3], .004); t = dv(np.gradient(q[:, :3], axis=0)); g = np.linspace(-np.pi, np.pi, int(2 * np.pi * r.max() / day) + 8, endpoint=False)
-        len_ = np.array([0, 1., 0]) - t * t[:, 1:2]; doc = np.abs(t[:, 1]) > .97; len_[doc] = np.array([0, 0, -1.]) - t[doc] * -t[doc, 2:3]; len_ = dv(len_); ngoai = np.cross(len_, t); xa = q[:, [0, 2]]; dau = np.sign((ngoai[:, [0, 2]] * xa).sum(1)); dau[dau == 0] = 1; dau = dau * 0 + 1 if ben else dau; ngoai = ngoai * dau[:, None]
+        len_ = np.array([0, 1., 0]) - t * t[:, 1:2]; doc = np.abs(t[:, 1]) > .97; len_[doc] = np.array([0, 0, -1.]) - t[doc] * -t[doc, 2:3]; len_ = np.cross([1., 0, 0], t) if ben else dv(len_); ngoai = np.cross(len_, t); xa = q[:, [0, 2]]; dau = np.sign((ngoai[:, [0, 2]] * xa).sum(1)); dau[dau == 0] = 1; dau = dau * 0 + 1 if ben else dau; ngoai = ngoai * dau[:, None]
         u = np.linspace(0, 1, len(q)); s.rTo = r.max(); vong = lambda i: len_[i, None] * np.cos(g)[None, :, None] + ngoai[i, None] * np.sin(g)[None, :, None]
         for i in range(0, len(q), 256):
             k = slice(i, i + 256); n = vong(k); p = q[k, None, :3] + n * r[k, None, None]; c = np.broadcast_to(mau, p.shape).copy()
             if to: to(c, u[k], g, dai, r[k], p, n)
+            if thung is not None: co = np.linalg.norm(p - thung[0], axis=-1) > thung[1]; p, n, c = p[co], n[co], c[co]
             s.them(p, n, c)
         if bit:
             for i, h in ((0, -1), (-1, 1))[:1 if bit == "duoi" else 2]:
@@ -115,15 +122,35 @@ def dung(xoay=0., nga=0., xt=1.35):
         if f == 1 and TAM_THO: m.dia(n0 - v / L * .02, 0, .62, -v / L, VO); m.dia(n0 - v / L * .06, .2, .42, -v / L, np.array([190., 215, 245]))
     return m
 
-def dung2():
-    m = May(); q, tt, dai = m.ong(THAN2, DA, lambda *a: to_than(*a, vo=VO2, dom=DOM2), ben=True, bit="duoi"); mieng(m, np.array(DAU2["tam"], float), np.array(DAU2["huong"], float), DAU2["r"])
-    def cho(u, g):      # điểm và pháp tuyến trên da
-        i = int(u * (len(q) - 1)); t = tt[i]; l = dv(np.array([0, 1., 0]) - t * t[1]); n = l * np.cos(np.radians(g)) + np.cross(l, t) * np.sin(np.radians(g)); return q[i, :3] + n * q[i, 3], n, t
+def dung2(mo=False):
+    m = May(); than, dau, cang = (THAN2_MO, DAU2_MO, CANG2_MO) if mo else (THAN2, DAU2, CANG2); q, dai = cong(than, 2401); tt = dv(np.gradient(q[:, :3], axis=0))
+    def cho(u, g, r=None):      # điểm và pháp tuyến trên da, góc 0 là sống lưng
+        i = int(u * (len(q) - 1)); t = tt[i]; l = np.cross([1., 0, 0], t); n = l * np.cos(np.radians(g)) + np.cross(l, t) * np.sin(np.radians(g)); return q[i, :3] + n * (q[i, 3] if r is None else r), n, t
+    tam, na, ta = cho(NGUC["cho"], 180); R = NGUC["r"]; ngang = np.array([1., 0, 0])
+    m.ong(than, DA, lambda *a: to_than(*a, vo=VO2[2:] if mo else VO2, dom=DOM2), ben=True, bit="duoi", thung=(tam, R) if mo else None); mieng(m, np.array(dau["tam"], float), np.array(dau["huong"], float), dau["r"])
     for u, l in GAI2: p, n, t = cho(u, 0); m.ong([(*(p - n * .08), l * .3), (*(p + n * l * .5 - t * l * .12), l * .2), (*(p + n * l - t * l * .5), .01)], RANG, bit=False)
     for u, g in CUT2: p, n, t = cho(u, g); m.ong([(*(p - n * .1), .16), (*(p + n * .16), .15)], HONG)
-    for c in CANG2.values():
+    for c in cang.values():
         k = np.array(c); m.ong(c[:4], DA); a = dv(k[4, :3] - k[3, :3]); m.ong([(*(k[3, :3] - a * .14), .31), (*(k[3, :3] + a * .14), .3)], VO); g = k[3, :3] + a * .1; tay = dv(k[3, :3] - k[2, :3]); m.ong([(*g, .25), (*(g + tay * .38), .17), tuple(c[4])], RANG)
+    if not mo: return m
+    # khoang ngực: chỏm lõm sau mặt da, gờ mép, pha lê treo giữa sáu sợi gân
+    g = np.linspace(0, 2 * np.pi, 900, endpoint=False)[None, :, None]; k = np.linspace(0, np.pi / 2, 260)[:, None, None]; ra = ngang * np.cos(g) + ta * np.sin(g); m.them(tam + ra * R * np.sin(k) - na * (.1 + NGUC["sau"] * np.cos(k)), -ra * np.sin(k) + na * np.cos(k), KHOANG)
+    m.ong([(*(tam + (ngang * np.cos(a) + ta * np.sin(a)) * R - na * .12), .07) for a in np.linspace(0, 2 * np.pi, 25)], DA * .8, bit=False)
+    w, h = NGUC["loi"]; o = tam - na * (NGUC["loiLui"] + .16); v = [o + ta * h, *(o + (ngang * np.cos(a) + na * np.sin(a)) * w + ta * h * .12 for a in np.arange(6) * np.pi / 3), o - ta * h]
+    for i in range(6):
+        for dinh in (0, 7): a, b, c = v[dinh], v[1 + i], v[1 + (i + 1) % 6]; n = dv(np.cross(b - a, c - a)); n = n if n @ ((a + b + c) / 3 - o) > 0 else -n; x, y = np.meshgrid(np.linspace(0, 1, 110), np.linspace(0, 1, 110)); x, y = x[x + y <= 1][:, None], y[(np.add(*np.meshgrid(np.linspace(0, 1, 110), np.linspace(0, 1, 110)))) <= 1][:, None]; p = a + (b - a) * x + (c - a) * y; m.them(p, np.broadcast_to(n, p.shape), PHA_LE * (1.12 if i % 2 else .94))
+    for i in range(NGUC["gan"]): s = 1 if i % 2 else -1; y = (i // 2 - 1) * .3; e = tam + ngang * s * (R * .93) * np.cos(y) + ta * y * 1.5 - na * .2; f = o + ngang * s * w * .7 + ta * y * .9; m.ong([(*e, .1), (*(e * .75 + f * .25), .055), (*(e * .25 + f * .75), .05), (*f, .08)], GAN)
+    # hai cánh vỏ bật ra quanh mép ngoài
+    for u0, g0, l, rong in VO2[:2]:
+        s = np.sign(g0); ban = np.abs(g0) - rong; tr, pt, tt_ = cho(u0, s * ban); goc = np.radians(NGUC["vo"]) * s; U = np.linspace(-l, l, 330)[:, None]; G = np.linspace(0, 1, 330)[None, :]; bo = np.maximum(np.abs(U) / l, np.abs(G - .5) * 2) + .25 * np.minimum(np.abs(U) / l, np.abs(G - .5) * 2) < 1.08
+        P = np.stack([np.stack([cho(np.clip(u0 + x / dai, 0, 1), s * (ban + y * rong * 2))[0] for y in np.linspace(0, 1, 33)]) for x in np.linspace(-l, l, 33)]); lay = lambda A: np.stack([_noi(A[..., c], U[:, 0], G[0], l) for c in range(3)], -1); P = lay(P); v_ = P - tr
+        P = tr + v_ * np.cos(goc) + np.cross(tt_, v_) * np.sin(goc) + tt_ * (v_ @ tt_)[..., None] * (1 - np.cos(goc)); n = dv(np.cross(np.gradient(P, axis=0), np.gradient(P, axis=1))); giua = P[165, 165]; n = n if n[165, 165] @ (giua - tam) > 0 else -n
+        m.them((P + n * .035)[bo], n[bo], VO); m.them((P - n * .035)[bo], -n[bo], VO_TRONG)
     return m
+
+def _noi(a, u, g, l):
+    i = np.interp(u, np.linspace(-l, l, 33), np.arange(33)); j = np.interp(g, np.linspace(0, 1, 33), np.arange(33)); I, J = np.meshgrid(i, j, indexing="ij"); a0, b0 = np.minimum(I.astype(int), 31), np.minimum(J.astype(int), 31); x, y = I - a0, J - b0
+    return a[a0, b0] * (1 - x) * (1 - y) + a[a0 + 1, b0] * x * (1 - y) + a[a0, b0 + 1] * (1 - x) * y + a[a0 + 1, b0 + 1] * x * y
 
 def quet(m, chieu, W, H):
     """Vẽ từng phần vào bộ đệm sâu. Trả độ sâu, chỗ, pháp tuyến, màu, số thứ tự phần của từng điểm ảnh."""
@@ -150,7 +177,7 @@ if __name__ == "__main__":
     ra = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else D; ra.mkdir(exist_ok=True, parents=True); m = dung()
     for t, (x, c) in GOC.items(): chup(m, x, c).save(ra / f"khoi-{t}.png")
     chup(dung(xoay=25), 0, 45).save(ra / "khoi-game.png"); chup(dung(xoay=25, xt=99), 0, 45, 15, 10, px=90).save(ra / "khoi-canh.png")
-    m2 = dung2(); [chup(m2, x, c, 6.4, 6.4, 2.1, xa=.65).save(ra / f"khoi2-{t}.png") for t, (x, c) in GOC.items()]; chup(m2, -25, 45, 6.4, 6.4, 2.1, xa=.65).save(ra / "khoi2-game.png")
+    m2 = dung2(); [chup(m2, x, c, 6.4, 6.4, 2.1, xa=.65).save(ra / f"khoi2-{t}.png") for t, (x, c) in GOC.items()]; [chup(dung2(v), -25, 45, 6.8, 6.8, 2.1, xa=.65).save(ra / f"khoi2-{t}.png") for t, v in (("game", False), ("mo", True))]
     q, dai = cong(THAN, 25); y = max(v[:, 1].max() for v in m.p)
     json.dump(dict(ghi_chu=__doc__, thanDai=round(float(dai), 2), than=THAN, dau=DAU, tru=TRU, neo=NEO, gocXucTu=GOC_XT, rThanChoMoc=R_THAN_XT, rXucTu=R_XT, nganXucTu=NGAN_XT, ngan=NGAN, nep=NEP, hong=HONG_SAU, voThan=VO_THAN, domThan=DOM_THAN), open(D / "so-do-pha-1.json", "w", encoding="utf8", newline="\n"), ensure_ascii=False, indent=1); print("thân dài", round(float(dai), 2), "cao", round(float(y), 2))
-    json.dump(dict(ghi_chu=__doc__, thanDai=round(float(cong(THAN2, 9)[1]), 2), than=THAN2, dau=DAU2, cang=CANG2, voThan=VO2, domThan=DOM2, gai=GAI2, gocDut=CUT2), open(D / "so-do-pha-2.json", "w", encoding="utf8", newline="\n"), ensure_ascii=False, indent=1); print("pha 2 thân dài", round(float(cong(THAN2, 9)[1]), 2))
+    json.dump(dict(ghi_chu=__doc__, thanDai=round(float(cong(THAN2, 9)[1]), 2), than=THAN2, dau=DAU2, cang=CANG2, voThan=VO2, domThan=DOM2, gai=GAI2, gocDut=CUT2, phong=PHONG2, thanMoNguc=THAN2_MO, dauMoNguc=DAU2_MO, cangMoNguc=CANG2_MO, nguc=NGUC), open(D / "so-do-pha-2.json", "w", encoding="utf8", newline="\n"), ensure_ascii=False, indent=1); print("pha 2 thân dài", round(float(cong(THAN2, 9)[1]), 2))
