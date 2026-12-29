@@ -867,10 +867,11 @@ test('chế độ Chơi không hiện chữ phím F4 của rìa, lời báo bị
 });
 
 test('UI-05 phụ đề đi theo bản thu, tắt tiếng thì theo tốc độ đọc và giữ khoảng im', () => {
-  const [, , im, cuoi] = CANH['UI-05'];
-  assert.equal(giayCau(cuoi, true), 1.45);
-  assert.ok(giayCau(cuoi, false) > giayCau(cuoi, true), 'đọc bằng mắt lâu hơn nghe');
-  assert.ok(giayCau(im, true) >= 3 && giayCau(im, false) >= 4, 'im sau Không có tín hiệu');
+  const thu = { cau: 'Neo đã hỏng. Trạm đang trôi.', giay: 1.2 };
+  assert.equal(giayCau(thu, true), 1.45);
+  assert.ok(giayCau(thu, false) > giayCau(thu, true), 'đọc bằng mắt lâu hơn nghe');
+  const [, , im] = CANH['UI-05'];
+  assert.ok(giayCau(im, true) >= 4 && giayCau(im, false) >= 4, 'im sau Không có tín hiệu, có giọng hay không');
 });
 
 test('UI-05 chỉ hiện khi tạo thế giới mới, bỏ qua một lần là vào trạm', async () => {
