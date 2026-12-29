@@ -1,5 +1,5 @@
 // Chỉ dẫn người mới (demo-d4.md): chữ đúng nguồn, bước đúng lúc, học rồi thì thôi.
-import { test, assert } from './khung.mjs';
+import { test, assert, docJson } from './khung.mjs';
 import { readFileSync } from 'node:fs';
 import { CHU, PHIM } from '../src/data/chi-dan.mjs';
 import { BUOC, createChiDan, vongSang } from '../src/tools/chi-dan.mjs';
@@ -110,6 +110,42 @@ test('chuyến đầu của lượt chơi mới dùng map chọn sẵn, chuyến
   const { seedChuyen, SEED_DAU } = await import('../src/game/index.mjs');
   assert.deepEqual([seedChuyen(5, 1), seedChuyen(99, 1)], [SEED_DAU, SEED_DAU]);
   assert.notEqual(seedChuyen(5, 2), seedChuyen(99, 2));
+});
+
+test('Khoang neo còn hỏng: chuyến nào cũng là map chuyến đầu với đồ cố định, sửa xong thì map theo lượt chơi', async () => {
+  const [{ createWorld }, game] = await Promise.all(['../src/core/world.mjs', '../src/game/index.mjs'].map((u) => import(u)));
+  const { ctx } = await createWorld({ ...docJson('../ban-giao/greybox-web/greybox-map.json'), MapShape: docJson('../ban-giao/greybox-web/map-dang-a.json') }, { seed: 1 });
+  assert.equal(game.choiMoi(ctx, { seed: 5 }).ok, true);
+  const bay = (seed) => { ctx.events.emit('map:request', { layout: 'seed', seed, phase: 'Morning' }); return ctx.map; };
+  const m = bay(game.seedChuyen(5, 2));
+  assert.equal(m.seed, game.SEED_DAU);
+  assert.equal(m.chuyenDau.length, ctx.c1.FirstTripNode.length);
+  const cho = m.chuyenDau.map((id) => m.nodes.find((n) => n.id === id));
+  assert.deepEqual([cho[0].loot, cho[7].contentId, cho[9].kind], [[{ itemId: 'RES-101', qty: 2 }], 'SLV-102', 'Container']);
+  // Nhặt hết thì dư đủ giá sửa neo.
+  const tong = {};
+  for (const n of cho) for (const l of n.loot) tong[l.itemId] = (tong[l.itemId] ?? 0) + l.qty;
+  for (const i of game.kiemSua(ctx, 'KH04').inputs) assert.ok(tong[i.itemId] >= i.qty, i.itemId);
+  ctx.game.rooms.KH04 = true;
+  const sau = bay(game.seedChuyen(5, 2));
+  assert.deepEqual([sau.seed, sau.chuyenDau], [game.seedChuyen(5, 2), undefined]);
+});
+
+test('dấu hướng chuyến đầu: chỗ kế tiếp, đủ đồ nhưng chưa mở hòm thì chưa chỉ về, mở rồi thì chỉ hành lang', () => {
+  const ctx = gia({ c1: { Recipe: [{ RecipeID: 'RPR-KH04', inputs: [{ itemId: 'RES-101', qty: 1 }] }], ItemDefinition: [] } });
+  Object.assign(ctx.game, { tripIndex: 2, rooms: { KH04: false }, flags: { daHoc: Object.fromEntries(BUOC.map((b) => [b.id, 1])) } });
+  Object.assign(ctx.map, { corridor: { minX: -4, maxX: -2, minZ: -10, maxZ: 10 }, chuyenDau: ['a', 'h', 'b'],
+    nodes: [{ id: 'a', kind: 'Loose', x: 10, z: 0 }, { id: 'h', kind: 'Container', x: 20, z: 0 }, { id: 'b', kind: 'Loose', x: 30, z: 0 }] });
+  const cd = createChiDan(ctx);
+  const x = () => { const r = cd.goi(null, 0); assert.equal(r.ma, null); return r.dich.x; };
+  assert.equal(x(), 10);
+  ctx.cargo.stacks = [{ itemId: 'RES-101', qty: 1 }];
+  ctx.map.nodes[0].done = true;
+  assert.equal(x(), 20, 'đủ đồ nhưng chưa mở hòm đầu');
+  ctx.map.nodes[2].done = true;
+  assert.equal(x(), 20, 'đi quá thì quay lại chỗ sót');
+  ctx.map.nodes[1].done = true;
+  assert.equal(x(), -3);
 });
 
 test('mũi tên cạnh người chỉ hiện khi đích ngoài khung hay dưới ô HUD, đích ở mép không làm nháy, 16:9 và 3:1', () => {

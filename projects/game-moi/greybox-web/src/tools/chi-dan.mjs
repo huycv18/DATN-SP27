@@ -30,6 +30,20 @@ const duSua = (s) => {
   return !s.g.rooms.KH04 && game.kiemSua(s.ctx, 'KH04').inputs.every((i) => (co[i.itemId] ?? 0) >= i.qty);
 };
 const oxy = (s) => s.p.oxygen / s.p.oxygenMax;
+const hanhLang = (s) => { const c = s.map.corridor; return { x: (c.minX + c.maxX) / 2, z: Math.max(c.minZ + 2, Math.min(c.maxZ - 2, s.p.z)), r: 2.5 }; };
+const cacCho = (s) => s.map.chuyenDau.map((id) => s.map.nodes.find((n) => n.id === id));
+// Đủ đồ sửa neo, và ở chuyến đầu thì đã mở hòm đầu để không bỏ qua bài khoan và bài mở hòm (map.md 2.4.1 mục 5).
+const duVe = (s) => duSua(s) && (!s.map.chuyenDau || !!cacCho(s).find((n) => n.kind === 'Container')?.done);
+
+/** Dấu hướng chuyến đầu: chỗ chưa nhặt kế tiếp, hết đường thì chỗ sót gần nhất, đủ đồ hay nửa Oxy thì hành lang. */
+function dauChuyenDau(s) {
+  const ds = cacCho(s);
+  const con = ds.filter((n) => !n.done);
+  if (s.map.corridor && (oxy(s) <= 0.5 || duVe(s) || !con.length)) return hanhLang(s);
+  const xaNhat = ds.findLastIndex((n) => n.done);
+  const n = con.find((v) => ds.indexOf(v) > xaNhat) ?? ganNhat(s.p, con, Infinity);
+  return n ? { x: n.x, z: n.z, r: 1.2 } : null;
+}
 const bay = (s) => s.g.where === 'trip' && s.ctx.trip?.state === 'flying' && !s.man;
 const ngoai = (s) => bay(s) && s.map.scene !== 'cinder';
 const man = (...ds) => (s) => ds.includes(s.man);
@@ -50,7 +64,7 @@ export const BUOC = [
   { id: 'tut.t11', giay: GIAY_DOC, khi: (s) => bay(s) && s.dem.nhat >= 3, xong: (s) => s.man === 'cargo' },
   { id: 'tut.t13', khi: (s) => bay(s) && !!s.con, dich: (s) => s.con, xong: (s) => s.dem.giu > 0 },
   { id: 'demo.oxy50', giay: GIAY_DOC, khi: (s) => bay(s) && oxy(s) <= 0.5 },
-  { id: 'demo.return', khi: (s) => ngoai(s) && !!s.map.corridor && (duSua(s) || oxy(s) <= 0.5), dich: (s) => { const c = s.map.corridor; return { x: (c.minX + c.maxX) / 2, z: Math.max(c.minZ + 2, Math.min(c.maxZ - 2, s.p.z)), r: 2.5 }; }, xong: (s) => s.dem.ve > 0 },
+  { id: 'demo.return', khi: (s) => ngoai(s) && !!s.map.corridor && (duVe(s) || oxy(s) <= 0.5), dich: hanhLang, xong: (s) => s.dem.ve > 0 },
   { id: 'tut.t31', giay: GIAY_DOC, khi: (s) => bay(s) && s.dem.dash > 0 },
   { id: 'demo.rim', giay: GIAY_DOC, khi: (s) => bay(s) && !!s.ctx.rimFlow?.active },
   { id: 'demo.nook', giay: GIAY_DOC, khi: (s) => ngoai(s) && !!s.ngach, dich: (s) => s.ngach },
@@ -124,14 +138,17 @@ export function createChiDan(ctx) {
         if (b.xong?.(s) && (!b.sau || hoc[b.sau])) { hoc[b.id] = 1; continue; }
         if (!chon && (!tran || CUA_TRAN.has(b.id)) && (!b.sau || hoc[b.sau]) && b.khi(s)) chon = b;
       }
-      if (!chon) return null;
+      // Chuyến đầu lúc nào cũng có dấu hướng, kể cả khi không còn câu nào để nói (ma null: không vẽ thanh).
+      const dau = s.map.chuyenDau && ngoai(s) ? dauChuyenDau(s) : null;
+      const chiHuong = dau && { ma: null, phim: {}, canh: false, dich: { r: 1, ...dau }, nhay: false };
+      if (!chon) return chiHuong;
       if (!daKeu.has(chon.id)) { daKeu.add(chon.id); ctx.events?.emit('ui:goiy', { id: chon.id }); } // gợi ý hiện lần đầu: có tiếng
       luc[chon.id] = (luc[chon.id] ?? 0) + dt;
       if (luc[chon.id] >= (chon.giay ?? chon.bo ?? Infinity)) {
         if (chon.moiChuyen) { chuyen.add(chon.id); luc[chon.id] = 0; } else hoc[chon.id] = 1;
-        return null;
+        return chiHuong;
       }
-      const d = chon.dich?.(s);
+      const d = chon.dich?.(s) ?? dau;
       return { ma: chon.chu?.(s) ?? chon.id, phim: chon.phim?.(s) ?? {}, canh: !!chon.canh, dich: d ? { x: d.x, z: d.z, r: d.r ?? 1 } : null, nhay: !chon.giay && luc[chon.id] > GIAY_NHAY };
     },
   };

@@ -7,7 +7,8 @@ import { hang } from '../core/hang-cho.mjs';
 import { CALM_KEY, rimData, syncEdge, xoaRia } from './ria.mjs';
 import { ghepBoCuc, raiNoiDung } from './ghep.mjs';
 import { readParam } from './params.mjs';
-import { addPlayContent } from './loot.mjs';
+import { addPlayContent, datChuyenDau } from './loot.mjs';
+import { SEED_DAU } from '../game/index.mjs';
 
 const LAYOUTS = new Set(['fallback', 'seed', 'cinder']);
 
@@ -86,6 +87,12 @@ export function init(ctx) {
     return { x: enter.ReturnPosition[0], z: enter.ReturnPosition[1], facingDeg: enter.ReturnFacingDeg };
   };
   const startScene = () => (selected.layout === 'cinder' ? 'cinder' : 'wake');
+  // Khoang neo còn hỏng thì chuyến nào cũng là map chuyến đầu, cùng bộ đồ (map.md 2.4.1).
+  const seedDung = (seed) => (ctx.game && !ctx.game.rooms.KH04 ? SEED_DAU : Number(seed) >>> 0);
+  const themDoChoi = (cac) => {
+    addPlayContent(ctx, cac);
+    if (!ctx.game.rooms.KH04 && cac.wake.seed === SEED_DAU) datChuyenDau(ctx, db, cac.wake);
+  };
   const select = (next) => {
     selected = next;
     xoaRia(ctx); // map mới, cảnh mới hay làm lại chuyến đều bắt đầu không bị cuốn
@@ -96,7 +103,7 @@ export function init(ctx) {
     if (selected.layout === 'cinder') requireCinder(db);
     scenes = { wake, ...(hasCinder(db) && { cinder: buildCinder(db, wake) }) };
     playContent = !!ctx.game;
-    if (playContent) addPlayContent(ctx, scenes);
+    if (playContent) themDoChoi(scenes);
     ctx.map = scenes[startScene()];
     syncEdge(ctx, scenes.wake);
   };
@@ -165,13 +172,13 @@ export function init(ctx) {
   });
   ctx.events.on('map:request', ({ layout = 'fallback', seed = null, phase } = {}) => {
     if (!LAYOUTS.has(layout)) return;
-    select({ layout, seed: layout === 'seed' ? Number(seed) >>> 0 : null, phase: phase ?? DAY_PHASE[ctx.game?.phase] });
+    select({ layout, seed: layout === 'seed' ? seedDung(seed) : null, phase: phase ?? DAY_PHASE[ctx.game?.phase] });
     loaded();
   });
   // Trạm báo trước seed của chuyến kế.
   ctx.events.on('map:soan', ({ seed } = {}) => {
     if (!db.MapShape) return;
-    const toi = { layout: 'seed', seed: Number(seed) >>> 0, phase: DAY_PHASE[ctx.game?.phase] };
+    const toi = { layout: 'seed', seed: seedDung(seed), phase: DAY_PHASE[ctx.game?.phase] };
     if (!toi.phase) return; // pha không đi được
     const khoa = khoaDung(ctx, db, toi, rimMode);
     if (sanCua.get(ctx)?.khoa === khoa) return;
@@ -200,7 +207,7 @@ export function init(ctx) {
     const scene = ctx.map.scene;
     const old = scenes.wake;
     scenes.wake = buildOuter(ctx, db, selected, rimMode);
-    if (ctx.game) addPlayContent(ctx, { wake: scenes.wake });
+    if (ctx.game) themDoChoi({ wake: scenes.wake });
     copyFlags(old, scenes.wake);
     syncEdge(ctx, scenes.wake);
     ctx.map = scenes[scene];

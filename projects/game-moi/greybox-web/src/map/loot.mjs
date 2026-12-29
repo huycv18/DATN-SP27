@@ -83,6 +83,22 @@ export function addBossLoot(ctx, map, x, z, { protectedOnly = false } = {}) {
   map.nodes.push({ id: 'BS-1:LOOT', markerId: null, chunkId: null, x, z, contentId: 'BS-1', kind: 'Loose', holdSeconds: 0, averageKg: 0, done: false, durability: null, maxDurability: null, toolTag: null, toolTier: null, loot });
 }
 
+// Chuyến đầu (map.md 2.4.1): chỗ đặt và đồ rơi cố định theo FirstTripNode. Trùng chỗ vật của map thì bảng thay vào.
+// map.chuyenDau giữ mã node theo thứ tự đường đi, cho dấu hướng (tools/chi-dan.mjs).
+export function datChuyenDau(ctx, db, map) {
+  const root = createRng(hashSeed(map.seed, 'chuyen-dau'));
+  map.chuyenDau = [...table(ctx, 'FirstTripNode')].sort((a, b) => a.Order - b.Order).map((r) => {
+    const act = db.NodeInteraction.find((a) => a.ContentID === r.ResourceNodeID);
+    if (!act) throw new Error(`greybox-map.json thiếu trường: NodeInteraction[${r.ResourceNodeID}]`);
+    let node = map.nodes.find((n) => Math.hypot(n.x - r.PosX, n.z - r.PosZ) < 1);
+    if (!node) map.nodes.push(node = { id: r.FirstTripNodeID, markerId: null, chunkId: null, x: r.PosX, z: r.PosZ, done: false });
+    Object.assign(node, { contentId: r.ResourceNodeID, kind: act.Kind, holdSeconds: act.HoldSeconds, averageKg: act.AverageKg });
+    fillNode(ctx, node, root);
+    node.loot = r.LootFixed.split(';').map((v) => { const [itemId, qty] = v.split(':'); return { itemId, qty: Number(qty) }; });
+    return node.id;
+  });
+}
+
 /** Thêm vào hai cảnh vừa dựng. Loot quay bằng luồng riêng theo seed map, mỗi nguồn một luồng con. */
 export function addPlayContent(ctx, scenes) {
   const root = createRng(hashSeed(scenes.wake.seed ?? 0, 'loot'));

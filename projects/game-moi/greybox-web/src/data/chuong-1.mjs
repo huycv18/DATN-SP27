@@ -17,6 +17,8 @@ export const BANG = [
   'SpaceMood', 'SpaceZoneTint', 'SceneLight', 'LightSource', 'LightFlicker',
   // Hiệu ứng (GD-121)
   'VfxProfile',
+  // Chỗ nhặt và đồ rơi cố định của chuyến đầu (GD-166)
+  'FirstTripNode',
 ];
 
 const doiKieu = (s) => {
