@@ -19,8 +19,8 @@ Camera size 5,7 chốt cho màn máy tính. Trên máy Lead (962 x 325) nhân v�
 Chỉ áp cho màn chạm. Máy tính giữ size 5,7.
 
 1. **Ngoài không gian, Cinder và trong trạm: size 4,2.** Mọi phòng cùng một cỡ, qua cửa không đổi cỡ (GD-146).
-2. **Camera nhìn trước theo hướng bay.** Bay hết tốc thì tâm nhìn dời tới trước 1,2 u, vào ra chậm trong khoảng 0,6 giây, thả cần thì về giữa. Như vậy phía trước vẫn thấy 7,1 u theo chiều dọc, đủ mức tối thiểu 7 u ở `ky-thuat.md`. Dash không làm camera giật. Bật Giảm chuyển động thì nhìn trước 0,6 u.
-3. **Ngắm món nào thì thấy hết tầm món đó.** Luật 35 trượt camera khi cầm súng tầm trên 10 u, trên màn chạm áp cho mọi súng: Tether 7 và 8 u, Stasis 8 và 9 u, Rifle 11 u. Trượt vừa đủ để cuối tầm cộng 0,7 u nằm trong khung. Mức trần 4 u nâng lên 6 u riêng cho màn chạm. Ngắm và bay cùng lúc thì ngắm thắng, không cộng dồn hai kiểu dời.
+2. **Camera nhìn trước theo hướng bay.** Bay đều hết tốc thì tâm nhìn phải nằm TRƯỚC người 1,2 u. Hiện camera đang tụt sau 2,15 u (gd-combat đo), nên phải bù cả phần tụt, đo kết quả cuối chứ không chỉ cộng thêm 1,2. vào ra chậm trong khoảng 0,6 giây, thả cần thì về giữa. Như vậy phía trước vẫn thấy 7,1 u theo chiều dọc, đủ mức tối thiểu 7 u ở `ky-thuat.md`. Dash không làm camera giật. Bật Giảm chuyển động thì nhìn trước 0,6 u.
+3. **Ngắm món nào thì thấy hết tầm món đó.** Luật 35 trượt camera khi cầm súng tầm trên 10 u, trên màn chạm áp cho mọi súng: Tether 7 và 8 u, Stasis 8 và 9 u, Rifle 11 u. Trượt vừa đủ để cuối tầm cộng 0,7 u nằm trong khung. Mức trần trên màn chạm là 3,5 u (GDM chốt lại 2026-12-29 theo số của gd-combat, commit 477defb9: trượt xa hơn thì bị đánh từ sau lưng mà không thấy vệt báo). Hệ quả chấp nhận: Rifle ngắm thẳng lên hoặc xuống chỉ thấy tới 9,4 u. Ngắm và bay cùng lúc thì ngắm thắng, không cộng dồn hai kiểu dời.
 4. **Trận Scrapmaw: size 5** (máy tính 6). Đòn dài 12 tới 14 u nên cần rộng hơn lúc thường. gd-combat xác nhận bằng sim hoặc ảnh là mọi vùng báo đòn chạm tới người chơi đều nhìn thấy được trước khi trúng.
 5. **Cảng lúc bán: nhỏ nhất mà vẫn đủ ba tàu và thẻ đơn**, thử từ 5,4 lên. Hai bên đã rộng sẵn nên chỉ vướng chiều cao.
 6. **Số gameplay giữ nguyên**: tốc độ, tầm, sát thương, Oxy, khoảng cách map tính bằng u, dùng chung với máy tính. Camera gần làm cảm giác bay nhanh hơn, đó là lý do cần nhìn trước.
@@ -30,7 +30,7 @@ Chỉ áp cho màn chạm. Máy tính giữ size 5,7.
 ## Kiểm
 
 - Ba ảnh cùng một chỗ ở 962 x 325: size 5,7, 4,8, 4,2, có nhân vật, một Driftlife và một khối quặng. Gửi GDM trước tiên, GDM chuyển Lead.
-- Arc Eel phát hiện từ 7 u, xa hơn mép trên dưới khi đứng yên. Mũi tên mép màn phải báo trước khi nó ra đòn.
+- Arc Eel phát hiện từ 7 u, xa hơn mép trên dưới khi đứng yên. Nó chỉ ra đòn từ 4,5 u nên vẫn trong màn. Mũi tên mép màn cho đòn của Driftlife (`combat-driftlife.md`, MVP) chưa có trong bản web: làm sau 140, có rồi mới xét nâng trần trượt.
 - Hình nhẹ xuất 54 px mỗi u, ở size 4,2 bị phóng to. Chụp ở độ nét thật của máy (gấp 2 tới 2,75), nhòe rõ thì báo số MB cần thêm, chưa xuất lại.
 - Nhịp khung bay đêm không thấp hơn 138. Vùng nhìn nhỏ lại nên đáng ra phải nhẹ hơn.
 - Phép kiểm: mô phỏng cùng ván cùng phím ra kết quả như nhau ở hai size, trừ luật 37c.
