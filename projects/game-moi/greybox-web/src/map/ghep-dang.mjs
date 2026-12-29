@@ -479,5 +479,18 @@ function* thu(db, coDinh, base, r, phase) {
     sights.push({ id: `${c.ma}:MN`, kind: v.Kind, contentId: v.ContentID ?? null, w: v.Size[0], d: v.Size[1], rotDeg: v.RotationDeg, h: v.Height, x, z });
   }
 
+  // Thêm Quặng ở khu Gần và Giữa (map.md 3.6, GD-183): đặt sau cùng, luồng riêng theo quặng đã rải nên ba buổi như nhau.
+  const rThem = createRng(dong.reduce((h, n) => (Math.imul(h, 31) + Math.round(n.x * 100) + Math.round(n.z * 100)) >>> 0, 11));
+  for (const depth of ['Near', 'Mid']) {
+    const them = [...nodes, ...dong].filter((n) => n.contentId === 'SLV-102' && khu(n.x, n.z) === depth).length * (spawn[`OreBonus${depth}`] ?? 0);
+    let free = o.flatMap((c) => c.res).filter(({ at }) => khu(...at) === depth && cachCua(...at) >= 8 && xaHet(at, rules.CacheResourceMinDistance));
+    for (let n = Math.floor(them) + (rThem() < them % 1 ? 1 : 0); n > 0; n--) {
+      free = free.filter(({ at: [x, z] }) => [...nodes, ...dong].every((k) => Math.hypot(k.x - x, k.z - z) >= 4));
+      if (!free.length) break;
+      const m = pick(rThem, free);
+      dong.push({ id: m.id, x: m.at[0], z: m.at[1], contentId: 'SLV-102', depth });
+    }
+  }
+
   return { solids: vat.slice(coDinh.length), openPockets: open, nodes: [...nodes, ...dong], hazards, creatures, beacons, caches, sights, chunks: new Map([...placed].map(([k, c]) => [k, c.def])) };
 }

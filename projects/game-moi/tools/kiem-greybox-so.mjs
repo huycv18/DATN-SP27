@@ -56,7 +56,7 @@ export function kiemSo(J, { tsd, rai, vd, bang, quyetDinh, soQuyetDinh, sdf, the
     if (r && r[tr] !== undefined && nhan !== 'PROPOSED' && String(r[tr]) !== String(+v)) sai(`${t} ${id}: ${tr} = ${r[tr]}, ThamSoDon.csv ghi ${v} (${nhan})`);
   }
   for (const [t, khu, loai, v] of tsd) if (t === 'ChunkTypeWeight' && J.GeneratorSettings.ZoneTypeWeights[khu]?.[loai] !== +v) sai(`ZoneTypeWeights ${khu} ${loai} = ${J.GeneratorSettings.ZoneTypeWeights[khu]?.[loai]}, ThamSoDon.csv ghi ${v}`);
-  for (const [t, id, tr, v] of tsd) if (t === 'SpawnProfile' && /^DensityMultiplier|^HazardChunkRatio.|FillRatio$/.test(tr) && hang(t, id)?.[tr] !== +v) sai(`${t} ${id}: ${tr} = ${hang(t, id)?.[tr]}, ThamSoDon.csv ghi ${v}`);
+  for (const [t, id, tr, v] of tsd) if (t === 'SpawnProfile' && /^DensityMultiplier|^OreBonus|^HazardChunkRatio.|FillRatio$/.test(tr) && hang(t, id)?.[tr] !== +v) sai(`${t} ${id}: ${tr} = ${hang(t, id)?.[tr]}, ThamSoDon.csv ghi ${v}`);
   // Rải nội dung: từng dòng SpawnEntry và số Cache phải đúng config, kể cả số PROPOSED, vì hai bên là một bảng chép ra.
   const vao = new Map(J.SpawnEntry.map((e) => [e.SpawnEntryID, e]));
   for (const [id, noi, loai, nd, w, min] of rai) {
