@@ -1,6 +1,6 @@
-# Kịch bản thu giọng GD-175 (24 câu mới, chương 1)
+# Kịch bản thu giọng GD-175 (23 câu, chương 1)
 
-LOCKED, Lead duyệt lời 2026-12-29. Thu bổ sung cho [kich-ban-thu.md](kich-ban-thu.md): năm giọng, cách thu và tên file giữ như mục 1 và 6 ở đó. Thu bằng công cụ giọng AI đang dùng.
+LOCKED, Lead duyệt lời 2026-12-29, sửa cùng ngày theo DECISIONS ede3bc7a ("Trả lại kiểu đùa nhé"). Thu bổ sung cho [kich-ban-thu.md](kich-ban-thu.md): năm giọng, cách thu và tên file giữ như mục 1 và 6 ở đó. Thu bằng công cụ giọng AI đang dùng.
 
 **Luật chung:** đọc đúng chữ trong cột Lời, không thêm bớt từ. Cột Chỗ ngắt: `/` nghỉ ngắn, `//` nghỉ dài hơn, chỉ để đọc, không phải chữ hiện trên màn.
 
@@ -8,7 +8,7 @@ LOCKED, Lead duyệt lời 2026-12-29. Thu bổ sung cho [kich-ban-thu.md](kich-
 
 | Chỗ | Đổi |
 |---|---|
-| Linh | Bớt từ đệm. Làm việc thì sắc và lựa lời, thân thì mới buông |
+| Linh | Làm việc thì sắc và lựa lời, lúc mừng hay vừa tỉnh thì nói nhiều, giữ nguyên từ đệm |
 | Bram | Người đưa đò miền Tây, xuề xòa, không giọng anh hùng |
 | Tikko | Lời được dịch từ bản ghi, nói như người nhìn mọi thứ lạ. Lọc như phát từ máy ghi |
 | Câu thử giọng Trạm Ember, Ingrid, Linh, Bram ở bản cũ | Dùng lời cũ, chỉ để chọn giọng, không đưa vào game |
@@ -39,9 +39,9 @@ LOCKED, Lead duyệt lời 2026-12-29. Thu bổ sung cho [kich-ban-thu.md](kich-
 
 | # | Mã | Giọng | Lời | Chỗ ngắt | Tình huống | Cách đọc | Nhấn | Giây | Lọc |
 |---|---|---|---|---|---|---|---|---|---|
-| 5 | VO_ING_12 | Ingrid | Chuyện cảm ơn để sau. Cho tôi mượn cái cờ lê. | Chuyện cảm ơn để sau. // Cho tôi mượn cái cờ lê. | Vừa được đánh thức | Cộc, tỉnh, biết ơn nhưng không nói ra | cờ lê | 3,0 | Không |
+| 5 | VO_ING_01 | Ingrid | Thôi, cảm ơn để sau đi, đưa tôi cái cờ lê cái đã. | Thôi, / cảm ơn để sau đi, // đưa tôi cái cờ lê cái đã. | Vừa được đánh thức | Hơi gắt mà ấm | cờ lê | 3,0 | Không |
 | 6 | VO_ING_13 | Ingrid | Vỏ thủng. Dây đứt. Máy nằm im cả. Được, vẫn cứu được. | Vỏ thủng. / Dây đứt. / Máy nằm im cả. // Được, / vẫn cứu được. | Đi một vòng xem xưởng | Ba câu đầu như đếm lỗi, ngắt đều. Nghỉ rồi mới kết luận, chắc giọng | vẫn cứu được | 4,5 | Không |
-| 7 | VO_LIN_19 | Linh | Cảm ơn nha! Tôi nằm trong đó bao lâu rồi? Còn ai nữa không? | Cảm ơn nha! // Tôi nằm trong đó bao lâu rồi? // Còn ai nữa không? | Vừa được đánh thức | Câu đầu nhanh, ấm. Câu cuối chậm lại, hơi sợ câu trả lời | còn ai | 4,0 | Không |
+| 7 | VO_LIN_04 | Linh | Ôi cảm ơn đã kéo tôi về nha! Mà tôi mới dậy là nói nhiều lắm đó, xin lỗi trước. | Ôi cảm ơn đã kéo tôi về nha! // Mà tôi mới dậy là nói nhiều lắm đó, // xin lỗi trước. | Vừa được đánh thức | Câu đầu reo lên, tới "xin lỗi trước" thì rụt lại, ngượng | nói nhiều | 5,0 | Không |
 
 ### 3. Linh đọc sơ đồ (một cảnh liền, đọc đúng thứ tự)
 
@@ -50,8 +50,8 @@ LOCKED, Lead duyệt lời 2026-12-29. Thu bổ sung cho [kich-ban-thu.md](kich-
 | 8 | VO_LIN_20 | Linh | Khoan, đang nói gì vậy ta? Chữ Oru này tôi học hồi ở phái bộ. | Khoan, / đang nói gì vậy ta? // Chữ Oru này / tôi học hồi ở phái bộ. | Đang nói thì thấy tờ sơ đồ | Bị hút mất, tự hỏi nhỏ. Nửa sau tỉnh ra, nhanh hơn | Chữ Oru | 4,5 | Không |
 | 9 | VO_LIN_21 | Linh | Để tôi coi hết đã. Đọc sót một nét là sai cả đường đi. | Để tôi coi hết đã. // Đọc sót một nét / là sai cả đường đi. | Cản người khác hối | Nghiêm, cẩn thận nghề. Không ngập ngừng, không đổi giọng bí ẩn | sót một nét | 4,0 | Không |
 | 10 | VO_EMB_12 | Trạm Ember | Đang phát lại bản ghi tối đầu. | Đang phát lại / bản ghi tối đầu. | Trạm mở bản ghi | Phẳng | bản ghi | 2,0 | Có |
-| 11 | VO_TIK_C18_4 | Tikko | Trong cái trạm vỡ kia có Con Ôm Sáng ngủ. Tàu Oru đi vòng hết. | Trong cái trạm vỡ kia / có Con Ôm Sáng ngủ. // Tàu Oru / đi vòng hết. | Tiếng Tikko trong bản ghi, đã được dịch | Kể chuyện lạ, thì thào. Con Ôm Sáng đọc như một tên riêng | Con Ôm Sáng | 5,0 | Có |
-| 12 | VO_TIK_C18_5 | Tikko | Người trạm đèn muốn cái sáng thì đi cửa này. Tikko vẽ rồi. | Người trạm đèn / muốn cái sáng / thì đi cửa này. // Tikko vẽ rồi. | Tiếp trong bản ghi | Chỉ đường, tự hào khoe hình vẽ | cửa này | 5,0 | Có |
+| 11 | VO_TIK_C18_2 | Tikko | Này, trong xác Cinder ấy, có con to lắm, nó ôm khư khư cái lõi, tàu Oru né hết. | Này, / trong xác Cinder ấy, // có con to lắm, / nó ôm khư khư cái lõi, // tàu Oru né hết. | Tiếng Tikko trong bản ghi, đã được dịch | Thì thầm kể bí mật | khư khư | 6,0 | Có |
+| 12 | VO_TIK_C18_6 | Tikko | Muốn lấy lõi thì đi cửa này. Tikko vẽ rồi, vẽ đẹp nữa. | Muốn lấy lõi thì đi cửa này. // Tikko vẽ rồi, // vẽ đẹp nữa. | Tiếp trong bản ghi | Chỉ đường, nghỉ trước "vẽ đẹp nữa" rồi khoe | vẽ đẹp | 4,5 | Có |
 | 13 | VO_LIN_22 | Linh | Chữ này là tên con đó. Tôi tạm dịch là Scrapmaw. | Chữ này là tên con đó. // Tôi tạm dịch là / Scrapmaw. | Chỉ vào chữ cạnh hình | Ngập một chút trước tên vì đang chọn chữ | Scrapmaw | 3,5 | Không |
 | 14 | VO_ING_14 | Ingrid | Lõi ở khoang máy hả? Đúng thứ động cơ mình đang thiếu. | Lõi ở khoang máy hả? // Đúng thứ động cơ mình đang thiếu. | Nghe xong bản dịch | Câu hỏi gắt, câu sau chắc như đã tính xong | đang thiếu | 3,5 | Không |
 
@@ -60,7 +60,7 @@ LOCKED, Lead duyệt lời 2026-12-29. Thu bổ sung cho [kich-ban-thu.md](kich-
 | # | Mã | Giọng | Lời | Chỗ ngắt | Tình huống | Cách đọc | Nhấn | Giây | Lọc |
 |---|---|---|---|---|---|---|---|---|---|
 | 15 | VO_LIN_23 | Linh | Sửa bộ đàm với cảng đi. Ngoài kia có khách mà mình gọi không được. | Sửa bộ đàm với cảng đi. // Ngoài kia có khách / mà mình gọi không được. | Giao việc | Vào việc, sốt ruột, không nũng | gọi không được | 4,0 | Không |
-| 16 | VO_LIN_24 | Linh | Bến mở đủ ba cửa. Ai nghe được thì ghé. | Bến mở đủ ba cửa. // Ai nghe được thì ghé. | Lời gọi ra bãi vỡ, nối sau VO_LIN_06 | Trang trọng, chậm, rõ. Đây là giọng làm việc | ghé | 3,0 | Có |
+| 16 | VO_LIN_15 | Linh | Trạm mở đủ ba cửa rồi nha, ai nghe được thì ghé chơi! | Trạm mở đủ ba cửa rồi nha, // ai nghe được thì ghé chơi! | Lời gọi ra bãi vỡ, nối sau VO_LIN_06 | Vui, mời khách, rõ chữ | ghé chơi | 3,5 | Có |
 
 ### 5. Lantern (cảnh cuối chương)
 
@@ -71,9 +71,8 @@ LOCKED, Lead duyệt lời 2026-12-29. Thu bổ sung cho [kich-ban-thu.md](kich-
 | 19 | VO_LIN_25 | Linh | Có! Ember đây! Tụi tôi nghe được! | Có! / Ember đây! / Tụi tôi nghe được! | Linh bật lên trả lời | To, gấp, vỡ òa. Ba nhịp dính nhau | Có! | 2,0 | Không |
 | 20 | VO_BRA_06 | Bram | Nói lại lần nữa được hông? | Nói lại / lần nữa được hông? | Sau 2 giây chỉ có tiếng rè | Nhỏ, chậm, không dám tin. Không reo | lần nữa | 2,5 | Có |
 | 21 | VO_LIN_26 | Linh | Ember đây. Tụi tôi nghe ông. | Ember đây. // Tụi tôi nghe ông. | Trả lời lần hai | Nhỏ hơn hẳn VO_LIN_25, chậm, gần như nói với một người | nghe ông | 2,5 | Không |
-| 22 | VO_BRA_07 | Bram | Ờ. Nghe rồi. | Ờ. // Nghe rồi. | Ông đã tin | Nghẹn mà cố bình thường. Không tuyên bố mừng | Ờ | 2,0 | Có |
-| 23 | VO_BRA_08 | Bram | Rạn vụn tôi chạy đò hoài. Ghi lẹ đi, tôi đọc đường cho mà qua. | Rạn vụn tôi chạy đò hoài. // Ghi lẹ đi, / tôi đọc đường cho mà qua. | Lấy lại giọng, lo việc | Xuề xòa, nhanh, như chưa có gì. Che xúc động | Ghi lẹ | 4,5 | Có |
-| 24 | VO_LIN_27 | Linh | Có đường qua Rạn vụn rồi. | Có đường qua Rạn vụn rồi. | Quay sang người trong trạm | Nhẹ, cười trong giọng | Có đường | 2,0 | Không |
+| 22 | VO_BRA_04 | Bram | Ối trời, có người thiệt! Lantern ở Vành đai trong, ghi toạ độ lẹ, ui cái lưng. | Ối trời, / có người thiệt! // Lantern ở Vành đai trong, / ghi toạ độ lẹ, // ui cái lưng. | Ông đã tin | Vỡ ra mừng, cuối câu rên khẽ | có người thiệt | 5,0 | Có |
+| 23 | VO_LIN_09 | Linh | Ý ông ấy là mừng lắm đó. Ủa khoan, trong sóng có một khe qua Rạn vụn nè! | Ý ông ấy là mừng lắm đó. // Ủa khoan, / trong sóng có một khe qua Rạn vụn nè! | Quay sang người trong trạm | Nói nhỏ rồi bật lên | Ủa khoan | 5,0 | Không |
 
 Nhịp cả cảnh:
 
@@ -82,4 +81,4 @@ Nhịp cả cảnh:
 | VO_BRA_05 | Nối ngay | VO_LIN_25 chen vào nhanh |
 | VO_LIN_25 | Im 2 giây, chỉ tiếng rè | VO_BRA_06 bắt đầu như vừa nín thở |
 | VO_BRA_06 | Nghỉ ngắn | VO_LIN_26 phải nhỏ hơn VO_LIN_25 rõ rệt. Thu hai câu cùng khoảng cách mic, đổi giọng chứ không lùi mic |
-| VO_LIN_26 | Nghỉ 1 giây | VO_BRA_07 nhỏ, ngắn |
+| VO_LIN_26 | Nghỉ 1 giây | VO_BRA_04 bung ra, to hơn VO_BRA_06 |
