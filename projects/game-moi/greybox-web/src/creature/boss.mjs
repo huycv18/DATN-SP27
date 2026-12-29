@@ -56,7 +56,7 @@ export function createBoss(ctx, shared) {
     return {
       hp: def.MaxHP, resetDelay: def.ResetDelay, anchorHp: so.BossPart['BS-1-XT'].PartHP,
       anchorRadius: so.BossPart['BS-1-NEO'].HitboxRadius, coreRadius: so.BossPart['BS-1-LOI'].HitboxRadius,
-      stages: crack.CrackStages, window: crack.VulnerableDuration, rebound: p2.ReboundDistance, reboundTime: p2.ReboundDuration,
+      stages: crack.CrackStages, window: crack.VulnerableDuration, radius: p2.BodyRadius, rebound: p2.ReboundDistance, reboundTime: p2.ReboundDuration,
       turns: { 3: turn('BS-1-P1-N3'), 2: turn('BS-1-P1-N2'), 1: turn('BS-1-P1-N1'), loi: turn('BS-1-P2-LOI'), nua: turn('BS-1-P2-LOI-NUA') },
       core: attack('scrapmaw_room_discharge'), brake: attack('scrapmaw_charge_repeat'),
       transition: p2.TransitionDuration, chaseSpeed: fly.ChaseSpeed, turn: fly.TurnSpeed,
@@ -471,11 +471,11 @@ export function createBoss(ctx, shared) {
       b.transition -= dt;
       if (b.transition <= 0) {
         b.state = 'p2';
-        v.radius = BOSS.freeRadius;
+        v.radius = num.radius;
         b.body.spec = { turn: num.turn };
         b.body.dash = dash;
         b.body.ram = ram;
-        v.x = room.core.x - 2.6; // rời tổ, ra phía cửa
+        v.x = room.core.x - (pillar() + v.radius + 0.2); // rời tổ, ra phía cửa, không đè trụ
         v.z = room.core.z;
         b.next = 1;
         b.coreIn = BOSS.coreDelay;

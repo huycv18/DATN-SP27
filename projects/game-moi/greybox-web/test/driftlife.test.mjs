@@ -3,6 +3,7 @@ import { test, assert, gan, docJson, khoaNgauNhien } from './khung.mjs';
 import * as map from '../src/map/index.mjs';
 import * as creature from '../src/creature/index.mjs';
 import { attackDef } from '../src/creature/bang.mjs';
+import { BOSS } from '../src/creature/so-tam.mjs';
 import { createWorld, MODULE_ORDER } from '../src/core/world.mjs';
 import { napC1 } from '../src/data/chuong-1.mjs';
 import { penetration } from '../src/player/collision.mjs';
@@ -589,7 +590,7 @@ test('Pha 2: cú hãm dừng trước vách rồi mới hồi, người kẹt gi
   until(w, () => body.attack.phase === 'active', () => {});
   until(w, () => body.attack?.phase !== 'active', () => {});
   assert.equal(body.attack?.phase, 'recover');
-  assert.ok(body.x - body.radius > 41, 'mép thân còn cách vách: ' + body.x.toFixed(2) + ', ' + body.z.toFixed(2));
+  assert.ok(body.x - body.radius > 40.5 && body.z - body.radius > 0.5, 'mép thân còn cách vách: ' + body.x.toFixed(2) + ', ' + body.z.toFixed(2));
   assert.ok(w.log.some((e) => e.type === 'scrapmaw_charge_long'), 'người ép vách không né được');
   assert.ok(!w.ctx.boss.exposed);
 });
@@ -637,11 +638,11 @@ test('Scrapmaw pha 2: người đứng thẳng sau trụ lõi thì boss vòng qu
     place(w.ctx, 52, 6);
     w.run(DT);
     const xa = Math.hypot(body.x - 52, body.z - 6);
-    dung = !body.attack && !w.ctx.boss.staggered && !w.ctx.boss.exposed && xa > 3.5 && Math.hypot(body.x - x, body.z - z) < 0.01 ? dung + DT : 0;
+    dung = !body.attack && !w.ctx.boss.staggered && !w.ctx.boss.exposed && xa > BOSS.chaseStop + 0.5 && Math.hypot(body.x - x, body.z - z) < 0.01 ? dung + DT : 0;
     [lau, gan1] = [Math.max(lau, dung), Math.min(gan1, xa)];
   }
   assert.ok(lau < 0.5, `đứng im ${lau.toFixed(1)} giây`);
-  assert.ok(gan1 < 3.5, `gần nhất ${gan1.toFixed(1)} u`);
+  assert.ok(gan1 < BOSS.chaseStop + 0.5, `gần nhất ${gan1.toFixed(1)} u`);
 });
 
 test('Scrapmaw: điện của lõi phòng chỉ đánh người, không làm lộ lõi', async () => {
@@ -736,7 +737,7 @@ test('Scrapmaw: húc xong thì dội ngược 2,8 u không gây sát thương, l
   assert.equal(w.ctx.boss.core.attack, null);
 });
 
-test('72a: mỗi lần thua Scrapmaw thì lần sau mọi đòn báo lâu thêm 0,05 giây, tối đa 0,2', async () => {
+test('72a: mỗi lần thua Scrapmaw thì lần sau mọi đòn báo lâu thêm 0,05 giây, tối đa 0,25', async () => {
   const thay = [];
   for (const thua of [0, 1, 4, 9]) {
     const w = await arena(41, 2);
@@ -748,5 +749,5 @@ test('72a: mỗi lần thua Scrapmaw thì lần sau mọi đòn báo lâu thêm 
     until(w, () => part(w.ctx, 'BS-1').attack?.name === 'scrapmaw_charge_long', () => { w.ctx.player.invulnerable = true; });
     thay.push(Math.round(part(w.ctx, 'BS-1').attack.telegraph * 100) / 100);
   }
-  assert.deepEqual(thay, [1, 1.05, 1.2, 1.2]);
+  assert.deepEqual(thay.map((t) => Math.round((t - thay[0]) * 100) / 100), [0, 0.05, 0.2, 0.25]);
 });

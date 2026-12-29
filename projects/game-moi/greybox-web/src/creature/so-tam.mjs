@@ -11,8 +11,7 @@ export const TUNE = {
 // BS-1 Scrapmaw: combat-driftlife.md 2.12. HP, cửa sổ, nhịp, đòn đọc từ CSV. Còn lại TẠM.
 export const BOSS = {
   nestRadius: 1.8,     // TẠM: thân quấn quanh lõi phòng
-  freeRadius: 1.4,     // TẠM: thân lúc rời tổ
   anchorInset: 0.5,    // TẠM: neo lùi vào trong phòng để bắn trúng được
-  chaseStop: 3,        // TẠM: tới gần chừng này thì thôi áp sát
+  chaseStop: 3.6,      // TẠM: tới gần chừng này thì thôi áp sát
   coreDelay: 8,        // TẠM: phòng chờ bấy lâu sau khi vào pha 2 mới phóng lần đầu
 };

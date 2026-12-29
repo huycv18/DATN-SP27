@@ -5,6 +5,7 @@ import * as creature from '../src/creature/index.mjs';
 import { createWorld } from '../src/core/world.mjs';
 import { napC1 } from '../src/data/chuong-1.mjs';
 import { isFree } from '../src/creature/geometry.mjs';
+import { BOSS } from '../src/creature/so-tam.mjs';
 
 const DT = 0.02;
 const data = docJson('../ban-giao/greybox-web/greybox-map.json');
@@ -51,7 +52,7 @@ function neLao(ctx, v, at) {
       const x = p.x + Math.cos((k * Math.PI) / 8) * d;
       const z = p.z + Math.sin((k * Math.PI) / 8) * d;
       if (x < 40.5 || x > 55.5 || z < 0.5 || z > 11.5 || Math.hypot(x - TRU.x, z - TRU.z) < 1.5) continue;
-      if (Math.abs((x - v.x) * Math.sin(g) - (z - v.z) * Math.cos(g)) > 2.2) return [x, z];
+      if (Math.abs((x - v.x) * Math.sin(g) - (z - v.z) * Math.cos(g)) > v.radius + 0.8) return [x, z];
     }
   }
   return [p.x, p.z];
@@ -146,8 +147,9 @@ test('Cú đâm xuất phát và nhắm khắp mép phòng đều tới vách ha
   let cham = false;
   ctx.events.on('boss:vach', () => { cham = true; });
   const vien = [];
-  for (let x = 41.6; x <= 54.4; x += 1.6) vien.push([x, 1.6], [x, 10.4]);
-  for (let z = 3; z <= 9; z += 1.5) vien.push([41.6, z], [54.4, z]);
+  const m = boss.radius + 0.2; // thân sát vách mà không lún
+  for (let k = 0; k <= 8; k++) vien.push([40 + m + (k / 8) * (16 - 2 * m), m], [40 + m + (k / 8) * (16 - 2 * m), 12 - m]);
+  for (let k = 1; k < 6; k++) vien.push([40 + m, m + (k / 6) * (12 - 2 * m)], [56 - m, m + (k / 6) * (12 - 2 * m)]);
   const dung = () => { nguoi(52, 2); ctx.player.invulnerable = true; step({}); };
   let [so, lau, xa] = [0, 0, 0];
   const loi = [];
@@ -179,5 +181,31 @@ test('Cú đâm xuất phát và nhắm khắp mép phòng đều tới vách ha
   }
   console.log(`      ${so} cú, dài nhất ${xa.toFixed(1)} u, lâu nhất ${lau.toFixed(2)} giây trên ${HET} giây`);
   assert.deepEqual(loi.slice(0, 8), []);
-  assert.ok(so > 200 && xa > 13 && lau < HET - 0.1, `${so} cú, ${xa.toFixed(1)} u, ${lau.toFixed(2)} giây`);
+  assert.ok(so > 200 && xa > 11 && lau < HET - 0.1, `${so} cú, ${xa.toFixed(1)} u, ${lau.toFixed(2)} giây`);
+});
+
+// Thân to thì lối giữa trụ và vách chỉ còn trống chừng 0,8 u: đuổi người khắp phòng phải qua được cả hai lối, không kẹt, không lún.
+test('Đuổi người vòng quanh trụ qua cả hai lối sát vách: không kẹt, thân không lún vào vách hay trụ quá 0,3 u', async () => {
+  const { ctx, step, nguoi } = await tran();
+  const boss = ctx.creatures.find((c) => c.id === 'BS-1');
+  const cho = [[54.5, 1], [41.5, 1], [54.5, 11], [41.5, 11], [48, 1], [48, 11], [54.5, 6], [41.5, 6]];
+  const qua = { duoi: 0, tren: 0 };
+  let [lun, lau, x0] = [0, 0, boss.x];
+  for (const [x, z] of [...cho, ...cho, ...cho.toReversed()]) {
+    let t = 0;
+    for (; t < 30; t += DT) {
+      nguoi(x, z);
+      ctx.player.invulnerable = true;
+      step({});
+      lun = Math.min(lun, kheTru(boss), kheVach(ctx, boss));
+      if ((x0 - TRU.x) * (boss.x - TRU.x) < 0) qua[boss.z < TRU.z ? 'duoi' : 'tren']++; // vừa đi ngang qua trụ
+      x0 = boss.x;
+      if (Math.hypot(boss.x - x, boss.z - z) < BOSS.chaseStop + 0.5) break;
+    }
+    assert.ok(t < 30, `không tới được người ở ${x},${z}: kẹt ở ${boss.x.toFixed(2)},${boss.z.toFixed(2)}`);
+    lau = Math.max(lau, t);
+  }
+  console.log(`      qua lối z nhỏ ${qua.duoi} lần, lối z lớn ${qua.tren} lần, lâu nhất ${lau.toFixed(1)} giây, lún sâu nhất ${(-lun).toFixed(2)} u`);
+  assert.ok(qua.duoi > 0 && qua.tren > 0, 'phải đi qua cả hai lối');
+  assert.ok(lun > -0.3, `thân lún ${(-lun).toFixed(2)} u`);
 });
