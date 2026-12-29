@@ -320,17 +320,22 @@ Luật Giờ giao thương ở [tram-va-cang.md](tram-va-cang.md), giá và Tall
 
 | Chỗ | Hiện gì |
 |---|---|
-| Thẻ món (Làm được, Menu) | Hình món, tên, mỗi nguyên liệu một ô gồm hình và "×n" cho một suất |
-| Sẽ nạp | Mỗi nguyên liệu một ô "cần/có", cộng dồn cả menu. Hai món chung nguyên liệu vào cùng một ô |
-| Không đủ để thêm một suất | Ô nguyên liệu đó trên thẻ có viền đỏ, số đỏ, dấu "!". Nút + tắt. Món chưa chọn thì hình mờ |
-| Menu vượt kho (menu chọn sẵn mà kho đã đổi) | Ô ở Sẽ nạp chuyển đỏ như trên, Mở bán tắt |
-| Fabricator lúc bán | Món đang chế = hai hình nguyên liệu, vạch tiến độ, nhiệt, chất thải, hàng chờ bằng hình món. Không có trạng thái thiếu vì đã nạp đủ |
+| Thẻ món (Làm được, Menu) | Hình món, tên, giá, mỗi nguyên liệu một ô gồm hình và "×n" cho một suất. Điện thoại ghi giá bằng số dưới hình món |
+| Món có Driftlife | Mỗi mức sao đang có mẫu là một thẻ riêng (như đang chạy), sao đặc vẽ dưới hình Driftlife trong ô. Sẽ nạp tách ô theo loài và sao |
+| Thành phẩm tồn | Số nhỏ ở góc hình món. Tồn dùng trước, ô nguyên liệu chỉ tính phần phải chế. Dòng "Dùng {n} có sẵn" giữ ở Sẽ nạp |
+| Sẽ nạp | Mỗi nguyên liệu một ô "cần/có", cộng dồn cả menu. Hai món chung nguyên liệu vào cùng một ô. Quá 8 ô thì cuộn |
+| Món chưa chọn, không đủ một suất | Hình món mờ, ô nguyên liệu thiếu viền đỏ, số đỏ, dấu "!", nút + tắt |
+| Món đã chọn, hết để thêm (hết cả tồn) | Ô nguyên liệu đã hết nền xám viền đậm, nút + tắt. Không đỏ, không "!" vì menu vẫn đủ |
+| Menu vượt kho (menu chọn sẵn mà kho đã đổi) | Ô ở Sẽ nạp đỏ, có "!", Mở bán tắt |
+| Menu đủ 4 loại | Đầu màn ghi "Menu 4/4 loại", món loại khác mờ, nút + tắt |
+| Cảng chạy tạm | Đầu màn ghi "Menu tối đa {n} suất", đủ suất thì mọi nút + tắt, món chưa mở khóa mờ. Dòng "Còn thiếu {n} {vật liệu} để {việc}" giữ ở Sẽ nạp (G85) |
+| Phiên hướng dẫn | Một thẻ Bộ vá vỏ, số lượng 1, không có − +. Mở bán luôn bật vì Tikko mang theo nếu kho thiếu |
+| Fabricator lúc bán | Món đang chế = hai hình nguyên liệu, vạch tiến độ, nhiệt, chất thải, hàng chờ bằng hình món 28 px trở lên. Không có trạng thái thiếu vì đã nạp đủ |
 
-- Nút + tính theo phần kho còn lại sau cả menu, không tính riêng từng món.
-- Đổi suất một món làm suất tối đa của món khác tụt: hình nguyên liệu chung nháy một nhịp (viền hổ phách 0,6 giây) cùng lúc ở hai thẻ và ở Sẽ nạp. Hết nhịp thì món nào không thêm được nữa giữ ô đỏ. Bật "Giảm chuyển động" thì viền đứng yên 1 giây, không nháy. Ảnh: `962-tut-suat.png`.
+- Nút + tính theo phần kho còn lại sau cả menu cộng tồn, không tính riêng từng món.
+- Đổi suất một món làm suất tối đa của món khác tụt: hình nguyên liệu chung nháy một nhịp (viền hổ phách 0,6 giây) cùng lúc ở hai thẻ và ở Sẽ nạp. Hết nhịp thì món nào không thêm được nữa giữ ô xám. Bật "Giảm chuyển động" thì viền đứng yên 1 giây, không nháy. Ảnh: `962-tut-suat.png`.
 - Điện thoại (962x325): thẻ món 303x61, hai cột, cuộn dọc, ba hàng thấy được. Ô hình nguyên liệu 22 px, số 14. − + và số nằm trên thẻ. Cột phải 256 px là Sẽ nạp (hai cột ô, tối đa 8) và Mở bán. Quay lại ở dưới lưới.
 - Máy tính: giữ ba cột đang chạy, thêm ô nguyên liệu vào thẻ, "Sẽ nạp" đổi từ "x32" sang ô hình "cần/có".
-- Loài sống dùng hình Driftlife, ô nguyên liệu không ghi sao. Phẩm cấp mẫu chọn như đang chạy.
 
 #### Hình kiện hàng ở cảng (HCH-04, 05, 06, 14, GD-180, PROPOSED)
 
