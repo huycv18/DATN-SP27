@@ -36,7 +36,7 @@ const taoGame = (w) => {
     mo = null;
     assert.ok(toiPhong(ctx, id), `không có đường tới ${id}`);
     let n = 0;
-    while (ctx.tram.duong.length && n++ < 400) w.step({});
+    while (ctx.tram.duong.length && n++ < 400) w.step({ runHeld: true }); // bật chạy, đi bộ thì phòng xa quá 8 giây (GD-161)
     w.step({ interact: true });
     assert.equal(mo, id, `đi bộ tới ${id} mà E không mở`);
   };

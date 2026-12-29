@@ -69,6 +69,18 @@ test('chuyến đầu: vòng một, dừng trong vòng hai, nhặt, cầm khoan 
   assert.equal(cd2.goi(null, 10.2).ma, 'demo.oxy25', 'chuyến sau lại báo');
 });
 
+test('ở trạm nhắc cách chạy, chạy một lần là thôi (GD-161)', () => {
+  const ctx = gia();
+  Object.assign(ctx.game, { where: 'station', flags: { daHoc: { 'tut.t32': 1 } } }); // câu mở bản đồ đứng trước, coi như đã học
+  const cd = createChiDan(ctx);
+  assert.equal(cd.goi('tram', 0).ma, 'demo.run'); // 'tram' là màn lúc đang đi
+  assert.notEqual(cd.goi('khoang', 0.1)?.ma, 'demo.run', 'đang mở màn phòng thì không chen');
+  ctx.input.runHeld = true;
+  cd.goi('tram', 0.2);
+  ctx.input.runHeld = false;
+  assert.notEqual(cd.goi('tram', 0.3)?.ma, 'demo.run');
+});
+
 test('cảnh báo chiếm thanh, câu cũ quay lại sau', () => {
   const ctx = gia();
   const cd = createChiDan(ctx);

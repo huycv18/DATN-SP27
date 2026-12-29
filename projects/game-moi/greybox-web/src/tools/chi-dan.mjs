@@ -60,6 +60,7 @@ export const BUOC = [
   { id: 'tut.t02', giay: GIAY_DOC, sau: 'tut.t05', khi: bay },
   { id: 'tut.t12', khi: (s) => man('tram', 'khoang')(s) && !s.g.rooms.KH04 && duSua(s), xong: (s) => s.g.rooms.KH04 },
   { id: 'tut.t32', giay: GIAY_DOC, khi: (s) => s.man === 'tram' && s.g.rooms.KH04, xong: (s) => s.man === 'bando' },
+  { id: 'demo.run', giay: GIAY_DOC, khi: (s) => s.g.where === 'station' && s.man === 'tram', xong: (s) => !!s.ctx.input?.runHeld }, // GD-161. 'tram' là màn lúc đang đi trong trạm
   { id: 'tut.t03', khi: (s) => man('tram', 'cuakhi')(s) && s.g.tripIndex === 0 && !duSua(s), xong: (s) => s.g.tripIndex > 0 },
   { id: 'tut.t21', khi: man('menu'), xong: (s) => s.g.where === 'port' },
   { id: 'tut.t22', giay: GIAY_DOC, khi: (s) => s.g.where === 'port' && !s.man && (s.ctx.trade?.docks ?? []).some((d) => d.ship?.state === 'waiting') },

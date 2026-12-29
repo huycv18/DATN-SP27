@@ -92,8 +92,7 @@ Fabricator,c1,OutputCapacity,3,REFERENCE,
 PortLayout,c1,DockCount,3,LOCKED,
 StationMovement,c1,MoveSpeed,2.3,PROPOSED,Tốc độ chạy nhẹ trong trạm sau khi giữ hướng một lúc. Trước là 3 (GD-124)
 StationMovement,c1,WalkSpeed,1.4,PROPOSED,Tốc độ đi bộ lúc mới bước. Trước là 1.8 (GD-124)
-StationMovement,c1,JogDelaySeconds,1,PROPOSED,Giữ hướng chừng này giây thì bắt đầu chạy nhẹ. Đổi hướng quá 90 độ thì về đi bộ (GD-119)
-StationMovement,c1,JogBlendSeconds,0.5,PROPOSED,Giây tăng từ đi bộ lên chạy nhẹ (GD-119)
+StationMovement,c1,JogBlendSeconds,0.3,PROPOSED,Giây chuyển giữa đi bộ và chạy (GD-161)
 StationMovement,c1,PortMoveSpeed,4.75,PROPOSED,Tốc độ chạy ở Cảng trong giờ giao thương. Ở 4 thì sim giảm tới 9.8% số khách. Ở 4.75 giảm nhiều nhất 4.3% (GD-119)
 StationMovement,c1,CarrySpeedRatio,0.85,PROPOSED,Nhân tốc độ ở Cảng khi bưng thùng (GD-119)
 StationMovement,c1,Acceleration,16.7,PROPOSED,Đạt tốc độ đi trong 0.18 giây (GD-119)

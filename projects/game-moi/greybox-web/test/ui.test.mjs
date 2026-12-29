@@ -283,6 +283,8 @@ test('Bảng phím ở Cài đặt khớp phím mà game đang đọc', async ()
     assert.equal(doc('keydown', { code })[viec], true, phim);
     doc('keyup', { code });
   }
+  assert.equal(doc('keydown', { code: 'ShiftRight' }).runHeld, true); // cùng phím Shift, giữ trong trạm là chạy
+  doc('keyup', { code: 'ShiftRight' });
   assert.ok(ds['W A S D'] && ds['Chuột trái'] && ds.Esc);
   for (const code of ['KeyW', 'KeyA', 'KeyS', 'KeyD']) { const r = doc('keydown', { code }); assert.ok(r.moveX || r.moveZ, code); doc('keyup', { code }); }
   assert.equal(doc('mousedown', { button: 0 }).fire, true);

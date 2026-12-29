@@ -4,7 +4,7 @@ const MOVE_KEYS = {
   up: ['KeyW', 'ArrowUp'], down: ['KeyS', 'ArrowDown'],
   left: ['KeyA', 'ArrowLeft'], right: ['KeyD', 'ArrowRight'],
 };
-const HELD = { brake: ['Space'], interactHeld: ['KeyE'], recallHeld: ['KeyF'], useOxygenHeld: ['KeyG'] };
+const HELD = { runHeld: ['ShiftLeft', 'ShiftRight'], brake: ['Space'], interactHeld: ['KeyE'], recallHeld: ['KeyF'], useOxygenHeld: ['KeyG'] };
 const PRESSED = { dash: ['ShiftLeft', 'ShiftRight'], interact: ['KeyE'], decline: ['KeyR'] };
 const BLOCKED = new Set(['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']);
 
@@ -38,7 +38,7 @@ export function theoMan(sx, sy, yawDeg = 45) {
 // Tay cầm lúc bay và đi trạm, bố cục Xbox (nguoi-choi.md 2.7). Start, Back, LB là phím của màn, đi qua ui/tay-cam.mjs.
 const CHET = 0.2; // vùng chết cần trái
 const NGAM = 0.35; // cần phải quá mức này mới là đang ngắm
-const NUT_GIU = { brake: 6, interactHeld: 0, recallHeld: 3, useOxygenHeld: 13, fireHeld: 7 };
+const NUT_GIU = { runHeld: 5, brake: 6, interactHeld: 0, recallHeld: 3, useOxygenHeld: 13, fireHeld: 7 };
 const NUT_BAM = { dash: 5, interact: 0, decline: 2, fire: 7 };
 /** truoc: Set nút đang giữ ở bước trước, hàm tự cập nhật. */
 export function docCanBay(pad, truoc) {

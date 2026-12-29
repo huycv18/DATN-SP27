@@ -280,7 +280,7 @@ function moKhoang(ctx, id) {
 // ---- UI-19 ----
 const CACH_CHOI = [
   { id: 'vong', ten: 'Kiếm Tally và nâng cấp', noi: ['Ra ngoài khai thác, mang tài nguyên về Kho', 'Xưởng, thẻ Chế: tinh chế đồ thô thành vật liệu', 'Buổi tối mở cảng bán hàng lấy Tally', 'Xưởng, thẻ Nâng cấp: dùng Tally và đồ tinh chế để có dụng cụ mới, đồ tốt hơn'] },
-  { id: 'bay', ten: 'Bay', noi: ['W A S D hoặc mũi tên để bay. Chuột để quay hướng nhìn', 'Shift để Dash. Space (giữ) để phanh', 'M mở World Map, thời gian không dừng'] },
+  { id: 'bay', ten: 'Bay', noi: ['W A S D hoặc mũi tên để bay. Chuột để quay hướng nhìn', 'Shift để Dash. Space (giữ) để phanh', 'Trong trạm: đi bộ, giữ Shift để chạy', 'M mở World Map, thời gian không dừng'] },
   { id: 'dung', ten: 'Trang bị và nhặt đồ', noi: ['Chuột trái dùng trang bị ở ô đang chọn. 1 đến 4 hoặc con lăn để đổi ô', 'E để nhặt, giữ E để mở hòm, bắt bằng tay, qua cửa', BAT_YEU, 'Tab mở Cargo'] },
   { id: 've', ten: 'Đường về và Oxy', noi: ['Vào Recovery Corridor rồi bấm E để về', 'Giữ F gọi Recall Beacon khi đã tìm ra Beacon', 'Giữ G dùng bình Oxy. Hết Oxy là thất bại, chỉ giữ được một món'] },
 ];

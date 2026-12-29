@@ -138,8 +138,8 @@ const KIEU = `
 .dt button{position:absolute;pointer-events:auto;touch-action:none;font:inherit;color:inherit;background:var(--ui-nen-hud);border:2px solid var(--ui-vien-nut);border-radius:12px;min-width:48px;min-height:48px}
 .dt button.bam{background:var(--ui-amber);color:var(--ui-muc)}
 .dt button.khoa{opacity:.55}
-.dt :is(.dash,.phanh,.kg,.dung,.binh,.viec,.tu-choi,.dt-o button){background:none;border:0;border-radius:0;color:var(--ui-chu);opacity:1;-webkit-tap-highlight-color:transparent}
-.dt :is(.dash,.phanh,.kg,.dung,.binh,.dt-o button).bam{filter:brightness(1.3)}
+.dt :is(.dash,.chay,.phanh,.kg,.dung,.binh,.viec,.tu-choi,.dt-o button){background:none;border:0;border-radius:0;color:var(--ui-chu);opacity:1;-webkit-tap-highlight-color:transparent}
+.dt :is(.dash,.chay,.phanh,.kg,.dung,.binh,.dt-o button).bam{filter:brightness(1.3)}
 .dt-can{position:absolute;width:112px;height:112px;margin:-56px 0 0 -56px;z-index:0}
 .dt-can i{position:absolute;left:32px;top:32px;width:48px;height:48px}
 ${hop('.dt-can', 'dt-de-nghi', '-10px')}
@@ -148,11 +148,16 @@ ${hop('.dt-can i', 'dt-num-bay-nghi', '-4px -4px -6px')}
 .dt-can.keo::before{background-image:var(--dt-de-giu)} /* không dùng .dung: trùng nút Tạm dừng, cần bị bóp còn 48 px */
 .dt-can.keo i::before{background-image:var(--dt-num-bay-giu)}
 .dt-can.phai.keo i::before{background-image:var(--dt-num-ngam-giu)}
-.dt .dash,.dt .phanh{width:64px;height:56px;margin:0 -32px -28px 0;padding-top:34px;line-height:17px}
-.dt .dash{right:calc(var(--mr) + 153px);bottom:calc(var(--mb) + 35px)}
+.dt .dash,.dt .chay,.dt .phanh{width:64px;height:56px;margin:0 -32px -28px 0;padding-top:34px;line-height:17px}
+.dt .dash,.dt .chay{right:calc(var(--mr) + 153px);bottom:calc(var(--mb) + 35px)}
+.dt .chay{bottom:calc(var(--b) + 110px)} /* đứng trên thanh nút của trạm (.dt-tram), chỗ Dash lúc bay đang là thanh đó */
 .dt .phanh{right:calc(var(--mr) + 145px);bottom:calc(var(--mb) + 107px)}
 ${hop('.dt .phanh', 'dt-phanh', '-5px')}
 ${hop('.dt .dash', 'dt-dash', '-5px')}
+${hop('.dt .chay', 'dt-dash', '-5px')}
+/* Đang bật: hình nút nằm ở ::before nên nhuộm cam ngay trên hình, cắt theo dáng hình. */
+.dt .chay.bat{color:var(--ui-muc)}
+.dt .chay.bat::before{background-color:var(--ui-amber);background-blend-mode:screen;-webkit-mask:var(--dt-dash) 0 0/100% 100%;mask:var(--dt-dash) 0 0/100% 100%}
 .dt .dash.khoa::before{background-image:var(--dt-dash-khoa)}
 .dt .viec,.dt .tu-choi{right:calc(var(--mr) + 4px);width:128px;height:52px;color:var(--ui-muc);font-weight:800;font-size:16px;line-height:16px;text-align:center}
 .dt button.viec{bottom:calc(var(--mb) + 143px);color:var(--ui-muc)} /* button.: :is(.dt-o button) ở trên mạnh hơn .dt .viec */
@@ -235,7 +240,7 @@ ${Object.entries(HINH_TRAM).map(([ten, d], i) => `.dt-tram button:nth-child(${i 
 .dt-bao div::before{content:'';position:absolute;z-index:-1;inset:0;border:0 solid transparent;border-image:var(--dt-tam-tron) 34 fill / 13px / 5px round}
 .dt-bao .canh{color:var(--ui-hud-chu-y);font-size:16px}
 /* Túi đồ mở (GD-154): còn cần trái, Oxy, mục tiêu, cảnh báo. Phần còn lại nhường cho bảng. */
-.dt.tui :is(.dt-can.phai,.dash,.phanh,.viec,.tu-choi,.dt-o,.map,.dung,.kg,.binh){display:none!important}
+.dt.tui :is(.dt-can.phai,.dash,.chay,.phanh,.viec,.tu-choi,.dt-o,.map,.dung,.kg,.binh){display:none!important}
 .dt.tui .dt-bao{left:var(--ml);top:calc(var(--t) + 100px);transform:none;align-items:flex-start;text-align:left;max-width:min(360px,calc(100% - 520px - var(--ml)))}
 .dt-xoay{display:none;position:fixed;inset:0;place-items:center;pointer-events:auto;background:var(--ui-nen);font-size:18px}
 @media (orientation:portrait){.dt-xoay{display:grid}}
@@ -328,6 +333,9 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
 
   const dash = nut('dash', 'Dash', { bam: () => input.bam('dash') });
   dash.setAttribute('aria-label', 'Dash');
+  // Trạm (GD-161): nút bật tắt ở chỗ nút Dash lúc bay, nhớ qua phòng, tắt khi rời trạm. Chưa có hình người chạy, mượn hình Dash.
+  let chayBat = false;
+  const chayNut = nut('chay', 'Chạy', { bam: () => { chayBat = !chayBat; } });
   const phanh = nut('phanh', 'Phanh', { giu: (v) => { trai.giu.brake = v; } });
   let viec = null; // việc đang hiện trên nút ngữ cảnh
   let dangViec = null; // việc đang giữ
@@ -373,7 +381,7 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
   const veCan = () => { const e = el('div', 'dt-can', el('i')); e.num = e.firstChild; return e; };
   const can = { trai: veCan(), phai: veCan() };
   can.phai.classList.add('phai');
-  const lop = el('div', 'dt dt-anh', [can.trai, can.phai, oxy, kg, binh, dungLai, banDo, tram, mucTieu, bao, hop, dash, phanh, nutViec, tuChoi]);
+  const lop = el('div', 'dt dt-anh', [can.trai, can.phai, oxy, kg, binh, dungLai, banDo, tram, mucTieu, bao, hop, dash, chayNut, phanh, nutViec, tuChoi]);
   const xoay = el('div', 'dt-xoay', 'Xoay ngang máy để chơi');
   // World Map bản PC chỉ đóng bằng phím. Gửi Esc: phím M bị ô phím "M" trên chính màn đó nuốt mất (lop.mjs).
   const dongBanDo = nut('dong-ban-do', 'Đóng bản đồ', { bam: () => phim('Escape') });
@@ -457,6 +465,12 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
       if (tat && !an) nhaHet();
       else if (tui && !coTui) { nhaCan('phai'); for (const n of nhaDs) n(); } // đang bắn hay giữ nút thì nhả
       coTui = tui;
+      const oTram = noi() === 'station';
+      chayBat &&= oTram;
+      trai.giu.runHeld = chayBat && hien; // đang dùng phím hay tay cầm thì nút ẩn, không chạy hộ
+      an_(chayNut, !oTram);
+      chayNut.classList.toggle('bat', chayBat);
+      chayNut.setAttribute('aria-pressed', String(chayBat));
       lop.classList.toggle('tui', tui);
       an = tat;
       an_(lop, tat);

@@ -921,8 +921,7 @@ CFG-06,StationLayout,LightingProfileID,,string,—,True,,valid profile,—,TBD,T
 CFG-06,StationMovement,StationMovementID,PK,id,—,True,,"ID duy nhất, immutable; ^[A-Za-z][A-Za-z0-9_:-]*$",—,SCHEMA,True,NONE,NONE,,D-ST-08; CFG-06,Định danh ổn định của hàng. Không tái sử dụng ID đã xóa.,,,False
 CFG-06,StationMovement,MoveSpeed,,decimal,u/s,True,2.3,>0,decimal finite (schema sets precision),PROPOSED,True,NONE,NONE,,GD-124,"Tốc độ chạy nhẹ trong trạm. Trước là 3. Chưa dán lên Sheet.",,2.3,True
 CFG-06,StationMovement,WalkSpeed,,decimal,u/s,True,1.4,>0,decimal finite (schema sets precision),PROPOSED,True,NONE,NONE,,GD-124,"Tốc độ đi bộ lúc mới bước. Chưa dán lên Sheet.",,1.4,True
-CFG-06,StationMovement,JogDelaySeconds,,decimal,s,True,1,>=0,decimal finite (schema sets precision),PROPOSED,True,NONE,NONE,,GD-119,"Giữ hướng chừng này giây thì bắt đầu chạy nhẹ. Chưa dán lên Sheet.",,1,True
-CFG-06,StationMovement,JogBlendSeconds,,decimal,s,True,0.5,>0,decimal finite (schema sets precision),PROPOSED,True,NONE,NONE,,GD-119,"Giây tăng từ đi bộ lên chạy nhẹ. Chưa dán lên Sheet.",,0.5,True
+CFG-06,StationMovement,JogBlendSeconds,,decimal,s,True,0.3,>0,decimal finite (schema sets precision),PROPOSED,True,NONE,NONE,,GD-161,"Giây chuyển giữa đi bộ và chạy. Chưa dán lên Sheet.",,0.3,True
 CFG-06,StationMovement,WalkCadence,,decimal,1/s,True,1.6,>0,decimal finite (schema sets precision),PROPOSED,True,NONE,NONE,,GD-124,"Bước đôi mỗi giây ở WalkSpeed. Chỉ là hình. Chưa dán lên Sheet.",,1.6,True
 CFG-06,StationMovement,PortMoveSpeed,,decimal,u/s,True,4.75,>0,decimal finite (schema sets precision),PROPOSED,True,NONE,NONE,,GD-119,"Tốc độ chạy ở Cảng trong giờ giao thương. Chưa dán lên Sheet.",,4.75,True
 CFG-06,StationMovement,CarrySpeedRatio,,decimal,ratio,True,0.85,>0,decimal finite (schema sets precision),PROPOSED,True,NONE,NONE,,GD-119,"Nhân tốc độ ở Cảng khi bưng thùng. Chưa dán lên Sheet.",,0.85,True

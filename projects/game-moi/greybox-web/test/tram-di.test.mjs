@@ -35,12 +35,12 @@ function buoc(ctx, them = {}, n = 1) {
 const chan = (ctx) => sangTranh(ctx.tram);
 // Đứng ở cửa khí như vừa về trạm.
 const veTram = (ctx) => { ctx.events.emit('trip:end', {}); buoc(ctx); };
-function diToi(ctx, id) {
+function diToi(ctx, id, them) {
   assert.ok(tram.toiPhong(ctx, id), `không có đường tới ${id}`);
   const san = tram.taoSan(ctx.game);
   let n = 0;
   while (ctx.tram.duong.length && n < 1000) {
-    buoc(ctx);
+    buoc(ctx, them);
     n++;
     const p = chan(ctx);
     assert.ok(tram.diDuoc(san, p.x, p.y), `${id}: ra ngoài sàn ở ${p.x.toFixed(1)}, ${p.y.toFixed(1)}`);
@@ -50,13 +50,13 @@ function diToi(ctx, id) {
 }
 const CAC_BAN = [['hỏng hết', () => game()], ['sửa hết', DU], ['chỉ Xưởng xong', () => game(['KH05'], { 'C1.4': 1 })], ['chỉ Buồng ngủ đông mở', () => game([], { 'C1.4': 1, 'C1.6': 1 })]];
 
-test('từ chỗ về trạm tự đi tới cả tám phòng dưới 8,5 giây, không ra khỏi sàn, tới nơi có đúng lời nhắc', () => {
+test('từ chỗ về trạm bật chạy thì tự tới cả tám phòng dưới 8,5 giây, không ra khỏi sàn, tới nơi có đúng lời nhắc', () => {
   for (const [ten, g] of CAC_BAN) {
     const ghi = [];
     for (const id of PHONG) {
       const ctx = tao(g());
       veTram(ctx);
-      const giay = diToi(ctx, id);
+      const giay = diToi(ctx, id, { runHeld: true }); // mốc 8,5 giây là ở nhịp chạy, đi bộ lâu hơn (GD-161)
       ghi.push(`${id} ${giay.toFixed(2)}`);
       assert.ok(giay < 8.5, `${ten}, ${id}: ${giay} giây`);
       const { chu, sua } = tram.PHONG[id];
@@ -68,14 +68,14 @@ test('từ chỗ về trạm tự đi tới cả tám phòng dưới 8,5 giây, 
   }
 });
 
-test('đi giữa mọi cặp phòng: không kẹt, không quá 8,5 giây', () => {
+test('đi giữa mọi cặp phòng: không kẹt, bật chạy thì không quá 8,5 giây', () => {
   let lau = 0;
   for (const [, g] of CAC_BAN.slice(0, 2)) {
     for (const tu of PHONG) for (const den of PHONG) {
       if (tu === den) continue;
       const ctx = tao(g());
       diToi(ctx, tu);
-      lau = Math.max(lau, diToi(ctx, den));
+      lau = Math.max(lau, diToi(ctx, den, { runHeld: true }));
     }
   }
   console.log(`    lâu nhất ${lau.toFixed(2)} giây`);
@@ -92,15 +92,15 @@ test('bot bấm W A S D tới được cả tám phòng, bấm E mở đúng ph�
     tram.toiPhong(ctx, id);
     const diem = ctx.tram.duong.map(([x, y]) => tram.tuTranh(x, y));
     let n = 0;
-    while (ctx.tram.prompt?.id !== id && n < 500) {
-      while (diem.length > 1 && Math.hypot(diem[0].x - ctx.tram.x, diem[0].z - ctx.tram.z) < 0.3) diem.shift();
+    while (ctx.tram.prompt?.id !== id && n < 750) { // bot đi bộ, đi chậm là lúc dễ kẹt bậc nhất
+      while (diem.length > 1 && Math.hypot(diem[0].x - ctx.tram.x, diem[0].z - ctx.tram.z) < 0.15) diem.shift(); // rộng hơn thì đi bộ cắt góc cửa rồi đâm vào mép
       const [dx, dz] = [diem[0].x - ctx.tram.x, diem[0].z - ctx.tram.z];
       const [mx, mz] = HUONG.reduce((a, b) => (b[0] * dx + b[1] * dz > a[0] * dx + a[1] * dz ? b : a));
       buoc(ctx, { moveX: mx, moveZ: mz }, 2);
       n += 2;
     }
     ghi.push(`${id} ${(n * DT).toFixed(1)}`);
-    assert.ok(n < 500, `${id}: bot kẹt ở ${JSON.stringify(chan(ctx))}`);
+    assert.ok(n < 750, `${id}: bot kẹt ở ${JSON.stringify(chan(ctx))}`);
     buoc(ctx, { interact: true, interactHeld: true });
     assert.deepEqual(ctx.mo, [id]);
     buoc(ctx, { interactHeld: true }, 10);
@@ -109,7 +109,7 @@ test('bot bấm W A S D tới được cả tám phòng, bấm E mở đúng ph�
   console.log(`    ${ghi.join(', ')} giây`);
 });
 
-test('đi bằng tay: đi bộ 1,4 rồi chạy nhẹ 2,3 u/s, ngoặt gấp thì về đi bộ, có đà và dừng gọn, trượt dọc vách chéo, đâm thẳng vào vách thì đứng yên', () => {
+test('đi bằng tay: đi bộ 1,4 và không tự chạy, giữ nút chạy thì 2,3 u/s sau 0,3 giây, có đà và dừng gọn, trượt dọc vách chéo, đâm thẳng vào vách thì đứng yên', () => {
   const ctx = tao();
   Object.assign(ctx.tram, tuTranh(820, 640)); // sàn trống phía nam bàn holo
   const x0 = ctx.tram.x;
@@ -117,11 +117,20 @@ test('đi bằng tay: đi bộ 1,4 rồi chạy nhẹ 2,3 u/s, ngoặt gấp th�
   gan(ctx.tram.x - x0, 0.65, 0.02, 'nửa giây đầu là đi bộ');
   gan(ctx.tram.vx, 1.4, 1e-6);
   Object.assign(ctx.tram, { x: x0 });
-  buoc(ctx, { moveX: 1 }, 24);
-  assert.ok(ctx.tram.vx < 1.5, 'chưa đủ một giây');
+  buoc(ctx, { moveX: 1 }, 100);
+  gan(ctx.tram.vx, 1.4, 1e-6, 'giữ lâu cũng không tự chạy');
   Object.assign(ctx.tram, { x: x0 });
-  buoc(ctx, { moveX: 1 }, 30);
-  gan(ctx.tram.vx, 2.3, 1e-6, 'giữ 1,5 giây thì chạy nhẹ');
+  buoc(ctx, { moveX: 1, runHeld: true }, 7);
+  assert.ok(ctx.tram.vx > 1.5 && ctx.tram.vx < 2.2, `đang chuyển nhịp, ${ctx.tram.vx}`);
+  buoc(ctx, { moveX: 1, runHeld: true }, 10);
+  gan(ctx.tram.vx, 2.3, 1e-6, 'sau 0,3 giây thì chạy');
+  Object.assign(ctx.tram, { x: x0 });
+  buoc(ctx, { moveX: 0.5 }, 20);
+  gan(ctx.tram.vx, 0.7, 1e-6, 'cần đẩy nửa thì đi chậm theo');
+  Object.assign(ctx.tram, { x: x0 });
+  buoc(ctx, { moveX: 0.5, runHeld: true }, 20);
+  gan(ctx.tram.vx, 2.3, 1e-6, 'đang chạy thì đủ tốc độ, không lưng chừng');
+  Object.assign(ctx.tram, { x: x0 });
   const x1 = ctx.tram.x;
   buoc(ctx, {}, 8);
   gan(ctx.tram.vx, 0, 1e-9, 'dừng trong 0,12 giây');
@@ -132,15 +141,15 @@ test('đi bằng tay: đi bộ 1,4 rồi chạy nhẹ 2,3 u/s, ngoặt gấp th�
   assert.ok(ctx.tram.faceX > 0.4 && ctx.tram.nhinX < -0.99, `${ctx.tram.faceX} ${ctx.tram.nhinX}`);
   buoc(ctx, { moveX: -1 }, 15);
   gan(ctx.tram.faceX, -1, 1e-6);
-  gan(ctx.tram.vx, -1.4, 1e-6, 'ngoặt quá 90 độ thì về đi bộ');
+  gan(ctx.tram.vx, -1.4, 1e-6, 'nhả nút chạy thì về đi bộ');
   // Vách tây bắc của trung tâm nằm chéo: giữ lên thì trượt theo vách, không dính.
   Object.assign(ctx.tram, tuTranh(560, 560));
-  buoc(ctx, { moveX: Math.SQRT1_2, moveZ: Math.SQRT1_2 }, 155);
+  buoc(ctx, { moveX: Math.SQRT1_2, moveZ: Math.SQRT1_2 }, 255);
   const p = chan(ctx);
   assert.ok(p.y < 440 + LY && p.x > 600 + LX, `trượt tới ${p.x.toFixed(0)}, ${p.y.toFixed(0)}`);
   // Vách bắc nằm ngang.
   Object.assign(ctx.tram, tuTranh(760, 500));
-  buoc(ctx, { moveX: Math.SQRT1_2, moveZ: Math.SQRT1_2 }, 100);
+  buoc(ctx, { moveX: Math.SQRT1_2, moveZ: Math.SQRT1_2 }, 165);
   const a = chan(ctx);
   buoc(ctx, { moveX: Math.SQRT1_2, moveZ: Math.SQRT1_2 }, 50);
   gan(chan(ctx).x, a.x, 1, 'không trôi ngang');

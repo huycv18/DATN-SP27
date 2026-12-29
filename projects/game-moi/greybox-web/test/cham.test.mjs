@@ -338,6 +338,36 @@ test('nút giữ: ngón trượt quá 32 px là nhả, chạm vạch cam gọi v
   } finally { t.xong(); }
 });
 
+test('nút Chạy: chỉ ở trạm, chạm bật chạm tắt, nhớ khi mở màn, rời trạm thì tắt (GD-161)', () => {
+  let man = null;
+  const t = dungCham(() => man);
+  try {
+    const nut = t.nut('chay');
+    const vanBay = t.ctx.game;
+    const cham = (id) => { nut.phat('pointerdown', { pointerId: id }); nut.phat('pointerup', { pointerId: id }); t.cham.capNhat(0); };
+    t.cham.capNhat(0);
+    assert.equal(nut.hidden, true, 'đang bay thì là chỗ của Dash');
+    t.ctx.game = { where: 'station' };
+    t.cham.capNhat(0);
+    assert.deepEqual([nut.hidden, t.nut('dash').hidden, t.doc_().runHeld], [false, true, false]);
+    cham(1);
+    assert.equal(t.doc_().runHeld, true, 'một chạm là bật, không phải giữ');
+    man = 'tram';
+    t.cham.capNhat(1);
+    man = null;
+    t.cham.capNhat(2);
+    assert.equal(t.doc_().runHeld, true, 'mở màn phòng rồi đóng vẫn nhớ');
+    cham(2);
+    assert.equal(t.doc_().runHeld, false);
+    cham(3);
+    t.ctx.game = vanBay;
+    t.cham.capNhat(3);
+    t.ctx.game = { where: 'station' };
+    t.cham.capNhat(4);
+    assert.equal(t.doc_().runHeld, false, 'rời trạm thì tắt');
+  } finally { t.xong(); }
+});
+
 test('mở màn hay chuyển sang phím thì ẩn nút và nhả cần, nút ngữ cảnh giữ recallHeld', () => {
   let man = null;
   const t = dungCham(() => man);
