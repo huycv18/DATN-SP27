@@ -14,8 +14,8 @@ Nhãn trong file: LOCKED, PROTOTYPE, REFERENCE, PROPOSED, TBD như `../00-khung-
 |---|---|---|
 | Sinh lực | Chỉ có Oxy, không HP, stamina, nhiệt | LOCKED D-EXP-03 |
 | Oxy ban đầu và sau một nâng cấp | 330 và 450, hao nền 1 điểm/giây | REFERENCE, ReferenceValues |
-| Di chuyển | Quán tính có trợ lực, phanh chủ động, ngắm độc lập | LOCKED D-EXP-01 |
-| Tốc độ, gia tốc, giảm tốc, phanh | 4,8 u/s, 18, 12, 36 u/s2 | Tốc độ PROTOTYPE, Lead giảm 20% ngày 2026-12-25, còn lại REFERENCE, 06 mục 2 |
+| Di chuyển | Quán tính có trợ lực, thả tay là tự hãm, không có nút phanh, ngắm độc lập | LOCKED D-EXP-01, bỏ phanh LOCKED (Lead 2026-12-29) |
+| Tốc độ, gia tốc, giảm tốc | 4,8 u/s, 18, 16 u/s2 | Tốc độ PROTOTYPE, Lead giảm 20% ngày 2026-12-25, gia tốc REFERENCE (06 mục 2), giảm tốc 16 PROPOSED (GD-172) |
 | Dash | 15 u/s trong 0,22 giây, tốn 4 Oxy, hồi 1,2 giây, miễn sát thương ở đầu | LOCKED D-EXP-23 (miễn sát thương), số REFERENCE |
 | Cảnh báo Oxy | Theo ngưỡng, không tính đường về | LOCKED D-EXP-05 (cần đối chiếu nguyên văn, TBD-04) |
 | Cargo | Chỉ giới hạn kg, mang đầy không bị phạt. 30 kg rồi 40 kg | LOCKED D-EXP-02, kg PROTOTYPE |
@@ -38,9 +38,9 @@ Trục nâng cấp bộ đồ, chung cả nhóm (C3):
 | T-DAY | Thruster | Tốc độ, gia tốc, hồi chiêu Dash | MVP, một mốc |
 | T-TUI | Cargo | Sức chứa kg | MVP, một mốc |
 
-Trạng thái ngoài không gian: Bay, Dash, Phanh, Kéo vật, Kích Recall, Trúng đòn, Ngạt, Đã chết, Đã thoát.
+Trạng thái ngoài không gian: Bay, Dash, Kéo vật, Kích Recall, Trúng đòn, Ngạt, Đã chết, Đã thoát.
 
-Thao tác: Bay, Phanh, Dash, Ngắm, Dùng trang bị, Đổi ô Toolbelt, Nhặt, Thả, Tương tác, Kéo vật, Kích Recall, Chia Oxy, Dùng bình Oxy, Dùng Oxygen Cache, Trao đồ, Ping, Mở Cargo, Minimap và World Map.
+Thao tác: Bay, Dash, Ngắm, Dùng trang bị, Đổi ô Toolbelt, Nhặt, Thả, Tương tác, Kéo vật, Kích Recall, Chia Oxy, Dùng bình Oxy, Dùng Oxygen Cache, Trao đồ, Ping, Mở Cargo, Minimap và World Map.
 
 Đơn vị: u là đơn vị thế giới (nhân vật cao 1 u), Oxy tính theo điểm (1 điểm bằng 1 giây hao nền), sức chứa tính bằng kg.
 
@@ -49,8 +49,8 @@ Thao tác: Bay, Phanh, Dash, Ngắm, Dùng trang bị, Đổi ô Toolbelt, Nhặ
 - Cảm thấy: người sống sót giỏi nghề, điều khiển chuẩn. Mỗi giây ở ngoài và mỗi lần Dash đều trả bằng Oxy.
 - Quyết định: nhặt thêm hay quay về (Oxy, kg), thoát ở Corridor hay tìm Recall Beacon, Dash hay bay, dùng bình ngay hay để dành, chia Oxy cho bạn hay giữ, thả món nào để lấy món khác, giữ đơn vị nào khi thất bại.
 - Pillar: CP2 (Oxy là thời gian và sinh lực, Cargo giới hạn, thoát đúng chỗ), CP4 (nâng cấp tuyến tính), CP1 (đi xa hơn mỗi khi nâng cấp).
-- 30 giây đầu: ra khỏi cửa khí, đẩy phím thấy nhân vật đáp ngay, buông phím thấy trôi nửa giây rồi dừng, ngắm một mảnh phế liệu, bấm nhặt, thấy kg tăng và thanh Oxy tụt đều.
-- Ý đồ cảm giác: trôi nhẹ nhưng dừng đúng chỗ muốn. Đẩy là đi, buông là trượt chừng nửa giây, phanh là dừng gọn.
+- 30 giây đầu: ra khỏi cửa khí, đẩy phím thấy nhân vật đáp ngay, buông phím thấy trôi một đoạn ngắn rồi tự hãm và dừng, ngắm một mảnh phế liệu, bấm nhặt, thấy kg tăng và thanh Oxy tụt đều.
+- Ý đồ cảm giác: trôi nhẹ nhưng dừng đúng chỗ muốn. Đẩy là đi, buông là trôi một đoạn ngắn rồi tự dừng.
 - Thứ kết thúc chuyến là Oxy hay Cargo tùy hoạt động, không để một giới hạn quyết định mọi chuyến (LOCKED D-EXP-67). Chuyến chương 1 nhắm 4 đến 6 phút (LOCKED D-EXP-66).
 
 ## 2. Luật
@@ -60,8 +60,8 @@ Thao tác: Bay, Phanh, Dash, Ngắm, Dùng trang bị, Đổi ô Toolbelt, Nhặ
 1. Bay 8 hướng: bàn phím W A S D cho 8 hướng rời rạc (chéo được chuẩn hóa), tay cầm dùng cần analog. Đi chéo không nhanh hơn. Hướng tính trên mặt phẳng X Z theo trục màn hình của camera isometric (mục 2.7b). Không có trục độ cao (LOCKED D-EXP-45, khung mục 1).
 2. Ngắm độc lập với hướng bay: chuột hoặc cần phải quyết hướng bắn, bay lùi vẫn bắn tới trước được (LOCKED D-EXP-01). Thân quay theo hướng bay, rê chuột không làm người xoay (LOCKED, Lead 2026-12-24). Chỉ khi dùng trang bị thì thân quay về phía con trỏ (tay cầm: hướng cần phải) và giữ thêm 0,4 giây sau khi thôi dùng rồi mới quay lại theo hướng bay (0,4 giây PROPOSED). Đứng yên thì giữ hướng quay cuối.
 3. Đẩy là gia tốc ngay, không độ trễ nạp lực. Đẩy ngược hướng đang trôi thì gia tốc nhân 1,5 để đảo chiều gọn (REFERENCE).
-4. Buông phím thì tự giảm tốc 12 u/s2. Từ tốc độ tối đa bậc 0 dừng sau 0,4 giây và đi thêm 0,96 u (tính ở 4,8 u/s).
-5. Phanh chủ động (giữ Space hoặc LT): giảm tốc 36 u/s2, dừng sau 0,13 giây và đi thêm 0,32 u (tính ở 4,8 u/s). Phanh không tốn Oxy. Đây là cách dừng đúng chỗ để khai thác và nhặt.
+4. Thả tay là tự hãm (LOCKED, Lead 2026-12-29): buông phím hay cần thì giảm tốc 16 u/s2 (PROPOSED, chỉnh khi chơi thử). Từ tốc độ tối đa bậc 0 dừng sau 0,3 giây và đi thêm 0,72 u (tính ở 4,8 u/s). Không tốn Oxy. Lúc buông, động tác hãm tự chạy: chân văng tới trước, thân ngả ngược, vòi đẩy phụt ngược một nhịp, tiếng xì ngắn. Mạnh nhẹ theo tốc độ lúc buông, trôi chậm thì không diễn, bấm hướng mới thì ngắt ngay.
+5. Không có thao tác phanh (LOCKED, Lead 2026-12-29): không nút trên điện thoại, không phím Space, không nút LT, không trạng thái Phanh. Cần dừng gấp thì đẩy ngược hướng đang trôi (luật 3). Space và LT để trống. Choáng, luồng khí đẩy và dòng cuốn ở rìa giữ số riêng và không diễn hãm.
 6. Dash (Shift trái hoặc RB): lao 15 u/s trong 0,22 giây (đi khoảng 3,3 u) theo hướng đang đẩy, đứng yên thì theo hướng thân đang quay (luật 2). Tốn 4 Oxy, hồi 1,2 giây ở bậc 0, tính từ đầu cú Dash (PROPOSED, log GDM 130). Chỉ Dash được khi Oxy lớn hơn chi phí Dash, không đủ thì bấm nghe tiếng báo và không Dash (PROPOSED, log GDM 130). Khoảng đầu cú Dash miễn sát thương (mốc thử 0,2 giây), không né trọn cả thời gian (LOCKED D-EXP-23, số REFERENCE). Dash xong thì vận tốc cắt về tốc độ tối đa theo hướng đó rồi giảm tốc như thường (REFERENCE). Dash tốn 4 Oxy cho 3,3 u, bay thường 4,8 u tốn 1 Oxy, nên Dash để né và vào đúng điểm, không để đi đường dài. Bảng config: `DashProfile`.
 7. Va chạm: nhân vật là hình tròn bán kính 0,4 u. Chạm tường thì mất thành phần vận tốc vuông góc và trượt dọc tường (PROTOTYPE `WallSlide`). Va tường không mất Oxy. Corner correction 0,25 u để không kẹt góc (PROTOTYPE).
 8. Lực ngoài (vent, dòng đẩy của hazard, `map.md`) cộng vào vận tốc, phần do lực ngoài gây ra chặn ở 12 u/s (PROTOTYPE `ExternalForceSpeedCap`). Trần này không áp cho Dash, cũng không áp cho dòng đẩy ở rìa map: bay tự do 4 u ngoài rìa, rồi đẩy vào 18 u/s, lên lực trong 0,3 giây, đưa vào sâu 8 u, nhả lái ở 6 u (LOCKED, Lead 2026-12-24, số đang chạy ở `greybox-map.json` `MapBounds.OpenRim`, luật ở `map.md` 2.14).
@@ -69,7 +69,7 @@ Thao tác: Bay, Phanh, Dash, Ngắm, Dùng trang bị, Đổi ô Toolbelt, Nhặ
 10. Tư thế ngoài không gian: lơ lửng, không đứng, không chân chạm sàn. Idle trôi nhấp nhô hình ảnh ±0,2 u, không đổi vòng va chạm. Khi bay thân nghiêng 10 độ theo hướng đẩy.
 11. Nhân vật ở lớp L1 (lớp chơi) của hệ thống lớp sâu và không lặn xuống lớp khác. Độ cao chỉ là hình ảnh (LOCKED D-MAP-01, [do-sau-thi-giac.md](do-sau-thi-giac.md)).
 12. Túi đầy không làm chậm, không giảm gia tốc, không tăng hao Oxy (LOCKED D-EXP-02). Chỉ kéo vật và trạng thái Ngạt làm giảm tốc.
-13. Choáng (đòn hoặc hazard có ghi Choáng, `map.md`): không bay, phanh, Dash, dùng trang bị và không làm thao tác giữ nào. Không nhặt được đồ. Vẫn trôi theo đà và giảm tốc 12 u/s2 như khi buông phím, vẫn xoay ngắm, vẫn ping được, vẫn hao Oxy (PROPOSED, log GDM 132, 134).
+13. Choáng (đòn hoặc hazard có ghi Choáng, `map.md`): không bay, Dash, dùng trang bị và không làm thao tác giữ nào. Không nhặt được đồ. Vẫn trôi theo đà và giảm tốc 12 u/s2 (số riêng của Choáng, không diễn hãm), vẫn xoay ngắm, vẫn ping được, vẫn hao Oxy (PROPOSED, log GDM 132, 134).
 14. Bị đẩy (lực ngoài) không phải trúng đòn nên không hủy thao tác giữ. Bị đẩy ra ngoài bán kính hủy của thao tác thì vẫn hủy (PROPOSED, log GDM 132).
 
 Ví dụ: "Con Arc Eel lao tới, tôi Dash ngang, trượt qua đúng lúc răng nó khép, mất 4 Oxy thay vì một cú cắn."
@@ -77,7 +77,7 @@ Ví dụ: "Con Arc Eel lao tới, tôi Dash ngang, trượt qua đúng lúc răn
 ### 2.2 Oxy (K1)
 
 1. Oxy là thanh duy nhất của người chơi ngoài không gian, mỗi người một thanh riêng. Không có HP, stamina hay nhiệt (LOCKED D-EXP-03).
-2. Hao nền 1 điểm mỗi giây suốt thời gian ở ngoài, kể cả đứng yên, phanh, khai thác hay giữ phím (REFERENCE `BaseConsumption`). Đang đứng ở trạm thì không hao.
+2. Hao nền 1 điểm mỗi giây suốt thời gian ở ngoài, kể cả đứng yên, đang hãm, khai thác hay giữ phím (REFERENCE `BaseConsumption`). Đang đứng ở trạm thì không hao.
 3. Hao môi trường: vùng môi trường xấu nhân hao nền. Hệ số tham chiếu: thường 1, xuống cấp 2,5, khắc nghiệt 4 (REFERENCE, `EnvironmentProfile`). Suit giảm hệ số này bao nhiêu là TBD (`SuitStats.EnvironmentResistanceProfileID`, TBD-19). Vùng đã mở luôn vào được, trang bị thấp chỉ làm đắt (LOCKED D-EXP-46). Một sự kiện không bị tính hai lần.
 4. Cộng thêm theo hành động: Dash trừ 4 Oxy. Kéo vật nhân hao (mục 2.5). Trúng đòn hoặc chạm hazard trừ thẳng số Oxy của đòn đó sau khi Suit giảm. Số sát thương do `combat-driftlife.md` và `map.md` đặt. Phản ứng trúng đòn khác nhau theo loại đòn (LOCKED D-EXP-24, chi tiết TBD-14).
 5. Oxy không âm và không vượt dung lượng.
@@ -155,7 +155,7 @@ stateDiagram-v2
   XemCho --> Tram : người cuối cùng kết thúc
 ```
 
-Ví dụ: "Bạn tôi về 0, tôi phanh sát bên, giữ V. Đồng hồ của cô ấy đứng. Tôi trúng một cú đâm, tay rời phím, đồng hồ chạy tiếp."
+Ví dụ: "Bạn tôi về 0, tôi thả tay cho dừng sát bên, giữ V. Đồng hồ của cô ấy đứng. Tôi trúng một cú đâm, tay rời phím, đồng hồ chạy tiếp."
 
 ### 2.4 Cargo và Toolbelt (K3, K32)
 
@@ -254,7 +254,6 @@ Vật kéo ở trong điểm tiếp nhận khi người cuối thoát thì tính
 | Dùng trang bị, bắn | Chuột trái | RT |
 | Đổi ô Toolbelt | 1 đến 4, bánh xe | D-pad trái và phải |
 | Dash | Shift trái | RB |
-| Phanh | Space | LT |
 | Tương tác, Nhặt, Kéo, Trao đồ, Cache, Về trạm | E | A |
 | Kích Recall (giữ) | F | Giữ Y |
 | Chia Oxy (giữ) | V | Giữ X |
@@ -282,7 +281,7 @@ Camera Rotation (45, 45, 0), orthographic, cố định, người chơi không x
 | S + D | Chéo xuống phải | (0, -1) |
 | S + A | Chéo xuống trái | (-1, 0) |
 
-1. Phím nhấn được đọc theo màn rồi chuẩn hóa thành vector dài 1 trên mặt phẳng, nên mọi số tốc độ, gia tốc, phanh, Dash tính theo u trên mặt phẳng.
+1. Phím nhấn được đọc theo màn rồi chuẩn hóa thành vector dài 1 trên mặt phẳng, nên mọi số tốc độ, gia tốc, giảm tốc, Dash tính theo u trên mặt phẳng.
 2. Cần trái analog: xoay vector cần 45 độ, giữ độ lớn. Cần phải và chuột ngắm cũng tính hướng trên mặt phẳng.
 3. Ngắm chuột: chiếu ngược con trỏ về mặt phẳng lớp 1 (độ cao 0). Với (dx, dy) là độ lệch px của con trỏ so với nhân vật (dy dương là xuống màn): dX = (dx / 67 - dy / 47,4) / 2 và dZ = (-dy / 47,4 - dx / 67) / 2 (số của camera size 5,7).
 4. Dash không đẩy phím thì theo hướng thân đang quay (luật 2).
@@ -295,7 +294,7 @@ Tốc độ thấy trên màn 1080p (95 px mỗi u chiều cao, camera size 5,7,
 | Trục X hoặc Z (hai phím) | 82,0 | 394 | 0,87 | 271 |
 | Dọc màn (W, S) | 67,0 | 322 | 0,71 | 221 |
 
-Mắt thấy đi dọc chậm hơn đi ngang dù tốc độ thật bằng nhau. Prototype đo bằng u, không bằng px. Quãng trôi 0,96 u ra 91 px ngang và 64 px dọc, quãng phanh 0,32 u ra 30 px và 21 px.
+Mắt thấy đi dọc chậm hơn đi ngang dù tốc độ thật bằng nhau. Prototype đo bằng u, không bằng px. Quãng trôi sau khi thả 0,72 u ra 68 px ngang và 48 px dọc.
 
 ### 2.8 Trong trạm
 
@@ -356,7 +355,7 @@ Số cuối nằm ở Master Config (CFG-02, CFG-05). Bảng này là số khở
 | OxygenCache | RestoreAmount | 60 | PROTOTYPE, số minh họa |
 | OxygenCache | UseDuration, UseLimitPerTrip, SpawnProfileID | 2 giây, 4 (tổng số điểm mỗi chuyến, mỗi điểm một lần), chưa có | PROPOSED, co-op TBD-05 |
 | PlayerMovement | MaxMoveSpeed, Acceleration | 4,8, 18 (bậc 1: 5,2, 18) | REFERENCE |
-| PlayerMovement | Deceleration, BrakeDeceleration | 12, 36 | REFERENCE |
+| PlayerMovement | Deceleration | 16 | PROPOSED |
 | PlayerMovement | TurnSpeed | 1200 độ/giây, nửa vòng 0,15 giây (đang chạy trên bản web) | PROPOSED, TBD-03 |
 | PlayerMovement | WallSlide, CornerCorrection, ExternalForceSpeedCap | bật, 0,25 u, 12 u/s | PROTOTYPE |
 | PlayerMovement | CargoSpeedMultiplier | 1 | LOCKED |
@@ -427,7 +426,7 @@ Núm chỉnh chính: dung lượng Oxy (độ dài chuyến), kg (mang về bao 
 
 ## 6. Yêu cầu cho engineer / tool
 
-Đầu vào: input (bay, phanh, Dash, ngắm, hành động), bậc bộ đồ chung, Loadout, danh sách vật phẩm với kg, TowProfile, profile Oxy. Đầu ra: vị trí, vận tốc, Oxy, Cargo, trạng thái, sự kiện.
+Đầu vào: input (bay, Dash, ngắm, hành động), bậc bộ đồ chung, Loadout, danh sách vật phẩm với kg, TowProfile, profile Oxy. Đầu ra: vị trí, vận tốc, Oxy, Cargo, trạng thái, sự kiện.
 
 Trạng thái người chơi: Active, Suffocating, Recovered, Dead, Exited (CFG-02). Exited không hao Oxy và không quay lại. Chỉ khi mọi người Dead hoặc Exited mới settle.
 
@@ -456,7 +455,7 @@ Thứ tự xử lý mỗi khung vật lý (REFERENCE): nhận input, cập nhậ
 | Sự kiện | Hình | Âm | Text, tutorial | Ưu tiên |
 |---|---|---|---|---|
 | Bay | Bộ đẩy phụt ngược hướng, thân nghiêng 10 độ | Xì nhẹ theo tốc độ | "Bay" | Cao |
-| Phanh | Phụt ngược hướng trôi, bụi băng | Xì ngắn gắt | "Phanh để dừng" | Cao |
+| Tự hãm khi thả tay | Chân văng tới, thân ngả ngược, phụt ngược một nhịp, mạnh theo tốc độ | Xì ngắn | Không có bài gợi ý | Cao |
 | Dash | Vệt mờ, phụt lớn | Vút ngắn | "Dash tốn Oxy" | Cao |
 | Oxy thấp | Thanh đổi màu theo ngưỡng 50, 25, 10 (không có vạch gợi đường về) | Bíp theo ngưỡng | Gợi ý lần đầu ở 25%: xem bản đồ để tìm lối về | Cao |
 | Trúng đòn | Phản ứng khác nhau theo loại đòn, Oxy tụt thấy được | Theo đòn | Không | Cao |
@@ -484,7 +483,7 @@ Nhân vật người chơi là model 3D (LOCKED, Lead 2026-12-24), nên không c
 
 - Tham chiếu: Dave the Diver (điều khiển trực tiếp, Oxy tụt nhanh khi trúng đòn), Celeste (tha thứ ngầm: corner correction, đệm input).
 - Phản tham chiếu: quán tính trôi 2 đến 3 giây, điều khiển trễ khiến Dash vào đòn, phạt khi mang nhiều.
-- Đẩy tới gia tốc thấy được trong 1 khung, Dash phản hồi trong 2 khung, phanh trong 1 khung. Camera theo `ky-thuat.md`.
+- Đẩy tới gia tốc thấy được trong 1 khung, Dash phản hồi trong 2 khung, động tác hãm bắt đầu trong 1 khung sau khi thả. Camera theo `ky-thuat.md`.
 - Trúng đòn rung nhỏ, Chia Oxy không rung, cảnh báo 10% dùng âm và viền.
 
 ## 8. Cách đo thành công và tiêu chí nghiệm thu
@@ -497,7 +496,7 @@ Nhân vật người chơi là model 3D (LOCKED, Lead 2026-12-24), nên không c
 
 Tiêu chí nghiệm thu (gd-qa chấm đạt hoặc trả lại):
 
-1. Người thử dừng cách điểm đích tối đa 0,5 u bằng phanh ở trên 90% lượt.
+1. Người thử thả tay để dừng cách điểm đích tối đa 0,7 u ở trên 90% lượt.
 2. Hành lang rộng 1,5 u dài 20 u: từ lượt thứ 3 trở đi ít nhất 90% lượt không chạm tường.
 3. Không có trạng thái cụt: mô phỏng chuỗi Ngạt, chia, chết, thoát, rớt mạng thì luôn có đường ra.
 4. Solo: Oxy về 0 không bao giờ vào Ngạt. Co-op: đồng hồ Ngạt chỉ đứng khi có Oxy chuyển, thả V thì chạy tiếp ngay.
@@ -515,13 +514,13 @@ Tiêu chí nghiệm thu (gd-qa chấm đạt hoặc trả lại):
 | Thoát | Escape Pod giữ 6 giây | Recovery Corridor dọc rìa, Recall Beacon giữ 5 giây | LOCKED D-EXP-45, số REFERENCE |
 | Quá tải | Bơi chậm khi quá tải | Không phạt, chỉ chặn nhặt khi vượt kg | LOCKED D-EXP-02 |
 | Co-op | Không có | Chia Oxy, thả và trao đồ, kéo chung, ping | Khung C1 đến C10 |
-| Né | Không có Dash tốn Oxy | Dash 4 Oxy, miễn sát thương ngắn, phanh chủ động | LOCKED D-EXP-23, số REFERENCE |
+| Né | Không có Dash tốn Oxy | Dash 4 Oxy, miễn sát thương ngắn | LOCKED D-EXP-23, số REFERENCE |
 
 ## 10. Câu hỏi mở
 
 | # | Câu hỏi | Đề xuất | Mã |
 |---|---|---|---|
-| 1 | Greybox tốc độ, gia tốc, phanh, trượt tường, Dash và i-frame có đúng tay không | Dựng prototype với số mục 3 | TBD-03 |
+| 1 | Greybox tốc độ, gia tốc, giảm tốc khi thả, trượt tường, Dash và i-frame có đúng tay không | Dựng prototype với số mục 3 | TBD-03 |
 | 2 | Nguyên văn D-EXP-05 (Basic Warning hay có ngưỡng ước lượng đường về) | Giữ Basic Warning như sổ quyết định | TBD-04 |
 | 3 | Tốc độ chia, ngưỡng thoát Ngạt, mức tối thiểu người cho, cache (số, lượng, thời gian, chung hay riêng), nhiều người cùng chia | Thử 10, 30, 20 trước | TBD-05 |
 | 4 | Người Ngạt thoát ở Corridor cần điều kiện gì (chạm là đủ hay phải xác nhận) | Chạm là đủ, không xác nhận | TBD-05 |
@@ -579,3 +578,4 @@ Số người đổi mật độ, HP, Capture Resistance, boss và số tàu b�
 | 2026-12-24 | Lead chốt nhân vật người chơi là model 3D: 7c bỏ số hướng vẽ sprite và lật gương, thay bằng model quay theo hướng | DECISIONS 2026-12-24 | gd-tech |
 | 2026-12-24 | Camera size 5,7 (PROPOSED): công thức ngắm, tốc độ trên màn (2.7b, mục 5). Dáng đã dựng ghi ở `ho-so-nhan-vat.md` mục 7 | Lead thấy nhân vật nhỏ ở 6,5 | gd-tech |
 | 2026-12-25 | GD-116: cầm hai tay, Plasma Rifle mỗi lần nhấn một phát (2.4.2). Tốc độ bay và Dash không đổi | Lead chốt dáng bảy vũ khí | gd-combat |
+| 2026-12-29 | GD-172: bỏ phanh (nút, Space, LT, trạng thái). Thả tay tự hãm 16 u/s2 (từ 12), có động tác hãm. Tiêu chí dừng đúng chỗ đổi thành thả tay, cách đích 0,7 u | Lead 2026-12-29, đợt 74 | gd-character |

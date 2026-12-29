@@ -251,7 +251,7 @@ Nhân vật người chơi là model 3D quay theo hướng (`nguoi-choi.md` 7c),
 
 Luật chung cho mọi động tác:
 
-1. Lệnh ăn ngay ở khung 0. Di chuyển, Dash, phanh, bắn, đạn ra, đổi món và thời gian giữ phím không chờ hình. "Đà (hình)" là phần chỉ vẽ, chạy chồng lên lúc lệnh đã có hiệu lực.
+1. Lệnh ăn ngay ở khung 0. Di chuyển, Dash, bắn, đạn ra, đổi món và thời gian giữ phím không chờ hình. "Đà (hình)" là phần chỉ vẽ, chạy chồng lên lúc lệnh đã có hiệu lực.
 2. Lực đi từ xương dẫn, mỗi khớp ra xa trễ thêm 0,02 đến 0,04 giây: hông, cột sống, bả vai, tay. Đầu và đồ đi kèm về sau cùng.
 3. Ngắt: "bất cứ lúc nào" nghĩa là trộn sang động tác mới trong 0,1 giây từ đúng tư thế đang có, không nhảy về tư thế gốc. Trúng đòn, ngạt và gục đè lên mọi động tác.
 4. Chân trụ trượt không quá 0,05 u (`nguoi-choi.md` 2.8). Tay luôn nằm đúng chỗ nắm của món đang cầm, súng dài đủ hai tay. Mọi món cầm hai tay, trừ Bộ kích nguồn.
@@ -290,7 +290,7 @@ Ngoài không gian:
 | K1 | Lơ lửng | Không đẩy, đã dừng | Lặp | 2,0 (đứng yên 5 giây thì chen S2) | Nhấp nhô ±0,2 u, xoay nhẹ ±4 độ, hai chân lệch pha, tay thả lỏng | Bất cứ lúc nào | Hông |
 | K2 | Đẩy đi tám hướng | Có hướng bay. Một bộ trộn theo góc giữa hướng bay và hướng mặt | Lặp | 0,8 | Vào: đà (hình) 0,05 thân gập, đỉnh 0,15 ngả theo lực đẩy 10 độ, vượt 0,22, về 0,3. Chân thả trễ 0,1 | Bất cứ lúc nào | Cột sống dưới (chỗ đeo bộ đẩy) |
 | K3 | Đổi hướng | Đẩy lệch quá 90 độ so với đà trôi | Một lần | 0,35 | Đà: không. Đỉnh 0,1 hông bẻ sang trước, chân văng theo đà cũ. Vượt 0,22, về 0,35 | Bất cứ lúc nào | Hông |
-| K4 | Trôi và phanh | Thả phím thì trôi 0,4 giây, giữ phanh thì dừng 0,13 giây | Một lần | 0,5 | Đỉnh 0,08 chân đưa trước, tay dang (trôi: biên nhỏ bằng nửa). Vượt 0,2 thân lắc ngược. Về 0,5 còn xoay nhẹ | Bất cứ lúc nào | Hông |
+| K4 | Hãm khi thả tay | Tự chạy lúc buông phím hay cần, dừng sau 0,3 giây. Biên theo tốc độ lúc buông, trôi chậm thì không diễn | Một lần | 0,5 | Đỉnh 0,08 chân văng tới trước, thân ngả ngược, tay dang, vòi đẩy phụt ngược một nhịp kèm tiếng xì ngắn. Vượt 0,2 thân lắc trả. Về 0,5 còn xoay nhẹ | Bất cứ lúc nào, bấm hướng mới là ngắt | Hông |
 | K5 | Dash | Lao 0,22 giây | Một lần | 0,45 | Đà (hình) 0,03 co người khi đã lao, đỉnh 0,1 duỗi thẳng, tay ép sát. Vượt 0,25 chân quăng. Về 0,45 | Sau 0,22 giây thì bất cứ lúc nào | Cột sống dưới |
 | K6 | Va đá | Chạm vách khi đang bay | Một lần | 0,3 | Đỉnh 0,06 bên chạm co lại, tay đỡ. Vượt 0,15 bật đầu. Về 0,3 | Bất cứ lúc nào | Bộ phận chạm, rồi cột sống |
 | K7 | Trúng đòn | Mất Oxy vì đòn | Một lần | 0,3 | Đỉnh 0,06 gập bụng, bật theo hướng đòn. Vượt 0,14 đầu và tay văng. Về 0,3 | Dash, đòn mới | Cột sống giữa |
@@ -568,3 +568,4 @@ Kiểm: không hồ sơ nào đổi theo số người ngoài số preset hiển
 | 2026-12-28 | GD-150: mục 7 thay bảng clip người chơi bằng bảng động tác (7.1), nét riêng bốn người (7.2), tám câu kiểm (7.3). Không đổi tốc độ, tầm, nhịp bắn. NPC giữ nguyên | Lead 2026-12-28, brief đợt 58 | gd-character |
 | 2026-12-29 | GD-144: Maro theo ba tờ mặt mới của Thơ ngày 25/12, bỏ "mũi phẳng". Dáng, áo, màu giữ nguyên. Tờ còn ghi "chưa duyệt" | Brief đợt 55 | Art Lead |
 | 2026-12-29 | GD-168: thêm mục 7.4, khoảng góc khớp đi, chạy nhẹ, chạy ở Cảng cho bốn người, độ trễ tay, tỉ lệ nhún đầu, kèm nguồn | Đợt 70, chạy nhẹ mà đùi nhấc như nước rút | gd-character |
+| 2026-12-29 | GD-172: động tác Phanh thành động tác hãm tự chạy khi thả tay | Lead bỏ phanh | gd-character |
