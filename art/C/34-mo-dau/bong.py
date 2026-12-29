@@ -38,9 +38,9 @@ def quang(o, x, y, r, mat):      # đèn dock sáng: vầng ấm sau đèn
 def ve(ten_, h):
     s = nen(); d = []; y = GIUA; den = None; day = 56      # day: tâm chân dung cao 100, đáy khuất sau mép dưới bong bóng
     if ten_ == "ghe": den = (84, 25); d = [("dock", 47, 60, 82), ("tau", 186, 64, 38)]; ten(s, 134, 66, -24)
-    if ten_ == "xin": d = [("hang", 84, y, 86)]; hoi(s, 172, y, 36)
+    if ten_ == "xin": d = [("hang", 80, y, 76)]; hoi(s, 180, y, 36)
     if ten_ == "cho": d = [("cat", 54, y, 90), ("cho", 164, 69, 120)]
-    if ten_ == "tra": d = [("hang", 37, y, 52), ("xu", 120, y, 42), ("vui", 190, 62, 100)]; ten(s, 67, y, 26, True, .7)
+    if ten_ == "tra": d = [("hang", 37, y, 42), ("xu", 124, y, 42), ("vui", 190, 62, 100)]; ten(s, 73, y, 24, True, .7)
     if ten_ == "oxy": d = [("binh", 58, y, 86), ("xu", 186, y, 72)]; ten(s, 108, y, 34, True)
     if ten_ == "ve": d = [("vui", 55, 66, 112), ("to", 187, y, 64)]; ten(s, 113, y, 23)
     if ten_ == "chao": d = [("chao", 62, 66, 110), ("tau", 190, 62, 35)]; vet(s, 149, 62)
