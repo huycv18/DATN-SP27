@@ -1,8 +1,0 @@
-TradeProductID,RecipeID,NameKey,PriceBase,PriceDead,PriceStar1,PriceStar2,PriceStar3,ProductionDuration,HeatGenerated,WasteGenerated,Status,Note
-CGO-101,RCP-601,Bộ vá vỏ,35,,,,,7,0,10,PROPOSED,GD-183
-CGO-115,RCP-615,Cáp kéo tàu,50,,,,,8,0,10,PROPOSED,GD-183
-CGO-116,RCP-616,Bình đẩy,55,,,,,10,0,10,PROPOSED,GD-183
-CGO-161,RCP-661,Lõi lọc khí,,30,40,50,55,8,0,10,PROPOSED,GD-183
-CGO-162,RCP-662,Tấm chắn nhiệt,,45,60,75,90,12,0,10,PROPOSED,GD-183
-CGO-163,RCP-663,Thuốc tê,,40,55,70,80,10,0,10,PROPOSED,GD-183
-CGO-164,RCP-664,Pin khởi động,,110,150,185,220,16,0,10,PROPOSED,GD-183

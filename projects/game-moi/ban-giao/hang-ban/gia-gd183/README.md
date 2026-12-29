@@ -63,7 +63,7 @@ Các nguyên liệu khác giữ nguyên.
 
 ## Chạy lại
 
-`TradeProduct.csv` và `Ingredient.csv` ở thư mục này là phương án A, ở `giam-do-sua/` là B. Chép đè vào `config/chuong-1/` là dùng được. Đo mà không sửa config, từ gốc repo:
+`TradeProduct.csv` và `Ingredient.csv` ở thư mục này là phương án A đã chọn. Chép đè vào `config/chuong-1/` là dùng được. Đo mà không sửa config, từ gốc repo:
 
 ```
 C1_CONFIG=projects/game-moi/ban-giao/hang-ban/gia-gd183 node projects/game-moi/sim/chuong-1.mjs
