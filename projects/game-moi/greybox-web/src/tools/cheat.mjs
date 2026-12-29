@@ -56,6 +56,7 @@ export function traVanThat(ctx, luu) {
     luu.setItem(KHOA_LUU, ghi);
     if (luu.getItem(KHOA_LUU) !== ghi) return tu('Ghi lại ván thật không khớp, bản giữ vẫn còn');
     luu.removeItem(KHOA_THAT);
+    ctx.render?.datTrum3D?.(false); // ván thật dùng hình mặc định
     return { ok: true };
   } catch (err) {
     return tu(`Không trả được ván thật: ${err.message}`);

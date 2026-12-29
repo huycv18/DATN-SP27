@@ -192,4 +192,7 @@ test('Scrapmaw: hình 3D bật tắt ngay lúc đang bay, bản không có phầ
   assert.match(v.nut('boss:3d').chu, /Bật$/);
   v.bam('boss:3d');
   assert.match(v.nut('boss:3d').chu, /Tắt$/);
+  v.bam('boss:3d');
+  assert.equal(traVanThat(v.ctx, v.luu).ok, true);
+  assert.match(v.nut('boss:3d').chu, /Tắt$/, 'về ván thật mà hình 3D còn bật');
 });

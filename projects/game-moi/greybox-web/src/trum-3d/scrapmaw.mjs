@@ -235,6 +235,17 @@ export function taoScrapmaw({ T, gl, k }, makeCanvas, hv = {}) {
   return {
     khoi, gio, dongTac,
     get dang() { return cu; },
+    /** Xác có đang che người không: điểm dò (px màn) nào nằm trong hình một vòng thân hay một cánh giáp gần camera hơn người. */
+    cheNguoi(cam, b, pl, probes) {
+      if (!cu?.dang?.cang) return false;
+      const [s, P] = [PX_U * cam.scale(), cam.proj()];
+      const sau = P.depth(pl.x, pl.z);
+      return [...cu.dang.hang, ...Object.values(cu.dang.cang).flat()].some((q) => {
+        if (P.depth(b.x + q[0], b.z + q[2]) >= sau) return false;
+        const p = cam.toScreen(b.x + q[0], b.z + q[2], q[1]);
+        return probes.some((o) => Math.hypot(o.x - p.x, o.y - p.y) < q[3] * s);
+      });
+    },
     /**
      * b: ctx.boss. them: { don, serial, mau, player, D, time, dt, giam, trungO } như capNhat ở dong-tac.mjs.
      * nguoi: { x, z, hinh }, hinh là khung người vừa vẽ (nhanVat.hinh), hàm này tự đặt nó lên g. tru(g): vẽ tranh trụ lõi.

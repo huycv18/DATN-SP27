@@ -54,11 +54,13 @@ const dat = (dt) => `(async()=>{
       if (V.buoc === 20) for (const id of ['N', 'E', 'S']) c.events.emit('creature:damage', { id: 'BS-1:NEO-' + id, amount: 99, source: 'TOL-601' });
       V.cho ??= [43.2, 3.4];
       if (V.buoc % 170 === 0) V.cho = [[43.2, 3.4], [44, 9.5], [52.5, 3], [47, 2.2]][(V.buoc / 170) % 4];
-      if (V.ran && b.exposed && b.exposedTime < 4.5) { q.hp -= (q.maxHp / 4) * V.ran; V.ran = 0; }
+      if (V.ran && b.exposed && b.exposedTime < 4.5) { if (V.choChet) Object.assign(q, V.choChet); q.hp -= (q.maxHp / 4) * V.ran; V.ran = 0; }
       let [x, z] = V.cho;
       if (b.exposed || a?.name === 'scrapmaw_tail') [x, z] = [b.x + 2.4, b.z - 1.6];
       if (a?.shape === 'line' && (a.phase !== 'telegraph' || a.t > a.telegraph - 0.4)) { const g = a.dirDeg * Math.PI / 180; const l = (z - a.z) * Math.cos(g) - (x - a.x) * Math.sin(g); if (Math.abs(l) < 3) { const k = (l >= 0 ? 3 : -3) - l; x -= Math.sin(g) * k; z += Math.cos(g) * k; } }
       x = Math.max(40.7, Math.min(55.3, x)); z = Math.max(0.7, Math.min(11.3, z));
+      if (c.phim?.dang()) { step0({}); continue; } // cảnh quay thì người đứng yên như trong game
+      if (V.sauGiap && b.state === 'dead') { const g = b.xac.giap[1]; [x, z] = [g.x + 0.75, g.z + 0.75]; } // đi ra đứng sau cánh giáp bên phải
       const d = Math.hypot(x - p.x, z - p.z) || 1; const s = Math.min(d, 0.18);
       Object.assign(p, { x: p.x + (x - p.x) / d * s, z: p.z + (z - p.z) / d * s, vx: 0, vz: 0, oxygen: 400 });
       if (b.exposed && b.exposedTime < 3.6 && V.buoc - (V.ban ?? 0) > 40) { V.ban = V.buoc; c.events.emit('creature:damage', { id: 'BS-1', amount: 8, source: 'TOL-601' }); }
@@ -214,7 +216,7 @@ try {
     }
     if (process.argv[4]?.startsWith('tran')) {
       const [, boQua, n, moi = 4, ran = 0] = process.argv[4].split(':').map(Number);
-      await h.js(`V.dung=true;greybox.world.step=()=>{};${process.argv[4].endsWith(':2d') ? '' : 'V.bat();'}T.toi(43.2,3.4);V.ran=${ran};1`); await h.cho(0.6);
+      await h.js(`V.dung=true;greybox.world.step=()=>{};${process.argv[4].endsWith(':2d') ? '' : 'V.bat();'}T.toi(43.2,3.4);V.ran=${ran};V.choChet=${process.env.CHET ?? 'null'};V.sauGiap=${!!process.env.SAUGIAP};1`); await h.cho(0.6); // CHET='{x:51,z:9.6}': dời trùm tới đó rồi hạ. SAUGIAP=1: hạ xong người ra đứng sau cánh giáp
       if (process.env.DEN) await h.js("V.den=1;1"); // DEN=1: cả con vật trắng xóa, để cắt lấy bóng dáng
       const nhat = [];
       if (boQua) for (let i = 0; i < boQua * 5; i++) await h.js('(async()=>{V.tran(10);await new Promise((r)=>requestAnimationFrame(r));return 1})()'); // vẫn vẽ để động tác chạy theo
