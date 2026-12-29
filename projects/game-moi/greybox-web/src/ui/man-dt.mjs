@@ -22,6 +22,8 @@ ${M} .ngan{left:calc(var(--ml) + 9px);right:calc(var(--mr) + 264px);top:46px;bot
 ${M} .luoi{left:calc(var(--ml) + 12px);right:calc(var(--mr) + 267px);top:49px;bottom:calc(var(--mb) + 71px);display:grid;grid-template-columns:repeat(auto-fill,56px);grid-auto-rows:56px;gap:6px;justify-content:center;align-content:start;padding:4px 4px 5px;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;overscroll-behavior:contain;pointer-events:auto}
 ${M} .luoi::-webkit-scrollbar,${M} .giua::-webkit-scrollbar{width:3px}
 ${M} .luoi::-webkit-scrollbar-thumb,${M} .giua::-webkit-scrollbar-thumb{background:var(--ui-chu-phu);border-radius:2px}
+/* Kho 10 cột ở khung 962: ô 56 hở 5. */
+${M} .luoi[data-cuon=kho]{column-gap:5px}
 ${M} .luoi .o{position:relative;width:56px;height:56px}
 ${M} .o::before{content:'';position:absolute;inset:-5px;background:var(--dt-o-co) 0 0/100% 100%}
 ${M} .o.chon::before{background-image:var(--dt-o-chon)}
@@ -41,15 +43,16 @@ ${M} .vai{color:var(--ui-chu)}
 ${M} .vai::before,${M} .chinh::before{content:'';position:absolute;inset:0;z-index:-1;${vien('dt-nut-vai-thuong', 44, '22px', '5px')}}
 ${M} .vai:active::before{border-image-source:var(--dt-nut-vai-bam)}
 /* Thẻ đang mở trông như ô đang chọn: nền kem, viền cam. */
-${M} .vai.chon{color:var(--ui-muc)}
-${M} .vai.chon::before{border-image:none;border:4px solid var(--ui-amber);border-radius:12px;background:var(--ui-trang)}
+${M} .vai.chon{color:var(--ui-muc);padding-top:4px}
+${M} .vai.chon::before{${vien('dt-the-chon', 44, '22px', '5px')}}
 ${M} .dong{right:calc(var(--mr) + 266px);bottom:calc(var(--mb) + 8px);width:120px;height:54px;font-size:16px}
-${M} .chinh{right:calc(var(--mr) + 10px);bottom:calc(var(--mb) + 8px);width:240px;height:54px;font-size:18px;font-weight:800;color:var(--ui-muc)}
+${M} .chinh{right:calc(var(--mr) + 16px);bottom:calc(var(--mb) + 8px);width:236px;height:54px;font-size:18px;font-weight:800;color:var(--ui-muc)}
 ${M} .chinh::before{border-image-source:var(--dt-nut-thuong)}
 ${M} .chinh:active::before{border-image-source:var(--dt-nut-bam)}
 ${M} .chinh:disabled::before{border-image-source:var(--dt-nut-khoa)}
-${M} .hong{right:var(--mr);width:260px;top:24px;bottom:max(8px,env(safe-area-inset-bottom));border:0 solid transparent;border-image:var(--dt-khung-hong) 58 50 46 50 fill / 29px 25px 23px 25px / 7px 7px 5px 7px round}
-${M} .cot{right:calc(var(--mr) + 14px);width:232px;top:40px;bottom:calc(var(--mb) + 66px);display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;overflow:hidden}
+/* Thụt 8 px bên phải và phía dưới để viền cam của thân túi ôm quanh cả cột phải. */
+${M} .hong{right:calc(var(--mr) + 8px);width:252px;top:24px;bottom:max(17px,env(safe-area-inset-bottom));border:0 solid transparent;border-image:var(--dt-khung-hong) 58 50 46 50 fill / 29px 25px 23px 25px / 7px 7px 5px 7px round}
+${M} .cot{right:calc(var(--mr) + 18px);width:232px;top:40px;bottom:calc(var(--mb) + 66px);display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;overflow:hidden}
 ${M} .cot *{position:static;flex:none}
 ${M} .cot .ten{font-size:15px;font-weight:800;line-height:18px}
 ${M} .cot .to{position:relative;width:74px;height:74px}
@@ -73,16 +76,17 @@ ${M} .tru::before,${M} .cong::before{content:'';position:absolute;inset:-5px;bac
 ${M} .cong::before{background-image:var(--dt-cong-thuong)}
 ${M} .tru:disabled::before{background-image:var(--dt-tru-khoa)}
 ${M} .cong:disabled::before{background-image:var(--dt-cong-khoa)}
-${M} .giua{left:calc(var(--ml) + 10px);right:calc(var(--mr) + 264px);top:56px;bottom:calc(var(--mb) + 16px);display:flex;flex-wrap:wrap;gap:8px 4px;justify-content:center;align-content:safe center;overflow-x:hidden;overflow-y:auto;touch-action:pan-y;pointer-events:auto}
-${M} .the{position:relative;width:120px;height:112px;color:var(--ui-muc);border:0 solid transparent;border-image:var(--dt-khung-hong) 58 50 46 50 fill / 20px 17px 16px 17px / 5px round}
+${M} .giua{left:calc(var(--ml) + 10px);right:calc(var(--mr) + 264px);top:51px;bottom:calc(var(--mb) + 11px);display:flex;flex-wrap:wrap;gap:8px 16px;padding:5px 7px;justify-content:center;align-content:safe center;overflow-x:hidden;overflow-y:auto;touch-action:pan-y;pointer-events:auto}
+/* Mảnh thẻ tràn 7 px mỗi bên nên hở 16, khung cuộn đệm 7 để không cắt viền. */
+${M} .the{position:relative;width:108px;height:114px;color:var(--ui-muc);border:0 solid transparent;border-image:var(--dt-khung-hong) 58 50 46 50 fill / 20px 17px 16px 17px / 5px round}
 /* border-width là 0 nên toạ độ con tính từ mép thẻ. */
-${M} .the img{left:12px;top:14px;width:96px;height:50px}
-${M} .the .hinh-chung{left:34px;top:16px;width:52px;height:46px}
+${M} .the img{left:6px;top:9px;width:96px;height:64px}
+${M} .the .hinh-chung{left:22px;top:10px;width:64px;height:64px}
 /* Tên tối đa hai dòng, căn giữa trong ô cao cố định để số lượng không nhảy. */
-${M} .the .ten-mon{left:4px;right:4px;top:63px;height:27px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;line-height:13px;font-weight:700;overflow:hidden}
-${M} .the .sl{left:0;right:0;top:90px;line-height:17px;text-align:center;font-weight:800;white-space:nowrap}
-${M} .the .sao-dac{top:18px}
-${M} .the .chet{left:4px;top:18px}
+${M} .the .ten-mon{left:4px;right:4px;top:71px;height:27px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;line-height:13px;font-weight:700;overflow:hidden}
+${M} .the .sl{left:0;right:0;top:96px;line-height:17px;text-align:center;font-weight:800;white-space:nowrap}
+${M} .the .sao-dac{top:14px}
+${M} .the .chet{left:4px;top:14px}
 ${M} .the.chon::before{content:'';position:absolute;inset:-1px;border:4px solid var(--ui-amber);border-radius:11px;background:color-mix(in srgb,var(--ui-amber) 22%,transparent)}
 ${M} .trong-chuyen{width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--ui-muc);font-size:18px;font-weight:800}
 ${M} .trong-chuyen i{position:static;width:76px;height:84px;background:var(--dt-ba-lo-rong) 0 0/100% 100%}
@@ -142,7 +146,7 @@ export function dungKho(mo, lam = {}) {
   const ct = mo.chiTiet;
   const o = mo.nhom.flatMap((g) => g.muc).map((m) => {
     const b = nutM(`o${ct?.khoa === m.khoa ? ' chon' : ''}`, m.khoa, [
-      icon(m.ten, m.chet), sao(m.sao, -3), m.chet && el('i', 'chet'), el('b', 'nhan', m.soLuong.replace('x', '')),
+      icon(m.ten, m.chet), sao(m.sao, -3), m.chet && el('i', 'chet'), m.soLuong !== 'x1' && el('b', 'nhan', m.soLuong.replace('x', '')),
     ], () => lam.chon?.(m.khoa));
     b.setAttribute('aria-label', m.ten);
     return b;

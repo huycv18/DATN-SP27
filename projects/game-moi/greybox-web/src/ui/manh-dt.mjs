@@ -6,7 +6,7 @@ import { urlHinh } from './hinh-vat.mjs';
 export const MANH_DT = [
   'dt-khung-bat', 'dt-khung-ngan', 'dt-khung-hong', 'dt-khung-nap', 'dt-o-co', 'dt-o-chon', 'dt-o-trong', 'dt-nhan', 'dt-chet',
   'dt-dai-ranh', 'dt-dai-nga', 'dt-dai-cam', 'dt-dai-day', 'dt-dai-khoa', 'dt-quai', 'dt-khoa-cai', 'dt-ba-lo', 'dt-ba-lo-rong',
-  'dt-nut-thuong', 'dt-nut-bam', 'dt-nut-khoa', 'dt-nut-vai-thuong', 'dt-nut-vai-bam',
+  'dt-nut-thuong', 'dt-nut-bam', 'dt-nut-khoa', 'dt-nut-vai-thuong', 'dt-nut-vai-bam', 'dt-the-chon',
   'dt-tru-thuong', 'dt-tru-khoa', 'dt-cong-thuong', 'dt-cong-khoa', 'dt-h-tha',
   'sao-dac', 'huy-hieu-can-sua', 'huy-hieu-khoa',
   // HUD bay
