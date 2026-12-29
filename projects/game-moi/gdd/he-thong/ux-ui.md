@@ -327,6 +327,7 @@ Luật Giờ giao thương ở [tram-va-cang.md](tram-va-cang.md), giá và Tall
 | Fabricator lúc bán | Món đang chế = hai hình nguyên liệu, vạch tiến độ, nhiệt, chất thải, hàng chờ bằng hình món. Không có trạng thái thiếu vì đã nạp đủ |
 
 - Nút + tính theo phần kho còn lại sau cả menu, không tính riêng từng món.
+- Đổi suất một món làm suất tối đa của món khác tụt: hình nguyên liệu chung nháy một nhịp (viền hổ phách 0,6 giây) cùng lúc ở hai thẻ và ở Sẽ nạp. Hết nhịp thì món nào không thêm được nữa giữ ô đỏ. Bật "Giảm chuyển động" thì viền đứng yên 1 giây, không nháy. Ảnh: `962-tut-suat.png`.
 - Điện thoại (962x325): thẻ món 303x61, hai cột, cuộn dọc, ba hàng thấy được. Ô hình nguyên liệu 22 px, số 14. − + và số nằm trên thẻ. Cột phải 256 px là Sẽ nạp (hai cột ô, tối đa 8) và Mở bán. Quay lại ở dưới lưới.
 - Máy tính: giữ ba cột đang chạy, thêm ô nguyên liệu vào thẻ, "Sẽ nạp" đổi từ "x32" sang ô hình "cần/có".
 - Loài sống dùng hình Driftlife, ô nguyên liệu không ghi sao. Phẩm cấp mẫu chọn như đang chạy.

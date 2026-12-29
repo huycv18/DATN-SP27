@@ -2,6 +2,7 @@
 # Hình món là hình kiện cũ đứng tạm, chờ Art vẽ bảy món mới. Số kho và giá là số mẫu.
 import os
 from PIL import Image, ImageDraw, ImageFont
+NHAY=set()   # nguyên liệu đang nháy một nhịp: chung của hai món, suất món kia vừa tụt
 NEN=(18,20,58); KHUNG=(220,216,228); GIAY=(243,240,233); MUC=(30,33,70); CAM=(242,110,35); NUT=(52,60,112); SANG=(234,241,255); NET=(12,15,44); DO=(179,38,30); MO=(165,166,185); NAVY=(27,32,80); S=2
 OUT='ux/wireframe-png/nguyen-lieu/'; os.makedirs(OUT,exist_ok=True)
 ANH={'vo':'RES-101','cap':'RES-102','quang':'RES-103','mach':'RES-104','bang':'RES-105','moth':'LIV-111','ray':'LIV-112','krill':'LIV-113','eel':'LIV-114'}
@@ -30,6 +31,7 @@ class Ve:
     def nl(s,k,x,y,c,mo=False): s.anh(f'greybox-web/anh/tam-concept/B/{ANH[k]}.webp',x,y,c,mo)
     def chip(s,k,x,y,c,so,co,thieu,rong):   # hình nguyên liệu và số; thiếu: viền đỏ, số đỏ, dấu !
         s.hop(x,y,rong,c+6,(252,232,230) if thieu else (255,255,255),DO if thieu else MO,8,2.5 if thieu else 1)
+        if k in NHAY: s.d.rounded_rectangle(s.p(x-5,y-5,x+rong+5,y+c+11),12*s.k,outline=(255,184,28),width=round(5*s.k))
         s.nl(k,x+3,y+3,c); s.chu(x+c+6,y+3+c/2,so,co,DO if thieu else MUC,800 if thieu else 650)
         if thieu:
             s.d.ellipse(s.p(x+rong-9,y+c-3,x+rong+7,y+c+13),fill=DO); s.chu(x+rong-1,y+c+5,'!',12,SANG,900,'mm')
@@ -53,17 +55,26 @@ def the(v,m,x,y,w,h,ic,cn,co,nutco):
     else: v.nut(bx,by,nutco,nutco,'+',co+4,con)
 
 # ---- điện thoại 962x325 (vẽ 2x), khuôn của Kho (dien-thoai.md 3c)
-im=Image.new('RGB',(962*S,325*S),NEN); v=Ve(im,S)
-v.hop(32,20,898,300,KHUNG,CAM,16,4); v.hop(36,4,890,38,GIAY,CAM); v.chu(50,23,'Chuẩn bị bán',18,dam=800); v.chu(910,23,'Phiên dài 300 giây',14,neo='rm')
-for i,m in enumerate(('day','te','cap','va','loc','chan')):
-    the(v,m,44+(i%2)*309,48+(i//2)*65,303,61,42,22,14,40)
-v.nut(544,252,116,54,'Quay lại',14)
-v.hop(670,48,256,262,GIAY,CAM)
-v.chu(684,66,'Sẽ nạp',16,dam=800)
-for i,(k,so) in enumerate(CAN.items()):
-    v.chip(k,684+(i%2)*118,82+(i//2)*44,30,f'{so}/{KHO[k]}',16,so>KHO[k],108)
-v.nut(678,250,240,54,'Mở bán',16,not THIEU,True)
-im.save(OUT+'962-chuan-bi.png',optimize=True)
+def dt(menu):
+    MENU.clear(); MENU.update(menu); CAN.clear()
+    for m,n in MENU.items():
+        for k,v in MON[m][3].items(): CAN[k]=CAN.get(k,0)+v*n
+    im=Image.new('RGB',(962*S,325*S),NEN); v=Ve(im,S)
+    v.hop(32,20,898,300,KHUNG,CAM,16,4); v.hop(36,4,890,38,GIAY,CAM); v.chu(50,23,'Chuẩn bị bán',18,dam=800); v.chu(910,23,'Phiên dài 300 giây',14,neo='rm')
+    for i,m in enumerate(('day','te','cap','va','loc','chan')):
+        the(v,m,44+(i%2)*309,48+(i//2)*65,303,61,42,22,14,40)
+    v.nut(544,252,116,54,'Quay lại',14)
+    v.hop(670,48,256,262,GIAY,CAM)
+    v.chu(684,66,'Sẽ nạp',16,dam=800)
+    for i,(k,so) in enumerate(CAN.items()):
+        v.chip(k,684+(i%2)*118,82+(i//2)*44,30,f'{so}/{KHO[k]}',16,so>KHO[k],108)
+    v.nut(678,250,240,54,'Mở bán',16,not THIEU,True)
+    return im
+cuoi=dict(MENU)
+dt(cuoi).save(OUT+'962-chuan-bi.png',optimize=True)
+# trước và ngay sau khi bấm + ở Thuốc tê: băng dùng chung nên suất Bình đẩy tụt, hình băng nháy ở cả hai món và ở Sẽ nạp
+truoc=dt({**cuoi,'te':1}); NHAY.add('bang'); sau=dt(cuoi); NHAY.clear()
+doi=Image.new('RGB',(962*S,325*S*2+16),(255,255,255)); doi.paste(truoc,(0,0)); doi.paste(sau,(0,325*S+16)); doi.save(OUT+'962-tut-suat.png',optimize=True)
 
 # ---- máy tính 1920x1080: giữ ba cột đang chạy, thêm hình nguyên liệu
 im=Image.new('RGB',(1920,1080),NEN); v=Ve(im,1)
