@@ -115,8 +115,11 @@ test('P3 có Scrapmaw 3D thì nhắm chỗ xác trượt tới, bản 2D vẫn n
     const { w, c, boss } = await haBoss(true);
     if (ba3) w.ctx.render.trum3D = {};
     Object.assign(boss, { state: 'dead', xac });
-    for (let i = 0; i < 121; i++) w.step({});
+    w.step({});
+    assert.equal(w.ctx.phim.toiNoi(), false, 'đang lia thì chưa tới');
+    for (let i = 0; i < 120; i++) w.step({});
     assert.equal(w.ctx.phim.dang(), 'P3');
+    assert.equal(w.ctx.phim.toiNoi(), true);
     assert.ok(Math.hypot(c.x - dich.x, c.z - dich.z) < 0.01, `3D ${ba3}: nhắm ${c.x.toFixed(2)} ${c.z.toFixed(2)}`);
   }
   datManCham(false);
@@ -292,6 +295,23 @@ test('bỏ qua P4 lúc đang giữ cần lái: cần giữ sẵn không bỏ qua
     assert.ok(lia <= TRAN_LIA * 1.02, `lia ${lia.toFixed(2)} màn/s`);
     assert.ok(Math.abs(c.size - (cham ? 3.6 : 5.7)) < 0.02 && Math.hypot(c.x - 68, c.z - 36) < 1.1, `khung sau ${c.size}, ${c.x}, ${c.z}`);
   }
+  datManCham(false);
+  datMayCham(false);
+});
+
+test('P4: người không bị mép trên, mép dưới cắt ngang thân ở khung giữ', async () => {
+  let cat = 0;
+  for (const [x, z] of [[112, 60], [108, 56], [106, 62], [88, 50], [92, 44], [110, 66]]) {
+    const { w, c, p } = await toiGanMoc(false);
+    Object.assign(p, { x, z });
+    for (let i = 0; i < 100 && !w.ctx.phim.dang(); i++) w.step({});
+    for (let i = 0; i < 600 && w.ctx.phim.dang() && !w.ctx.phim.ten(); i++) w.step({});
+    if (!w.ctx.phim.ten()) continue;
+    const dy = c.toScreen(p.x, p.z).y / SCREEN_H - 0.5; // chân người
+    cat++;
+    assert.ok(!(dy < -0.31 - 1e-3 && dy > -0.46) && !(dy > 0.39 + 1e-3 && dy < 0.54), `${x},${z}: chân ở ${dy.toFixed(2)}`);
+  }
+  assert.ok(cat >= 3, `chỉ ${cat} ca quay được`);
   datManCham(false);
   datMayCham(false);
 });

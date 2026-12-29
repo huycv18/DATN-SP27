@@ -29,6 +29,8 @@ export function createCanhPhim() {
     tre: () => tre,
     /** Tên nơi để hiện lúc đang giữ khung ở đó, không có thì null. */
     ten() { const d = s?.doan[s.i]; return d && !s.bo && s.t >= d.dai ? d.ten ?? null : null; },
+    /** Khung đã tới điểm nhìn đầu tiên chưa. P3 bản 3D giữ cú đổ tới lúc đó (Art: thấy đầu boss rồi mới đổ). */
+    toiNoi: () => !!s && (s.i > 0 || s.t >= s.doan[0].dai),
     /** tu, toi: { x, z, size }. doan: [{ toi, giay, giu }]. khongBoQua: giây đầu không nhận bỏ qua. chamLai: { giay, con } chậm thời gian đầu cảnh. */
     mo(ma, { tu, doan: ds, P, cham = false, khongBoQua = 0, chamLai = null }) {
       ve = null;

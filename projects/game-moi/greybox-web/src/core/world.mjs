@@ -4,6 +4,7 @@ import { createRng } from './rng.mjs';
 import { createCamera, createFollow, truotNgam, truotVeTram, bienCamera, tranhMep, soCham, kepChan, createMuotDash, createCoEm, TRAN_CO } from './camera.mjs';
 import { createCanhPhim, giayToiThieu } from './canh-phim.mjs';
 import { noiMoi } from './noi-moi.mjs';
+import { BASE_SIZE, SCREEN_H } from './camera.mjs';
 import { createGongSuc, dichOMep } from './gong-suc.mjs';
 import { DT } from './loop.mjs';
 import { param } from './params.mjs';
@@ -155,6 +156,10 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
     // Mốc xa quá thì lia một phần đường, không kéo dài cảnh: khung lùi ra đã thấy phần còn lại.
     const k = Math.min(1, giay / giayToiThieu(tu, { x: n.x, z: n.z, size }, camera.proj(), cham));
     const toi = { x: tu.x + (n.x - tu.x) * k, z: tu.z + (n.z - tu.z) * k, size };
+    // Người lưng chừng mép (dải đen cắt mất nửa thân) thì kéo khung về phía họ cho lọt trọn. Tính theo phần chiều cao màn từ giữa.
+    const dy = camera.proj().Y(ctx.player.x - toi.x, ctx.player.z - toi.z) * BASE_SIZE / size / SCREEN_H;
+    const mep = dy < 0 ? 0.31 : 0.39; // trên chừa thêm chiều cao người
+    if (Math.abs(dy) > mep && Math.abs(dy) < mep + 0.15) { const a = 1 - mep / Math.abs(dy); toi.x += (ctx.player.x - toi.x) * a; toi.z += (ctx.player.z - toi.z) * a; }
     ctx.render.xin = toi;
     choNoi.giay += DT;
     if (choNoi.giay < 1 || ctx.render.sanHinh?.() === false) return;
@@ -170,7 +175,7 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
     phim.mo('P3', {
       tu: { x: camera.x, z: camera.z, size: truocCo }, P: camera.proj(), cham, khongBoQua: 1, chamLai: { giay: 0.6, con: 0.4 },
       doan: [
-        { toi: { x: than.x, z: than.z, size }, giay: 1.2, giu: 1.5 },
+        { toi: { x: than.x, z: than.z, size }, giay: 1.2, giu: ctx.render.trum3D ? 2 : 1.5 },
         { toi: veNguoi(), giay: cham ? 1.5 : 1.2 },
       ],
     });
