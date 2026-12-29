@@ -14,6 +14,23 @@ Camera size 5,7 chốt cho màn máy tính. Trên máy Lead (962 x 325) nhân v�
 | 4,8 | 33,9 px | 19% | 6,8 u | 14,2 u |
 | **4,2 (chọn)** | **38,7 px** | **36%** | **5,9 u** | **12,4 u** |
 
+## Cập nhật: Lead xem ảnh rồi bảo "To hơn nữa đi" (2026-12-29)
+
+Phần này thay các số ở mục dưới, chỗ nào khác nhau thì theo phần này. Vẫn chỉ áp cho màn chạm.
+
+| Chỗ | Size | Nhân vật to hơn bản 139 |
+|---|---|---|
+| Ngoài không gian, Cinder | **3,6** | 58%, 45 px, 14% chiều cao màn |
+| Trong trạm Ember | **4,2** | 36% |
+| Đang ngắm Stasis Gun hoặc Plasma Rifle | lùi êm ra **4,2**, bỏ ngắm 0,5 giây thì về 3,6 | 36% |
+| Trận Scrapmaw | nhỏ nhất mà gd-combat tính là đạt, đang là 5 | |
+
+1. Ở 3,6 chỉ thấy 5,1 u lên xuống, nên nhìn trước tăng lên **1,9 u** tính từ tâm thật để phía trước vẫn thấy 7 u.
+2. Trần trượt ngắm: ở 3,6 (Tether, khoan, cắt) là **2,6 u**, đủ thấy hết 7 u của Tether bậc 1 và vẫn thấy 2,5 u sau lưng. Lúc lùi ra 4,2 thì giữ 3,5 u như đã kiểm.
+3. Trong trạm ở 4,2: camera đi theo người, không đứng yên giữa phòng, để cửa phía dưới hiện ra khi bước tới. Cửa hành lang phía đông không nằm dưới bốn nút góc phải.
+4. **Hình nhẹ 54 px mỗi u sẽ bị phóng to khoảng 1,7 lần.** Chụp ở độ nét thật (gấp 2), so với bản 139. Nhòe thấy rõ thì xuất lại riêng những thứ người chơi nhìn gần: Driftlife, quặng, đồ nhặt, vật ở tầng chơi, ở 80 px mỗi u. Nền sâu giữ 54. Trần bộ nhớ hình lúc bay trên điện thoại 220 MB.
+5. gd-combat chạy lại phép kiểm bị đánh từ ngoài màn với các số này trước khi gói.
+
 ## GDM chốt (PROPOSED, Lead xem trên máy)
 
 Chỉ áp cho màn chạm. Máy tính giữ size 5,7.
