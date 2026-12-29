@@ -38,7 +38,7 @@ Dùng `dt-the-ngang`, đang chọn thì `dt-the-ngang-chon` (chữ và hình d�
 
 | Phần | Số |
 |---|---|
-| Thẻ | 194 x 56 ở 962, 156 x 56 ở 844. Hở ngang 12, hở dọc 8 |
+| Thẻ | 194 x 56 ở 962, khoảng 146 x 56 ở 844. Hở ngang 12, hở dọc 8 |
 | Hình món | 44, tâm cách mép trái 30 |
 | Chữ | cỡ 14, từ x 58. Tên đậm 700, giá hoặc đủ thiếu đậm 600, thiếu thì `#B3261E` |
 | Tên hai dòng | vẫn đủ chỗ cho dòng giá, dòng cách nhau 14 px |
