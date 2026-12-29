@@ -166,6 +166,32 @@ test('ván mới không tải lại trang: câu đọc lại đủ 8 giây, T68 
   assert.notEqual(chay(3)?.ma, 'tut.t06');
 });
 
+test('mở Tạm dừng, Sổ tay, Kho, Bản đồ hay bảng che thì câu đang đọc ngừng đếm, báo cáo bán hàng vẫn đếm', () => {
+  const ctx = gia();
+  ctx.debug = { paused: false };
+  ctx.game.flags.daHoc = { 'tut.t04': 1, 'tut.t02': 1 };
+  const cd = createChiDan(ctx);
+  let t = 0;
+  const chay = (giay, man = null, banDo) => { let r; for (const het = t + giay; t < het;) r = cd.goi(man, t += 0.4, false, banDo); return r; };
+  assert.equal(chay(3).ma, 'tut.t06');
+  ctx.debug.paused = true;
+  for (const man of ['tamdung', 'sotay', null]) chay(20, man);
+  ctx.debug.paused = false;
+  chay(20, 'cargo');
+  chay(20, 'bando');
+  chay(20, 'tram', true); // World Map mở lúc đang đi trong trạm
+  assert.equal(chay(3).ma, 'tut.t06', 'mới đọc 6 giây');
+  assert.notEqual(chay(3)?.ma, 'tut.t06');
+  assert.ok(ctx.game.flags.daHoc['tut.t06']);
+  // Trận dừng ở báo cáo bán hàng nhưng T64 được đọc ngay trên màn đó.
+  const ban = gia();
+  ban.debug = { paused: true };
+  ban.game.where = 'station';
+  const cb = createChiDan(ban);
+  for (let s = 0; s < 12; s += 0.4) cb.goi('baocao', s);
+  assert.ok(ban.game.flags.daHoc['tut.t64']);
+});
+
 // ctx giả vừa đủ cho phần chỉ dẫn đọc.
 function gia(them = {}) {
   const nghe = {};

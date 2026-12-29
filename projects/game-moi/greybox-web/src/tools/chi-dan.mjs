@@ -147,9 +147,11 @@ export function createChiDan(ctx) {
 
   const daKeu = new Set();
   return {
-    goi(manMo, giay, mayTinh = false) {
+    goi(manMo, giay, mayTinh = false, banDo = manMo === 'bando') {
       const g = ctx.game;
-      const dt = cu < 0 ? 0 : Math.max(0, Math.min(0.5, giay - cu));
+      // Không đếm giây đọc khi Kho, Bản đồ hay màn làm dừng trận che mất. Trừ báo cáo bán hàng: T64 đọc ngay trên màn đó.
+      const che = banDo || manMo === 'cargo' || (!!ctx.debug?.paused && manMo !== 'baocao');
+      const dt = cu < 0 || che ? 0 : Math.max(0, Math.min(0.5, giay - cu));
       cu = giay;
       if (!g || !ctx.map || !ctx.player) return null;
       // Ván mới, tải bản lưu, nhảy mốc bằng cheat đều thay ctx.game mà không tải lại trang: quên hết điều nhớ từ ván trước.
