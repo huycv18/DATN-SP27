@@ -3,23 +3,29 @@
 // node projects/game-moi/tools/chup-man/choi-chuong-that.mjs <thư mục ra> <đoạn 1..4> [bản lưu đoạn trước]   (chạy từ gốc bản sạch, git archive)
 // Bốn đoạn chạy riêng: 1 ván mới tới sửa Xưởng, 2 cứu Linh tới đơn hướng dẫn của Tikko, 3 bán hàng, nâng cấp, mua Van, 4 Scrapmaw tới hết chương.
 // Đoạn sau mở bằng luu-doan-N.json đoạn trước để lại.
-import { writeFileSync, readFileSync, mkdirSync } from 'node:fs';
+// Đoạn 0 (<thư mục ra> 0 [962x325]): đo ngày 1 từ tỉnh dậy tới đi ngủ như người đọc thật, giờ bán chạy tốc độ thật, quay cả trang ra ngay1-<cỡ>.webm.
+// Lời đọc 3,5 từ mỗi giây cộng 1 giây, không nhanh hơn giọng. Mỗi lần bấm nhìn 1 giây. shortcut: tay không lạc, không dò đường, nên là mức nhanh nhất.
+import { writeFileSync, readFileSync, mkdirSync, appendFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { GB, TRANG, moTrang } from './trang.mjs';
 import { BAT_LOI, CO_EDGE, dieuKhien } from './lai.mjs';
 
 const RA = resolve(process.argv[2] ?? 'chuong-1');
 const SO = Number(process.argv[3] ?? 1);
-const TU = process.argv[4] && resolve(process.argv[4]);
+const NGAY1 = SO === 0;
+const [RONG, CAO] = ((NGAY1 && process.argv[4]) || '1920x1080').split('x').map(Number);
+const TU = !NGAY1 && process.argv[4] ? resolve(process.argv[4]) : null;
 const NHOM = {
+  0: ['Ván mới', 'Sửa Khoang neo', 'Phiên bán đầu', 'Đi ngủ'],
   1: ['Ván mới', 'Sửa Khoang neo', 'Phiên bán đầu', 'Cứu Ingrid', 'Sửa Xưởng'],
   2: ['Chế Bộ kích nguồn', 'Cứu Linh', 'Sửa Liên lạc', 'Sửa Cảng'],
   3: ['Mua Thermal Cutter', 'Nâng cấp dùng Nước tinh khiết', 'Đủ tiền Van', 'Mua Van tiết lưu'],
   4: ['Hạ Scrapmaw', 'Hết chương'],
 }[SO];
-if (!NHOM || (SO > 1) !== !!TU) { console.log('dùng: <thư mục ra> <đoạn 1..4> [bản lưu đoạn trước, từ đoạn 2]'); process.exit(1); }
+if (!NHOM || (SO > 1) !== !!TU) { console.log('dùng: <thư mục ra> <đoạn 0..4> [bản lưu đoạn trước, từ đoạn 2 | cỡ màn, đoạn 0]'); process.exit(1); }
 mkdirSync(RA, { recursive: true });
-const t = await moTrang({ hanGio: 900, them: CO_EDGE });
+// Đoạn 0 quay cả tab nên khung trang phải đúng cỡ cần đo: cửa sổ rộng hơn khung 26 x 140 px (gồm 47 px thanh "đang chia sẻ tab"), không giả lập cỡ.
+const t = await moTrang({ hanGio: NGAY1 ? 1500 : 900, them: NGAY1 ? [...CO_EDGE, `--window-size=${RONG + 26},${CAO + 140}`, '--auto-accept-this-tab-capture', '--autoplay-policy=no-user-gesture-required'] : CO_EDGE });
 const { e, h, doi, duHinh, goc } = t;
 const { nhan, bamChuot, go, di, phim, oxy, chup, gan, bayToi, danhTran } = dieuKhien(t, RA);
 const js = (m) => h.js(m);
@@ -33,7 +39,52 @@ let soAnh = 0;
 const ghi = (s) => { const d = `${((Date.now() - BD) / 1000).toFixed(0)}s ${s}`; ghiChu.push(d); console.log(d); };
 const tt = () => js('(()=>{const g=greybox.ctx.game;return g&&{where:g.where,day:g.day,phase:g.phase,trip:g.tripIndex,tally:g.tally,ms:Object.keys(g.milestones),bay:greybox.ctx.trip?.state,scene:greybox.ctx.map?.scene??"wake"}})()');
 const mucTieu = () => js('(()=>{if(greybox.ctx.game.where!=="station")return null;const a=TT.mucTieu(greybox.ctx);return {cau:a.cau,dich:a.dich,hud:[...document.querySelectorAll(".ui-goc div")].map((n)=>n.textContent).find((s)=>s.startsWith("Mục tiêu:"))??null}})()');
-const anh = async (ten) => { await duHinh().catch(() => ghi(`ảnh ${ten}: hình chưa đủ`)); await h.cho(0.5); await chup(`${String(++soAnh).padStart(2, '0')}-${ten}`); };
+let tru = 0; // ms chờ chụp ảnh, không tính vào giờ chơi
+let batDau = 0;
+const phut = []; // mốc của đoạn 0
+const luc = (ten) => { if (!NGAY1) return; const s = Math.round((Date.now() - batDau - tru) / 1000); phut.push([ten, s]); ghi(`PHÚT ${ten}: ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`); };
+const anh = async (ten) => { const t0 = Date.now(); await duHinh().catch(() => ghi(`ảnh ${ten}: hình chưa đủ`)); await h.cho(0.5); await chup(`${String(++soAnh).padStart(2, '0')}-${ten}`); tru += Date.now() - t0; };
+const giayGiong = (ma) => { try { const b = readFileSync(new URL(`../../am-thanh/goc/giong/${ma}.wav`, import.meta.url)); return (b.length - 44) / b.readUInt32LE(28); } catch { return 0; } };
+// Người chơi thật đọc xong mới bấm. Cảnh neo là phim 8,8 giây rồi mới nhìn bong bóng.
+const doc_ = async () => {
+  const m = await js("(()=>{const l=document.querySelector('.ui-man-lop');if(!l)return null;const g=l.querySelector('[data-giong]');return {chu:l.innerText,giong:g?g.dataset.giong.split(' '):[],phim:!!l.querySelector('canvas')}})()");
+  if (!m) return;
+  const tu = m.chu.split(/\s+/).filter((w) => /\p{L}/u.test(w)).length;
+  const s = m.phim ? 11 : Math.max(tu / 3.5 + 1, m.giong.reduce((a, ma) => a + giayGiong(ma) + 0.3, 0));
+  ghi(`đọc ${tu} từ, giọng ${m.giong.join(' ') || 'không'}, chờ ${s.toFixed(1)} s`);
+  await h.cho(s);
+};
+// Quay cả tab (canvas, chữ HUD, lời thoại) kèm tiếng, mỗi 10 giây kéo mảnh về đĩa.
+const PHIM_RA = join(RA, `ngay1-${RONG}x${CAO}.webm`);
+let henKeo;
+const keo = async () => {
+  const b = await js("(async()=>{const ds=window.__manh.splice(0);const u=new Uint8Array(await new Blob(ds).arrayBuffer());let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)})()");
+  appendFileSync(PHIM_RA, Buffer.from(b, 'base64'));
+};
+const quay = async () => {
+  writeFileSync(PHIM_RA, '');
+  const r = await e.lenh('Runtime.evaluate', { userGesture: true, awaitPromise: true, returnByValue: true, expression: `(async()=>{const s=await navigator.mediaDevices.getDisplayMedia({preferCurrentTab:true,video:{frameRate:20,width:{ideal:${RONG}},height:{ideal:${CAO}}},audio:true});window.__manh=[];window.__may=new MediaRecorder(s,{mimeType:'video/webm;codecs=vp8,opus',videoBitsPerSecond:${RONG > 1000 ? 2500000 : 900000}});__may.ondataavailable=(v)=>__manh.push(v.data);__may.start(1000);const c=s.getVideoTracks()[0].getSettings();return innerWidth+'x'+innerHeight+', quay '+c.width+'x'+c.height+', tiếng '+s.getAudioTracks().length})()` });
+  ghi(`khung trang ${r.result.value}`);
+  await h.cho(2); // thanh chia sẻ hiện sau vài nhịp, đo lại cỡ khung thật
+  ghi(`khung sau khi hiện thanh chia sẻ ${await js('innerWidth+"x"+innerHeight')}`);
+  henKeo = setInterval(() => { keo().catch((l) => ghi(`kéo video: ${l.message}`)); }, 10000);
+};
+const dungQuay = async () => {
+  if (!henKeo) return;
+  clearInterval(henKeo);
+  await js('new Promise((k)=>{__may.onstop=()=>setTimeout(()=>k(1),300);__may.stop()})');
+  await keo();
+};
+// Đứng quầy tốc độ thật: cùng việc với banHang của bộ test, mỗi bước mô phỏng của trang nhận một lệnh.
+const BAN_THAT = `window.__banThat=()=>new Promise((xong)=>{const w=greybox.world,c=greybox.ctx,goc=w.step;const mo=()=>c.game.where==='port';
+  function* toi(p){for(let i=0;i<1000&&mo();i++){const h=B.huongCang(c.trade.player,p);if(!h)return;yield h}}
+  function* bam(){yield {};yield {interact:true,interactHeld:true};yield {}}
+  function* phien(){while(mo()){const t=c.trade,co=(k)=>t.orders.find((o)=>o.key===k),o=t.hand&&co(t.hand),i=t.counter.findIndex((k)=>k&&co(k));
+    if(o){yield* toi(t.layout.docks[o.dock]);yield* bam()}else if(t.hand){yield* toi(t.layout.stash);yield* bam()}else if(i>=0){yield* toi(t.layout.counter[i]);yield* bam()}else yield {}
+    for(let n=0;n<30;n++)yield {}}}
+  const g=phien(),bo=()=>{w.step=goc;clearTimeout(hen);clearInterval(nhin);xong(c.game.where)},hen=setTimeout(bo,150000);
+  const nhin=setInterval(()=>{if(!mo())bo()},200); // hết phiên thì màn Báo cáo đứng game, world.step không còn được gọi
+  w.step=(vao)=>{const n=g.next();if(n.done){bo();return goc.call(w,vao)}return goc.call(w,{...vao,...n.value})};});1`;
 const ghiMoc = async (ten) => {
   const s = await tt(); const m = await mucTieu();
   moc.push({ ten, ngay: s.day, chuyen: s.trip, tally: s.tally, giay: Math.round((Date.now() - BD) / 1000), mucTieu: m?.cau ?? '', dich: m?.dich ?? '' });
@@ -49,6 +100,7 @@ const bam = async (k) => {
   let r;
   for (let i = 0; i < 15; i++) { r = await timNut(k); if (r.x !== undefined) break; await h.cho(0.2); }
   if (r.x === undefined) throw new Error(r.tat ? `nút ${k} đang tắt: ${r.tat}` : `không có nút ${k}, đang có: ${r.khong}`);
+  if (NGAY1) await h.cho(1);
   await bamChuot(r.x, r.y); await h.cho(0.3);
 };
 const co = async (k) => (await timNut(k)).x !== undefined;
@@ -63,6 +115,7 @@ const donMan = async () => {
     if (!k) return;
     if (k === 'tiep') cauThoai++;
     else if (!daChup.has(k)) { daChup.add(k); await anh(`man-${await js(`document.querySelector('.ui-goc button[data-khoa="${k}"]').textContent.replace(/^(Esc|Enter)/,'').trim().replaceAll(' ','-')`)}`); }
+    if (NGAY1) await doc_();
     await bam(k);
     await h.cho(0.2);
   }
@@ -190,9 +243,21 @@ const ban = async (viec, menuBat) => {
   await bam('hoi-mo'); await bam('Mở bán');
   await doi("greybox.ctx.game.where==='port'", 'vào cảng', 15);
   const truoc = (await tt()).tally;
-  await nhanh('B.banHang(greybox.world,{giayToiDa:25})');
-  if (soPhien === 0) await anh('giua-phien-ban');
-  await nhanh('B.banHang(greybox.world,{giayToiDa:400})');
+  if (NGAY1) {
+    await h.cho(1); await doc_();
+    const chu = await js("document.querySelector('.ui-goc').innerText.split(/\\s+/).length");
+    await h.cho(Math.min(20, chu / 3.5));
+    await js(BAN_THAT);
+    // Chụp mỗi 1,5 giây để có ảnh từng bong bóng của Tikko (gọi món, trả Tally).
+    let dangBan = true, n = 0;
+    const chupCang = (async () => { while (dangBan) { await chup(`cang-${String(++n).padStart(2, '0')}`).catch(() => {}); await h.cho(1.5); } })();
+    ghi(`hết giờ bán tốc độ thật, đang ở ${await js('__banThat()')}`);
+    dangBan = false; await chupCang;
+  } else {
+    await nhanh('B.banHang(greybox.world,{giayToiDa:25})');
+    if (soPhien === 0) await anh('giua-phien-ban');
+    await nhanh('B.banHang(greybox.world,{giayToiDa:400})');
+  }
   await donMan();
   soPhien++;
   const s = await tt();
@@ -235,6 +300,7 @@ const mua = async (sid, lan = 1) => {
 // Chuyến đầu, tốc độ thật: bay bằng phím tới từng món cần cho Khoang neo.
 const chuyenDauThat = async () => {
   await xuatPhat('chuyến đầu (tốc độ thật)');
+  luc('xuất phát');
   const b = Date.now(); const oxy0 = await oxy();
   await anh('chuyen-dau');
   const boQua = [];
@@ -251,6 +317,7 @@ const chuyenDauThat = async () => {
       await phim('Space', false); await h.cho(0.2);
     } catch (l) { ghi(`chuyến đầu: bỏ món ${n.id}: ${l.message}`); }
   }
+  luc('đủ đồ sửa neo (còn ngoài trời)');
   await anh('chuyen-dau-co-do');
   ghi('chuyến đầu: bay về bằng phím');
   const veC = await js("(()=>{const c=greybox.ctx.map.corridor;return {x:(c.minX+c.maxX)/2,z:(c.minZ+c.maxZ)/2,maxX:c.maxX}})()");
@@ -270,28 +337,42 @@ try {
   await e.lenh('Page.navigate', { url: goc });
   await nap();
   await doi("[...document.querySelectorAll('.ui-goc button')].some((b)=>b.offsetParent&&b.dataset.khoa==='tiep')", 'màn mở đầu', 60);
+  if (NGAY1) { await e.lenh('Emulation.clearDeviceMetricsOverride'); await h.cho(0.5); await quay(); batDau = Date.now(); }
   const DOAN = [
     ['Ván mới', async () => {
       await anh('home');
       await bam('tiep'); await bam('mei'); await anh('chon-mei'); await bam('batdau');
+      if (NGAY1) { batDau = Date.now(); tru = 0; }
       await doi('greybox.ctx.game', 'ván mới', 20);
       await doi("document.querySelector('.ui-goc button[data-khoa=bo-qua]')", 'cảnh mở đầu', 20).catch((l) => ghi(l.message));
       await anh('canh-mo-dau');
       await donMan();
       ghi(`nhân vật: ${await js("(async()=>(await import('/greybox-web/src/data/cai-dat.mjs')).nhanVat())()")}`);
+      luc('hết đoạn mở truyện');
       await ghiMoc('Ván mới');
     }],
     ['Sửa Khoang neo', async () => {
     
       await chuyenDauThat();
       await gomToi('sửa Khoang neo', 'RPR-KH04', "G.kiemSua(greybox.ctx,'KH04').ok");
-      await sua('KH04'); await ghiMoc('Sửa Khoang neo');
+      await sua('KH04'); luc('sửa neo xong'); await ghiMoc('Sửa Khoang neo');
     }],
     ['Phiên bán đầu', async () => {
     
       ghi(`Tally trước phiên đầu: ${(await tt()).tally}`);
       await ban('phiên bán đầu', [{ key: 'CGO-101', qty: 1 }]);
+      luc('đơn đầu giao xong');
       await ghiMoc('Phiên bán đầu');
+    }],
+    ['Đi ngủ', async () => {
+      const truoc = (await tt()).day;
+      await lam('ngủ', 'ngu'); await phong('ngu');
+      await bam((await co('ngu')) ? 'ngu' : 'Bỏ qua pha');
+      await donMan();
+      luc('đi ngủ');
+      const s = await tt();
+      if (s.day === truoc) throw new Error(`bấm ngủ mà vẫn ngày ${s.day}`);
+      await ghiMoc('Đi ngủ');
     }],
     ['Cứu Ingrid', async () => {
     
@@ -409,11 +490,13 @@ try {
   await chup('loi').catch(() => {});
   ghi(`trạng thái lúc lỗi: ${JSON.stringify(await tt().catch(() => null))}`);
 } finally {
+  await dungQuay().catch((l) => ghi(`dừng quay: ${l.message}`));
+  if (NGAY1) console.log(phut.map(([t, s]) => `${t} ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`).join(' | '));
   const loi = await js("JSON.parse(sessionStorage.getItem('loi')||'[]')").catch(() => ['không đọc được']);
   const bang = ['| Mốc | Ngày | Chuyến | Tally | Giây thật | Câu mục tiêu sau mốc | Phòng được chỉ |', '|---|---|---|---|---|---|---|',
     ...moc.map((m) => `| ${m.ten} | ${m.ngay} | ${m.chuyen} | ${m.tally} | ${m.giay} | ${m.mucTieu} | ${m.dich} |`)];
   const lech = viecs.filter((v) => v.dich && v.phong !== v.dich);
-  const ra = [...bang, '', `Số phiên bán ${soPhien}, số chuyến ${chuyenSo}, lần phải đi bộ bằng phím vì phòng ngoài khung ${diPhim}, câu thoại đã bấm ${cauThoai}, tổng ${Math.round((Date.now() - BD) / 1000)} s`, '',
+  const ra = [...(NGAY1 ? [`Cỡ ${RONG}x${CAO}. Tính từ lúc bấm Bắt đầu.`, '', '| Mốc | Phút:giây |', '|---|---|', ...phut.map(([t, s]) => `| ${t} | ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} |`), ''] : []), ...bang, '', `Số phiên bán ${soPhien}, số chuyến ${chuyenSo}, lần phải đi bộ bằng phím vì phòng ngoài khung ${diPhim}, câu thoại đã bấm ${cauThoai}, tổng ${Math.round((Date.now() - BD) / 1000)} s`, '',
     `Việc làm ở phòng khác đích của câu mục tiêu: ${lech.length}/${viecs.length}`, ...lech.map((v) => `- ${v.viec}: mục tiêu "${v.cau}" (${v.dich})`), '',
     `Lỗi console: ${loi.length ? '' : 'không'}`, ...loi.map((s) => `- ${s}`), '', ...ghiChu];
   writeFileSync(join(RA, `bang-moc-doan${SO}.md`), `${ra.join('\n')}\n`);
