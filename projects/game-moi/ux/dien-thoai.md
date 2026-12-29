@@ -29,11 +29,11 @@ Tọa độ là tâm phần tử (x, y), px. L, R là mép an toàn trái phải
 | Tạm dừng | 48 x 48 (8,3) | trái Minimap | 645, 32 | 731, 32 |
 | Mục tiêu, một dòng | 14 px chữ | dưới Minimap | 733, 102 | 819, 102 |
 | Toolbelt 4 ô | ô 48 x 48, hở 4 | giữa, B-4 | x 320 tới 524, y 341 | x 355 tới 559, y 367 |
-| Cần trái (bóng mờ khi chưa chạm) | đế 112 (19), núm 48 | L+72, B-72 | 119, 297 | 104, 324 |
-| Cần phải | đế 112, núm 48 | R-72, B-72 | 725, 297 | 811, 324 |
-| Dash | 56 x 56 (9,7) | R-161, B-35 | 636, 334 | 722, 361 |
-| Phanh | 56 x 56 (9,7) | R-153, B-107 | 644, 262 | 730, 289 |
-| Nút ngữ cảnh | 128 x 52 | R-78, B-169 | 719, 200 | 805, 227 |
+| Cần trái (bóng mờ khi chưa chạm) | đế 112 (19), núm 48 | L+60, B-72 | 107, 297 | 92, 324 |
+| Cần phải | đế 112, núm 48 | R-60, B-72 | 737, 297 | 823, 324 |
+| Dash | 56 x 56 (9,7) | R-149, B-35 | 648, 334 | 734, 361 |
+| Phanh | 56 x 56 (9,7) | R-141, B-107 | 656, 262 | 742, 289 |
+| Nút ngữ cảnh | 128 x 52 | R-68, B-169 | 729, 200 | 815, 227 |
 
 - Vùng ngón cái trái: x từ L tới L+270, y dưới 90. Đặt ngón ở đâu trong đó thì cần hiện ở đó.
 - Vùng ngón cái phải: x từ R-270 tới R, y dưới 140, trừ ba nút.
@@ -53,11 +53,11 @@ Cỡ 962 x 325 là vùng chơi trên máy Lead. Lề giả định trái phải 
 | Minimap, Tạm dừng | 866, 48 và 778, 32 | như cũ |
 | Nút ngữ cảnh | 862, 140 | đỉnh 114, không đè Minimap |
 | Phanh, Dash | 789, 202 và 781, 274 | |
-| Cần phải | 858, 237 | |
+| Cần phải | 870, 237 | |
 | Túi đồ | 708, 271 | |
 | Toolbelt | x 379 tới 583, y 281 | |
 
-- **Túi đồ rời góc trái sang ngón phải.** Ở góc trái thì mở túi phải nhấc ngón đang bay. Nút là hình túi có mức đầy dâng theo kg, số "15/30" cỡ 14. Đầy thì viền vàng và dấu ▲.
+- **Túi đồ rời góc trái sang ngón phải.** Ở góc trái thì mở túi phải nhấc ngón đang bay. Nút là hình túi có mức đầy dâng theo kg, số "14/30" cỡ 14, kg làm tròn xuống (30/30 chỉ hiện khi đầy thật), số lẻ xem trong túi. Đầy thì viền vàng và dấu ▲.
 - Phanh, Dash là hình, chữ 14 ở dưới hình, trong cùng nút 56.
 - Cần: đang nghỉ mờ, đang giữ thì viền sáng.
 - Đọc trên nền sáng (cảnh phủ kín hai bên, GD-152): mọi chữ và hình HUD nằm trên tấm nền đặc từ 85% (navy `#1B2050`), viền sáng 2 px và viền tối ngoài 1 px (`#0C0F2C`). Không đặt chữ thẳng lên cảnh, kể cả mục tiêu và cảnh báo. Cần đang nghỉ mờ 45% nhưng viền tối giữ 100%. Chữ `#EAF1FF` trên nền này, dưới là trắng, còn tương phản khoảng 8:1 (tính).
@@ -164,7 +164,7 @@ Bảng neo mép phải, rộng 362, từ y 8 tới B-4 (cao khoảng 297 ở 962
 | Đóng | nút dưới cột lưới, tâm R-222, B-38, đúng chỗ nút túi. Một chỗ vừa mở vừa đóng |
 | Chạm ra ngoài | đóng. Trừ vùng cần trái (x dưới L+270): chạm ở đó là bay |
 | Mở, đóng | trượt từ phải 0,15 giây, Giảm chuyển động thì hiện ngay. Thời gian vẫn chạy |
-| Đang mở | cần trái, Oxy, cảnh báo, Minimap còn. Cần phải, Dash, Phanh, nút ngữ cảnh, Toolbelt ẩn. Đang giữ luồng hay khoan thì nhả |
+| Đang mở | cần trái, Oxy, mục tiêu, cảnh báo còn. Minimap, Tạm dừng (bảng phủ đúng chỗ), cần phải, Dash, Phanh, nút ngữ cảnh, Toolbelt ẩn. Đang giữ luồng hay khoan thì nhả |
 | Lỗi | đang ngạt hay hết chuyến: Thả mờ, dòng lý do thay "Còn {x} kg". Túi trống: hình khoang rỗng, không có nút Thả |
 
 Kiểm tay một ngón (ngón cái phải, ngón trái giữ cần bay suốt), tính trên bố cục, chưa thử trên máy:
