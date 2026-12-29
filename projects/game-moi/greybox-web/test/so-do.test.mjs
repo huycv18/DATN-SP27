@@ -48,7 +48,7 @@ test('params: ParamOverrides áp lúc init, không đụng dữ liệu gốc', (
   const ctx = { data: { ...data, ParamOverrides: { 'OxygenProfile.OxygenCapacity': 30 } }, events: busGia(), tick: 0 };
   params.init(ctx);
   assert.equal(ctx.params['OxygenProfile.OxygenCapacity'], 30);
-  assert.equal(dungBang(data).so['OxygenProfile.OxygenCapacity'], 330);
+  assert.equal(dungBang(data).so['OxygenProfile.OxygenCapacity'], 360);
 });
 
 // ctx giả: người chơi được đặt vị trí bằng tay, mỗi lần buoc() là một bước 1/50 giây.

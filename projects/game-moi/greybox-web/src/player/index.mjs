@@ -3,6 +3,7 @@
 // player.vx, vz là vận tốc thật (phím cộng lực ngoài), forceX, forceZ là riêng phần lực ngoài.
 // hold.progress chạy từ 0 đến 1.
 import { loadParams, missingOptional } from './params.mjs';
+import { heSoHao } from './oxy.mjs';
 import { sweep, isNear, penetration, nearestFree } from './collision.mjs';
 import { approach, steer, clampLength } from './movement.mjs';
 import { updateInteract, checkHoldRange, cancelHold, inRect } from './interact.mjs';
@@ -427,7 +428,7 @@ export function step(ctx, dt) {
 
   const hazardLoss = takeHits(ctx, state, p, dt);
 
-  me.oxygen -= p.oxyDrain * p.envMul * (ctx.tow.attachedId ? p.towOxy : 1) * dt + dashCost + hazardLoss;
+  me.oxygen -= p.oxyDrain * heSoHao(ctx) * dt + dashCost + hazardLoss;
   if (me.oxygen <= 1e-6) me.oxygen = 0;
   warn(ctx, state, p);
   publish(ctx, state, p, dt, reeling);

@@ -87,6 +87,6 @@ export const mau = {
   'Nâng cấp': {
     the: 'nang', hoi: null,
     ds: [{ id: 'oxy', ten: 'Bình Oxy bộ đồ', trangThai: '930 Tally', muc: 'thieu', chon: true }, { id: 'tui', ten: 'Cargo', trangThai: 'Tối đa', muc: 'dat', chon: false }, { id: 'sta', ten: 'Stasis Gun', trangThai: '300 Tally', muc: 'thieu', khoa: true, chon: false }],
-    chiTiet: { ten: 'Bình Oxy bộ đồ', hieuUng: '330 lên 450 Oxy', vatLieu: [vl('Tấm thép nén', 2, 6)], tally: 930, coTally: 120, ok: false, lyDo: 'Thiếu 810 Tally, 4 Tấm thép nén' },
+    chiTiet: { ten: 'Bình Oxy bộ đồ', hieuUng: '360 lên 480 Oxy', vatLieu: [vl('Tấm thép nén', 2, 6)], tally: 930, coTally: 120, ok: false, lyDo: 'Thiếu 810 Tally, 4 Tấm thép nén' },
   },
 };

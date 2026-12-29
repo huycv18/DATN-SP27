@@ -24,6 +24,20 @@ const moVan = async (mau) => {
 };
 const diBay = (v) => { assert.equal(game.xuatPhat(v.ctx).ok, true); v.chay(2); assert.equal(v.ctx.trip.state, 'flying'); };
 
+test('GD-179: ba mức hao Oxy cuối map đổi được trong ván cheat, bỏ công tắc thì về mức thường', async () => {
+  const v = await moVan('C1.5');
+  diBay(v);
+  for (const [so, k] of [['1,5', 2], ['2', 4], ['1,25', 1]]) {
+    v.bam(`hao:${so}`);
+    v.chay();
+    assert.equal(v.ctx.params['OxygenDistance.CheatHaoXa'], k);
+    assert.match(v.nut(`hao:${so}`).chu, /đang dùng/);
+  }
+  v.bam('hao:2');
+  giuCongTac(v.ctx, {});
+  assert.equal(v.ctx.params['OxygenDistance.CheatHaoXa'], 1);
+});
+
 test('công tắc lúc bay có tác dụng và tắt đi thì số về như cũ', async () => {
   const v = await moVan('C1.5');
   diBay(v);

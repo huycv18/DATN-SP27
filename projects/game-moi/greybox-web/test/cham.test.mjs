@@ -315,9 +315,11 @@ test('GD-179: số mét và dấu hao Oxy trên màn chạm', () => {
     t.cham.capNhat(0);
     assert.equal(t.nut('met').textContent, '5 m');
     t.ctx.tow = { attachedId: 'p' };
+    t.ctx.params['TowProfile.TowOxyMultiplier'] = 1.25;
+    t.ctx.c1 = { so: { OxygenHudRule: { c1: { OneMarkMultiplier: 1.1, TwoMarkMultiplier: 1.2 } } } };
     t.ctx.map.scene = 'cinder';
     t.cham.capNhat(1);
-    assert.equal(t.nut('met').textContent, '›');
+    assert.equal(t.nut('met').textContent, '››');
     t.ctx.tow = null;
     t.cham.capNhat(2);
     assert.ok(t.nut('met').hidden);

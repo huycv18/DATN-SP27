@@ -92,8 +92,10 @@ test('HUD: chỉ hiện lúc bay, báo đồ vừa nhặt gộp loại trong 3 g
   ctx.map.spawn = { x: 3, z: 4.4 };
   const met = () => moHinhHudUi(ctx, trang, 0, nho).met;
   assert.equal(met(), '5 m');
+  ctx.c1 = { so: { OxygenHudRule: { c1: { OneMarkMultiplier: 1.1, TwoMarkMultiplier: 1.2 } } } };
+  ctx.params['TowProfile.TowOxyMultiplier'] = 1.25;
   ctx.tow = { attachedId: 'p' };
-  assert.equal(met(), '5 m ›');
+  assert.equal(met(), '5 m ››');
   ctx.tow = null;
   ctx.params['EnvironmentProfile.BaseOxyMultiplier'] = 1.1;
   assert.equal(met(), '5 m ›');
@@ -101,6 +103,7 @@ test('HUD: chỉ hiện lúc bay, báo đồ vừa nhặt gộp loại trong 3 g
   assert.equal(met(), '›');
   ctx.params['EnvironmentProfile.BaseOxyMultiplier'] = 1;
   assert.equal(met(), '');
+  delete ctx.c1;
   for (const u of tep()) assert.doesNotMatch(readFileSync(u, 'utf8'), /Hao nhanh/);
   assert.deepEqual(mo.nhat, []);
 

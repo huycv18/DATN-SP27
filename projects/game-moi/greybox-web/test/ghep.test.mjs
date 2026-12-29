@@ -40,7 +40,7 @@ if (thieu.length) {
     assert.ok(r.tep.hazardHits.length >= 1 && r.tep.hazardHits.some((h) => h.id === 'G-H01:H02'));
     assert.ok(r.tep.distanceU > 130, `distanceU ${r.tep.distanceU}`);
     assert.ok(r.tep.zoneSeconds.Near > 0 && r.tep.zoneSeconds.Mid > 0 && r.tep.zoneSeconds.Far > 0);
-    assert.ok(r.tep.oxygenLeft > 0 && r.tep.oxygenLeft < 330);
+    assert.ok(r.tep.oxygenLeft > 0 && r.tep.oxygenLeft < 360);
   });
 
   test(TEN.B, async () => {

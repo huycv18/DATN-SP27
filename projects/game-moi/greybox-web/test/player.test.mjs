@@ -240,6 +240,22 @@ test('ca Oxy: cảnh báo ở giây 165, 247,5, 297, thất bại ở giây 330'
   assert.equal(su(ctx, 'trip:end').length, 1);
 });
 
+test('GD-179: Oxy hao theo quãng cách trạm, chỉ ở The Wake, Suit bớt nửa, không nhân đòn và Dash, kéo và môi trường nhân chồng', () => {
+  const OxygenDistance = [[80, 1], [240, 1.1], [480, 1.25]].map(([Distance, ConsumptionMultiplier]) => ({ Distance, ConsumptionMultiplier }));
+  const o = (d, so = {}, map = {}) => { const ctx = tao({ so, map: { scene: 'wake', ...map } }); ctx.c1 = { OxygenDistance }; chay(ctx); ctx.player.x = 100 + d; return ctx; };
+  const mat = (ctx, input) => { const truoc = ctx.player.oxygen; chay(ctx, 1, input); return truoc - ctx.player.oxygen; };
+  for (const [d, he] of [[0, 1], [80, 1], [160, 1.05], [240, 1.1], [400, 1.2], [480, 1.25], [800, 1.25]]) gan(mat(o(d)) / DT, he, 1e-6);
+  gan(mat(o(480, {}, { scene: 'cinder' })) / DT, 1, 1e-6);
+  gan(mat(o(480, { 'SuitStats.DistanceOxyReduction': 0.5 })) / DT, 1.125, 1e-6);
+  gan(mat(o(480, { 'OxygenDistance.CheatHaoXa': 4 })) / DT, 2, 1e-6);
+  gan(mat(o(480, { 'EnvironmentProfile.BaseOxyMultiplier': 2 })) / DT, 2.5, 1e-6);
+  const dash = o(480);
+  gan(mat(dash, { ...ngam, dash: true }), 4 + 1.25 * DT, 1e-3);
+  const don = o(480);
+  phat(don, { oxyLoss: 8 });
+  gan(mat(don), 8 + 1.25 * DT, 1e-6);
+});
+
 test('ca 7: chuyến mẫu 90 s, 3 Dash, đòn 8 và 12, một bình thì còn 248', () => {
   const ctx = tao();
   for (let buoc = 1; buoc <= 4500; buoc++) {

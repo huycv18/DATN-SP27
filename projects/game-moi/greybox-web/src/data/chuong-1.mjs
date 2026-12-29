@@ -19,6 +19,8 @@ export const BANG = [
   'VfxProfile',
   // Chỗ nhặt và đồ rơi cố định của chuyến đầu (GD-166)
   'FirstTripNode',
+  // Oxy hao theo quãng cách trạm (GD-179)
+  'OxygenDistance',
 ];
 
 const doiKieu = (s) => {

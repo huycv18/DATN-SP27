@@ -144,6 +144,7 @@ export function giuCongTac(ctx, bat) {
   datTam(ctx, 'PlayerMovement.MaxMoveSpeed', bat.nhanh, (v) => v * 2);
   datTam(ctx, 'PlayerMovement.Acceleration', bat.nhanh, (v) => v * 2);
   datTam(ctx, 'NavigationProfile.RevealRadius', bat.banDo, () => 1e4);
+  ctx.params['OxygenDistance.CheatHaoXa'] = bat.haoXa ?? 1;
   const g = ctx.game;
   if (!g) return;
   // Sức chứa do game đặt theo bậc Cargo mỗi chuyến, nên trả về cũng tính theo bậc.
@@ -225,6 +226,8 @@ function theLucBay(ctx, bat) {
   const toi = (id, chu, lyDo, sua) => ({ id, chu, lyDo, sua, dong: true });
   return [
     ...CONG_TAC.map(([k, chu]) => ({ id: `bat:${k}`, chu: `${chu}: ${bat[k] ? 'Bật' : 'Tắt'}`, lyDo: null, sua: () => { bat[k] = !bat[k]; } })),
+    // Ba mức hao Oxy theo quãng cách để Lead thử (GD-179). Số trên nút là hệ số ở cuối map khi chưa có Suit.
+    ...[[1, '1,25'], [2, '1,5'], [4, '2']].map(([k, so]) => ({ id: `hao:${so}`, chu: `Hao Oxy cuối map x${so}${(bat.haoXa ?? 1) === k ? ' (đang dùng)' : ''}`, lyDo: null, sua: () => { bat.haoXa = k; } })),
     // Tới nơi (GD-171), đang ở cảnh khác thì game tự chuyển cảnh.
     toi('toi:ember', 'Tới hành lang về trạm', lyBay, () => { sangCanh(ctx, 'wake'); return dichToi(ctx, { x: ctx.map.corridor.x, z: ctx.map.spawn.z }); }),
     toi('toi:beacon', 'Tới Recall Beacon gần nhất', lyBay ?? (beaconGan(ctx) ? null : 'Chỗ này không có Beacon'), () => dichToi(ctx, beaconGan(ctx))),

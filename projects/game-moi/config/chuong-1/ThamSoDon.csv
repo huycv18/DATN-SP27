@@ -1,12 +1,15 @@
 Table,RowID,Field,Value,Status,Note
-OxygenProfile,oxy_lv0,OxygenCapacity,330,REFERENCE,
-OxygenProfile,oxy_lv1,OxygenCapacity,450,REFERENCE,
+OxygenProfile,oxy_lv0,OxygenCapacity,360,LOCKED,GD-179. Trước là 330
+OxygenProfile,oxy_lv1,OxygenCapacity,480,LOCKED,GD-179. Trước là 450
 OxygenProfile,oxy_lv0,BaseConsumption,1,REFERENCE,
 CargoStats,cargo_lv0,CapacityKg,30,PROTOTYPE,
 CargoStats,cargo_lv1,CapacityKg,40,PROTOTYPE,
 PlayerMovement,thruster_lv0,MaxMoveSpeed,4.8,PROTOTYPE,Lead giảm 20% ngày 2026-12-25. Trước là 6
 PlayerMovement,thruster_lv1,MaxMoveSpeed,5.2,PROTOTYPE,Lead giảm 20% ngày 2026-12-25. Trước là 6.5
 SuitStats,suit_lv1,CombatOxyDamageMultiplier,0.9,PROPOSED,
+SuitStats,suit_lv1,DistanceOxyReduction,0.5,PROPOSED,GD-179. Phần hao thêm do đi xa được bớt. 0 là không bớt
+OxygenHudRule,c1,OneMarkMultiplier,1.1,PROPOSED,GD-179. Tổng hệ số hao từ mức này thì HUD hiện một dấu
+OxygenHudRule,c1,TwoMarkMultiplier,1.2,PROPOSED,GD-179. Từ mức này thì hiện hai dấu
 OxygenConsumable,CON-101,RestoreAmount,40,REFERENCE,
 OxygenConsumable,CON-101,MaxCarryPerTrip,2,REFERENCE,
 OxygenCache,cache_c1,RestoreAmount,60,PROTOTYPE,

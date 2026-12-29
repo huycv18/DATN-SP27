@@ -3,7 +3,7 @@ Expedition,Thời lượng một chuyến Chapter 1,4–6,phút,LOCKED_TARGET,D-
 Campaign,Thời lượng Chapter 1 solo,90–120,phút,LOCKED_TARGET,D-ECO-04,"Mục tiêu trải nghiệm, đo playtest."
 Campaign,Thời lượng toàn game solo,12–15,giờ,LOCKED_TARGET,D-ECO-04,Mục tiêu xuyên 5 chapter.
 Campaign,Tỷ trọng Expedition / Station và Trade,60 / 40,%,LOCKED_TARGET,R01-LOOP,"Định hướng, không ép quota."
-Expedition,Oxy ban đầu / nâng một cấp,330 / 450,đơn vị Oxy,REFERENCE,GDD / Master ReferenceValues,"Không thêm HP người chơi. Thời lượng thực phụ thuộc sink, combat và di chuyển."
+Expedition,Oxy ban đầu / nâng một cấp,360 / 480,đơn vị Oxy,LOCKED,Lead 2026-12-29 GD-179,"Không thêm HP người chơi. Thời lượng thực phụ thuộc sink, combat và di chuyển."
 Expedition,Cargo ban đầu / nâng một cấp,30 / 40,kg,PROTOTYPE,CFG-05 / D-C1-17,Kg giới hạn duy nhất.
 Map,Khung chunk prototype,4 × 3,chunk,PROTOTYPE,I-C1-01,Không phải số lượng production.
 Driftlife,Driftmoth HP,10,HP,REFERENCE,GDD / Master,Rà soát cơ chế bắt và sát thương mới.

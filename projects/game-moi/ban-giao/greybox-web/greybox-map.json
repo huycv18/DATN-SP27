@@ -1426,7 +1426,7 @@
     {"PlayerMovementID": "thruster_lv0", "BodyRadius": 0.4, "BodyHeight": 1, "ReverseAccelerationMultiplier": 1.5, "StuckEjectTime": 2}
   ],
   "OxygenProfile": [
-    {"OxygenProfileID": "oxy_lv0", "OxygenCapacity": 330, "BaseConsumption": 1, "EnvironmentProfileID": "ENV-E0", "WarningProfileID": "oxywarn", "PassiveRegen": 0, "SeparatePlayerHP": false, "SeparateStamina": false, "CargoConsumptionMultiplier": 1, "SoloZeroOxyFailure": true}
+    {"OxygenProfileID": "oxy_lv0", "OxygenCapacity": 360, "BaseConsumption": 1, "EnvironmentProfileID": "ENV-E0", "WarningProfileID": "oxywarn", "PassiveRegen": 0, "SeparatePlayerHP": false, "SeparateStamina": false, "CargoConsumptionMultiplier": 1, "SoloZeroOxyFailure": true}
   ],
   "OxyWarningProfile": [
     {"OxyWarningProfileID": "oxywarn", "LowThreshold": 0.5, "CriticalThreshold": 0.25, "EmergencyThreshold": 0.1, "WarningSFX": null, "EstimatedReturnOxy": false}

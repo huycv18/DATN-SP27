@@ -9,6 +9,7 @@ import { lopChung } from './lop.mjs';
 import { moHinhHud, doNhay, khungBanDo } from '../tools/logic.mjs';
 import { tenVat } from '../game/index.mjs';
 import { khuTai } from '../map/vien.mjs';
+import { heSoHao } from '../player/oxy.mjs';
 
 export const id = 'hud';
 export const hud = true;
@@ -95,15 +96,17 @@ export function moHinhHudUi(ctx, trang = {}, giay = 0, nho = {}) {
 
   const binhConHoi = ctx.player.bottleLeft ?? null;
   const k = ctx.data?.MapDisplay ? khungBanDo(ctx, 'minimap') : null;
-  const haoNhanh = !!ctx.tow?.attachedId || (ctx.params['EnvironmentProfile.BaseOxyMultiplier'] ?? 1) > 1;
+  const nguong = ctx.c1?.so.OxygenHudRule?.c1; // dấu theo tổng hệ số hao (HUD-22)
+  const hao = heSoHao(ctx) + 1e-9;
+  const dau = !nguong || hao < nguong.OneMarkMultiplier ? '' : hao < nguong.TwoMarkMultiplier ? '›' : '››';
   const cua = ctx.map.scene === 'cinder' ? null : ctx.map.spawn;
   const xa = cua ? `${Math.round(Math.hypot(ctx.player.x - cua.x, ctx.player.z - cua.z))} m` : '';
-  const met = [xa, haoNhanh && '›'].filter(Boolean).join(' ');
+  const met = [xa, dau].filter(Boolean).join(' ');
   return chonBao(chiOxy({
     oxy: h.oxy, oxyMax: h.oxyMax,
     muc: h.muc, canhBao: CANH_BAO[h.muc] ?? null,
     nhay: Math.round(doNhay(h.muc, giay - (trang.lucCham ?? -99), ctx.params) * 10) / 10,
-    haoNhanh, met,
+    haoNhanh: !!dau, met,
     binh: h.binh > 0 ? `Bình x${h.binh} (giữ G)` : null,
     hoi: h.binh > 0 && binhConHoi !== null ? (binhConHoi > 0.5 ? `Còn hồi được ${Math.floor(binhConHoi)} Oxy` : 'Đã hồi tối đa chuyến này') : null,
     kg: h.kg, kgMax: h.kgMax ?? null,
@@ -314,7 +317,7 @@ export function capNhatHud(ctx, trang, giay) {
 
 // Dữ liệu giả cho xem-ui.html.
 const GOC = {
-  met: '120 m', oxy: 287, oxyMax: 330, muc: 0, canhBao: null, nhay: 0, haoNhanh: false, binh: null, hoi: null, kg: 0, kgMax: 30, day: false,
+  met: '120 m', oxy: 287, oxyMax: 360, muc: 0, canhBao: null, nhay: 0, haoNhanh: false, binh: null, hoi: null, kg: 0, kgMax: 30, day: false,
   thieuDash: false, dong: [], ngay: 'Ngày 2, sáng', mucTieu: 'Sửa Khoang neo', baoLoi: null, nhan: null, ria: { chu: 'Rìa: mở (F4)', canhBao: null },
   khu: null, nhat: [], ketThuc: null, banDo: false, canh: { y: 266 }, moCargo: true, moTen: true, moMucTieu: true, nghi: false,
   o: [
@@ -337,7 +340,7 @@ export const mau = {
   }),
   'Đang bay, không có gì mới': { ...GOC, kg: 6.4, moCargo: false, moTen: false, moMucTieu: false, nghi: true },
   'Oxy còn một nửa': { ...GOC, oxy: 160, muc: 50 },
-  'Mở bản đồ, Sắp hết Oxy': chiOxy({ ...GOC, banDo: true, muc: 10, canhBao: CANH_BAO[10], nhay: 1, oxy: 40, oxyMax: 450, haoNhanh: true }),
+  'Mở bản đồ, Sắp hết Oxy': chiOxy({ ...GOC, banDo: true, muc: 10, canhBao: CANH_BAO[10], nhay: 1, oxy: 40, oxyMax: 480, haoNhanh: true }),
   'Nguy cấp, túi đầy': { ...GOC, oxy: 21, muc: 10, canhBao: CANH_BAO[10], nhay: 1, kg: 30, day: true },
   'Bay thử, hết chuyến': { ...GOC, o: null, ngay: null, mucTieu: null, kgMax: null, oxy: 0, muc: 10, canhBao: CANH_BAO[10], ketThuc: 'Hết Oxy. Chuyến thất bại' },
 };

@@ -35,6 +35,7 @@ Số để dựng và chơi thử chương 1. Mỗi dòng có cột Status: LOCK
 | `TradeProduct.csv` | Giá, giây chế, nhiệt, chất thải | `PriceBase`, `PriceDead`, `PriceStar1` đến `PriceStar3`: thay `PriceProfileID` |
 | `UpgradeLevel.csv`, `ShopEntry.csv` | Giá nâng cấp, hàng Shop | `PriceAmount`, `TargetID`, `Effect` |
 | `ThamSoDon.csv` | Tham số bảng một hàng, dạng dài: Table, RowID, Field, Value | `VulnerableDurationA`, `VulnerableDurationB`, `AttackInterval`, `OxyDamage`, `BaitInterval`, `PartCount`, `HitboxRadius` của boss, `MaxTipRatio` (25% giá, thay số Tally cố định của `MaxTipPerOrder`), `ServiceDuration` (chỉ cho sim) |
+| `OxygenDistance.csv` | Hệ số nhân hao Oxy nền theo quãng cách thẳng tới cửa khí Ember (u). Giữa hai mốc nối thẳng, ngoài hai đầu giữ nguyên. Map nhánh luôn là 1. Luật ở nguoi-choi.md 2.2 | bảng mới (GD-179), chưa vào registry |
 | `PlayerBehavior.csv` | Hồ sơ người chơi giả định của sim. Không đưa vào game | |
 
 ### Quy ước của các bảng Driftlife và Scrapmaw

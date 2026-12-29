@@ -49,7 +49,7 @@ const mau = (uid, live = true) => ({ uid, speciesId: 'DL-G01', live, star: live 
 test('c1: đủ bảng, đúng kiểu, công thức có đầu ra', () => {
   assert.equal(C1.CreatureStats.find((r) => r.CreatureStatsID === 'DL-G01').MaxHP, 10);
   assert.equal(C1.ItemDefinition.find((r) => r.ItemDefinitionID === 'SMP-111').UnitWeightKg, null);
-  assert.equal(C1.so.OxygenProfile.oxy_lv1.OxygenCapacity, 450);
+  assert.equal(C1.so.OxygenProfile.oxy_lv1.OxygenCapacity, 480);
   const r = Object.fromEntries(C1.Recipe.map((x) => [x.RecipeID, x]));
   assert.equal(r['RCP-101'].OutputID, 'COM-101');
   assert.equal(r['RCP-601'].OutputID, 'CGO-101');
@@ -199,7 +199,7 @@ test('xuất phát: đặt số theo cấp đồ, seed cố định theo chuyế
     assert.equal(game.xuatPhat(ctx).ok, true);
     const p = ctx.params;
     assert.deepEqual([p['OxygenProfile.OxygenCapacity'], p['CargoStats.CapacityKg'], p['PlayerMovement.MaxMoveSpeed'], p['DashProfile.DashCooldown'],
-      p['GreyboxRules.StartOxygenConsumableCount']], [450, 30, 5.2, 1.1, 1]);
+      p['GreyboxRules.StartOxygenConsumableCount']], [480, 30, 5.2, 1.1, 1]);
     assert.equal(g.storage.items['CON-101'], undefined);
     assert.deepEqual(su('map:request'), [{ layout: 'seed', seed: game.seedChuyen(7, 1, false) }]);
     assert.deepEqual(su('game:launch'), [{ night: false }]);
@@ -211,7 +211,7 @@ test('xuất phát: đặt số theo cấp đồ, seed cố định theo chuyế
     assert.equal(game.sua(ctx, 'KH04').lyDo, 'Đang ở ngoài trạm');
     // Về màn mở đầu: số trở lại như Bay thử.
     game.veMoDau(ctx);
-    assert.equal(ctx.params['OxygenProfile.OxygenCapacity'], 330);
+    assert.equal(ctx.params['OxygenProfile.OxygenCapacity'], 360);
     assert.equal(ctx.params['PlayerMovement.MaxMoveSpeed'], 4.8);
     assert.equal('SuitStats.HazardOxyDamageMultiplier' in ctx.params, false);
   });

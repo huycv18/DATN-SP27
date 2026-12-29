@@ -111,6 +111,7 @@ function apSo(ctx, binh) {
   for (const khoa of ['SuitStats.CombatOxyDamageMultiplier', 'SuitStats.HazardOxyDamageMultiplier']) {
     datParam(ctx, khoa, g.suit.suit ? HE_SO_SUIT_CAP_1 : goc(khoa));
   }
+  datParam(ctx, 'SuitStats.DistanceOxyReduction', g.suit.suit ? so.SuitStats.suit_lv1.DistanceOxyReduction : goc('SuitStats.DistanceOxyReduction'));
   datParam(ctx, 'GreyboxRules.StartOxygenConsumableCount', binh);
 }
 

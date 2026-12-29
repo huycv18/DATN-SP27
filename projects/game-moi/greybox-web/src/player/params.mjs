@@ -35,7 +35,6 @@ const REQUIRED = {
 // [khóa, giá trị trung tính khi thiếu]
 const OPTIONAL = {
   turnSpeed: ['PlayerMovement.TurnSpeed', 0],                 // 0: quay mặt ngay
-  envMul: ['EnvironmentProfile.BaseOxyMultiplier', 1],
   suitHazardMul: ['SuitStats.HazardOxyDamageMultiplier', 1],
   bottleRestore: ['OxygenConsumable.RestoreAmount', 0],
   bottleHold: ['OxygenConsumable.UseHoldDuration', 0],
@@ -53,7 +52,6 @@ const OPTIONAL = {
   towHold: ['TowProfile.AttachDuration', 0],
   rope: ['TowProfile.RopeLength', Infinity],
   towSpeed: ['TowProfile.SoloSpeedMultiplier', 1],             // greybox chơi một mình
-  towOxy: ['TowProfile.TowOxyMultiplier', 1],
   receipt: ['TowProfile.ReceiptRadius', 0],
   towDash: ['TowProfile.DashWhileTowing', false],
 };
@@ -74,7 +72,7 @@ export function loadParams(params) {
 }
 
 // Chỉ liệt kê khóa mà thiếu thì tính năng tắt. Hệ số thiếu dùng 1 hoặc quay mặt ngay, không cần báo.
-const NEUTRAL = new Set(['turnSpeed', 'envMul', 'suitHazardMul', 'bottleStart', 'returnNeedsExit', 'towSpeed', 'towOxy', 'towDash', 'suitCombatMul']);
+const NEUTRAL = new Set(['turnSpeed', 'suitHazardMul', 'bottleStart', 'returnNeedsExit', 'towSpeed', 'towDash', 'suitCombatMul']);
 export function missingOptional(params) {
   return Object.entries(OPTIONAL)
     .filter(([name, [key]]) => !NEUTRAL.has(name) && (readParam(params, key) ?? null) === null)

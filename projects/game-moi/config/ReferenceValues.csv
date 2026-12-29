@@ -1,6 +1,6 @@
 ﻿Table,RowID,Field,Value,Status,Source,Note
-OxygenProfile,oxy_lv0,OxygenCapacity,330,REFERENCE,GDD gốc / CFG-02/05,"330/450 từ GDD gốc; các cấp sau baseline tổng hợp, chưa cân bằng."
-OxygenProfile,oxy_lv1,OxygenCapacity,450,REFERENCE,GDD gốc / CFG-02/05,"330/450 từ GDD gốc; các cấp sau baseline tổng hợp, chưa cân bằng."
+OxygenProfile,oxy_lv0,OxygenCapacity,360,LOCKED,Lead 2026-12-29 GD-179,"GDD gốc 330"
+OxygenProfile,oxy_lv1,OxygenCapacity,480,LOCKED,Lead 2026-12-29 GD-179,"GDD gốc 450"
 OxygenProfile,oxy_lv2,OxygenCapacity,600,PROTOTYPE,CFG-02/05 — baseline đề xuất,"330/450 từ GDD gốc; các cấp sau baseline tổng hợp, chưa cân bằng."
 OxygenProfile,oxy_lv3,OxygenCapacity,780,PROTOTYPE,CFG-02/05 — baseline đề xuất,"330/450 từ GDD gốc; các cấp sau baseline tổng hợp, chưa cân bằng."
 OxygenProfile,oxy_lv4,OxygenCapacity,1000,PROTOTYPE,CFG-02/05 — baseline đề xuất,"330/450 từ GDD gốc; các cấp sau baseline tổng hợp, chưa cân bằng."

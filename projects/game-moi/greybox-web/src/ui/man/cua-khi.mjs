@@ -36,14 +36,14 @@ export function dung(mo, lam = {}) {
 
 const DAU = {
   phu: 'Chuyến sáng', xuatPhat: { chu: 'Sẵn sàng', ok: true, lyDo: null },
-  boDo: { oxy: 330, kg: 30, tocDo: 6 }, binh: { n: 0, max: 0, kho: 0 },
+  boDo: { oxy: 360, kg: 30, tocDo: 6 }, binh: { n: 0, max: 0, kho: 0 },
   o: [{ so: 1, ten: 'Plasma Tether', khoa: true, chon: false }, { so: 2, ten: 'Mining Drill', khoa: false, chon: false }, { so: 3, ten: 'Trống', khoa: false, chon: true }, { so: 4, ten: 'Trống', khoa: false, chon: false }],
   kho: [{ id: 'khoan', ten: 'Mining Drill', daDeo: true }],
 };
 export const mau = {
   'Ngày đầu': DAU,
   'Đủ đồ': {
-    ...DAU, boDo: { oxy: 450, kg: 40, tocDo: 6.5 }, binh: { n: 1, max: 2, kho: 5 },
+    ...DAU, boDo: { oxy: 480, kg: 40, tocDo: 6.5 }, binh: { n: 1, max: 2, kho: 5 },
     kho: ['Mining Drill', 'Stasis Gun', 'Plasma Rifle', 'Thermal Cutter', 'Salvage Cutter'].map((ten, i) => ({ id: ten, ten, daDeo: i < 3 })),
   },
   'Đêm, bị khóa': { ...DAU, phu: 'Chuyến đêm', xuatPhat: { chu: 'Đi đêm', ok: false, lyDo: 'Đi đêm mở sau đơn hướng dẫn' } },

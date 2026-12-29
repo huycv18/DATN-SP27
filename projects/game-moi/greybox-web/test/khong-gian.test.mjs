@@ -11,7 +11,7 @@ const sang = (hex) => [1, 3, 5].reduce((s, i) => s + parseInt(hex.slice(i, i + 2
 
 test('tâm trạng: đúng số ở mốc, đổi liền giữa hai mốc, ngoài hai đầu giữ nguyên', () => {
   assert.equal(tamTrang(MOOD, 0).SkyTop.toUpperCase(), '#3A4A9C');
-  assert.equal(tamTrang(MOOD, 9999).SkyTop.toUpperCase(), '#121A40');
+  assert.equal(tamTrang(MOOD, 9999).SkyTop.toUpperCase(), '#182250');
   assert.equal(tamTrang(MOOD, 250).StarPercent, 35);
   assert.equal(tamTrang(MOOD, 155).StarPercent, 67.5);
   let cu = tamTrang(MOOD, 0);
@@ -21,7 +21,7 @@ test('tâm trạng: đúng số ở mốc, đổi liền giữa hai mốc, ngoà
     assert.ok(sang(cu.SkyTop) - sang(m.SkyTop) < 14, `nhảy màu ở ${d} u`);
     cu = m;
   }
-  assert.ok(tamTrang(MOOD, 9999).NightFactor >= 0.85, 'đêm khu Xa không tối hơn ngày quá 15%');
+  assert.ok(tamTrang(MOOD, 9999).NightFactor >= 0.6, 'đêm khu Xa không tối hơn mức ở do-sau-thi-giac.md 5.1');
   assert.ok(MOOD.every((m) => m.DustFrontPercent <= 8), 'bụi trước người không che đòn');
 });
 
