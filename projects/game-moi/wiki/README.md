@@ -12,6 +12,7 @@ Trang tra cứu cho người chơi, chỉ gồm những gì chơi được ở c
 | Thứ trên wiki | Nguồn |
 |---|---|
 | Giá, chỉ số, công thức, rơi đồ, đòn đánh | `config/chuong-1/*.csv` (số game đang chạy) |
+| Số hazard | `ban-giao/greybox-web/greybox-map.json` (config/chuong-1 chưa có bảng này) |
 | Phím, tay cầm, cảm ứng | `greybox-web/src/data/chi-dan.mjs` |
 | Tên dụng cụ | `greybox-web/src/data/so-tam.mjs` |
 | Mô tả, hành vi, cách né, việc của từng khoang | Viết tay trong `xuat-wiki.mjs` |
@@ -32,6 +33,8 @@ Link: https://claude.ai/artifact/DpJKfUbVkGY29EGuA6dXme (đăng 2026-11-26). M�
 Đăng lại sau khi sửa wiki: chạy `node projects/game-moi/tools/xuat-wiki.mjs --artifact <thư mục>`, rồi nhờ Claude đăng lại đúng link trên với file `index.html` và các ảnh trong `anh/`. Link trong trang dùng dạng `#loai--MA` vì khung chỉ giữ hash chữ, số, gạch nối.
 
 ## Web công khai (GitHub Pages)
+
+**Đã gỡ 2026-12-29** (Lead: "Gỡ trang wiki cũ trên GitHub Pages xuống đi"), nhánh `gh-pages` còn giữ. Muốn đăng lại phải được Lead bảo, dựng bản mới rồi mới bật Pages.
 
 Link: https://huycv18.github.io/DATN-SP27/ (bật 2026-11-26, Lead: "Cho đẩy và bật"). Ai có link cũng xem được, không cần đăng nhập. Trang chạy từ nhánh `gh-pages`, nhánh này chỉ chứa bản dựng, không có lịch sử chung với `main`.
 
