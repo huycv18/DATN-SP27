@@ -15,10 +15,11 @@ const { e, h, doi, goc } = t;
 let ma = 0;
 const cho = {}; // chỗ Việt trên ảnh [x, y, bề rộng khung cắt], để cắt ảnh cận cảnh thứ tự che
 // Tâm trụ ở (48, 6). Mỗi cảnh: chỗ Việt đứng, tính từ trụ. Đầu trùm luôn nhìn về Việt.
-const CANH = { 'nhin-truoc': [-2.6, -2.4], 'nhin-trai': [-3.4, 1.0], 'nhin-phai': [2.0, -3.2], 'nhin-sau': [2.4, 2.6], 'truoc-xuc-tu-sau-than': [-0.45, 2.3], 'sau-xuc-tu': [0.9, -3.0], 'truoc-xuc-tu': [-0.9, -3.0] };
+const CANH = { 'nhin-truoc': [-2.6, -2.4], 'nhin-trai': [-3.4, 1.0], 'nhin-phai': [2.0, -3.2], 'nhin-sau': [2.6, 2.6], 'viet-truoc-than': [-1.7, -1.7], 'viet-sau-than': [1.9, 1.5], 'viet-trai-than': [-1.75, 1.75], 'viet-phai-than': [2.1, -1.4], 'viet-giua-than-va-xuc-tu': [-0.55, 2.2], 'viet-sau-xuc-tu': [1.0, -3.0] };
 const DAT = `(async()=>{
   const { taoScrapmaw } = await import('/greybox-web/src/trum-3d/scrapmaw.mjs');
   const c = greybox.ctx, nv = c.render.nhanVat, cv = document.querySelector('canvas'), g = cv.getContext('2d');
+  const lt = new Image(); lt.src = '/greybox-web/anh/tam-concept/D/CORE_phong_p1.webp'; await lt.decode();
   const V = window.V = { trum: null, dung3d: false, ms: [], moi: false };
   const ds = c.creatures.filter((o) => o.speciesId === 'BS-1');
   Object.defineProperty(c, 'creatures', { get: () => (V.dung3d ? [] : ds), set() {}, configurable: true });
@@ -29,16 +30,16 @@ const DAT = `(async()=>{
   const ve = nv.ve; // chỉ vẽ đè ở khung mà game có vẽ lại cảnh
   nv.ve = function (...a) { V.moi = true; return ve.apply(this, a); };
   const vong = () => {
+    requestAnimationFrame(vong);
     if (V.dung3d && V.moi) {
-      V.trum ??= taoScrapmaw(nv.doNghe);
+      V.trum ??= taoScrapmaw(nv.doNghe, (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h }));
       const p = c.player, b = c.boss, hinh = nv.hinh, q = nv.doNghe.gl.getContext(), xa = () => q.readPixels(0, 0, 1, 1, q.RGBA, q.UNSIGNED_BYTE, new Uint8Array(4)); // chờ card vẽ xong
       if (V.do) xa();
       const t0 = performance.now();
-      V.trum.ve(g, V.eye ?? c.camera, b, { nhin: Math.atan2(p.z - b.z, p.x - b.x), phong: c.map.zones.find((z) => z.id === 'C6'), nguoi: { x: p.x, z: p.z, hinh, dat: (k) => k.drawImage(hinh.anh, hinh.x, hinh.y, hinh.canh, hinh.canh) } });
+      V.trum.ve(g, V.eye ?? c.camera, b, { nhin: V.nhin ?? Math.atan2(p.z - b.z, p.x - b.x), tho: V.tho ?? null, tru: (k) => { const z = c.camera.toScreen(b.x, b.z, 0), t = 108 * c.camera.scale() / 162; k.drawImage(lt, z.x - lt.width * t / 2, z.y + 111.7 * t - lt.height * t, lt.width * t, lt.height * t); }, phong: c.map.zones.find((z) => z.id === 'C6'), nguoi: { x: p.x, z: p.z, hinh } });
       if (V.do) { const js = performance.now() - t0; xa(); V.ms.push([performance.now() - t0, js]); }
     }
     V.moi = false;
-    requestAnimationFrame(vong);
   };
   requestAnimationFrame(vong);
   return 1;
@@ -55,13 +56,13 @@ try {
     await h.js(DAT); await h.js(`V.size=${dt ? 3.6 : 5.7};V.dat(${CANH['nhin-truoc']})`); await h.cho(dt ? 7 : 3); // cỡ khung thật trong trận, cầm Plasma Tether
     const chup = async (f) => writeFileSync(join(RA, `${ten}-${f}.png`), await e.chup());
     for (const f of ['nhin-truoc', 'nhin-trai', 'nhin-phai', 'nhin-sau']) { await h.js(`V.dat(${CANH[f]});1`); await h.cho(0.8); await chup(`2d-${f}`); }
-    await h.js('V.dung3d=true;1'); await h.cho(0.8);
+    await h.js(`V.dat(${CANH['nhin-truoc']});1`); await h.cho(0.2); await h.js('V.dung3d=true;1'); // thân bắt đầu từ dáng nghỉ await h.cho(0.8);
     for (const [f, o] of Object.entries(CANH)) {
       await h.js(`V.dat(${o});1`); await h.cho(0.45); await chup(f);
-      if (f.includes('xuc-tu')) (cho[ten] ??= []).push(await h.js('(()=>{const c=greybox.ctx,q=c.camera.toScreen(c.player.x,c.player.z,0.5),k=document.querySelector("canvas").getBoundingClientRect().height*devicePixelRatio/1080;return [q.x*k,q.y*k,640*k].map(Math.round)})()'));
+      if (f.startsWith('viet')) (cho[ten] ??= {})[f] = (await h.js('(()=>{const c=greybox.ctx,q=c.camera.toScreen(c.player.x,c.player.z,0.5),k=document.querySelector("canvas").getBoundingClientRect().height*devicePixelRatio/1080;return [q.x*k,q.y*k,640*k].map(Math.round)})()'));
     }
-    await h.js('V.ms=[];V.do=1;1'); await h.cho(2);
-    console.log(ten, await h.js("(()=>{const a=V.ms.map((v)=>v[0]).sort((x,y)=>x-y),js=V.ms.map((v)=>v[1]).sort((x,y)=>x-y);const gl=greybox.ctx.render.nhanVat.doNghe.gl;return JSON.stringify({khung:a.length,js:+js[js.length>>1]?.toFixed(2),giua:+a[a.length>>1]?.toFixed(1),p95:+a[Math.floor(a.length*.95)]?.toFixed(1),tamGiac:V.trum.khoi.tamGiac(),khungGL:[gl.domElement.width,gl.domElement.height],size:greybox.ctx.camera.size,canvas:[document.querySelector('canvas').width,document.querySelector('canvas').height],may:(()=>{const q=gl.getContext(),x=q.getExtension('WEBGL_debug_renderer_info');return x&&q.getParameter(x.UNMASKED_RENDERER_WEBGL)})(),loi:__loi})})()"));
+    await h.js('V.ms=[];V.do=1;V.tho=0;V.dong=setInterval(()=>{V.tho+=0.016},16);1'); await h.cho(2); // đo lúc đang thở, mọi đỉnh tính lại mỗi khung
+    console.log(ten, await h.js("(()=>{const a=V.ms.map((v)=>v[0]).sort((x,y)=>x-y),js=V.ms.map((v)=>v[1]).sort((x,y)=>x-y);const gl=greybox.ctx.render.nhanVat.doNghe.gl;return JSON.stringify({khung:a.length,js:+js[js.length>>1]?.toFixed(2),giua:+a[a.length>>1]?.toFixed(1),p95:+a[Math.floor(a.length*.95)]?.toFixed(1),tamGiac:V.trum.khoi.tamGiac(),khungGL:[gl.domElement.width,gl.domElement.height],size:greybox.ctx.camera.size,canvas:[document.querySelector('canvas').width,document.querySelector('canvas').height],may:(()=>{const q=gl.getContext(),x=q.getExtension('WEBGL_debug_renderer_info');return x&&q.getParameter(x.UNMASKED_RENDERER_WEBGL)})(),loi:__loi.slice(0,3)})})()"));
   }
   writeFileSync(join(RA, 'cho.json'), JSON.stringify(cho));
 } catch (l) { console.log('LỖI', l.message, await h.js('JSON.stringify(window.__loi)').catch(() => '')); ma = 1; } finally { await t.dong(); }

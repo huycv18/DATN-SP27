@@ -1,55 +1,82 @@
-// Khối thô Scrapmaw 3D (GD-163): trần tam giác, vỏ viền không lộn mặt, cổ và xúc tu nối đúng chỗ ở mọi hướng.
+// Khối thô Scrapmaw 3D (GD-163): trần tam giác, mặt không lộn, thân theo số đo của Art, đầu quay đủ vòng không giật, mẫu không lọt vào mã chung.
+import { readdirSync, readFileSync } from 'node:fs';
 import { test, assert } from './khung.mjs';
 import * as T from '../thu-vien/three.module.js';
 import { taoDoNghe } from '../src/nhan-vat/khoi.mjs';
-import { taoKhoi, duongCo, duongXucTu, SO } from '../src/trum-3d/khoi.mjs';
+import { taoKhoi, duongThan, gocXucTu, vongXucTu, DAI_THAN, NHOM, SO } from '../src/trum-3d/khoi.mjs';
 
-const NEO = [{ id: 'NEO-N', x: 0, z: 6, h: 1.35 }, { id: 'NEO-S', x: 0, z: -6, h: 1.35 }, { id: 'NEO-E', x: 8, z: 0, h: 1.35 }];
+const NEO = [{ id: 'NEO-N', x: 0, z: 6, h: 1.3 }, { id: 'NEO-S', x: 0, z: -6, h: 1.3 }, { id: 'NEO-E', x: 8, z: 0, h: 1.3 }];
+const RA_CAMERA = (-135 * Math.PI) / 180;
 
-test('Khối thô không quá 15 nghìn tam giác kể cả vỏ viền, và mặt quay ra ngoài', () => {
+test('Khối thô không quá 15 nghìn tam giác kể cả vỏ viền, mặt quay ra ngoài ở mọi hướng nhìn, đỉnh nào cũng có nhóm', () => {
   const k = taoKhoi(T, taoDoNghe(T));
-  k.datNeo(NEO);
-  k.datDau(1);
+  const [a, b, c, na] = [0, 1, 2, 3].map(() => new T.Vector3());
+  for (let d = 0; d < 360; d += 30) {
+    k.dat({ neo: NEO, nhin: RA_CAMERA + (d * Math.PI) / 180, tho: d / 40 });
+    k.goc.traverse((m) => {
+      const g = m.geometry;
+      if (!g?.attributes.mau) return;
+      let [sai, tong] = [0, 0];
+      for (let i = 0; i < g.index.count; i += 3) {
+        const v = [0, 1, 2].map((j) => g.index.getX(i + j));
+        a.fromBufferAttribute(g.attributes.position, v[0]); b.fromBufferAttribute(g.attributes.position, v[1]); c.fromBufferAttribute(g.attributes.position, v[2]);
+        const mat = b.sub(a).cross(c.sub(a));
+        assert.ok(Number.isFinite(mat.length()));
+        if (mat.length() < 1e-7) continue;
+        na.set(0, 0, 0);
+        for (const q of v) na.add(a.fromBufferAttribute(g.attributes.normal, q));
+        tong++;
+        if (mat.dot(na) < 0) sai++;
+      }
+      assert.ok(sai <= tong * 0.02, `hướng ${d}: ${sai} trên ${tong} mặt lộn, nhóm ${NHOM[g.attributes.nhom.getX(0)]}`);
+      for (let i = 0; i < g.attributes.nhom.count; i++) assert.ok(g.attributes.nhom.getX(i) >= 0);
+    });
+  }
   const n = k.tamGiac();
   console.log(`            ${n} tam giác`);
   assert.ok(n <= 15000, `${n}`);
-  const [a, b, c, na] = [0, 1, 2, 3].map(() => new T.Vector3());
-  k.goc.traverse((m) => {
-    const g = m.geometry;
-    if (!g?.attributes.mau) return;
-    let [sai, tong] = [0, 0];
-    for (let i = 0; i < g.index.count; i += 3) {
-      const [p, q, r] = [0, 1, 2].map((j) => g.index.getX(i + j));
-      a.fromBufferAttribute(g.attributes.position, p); b.fromBufferAttribute(g.attributes.position, q); c.fromBufferAttribute(g.attributes.position, r);
-      const mat = b.sub(a).cross(c.sub(a));
-      if (mat.length() < 1e-7) continue;
-      na.set(0, 0, 0);
-      for (const v of [p, q, r]) na.add(a.fromBufferAttribute(g.attributes.normal, v));
-      tong++;
-      if (mat.dot(na) < 0) sai++;
-    }
-    assert.ok(sai <= tong * 0.01, `${sai} trên ${tong} mặt lộn`);
-  });
 });
 
-test('Đầu quay đủ vòng: gốc cổ luôn cắm trong vòng quấn, ngọn cổ ở trên trụ', () => {
-  for (let d = 0; d < 360; d += 15) {
-    const g = (d * Math.PI) / 180;
-    const ds = duongCo(g);
-    const [x, , z] = ds.at(-1);
-    assert.ok(Math.hypot(x, z) < 0.5, 'ngọn cổ ở trên trụ');
-    const [t, , n] = ds[1];
-    assert.ok(t * Math.cos(g) + n * Math.sin(g) > 1, 'cuộn trên trượt theo hướng nhìn');
-    assert.ok(Math.abs(Math.hypot(ds[0][0], ds[0][2]) - SO.vong.R) < 0.1, 'gốc cổ nằm trong vòng quấn');
+test('Lúc nghỉ thân đi đúng 15 mốc của Art, dài 14,4 u', () => {
+  assert.ok(Math.abs(DAI_THAN - 14.4) < 0.1, `${DAI_THAN}`);
+  const duong = duongThan(0, 0);
+  for (const m of SO.than) {
+    let gan = 9;
+    for (let v = 0; v <= 1; v += 0.002) { const q = duong(v); gan = Math.min(gan, Math.hypot(...[0, 1, 2].map((i) => q[i] - m[i]))); }
+    assert.ok(gan < 0.03, `${m}: ${gan}`);
   }
 });
 
-test('Xúc tu đi từ trong thân tới tâm tấm neo và võng ở giữa', () => {
+test('Đầu quay đủ vòng: khúc dưới chỉ trượt khi lệch quá 60 độ, gốc xúc tu trượt liền', () => {
+  const k = taoKhoi(T, taoDoNghe(T));
+  const dau = k.dat({ neo: [], nhin: RA_CAMERA });
+  const mot = k.dat({ neo: [], nhin: RA_CAMERA + 1 });
+  assert.ok(Math.abs(mot.gDuoi - dau.gDuoi) < 1e-9, 'lệch 57 độ thì đuôi đứng yên');
+  let truoc = null;
+  for (let d = 0; d <= 720; d += 1) {
+    const { gDuoi, gDau } = k.dat({ neo: [], nhin: RA_CAMERA + (d * Math.PI) / 180 });
+    const lech = Math.atan2(Math.sin(gDau - gDuoi), Math.cos(gDau - gDuoi));
+    const duong = duongThan(gDuoi + lech, gDuoi);
+    const nay = NEO.map((n) => gocXucTu(duong, [n.x, n.z].map((v) => v / Math.hypot(n.x, n.z))));
+    if (truoc) nay.forEach((q, i) => assert.ok(Math.hypot(...[0, 1, 2].map((j) => q[j] - truoc[i][j])) < 0.25, `${NEO[i].id} nhảy ở ${d} độ`));
+    truoc = nay;
+  }
+});
+
+test('Xúc tu loe ra ở gốc, thon về neo, võng ở giữa và không chạm sàn', () => {
+  const duong = duongThan(-Math.PI / 4, -Math.PI / 4);
   for (const n of NEO) {
-    const ds = duongXucTu(n);
-    assert.ok(Math.hypot(ds[0][0], ds[0][2]) < SO.vong.R + SO.vong.r);
-    assert.ok(Math.hypot(ds.at(-1)[0] - n.x, ds.at(-1)[1] - n.h, ds.at(-1)[2] - n.z) < 1e-9);
-    assert.ok(ds[3][1] < (ds[0][1] + ds.at(-1)[1]) / 2 - 0.2);
-    assert.ok(Math.min(...ds.map((q) => q[1] - q[3])) > 0, 'không chìm xuống sàn');
+    const ds = vongXucTu(duong, n);
+    const cuoi = ds.at(-1);
+    assert.ok(Math.hypot(cuoi.p[0] - n.x, cuoi.p[1] - n.h, cuoi.p[2] - n.z) < 1e-9);
+    assert.ok(ds[0].r > 0.5 && cuoi.r === SO.xucTu.ngon && ds[0].r > 2 * cuoi.r);
+    assert.ok(Math.min(...ds.slice(3).map((q) => q.p[1] - q.r)) > 0, n.id);
+  }
+});
+
+test('Mã chung không import tĩnh tới mẫu Scrapmaw 3D', () => {
+  const src = new URL('../src/', import.meta.url);
+  for (const f of readdirSync(src, { recursive: true }).map((p) => p.replaceAll('\\', '/')).filter((p) => p.endsWith('.mjs') && !p.startsWith('trum-3d/'))) {
+    assert.ok(!/^\s*(?:import|export)[^;(]*from\s*['"][^'"]*trum-3d/m.test(readFileSync(new URL(f, src), 'utf8')), f);
   }
 });
