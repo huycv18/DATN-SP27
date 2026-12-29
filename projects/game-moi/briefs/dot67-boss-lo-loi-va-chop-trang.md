@@ -17,7 +17,7 @@ Slug: `game-moi`. Người giao: GDM, 2026-12-29. Nhánh: main. Lead:
 1. **Lõi chỉ lộ khi Scrapmaw lao đầu vào vách phòng.** Không còn đường nào khác. Bỏ cửa sổ B: điện của lõi phòng vẫn đánh người chơi, không làm Scrapmaw lộ lõi.
 2. **Đâm vách lúc nào cũng lộ lõi, không đâm thì không lộ.** Người chơi chỉ cần học một câu. Vậy các cú trước cú cuối phải hãm bằng càng và dừng trước vách, không được chạm.
 3. **Cú cuối lao hết đà tới vách**, không dừng giữa phòng. Lấy đà phải khác hẳn các cú trước: gầm, thu người sâu hơn, lâu hơn một chút nếu cần.
-4. Cú cuối trúng người chơi thì hãm lại, không đâm vách, không lộ. Trụ lõi phòng giữ luật 68e.
+4. Cú cuối trúng người chơi thì hãm lại, không đâm vách, không lộ. **Đâm trúng trụ lõi phòng cũng tính là đâm, cũng lộ** (GDM, PROPOSED): người chơi đứng trước trụ rồi né. Luật 68e vẫn giữ: nấp sau trụ thì nó không lao. Bỏ vòng nét đứt cam quanh trụ, vì không còn dụ nó vào vùng phóng điện.
 5. **Cú đâm phải thấy và nghe được:** đầu húc sát vách không hở, thân dồn lại, vỏ nứt bung ra vì va đập, mảnh vỡ, bụi, tiếng nặng, choáng váng suốt lúc lộ. Hết giờ thì lắc đầu, sập vỏ, rồi ra đòn khép. Không rung màn.
 6. Gợi ý cho người chơi: dòng nhiệm vụ "Bắn lõi khi vỏ mở" đổi thành "Dụ nó đâm vào tường rồi bắn lõi". Dòng của gd-ux nếu cần gọn hơn.
 7. Giữ độ khó như bảng sim hiện có. Mất cửa sổ B thì bù bằng thời gian lộ lõi, không bù bằng cách nới điều kiện mở.
