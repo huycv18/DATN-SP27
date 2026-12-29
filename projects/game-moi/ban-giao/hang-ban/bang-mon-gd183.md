@@ -88,3 +88,75 @@ Giá trung bình tăng 56%. Nếu số đơn mỗi phiên giữ nguyên và kho 
 | `sim/cang-tam.mjs`, `sim/chuong-1.mjs` | Công thức hai nguyên liệu, giá mới | gd-economy, gd-tech |
 | `greybox-web/src` (trade/menu, trade/so-tam, render/cang-hud, ui/man/cang, chuan-bi-ban, bao-cao, buoi-toi, game/muc-tieu, tools/cheat) và `test/` | Mã CGO-114, công thức nhiều nguyên liệu, tên, chuyển bản lưu có CGO-104 tồn kho | dev |
 | `ban-giao/art/`, `greybox-web/anh/bang-anh.json`, `ban-giao/unity/` | Mười hình mới theo cột Dáng, thay đề hình GD-180 | Art Lead |
+
+## 6. Ý kiến gd-quan (bước 2, 2026-12-29)
+
+**Kết luận:** xoay kịp. Hai nguyên liệu không thêm việc nào trong phiên, vì mọi thứ nạp hết lúc bấm mở (G10, G14). Giữ cả mười món và menu bốn ô. Nên rút giây chế ba món chậm. Không cần luật mới.
+
+### 6.1. Có xoay kịp trong phiên không
+
+Trong phiên, người chơi chỉ thấy thành phẩm. Máy tự lấy nguyên liệu, nên thứ quyết định là giây chế, không phải số nguyên liệu.
+
+Đo bằng hàm `phien()` của `sim/chuong-1.mjs`, thay giá và giây chế trong bộ nhớ. Một người trung bình, 21 hoặc 22 suất, Driftlife 2 sao, 300 lượt mỗi hàng, seed 183. Đây là phép tính trên mô hình, chưa chơi thật.
+
+| Menu | Giây chế trung bình | Đơn giao | Đơn hỏng | Suất nạp mà mất | Tally |
+|---|---|---|---|---|---|
+| Hiện nay: phế liệu, cáp, quặng, Driftmoth | 7,7 | 20,8 | 0,0 | 1,2 | 1.032 |
+| Hiện nay, chậm nhất: đồ Trái Đất, Skitter Ray, Sting Krill, Arc Eel | 14,7 | 15,5 | 1,8 | 5,8 | 1.644 |
+| Mới, nhanh: Vá, Võng, Nước khoáng, Đèn | 7,5 | 20,9 | 0,0 | 1,1 | 1.287 |
+| Mới, vừa: Chuông, Túi, Mắm, Đèn | 10,6 | 19,4 | 0,0 | 2,6 | 2.258 |
+| Mới, chậm nhất: Pin, Đài, Túi, Mắm | 15,0 | 15,4 | 1,9 | 5,8 | 2.685 |
+
+Menu mới không khó hơn menu hiện nay. Đơn hỏng ở menu chậm nhất là lỗi có sẵn: ba tàu cùng gọi món dài thì tàu thứ ba hết 45 giây kiên nhẫn trước khi tới lượt. Món trộn đắt nhất lại là món chậm nhất, nên người chơi sẽ gặp lỗi này thường hơn. Đề nghị rút giây chế:
+
+| Pin lươn điện, Đài radio, Túi da đuối | Đơn hỏng, trung bình | Đơn hỏng, người mới | Suất mất | Tally |
+|---|---|---|---|---|
+| 20, 15, 14 giây (bảng 1) | 1,9 | 2,2 | 5,8 | 2.685 |
+| 18, 12, 12 giây | 0,6 | 1,1 | 4,5 | 3.083 |
+| **16, 12, 12 giây (đề nghị)** | 0,2 | 0,6 | 4,0 | 3.190 |
+
+Hai người thì máy chạy 78 tới 87% phiên với menu vừa và chậm, đơn giao gần như không tăng so với một người. Đây cũng là chuyện có sẵn (một máy cho mọi số người, LOCKED).
+
+### 6.2. Nạp trước phiên khi hai món dùng chung một thứ
+
+Dùng luật G11: cộng dồn nhu cầu của cả menu rồi mới so với kho. Vượt kho thì chưa mở được, màn hình chỉ rõ thiếu gì, thiếu bao nhiêu. Người chơi tự bớt món nào thì bớt, game không tự chia hộ.
+
+Ví dụ: kho có 5 Bo mạch. Đặt 3 Đài radio và 3 Pin lươn điện là cần 6. Nút mở khóa, ghi "Bo mạch thiếu 1".
+
+Sáu thứ dùng chung là Mảnh vỏ, Dây cáp, Quặng sắt, Bo mạch, Băng đục và Đồ Trái Đất. Để người chơi thấy trước khi vượt, màn chuẩn bị cần:
+- Mỗi món hiện hai hình nguyên liệu kèm số cần trên số có.
+- Tăng món này thì số suất tối đa của món kia giảm theo ngay.
+
+### 6.3. Hết nguyên liệu giữa phiên
+
+Không xảy ra. Nguyên liệu của mọi suất đã nằm trong máy từ đầu, nên đơn đã nhận luôn đủ đồ để làm (công thức cân bằng ở B3). Thứ hết giữa phiên là **suất**: menu còn lại ghi "Hết", tàu tới sau không gọi món đó nữa. Hết cả bốn món thì phiên đóng sớm (G22, G62).
+
+Nạp thừa thì đau hơn trước: một suất Pin lươn điện không bán được là mất cả con Arc Eel và Bo mạch (G12, LOCKED). Báo cáo cuối phiên nên ghi mất theo món, không ghi rời từng nguyên liệu.
+
+### 6.4. Món có con sống: hết 3 sao thì sao
+
+Báo hết riêng 3 sao, không tự dùng con sao thấp hơn. Luật đang có đã đủ:
+- Số lượng đặt riêng cho từng phẩm cấp lúc chuẩn bị (G6). Cả món vẫn chỉ chiếm một ô menu (G7, LOCKED D-GDD-03).
+- Tàu gọi đúng một phẩm cấp và chỉ nhận đúng phẩm cấp đó (G20, G32).
+- Hết suất 3 sao thì tàu sau chỉ gọi các phẩm cấp còn suất của món.
+
+Tự thay bằng con 2 sao sẽ sai giá, vì tàu gọi 3 sao trả giá 3 sao.
+
+### 6.5. Món nên giữ, đổi, để ý
+
+| Món | Ý kiến |
+|---|---|
+| Cả mười món | Giữ, không bỏ món nào |
+| Nước khoáng lạnh | Giữ. Bỏ thì Quặng sắt chỉ còn một món, trái luật 2 của đề. Túi chườm lạnh còn dễ lẫn bóng với Túi da đuối |
+| Đài radio, Pin lươn điện | Giữ. Cả hai cần Bo mạch, thành lựa chọn thật lúc chuẩn bị. Không tranh với sửa phòng: khi được bán hai món này thì mọi phòng cần Bo mạch đã sửa xong, động cơ giai đoạn 1 không dùng Bo mạch. Còn tranh với nâng cấp (qua COM-104) |
+| Đèn bướm đêm, Chuông gió | Hai món đều có vòng treo trên và khung rỗng dưới. Trong bong bóng đơn không có tên món, nên Art cần thử hai hình cạnh nhau ở 26 px |
+| Đèn bướm đêm, Miếng vá tàu, Chảo sắt, Nước khoáng lạnh | Dùng Mảnh vỏ và Quặng sắt, là hai thứ động cơ giai đoạn 1 cần nhiều nhất (24 và 16). Rủi ro bán hết đồ sửa nằm ở đây, không ở Bo mạch |
+
+### 6.6. Việc cho bước sau
+
+| Ai | Việc |
+|---|---|
+| gd-economy | Giá: menu toàn món trộn ra gấp khoảng 1,6 lần menu cũ cùng loại (2.685 so với 1.644), vượt xa mức lệch 10% của đề. Rút giây chế còn đẩy lên nữa. Phải chỉnh giá sau khi chốt giây chế |
+| gd-economy | `lapMenu()` trong `sim/chuong-1.mjs` chỉ đọc dòng nguyên liệu đầu tiên của mỗi công thức (`const [[k, n]]`). Không sửa thì sim bỏ qua nguyên liệu thứ hai và báo sai chuyện kẹt vật liệu. Hai món dùng chung một thứ cũng phải trừ dồn |
+| Dev | `greybox-web/src/trade/menu.mjs`: món có Driftlife đang bỏ qua mọi nguyên liệu khác. `craftable()` chỉ đếm số con, `planMenu()` gặp `continue` sau khi lấy con vật. Không sửa thì bán Pin lươn điện không tốn Bo mạch |
+| gd-ux | Màn chuẩn bị theo mục 6.2. Món có Driftlife có tới bốn dòng phẩm cấp, thêm hai hình nguyên liệu thì cần thử lại ở màn điện thoại |
