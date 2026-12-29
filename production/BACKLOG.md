@@ -188,3 +188,4 @@ Mã lớn nhất đã cấp: GD-129
 | GD-181 | game-moi | Rà bộ câu hướng dẫn: ngày 1 không quá 8 câu, dạy bằng tình huống thay cho chữ. Đề `projects/game-moi/briefs/dot81-ra-bo-huong-dan.md` | gd-ux, gd-combat, gd-qa, rồi Dev | Hai người lạ kể lại đúng ngày 1 | doing |  |
 | GD-182 | game-moi | NPC trong trạm (Ingrid, Linh) thành 3D và đi lại, làm việc, ghé nhau. Đề `projects/game-moi/briefs/dot82-npc-3d-di-lai.md` | gd-character, gd-quan, Art Lead, rồi Dev | Lead xem mẫu Ingrid | doing |  |
 | GD-183 | game-moi | Hàng bán là thành phẩm trộn từ nhiều nguyên liệu, có tên và hình là đồ vật thật. Đề `projects/game-moi/briefs/dot83-thanh-pham-that.md` | gd-items, gd-quan, gd-economy, rồi Art Lead và Dev | Lead duyệt bảng món | doing |  |
+| GD-184 | game-moi | Kịch bản camera: khi nào lại gần, khi nào lùi ra. Đợt đầu bốn tình huống. Đề `projects/game-moi/briefs/dot85-kich-ban-camera.md` | Art Lead, gd-combat, Dev 1, gd-ux | Lead xem clip | doing |  |
