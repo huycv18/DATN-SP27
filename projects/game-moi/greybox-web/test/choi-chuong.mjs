@@ -55,7 +55,12 @@ export const GIUA = 'mua van';
 // tu: điểm mở lại (diem[...] của một lượt trước) để chơi tiếp từ đó. den: 'C1.4' hoặc GIUA thì dừng ở điểm đó.
 // Trả { ket, diem }: ket là kết quả cuối (null nếu dừng sớm), diem là trạng thái sau mỗi lần mở lại.
 // duLieu: mặc định là bản đóng băng. gan(w): gọi sau mỗi lần dựng thế giới, để gắn phép soát.
-export async function choiHetChuong(seed, { tu = null, den = null, duLieu = DU_LIEU, gan = () => {} } = {}) {
+const DUNG = Symbol('dừng ở điểm den');
+export async function choiHetChuong(seed, chon = {}) {
+  const diem = {};
+  try { return await choi(seed, diem, chon); } catch (e) { if (e !== DUNG) throw e; return { ket: null, diem }; }
+}
+async function choi(seed, diem, { tu = null, den = null, duLieu = DU_LIEU, gan = () => {} }) {
   const dung = async () => { const w = await createWorld(duLieu, { seed: 0 }); gan(w); return taoBot(w); };
   let { w, ctx, toi, giuE, buoc } = await dung();
   let game = taoGame(w);
@@ -64,7 +69,6 @@ export async function choiHetChuong(seed, { tu = null, den = null, duLieu = DU_L
   assert.equal(vao.ok, true, vao.lyDo);
   let g = ctx.game;
   const nhatKy = [...(tu?.nhatKy ?? [])];
-  const diem = {};
   let soPhienVan = tu?.soPhienVan;
   let dangBay, thieuGi, veTram, lam, lay, vet, cuu, quaCua, danhBoss, menuTot;
   const nguoiMoi = () => ({ dangBay, thieuGi, veTram, lam, lay, vet, cuu, quaCua, danhBoss, menuTot } = taoNguoiChoi({ ctx, toi, giuE, buoc }, game, { planMenu, products }));
@@ -87,6 +91,7 @@ export async function choiHetChuong(seed, { tu = null, den = null, duLieu = DU_L
     assert.equal(g.where, 'station', `${nhan}: mở lại không về trạm`);
     nhatKy.push(`mở lại ${nhan}: ngày ${g.day}, ${g.phase}, mốc ${daCo().join(' ')}`);
     diem[nhan] = { luu: kho.doc(), game: sach(g), tick: tickCu, soPhienVan, nhatKy: [...nhatKy] };
+    if (nhan === den) throw DUNG;
   };
 
   // Một chuyến theo việc đang làm. Hết pha đi được thì ngủ.
@@ -126,36 +131,49 @@ export async function choiHetChuong(seed, { tu = null, den = null, duLieu = DU_L
     nhatKy.push(`phiên ngày ${g.day}: ${g.lastTrade.tally} Tally, ví ${g.tally}`);
   };
 
-  if (!tu) {
-    await moLai('C1.1');
+  // Mỗi bước chỉ làm khi ván chưa qua bước đó, nên chơi tiếp được từ bản lưu ở bất kỳ mốc nào (bảng cheat, GD-159).
+  if (!tu) await moLai('C1.1');
+  if (!g.milestones['C1.2']) {
     toiKhiDu('RPR-KH04', () => game.sua(ctx, 'KH04'));
     assert.ok(g.milestones['C1.2']);
     await moLai('C1.2');
+  }
+  if (!g.milestones['C1.4']) {
     // Tắt trang giữa chuyến: bỏ chuyến, vẫn chơi tiếp được.
-    if (!game.kiemXuatPhat(ctx).ok) game.ngu(ctx);
-    assert.equal(game.xuatPhat(ctx).ok, true);
-    buoc();
-    await moLai('giữa chuyến');
+    if (!tu) {
+      if (!game.kiemXuatPhat(ctx).ok) game.ngu(ctx);
+      assert.equal(game.xuatPhat(ctx).ok, true);
+      buoc();
+      await moLai('giữa chuyến');
+    }
     for (let n = 0; n < 3 && !g.milestones['C1.4']; n++) chuyen(() => cuu('POD-INGRID'));
     assert.ok(g.milestones['C1.4'], `chưa cứu được Ingrid\n${nhatKy.join('\n')}`);
     await moLai('C1.4');
-    if (den === 'C1.4') return { ket: null, diem };
+  }
+  if (!g.rooms.KH05) {
     toiKhiDu('RPR-KH05', () => game.sua(ctx, 'KH05'));
     await moLai('C1.5');
-    toiKhiDu('RCP-205', () => game.che(ctx, 'RCP-205'));
+  }
+  if (!g.milestones['C1.6']) {
+    if (!g.equipment['TOL-401']) toiKhiDu('RCP-205', () => game.che(ctx, 'RCP-205'));
     assert.equal(g.equipment['TOL-401'], 1);
     for (let n = 0; n < 3 && !g.milestones['C1.6']; n++) chuyen(() => cuu('POD-LINH'));
     assert.ok(g.milestones['C1.6'], `chưa cứu được Linh\n${nhatKy.join('\n')}`);
     await moLai('C1.6');
-
-    toiKhiDu('RPR-KH06', () => game.sua(ctx, 'KH06'));
-    toiKhiDu('RPR-KH07', () => game.sua(ctx, 'KH07'));
+  }
+  if (!g.milestones['C1.7']) {
+    if (!g.rooms.KH06) toiKhiDu('RPR-KH06', () => game.sua(ctx, 'KH06'));
+    if (!g.rooms.KH07) toiKhiDu('RPR-KH07', () => game.sua(ctx, 'KH07'));
     assert.ok(g.milestones['C1.7']);
     await moLai('C1.7');
+  }
+  if (!g.milestones['C1.8']) {
     phien([{ key: 'CGO-101', qty: 1 }]);
     assert.ok(g.milestones['C1.8']);
     await moLai('C1.8');
+  }
 
+  if (!g.rooms.ENG1 && !game.coTrongKho(ctx, 'ENG-101')) {
     // Vật liệu động cơ trước, rồi mới bán lấy tiền van.
     toiKhiDu([{ itemId: 'RES-101', qty: 24 }, { itemId: 'RES-103', qty: 16 }], () => {
       if (!game.kiemChe(ctx, 'RCP-101', 8).ok || !game.kiemChe(ctx, 'RCP-103', 8).ok) return { ok: false };
@@ -169,12 +187,14 @@ export async function choiHetChuong(seed, { tu = null, den = null, duLieu = DU_L
     soPhienVan = g.flags.soPhien - phienDau;
     assert.equal(game.mua(ctx, 'SHP-01').ok, true);
     await moLai(GIUA);
-    if (den === GIUA) return { ket: null, diem };
   }
 
-  for (let n = 0; n < 6 && !g.flags.bossDown; n++) chuyen(danhBoss);
-  assert.ok(g.flags.bossDown, `6 chuyến chưa hạ được Scrapmaw\n${nhatKy.join('\n')}`);
-  await moLai('hạ Scrapmaw');
+  if (!g.flags.bossDown) {
+    for (let n = 0; n < 6 && !g.flags.bossDown; n++) chuyen(danhBoss);
+    assert.ok(g.flags.bossDown, `6 chuyến chưa hạ được Scrapmaw\n${nhatKy.join('\n')}`);
+    await moLai('hạ Scrapmaw');
+  }
+  if (!g.milestones['C1.9']) {
   for (let n = 0; n < 3 && !game.coTrongKho(ctx, 'SMP-191'); n++) {
     chuyen(() => {
       assert.ok(quaCua('cinder'), 'không vào được Cinder');
@@ -191,6 +211,7 @@ export async function choiHetChuong(seed, { tu = null, den = null, duLieu = DU_L
   assert.ok(g.milestones['C1.9']);
   assert.equal(game.xemHetChuong(ctx).ok, true);
   await moLai('C1.9');
+  }
   // Hết chương vẫn chơi tiếp được.
   chuyen(vet);
   assert.deepEqual(game.docBanLuu(kho.doc()), sach(g));
