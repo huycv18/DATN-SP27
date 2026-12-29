@@ -31,6 +31,20 @@ Trả lời bằng số:
 4. Nâng cấp Oxy có đáng mua hơn không. Hiện sim ghi mua Oxy không giúp về đích sớm hơn.
 5. Rủi ro người chơi đứng ở khu Xa lúc Oxy tụt mà không hiểu vì sao.
 
+## C. Càng xa càng khắc nghiệt: một hệ, ba dấu hiệu (gd-world)
+
+Lead nói tiếp 2026-12-29: "Ví dụ với Dave the Diver xuống càng sâu thì Áp lực càng lớn, map càng tối, Oxy giảm càng nhanh".
+
+Một biến duy nhất là quãng cách tới cửa khí, kéo cả ba thứ cùng lúc để người chơi hiểu ngay:
+
+1. **Oxy hao nhanh hơn:** phần B.
+2. **Map tối dần:** nền và vật rắn tối và lạnh dần theo quãng cách, đèn bộ đồ và sinh vật phát sáng nổi lên. Vật nhặt, hazard, báo đòn, viền sinh vật giữ độ sáng, như luật ban đêm ở map.md 2.13 mục 6. Cuối khu Xa ban ngày phải sáng hơn quanh trạm ban đêm, để đêm vẫn là đêm. Đi đêm thì hai mức không cộng quá trần đang có.
+3. **Áp lực:** không thêm chỉ số mới, vì game chỉ có Oxy là mạng (LOCKED D-EXP-04). Áp lực chính là hệ số hao ở mục 1, thêm cảm giác: tiếng thở và nhạc nền dày hơn, mép màn tối hơn. Nâng cấp Vỏ bộ đồ đang có (UPG-ENV-1, 600 Tally, hiện chỉ giảm 10% Oxy mất khi trúng đòn) được giảm thêm phần hao do đi xa. Đo mức giảm một phần ba và một nửa. Giá giữ nguyên.
+
+Không khóa khu Xa bằng nâng cấp: vẫn bay tới được, chỉ là ở được ít hơn (LOCKED K6).
+
+Gd-world viết đường cong tối theo quãng cách và bảng số. Dev làm mẫu sau công tắc, vì ảnh tối đang pha sẵn theo từng mức nên phải làm bằng lớp phủ rẻ, không pha lại ảnh khi bay. Lead xem ảnh gần, giữa, xa rồi mới bật.
+
 ## Tiêu chí
 
 - Người mới bay gần không thất bại nhiều hơn hiện nay quá 2 điểm phần trăm.
