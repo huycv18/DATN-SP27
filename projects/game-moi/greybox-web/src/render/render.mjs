@@ -869,7 +869,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       // Ghép mỗi khung chỉ cho con đang trên màn, gan() còn nhận cả con cách 8 u.
       const [sx, sy, le] = [P.X(cr.x, cr.z), P.Y(cr.x, cr.z), 6 * PX_PER_U];
       const trenMan = visible({ x0: sx - le, x1: sx + le, y0: sy - le, y1: sy + le });
-      if (vo && tam === 'p2') { // rơi xuống, bung quá cỡ rồi về cỡ thật (GD-167)
+      if (vo && tam === 'p2' && !giamChuyenDong()) { // rơi xuống, bung quá cỡ rồi về cỡ thật (GD-167)
         const b = bung(time - bossCu.luc);
         song.nhip = { ...song.nhip, dy: song.nhip.dy + b.cao, sx: song.nhip.sx * b.to, sy: song.nhip.sy * b.to };
       }

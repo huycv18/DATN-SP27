@@ -365,7 +365,7 @@ export function createKhop(makeCanvas) {
       const rig = entry.khop;
       const tiLe = entry.pxPerU / rig.pxPerU;
       const w = rig.khung.w * tiLe;
-      const [lx, ly] = LE_RIENG[ma]?.map((v) => Math.round(v * tiLe)) ?? (ma.startsWith('BS-1') ? [LE_TRUM, LE_TRUM] : [LE, LE]);
+      const [lx, ly] = LE_RIENG[ma]?.map((v) => Math.round(v * tiLe)) ?? (ma === 'BS-1-p2' ? Array(2).fill(Math.round(1.62 * entry.pxPerU)) : ma.startsWith('BS-1') ? [LE_TRUM, LE_TRUM] : [LE, LE]); // phase 2 to gấp 1,67: càng và đuôi vươn xa hơn (GD-167)
       if (!soCua.has(entry)) soCua.set(entry, soMuc += 1);
       const khoaKho = `${soCua.get(entry)}|${khoa}`;
       let canvas = kho.get(khoaKho);

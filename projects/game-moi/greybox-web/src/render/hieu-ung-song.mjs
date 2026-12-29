@@ -9,8 +9,8 @@ const NGUONG = [0.7, 0.3]; // phần HP đổi mức thương tích (combat-drif
 const TIA = 6; // số tia điện tỏa ra của đòn phóng điện
 const KHUC = { x: 86, y: 158, w: 68, h: 88 }; // px, khúc xúc tu đứt trên hình BS-1_NEO-N_broken của Art
 const VIEN_KHUC = [[2, 4], [40, 0], [67, 46], [44, 62], [24, 88], [8, 48]];
-const CAO_LOI = 0.4; // u, tinh thể trong ngực Scrapmaw
-const LECH_LOI = 0.3; // u theo x và ngược z: ở dáng đứng của Art, tinh thể nằm bên phải giữa thân. Dáng khựng thì ở ngay giữa
+const CAO_LOI = 0.67; // u, tinh thể trong ngực Scrapmaw
+const LECH_LOI = 0.5; // u theo x và ngược z: ở dáng đứng của Art, tinh thể nằm bên phải giữa thân. Dáng khựng thì ở ngay giữa
 const CAO_NEO = 0.9; // u
 
 const giua = (c) => ({ x: c.x, z: c.z, h: FLY + creatureHeight(c) / 2 });

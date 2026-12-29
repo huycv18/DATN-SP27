@@ -12,6 +12,7 @@ const GIU = 0.08; // giây hình còn dính vách trong lúc thân đã dội
 const NHA = 0.22; // rồi nhả về theo thân
 const TOI_DA = 3; // u, hình xê nhiều nhất
 const DAU_R = 1; // u, nửa bề ngang đầu
+const LUI = 0.4; // u, hình lùi lúc hãm (GD-167)
 const kep = (v) => Math.max(0, Math.min(1, v));
 
 // Rời tổ (GD-167). doi: giây từ lúc vỡ tổ. Tấm pha 2 hiện ở giây 1,2: rơi từ trên xuống trong 0,3 giây và bung quá cỡ 1,15, gầm, rồi về cỡ thật trước giây 2.
@@ -56,7 +57,7 @@ export function boCham(rig, tu) {
   if (!nguc) return NGUC;
   const [dx, dy] = [tu[0] - nguc.x, tu[1] - nguc.y];
   const dai = Math.hypot(dx, dy);
-  for (let d = Math.min(dai, 320); d > 0; d -= 4) {
+  for (let d = Math.min(dai, 540); d > 0; d -= 4) { // 540 px: tới đầu càng của tấm phase 2
     const [x, y] = [nguc.x + (dx / dai) * d, nguc.y + (dy / dai) * d];
     const b = ds.find((v) => ((x - v.x) / v.rx) ** 2 + ((y - v.y) / v.ry) ** 2 <= 1);
     if (b) return nhomCua(b.ten);
@@ -71,6 +72,7 @@ export function createTrumTrung() {
   let moCu = false;
   let khepLuc = -9;
   let cham = { luc: -9, bo: [] }; // giữ nguyên bộ phận suốt một nhịp chớp
+  let lui = null; // cú hãm đang chạy { k, huong }: hình lùi lại cho thấy rõ là chưa chạm vách
 
   const phong = (ctx, x, z) => ctx.map.zones?.find((v) => x >= v.minX && x <= v.maxX && z >= v.minZ && z <= v.maxZ);
   const tru = (ctx) => ctx.map.solids?.find((s) => s.id === 'CINDER:CORE');
@@ -127,11 +129,15 @@ export function createTrumTrung() {
       if (dam && !(time - dam.luc >= 0 && time - dam.luc < GIU + NHA)) dam = null;
       const a = cr.attack;
       let ham = 0;
+      lui = null;
       // Cú hãm: 1,5 u cuối trước chỗ dừng (WallStopGap) thì càng phóng ra, và giữ thêm 0,25 giây sau khi dừng.
-      if (a && a.name !== VACH && a.name.startsWith('scrapmaw_charge') && (a.phase === 'active' || (a.phase === 'recover' && a.t < 0.25))) {
+      if (a && a.name !== VACH && a.name.startsWith('scrapmaw_charge') && (a.phase === 'active' || (a.phase === 'recover' && a.t < 0.6))) {
         const goc = (a.dirDeg * Math.PI) / 180;
         const dung = ctx.c1?.AttackPattern?.find((p) => p.AttackPatternID === a.name)?.WallStopGap ?? 0;
-        ham = kep(1 - (khe(ctx, cr, Math.cos(goc), Math.sin(goc)).gap - dung) / 1.5);
+        const sat = kep(1 - (khe(ctx, cr, Math.cos(goc), Math.sin(goc)).gap - dung) / 1.5);
+        if (a.phase === 'active' || a.t < 0.25) ham = sat;
+        const k = sat * (a.phase === 'active' ? 1 : kep((0.6 - a.t) / 0.35)); // thả dần, không nhảy
+        if (k > 0) lui = { k, huong: [Math.cos(goc), Math.sin(goc)] };
       }
       return { vuaDam: !!dam, ham };
     },
@@ -184,6 +190,11 @@ export function createTrumTrung() {
           ra.sx = 1 + (ngang ? -0.18 : 0.1) * k;
           ra.sy = 1 + (ngang ? 0.1 : -0.18) * k;
         }
+      }
+      if (lui && !toi) {
+        const [sx, sy] = tren(cam, cr.x, cr.z, lui.huong);
+        ra.dx = -sx * LUI * lui.k;
+        ra.dy = sy * LUI * lui.k;
       }
       // Hết lộ: nửa giây cuối hai mảnh vỏ rung báo sắp khép, khép xong lắc đầu.
       const { exposed, exposedTime } = ctx.boss;

@@ -83,6 +83,13 @@ test('cú hãm: càng chỉ phóng ra khi sắp tới chỗ dừng trước vác
   assert.ok(ham(13.1) > 0.99);
   assert.ok(ham(13.1, { phase: 'recover', t: 0.1 }) > 0.99);
   assert.equal(ham(13.1, { phase: 'recover', t: 0.5 }), 0);
+  // Hình lùi về sau theo hướng lao lúc hãm, thả dần rồi về chỗ (GD-167).
+  ctx.boss = { exposed: false, exposedTime: 0 };
+  const cam = { toScreen: (x, z) => ({ x: x * 108, y: z * 108 }), scale: () => 1 };
+  const dx = (phase, time) => { ham(13.1, { phase, t: time }); return t.sau(ctx, cam, { x: 13.1, z: 6, radius: 1.4 }, { boPhan: [] }, {}, { dang: 'ham', time: 0, lat: false, giam: false, fly: 0 }).dx; };
+  assert.ok(Math.abs(dx('active', 0) + 0.4) < 0.01);
+  assert.ok(dx('recover', 0.45) < 0 && dx('recover', 0.45) > -0.3);
+  assert.equal(dx('recover', 0.7), 0);
 });
 
 test('vỏ mở: chớp thêm bộ phận tia chạm trước tiên, ngực thì chỉ vỏ, giữ nguyên suốt một nhịp', async () => {
