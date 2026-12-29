@@ -335,7 +335,7 @@ Hình khối quyết định của người chơi:
 - G12 (LOCKED D-TRADE-12, D-ST-02, MVP): hết phiên, nguyên liệu đã nạp mà chưa dùng mất 100%, kể cả mẫu sống. Không hoàn lại Tally hay vật phẩm. Màn chuẩn bị luôn hiện câu cảnh báo này cạnh nút mở.
 - G13 (REFERENCE R05 EC-08, MVP): menu trống thì nút mở bị khóa. Bán đúng một loại là hợp lệ, không phải lỗi cần chặn.
 - G14 (PROPOSED, MVP): menu chốt lúc mở phiên, không sửa và không nạp thêm giữa phiên.
-- G14b (PROPOSED GD-183, GDM chốt 2026-12-29, MVP): mở bản lưu cũ có thành phẩm mang mã hàng đã bỏ thì đổi về đúng nguyên liệu của công thức cũ. Món từ Driftlife trả lại mẫu vật đúng loài và đúng số sao, mẫu chết trả mẫu chết. Đổi một lần lúc mở, không mất gì và không ra món mới.
+- G14b (PROPOSED GD-183, GDM chốt 2026-12-29, MVP): mở bản lưu cũ có thành phẩm mang mã hàng đã bỏ thì đổi về đúng nguyên liệu của công thức cũ. Món từ Driftlife trả lại mẫu vật đúng loài: cấp chết trả mẫu chết, n sao trả mẫu sống n sao, cân nặng lấy giữa khoảng của loài. Mã đã bỏ cũng gỡ khỏi menu đã lưu và công thức đang ghim. Đổi một lần lúc mở, không mất gì và không ra món mới.
 
 Giữ suất và nguyên liệu luôn khớp nhau. Ở mọi thời điểm, với mỗi loại và phẩm cấp:
 

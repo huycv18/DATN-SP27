@@ -146,7 +146,7 @@ Giá thử là tổng giá bán riêng nguyên liệu cộng khoảng 30%, trừ
 
 Bỏ khỏi menu: CGO-102, 103, 104, 109, 113, 151, 152, 153, 154.
 
-**Bản lưu cũ:** thành phẩm mang mã đã bỏ đổi về nguyên liệu của công thức cũ. Món từ Driftlife trả lại mẫu vật đúng loài và đúng số sao. CGO-101 giữ nguyên. Không ai được lợi, không ai mất gì.
+**Bản lưu cũ:** thành phẩm mang mã đã bỏ đổi về nguyên liệu của công thức cũ. Món từ Driftlife trả lại mẫu vật đúng loài: cấp chết trả mẫu chết, n sao trả mẫu sống n sao, cân nặng lấy giữa khoảng của loài. Mã đã bỏ cũng gỡ khỏi menu đã lưu và công thức đang ghim. CGO-101 giữ nguyên. Không ai được lợi, không ai mất gì.
 
 ### 4.2. Số sao nghĩa là gì
 
@@ -334,8 +334,8 @@ Khách thường **thiếu**. Fizzo **muốn**: một cái lõi đẩy mạnh t�
 | Lần đầu | Tối có phiên đủ ba dock đầu tiên, sau bảng tổng kết. Khoảng phút 50 với người trung bình |
 | Đứng ở đâu | Tên lửa lơ lửng **ngoài mép cảng**, sau dock 2, đuôi còn bốc khói. Không cập, không chiếm dock, vì chính Linh không cho cập |
 | Nói xong | Fizzo bay đi. Công thức hiện ở Xưởng, ghim được như mọi công thức |
-| Khi chưa có món | Ông **không quay lại hỏi**. Cứ vài tối, giữa giờ bán, có một tiếng nổ nhỏ và một vệt khói ở nền xa. Đủ để nhớ, không bắt bấm gì |
-| Khi kho đã có món | Tối đó, sau bảng tổng kết, ông tới nhận |
+| Khi chưa có món | Ông không vào cảng và không có cảnh nào. Cứ vài tối, giữa giờ bán, có một tiếng nổ nhỏ, một vệt khói ở nền xa và một câu trên loa (ba câu ở `khach-dac-biet.md`). Đủ để nhớ, không bắt bấm gì |
+| Khi kho đã có món | Lần kế tiếp có bảng tổng kết hoặc vào Buồng ngủ đông thì ông tới nhận. Chế xong sau bảng tổng kết thì gặp ngay lúc đi ngủ tối đó |
 | Tối không bán | Cảnh chạy khi người chơi vào Buồng ngủ đông, qua loa trạm |
 
 - Mỗi tối tối đa một cảnh. Có cảnh truyện chính thì Fizzo nhường sang tối sau.
@@ -356,7 +356,7 @@ Các lần ghé sau, tên lửa vẫn nổ một phát nhỏ lúc tới, phụt 
 Không trả Tally. Hai thứ không mua được:
 
 - **Vé số 18 đi Solace**, treo ở Trung tâm. Fizzo đã "thành công ngoài dự kiến" mười bảy lần, vé này là chỗ có ghế.
-- **Tiếng tăm:** ông đi khoe khắp bãi vỡ. Cộng một lần 15 RP (số thử). Hạng 2 cần 70 RP và một phiên thường được khoảng 45, nên 15 RP là một phần ba phiên: thấy được mà không nhảy hạng. RP không khóa truyện (D-ECO-01), nên người bỏ qua Fizzo không thiệt gì cho chương.
+- **Tiếng tăm:** ông đi khoe khắp bãi vỡ. Cộng một lần 15 RP (số thử). Hạng 2 cần 70 RP và một phiên thường được khoảng 45, nên 15 RP là một phần ba phiên. Ai đang có từ 55 RP thì lên Hạng 2 luôn, không sao. RP không khóa truyện (D-ECO-01), nên người bỏ qua Fizzo không thiệt gì cho chương.
 
 Đã cân mà không chọn: cho Fizzo chở người chơi bay nhanh ra bãi. Rất hợp nhân vật, nhưng trùng việc của Skiff ở chương 2 và phải cân lại cả chuyến bay.
 
@@ -364,7 +364,7 @@ Không trả Tally. Hai thứ không mua được:
 
 | Phần | Phút | Nguồn |
 |---|---|---|
-| Hai cảnh, 13 câu thoại và một vòng bay | 1,5 | Ước theo số câu |
+| Hai cảnh chính, 13 câu thoại và một vòng bay. Câu trên loa chạy trong giờ bán nên không cộng | 1,5 | Ước theo số câu |
 | Đi hạ một Arc Eel, ghép vào chuyến đang bay | 1 | Ước. Tether cấp 1 cần khoảng 21 giây bắn, cộng né đòn |
 | Chế và đi lại trong trạm | 0,5 | Ước |
 | **Cộng** | **khoảng 3** | Chưa đo bằng sim cả chương |
