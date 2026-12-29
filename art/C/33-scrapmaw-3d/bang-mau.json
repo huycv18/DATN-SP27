@@ -1,0 +1,15 @@
+{
+ "ghi_chu": "Màu đo từ tranh Scrapmaw pha 1 đã duyệt (GD-163). sang: mặt hứng đèn, giua: mặt thường, toi: mặt khuất, ke: kẽ sâu. Đổ bóng hai nấc: giua và toi, ranh cứng. sang chỉ thành vệt hẹp dọc lưng ống. Đèn từ trên bên trái màn.",
+ "da": {"sang": "#947789", "giua": "#725C72", "toi": "#514250", "ke": "#2F283D"},
+ "vo": {"sang": "#D9B8A1", "giua": "#AC8D80", "toi": "#71575B", "ke": "#46333D"},
+ "ri": {"sang": "#C98A5C", "giua": "#B06D46", "toi": "#7A4A3A", "ke": "#46333D"},
+ "loi": {"sang": "#BE7167", "giua": "#A75E5E", "toi": "#743E45", "ke": "#442833"},
+ "hong": {"sang": "#77474B", "giua": "#442833", "toi": "#351E2E", "ke": "#2D1B2B"},
+ "rang": {"sang": "#FADBBB", "giua": "#F2C6A3", "toi": "#CBA484", "ke": "#905858"},
+ "dom": {"sang": "#984C4F", "giua": "#924649", "toi": "#78353D", "ke": "#5A2A2F"},
+ "cap": {"sang": "#DFB490", "giua": "#A47A6A", "toi": "#6B4E4F", "ke": "#302B3F"},
+ "hoPhach": {"sang": "#FAB43E", "giua": "#E4922C", "toi": "#BE7230", "ke": "#52312C"},
+ "khungTru": {"sang": "#AC8C7E", "giua": "#8D6B5E", "toi": "#624C4F", "ke": "#4B3437"},
+ "giac": {"sang": "#D4ECFF", "giua": "#B1DCFC", "toi": "#8FB2DC", "ke": "#392E45"},
+ "net": "#1D1930"
+}
