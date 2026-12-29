@@ -654,7 +654,7 @@ Phiên đủ ba dock đầu tiên là giai đoạn 1. Nén và làm mát mỗi t
 |---|---|
 | Bán tạm mỗi tối (B12b) | C1.8 |
 | Night Expedition | C1.8 và Xưởng KH05 Hoạt động |
-| Manh mối và khu Scrapmaw | C1.10: C1.8 xong và Linh đã tỉnh (C1.6) |
+| Khu Scrapmaw (cửa D2) và manh mối | C1.8 và Linh đã tỉnh (C1.6), không kể thứ tự. C1.10 chỉ là cảnh Linh đọc hình vẽ, không phải điều kiện |
 | Van tiết lưu | C1.8 và Shop đã mở (KH06) |
 | Phiên thường, đủ ba dock | C1.8 và C1.7 (KH06, KH07 cùng Hoạt động) |
 
