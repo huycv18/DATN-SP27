@@ -76,7 +76,7 @@ export function createImageStore({ load: taiFile, noi = null, warn = (text) => c
   const kemRong = (key) => {
     const ds = listOf(key);
     for (const e of listOf(`${key}:rong`)) {
-      if (!(SCREEN_W / SCREEN_H > e.room.rongHon)) continue;
+      if (!(SCREEN_W / SCREEN_H > e.room.rongHon)) { nong.tha([e.tho], Infinity); continue; } // khung hẹp lại thì thả ngay, không đợi kho dọn
       const i = e.room.sau ? ds.findIndex((d) => d.name === e.room.sau) + 1 : e.room.lop === 'san' ? ds.findIndex((d) => d.room?.id === e.room.id) : ds.length;
       ds.splice(i < 0 ? ds.length : i, 0, e);
     }
