@@ -18,7 +18,7 @@ Camera size 5,7 chốt cho màn máy tính. Trên máy Lead (962 x 325) nhân v�
 
 Chỉ áp cho màn chạm. Máy tính giữ size 5,7.
 
-1. **Ngoài không gian, Cinder và trong trạm: size 4,2.** Mọi phòng cùng một cỡ, qua cửa không đổi cỡ (GD-146).
+1. **Ngoài không gian và Cinder: size 4,2. Trong trạm Ember: size 4,8** (GDM chốt theo ảnh của Dev 1: ở 4,2 thì cửa phòng phía dưới Trung tâm ra ngoài màn). Mọi phòng trong trạm cùng một cỡ, qua cửa không đổi cỡ (GD-146).
 2. **Camera nhìn trước theo hướng bay.** Bay đều hết tốc thì tâm nhìn phải nằm TRƯỚC người 1,2 u. Hiện camera đang tụt sau 2,15 u (gd-combat đo), nên phải bù cả phần tụt, đo kết quả cuối chứ không chỉ cộng thêm 1,2. vào ra chậm trong khoảng 0,6 giây, thả cần thì về giữa. Như vậy phía trước vẫn thấy 7,1 u theo chiều dọc, đủ mức tối thiểu 7 u ở `ky-thuat.md`. Dash không làm camera giật. Bật Giảm chuyển động thì nhìn trước 0,6 u.
 3. **Ngắm món nào thì thấy hết tầm món đó.** Luật 35 trượt camera khi cầm súng tầm trên 10 u, trên màn chạm áp cho mọi súng: Tether 7 và 8 u, Stasis 8 và 9 u, Rifle 11 u. Trượt vừa đủ để cuối tầm cộng 0,7 u nằm trong khung. Mức trần trên màn chạm là 3,5 u (GDM chốt lại 2026-12-29 theo số của gd-combat, commit 477defb9: trượt xa hơn thì bị đánh từ sau lưng mà không thấy vệt báo). Hệ quả chấp nhận: Rifle ngắm thẳng lên hoặc xuống chỉ thấy tới 9,4 u. Ngắm và bay cùng lúc thì ngắm thắng, không cộng dồn hai kiểu dời.
 4. **Trận Scrapmaw: size 5** (máy tính 6). Đòn dài 12 tới 14 u nên cần rộng hơn lúc thường. gd-combat xác nhận bằng sim hoặc ảnh là mọi vùng báo đòn chạm tới người chơi đều nhìn thấy được trước khi trúng.
