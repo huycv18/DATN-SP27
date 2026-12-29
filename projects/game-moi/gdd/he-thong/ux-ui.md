@@ -321,7 +321,7 @@ Luật Giờ giao thương ở [tram-va-cang.md](tram-va-cang.md), giá và Tall
 | Chỗ | Hiện gì |
 |---|---|
 | Thẻ món (Làm được, Menu) | Hình món, tên, giá, mỗi nguyên liệu một ô gồm hình và "×n" cho một suất. Điện thoại ghi giá bằng số dưới hình món |
-| Món có Driftlife | Mỗi mức sao đang có mẫu là một thẻ riêng (như đang chạy), sao đặc vẽ dưới hình Driftlife trong ô. Sẽ nạp tách ô theo loài và sao |
+| Món có Driftlife | Mỗi mức sao đang có mẫu là một thẻ riêng (như đang chạy), sao đặc vẽ dưới hình Driftlife trong ô. Mẫu chết giữ dấu "✕ Chết" ở chỗ của sao, trên cả thẻ và ô Sẽ nạp. Sẽ nạp tách ô theo loài và sao |
 | Thành phẩm tồn | Số nhỏ ở góc hình món. Tồn dùng trước, ô nguyên liệu chỉ tính phần phải chế. Dòng "Dùng {n} có sẵn" giữ ở Sẽ nạp |
 | Sẽ nạp | Mỗi nguyên liệu một ô "cần/có", cộng dồn cả menu. Hai món chung nguyên liệu vào cùng một ô. Quá 8 ô thì cuộn |
 | Món chưa chọn, không đủ một suất | Hình món mờ, ô nguyên liệu thiếu viền đỏ, số đỏ, dấu "!", nút + tắt |

@@ -48,13 +48,17 @@ class Ve:
 
 def du(m): return MENU.get(m,0)<TON.get(m,0) or all(KHO[k]-CAN.get(k,0)>=v for k,v in MON[m][3].items())   # còn đủ cho thêm một suất
 
+def so_ton(v,m,x,y,r):   # số thành phẩm tồn ở góc hình; máy tính chữ 20 px
+    v.d.ellipse(v.p(x-r,y-r,x+r,y+r),fill=NUT,outline=SANG); v.chu(x,y,str(TON[m]),12 if r<12 else 20,SANG,800,'mm')
+DUNG=sum(min(n,TON.get(m,0)) for m,n in MENU.items())
+
 def the(v,m,x,y,w,h,ic,cn,co,nutco):
     n=MENU.get(m,0); con=du(m)
     v.hop(x,y,w,h,GIAY,CAM if n else MO,9,3 if n else 1.5)
     dt_=co<20
     v.mon(m,x+5,y+(3 if dt_ else (h-ic)/2),ic,mo=not con and not n)
     if dt_: v.chu(x+5+ic/2,y+h-10,str(MON[m][2]),14,MUC,800,'mm')
-    if TON.get(m): v.d.ellipse(v.p(x+ic-8,y+2,x+ic+10,y+20),fill=NUT,outline=SANG); v.chu(x+ic+1,y+11,str(TON[m]),12,SANG,800,'mm')
+    if TON.get(m): so_ton(v,m,x+ic+1 if dt_ else x+ic-12,y+11 if dt_ else y+24,9 if dt_ else 16)
     tx=x+ic+11; v.chu(tx,y+h*.25,MON[m][0],co,MUC,800)
     cx=tx
     for k,so in MON[m][3].items():
@@ -79,6 +83,7 @@ def dt(menu):
     v.chu(684,66,'Sẽ nạp',16,dam=800)
     for i,(k,so) in enumerate(CAN.items()):
         v.chip(k,684+(i%2)*118,82+(i//2)*44,30,f'{so}/{KHO[k]}',16,so>KHO[k],108)
+    v.chu(798,234,f'Dùng {DUNG} có sẵn',14,MUC,650,'mm')
     v.nut(678,250,240,54,'Mở bán',16,not THIEU,True)
     return im
 cuoi=dict(MENU)
@@ -95,6 +100,7 @@ for x,w,t in ((96,620,'Làm được'),(740,620,'Menu 3/4 loại'),(1384,440,'S�
 for i,m in enumerate(MON):
     y=204+i*102; con=du(m)
     v.hop(108,y,596,94,GIAY,CAM if MENU.get(m) else MO,10,3 if MENU.get(m) else 1.5); v.mon(m,118,y+11,72,mo=not con and not MENU.get(m))
+    if TON.get(m): so_ton(v,m,184,y+22,16)
     v.chu(204,y+26,MON[m][0],24,dam=800); v.chu(688,y+26,f'{MON[m][2]} Tally',22,neo='rm')
     cx=204
     for k,so in MON[m][3].items():
@@ -104,6 +110,7 @@ for i,(m,n) in enumerate(MENU.items()):
 v.hop(752,654,596,138,KHUNG,MO); v.chu(1050,723,'Ô trống',22,MO,neo='mm')
 for i,(k,so) in enumerate(CAN.items()):
     y=204+i*84; v.chip(k,1408,y,60,f'{so}/{KHO[k]}',32,so>KHO[k],392)
+v.chu(1408,204+len(CAN)*84+24,f'Dùng {DUNG} có sẵn',24)
 v.nut(760,968,400,80,'Mở bán',30,not THIEU,True)
 im.save(OUT+'1920-chuan-bi.png',optimize=True)
 
