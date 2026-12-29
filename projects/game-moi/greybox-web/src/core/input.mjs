@@ -122,7 +122,9 @@ export function createInput(target, { toCanvas, canvas, cham = false } = {}) {
   target.addEventListener('keyup', (e) => down.delete(e.code));
   // Rời cửa sổ thì không nhận được keyup: nhả hết.
   const clear = () => Object.assign(latched, { dash: false, interact: false, decline: false, fire: false, slot: 0, slotStep: 0 });
-  target.addEventListener('blur', () => { down.clear(); fireHeld = false; clear(); for (const n of nguonDs) Object.assign(n, { di: null, ngam: null, giu: {} }); });
+  /** Nhả hết: nút nào còn giữ thì đọc lại từ đầu. */
+  const nha = () => { down.clear(); fireHeld = false; clear(); for (const n of nguonDs) Object.assign(n, { di: null, ngam: null, giu: {} }); };
+  target.addEventListener('blur', nha);
   target.addEventListener('mousedown', (e) => {
     if (e.button !== 0 || dangCham || !onGame(e)) return;
     ngamCan = false;
@@ -152,6 +154,7 @@ export function createInput(target, { toCanvas, canvas, cham = false } = {}) {
 
   return {
     nguon,
+    nha,
     kieu: () => kieu,
     datHutTay(hut) { tayCam.hut = hut; },
     /** Nút vừa bấm từ nguồn ảo: 'dash' | 'interact' | 'fire' | 'decline'. */

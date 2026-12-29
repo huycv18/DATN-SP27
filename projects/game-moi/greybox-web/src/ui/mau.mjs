@@ -13,6 +13,7 @@ export const MAU = {
   nguy: '#FF6B6B',          // Oxy 10%, thiếu, mất
   dat: '#6FDDA0',
   khoa: '#7F89AD',          // nút tắt, mục khóa
+  den: '#000000',           // hai dải đen của cảnh quay (GD-184)
   hiem: '#B083F0',          // TẠM: bảng 2.14 chưa có màu cho đồ Hiếm, luôn kèm dấu và chữ
   nenMo: 'rgba(18,18,54,0.86)',  // nền che sau màn và hộp
   toi: 'rgba(18,18,54,0.6)',     // cảnh sau màn Tạm dừng

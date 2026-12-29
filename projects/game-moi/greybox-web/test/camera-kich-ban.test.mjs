@@ -5,6 +5,8 @@ import { createCoEm, TRAN_CO } from '../src/core/camera.mjs';
 import { DT } from '../src/core/loop.mjs';
 import { datManCham, datMayCham } from '../src/data/cai-dat.mjs';
 import { coThoai } from '../src/tram/ve.mjs';
+import { TRAN_LIA } from '../src/core/canh-phim.mjs';
+import { BASE_SIZE, SCREEN_W } from '../src/core/camera.mjs';
 
 const DATA = docJson('../ban-giao/greybox-web/greybox-map.json');
 
@@ -57,4 +59,65 @@ test('nói chuyện: đúng cỡ đích của Art, 0,9 giây không quá trần'
     for (let p = 0; p < 1; p += DT / 0.9) nhanh = Math.max(nhanh, (coThoai(p, tu, cham) - coThoai(Math.min(1, p + DT / 0.9), tu, cham)) / DT);
     assert.ok(nhanh <= TRAN_CO[cham ? 'cham' : 'may'] + 1e-6, `${nhanh.toFixed(2)} cỡ/s`);
   }
+});
+
+async function haBoss(cham) {
+  datManCham(cham);
+  datMayCham(cham);
+  let buocGame = 0;
+  const w = await createWorld(DATA, { modules: { player: { init(ctx) { ctx.player = { x: 0, z: 0, vx: 0, vz: 0 }; }, step() { buocGame++; } } } });
+  w.ctx.params = { ...w.ctx.params, 'Camera.Size': 5.7 };
+  w.ctx.map = { scene: 'cinder' };
+  const boss = { state: 'p2', x: 9, z: 7, core: { x: 9, z: 7 } };
+  w.ctx.boss = boss;
+  for (let i = 0; i < 200; i++) w.step({});
+  return { w, c: w.ctx.camera, boss, dem: () => buocGame };
+}
+
+test('P3: đẩy vào thân, giữ, về; mô phỏng đứng; không quá trần đổi cỡ và trần lia; xong thì camera không giật', async () => {
+  for (const cham of [true, false]) {
+    const { w, c, boss, dem } = await haBoss(cham);
+    let cu = { x: c.x, z: c.z, size: c.size };
+    let nhanh = 0, lia = 0, gan = 0, buoc = 0, sat = false;
+    boss.state = 'dead';
+    w.step({});
+    assert.equal(w.ctx.phim.dang(), 'P3');
+    const truoc = dem();
+    while (w.ctx.phim.dang() && buoc < 1000) {
+      w.step({});
+      buoc++;
+      const P = c.proj();
+      nhanh = Math.max(nhanh, Math.abs(c.size - cu.size) / DT);
+      lia = Math.max(lia, (Math.hypot(P.X(c.x - cu.x, c.z - cu.z), P.Y(c.x - cu.x, c.z - cu.z)) * BASE_SIZE) / c.size / SCREEN_W / DT);
+      if (Math.hypot(c.x - boss.x, c.z - boss.z) < 0.01 && Math.abs(c.size - (cham ? 4.6 : 4.8)) < 0.01) gan += DT;
+      cu = { x: c.x, z: c.z, size: c.size };
+    }
+    assert.equal(dem(), truoc, 'trong cảnh mô phỏng vẫn chạy');
+    assert.ok(nhanh <= TRAN_CO[cham ? 'cham' : 'may'] + 1e-3, `${nhanh.toFixed(2)} cỡ/s`);
+    assert.ok(lia <= TRAN_LIA * 1.02, `lia ${lia.toFixed(2)} màn/s`);
+    assert.ok(gan >= 1.45, `chỉ giữ ở thân ${gan.toFixed(2)} s`);
+    assert.ok(buoc * DT >= 3.5 && buoc * DT < 7, `dài ${(buoc * DT).toFixed(1)} s`);
+    assert.ok(Math.abs(w.ctx.phim.tre() - 0.36) < 0.03, `chậm thời gian ${w.ctx.phim.tre()}`);
+    for (let i = 0; i < 25; i++) { w.step({}); sat ||= Math.hypot(c.x - cu.x, c.z - cu.z) > 0.05 || Math.abs(c.size - cu.size) > 0.02; cu = { x: c.x, z: c.z, size: c.size }; }
+    assert.ok(!sat, 'trả tay lái thì camera nhảy');
+    assert.ok(Math.abs(c.size - (cham ? 3.6 : 5.7)) < 0.02, `khung sau cảnh ${c.size}`);
+  }
+  datManCham(false);
+  datMayCham(false);
+});
+
+test('P3: giây đầu không nhận bỏ qua, sau đó bấm mới thì về nhanh, không quá trần', async () => {
+  const { w, c, boss } = await haBoss(true);
+  boss.state = 'dead';
+  w.step({});
+  for (let i = 0; i < 25; i++) w.step({ fire: true });
+  assert.equal(w.ctx.phim.dang(), 'P3', 'bỏ qua ngay giây đầu');
+  for (let i = 0; i < 60; i++) w.step({});
+  let cu = c.size, nhanh = 0, buoc = 0;
+  w.step({ dash: true });
+  while (w.ctx.phim.dang() && buoc < 500) { nhanh = Math.max(nhanh, Math.abs(c.size - cu) / DT); cu = c.size; w.step({}); buoc++; }
+  assert.ok(buoc * DT < 1.8, `bỏ qua mà còn ${(buoc * DT).toFixed(1)} s`);
+  assert.ok(nhanh <= TRAN_CO.cham + 1e-3, `${nhanh.toFixed(2)} cỡ/s`);
+  datManCham(false);
+  datMayCham(false);
 });

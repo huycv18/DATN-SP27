@@ -17,6 +17,7 @@ import { NHAN_VAT, nhanVat, giamChuyenDong, datCaiDat, datMayCham, mayCham, datT
 import { createAmThanh } from './am-thanh/index.mjs';
 import { napHinhVat, napHinhMan, srcMan } from './ui/hinh-vat.mjs';
 import { lopChung } from './ui/lop.mjs';
+import { createLopPhim } from './ui/phim.mjs';
 import { apKhung } from './ui/khung.mjs';
 import { taoCham, laManCham } from './ui/cham.mjs';
 import { hutCua, HUT_TAY } from './gear/hut.mjs';
@@ -291,6 +292,8 @@ async function main() {
   const noiSuy = createNoiSuy(() => [...(ctx.creatures ?? []), ...(ctx.tow?.pods ?? []), ...(ctx.trade?.player ? [ctx.trade.player] : [])]);
   const docInput = () => input.read(ctx.camera, ctx.player, { khoaTayCam: lopChung(canvas).dangMo() !== null });
   const cham = laCham ? taoCham({ ctx, input, canvas, goc: lopChung(canvas).goc, menu: () => lopChung(canvas).dangMo() }) : null;
+  const lopPhim = createLopPhim(lopChung(canvas).goc, { boQua: () => ctx.phim.boQua(), cham: () => laCham });
+  ctx.events.on('phim:xong', () => input.nha()); // nút đang giữ được đọc lại, người không tự lao đi
   const stepper = createStepper(() => {
     prev = snapshot();
     noiSuy.nho();
@@ -342,7 +345,8 @@ async function main() {
       if (overview) Object.assign(eye, fitAll(ctx.map));
       const player = ctx.player ? { ...ctx.player, ...lerp(prev?.player, ctx.player, t) } : null;
       const hazards = (ctx.hazards ?? []).map((h) => ({ ...h, ...(h.x === undefined ? {} : lerp(prev?.hazards.get(h.id), h, t)) }));
-      noiSuy.ve(t, () => renderer.draw({ cheKin: !ctx.game && (coiCong || lopChung(canvas).dangMo() === 'modau'), camera: eye, player, hazards, time: (ctx.tick + t) * DT, dt: seconds }));
+      noiSuy.ve(t, () => renderer.draw({ cheKin: !ctx.game && (coiCong || lopChung(canvas).dangMo() === 'modau'), camera: eye, player, hazards, time: (ctx.tick + t) * DT - ctx.phim.tre(), dt: seconds }));
+      lopPhim(!!ctx.phim.dang());
       lopChung(canvas).goc.classList.toggle('cho-hinh', !!ctx.render.stats.cho); // đang chờ hình thì chỉ còn logo và thanh
       cham?.capNhat(ctx.tick * DT);
       nhip.xong(performance.now() - now);

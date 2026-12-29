@@ -2,6 +2,7 @@
 import { createEvents } from './events.mjs';
 import { createRng } from './rng.mjs';
 import { createCamera, createFollow, truotNgam, truotVeTram, bienCamera, tranhMep, soCham, kepChan, createMuotDash, createCoEm, TRAN_CO } from './camera.mjs';
+import { createCanhPhim } from './canh-phim.mjs';
 import { createGongSuc, dichOMep } from './gong-suc.mjs';
 import { DT } from './loop.mjs';
 import { param } from './params.mjs';
@@ -122,14 +123,69 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
   let dauTruong = 0; // 0 là khung thường, 1 là khung trận boss, chuyển dần
   let lui = 0; // màn chạm: 0 khung pha 1, 1 khung pha 2 (2.10), lùi trong 2 giây sau khi Scrapmaw đáp xuống
 
+  // ---- Cảnh quay kiểu phim (GD-184) ----
+  const phim = createCanhPhim();
+  ctx.phim = phim;
+  let trumTruoc = null;
+  /** Cỡ khung lúc chơi thường, theo món đang cầm. */
+  const coThuong = () => {
+    const sung = ctx.gear?.slots?.[ctx.gear.active];
+    return camera.userSize ?? (soCham(ctx, 'SizeFar') !== null && (sung === STASIS || sung === RIFLE) ? soCham(ctx, 'SizeFar') : camera.size);
+  };
+  // P3 hạ Scrapmaw: đẩy vào thân đang đổ (lõi rơi ngay đó), giữ 1,5 giây, về lại người chơi.
+  const moHaBoss = (boss) => {
+    const cham = soCham(ctx, 'BossSize') !== null;
+    const p = ctx.player;
+    const b = bienCamera(ctx.map);
+    const kep = (v, a = -Infinity, c = Infinity) => Math.max(a, Math.min(c, v));
+    const size = cham ? 4.6 : 4.8;
+    phim.mo('P3', {
+      tu: { x: camera.x, z: camera.z, size: truocCo }, P: camera.proj(), cham, khongBoQua: 1, chamLai: { giay: 0.6, con: 0.4 },
+      doan: [
+        { toi: { x: boss.x, z: boss.z, size }, giay: 1.2, giu: 1.5 },
+        { toi: { x: kep(p.x, b?.minX, b?.maxX), z: kep(p.z, b?.minZ, b?.maxZ), size: coThuong() }, giay: cham ? 1.5 : 1.2 },
+      ],
+    });
+  };
+  let truocCo = camera.size; // cỡ khung của bước trước, cả phần lùi ra của trận boss
+  /** Một bước đang chạy cảnh: mô phỏng đứng, chỉ camera đi. */
+  const buocPhim = () => {
+    if (ctx.input.dash || ctx.input.interact || ctx.input.fire || ctx.input.decline) phim.boQua(); // cú bấm mới, giữ sẵn thì không tính
+    const r = phim.buoc(DT);
+    Object.assign(camera, { x: r.x, z: r.z, size: r.size });
+    truocCo = r.size;
+    if (!r.xong) return;
+    // Trả lại camera lúc chơi: đứng đúng trên người, hết lệch và hết khung trận.
+    follow.snap(ctx.player.x, ctx.player.z, bienCamera(ctx.map));
+    lx = lz = dauTruong = lui = 0;
+    xaHon = null;
+    coEm.xoa();
+    coEm.buoc(0, DT, 1);
+    gong.xoa();
+    ctx.events.emit('phim:xong', {});
+  };
+
   const step = (input) => {
     Object.assign(ctx.input, emptyInput(), input);
     ctx.tick++;
+    if (phim.dang()) {
+      // Trùm được đánh lại giữa cảnh (nút thử) hay đã rời chuyến bay thì bỏ cảnh.
+      if ((ctx.game?.where ?? 'trip') === 'trip' && ctx.player && ctx.boss?.state === 'dead') { buocPhim(); return ctx; }
+      phim.xoa();
+    }
     applyCameraParams();
     const where = ctx.game?.where ?? 'trip';
     const runs = RUNS[where] ?? RUNS.trip;
     for (const name of MODULE_ORDER) {
       if (runs(name) && mods[name]?.step) mods[name].step(ctx, DT);
+    }
+    const trum = ctx.map?.scene === 'cinder' ? ctx.boss?.state ?? null : null;
+    const vuaHa = trum === 'dead' && ['p1', 'transition', 'p2'].includes(trumTruoc);
+    trumTruoc = trum;
+    if (vuaHa && where === 'trip' && ctx.player && !camera.userSize && !giamChuyenDong()) {
+      moHaBoss(ctx.boss);
+      Object.assign(camera, { size: truocCo });
+      return ctx;
     }
     // GD-160: màn chạm lấy cỡ khung theo món đang cầm, không theo việc ngắm.
     const xaCo = soCham(ctx, 'SizeFar'); // null là máy tính
@@ -187,6 +243,7 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
       if ((boss || lx || lz) && xaCo !== null) kepChan(camera, ctx.player, soCham(ctx, 'BossFootUp'), soCham(ctx, 'BossFootDown')); // chân không chui xuống dãy ô dụng cụ
     }
     if (where !== 'trip') gong.xoa();
+    truocCo = camera.size;
     return ctx;
   };
 

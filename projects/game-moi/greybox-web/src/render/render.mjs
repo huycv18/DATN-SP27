@@ -1688,24 +1688,25 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
 
       nhanSang();
 
+      const xemPhim = !!ctx.phim?.dang(); // GD-184: đang chạy cảnh quay thì không chữ, không mũi tên
       if (ctx.game && c.map) {
         trongPhong(cam, ctx.boss, 0, () => drawAttackOutline(g, cam, attacks));
         drawNodeWear(g, cam, c.map.nodes ?? [], shapeOf(ctx, 'Node')?.Height ?? 0.8, ctx.gear?.mining?.nodeId);
         if (showCodes(ctx)) for (const drop of dropsHere()) drawDropLabel(g, cam, drop);
-        else if (!ctx.debug?.paused) drawNames(cam, c.map, pl); // tạm dừng thì ẩn chữ và dấu cùng HUD
+        else if (!ctx.debug?.paused && !xemPhim) drawNames(cam, c.map, pl); // tạm dừng thì ẩn chữ và dấu cùng HUD
         const giu = ctx.gear?.beam?.targetId;
         const trongMan = (cr) => { const p = cam.toScreen(cr.x, cr.z, 0.3); return p.x > 60 && p.x < SCREEN_W - 60 && p.y > 60 && p.y < SCREEN_H - 60; };
-        if (!ctx.debug?.paused) captureHud(g, cam, ctx, pl, time);
+        if (!ctx.debug?.paused && !xemPhim) captureHud(g, cam, ctx, pl, time);
         dungCu.ve(g, cam, pl, time); // dây Tether nằm trên vòng tiến độ, dưới tên con vật
-        if (!ctx.debug?.paused) drawCreatureMarks(g, cam, ctx.creatures ?? [], giu, tenLoai.cua(ctx.creatures ?? [], { pl, input: ctx.input, giu, time, trongMan }), pl);
+        if (!ctx.debug?.paused && !xemPhim) drawCreatureMarks(g, cam, ctx.creatures ?? [], giu, tenLoai.cua(ctx.creatures ?? [], { pl, input: ctx.input, giu, time, trongMan }), pl);
       }
 
       for (const h of hzGan) drawHazardOutline(g, cam, h, time, itNhay());
       const lead = param(ctx, 'HazardMotion.H01.EdgeArrowLeadTime', 1);
-      arrows.draw(g, cam, hazards, pl, SCREEN_W, SCREEN_H, lead, dt, ctx.game && !view.trinhChieu ? ctx.creatures : [], () => oHud(ctx.render.canvas),
+      if (!xemPhim) arrows.draw(g, cam, hazards, pl, SCREEN_W, SCREEN_H, lead, dt, ctx.game && !view.trinhChieu ? ctx.creatures : [], () => oHud(ctx.render.canvas),
         ctx.game && !view.trinhChieu ? conDich(ctx.creatures ?? [], ctx.gear?.dich) : null, ctx.game && !view.trinhChieu ? ctx.boss : null, giamChuyenDong());
       if (pl && !view.trinhChieu && (hidden.size || l0.list.some((v) => covers(v, chest)))) playerOutline(cam, pl);
-      nhac(g, cam, ctx, !!(ctx.boss && findImage(['BS-1'], { state: 'p1' })));
+      if (!xemPhim) nhac(g, cam, ctx, !!(ctx.boss && findImage(['BS-1'], { state: 'p1' })));
 
       drawOverlays(view);
 

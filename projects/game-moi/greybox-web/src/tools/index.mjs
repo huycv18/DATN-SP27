@@ -572,7 +572,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
   ctx.render.addOverlay((g, _, view) => {
     const mo = goiY() && !trang.che && !trang.cheat ? chiDan.goi(trang.man?.loai ?? (trang.banDoMo ? 'bando' : null), performance.now() / 1000, laMayTinh(nhapDang())) : null;
     thanh?.capNhat(mo, trang.man ? (trang.man.loai === 'tram' ? 'tram' : 'man') : ctx.game?.where === 'port' ? 'cang' : dangDanhBoss(ctx) ? 'tran' : 'bay', nhapDang());
-    if (mo?.dich && !trang.man) veDich(g, view.camera, view.player, mo.dich, mo.nhay, view.time, giamChuyenDong(), oHud(ctx.render.canvas));
+    if (mo?.dich && !trang.man && !ctx.phim?.dang()) veDich(g, view.camera, view.player, mo.dich, mo.nhay, view.time, giamChuyenDong(), oHud(ctx.render.canvas));
   });
 
   ctx.render.addOverlay((g) => {
@@ -593,6 +593,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
     }
     if (ctx.game?.where === 'port') { if (!trang.man) capNhatCang(ctx, giay()); return; }
     if (ctx.game?.where === 'station' && !trang.banDoMo) { if (trang.man?.loai === 'tram') capNhatTram(ctx, trang.man.mo, lamChung); return; }
+    if (ctx.phim?.dang()) return; // GD-184: đang chạy cảnh quay thì không bản đồ, không dụng cụ
     veCongCu(g, ctx, trang);
     if (trang.banDoMo) veWorldMap(g, ctx, trang);
     else if (!trang.man || (trang.man.loai === 'cargo' && !mayManCham())) veMinimap(g, ctx, trang); // Tạm dừng thì ẩn hết HUD, túi trên điện thoại che chỗ bản đồ
