@@ -160,7 +160,15 @@ ${Object.entries(HINH_TRAM).map(([ten, d], i) => `.dt-tram button:nth-child(${i 
 @media (orientation:portrait){.dt-xoay{display:grid}}
 @media (max-height:359px){.dt-muc{display:none}}
 /* HUD bay và hàng nút đầu trạm của PC nhường chỗ cho bản px thật. */
-.ui-goc.dt-may .ui-hud-man:not(.ui-tram):not(.ban-do)>:not(.ui-hud-vien):not(.ui-hud-goc),.ui-goc.dt-may .ui-tram .ui-phai .ui-nut{display:none}
+.ui-goc.dt-may .ui-hud-man:not(.ui-tram):not(.ban-do):not(.ui-cang)>:not(.ui-hud-vien):not(.ui-hud-goc),.ui-goc.dt-may .ui-tram .ui-phai .ui-nut{display:none}
+/* Cảng không có bản px thật: giữ HUD trong khung 1920, chữ và nút phóng theo --nut-cham, dời khỏi cần, Tạm dừng và nút việc. */
+.ui-goc.dt-may .ui-cang>*,.ui-goc.dt-may .ui-cang .dau-bang,.ui-goc.dt-may .ui-cang .mon b{font-size:calc(var(--nut-cham)*.27)}
+.ui-goc.dt-may .ui-cang .ui-to{font-size:calc(var(--nut-cham)*.36)}
+.ui-goc.dt-may .ui-cang-tally{right:calc(var(--nut-cham)*1.6)}
+.ui-goc.dt-may .ui-cang-gio{left:calc(var(--nut-cham)*.2);top:calc(var(--nut-cham)*.2)}
+.ui-goc.dt-may .ui-cang-menu{left:calc(var(--nut-cham)*.9);bottom:calc(var(--nut-cham)*.2);padding:calc(var(--nut-cham)*.08)}
+.ui-goc.dt-may .ui-cang-bang{left:50%;transform:translateX(-50%);bottom:calc(var(--nut-cham)*.9)}
+.ui-goc.dt-may .ui-cang-bang .ui-nut{min-height:var(--nut-cham);min-width:var(--nut-cham)}
 /* Mục tiêu còn một dòng, chạm mới bung. Thẻ ở trạm nằm trong khung 1920 nên cỡ chữ tính theo --nut-cham (48 px màn thật). */
 .ui-goc.dt-may .ui-the-muc-tieu{pointer-events:auto;width:900px;min-height:var(--nut-cham);justify-content:center}
 .ui-goc.dt-may .ui-the-muc-tieu h2,.ui-goc.dt-may .ui-the-muc-tieu .ui-hang,.ui-goc.dt-may .ui-the-muc-tieu .ui-phu{font-size:calc(var(--nut-cham)*.28)}

@@ -147,7 +147,7 @@ function taoBang(chon) {
     goc.hidden = !mo;
     if (!mo) return;
     chu(giay, mo.giay);
-    chu(dong, mo.cho ? 'Chưa đúng, thử lại' : theoNut('Bấm 1 đến 6 hoặc bấm chuột. Esc để thôi', 'Chạm module để chọn. Đi ra chỗ khác để thôi'));
+    chu(dong, mo.cho ? 'Chưa đúng, thử lại' : theoNut('Bấm 1 đến 6 hoặc bấm chuột. Esc để thôi', 'Chạm module để chọn, đi ra để thôi'));
     dong.classList.toggle('ui-chu-nguy', mo.cho);
     mo.o.forEach((m, i) => {
       const x = o[i];
@@ -174,7 +174,7 @@ export function taoHudCang(chon = () => {}) {
   const menu = el('div', 'ui-tam ui-cang-menu', ds);
 
   const bang = taoBang(chon);
-  const goc = el('div', 'ui-hud-man', [menu, giua, phai, goi, bang]);
+  const goc = el('div', 'ui-hud-man ui-cang', [menu, giua, phai, goi, bang]);
   let menuCu = '';
 
   goc.capNhat = (mo) => {

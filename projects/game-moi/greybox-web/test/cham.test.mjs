@@ -98,6 +98,8 @@ test('không phải màn chạm thì ra như bản PC: không HUD chạm, cú ch
   assert.ok(trang.includes('<meta name="viewport" content="width=device-width, initial-scale=1">'));
   assert.deepEqual(trang.split('\n').filter((d) => /dvh|touch-action/.test(d) && !d.includes('html.cham') && !d.includes('/*')), []);
   const main = doc('src/main.mjs');
+  // HUD Cảng từng bị luật ẩn HUD bay nuốt mất, kéo theo bảng Chẩn đoán.
+  assert.ok(doc('src/ui/man/cang.mjs').includes("'ui-hud-man ui-cang'") && doc('src/ui/cham.mjs').includes(':not(.ui-cang)>'));
   for (const dong of ['cham: laCham', 'datManCham(laCham)', "classList.toggle('cham', laCham)", 'const cham = laCham ? taoCham(']) assert.ok(main.includes(dong), dong);
 });
 
