@@ -20,7 +20,7 @@ function hang(f, khoi, id, doi) {
 const VP = 'gdd/he-thong/vat-pham.md', KT = 'gdd/he-thong/kinh-te-tien-trinh.md';
 const vl = r => Object.entries(REC[r]).map(([k, n]) => `${n} x ${k}`).join(', ');
 const SMP = { 'DL-G01': 111, 'DL-G02': 112, 'DL-G04': 113, 'DL-G05': 114 };
-const mauLay = r => { const [[k, n]] = Object.entries(REC[r]); return SMP[k] ? `${n} x SMP-${SMP[k]} hoặc LIV-${SMP[k]}` : vl(r); };
+const mauLay = r => Object.entries(REC[r]).map(([k, n]) => SMP[k] ? `${n} x SMP-${SMP[k]} hoặc LIV-${SMP[k]}` : `${n} x ${k}`).join(', '); // món trộn có cả con vật lẫn đồ thô (GD-183)
 
 // --- GDD ---
 for (const i of B.ItemDefinition) { const l = Object.entries(SMP).find(([, n]) => i.ItemDefinitionID.endsWith('-' + n) && /^(SMP|LIV)/.test(i.ItemDefinitionID)); hang(VP, 'ITEM', i.ItemDefinitionID, { 4: l ? `${so(CS[l[0]].MinWeight)} đến ${so(CS[l[0]].MaxWeight)}` : so(i.UnitWeightKg) }); }
@@ -42,7 +42,7 @@ const RC = 'gdd/sheet/Recipe.tsv', SV = 'gdd/sheet/Salvage.tsv', SH = 'gdd/sheet
 const tenRcp = { 'RCP-205': 'Chế Bộ kích nguồn', 'RCP-211': 'Mua Thermal Cutter', 'RCP-212': 'Mua Salvage Cutter', 'RCP-213': 'Mua Stasis Gun', 'RCP-214': 'Mua Plasma Rifle' };
 const dongVl = r => o(Object.entries(REC[r]).map(([k, n]) => `${n} x ${TEN[k]}`));
 for (const [r, t] of Object.entries(tenRcp)) khoi(RC, t, k => thayO(k, 'Ingredients', dongVl(r)));
-for (const p of B.TradeProduct) khoi(RC, 'Chế ' + p.NameKey, k => { const [[l, n]] = Object.entries(REC[p.RecipeID]); return thayO(thayO(k, 'Ingredients', SMP[l] ? `${n} x Mẫu chết ${TEN[l]} (ra hàng cấp chết) hoặc Mẫu sống ${TEN[l]} 1, 2, 3 sao (ra hàng đúng số sao)` : dongVl(p.RecipeID)), 'Output', `"1 x ${p.NameKey}\nThời gian: ${so(p.ProductionDuration)} giây (đề xuất)"`); });
+for (const p of B.TradeProduct) khoi(RC, 'Chế ' + p.NameKey, k => { const nl = Object.entries(REC[p.RecipeID]).map(([l, n]) => SMP[l] ? `${n} x Mẫu chết ${TEN[l]} (ra hàng cấp chết) hoặc Mẫu sống ${TEN[l]} 1, 2, 3 sao (ra hàng đúng số sao)` : `${n} x ${TEN[l]}`); return thayO(thayO(k, 'Ingredients', o(nl)), 'Output', `"1 x ${p.NameKey}\nThời gian: ${so(p.ProductionDuration)} giây (đề xuất)"`); });
 const tenNode = { 'SLV-101': 'Mảnh vỡ trôi', 'SLV-102': 'Mạch quặng sắt', 'SLV-103': 'Tảng băng trôi', 'SLV-104': 'Hòm kỹ thuật vỡ', 'SLV-105': 'Tấm vỏ lớn', 'SLV-111': 'Hòm kỹ thuật Seed', 'SLV-112': 'Kho hàng Seed gia cố' };
 for (const n of B.ResourceNode) { const g = B.LootGroup.find(x => x.LootTableID === n.LootTableID), es = B.LootEntry.filter(e => e.LootGroupID === g.LootGroupID);
   khoi(SV, tenNode[n.ResourceNodeID], k => thayO(k, 'Resource Output', o(es.map(e => `- ${TEN[e.ItemID]}: trọng số ${e.Weight}, số lượng ${e.MinQuantity}${e.MaxQuantity > e.MinQuantity ? ' đến ' + e.MaxQuantity : ''}`)))
