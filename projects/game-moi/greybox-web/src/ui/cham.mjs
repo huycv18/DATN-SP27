@@ -148,8 +148,8 @@ ${hop('.dt-can i', 'dt-num-bay-nghi', '-4px -4px -6px')}
 .dt-can.keo i::before{background-image:var(--dt-num-bay-giu)}
 .dt-can.phai.keo i::before{background-image:var(--dt-num-ngam-giu)}
 .dt .dash,.dt .phanh{width:64px;height:56px;margin:0 -32px -28px 0;padding-top:34px;line-height:17px}
-.dt .dash{right:calc(var(--mr) + 149px);bottom:calc(var(--mb) + 35px)}
-.dt .phanh{right:calc(var(--mr) + 141px);bottom:calc(var(--mb) + 107px)}
+.dt .dash{right:calc(var(--mr) + 153px);bottom:calc(var(--mb) + 35px)}
+.dt .phanh{right:calc(var(--mr) + 145px);bottom:calc(var(--mb) + 107px)}
 ${hop('.dt .phanh', 'dt-phanh', '-5px')}
 ${hop('.dt .dash', 'dt-dash', '-5px')}
 .dt .dash.khoa::before{background-image:var(--dt-dash-khoa)}

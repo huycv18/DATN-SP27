@@ -29,7 +29,7 @@ function monTrongKho(ctx) {
   const gop = new Map();
   for (const m of specimens) {
     const khoa = `${m.speciesId}:${m.live ? m.star : 0}`;
-    const o = gop.get(khoa) ?? { khoa: `mau:${khoa}`, nhom: m.live ? 'mausong' : 'mauchet', ten: LOAI[m.speciesId] ?? m.speciesId, soLuong: 0, kg: 0, sao: m.live ? m.star : 0, chet: !m.live };
+    const o = gop.get(khoa) ?? { khoa: `mau:${khoa}`, nhom: m.live ? 'mausong' : 'mauchet', ten: LOAI[m.speciesId] ?? 'Driftlife', soLuong: 0, kg: 0, sao: m.live ? m.star : 0, chet: !m.live };
     o.soLuong += 1;
     o.kg += m.kg;
     gop.set(khoa, o);

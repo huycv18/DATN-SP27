@@ -4,7 +4,7 @@ import { el } from './bo.mjs';
 import { hinhVat, hinhMa } from './hinh-vat.mjs';
 import { napManhDt } from './manh-dt.mjs';
 import { PHONG } from './mau.mjs';
-import { vien, kieuGoc, nutDt, nutSo, chiChamTrenNut } from './tui.mjs';
+import { vien, kieuGoc, nutDt, nutSo, chiChamTrenNut, hinhChung } from './tui.mjs';
 
 export const laDtMay = () => !!globalThis.document?.querySelector?.('.ui-goc.dt-may');
 
@@ -19,7 +19,7 @@ ${M} .nap{left:calc(var(--ml) + 4px);right:calc(var(--mr) + 272px);top:5px;heigh
 ${M} .nap *{position:static}
 ${M} .nap b{font-size:18px;font-weight:800}
 ${M} .ngan{left:calc(var(--ml) + 9px);right:calc(var(--mr) + 264px);top:46px;bottom:calc(var(--mb) + 69px);${vien('dt-khung-ngan', 42, '21px', '7px')}}
-${M} .luoi{left:calc(var(--ml) + 12px);right:calc(var(--mr) + 267px);top:49px;bottom:calc(var(--mb) + 72px);display:grid;grid-template-columns:repeat(auto-fill,56px);grid-auto-rows:56px;gap:6px;justify-content:center;align-content:start;padding:4px;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;overscroll-behavior:contain;pointer-events:auto}
+${M} .luoi{left:calc(var(--ml) + 12px);right:calc(var(--mr) + 267px);top:49px;bottom:calc(var(--mb) + 71px);display:grid;grid-template-columns:repeat(auto-fill,56px);grid-auto-rows:56px;gap:6px;justify-content:center;align-content:start;padding:4px 4px 5px;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;overscroll-behavior:contain;pointer-events:auto}
 ${M} .luoi::-webkit-scrollbar,${M} .giua::-webkit-scrollbar{width:3px}
 ${M} .luoi::-webkit-scrollbar-thumb,${M} .giua::-webkit-scrollbar-thumb{background:var(--ui-chu-phu);border-radius:2px}
 ${M} .luoi .o{position:relative;width:56px;height:56px}
@@ -27,9 +27,7 @@ ${M} .o::before{content:'';position:absolute;inset:-5px;background:var(--dt-o-co
 ${M} .o.chon::before{background-image:var(--dt-o-chon)}
 ${M} .o.trong::before{background-image:var(--dt-o-trong)}
 ${M} .o img{left:5px;top:3px;width:46px;height:46px}
-${M} .o.mo img{opacity:.45}
-${M} .o .chu{inset:0;display:grid;place-items:center;font-size:14px;color:var(--ui-chu);text-align:center}
-${M} .o.chon .chu{color:var(--ui-muc)}
+${M} .o.mo :is(img,.hinh-chung){opacity:.45}
 ${M} .nhan{position:absolute;right:-1px;top:40px;height:17px;min-width:17px;padding:0 4px;line-height:17px;font-weight:800;text-align:center;white-space:nowrap;color:var(--ui-muc);${vien('dt-nhan', 16, '8px', '2px')}}
 ${M} .nhan.thieu{color:var(--ui-thieu-trang)}
 ${M} .sao-dac{top:-3px;width:16px;height:16px;background:var(--sao-dac) center/contain no-repeat}
@@ -41,7 +39,10 @@ ${M} .hang-chip button{position:relative;flex:1;max-width:120px;height:54px}
 ${M} .vai,${M} .chinh{z-index:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;font-weight:700;line-height:16px;padding:0 6px}
 ${M} .vai{color:var(--ui-chu)}
 ${M} .vai::before,${M} .chinh::before{content:'';position:absolute;inset:0;z-index:-1;${vien('dt-nut-vai-thuong', 44, '22px', '5px')}}
-${M} .vai.chon::before,${M} .vai:active::before{border-image-source:var(--dt-nut-vai-bam)}
+${M} .vai:active::before{border-image-source:var(--dt-nut-vai-bam)}
+/* Thẻ đang mở trông như ô đang chọn: nền kem, viền cam. */
+${M} .vai.chon{color:var(--ui-muc)}
+${M} .vai.chon::before{border-image:none;border:4px solid var(--ui-amber);border-radius:12px;background:var(--ui-trang)}
 ${M} .dong{right:calc(var(--mr) + 266px);bottom:calc(var(--mb) + 8px);width:120px;height:54px;font-size:16px}
 ${M} .chinh{right:calc(var(--mr) + 10px);bottom:calc(var(--mb) + 8px);width:240px;height:54px;font-size:18px;font-weight:800;color:var(--ui-muc)}
 ${M} .chinh::before{border-image-source:var(--dt-nut-thuong)}
@@ -53,7 +54,6 @@ ${M} .cot *{position:static;flex:none}
 ${M} .cot .ten{font-size:15px;font-weight:800;line-height:18px}
 ${M} .cot .to{position:relative;width:74px;height:74px}
 ${M} .cot .to img{position:absolute;inset:0;width:100%;height:100%}
-${M} .cot .to .chu{display:none}
 ${M} .cot .thieu{color:var(--ui-thieu-trang);font-weight:700}
 ${M} .cot .dau-ten{display:flex;align-items:center;gap:8px;text-align:left}
 ${M} .cot .dau-ten .to{width:48px;height:48px}
@@ -61,23 +61,24 @@ ${M} .cot .nl{display:flex;gap:4px;justify-content:center;width:232px;padding-bo
 ${M} .cot .nl button{position:relative;width:55px;height:55px;color:var(--ui-chu)}
 ${M} .cot .nl button::before{content:'';position:absolute;inset:-5px;background:var(--dt-o-co) 0 0/100% 100%}
 ${M} .cot .nl img{position:absolute;left:8px;top:3px;width:39px;height:39px}
-${M} .cot .nl .chu{position:absolute;left:0;right:0;top:10px;font-size:14px;overflow:hidden;white-space:nowrap}
 ${M} .cot .nl .nhan{position:absolute;left:50%;right:auto;top:38px;transform:translateX(-50%)}
 ${M} .cot .nl .thieu-o{outline:3px solid var(--ui-thieu-trang);border-radius:10px}
 ${M} .cot .so-hang{display:flex;align-items:center;justify-content:center;gap:14px}
 ${M} .cot .so-hang button{position:relative;width:48px;height:48px}
 ${M} .cot .so-hang .so{min-width:40px;font-size:24px;line-height:48px;font-weight:800}
-${M} .tru{background:var(--dt-tru-thuong) center/58px 58px no-repeat}
-${M} .cong{background:var(--dt-cong-thuong) center/58px 58px no-repeat}
-${M} .tru:disabled{background-image:var(--dt-tru-khoa)}
-${M} .cong:disabled{background-image:var(--dt-cong-khoa)}
+${M} .tru::before,${M} .cong::before{content:'';position:absolute;inset:-5px;background:var(--dt-tru-thuong) 0 0/100% 100%}
+${M} .cong::before{background-image:var(--dt-cong-thuong)}
+${M} .tru:disabled::before{background-image:var(--dt-tru-khoa)}
+${M} .cong:disabled::before{background-image:var(--dt-cong-khoa)}
 ${M} .giua{left:calc(var(--ml) + 10px);right:calc(var(--mr) + 264px);top:56px;bottom:calc(var(--mb) + 16px);display:flex;flex-wrap:wrap;gap:8px 4px;justify-content:center;align-content:safe center;overflow-x:hidden;overflow-y:auto;touch-action:pan-y;pointer-events:auto}
-${M} .the{position:relative;width:120px;height:130px;color:var(--ui-muc);border:0 solid transparent;border-image:var(--dt-khung-hong) 58 50 46 50 fill / 20px 17px 16px 17px / 5px round}
-${M} .the img{left:-5px;top:0;width:96px;height:86px}
-${M} .the .chu{left:-12px;right:-12px;top:20px;text-align:center}
-${M} .the .sl{left:-14px;right:-14px;top:92px;text-align:center;font-weight:800;white-space:nowrap}
-${M} .the .sao-dac{top:-10px}
-${M} .the.chon{outline:3px solid var(--ui-amber);outline-offset:1px;border-radius:10px}
+${M} .the{position:relative;width:120px;height:112px;color:var(--ui-muc);border:0 solid transparent;border-image:var(--dt-khung-hong) 58 50 46 50 fill / 20px 17px 16px 17px / 5px round}
+/* border-width là 0 nên toạ độ con tính từ mép thẻ. */
+${M} .the img{left:12px;top:16px;width:96px;height:70px}
+${M} .the .hinh-chung{left:24px;top:20px;width:72px;height:64px}
+${M} .the .sl{left:0;right:0;top:88px;text-align:center;font-weight:800;white-space:nowrap}
+${M} .the .sao-dac{top:22px}
+${M} .the .chet{left:4px;top:22px}
+${M} .the.chon::before{content:'';position:absolute;inset:-1px;border:4px solid var(--ui-amber);border-radius:11px;background:color-mix(in srgb,var(--ui-amber) 22%,transparent)}
 ${M} .trong-chuyen{width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--ui-muc);font-size:18px;font-weight:800}
 ${M} .trong-chuyen i{position:static;width:76px;height:84px;background:var(--dt-ba-lo-rong) 0 0/100% 100%}
 ${M} .mot-cau{left:calc(var(--ml) + 20px);right:calc(var(--mr) + 20px);top:130px;text-align:center;color:var(--ui-muc);font-size:18px;font-weight:800}
@@ -95,7 +96,7 @@ const nutM = (lop, khoa, con, lam, tat) => {
   if (lam && !tat) chiChamTrenNut(b, lam);
   return b;
 };
-const icon = (ten, chet) => hinhVat(ten, 'mon', chet) ?? el('span', 'chu', ten.split(' ').pop());
+const icon = (ten, chet) => hinhVat(ten, 'mon', chet) ?? hinhChung();
 const iconMa = (ma, ten) => hinhMa(ma, 'mon') ?? icon(ten);
 // Dụng cụ có hình theo bậc, đồ của bộ đồ thì hình theo mã nâng cấp.
 const iconNang = (d) => iconMa(/^TOL-/.test(d.dich) ? d.dich : d.id, d.ten);
@@ -114,12 +115,17 @@ function goc(con, doc = document) {
   return el('div', 'dt-man dt-anh', con);
 }
 const dau = (ten, phu) => el('div', 'nap', [el('b', null, ten), phu && el('span', null, phu)]);
-/** Lưới ô 56 px, thêm ô trống cho đủ phần đang thấy. */
+/** Lưới ô 56 px (đệm dưới 5 px: viền ô tràn 5, đệm 4 là thừa 1 px cuộn). Ô trống chỉ thêm cho đủ phần đang thấy, thêm thừa là hiện thanh cuộn dù không có gì để cuộn. */
 function luoi(khoa, ds) {
-  const cot = Math.max(1, Math.floor(((globalThis.innerWidth ?? 962) - 348) / 62));
-  const du = Math.max(cot * ((globalThis.innerHeight ?? 325) >= 370 ? 4 : 3), Math.ceil(ds.length / cot) * cot);
-  const e = el('div', 'luoi', [...ds, ...Array.from({ length: du - ds.length }, () => el('div', 'o trong'))]);
+  const e = el('div', 'luoi', ds);
   e.dataset.cuon = khoa;
+  // Chạy trước lần vẽ đầu, lúc lưới đã có cỡ: biết đúng số cột và số hàng của máy này, kể cả lề tai thỏ.
+  globalThis.requestAnimationFrame?.(() => {
+    if (!e.clientHeight) return;
+    const cot = getComputedStyle(e).gridTemplateColumns.split(' ').length;
+    const du = Math.max(cot * Math.floor((e.clientHeight - 9 + 6) / 62), Math.ceil(ds.length / cot) * cot);
+    for (let i = ds.length; i < du; i++) e.append(el('div', 'o trong'));
+  });
   return e;
 }
 const khung = (ten, phu, giua, cot, duoi = [], doc) => goc([
@@ -213,7 +219,7 @@ export function dungXuong(mo, lam = {}) {
 }
 
 const theMon = (m, lam) => {
-  const con = [icon(m.ten, m.chet), sao(m.sao, -10), m.chet && el('i', 'chet'), el('div', 'sl', m.soLuong)];
+  const con = [icon(m.ten, m.chet), sao(m.sao, 6), m.chet && el('i', 'chet'), el('div', 'sl', m.soLuong)];
   const b = lam ? nutM(`the${m.chon ? ' chon' : ''}`, `loot:${m.i}`, con, lam) : el('div', 'the', con);
   b.setAttribute('aria-label', m.ten);
   return b;

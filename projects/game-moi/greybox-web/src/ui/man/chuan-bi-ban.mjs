@@ -47,7 +47,7 @@ export function moHinh(ctx, ui = {}) {
     const mau = new Map();
     for (const m of ctx.game.storage.specimens) {
       if (kh.storage.specimens.includes(m)) continue;
-      const ten = `${game.LOAI[m.speciesId] ?? m.speciesId} ${phamCap(m.live ? m.star : 0)}`;
+      const ten = `${game.LOAI[m.speciesId] ?? 'Driftlife'} ${phamCap(m.live ? m.star : 0)}`;
       mau.set(ten, (mau.get(ten) ?? 0) + 1);
     }
     nap.push(...[...mau].map(([ten, n]) => ({ ten, so: `x${n}` })));

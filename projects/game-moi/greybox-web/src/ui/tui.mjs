@@ -16,6 +16,7 @@ ${g} *{box-sizing:border-box;margin:0;padding:0}
 ${g} :is(div,i,b,span,img){position:absolute;display:block;font-style:normal;pointer-events:none}
 ${g} button{pointer-events:auto;position:absolute;min-width:0!important;min-height:0!important;border:0;background:none;font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 ${g} button::after{display:none}
+${g} .hinh-chung{position:absolute;left:14%;top:8%;width:72%;height:72%;background:var(--dt-ba-lo) center/contain no-repeat}
 ${g} img{object-fit:contain;filter:drop-shadow(1.2px 2px 0 color-mix(in srgb,var(--ui-muc) 50%,transparent))}`;
 export const KIEU_TUI = `
 ${kieuGoc(G)}
@@ -83,7 +84,9 @@ ${G} .rong-kg{left:0;right:0;top:187px;text-align:center}
 `;
 
 const so = (v) => String(Math.round(v * 100) / 100).replace('.', ',');
-const icon = (ten, chet) => hinhVat(ten, 'mon', chet) ?? el('span', 'chu', ten.split(' ').pop());
+/** Món thiếu hình thì dùng hình chung, không bao giờ in mã hay chữ thay hình. */
+export const hinhChung = () => el('i', 'hinh-chung');
+const icon = (ten, chet) => hinhVat(ten, 'mon', chet) ?? hinhChung();
 const sao = (n, x) => Array.from({ length: n }, (_, j) => { const e = el('i', 'sao-dac'); e.style.left = `${x + j * 12}px`; return e; });
 export const nutDt = (lop, khoa, con, lam) => {
   const b = el('button', lop, con);

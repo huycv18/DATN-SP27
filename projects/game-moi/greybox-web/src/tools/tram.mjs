@@ -32,7 +32,7 @@ import { mauBanDo, vatTrenBanDo, khungBanDo } from './logic.mjs';
 const so = (v) => String(Math.round(v * 100) / 100).replace('.', ',');
 const { KHOANG, MOC, LOAI, TRANG_BI, TEN_PHA } = game;
 
-export const tenMau = (m) => `${LOAI[m.speciesId] ?? m.speciesId} ${m.live ? `sống ${m.star} sao` : 'chết'} (${so(m.kg)} kg)`;
+export const tenMau = (m) => `${LOAI[m.speciesId] ?? 'Driftlife'} ${m.live ? `sống ${m.star} sao` : 'chết'} (${so(m.kg)} kg)`;
 const lyDoMan = (lyDo) => (lyDo === 'Thiếu vật liệu' ? 'Không đủ vật liệu' : lyDo ?? null);
 // Băng chỉ cắt được bằng Thermal Cutter: thiếu băng hay nước mà chưa có món đó thì nói luôn cách lấy.
 const BANG_NUOC = ['RES-105', 'COM-105'];
@@ -325,7 +325,7 @@ function giaTri(ctx, m) {
   const e = ctx.c1.ShopEntry.find((v) => v.ItemID === m.itemId);
   return e ? e.PriceAmount / e.PurchaseQuantity : 2;
 }
-const theMau = (m) => ({ ten: LOAI[m.speciesId] ?? m.speciesId, soLuong: 'x1', phu: `${so(m.kg)} kg`, sao: m.live ? m.star : 0, chet: !m.live });
+const theMau = (m) => ({ ten: LOAI[m.speciesId] ?? 'Driftlife', soLuong: 'x1', phu: `${so(m.kg)} kg`, sao: m.live ? m.star : 0, chet: !m.live });
 const coNhiemVu = (ctx, kq) => !!kq?.stacks.some((s) => game.laNhiemVu(ctx, s.itemId));
 
 function moGiu(ctx, ui) {
