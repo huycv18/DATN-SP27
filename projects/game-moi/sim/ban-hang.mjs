@@ -1,21 +1,21 @@
 #!/usr/bin/env node
-// Số đo cho thiet-ke-hang-ban.md (GD-183). Dùng nguyên hàm phien() của sim/chuong-1.mjs, chỉ đè món, giá thử và dịch vụ trong bộ nhớ.
-// Chạy: node projects/game-moi/ban-giao/hang-ban/do-phien.mjs
+// Số đo cho ban-giao/hang-ban/thiet-ke-hang-ban.md (GD-183). Dùng nguyên hàm phien() của sim/chuong-1.mjs, chỉ đè món, giá thử và dịch vụ trong bộ nhớ.
+// Chạy: node projects/game-moi/sim/ban-hang.mjs
 import assert from 'node:assert/strict';
-import { BANG, PROD, phien, rng } from '../../sim/chuong-1.mjs';
+import { BANG, PROD, phien, rng } from './chuong-1.mjs';
 
 const LAN = 400, SEED = 183;
 const HS = Object.fromEntries(BANG.PlayerBehavior.map(r => [r.PlayerBehaviorID, r]));
 const dat = (bang, truong, v) => { const r = BANG.ThamSoDon.find(x => x.Table === bang && x.Field === truong); assert(r, `thiếu ${bang}.${truong}`); r.Value = v; };
 // [giây chế, giá thử]. Món có Driftlife tính 2 sao.
-const MON = { 'Bộ vá': [7, 35], 'Cáp': [8, 65], 'Lọc khí': [8, 80], 'Chắn nhiệt': [12, 120], 'Hòm': [12, 110], 'Bình đẩy': [10, 75], 'Thuốc tê': [10, 100], 'Pin': [16, 275] };
+const MON = { 'Bộ vá': [7, 35], 'Cáp': [8, 65], 'Lọc khí': [8, 80], 'Chắn nhiệt': [12, 120], 'Bình đẩy': [10, 75], 'Thuốc tê': [10, 100], 'Pin': [16, 275] };
 // Nghề nào có thể mang món nào, mục 1 của tài liệu.
-const NGHE = { 'Tikko': ['Hòm', 'Cáp', 'Lọc khí', 'Bộ vá'], 'Kéo xác': ['Cáp', 'Bộ vá', 'Chắn nhiệt'], 'Đẽo băng': ['Bình đẩy', 'Chắn nhiệt', 'Thuốc tê', 'Pin'], 'Chở cả nhà': ['Lọc khí', 'Thuốc tê', 'Bộ vá'], 'Nhặt vụn': ['Pin', 'Bình đẩy', 'Cáp'] };
+const NGHE = { 'Tikko': ['Cáp', 'Lọc khí', 'Bộ vá'], 'Kéo xác': ['Cáp', 'Bộ vá', 'Chắn nhiệt'], 'Đẽo băng': ['Bình đẩy', 'Chắn nhiệt', 'Thuốc tê', 'Pin'], 'Chở cả nhà': ['Lọc khí', 'Thuốc tê', 'Bộ vá'], 'Nhặt vụn': ['Pin', 'Bình đẩy', 'Cáp'] };
 const G0 = PROD['CGO-101'];
 const CU = { 'Hiện nay: phế liệu, cáp, quặng, Driftmoth': { 'CGO-101': [6], 'CGO-102': [6], 'CGO-103': [5], 'CGO-151': [0, 0, 5, 0] }, 'Hiện nay: đồ Trái Đất, Skitter Ray, Sting Krill, Arc Eel': { 'CGO-109': [6], 'CGO-152': [0, 0, 6, 0], 'CGO-153': [0, 0, 5, 0], 'CGO-154': [0, 0, 5, 0] } };
 for (const [k, [g, p]] of Object.entries(MON)) PROD[k] = { ...G0, TradeProductID: k, ProductionDuration: g, PriceBase: p };
 const menu = ds => Object.fromEntries(ds.map((k, i) => [k, [i < 2 ? 6 : 5]]));
-const MENU = [['Bộ vá', 'Cáp', 'Lọc khí', 'Chắn nhiệt'], ['Chắn nhiệt', 'Lọc khí', 'Cáp', 'Hòm'], ['Thuốc tê', 'Bình đẩy', 'Chắn nhiệt', 'Bộ vá'], ['Pin', 'Hòm', 'Chắn nhiệt', 'Thuốc tê']];
+const MENU = [['Bộ vá', 'Cáp', 'Lọc khí', 'Chắn nhiệt'], ['Chắn nhiệt', 'Lọc khí', 'Cáp', 'Bình đẩy'], ['Thuốc tê', 'Bình đẩy', 'Chắn nhiệt', 'Bộ vá'], ['Pin', 'Chắn nhiệt', 'Thuốc tê', 'Bình đẩy']];
 
 function chay(o, h = 'tb_can_than', nguoi = 1) {
   const R = rng(SEED), k = Array.from({ length: LAN }, () => phien(R, HS[h], o, { nguoi })), tb = f => k.reduce((a, x) => a + f(x), 0) / LAN;
