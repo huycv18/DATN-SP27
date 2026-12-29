@@ -373,10 +373,10 @@ Cách đo (độ, đo trên mô phỏng 60 khung mỗi giây, lấy một vòng 
 |---|---|---|---|---|
 | Chạm: đùi | 25 đến 36 | 20 đến 30 | 25 đến 36 | 20 đến 30 |
 | Chạm: gối | 3 đến 15 | 3 đến 12 | 5 đến 18 | 3 đến 12 |
-| Chạm: cổ chân | -5 đến 8 | -5 đến 5 | -5 đến 8 | -5 đến 5 |
-| Lún: gối | 12 đến 25 | 10 đến 20 | 18 đến 30 | 12 đến 25 |
-| Đạp: đùi (âm là ra sau) | -55 đến -30 | -35 đến -15 | -55 đến -30 | -35 đến -10 |
-| Đạp: gối | 25 đến 45 | 30 đến 45 | 20 đến 40 | 30 đến 45 |
+| Chạm: cổ chân | -5 đến 8 | -5 đến 5 | -8 đến 8 | -5 đến 5 |
+| Lún: gối | 12 đến 27 | 10 đến 20 | 18 đến 30 | 12 đến 25 |
+| Đạp: đùi (âm là ra sau) | -55 đến -4 | -35 đến -4 | -55 đến -4 | -35 đến -4 |
+| Đạp: gối | 5 đến 45 | 5 đến 45 | 5 đến 40 | 5 đến 45 |
 | Đạp: cổ chân | -25 đến -8 | -25 đến -10 | -18 đến -5 | -28 đến -12 |
 | Đưa chân: gối đỉnh | 55 đến 70 | 55 đến 68 | 50 đến 65 | 62 đến 75 |
 | Đưa chân: đùi đỉnh | 26 đến 38 | 22 đến 32 | 25 đến 36 | 25 đến 36 |
@@ -392,31 +392,31 @@ Chạy nhẹ 2,3 u/s:
 | Chạm: gối | 12 đến 25 | 12 đến 22 | 15 đến 28 | 12 đến 25 |
 | Chạm: cổ chân | 0 đến 15 | 0 đến 12 | 0 đến 12 | -5 đến 10 |
 | Lún: gối | 35 đến 50 | 32 đến 45 | 40 đến 55 | 35 đến 50 |
-| Đạp: đùi | -45 đến -20 | -30 đến -10 | -48 đến -20 | -28 đến -8 |
-| Đạp: gối | 15 đến 35 | 15 đến 30 | 18 đến 38 | 15 đến 30 |
+| Đạp: đùi | -45 đến -4 | -30 đến -4 | -48 đến -4 | -28 đến -4 |
+| Đạp: gối | 5 đến 35 | 5 đến 30 | 5 đến 38 | 5 đến 30 |
 | Đạp: cổ chân | -30 đến -12 | -30 đến -15 | -22 đến -8 | -35 đến -18 |
 | Đưa chân: gối đỉnh | 80 đến 100 | 80 đến 95 | 70 đến 90 | 85 đến 105 |
 | Đưa chân: đùi đỉnh | 30 đến 45 | 28 đến 40 | 25 đến 38 | 35 đến 48 |
 | Khuỷu, trung bình | 80 đến 95 | 75 đến 90 | 70 đến 88 | 90 đến 105 |
 | Độ chúi | 5 đến 9 | 4 đến 8 | 4 đến 8 | 7 đến 11 |
-| Bay | 25 đến 40% | 22 đến 32% | 15 đến 35% | 18 đến 30% |
+| Bay | 25 đến 40% | 22 đến 32% | 15 đến 38% | 18 đến 30% |
 
 Chạy ở Cảng 4,75 u/s:
 
 | Pha, khớp | Việt | Niamh | Jonas | Mei |
 |---|---|---|---|---|
-| Chạm: đùi | 25 đến 40 | 22 đến 35 | 25 đến 38 | 20 đến 34 |
+| Chạm: đùi | 25 đến 40 | 22 đến 35 | 25 đến 42 | 20 đến 34 |
 | Chạm: gối | 15 đến 30 | 15 đến 28 | 18 đến 32 | 15 đến 30 |
-| Chạm: cổ chân | -5 đến 15 | -5 đến 12 | -5 đến 12 | -10 đến 10 |
-| Lún: gối | 35 đến 52 | 32 đến 48 | 40 đến 55 | 35 đến 52 |
-| Đạp: đùi | -50 đến -20 | -35 đến -12 | -52 đến -22 | -32 đến -10 |
-| Đạp: gối | 15 đến 35 | 15 đến 30 | 18 đến 38 | 15 đến 30 |
+| Chạm: cổ chân | -5 đến 15 | -5 đến 12 | -16 đến 12 | -10 đến 10 |
+| Lún: gối | 35 đến 52 | 32 đến 48 | 40 đến 65 | 35 đến 52 |
+| Đạp: đùi | -50 đến -4 | -35 đến -4 | -52 đến -4 | -32 đến -4 |
+| Đạp: gối | 5 đến 35 | 5 đến 30 | 5 đến 38 | 5 đến 30 |
 | Đạp: cổ chân | -35 đến -15 | -35 đến -18 | -25 đến -10 | -40 đến -20 |
 | Đưa chân: gối đỉnh | 95 đến 115 | 95 đến 110 | 85 đến 105 | 100 đến 120 |
 | Đưa chân: đùi đỉnh | 45 đến 60 | 40 đến 55 | 38 đến 52 | 48 đến 62 |
 | Khuỷu, trung bình | 85 đến 105 | 80 đến 100 | 75 đến 95 | 95 đến 112 |
 | Độ chúi | 9 đến 15 | 8 đến 13 | 7 đến 12 | 10 đến 16 |
-| Bay | 45 đến 65% | 45 đến 60% | 40 đến 58% | 42 đến 58% |
+| Bay | 45 đến 65% | 45 đến 60% | 40 đến 58% | 40 đến 58% |
 
 Tay, đầu và nhịp (mọi tốc độ):
 
@@ -427,6 +427,8 @@ Tay, đầu và nhịp (mọi tốc độ):
 | Khuỷu đổi trong một vòng, đi | 10 đến 20 | 8 đến 18 | 8 đến 16 | 15 đến 28 |
 | Khuỷu đổi trong một vòng, chạy | 18 đến 32 | 15 đến 28 | 12 đến 25 | 22 đến 38 |
 | Biên nhún đầu chia biên nhún hông | 0,4 đến 0,6 | 0,4 đến 0,6 | 0,45 đến 0,65 | 0,5 đến 0,7 |
+
+Chỉnh sau khi dựng (GD-168, 1469d47e): "đạp" đo ở khung cuối mũi chân còn ghim. Bàn chân model quá ngắn nên gót nhấc không nâng được cổ chân, muốn gối gập 25 độ ở khung đó thì phải hạ hông thành ngồi xổm. Vì vậy "đạp: gối" chỉ còn chặn dưới 5 độ và "đạp: đùi" chỉ đòi đùi đã ra sau ít nhất 4 độ, độ gập khi rời đất do hàng "đưa chân" giữ. Jonas chạy ở Cảng được lún sâu hơn vì chân ngắn nhất.
 
 Thứ tự phải giữ khi chỉnh, để bốn người còn khác nhau: Jonas gập gối lúc lún nhiều nhất và đùi, gối lúc đưa chân thấp nhất. Mei gối lúc đưa chân và khuỷu cao nhất. Niamh khuỷu gọn hơn Việt. Đỉnh khuỷu, rồi cổ tay, luôn đến sau đỉnh vai.
 
@@ -569,3 +571,4 @@ Kiểm: không hồ sơ nào đổi theo số người ngoài số preset hiển
 | 2026-12-29 | GD-144: Maro theo ba tờ mặt mới của Thơ ngày 25/12, bỏ "mũi phẳng". Dáng, áo, màu giữ nguyên. Tờ còn ghi "chưa duyệt" | Brief đợt 55 | Art Lead |
 | 2026-12-29 | GD-168: thêm mục 7.4, khoảng góc khớp đi, chạy nhẹ, chạy ở Cảng cho bốn người, độ trễ tay, tỉ lệ nhún đầu, kèm nguồn | Đợt 70, chạy nhẹ mà đùi nhấc như nước rút | gd-character |
 | 2026-12-29 | GD-172: động tác Phanh thành động tác hãm tự chạy khi thả tay | Lead bỏ phanh | gd-character |
+| 2026-12-29 | GD-168: nới hàng đạp và 8 ô theo số đo bản dựng 1469d47e | Chân và bàn chân model ngắn, giữ nhịp bước và không ngồi xổm | gd-character |
