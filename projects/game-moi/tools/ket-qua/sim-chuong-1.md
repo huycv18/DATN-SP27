@@ -10,13 +10,13 @@ Không lỗi (ID, enum, tham chiếu, kg, bắt được và tới được 3 sa
 
 | Việc | kg thô | Vật liệu thô |
 |---|---|---|
-| Khoang neo | 9,7 | 14 RES-101, 6 RES-102, 1 RES-104 |
-| Xưởng | 17,6 | 14 RES-101, 7 RES-103, 2 RES-104, 4 RES-102 |
+| Khoang neo | 4,9 | 6 RES-101, 4 RES-102, 1 RES-104 |
+| Xưởng | 16,2 | 8 RES-101, 7 RES-103, 2 RES-104, 8 RES-102 |
 | Bộ kích nguồn | 7,0 | 8 RES-101, 6 RES-102, 2 RES-104 |
 | Khoang liên lạc | 12,1 | 3 RES-104, 8 RES-103, 4 RES-102 |
-| Cảng | 18,2 | 16 RES-101, 6 RES-103, 6 RES-102, 2 RES-104 |
+| Cảng | 18,2 | 8 RES-101, 8 RES-103, 10 RES-102, 2 RES-104 |
 | Động cơ giai đoạn 1 | 31,2 | 24 RES-101, 16 RES-103 |
-| Tổng | 95,8 | 76 RES-101, 26 RES-102, 10 RES-104, 37 RES-103 |
+| Tổng | 89,6 | 54 RES-101, 32 RES-102, 10 RES-104, 39 RES-103 |
 
 ## 3. Bắt sống
 
@@ -57,15 +57,15 @@ Số phát trúng để hạ và số giây từ phát đầu tới phát cuối
 | Skitter Ray | 20 | 2 phát, 1,5 giây | 1 phát, 0,0 giây | 7 phát, 4,8 giây |
 | Sting Krill | 10 | 1 phát, 0,0 giây | 1 phát, 0,0 giây | 4 phát, 2,4 giây |
 | Arc Eel | 80 | 5 phát, 6,0 giây | 4 phát, 4,5 giây | 27 phát, 20,8 giây |
-| Lõi Scrapmaw | 75 | 5 phát, 6,0 giây | 4 phát, 4,5 giây | 25 phát, 19,2 giây |
+| Lõi Scrapmaw | 72 | 5 phát, 6,0 giây | 4 phát, 4,5 giây | 24 phát, 18,4 giây |
 
 Lõi lộ, trừ 0,4 giây kịp ngắm, mọi phát đều trúng:
 
-| Súng | Sát thương mỗi cửa sổ 2,5 giây | So với Tether | Số cửa sổ để vỡ lõi | Cửa sổ 6 giây |
-|---|---|---|---|---|
-| Tether cấp 1 | 9 | 1,0 lần | 9 | 21 |
-| Rifle cấp 1 | 32 | 3,6 lần | 3 | 64 |
-| Rifle cấp 2 | 40 | 4,4 lần | 2 | 80 |
+| Súng | Sát thương mỗi cửa sổ 5,0 giây | So với Tether | Số cửa sổ để vỡ lõi |
+|---|---|---|---|
+| Tether cấp 1 | 18 | 1,0 lần | 4 |
+| Rifle cấp 1 | 64 | 3,6 lần | 2 |
+| Rifle cấp 2 | 80 | 4,4 lần | 1 |
 
 | Rifle | Đạn | Sát thương mỗi phát | Tổng mỗi chuyến | Trượt một phát mất |
 |---|---|---|---|---|
@@ -136,8 +136,8 @@ Vật liệu bắt buộc ở khu Gần và Giữa (D-C1-16), chỉ tính SLV-10
 
 | Vật liệu | Cần cho Khoang neo | Cần cho Xưởng | Có mỗi chuyến, P10 | P50 |
 |---|---|---|---|---|
-| RES-101 | 14 | 14 | 31 | 40 |
-| RES-102 | 6 | 4 | 27 | 36 |
+| RES-101 | 6 | 8 | 31 | 40 |
+| RES-102 | 4 | 8 | 27 | 36 |
 | RES-103 | 0 | 7 | 30 | 40 |
 | RES-104 | 1 | 2 | 8 | 11 |
 
@@ -196,18 +196,27 @@ Chiến lược ghi thứ người chơi quyết mua hết rồi mới lắp đ�
 
 | Hồ sơ | Chiến lược | Phút P10 | P50 | P90 | Ngày P50 | Chuyến P50 | Phiên bán P50 | Tally mỗi phiên | Phần bay | Chuyến hỏng | Xong | Lượt thiếu vật liệu | Lần đánh boss P50 | P90 | P50 nếu thắng ngay | Lượt quá 120 phút | Phút mỗi lần thua P50 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| tb_can_than | Chỉ van | 92 | 99 | 115 | 8 | 12 | 2 | 1431 | 50% | 6% | 100% | 0 | 2 | 3 | 98 | 9% | 4,8 |
-| tb_can_than | Tether 2, rồi van | 92 | 101 | 116 | 8 | 12 | 2 | 1423 | 50% | 6% | 100% | 0 | 2 | 3 | 99 | 9% | 4,8 |
-| tb_can_than | Oxy, rồi van | 109 | 117 | 138 | 9 | 14 | 3 | 1407 | 50% | 5% | 100% | 0 | 2 | 3 | 115 | 42% | 4,8 |
-| tb_can_than | Oxy, Cargo, rồi van | 113 | 123 | 144 | 9 | 15 | 3 | 1413 | 50% | 5% | 100% | 0 | 2 | 3 | 120 | 60% | 4,8 |
-| tb_can_than | Van, rồi Oxy, Cargo, Thruster | 129 | 135 | 153 | 10 | 16 | 4 | 1402 | 50% | 5% | 100% | 0 | 2 | 3 | 136 | 100% | 4,8 |
-| tb_can_than | Bốn dụng cụ, rồi van | 100 | 111 | 131 | 8 | 13 | 3 | 1404 | 49% | 5% | 100% | 0 | 2 | 3 | 111 | 26% | 4,8 |
-| tb_can_than | Bốn dụng cụ, Oxy, rồi van | 111 | 122 | 145 | 9 | 15 | 3 | 1399 | 49% | 5% | 100% | 0 | 2 | 3 | 118 | 54% | 4,7 |
-| tb_can_than | Mua hết | 175 | 195 | 230 | 12 | 22 | 7 | 1412 | 51% | 3% | 100% | 0 | 2 | 3 | 195 | 100% | 4,8 |
-| moi_can_than | Chỉ van | 112 | 130 | 173 | 9 | 16 | 2 | 1215 | 50% | 27% | 100% | 0 | 5 | 12 | 112 | 70% | 5,2 |
-| moi_can_than | Oxy, rồi van | 133 | 160 | 220 | 11 | 18 | 4 | 1107 | 48% | 24% | 100% | 0 | 5 | 14 | 133 | 100% | 5,2 |
-| tb_tham | Oxy, rồi van | 121 | 133 | 151 | 9 | 15 | 3 | 1417 | 55% | 10% | 100% | 0 | 2 | 3 | 133 | 91% | 4,8 |
-| gioi_can_bang | Oxy, rồi van | 87 | 100 | 111 | 8 | 13 | 3 | 1509 | 52% | 0% | 100% | 0 | 1 | 1 | 100 | 3% | - |
-| gioi_can_bang | Chỉ van | 81 | 87 | 96 | 8 | 12 | 2 | 1502 | 52% | 0% | 100% | 0 | 1 | 1 | 87 | 1% | - |
+| tb_can_than | Chỉ van | 84 | 94 | 105 | 7 | 11 | 2 | 1354 | 47% | 8% | 100% | 0 | 2 | 4 | 92 | 1% | 4,3 |
+| tb_can_than | Tether 2, rồi van | 89 | 97 | 110 | 7 | 12 | 2 | 1338 | 47% | 8% | 100% | 0 | 2 | 4 | 93 | 3% | 4,3 |
+| tb_can_than | Oxy, rồi van | 100 | 112 | 129 | 8 | 13 | 3 | 1323 | 47% | 7% | 100% | 0 | 2 | 3 | 110 | 23% | 4,3 |
+| tb_can_than | Oxy, Cargo, rồi van | 110 | 118 | 136 | 8 | 14 | 3 | 1333 | 47% | 6% | 100% | 0 | 2 | 3 | 115 | 46% | 4,3 |
+| tb_can_than | Van, rồi Oxy, Cargo, Thruster | 119 | 131 | 144 | 9 | 15 | 4 | 1341 | 47% | 6% | 100% | 0 | 2 | 3 | 130 | 86% | 4,3 |
+| tb_can_than | Bốn dụng cụ, rồi van | 96 | 108 | 120 | 8 | 13 | 3 | 1317 | 47% | 6% | 100% | 0 | 1 | 3 | 100 | 10% | 4,3 |
+| tb_can_than | Bốn dụng cụ, Oxy, rồi van | 109 | 116 | 133 | 8 | 14 | 3 | 1309 | 46% | 6% | 100% | 0 | 2 | 3 | 113 | 37% | 4,3 |
+| tb_can_than | Mua hết | 173 | 188 | 207 | 12 | 21 | 7 | 1361 | 49% | 4% | 100% | 0 | 2 | 3 | 182 | 100% | 4,3 |
+| moi_can_than | Chỉ van | 114 | 150 | 250 | 11 | 20 | 2 | 1182 | 52% | 42% | 96% | 0 | 9 | 28 | 108 | 85% | 4,9 |
+| moi_can_than | Oxy, rồi van | 139 | 188 | 287 | 13 | 23 | 4 | 1056 | 49% | 41% | 93% | 0 | 10 | 29 | 128 | 100% | 4,9 |
+| tb_tham | Oxy, rồi van | 108 | 123 | 139 | 8 | 13 | 3 | 1326 | 52% | 10% | 100% | 0 | 2 | 3 | 122 | 65% | 4,3 |
+| gioi_can_bang | Oxy, rồi van | 83 | 88 | 101 | 7 | 12 | 3 | 1478 | 49% | 0% | 100% | 0 | 1 | 1 | 88 | 1% | 4,1 |
+| gioi_can_bang | Chỉ van | 70 | 80 | 84 | 7 | 11 | 2 | 1471 | 49% | 0% | 100% | 0 | 1 | 1 | 80 | 0% | 3,8 |
 
-Mốc của hồ sơ trung bình, mua Oxy trước (phút, P50): neo 16, ingrid 23, xuong 35, linh 42, cang 53, huongDan 60, boss 79, van 113. Chuyến trước tutorial P50 8. RP cuối chương P50 139.
+Mốc theo phút, P50, mua Oxy trước (người mới: chỉ van). Mở đầu theo GD-166: chuyến đầu có đồ bảo đảm ở FirstTripNode.csv, tối đó giao đơn đầu, các tối sau bán tạm.
+
+| Hồ sơ | sửa neo | xong đơn đầu | cứu Ingrid | Xưởng | cứu Linh | đủ ba dock | hạ boss | mua van | Sửa neo sau đúng một chuyến | Đơn đầu P90 | Tối bán tạm | Tally bán tạm | Đoạn dài nhất chỉ thiếu tiền, P50 và P90 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| moi_can_than | 11 | 14 | 22 | 39 | 50 | 70 | 137 | 101 | 100% | 14,1 | 3 | 246 | 0 và 0 |
+| tb_can_than | 9 | 11 | 18 | 32 | 41 | 55 | 76 | 107 | 100% | 10,8 | 2 | 205 | 12 và 17 |
+| tb_can_than, thêm Cargo | 9 | 11 | 18 | 32 | 41 | 55 | 76 | 113 | 100% | 10,8 | 2 | 205 | 13 và 20 |
+| gioi_can_bang | 7 | 9 | 15 | 27 | 35 | 46 | 56 | 85 | 100% | 8,8 | 2 | 205 | 7 và 15 |
+
+Đoạn chỉ thiếu tiền: đã hạ boss, đủ vật liệu cho mọi thứ còn muốn, chỉ chờ Tally. Sim không chạy Night Expedition.

@@ -31,7 +31,7 @@ const GD = {
   spR: { OpenArea: 8, Corridor: 3, CreatureNest: 4, LargeWreck: 10, RewardArea: 6 },
   spD: { OpenArea: 2, Corridor: 1, CreatureNest: 4, LargeWreck: 1, RewardArea: 2 },
   khoGiu: { 'DL-G01': 0.4, 'DL-G02': 1.3, 'DL-G04': 1.2, 'DL-G05': 1.6 }, hazDmg: 10, hazNhip: 5, hazGap: 0.3, luonCanh: 9, khung: 9, giuBeacon: 5, nhamLam: 60, nhamTui: 1 / 3, denCinder: 80, cinderGiay: 170, bossGiay: 60,
-  truyen: { mo: 5, ingrid: 2.5, linh: 2.5, huongDan: 5, manhMoi: 1.5, ket: 4 }, suaPhut: 0.6, chuanBiChuyen: 0.9, chuanBiBan: 1.0, ngu: 0.4,
+  truyen: { mo: 5, ingrid: 2.5, linh: 2.5, huongDan: 1.9, manhMoi: 1.5, ket: 4 }, suaPhut: 0.6, chuanBiChuyen: 0.9, chuanBiBan: 1.0, ngu: 0.4,
 };
 
 // Map dáng A. LUOI chỉ còn một bản, giữ tên khóa để chỗ gọi nói rõ đang dùng map nào.
@@ -97,6 +97,7 @@ export function bat(R, loai, cap, p) {
 // ---- Boss ----
 // Trận Scrapmaw lấy từ scrapmaw.mjs (GD-148). File đó import từ file này nên khối chạy ở cuối nạp nó sau, gán vào SM.
 let SM;
+export const napBoss = async () => { SM = await import('./scrapmaw.mjs'); }; // gọi trước khi dùng chuong() từ file khác
 
 // ---- Plasma Rifle (GD-116) ----
 // Khung hình: ky-thuat.md luật 35. Từ người chơi tới mép màn đo trên mặt phẳng chơi. goc 0 là sang phải màn, 90 là lên trên.
@@ -104,8 +105,8 @@ const KHUNG = { size: 5.7, tiLe: 16 / 9, nghieng: 45, truot: 4, ngam: 0.4 }; // 
 export const mepMan = goc => { const a = goc * Math.PI / 180, lon = v => Math.max(1e-9, Math.abs(v)); return Math.min(KHUNG.size * KHUNG.tiLe / lon(Math.cos(a)), KHUNG.size / Math.sin(KHUNG.nghieng * Math.PI / 180) / lon(Math.sin(a))); };
 export function sungTia(v) {
   const than = Math.max(...Object.values(CS).map(c => c.HitboxRadius)), truot = g => Math.max(0, v.EffectiveRange + than - mepMan(g)); // cả thân con vật phải nằm trong khung
-  const nua = giay => Math.ceil((giay - KHUNG.ngam) / v.FireInterval - 1e-9), loi = P('BossDefinition', 'BS-1', 'MaxHP'), A = P('BossPart', 'BS-1-LOI-NAC', 'VulnerableDurationA'), C = P('BossPart', 'BS-1-LOI-NAC', 'VulnerableDurationB');
-  return { than, truot, phat: hp => Math.ceil(hp / v.DamagePerHit), giay: hp => (Math.ceil(hp / v.DamagePerHit) - 1) * v.FireInterval, tong: v.DamagePerHit * v.AmmoCapacity, truotMot: 1 / v.AmmoCapacity, cuaA: nua(A) * v.DamagePerHit, cuaB: nua(C) * v.DamagePerHit, soCua: Math.ceil(loi / (nua(A) * v.DamagePerHit)), loi };
+  const nua = giay => Math.ceil((giay - KHUNG.ngam) / v.FireInterval - 1e-9), loi = P('BossDefinition', 'BS-1', 'MaxHP'), mo = P('BossPart', 'BS-1-LOI-NAC', 'VulnerableDuration');
+  return { than, truot, phat: hp => Math.ceil(hp / v.DamagePerHit), giay: hp => (Math.ceil(hp / v.DamagePerHit) - 1) * v.FireInterval, tong: v.DamagePerHit * v.AmmoCapacity, truotMot: 1 / v.AmmoCapacity, mo, cua: nua(mo) * v.DamagePerHit, soCua: Math.ceil(loi / (nua(mo) * v.DamagePerHit)), loi };
 }
 
 // ---- Chuyến ----
@@ -151,7 +152,7 @@ export function chuyen(R, p, tb0 = {}) {
   const cap = P('OxygenProfile', 'oxy_lv' + g.oxy, 'OxygenCapacity'), tai = P('CargoStats', 'cargo_lv' + g.bag, 'CapacityKg'), v = P('PlayerMovement', 'thruster_lv' + g.thr, 'MaxMoveSpeed') * p.NavigationEfficiency;
   const hao = P('OxygenProfile', 'oxy_lv0', 'BaseConsumption');
   const heDon = g.suit ? P('SuitStats', 'suit_lv1', 'CombatOxyDamageMultiplier') : 1;
-  const m = g.map || taoMap(R, g.nguoi, g.luoi), { cot, hang, y0 } = m.luoi, L = m.luoi, kc = L.kc, khuO = (c, r) => KHU.indexOf(L.o[[c, r]]?.khu); let chunkCu = '', x = 0, y = 36, t = 0, oxy = cap, nang = 0, xaNhat = 0; const cache = [...m.cache]; const tui = {}, mau = []; const canCon = { ...g.can }; const daBat = {};
+  const m = g.map || taoMap(R, g.nguoi, g.luoi), { cot, hang, y0 } = m.luoi, L = m.luoi, kc = L.kc, khuO = (c, r) => KHU.indexOf(L.o[[c, r]]?.khu); let chunkCu = '', x = 0, y = 36, t = 0, oxy = cap + (g.binh || 0) * P('OxygenConsumable', 'CON-101', 'RestoreAmount'), nang = 0, xaNhat = 0; const cache = [...m.cache]; const tui = {}, mau = []; const canCon = { ...g.can }; const daBat = {};
   const ngheo = 1 + (R() - 0.5) * 2 * p.ReturnEstimateNoise;
   const mat = a => { oxy -= a * heDon; }; const troi = s => { t += s; oxy -= s * hao; if (m.haz.includes(chunkCu)) for (let k = s / GD.hazNhip; k > 0; k--) if (R() < GD.hazGap * Math.min(1, k)) mat(R() > p.DodgeSuccessRate ? GD.hazDmg : 4); };
   const tool = id => { const n = NODE[id]; if (n.Kind !== 'Node') return n.Kind === 'Loose' ? GD.nhatGiay : n.OpenHoldDuration; const c = { Mineral: ['drill', g.drill], Ice: ['thermal', g.thermal], FixedWreck: ['salvage', g.salvage] }[n.RequiredToolTags]; if (!c[1]) return null; const s = MT[c[0] + '_lv' + c[1]]; return Math.ceil(n.MaxDurability / s.MiningDamage) * s.MiningHitInterval; };
@@ -277,8 +278,22 @@ export function phien(R, p, menu, { nguoi = 1, giaiDoan = 2 } = {}) {
   K.thua = ra.length; K.may = chay / S('TradeSession', 'SessionDuration'); K.ranh /= S('TradeSession', 'SessionDuration'); K.tien = Math.round(K.hangTien + K.tip + K.dv); K.chuaDung = nap - K.xai; K.con = con; return K;
 }
 
+// ---- Chuyến đầu theo đường dẫn (GD-166) ----
+// Đồ rơi cố định ở FirstTripNode.csv. Thời gian theo mô hình của tools/kiem-chuyen-dau.mjs: phần tốc độ đi đúng hướng, giây tìm mỗi chỗ, giây đọc mỗi chỉ dẫn, xác suất sót.
+const CHUYEN_DAU = { Beginner: [0.45, 6, 12, 0.25], Average: [0.7, 3, 6, 0.1], Expert: [0.8, 2, 4, 0.05] };
+const NUT_DAU = [...B.FirstTripNode].sort((a, b) => a.Order - b.Order).map(r => ({ x: r.PosX, z: r.PosZ, giay: { Loose: 1, Container: 3 }[NODE[r.ResourceNodeID].Kind] ?? NODE[r.ResourceNodeID].MaxDurability / MT.drill_lv1.MiningDamage * MT.drill_lv1.MiningHitInterval, do: Object.fromEntries(r.LootFixed.split(';').map(v => v.split(':')).map(([k, n]) => [k, +n])) }));
+export function chuyenDau(R, p, can) {
+  const [hs, tim, doc_, sot] = CHUYEN_DAU[p.SkillProfile], v = 0.8 * P('PlayerMovement', 'thruster_lv0', 'MaxMoveSpeed') * hs, tui = {}, xa = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
+  let vi = { x: 1, z: 36 }, t = 8 * doc_ * (0.7 + 0.6 * R());
+  const lay = c => { t += xa(vi, c) / v + tim * (0.5 + R()) + c.giay; vi = c; for (const [k, n] of Object.entries(c.do)) tui[k] = (tui[k] || 0) + n; }, du = () => Object.entries(can).every(([k, n]) => (tui[k] || 0) >= n);
+  const con = NUT_DAU.filter(c => R() < sot || (lay(c), false)), mot = du();
+  while (!du() && con.length) { con.sort((a, b) => xa(a, vi) - xa(b, vi)); lay(con.shift()); }
+  return { t: t + xa(vi, { x: -3, z: vi.z }) / v + 5, tui, mot };
+}
+
 // ---- Cả chương, một người ----
 function motChuong(R, p, mua, o = {}) {
+  o = { heTip: 1.17, ...o }; // sim/cang-tam.mjs: 5 suất ra 205 tới 209 Tally
   const kho = {}, mau = {}; for (const l in LOAI) mau[l] = [0, 0, 0, 0];
   const g = { oxy: 0, bag: 0, thr: 0, suit: 0, tet: 1, drill: 1, thermal: 0, salvage: 0 };
   const thuaBoss = []; let ph = GD.truyen.mo * p.StoryPace, tien = 0, pha = 0, ngay = 1, chuyenSo = 0, hong = 0, phienSo = 0, van = false, bossXong = false, phutBay = 0, phutTram = ph, banTong = 0, rp = 0; const moc = {}, phienTien = [];
@@ -287,24 +302,33 @@ function motChuong(R, p, mua, o = {}) {
   const gop = (...a) => a.reduce((s, c) => { for (const [k, n] of Object.entries(c)) s[k] = (s[k] || 0) + n; return s; }, {});
   const tru = c => { for (const [k, n] of Object.entries(c)) kho[k] -= n; };
   const du = c => !Object.keys(thieu(c)).length;
-  let coCang = false; const quaPha = () => { pha++; if (pha === 2 && !coCang) { pha = 0; ngay++; them(GD.ngu); } };
+  let coCang = false, coTam = false, giu = {}, binh = 0, tamSo = 0, tamTien = 0, tamPhut = 0;
+  // Tối bán tạm (tram-va-cang.md B12b): chừa vật liệu của việc đang làm, còn lại bán Hàng phế liệu, rồi mua bình Oxy của Tikko.
+  const toiTam = () => {
+    const [[k, moi]] = Object.entries(REC[PROD['CGO-101'].RecipeID]), tran = o.suat ?? P('TempPort', 'c1', 'MaxOrders'), n = Math.min(tran, Math.floor(Math.max(0, (kho[k] || 0) - (o.banHet ? 0 : giu[k] || 0)) / moi)); if (n < 1) return;
+    const thu = n * PROD['CGO-101'].PriceBase * o.heTip, phut = (n * 17 / 60 + 1.1) * p.TaskSwitchDelay; kho[k] -= n * moi; tien += Math.round(thu); tamTien += thu; tamSo++; tamPhut += phut; them(phut); muaBinh();
+  };
+  const muaBinh = () => { const gia = SHOP['CON-101'].PriceAmount; for (let i = 0; i < P('TempPort', 'c1', 'OxygenStock') && tien >= gia && binh < P('OxygenConsumable', 'CON-101', 'MaxCarryPerTrip'); i++) { tien -= gia; binh++; } };
+  const quaPha = () => { pha++; if (pha === 2 && !coCang) { if (coTam) toiTam(); pha = 0; ngay++; them(GD.ngu); } };
   const bay = (can, map) => {
     if (pha === 2) { pha = 0; ngay++; them(GD.ngu); }
     them(GD.chuanBiChuyen * p.TaskSwitchDelay); const th = {}; for (const l in mau) th[l] = mau[l].reduce((a, b) => a + b, 0);
-    const c = chuyen(R, p, { ...g, can: thieu(can), thuaSong: th, map, ...(o.luoi ? { luoi: o.luoi } : {}) }); chuyenSo++; if (c.hong) hong++; ph += c.t / 60; phutBay += c.t / 60;
+    const c = chuyen(R, p, { ...g, binh, can: thieu(can), thuaSong: th, map, ...(o.luoi ? { luoi: o.luoi } : {}) }); chuyenSo++; binh = 0; if (c.hong) hong++; ph += c.t / 60; phutBay += c.t / 60;
     for (const [k, n] of Object.entries(c.tui)) kho[k] = (kho[k] || 0) + n; for (const m of c.mau) mau[m.loai][m.bac]++; quaPha(); return c;
   };
   const vaoCinder = (giay, hom = GD.homTruocBoss) => { if (pha === 2) { pha = 0; ngay++; them(GD.ngu); } them(GD.chuanBiChuyen * p.TaskSwitchDelay); const m = (2 * GD.denCinder / (6 * p.NavigationEfficiency) + giay * p.StoryPace) / 60; ph += m; phutBay += m; chuyenSo++; for (let i = 0; i < hom; i++) for (const [k, n] of Object.entries(roi(R, 'LT-111'))) kho[k] = (kho[k] || 0) + n; quaPha(); };
-  const gom = c => { let k = 0; while (!du(c) && k++ < 15) { if (o.shop) for (const [it, n] of Object.entries(thieu(c))) { const s = SHOP[it]; if (s && n <= s.DailyStockLimit && tien >= s.PriceAmount * n) { tien -= s.PriceAmount * n; kho[it] = (kho[it] || 0) + n; } } if (!du(c)) bay(c); } if (!du(c)) throw Object.assign(new Error('Sau 15 chuyến vẫn thiếu ' + JSON.stringify(thieu(c))), { ket: true }); tru(c); };
+  const gom = c => { giu = c; let k = 0; while (!du(c) && k++ < 15) { if (o.shop) for (const [it, n] of Object.entries(thieu(c))) { const s = SHOP[it]; if (s && n <= s.DailyStockLimit && tien >= s.PriceAmount * n) { tien -= s.PriceAmount * n; kho[it] = (kho[it] || 0) + n; } } if (!du(c)) bay(c); } if (!du(c)) throw Object.assign(new Error('Sau 15 chuyến vẫn thiếu ' + JSON.stringify(thieu(c))), { ket: true }); tru(c); };
   const kh = r => thoCong(r);
-  gom(kh('RPR-KH04')); them(GD.suaPhut); moc.neo = ph;
+  { const can = kh('RPR-KH04'); them(GD.chuanBiChuyen * p.TaskSwitchDelay); const c = chuyenDau(R, p, can); chuyenSo++; ph += c.t / 60; phutBay += c.t / 60; for (const [k, n] of Object.entries(c.tui)) kho[k] = (kho[k] || 0) + n; gom(can); them(GD.suaPhut); moc.neo = ph; moc.motChuyen = +(chuyenSo === 1); }
+  // T9b, G49: sửa neo xong là Tối, giao đơn đầu bằng nguyên liệu của Tikko, mua bình, ngủ.
+  them(GD.truyen.huongDan * p.StoryPace); tien = PROD['CGO-101'].PriceBase; moc.don = ph; muaBinh(); coTam = true; giu = kh('RPR-KH05'); pha = 0; ngay++; them(GD.ngu);
   vaoCinder(GD.cinderGiay); them(GD.truyen.ingrid * p.StoryPace); moc.ingrid = ph;
   gom(kh('RPR-KH05')); them(GD.suaPhut);
   gom(kh('RCP-205')); them(GD.suaPhut); moc.xuong = ph;
-  vaoCinder(GD.cinderGiay); them(GD.truyen.linh * p.StoryPace); moc.linh = ph;
-  gom(gop(kh('RPR-KH06'), kh('RPR-KH07'))); them(GD.suaPhut * 2); moc.cang = ph;
-  them(GD.truyen.huongDan * p.StoryPace); tien = 60; coCang = true; pha = 0; ngay++; them(GD.ngu); them(GD.truyen.manhMoi * p.StoryPace); moc.huongDan = ph; const chuyenTruoc = chuyenSo;
-  const dongCo = kh('RPR-ENG1'); let conMua = [...mua]; let bossLan = 0;
+  giu = gop(kh('RPR-KH06'), kh('RPR-KH07')); vaoCinder(GD.cinderGiay); them((GD.truyen.linh + GD.truyen.manhMoi) * p.StoryPace); moc.linh = ph;
+  gom(gop(kh('RPR-KH06'), kh('RPR-KH07'))); them(GD.suaPhut * 2); moc.cang = ph; moc.tienCang = tien;
+  coCang = true;
+  const dongCo = kh('RPR-ENG1'); let conMua = [...mua]; let bossLan = 0, tuTien = null, chiTien = 0;
   // Băng cần Thermal Cutter, nên ai định mua món tốn đồ từ băng thì mua dụng cụ đó trước.
   const canBang = u => kh(UPG[u].CostRecipeID)['RES-105'];
   if (conMua.some(canBang)) { conMua = conMua.filter(u => u !== 'UPG-THC-1'); conMua.splice(conMua.findIndex(canBang), 0, 'UPG-THC-1'); }
@@ -317,9 +341,12 @@ function motChuong(R, p, mua, o = {}) {
     return { m, tong, chonDs };
   };
   for (let v2 = 0; v2 < 60; v2++) {
+    if (tuTien != null) chiTien = Math.max(chiTien, ph - tuTien);
     if (!van && tien >= SHOP['ENG-101'].PriceAmount && (o.vanTruoc !== false || !conMua.length)) { tien -= SHOP['ENG-101'].PriceAmount; van = true; moc.van = ph; }
     while (conMua.length && (van || o.vanTruoc === false)) { const u = conMua[0], c = kh(UPG[u].CostRecipeID); if ((UPG[u].FromLevel === 0 && /^TOL/.test(UPG[u].TargetID) && !phienSo) || tien < UPG[u].PriceAmount || !du(gop(c, o.vanTruoc === false ? {} : dongCo))) break; tien -= UPG[u].PriceAmount; tru(c); conMua.shift(); const [a, b] = { 'UPG-THC-1': ['thermal', 1], 'UPG-SVC-1': ['salvage', 1], 'UPG-OXY-1': ['oxy', 1], 'UPG-BAG-1': ['bag', 1], 'UPG-THR-1': ['thr', 1], 'UPG-ENV-1': ['suit', 1], 'UPG-TET-2': ['tet', 2], 'UPG-DRL-2': ['drill', 2], 'UPG-THC-2': ['thermal', 2], 'UPG-SVC-2': ['salvage', 2], 'UPG-RIF-1': ['rifle', 1], 'UPG-RIF-2': ['rifle', 2] }[u] || ['x', 1]; g[a] = b; them(0.3); }
     if (van && bossXong && du(dongCo) && !conMua.length) break;
+    // Đoạn chỉ kiếm tiền: đã hạ boss, đủ vật liệu cho mọi thứ còn muốn, chỉ thiếu Tally.
+    if (bossXong && du(canDung())) { tuTien ??= ph; } else tuTien = null;
     if (!bossXong && pha < 2 && v2 >= 1) { const n = { ...(Object.values(SM.NGUOI).find(x => x.hs === p.PlayerBehaviorID) || SM.NGUOI.tb), hs: p.PlayerBehaviorID }, cap = l => P('OxygenProfile', 'oxy_lv' + l, 'OxygenCapacity');
       const k = SM.tran(R, n, { lan: ++bossLan, rifle: g.rifle || 0, oxy: SM.oxyVao(n) + cap(g.oxy) - cap(0) }), thang = k.thang || !!o.thangNgay, truoc = ph; vaoCinder(GD.bossGiay + k.t / p.StoryPace, thang ? GD.homSauBoss : 0);
       if (thang) { bossXong = true; for (const [kk, v] of Object.entries(roi(R, 'LT-191'))) kho[kk] = (kho[kk] || 0) + v; moc.boss = ph; } else { hong++; thuaBoss.push(ph - truoc); } continue; }
@@ -333,7 +360,7 @@ function motChuong(R, p, mua, o = {}) {
     pha = 0; ngay++; them(GD.ngu);
   }
   them(GD.truyen.ket * p.StoryPace);
-  return { ph, ngay, chuyenSo, chuyenTruoc, hong, phienSo, phienTien, moc, phutBay, phutTram, xong: van && bossXong, banTong, rp, tien, bossLan, thuaBoss };
+  return { ph, ngay, chuyenSo, hong, phienSo, phienTien, moc, phutBay, phutTram, xong: van && bossXong, banTong, rp, tien, bossLan, thuaBoss, tamSo, tamTien, tamPhut, chiTien };
 }
 
 // Lượt không gom đủ vật liệu sau 15 chuyến: trả { ket } để đếm, không dừng cả sim.
@@ -363,7 +390,7 @@ export function kiem() {
     if (!co) E('V-014', `${l} Tether ${cap}, ${n} người không bắt được`); if (!sao3) E('V-015', `${l} Tether ${cap}, ${n} người không tới 3 sao`);
   }
   for (const r of B.EquipmentLevelStats) if (r.EquipmentID === 'TOL-602' && r.DamagePerHit !== 0) E('V-019', 'Stasis Gun phải 0 sát thương');
-  for (const r of B.EquipmentLevelStats) if (r.EquipmentID === 'TOL-603') { const s = sungTia(r); for (const g of [0, 90, 180, 270]) if (s.truot(g) > KHUNG.truot) E('Rifle', `${r.EquipmentLevelStatsID} tầm ${r.EffectiveRange} vượt mép màn, hướng ${g} độ`); if (s.truotMot > 0.2) E('Rifle', `${r.EquipmentLevelStatsID} trượt một phát mất ${pc0(s.truotMot)} đạn`); if (s.cuaA >= s.loi) E('Rifle', `${r.EquipmentLevelStatsID} phá lõi trong một cửa sổ`); }
+  for (const r of B.EquipmentLevelStats) if (r.EquipmentID === 'TOL-603') { const s = sungTia(r); for (const g of [0, 90, 180, 270]) if (s.truot(g) > KHUNG.truot) E('Rifle', `${r.EquipmentLevelStatsID} tầm ${r.EffectiveRange} vượt mép màn, hướng ${g} độ`); if (s.truotMot > 0.2) E('Rifle', `${r.EquipmentLevelStatsID} trượt một phát mất ${pc0(s.truotMot)} đạn`); if (s.cua >= s.loi) E('Rifle', `${r.EquipmentLevelStatsID} phá lõi trong một cửa sổ`); }
   // Enum theo FieldRegistry
   { const dongCsv = l => { const c = []; let t = '', q = false; for (const x of l) { if (x === '"') q = !q; else if (x === ',' && !q) { c.push(t); t = ''; } else t += x; } c.push(t); return c; };
     for (const l of readFileSync(join(DIR, '..', 'FieldRegistry.csv'), 'utf8').split(/\r?\n/)) { const m = dongCsv(l), e = (m.find(x => x.startsWith('enum:')) || '').slice(5).split(','); if (e.length < 2) continue; const co = B[m[1]]; if (co && m[2] in co[0]) for (const r of co) if (r[m[2]] !== '' && r[m[2]] != null && !e.includes(String(r[m[2]]))) E('V-001', `${m[1]}.${m[2]} = ${r[m[2]]} ngoài enum`); } }
@@ -372,6 +399,7 @@ export function kiem() {
   for (const p of B.TradeProduct) if (p.WasteGenerated > P('Waste', 'c1', 'WasteCapacity')) E('V-032', p.TradeProductID + ' thải quá sức chứa');
   { const co = new Set(['SLV-101', 'SLV-102', 'SLV-104', 'SLV-111'].flatMap(n => B.LootEntry.filter(e => B.LootGroup.find(g => g.LootGroupID === e.LootGroupID).LootTableID === NODE[n].LootTableID).map(e => e.ItemID))); for (const r of ['RPR-KH04', 'RPR-KH05', 'RCP-205']) for (const k in REC[r]) if (!co.has(k)) E('V-026', `${r} cần ${k} khi chưa có dụng cụ`); }
   for (const s of B.ShopEntry.filter(x => !x.RequiredForProgression || x.RequiredForProgression === 'false')) if (giaDon[s.ItemID] && s.PriceAmount <= giaDon[s.ItemID] * (1 + P('RewardProfile', 'c1', 'MaxTipRatio'))) E('V-039', `${s.ItemID} mua ${s.PriceAmount}, bán ra ${giaDon[s.ItemID].toFixed(1)}`);
+  if (SHOP['CON-101'].PriceAmount > PROD['CGO-101'].PriceBase) E('GD-166', 'đơn đầu không mua nổi một bình Oxy của Tikko');
   if (!(P('Cooling', 'c1', 'ResumeHeatThreshold') < P('Cooling', 'c1', 'OverheatThreshold') && P('Cooling', 'c1', 'OverheatThreshold') <= P('Cooling', 'c1', 'MaxHeat'))) E('V-032', 'ngưỡng nhiệt');
   if (taoMap(rng(1)).cache.length !== P('OxygenCache', 'cache_c1', 'UseLimitPerTrip')) E('Oxygen Cache', 'UseLimitPerTrip khác số điểm trên map ở map.md 3.8');
   return loi;
@@ -395,8 +423,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url).toLowerCase() === process.
     for (const [t, g] of [['Lên, xuống', 90], ['Trái, phải', 0], ['Chéo 45 độ', 45]]) w(`| ${t} | ${f(mepMan(g), 2)} | ${f(a.truot(g), 2)} | ${f(b.truot(g), 2)} | ${f(mepMan(g) - a.truot(g), 2)} |`); w('');
     w('Số phát trúng để hạ và số giây từ phát đầu tới phát cuối:'); w(''); w('| Mục tiêu | HP | Rifle cấp 1 | Rifle cấp 2 | Tether cấp 1 |'); w('|---|---|---|---|---|');
     for (const [t, hp] of LO) w(`| ${t} | ${hp} | ${[a, b, c].map(s => `${s.phat(hp)} phát, ${f(s.giay(hp))} giây`).join(' | ')} |`); w('');
-    w(`Lõi lộ, trừ ${f(KHUNG.ngam)} giây kịp ngắm, mọi phát đều trúng:`); w(''); w('| Súng | Sát thương mỗi cửa sổ 2,5 giây | So với Tether | Số cửa sổ để vỡ lõi | Cửa sổ 6 giây |'); w('|---|---|---|---|---|');
-    for (const [t, s] of [['Tether cấp 1', c], ['Rifle cấp 1', a], ['Rifle cấp 2', b]]) w(`| ${t} | ${s.cuaA} | ${f(s.cuaA / c.cuaA)} lần | ${s.soCua} | ${s.cuaB} |`); w('');
+    w(`Lõi lộ, trừ ${f(KHUNG.ngam)} giây kịp ngắm, mọi phát đều trúng:`); w(''); w('| Súng | Sát thương mỗi cửa sổ ' + f(a.mo) + ' giây | So với Tether | Số cửa sổ để vỡ lõi |'); w('|---|---|---|---|');
+    for (const [t, s] of [['Tether cấp 1', c], ['Rifle cấp 1', a], ['Rifle cấp 2', b]]) w(`| ${t} | ${s.cua} | ${f(s.cua / c.cua)} lần | ${s.soCua} |`); w('');
     w('| Rifle | Đạn | Sát thương mỗi phát | Tổng mỗi chuyến | Trượt một phát mất |'); w('|---|---|---|---|---|'); for (const [t, v, s] of [['Cấp 1', R1, a], ['Cấp 2', R2, b]]) w(`| ${t} | ${v.AmmoCapacity} | ${v.DamagePerHit} | ${s.tong} | ${f(s.truotMot * 100)}% đạn |`); w(''); }
   w('## 5. Một chuyến ngoài trời, ban ngày'); w('');
   const DU = { thermal: 1, salvage: 1 }, L = LUOI.dangA, khuCua = d => L.o[[Math.floor(d.x / 40), Math.floor((d.y - L.y0) / 24)]]?.khu, coXa = k => pc(k.filter(x => x.xa === 'Far').length / N), xaToi = k => KHU.map(z => pc(k.filter(x => x.xa === z).length / N)).join(', ');
@@ -435,6 +463,10 @@ if (process.argv[1] && fileURLToPath(import.meta.url).toLowerCase() === process.
   let ketMax = 0; const dem = (p, m, oo) => { const tat = lap(R => chuong(R, p, m, oo)), ok = tat.filter(x => !x.ket); ketMax = Math.max(ketMax, 1 - ok.length / N); return ok; };
   const O = 'UPG-OXY-1', C = 'UPG-BAG-1', T = 'UPG-THR-1', E = 'UPG-TET-2'; const het = Object.keys(UPG), BON = ['UPG-THC-1', 'UPG-SVC-1', 'UPG-STA-1', 'UPG-RIF-1'];
   for (const [h, ten, m, oo] of [['tb_can_than', 'Chỉ van', [], {}], ['tb_can_than', 'Tether 2, rồi van', [E], { vanTruoc: false }], ['tb_can_than', 'Oxy, rồi van', [O], { vanTruoc: false }], ['tb_can_than', 'Oxy, Cargo, rồi van', [O, C], { vanTruoc: false }], ['tb_can_than', 'Van, rồi Oxy, Cargo, Thruster', [O, C, T], {}], ['tb_can_than', 'Bốn dụng cụ, rồi van', BON, { vanTruoc: false }], ['tb_can_than', 'Bốn dụng cụ, Oxy, rồi van', [...BON, O], { vanTruoc: false }], ['tb_can_than', 'Mua hết', het, { vanTruoc: false }], ['moi_can_than', 'Chỉ van', [], {}], ['moi_can_than', 'Oxy, rồi van', [O], { vanTruoc: false }], ['tb_tham', 'Oxy, rồi van', [O], { vanTruoc: false }], ['gioi_can_bang', 'Oxy, rồi van', [O], { vanTruoc: false }], ['gioi_can_bang', 'Chỉ van', [], {}]]) { const k = dem(HS[h], m, oo), k1 = dem(HS[h], m, { ...oo, thangNgay: true }), thua = k.flatMap(x => x.thuaBoss), q = (z, x) => phan(k.map(z), x); w(`| ${h} | ${ten} | ${Math.round(q(x => x.ph, .1))} | ${Math.round(q(x => x.ph, .5))} | ${Math.round(q(x => x.ph, .9))} | ${q(x => x.ngay, .5)} | ${q(x => x.chuyenSo, .5)} | ${q(x => x.phienSo, .5)} | ${Math.round(tb(k.flatMap(x => x.phienTien)))} | ${pc(tb(k.map(x => x.phutBay / x.ph)))} | ${pc(tb(k.map(x => x.hong / x.chuyenSo)))} | ${pc(k.filter(x => x.xong).length / N)} | ${N - k.length} | ${phan(k.map(x => x.bossLan), .5)} | ${phan(k.map(x => x.bossLan), .9)} | ${Math.round(phan(k1.map(x => x.ph), .5))} | ${pc(k.filter(x => x.ph > 120).length / k.length)} | ${thua.length ? f(phan(thua, .5)) : '-'} |`); } w('');
-  { const k = dem(HS.tb_can_than, [O], { vanTruoc: false }); w('Mốc của hồ sơ trung bình, mua Oxy trước (phút, P50): ' + ['neo', 'ingrid', 'xuong', 'linh', 'cang', 'huongDan', 'boss', 'van'].map(m => `${m} ${Math.round(phan(k.map(x => x.moc[m] ?? 999), .5))}`).join(', ') + `. Chuyến trước tutorial P50 ${phan(k.map(x => x.chuyenTruoc), .5)}. RP cuối chương P50 ${Math.round(phan(k.map(x => x.rp), .5))}.`); }
+  const TEN = { neo: 'sửa neo', don: 'xong đơn đầu', ingrid: 'cứu Ingrid', xuong: 'Xưởng', linh: 'cứu Linh', cang: 'đủ ba dock', boss: 'hạ boss', van: 'mua van' };
+  w('Mốc theo phút, P50, mua Oxy trước (người mới: chỉ van). Mở đầu theo GD-166: chuyến đầu có đồ bảo đảm ở FirstTripNode.csv, tối đó giao đơn đầu, các tối sau bán tạm.'); w('');
+  w('| Hồ sơ | ' + Object.values(TEN).join(' | ') + ' | Sửa neo sau đúng một chuyến | Đơn đầu P90 | Tối bán tạm | Tally bán tạm | Đoạn dài nhất chỉ thiếu tiền, P50 và P90 |'); w('|---'.repeat(14) + '|');
+  for (const [h, m, oo] of [['moi_can_than', [], {}], ['tb_can_than', [O], { vanTruoc: false }], ['tb_can_than', [O, C], { vanTruoc: false }], ['gioi_can_bang', [O], { vanTruoc: false }]]) { const k = dem(HS[h], m, oo), q = (z, x = .5) => phan(k.map(z), x), so = (z, x) => Math.round(q(z, x)); w(`| ${h}${m.length > 1 ? ', thêm Cargo' : ''} | ` + Object.keys(TEN).map(t => so(x => x.moc[t] ?? 999)).join(' | ') + ` | ${pc(k.filter(x => x.moc.motChuyen).length / k.length)} | ${f(q(x => x.moc.don, .9))} | ${q(x => x.tamSo)} | ${so(x => x.tamTien)} | ${so(x => x.chiTien)} và ${so(x => x.chiTien, .9)} |`); } w('');
+  w('Đoạn chỉ thiếu tiền: đã hạ boss, đủ vật liệu cho mọi thứ còn muốn, chỉ chờ Tally. Sim không chạy Night Expedition.');
   const s = ra.join('\n') + '\n'; const file = co('--ra'); if (file) writeFileSync(file, s); console.log(s); const hong = ketMax > 0.01; if (hong) console.error(`Quá 1% lượt chơi không gom đủ vật liệu: ${pc(ketMax)}`); process.exitCode = l.length || hong ? 1 : 0;
 });

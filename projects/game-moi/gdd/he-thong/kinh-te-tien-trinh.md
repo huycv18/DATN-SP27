@@ -8,7 +8,7 @@ Cách đọc nhãn: LOCKED, PROTOTYPE, REFERENCE, PROPOSED, TBD theo [khung game
 
 - File này giữ mọi giá bằng Tally, dòng vào ra của vật liệu và Tally, chi phí để qua chương, lộ trình nâng cấp và mục tiêu thời lượng năm chương.
 - Ý chính: vật liệu mang về có ba chỗ dùng là sửa, chế và bán. Tally có hai hướng dùng là mua van để qua chương và mua nâng cấp để các chuyến sau hiệu quả hơn. Người chơi tự chọn thứ tự, game không bắt cày theo ngày hay theo số phiên bán.
-- Số chương 1 nằm ở [bộ số chương 1](../../config/chuong-1/README.md), nhãn PROPOSED. Mục 3.4 có phép ước lượng của gói và kết quả sim ngày 24/12/2026. Chưa có playtest.
+- Số chương 1 nằm ở [bộ số chương 1](../../config/chuong-1/README.md), nhãn PROPOSED. Mục 3.4 có phép ước lượng của gói và kết quả sim ngày 29/12/2026. Chưa có playtest.
 - Luật phiên bán, RP và dịch vụ nằm ở [tram-va-cang.md](tram-va-cang.md). Danh sách vật phẩm, công thức và sản phẩm nằm ở [vat-pham.md](vat-pham.md). Chuỗi mốc chương 1 nằm ở [chuong-1.md](chuong-1.md).
 
 ## Hiện hành
@@ -27,7 +27,7 @@ Cách đọc nhãn: LOCKED, PROTOTYPE, REFERENCE, PROPOSED, TBD theo [khung game
 | Giá bán từng sản phẩm | Cố định theo họ và phẩm cấp. Chương 1: 35 đến 65 Tally cho hàng thường, 20 đến 210 cho hàng Driftlife | LOCKED D-TRADE-30, số PROPOSED |
 | Thứ không bao giờ khóa chương | Số ngày, số phiên bán, Hạng cảng, nâng cấp | LOCKED D-ECO-01, 02 |
 | Thời lượng mục tiêu, một người | Chương 1 từ 90 đến 120 phút, cả game 12 đến 15 giờ | LOCKED D-ECO-04 |
-| Kết quả sim | Chương 1, một người: 94 phút khi chỉ mua van, 115 phút khi mua thêm Oxy và Cargo. Các chương sau chưa có | Phép tính trên mô hình, mục 3.4 |
+| Kết quả sim | Chương 1, một người: 94 phút khi chỉ mua van, 118 phút khi mua thêm Oxy và Cargo. Các chương sau chưa có | Phép tính trên mô hình, mục 3.4 |
 
 ## 1. Mục đích
 
@@ -99,7 +99,7 @@ Ví dụ: "Việt nâng Mining Drill của mình thì Drill của Niamh không �
 ### 2.4 Tiến trình và qua chương
 
 22. **Điều kiện qua chương 1 (LOCKED K25, D-C1-01 đến 03).** Đủ cả bốn: giao xong đơn tutorial, có van tiết lưu, có loot nhiệm vụ của Scrapmaw, có vật liệu động cơ giai đoạn 1. Lắp động cơ xong là mốc C1.9, đóng chương 1 và mở chương 2.
-23. **Mở khóa sau tutorial (LOCKED D-C1-01 đến 03).** Giao thành công đơn tutorial (mốc C1.8 ở [cot-truyen.md](cot-truyen.md)) thì ba thứ mở cùng lúc: manh mối và khu Scrapmaw, van ở Shop, Night Expedition. Kiếm tiền và chuẩn bị đánh boss chạy song song. Mua van trước hay hạ boss trước đều được.
+23. **Mở khóa sau tutorial (LOCKED D-C1-01 đến 03).** Giao thành công đơn tutorial (mốc C1.8 ở [cot-truyen.md](cot-truyen.md)) là điều kiện chung của ba thứ. Mỗi thứ thêm một điều kiện để không mở dồn (PROPOSED GD-166): manh mối và khu Scrapmaw cần Linh đã tỉnh, van cần Shop đã mở, Night Expedition cần Xưởng đã chạy. Kiếm tiền và chuẩn bị đánh boss chạy song song. Mua van trước hay hạ boss trước đều được.
 24. **Hoạt động ở cảng mở dần (LOCKED D-C1-04).** Bảy hoạt động mở theo tình huống có ý nghĩa, không theo ngày hay Hạng cảng. Kinh tế không thêm điều kiện riêng.
 25. **Không có cổng giả (LOCKED D-ECO-02, V-038).** Không sàn số ngày, không sàn số phiên bán, không Hạng cảng tối thiểu, không nâng cấp tối thiểu. Muốn chương dài hơn thì thêm nội dung hoặc sửa đúng chỗ nghẽn, không thêm cổng chờ.
 26. **Tally mang sang chương sau (PROPOSED I-C1-15).** Tally dư giữ nguyên khi qua chương. Nâng cấp chưa mua vẫn mua được với giá cũ.
@@ -132,17 +132,18 @@ Thứ tự cuối phiên bán: Fabricator làm xong sản phẩm đang chế, t�
 | Bước | Thứ phải có | Vật liệu | Tally | Nhãn |
 |---|---|---|---|---|
 | Sửa Khoang neo | Chỉ dùng thứ nhặt tay, Mining Drill hoặc container lấy được | 4,9 kg thô, [vat-pham.md](vat-pham.md) mục 2.7 | 0 | Luật LOCKED D-C1-16, số PROPOSED |
-| Sửa Xưởng | Như trên | 17,6 kg thô, [vat-pham.md](vat-pham.md) mục 2.7 | 0 | Luật LOCKED D-C1-16, số PROPOSED |
+| Sửa Xưởng | Như trên | 16,2 kg thô, [vat-pham.md](vat-pham.md) mục 2.7 | 0 | Luật LOCKED D-C1-16, số PROPOSED |
 | Chế Bộ kích nguồn | Mở khu Linh ở Cinder | 7,0 kg thô, [vat-pham.md](vat-pham.md) mục 2.5 | 0 | Luật LOCKED D-C1-05, số PROPOSED |
 | Sửa Khoang liên lạc và Cảng | Mở Shop và Giờ giao thương | 30,3 kg thô, [vat-pham.md](vat-pham.md) mục 2.7 | 0 | Số PROPOSED |
 | Đơn tutorial | Nguyên liệu cho một sản phẩm. Hỏng thì làm lại được (PROPOSED I-C1-06) | Tikko mang đủ cho đúng 1 suất (LOCKED P-GDM-13) | Nhận Tally, không tốn | Luật LOCKED D-C1-01 |
 | Van tiết lưu (ENG-101) | Mua ở Shop sau tutorial | Không | 2.000 | PROTOTYPE C1-07. Số cũ 1.850 là REFERENCE |
 | Loot nhiệm vụ của Scrapmaw (SMP-191) | Hạ Scrapmaw | 1 đơn vị (REFERENCE), không mua được | 0 | Luật LOCKED D-C1-03, D-C1-10 |
 | Vật liệu động cơ giai đoạn 1 | Lắp cùng van và loot boss | 31,2 kg thô, [vat-pham.md](vat-pham.md) mục 2.7 | 0 | Luật LOCKED D-C1-03, số PROPOSED |
-| Tổng bắt buộc | | Khoảng 91,0 kg thô, chưa tính loot boss | 2.000 | Tally PROTOTYPE, vật liệu PROPOSED |
+| Tổng bắt buộc | | Khoảng 89,6 kg thô, chưa tính loot boss | 2.000 | Tally PROTOTYPE, vật liệu PROPOSED |
 
-- Số vật liệu trên quy hết về tài nguyên thô bằng công thức tinh chế và khối lượng ở [vat-pham.md](vat-pham.md): 76 RES-101, 26 RES-102, 37 RES-103, 10 RES-104.
-- Tổng đó hơn ba chuyến đầy Cargo 30 kg. Bản trước là 53,3 kg, chưa tới hai chuyến, nên vật liệu không kéo nhau với bán hàng. Lead duyệt hướng tăng ngày 23/12/2026 (LOCKED D-GDD-05, con số PROPOSED).
+- Số vật liệu trên quy hết về tài nguyên thô bằng công thức tinh chế và khối lượng ở [vat-pham.md](vat-pham.md): 54 RES-101, 32 RES-102, 39 RES-103, 10 RES-104.
+- Khoang neo vừa một chuyến, đồ trên đường dẫn rơi cố định (GD-166, `FirstTripNode.csv`). Xưởng và Cảng đổi bớt Mảnh vỏ Cradle sang Dây cáp và Quặng, để các tối bán tạm còn Mảnh vỏ làm Hàng phế liệu.
+- Tổng đó gần ba chuyến đầy Cargo 30 kg. Bản trước là 53,3 kg, chưa tới hai chuyến, nên vật liệu không kéo nhau với bán hàng. Lead duyệt hướng tăng ngày 23/12/2026 (LOCKED D-GDD-05, con số PROPOSED).
 
 ### 3.2 Chi phí tùy chọn ở chương 1
 
@@ -165,7 +166,7 @@ Thứ tự cuối phiên bán: Fabricator làm xong sản phẩm đang chế, t�
 
 - Vật liệu từng cấp ở [vat-pham.md](vat-pham.md) mục Nâng cấp.
 - Giá trị trước và sau của Oxy, Cargo, Thruster, Suit do [nguoi-choi.md](nguoi-choi.md) giữ. Chỉ số vũ khí và dụng cụ do [combat-driftlife.md](combat-driftlife.md) và [vat-pham.md](vat-pham.md) giữ.
-- Bốn mốc mua món (bậc 0 lên 1) tổng 900 Tally, khoảng 0,6 phiên bán. Sim chương 1 ngày 2026-12-28 (200 lượt): người trung bình mua đủ bốn món và Oxy mất 119 phút P50, chỉ mua van 97 phút.
+- Bốn mốc mua món (bậc 0 lên 1) tổng 900 Tally, khoảng 0,6 phiên bán. Sim chương 1 ngày 2026-12-28 (200 lượt): người trung bình mua đủ bốn món và Oxy mất 119 phút P50, chỉ mua van 97 phút. Sau GD-166 là 116 và 94 phút.
 - Vật tư thường ở Shop cũng là khoản tùy chọn. Danh sách thử (PROPOSED):
 
 | Món | Tally | Số lượng mỗi ngày |
@@ -175,7 +176,10 @@ Thứ tự cuối phiên bán: Fabricator làm xong sản phẩm đang chế, t�
 | RES-103 | 40 | 4 |
 | RES-105 | 40 | 4 |
 | RES-104 | 60 | 2 |
-| CON-101 | 80 | 2 |
+| CON-101 | 35 | 2 |
+
+- Tikko bán CON-101 cuối mỗi phiên khi Cảng còn chạy tạm, kể cả tối hướng dẫn: 1 bình một tối, giá như bảng trên (GD-166, PROPOSED). Giá 35 bằng đúng tiền của đơn đầu, nên bán xong đơn đầu là mua được một bình. Đổi giá Hàng phế liệu xuống dưới giá bình thì sim báo lỗi.
+- Vì sao 1 bình: thêm 1 bình thì chuyến của người mới dài từ 4,1 lên 4,6 phút, đầy túi từ 25% lên 52% số chuyến. Thêm 2 bình thì đầy túi 79%, Oxy thôi thành áp lực.
 
 - Giá mua luôn cao hơn tiền thu về khi chế món đó thành sản phẩm rồi bán, kể cả lúc ăn trọn tip. Vì vậy không có vòng mua đi bán lại. RES-104 có bán để người chơi xui không kẹt ở khoang cần bo mạch.
 
@@ -306,40 +310,47 @@ Con số 65 và 16 phút chỉ là đầu vào của phép tính. Game không đ
 
 Ràng buộc cho người điền công thức: nếu 18 sản phẩm chỉ làm từ đồ của hai chuyến trong ngày, mỗi chuyến 30 kg đầy túi, thì trung bình mỗi sản phẩm tốn tối đa 60 / 18 = 3,3 kg nguyên liệu. Với Cargo 40 kg là 80 / 18 = 4,4 kg. Đó là khi không giữ lại gì để sửa trạm, nên số thật phải thấp hơn.
 
-**Kết quả sim chương 1 (29/12/2026, trận Scrapmaw GD-148, mua bốn dụng cụ GD-142).** Chạy bằng `sim/chuong-1.mjs` trên [bộ số chương 1](../../config/chuong-1/README.md), 200 lần mỗi dòng. Trận boss lấy từ `sim/scrapmaw.mjs`. Bản in đủ ở `tools/ket-qua/sim-chuong-1.md`. Đây là phép tính trên mô hình người chơi giả định, chưa phải playtest.
+**Kết quả sim chương 1 (29/12/2026, mở đầu mới GD-166, trận Scrapmaw GD-164, mua bốn dụng cụ GD-142).** Chạy bằng `sim/chuong-1.mjs` trên [bộ số chương 1](../../config/chuong-1/README.md), 200 lần mỗi dòng. Trận boss lấy từ `sim/scrapmaw.mjs`. Bản in đủ ở `tools/ket-qua/sim-chuong-1.md`. Đây là phép tính trên mô hình người chơi giả định, chưa phải playtest.
 
 | Người chơi, một người | Mua gì | Phút P50 | P10 đến P90 | Đánh boss P50 (P90) | P50 nếu thắng ngay | Lượt quá 120 phút |
 |---|---|---|---|---|---|---|
-| Trung bình | Chỉ van | 99 | 92 đến 115 | 2 (3) | 98 | 9% |
-| Trung bình | Tether cấp 2, rồi van | 101 | 92 đến 116 | 2 (3) | 99 | 9% |
-| Trung bình | Oxy, rồi van | 117 | 109 đến 138 | 2 (3) | 115 | 42% |
-| Trung bình | Oxy, Cargo, rồi van | 123 | 113 đến 144 | 2 (3) | 120 | 60% |
-| Trung bình | Bốn dụng cụ, rồi van | 111 | 100 đến 131 | 2 (3) | 111 | 26% |
-| Trung bình | Bốn dụng cụ, Oxy, rồi van | 122 | 111 đến 145 | 2 (3) | 118 | 54% |
-| Trung bình | Van, rồi Oxy, Cargo, Thruster | 135 | 129 đến 153 | 2 (3) | 136 | 100% |
-| Trung bình | Mua hết | 195 | 175 đến 230 | 2 (3) | 195 | 100% |
-| Mới chơi | Chỉ van | 130 | 112 đến 173 | 5 (12) | 112 | 70% |
-| Mới chơi | Oxy, rồi van | 160 | 133 đến 220 | 5 (14) | 133 | 100% |
-| Giỏi | Chỉ van | 87 | 81 đến 96 | 1 (1) | 87 | 1% |
-| Giỏi | Oxy, rồi van | 100 | 87 đến 111 | 1 (1) | 100 | 3% |
+| Trung bình | Chỉ van | 94 | 84 đến 105 | 2 (4) | 92 | 1% |
+| Trung bình | Tether cấp 2, rồi van | 97 | 89 đến 110 | 2 (4) | 93 | 3% |
+| Trung bình | Oxy, rồi van | 112 | 100 đến 129 | 2 (3) | 110 | 23% |
+| Trung bình | Oxy, Cargo, rồi van | 118 | 110 đến 136 | 2 (3) | 115 | 46% |
+| Trung bình | Bốn dụng cụ, rồi van | 108 | 96 đến 120 | 1 (3) | 100 | 10% |
+| Trung bình | Bốn dụng cụ, Oxy, rồi van | 116 | 109 đến 133 | 2 (3) | 113 | 37% |
+| Trung bình | Van, rồi Oxy, Cargo, Thruster | 131 | 119 đến 144 | 2 (3) | 130 | 86% |
+| Trung bình | Mua hết | 188 | 173 đến 207 | 2 (3) | 182 | 100% |
+| Mới chơi | Chỉ van | 150 | 114 đến 250 | 9 (28) | 108 | 85% |
+| Mới chơi | Oxy, rồi van | 188 | 139 đến 287 | 10 (29) | 128 | 100% |
+| Giỏi | Chỉ van | 80 | 70 đến 84 | 1 (1) | 80 | 0% |
+| Giỏi | Oxy, rồi van | 88 | 83 đến 101 | 1 (1) | 88 | 1% |
 
-Mỗi lần thua boss tốn thêm khoảng 4,8 phút (người trung bình) và 5,2 phút (người mới): chuẩn bị, bay tới, đọc manh mối, đánh rồi làm lại.
+Mỗi lần thua boss tốn thêm khoảng 4,3 phút (người trung bình) và 4,9 phút (người mới): chuẩn bị, bay tới, đọc manh mối, đánh rồi làm lại.
 
 | Chỉ số | Mục tiêu | Sim | Đạt |
 |---|---|---|---|
-| Thời lượng, người trung bình đi theo truyện | 90 đến 120 phút | 99 khi chỉ mua van, 122 khi mua bốn dụng cụ và Oxy | Lố ở lối mua nhiều |
-| Thời lượng, người giỏi và người mới | 90 đến 120 phút | Giỏi 87 đến 100, mới 130 đến 160 | Chưa đạt |
+| Thời lượng, người trung bình đi theo truyện | 90 đến 120 phút | 94 khi chỉ mua van, 112 khi thêm Oxy, 118 khi thêm Oxy và Cargo | Đạt |
+| Thời lượng, người giỏi và người mới | 90 đến 120 phút | Giỏi 80 đến 88, mới 150 đến 188. Người mới lâu vì đánh boss 9 đến 10 lần, thắng ngay thì 108 | Chưa đạt |
+| Sửa xong Khoang neo (GD-166) | 8 phút trở xuống, sau đúng một chuyến | Trung bình 9, người mới 11 phút. Đúng một chuyến ở 100% lượt | Chưa đạt về phút |
+| Xong đơn đầu (GD-166) | 14 phút trở xuống | Trung bình 11, người mới 14 phút, P90 14,1 | Đạt, người mới sát mốc |
+| Đoạn chỉ kiếm tiền (GD-166): hạ boss xong, đủ vật liệu, chỉ thiếu Tally | 25 phút trở xuống | Mua Oxy 12, P90 17. Thêm Cargo 13, P90 20 | Đạt |
+| Bán tạm không lợi hơn đủ ba dock | Tally mỗi tối thấp hơn hẳn | 3 suất ra khoảng 123 Tally một tối, phiên thường khoảng 1.340 | Đạt |
 | Một chuyến đầu game, người mới và trung bình | 4 đến 6 phút | Bay gần 4,1 và 4,1. Nhắm xa 3,9 và 4,1 | Sát mốc dưới, người mới nhắm xa dưới mốc |
 | Một chuyến khi đủ dụng cụ | 4 đến 6 phút | Bay gần 3,9, người giỏi 3,6, người tham 5,2, có Oxy và Cargo 5,4 | Chưa đạt hẳn |
 | Thất bại, chơi cẩn thận | Dưới 5% | 0 đến 1% | Đạt |
 | Thất bại, chơi tham | 15 đến 40% | Chừa 8 Oxy: 8% bay gần, 46% nhắm xa. Không chừa Oxy: 23% và 66%. Về muộn: 75% và 95% | Chưa đạt |
-| Tally một phiên thường, menu trộn | Gói ước lượng 1.346 | Trung bình 1.399 đến 1.431, người mới 1.107 đến 1.215, người giỏi 1.502 đến 1.509 | Đạt, trừ người mới |
+| Tally một phiên thường, menu trộn | Gói ước lượng 1.346 | Trung bình 1.309 đến 1.361, người mới 1.056 đến 1.182, người giỏi 1.471 đến 1.478 | Đạt, trừ người mới |
 | Máy chạy trong phiên thường | 65 đến 90% | Người mới 63%, trung bình 70%, hai người 81% | Đạt, trừ người mới |
-| Thời gian ở ngoài trời | Khoảng 60% | 48 đến 52%, riêng hồ sơ tham 55% | Chưa đạt |
-| Mọi lần chạy đều xong chương | 100% | 100% | Đạt |
+| Thời gian ở ngoài trời | Khoảng 60% | 46 đến 52%, riêng hồ sơ tham 52% | Chưa đạt |
+| Mọi lần chạy đều xong chương | 100% | Trung bình và giỏi 100%, người mới 93 đến 96%, kẹt ở Scrapmaw | Chưa đạt |
 
 Đọc kết quả:
 
+- Từ hạ boss tới mua van vẫn khoảng 32 phút nếu người chơi đợi mua Oxy xong mới mua van. Phần lớn là đi lấy băng và vật liệu cho Oxy, không phải chờ tiền. Hạ van từ 2.000 xuống 1.700 chỉ rút được khoảng 1 phút, nên giá van giữ nguyên.
+- Bán tạm chỉ bán được trung bình 2 tối trước khi đủ ba dock, thu khoảng 205 Tally. Bán hết cỡ mà không chừa đồ sửa thì trần 5 suất làm Xưởng xong muộn 12 phút, trần 3 suất thì không muộn. Vì vậy trần là 3 suất.
+- Mốc trên tính mở truyện 5 phút và phiên hướng dẫn 1,9 phút, đều là giả định. Muốn sửa neo trước phút 8 thì đoạn mở truyện phải còn khoảng 4 phút.
 - Không nâng cấp nào làm người chơi về đích sớm hơn. Oxy và Cargo cho mỗi chuyến nhiều đồ hơn nhưng tiền mua chúng tốn thêm một phiên. D-C1-19 muốn nâng cấp là lựa chọn có đánh đổi. Hiện mới có cái giá, lợi ích chỉ là chuyến an toàn và dài hơn. Playtest phải hỏi người chơi có thấy đáng mua không.
 - Hàng Driftlife lời hơn hàng thô: Sting Krill 3 sao 7,0 Tally mỗi giây máy, phế liệu và cáp 5,0, Arc Eel 3 sao tới 10,5. Playtest phải xem người chơi có nhồi Arc Eel không. Hàng thô vẫn cần vì vật liệu sửa trạm và vì menu có 4 loại.
 - Phần ngoài trời còn thấp vì khi đủ dụng cụ, Cargo 30 kg đầy trước khi hết Oxy ở 74 đến 99% số chuyến bay gần của người chơi cẩn thận và giỏi. Riêng người mới về sớm vì chừa nhiều Oxy, chỉ 47% số chuyến đầy túi. Muốn dài hơn thì giảm mật độ thêm hoặc nới Cargo, phải thử trên build trước.
@@ -622,3 +633,4 @@ Tham chiếu là Dave the Diver, chỉ lấy cấu trúc.
 | 2026-12-24 | Chép lại số sim chương 1 theo map 12 x 8 chunk (3.4, Hiện hành, câu hỏi 1). Không đổi giá, không đổi luật | `map.md` mục 8 | gd-world |
 | 2026-12-24 | Chép lại số sim chương 1 trên map dáng A, mật độ đợt 26 (3.4, Hiện hành). Không đổi giá, không đổi luật | `tools/ket-qua/sim-chuong-1.md` | gd-tech |
 | 2026-12-25 | GD-116: số nâng cấp Plasma Rifle theo dáng bắn tỉa. Giá không đổi | `config/chuong-1/EquipmentLevelStats.csv` | gd-combat |
+| 2026-12-29 | GD-166: giá sửa Khoang neo 14, 6, 1 thành 6, 4, 1. Xưởng và Cảng đổi bớt Mảnh vỏ sang Dây cáp, Quặng. Bình Oxy ở Shop 80 thành 35, Tikko bán 1 bình mỗi tối. Trần bán tạm 3 suất. Tách điều kiện mở sau đơn đầu. Van giữ 2.000 | `briefs/dot68-onboarding-ban-som.md`, `sim/chuong-1.mjs` | gd-economy |

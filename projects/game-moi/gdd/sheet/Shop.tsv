@@ -22,7 +22,7 @@ STT	Item List	Quantity	Unit	Value	Price (Tally)	New Price (Tally)	Note	Phiên b�
 21	Arc Eel, sống 2 sao	1	sản phẩm	-	-	175	Tàu trả, giá cố định (số đề xuất). Bắt khi HP từ 30% đến dưới 70%. Hệ số tham chiếu 1,25 lần sống 1 sao	MVP
 22	Arc Eel, sống 3 sao	1	sản phẩm	-	-	210	Tàu trả, giá cố định (số đề xuất). Bắt khi HP từ 70% trở lên. Hệ số tham chiếu 1,5 lần sống 1 sao	MVP
 23	Van tiết lưu (động cơ giai đoạn 1)	1	cái	-	1850	2000	Shop bán. Hiện ra sau khi giao thành công đơn hướng dẫn, luôn còn hàng, không cần Hạng cảng. Khoản Tally bắt buộc duy nhất của chương 1. 2.000 là số thử nghiệm, 1.850 là số tham chiếu cũ	MVP
-24	Vật tư thường	1	theo món	-	-	Xem Note	Shop bán, giá và số mỗi ngày (đề xuất): Mảnh vỏ Cradle 15, 8 cái. Dây cáp đứt 15, 8 cái. Quặng sắt thiên thạch 40, 4 cái. Băng nước đục 40, 4 cái. Bo mạch cháy 60, 2 cái. Bình Oxy nhỏ 80, 2 cái. Sang ngày mới thì về mức đặt sẵn, không cộng dồn	MVP
+24	Vật tư thường	1	theo món	-	-	Xem Note	Shop bán, giá và số mỗi ngày (đề xuất): Mảnh vỏ Cradle 15, 8 cái. Dây cáp đứt 15, 8 cái. Quặng sắt thiên thạch 40, 4 cái. Băng nước đục 40, 4 cái. Bo mạch cháy 60, 2 cái. Bình Oxy nhỏ 35, 2 cái. Sang ngày mới thì về mức đặt sẵn, không cộng dồn	MVP
 25	Buồng đốt tái chế (động cơ giai đoạn 2)	1	cái	-	-	Chưa có	Shop bán. Mở theo mốc truyện chương 2, luôn còn hàng, không cần Hạng cảng. Giá cũ hết hiệu lực vì thang thu nhập đã đổi	Sau MVP
 26	Cuộn ổn định từ (động cơ giai đoạn 3)	1	cái	-	-	Chưa có	Shop bán. Mở theo mốc truyện chương 3, luôn còn hàng, không cần Hạng cảng. Giá cũ hết hiệu lực vì thang thu nhập đã đổi	Sau MVP
 27	Bơm nhiên liệu Veyl (động cơ giai đoạn 4)	1	cái	-	-	Chưa có	Shop bán. Mở theo mốc truyện chương 4, luôn còn hàng, không cần Hạng cảng. Giá cũ hết hiệu lực vì thang thu nhập đã đổi	Sau MVP

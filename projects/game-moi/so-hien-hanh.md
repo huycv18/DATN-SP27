@@ -40,7 +40,7 @@ Cập nhật lần cuối: 2026-12-23, theo gói bàn giao 22/12 (GD-SRC-01). B�
 | Giá nâng cấp vũ khí, dụng cụ | Mua món (bậc 0 lên 1) Thermal Cutter 150, Salvage Cutter 150, Stasis Gun 250, Plasma Rifle 350 Tally. Bậc 2: 300 đến 500 Tally tùy món | PROPOSED | `config/chuong-1/UpgradeLevel.csv` |
 | Suit cấp đầu | 600 Tally, giảm 10% Oxy mất vì đòn và hazard | PROPOSED | Như trên |
 | Giá sản phẩm chương 1 | Hàng thường 35 đến 65 Tally, hàng Driftlife 20 đến 210 | PROPOSED | `config/chuong-1/TradeProduct.csv` |
-| Vật liệu bắt buộc chương 1 | 91,0 kg thô | PROPOSED, hướng tăng LOCKED D-GDD-05 | `config/chuong-1/Ingredient.csv` |
+| Vật liệu bắt buộc chương 1 | 89,6 kg thô | PROPOSED, hướng tăng LOCKED D-GDD-05 | `config/chuong-1/Ingredient.csv` |
 | Tether cấp 1 và 2 | Cùng 3 sát thương, lực bắt 15 và 25 | LOCKED D-GDD-01 cho hướng, số PROTOTYPE | `config/chuong-1/EquipmentLevelStats.csv` |
 | Scrapmaw | Mỗi xúc tu 27, lõi 72 chia bốn nấc | PROPOSED | `config/chuong-1/ThamSoDon.csv` |
 | Mật độ Vành đai ngoài, một người | 25% điểm tài nguyên, 69% điểm Driftlife, rồi nhân 0,8 ở khu Gần, 0,8 ở Giữa, 1,05 ở Xa (GD-125, số ở `ThamSoDon.csv`) | PROPOSED | Như trên |
@@ -50,11 +50,11 @@ Cập nhật lần cuối: 2026-12-23, theo gói bàn giao 22/12 (GD-SRC-01). B�
 
 Các sim trước 22/12 chạy trên luật giao thùng, túi tính Khối và bắt bằng lưới nên hết hiệu lực (P-GDM-06). Sim đang dùng là `sim/chuong-1.mjs`, bản in ở `tools/ket-qua/sim-chuong-1.md`. Đây là phép tính trên mô hình, chưa phải playtest.
 
-| Chỉ số, một người | Mục tiêu | Sim 24/12/2026 |
+| Chỉ số, một người | Mục tiêu | Sim 29/12/2026 (dòng Một chuyến và Thất bại giữ số 24/12) |
 |---|---|---|
-| Cả chương 1, người trung bình | 90 đến 120 phút | 95 (chỉ van) đến 116 (thêm Oxy, Cargo) |
-| Cả chương 1, người mới và người giỏi, chỉ van | Như trên | 112 và 84 |
+| Cả chương 1, người trung bình | 90 đến 120 phút | 94 (chỉ van) đến 118 (thêm Oxy, Cargo) |
+| Cả chương 1, người mới và người giỏi, chỉ van | Như trên | 150 và 80 |
 | Một chuyến | 4 đến 6 phút | 4,0 đến 5,7 |
 | Thất bại, cẩn thận và tham | Dưới 5% và 15 đến 40% | 0 đến 1% và 22%, 44% khi không chừa Oxy |
-| Tally một phiên thường | Gói ước lượng 1.346 | 1.374 |
-| Phần ngoài trời | Khoảng 60% | 46 đến 51%, riêng hồ sơ tham 62%, chưa đạt |
+| Tally một phiên thường | Gói ước lượng 1.346 | 1.354 |
+| Phần ngoài trời | Khoảng 60% | 46 đến 52%, riêng hồ sơ tham 52%, chưa đạt |

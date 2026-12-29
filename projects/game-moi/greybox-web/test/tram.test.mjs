@@ -615,12 +615,12 @@ test('Shop: trừ Tally, giới hạn mỗi ngày, van mở sau đơn hướng d
   assert.equal(van().lyDo, 'Mở sau đơn hướng dẫn');
   for (let n = 0; n < 2; n++) assert.equal(game.mua(ctx, 'SHP-07').ok, true);
   assert.equal(game.mua(ctx, 'SHP-07').lyDo, 'Hết hàng hôm nay');
-  assert.deepEqual([g.tally, g.storage.items['CON-101']], [2840, 2]);
+  assert.deepEqual([g.tally, g.storage.items['CON-101']], [2930, 2]);
   assert.equal(game.ngu(ctx).ok, true);
   assert.equal(game.mua(ctx, 'SHP-07').ok, true);
   g.milestones['C1.8'] = 2;
   assert.equal(game.mua(ctx, 'SHP-01').ok, true);
-  assert.deepEqual([g.tally, g.storage.items['ENG-101']], [760, 1]);
+  assert.deepEqual([g.tally, g.storage.items['ENG-101']], [895, 1]);
   assert.equal(van().lyDo, 'Đã mua');
   delete g.storage.items['ENG-101']; // lắp vào động cơ rồi cũng không bán lại
   assert.equal(van().xong, true);
