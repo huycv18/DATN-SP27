@@ -54,4 +54,12 @@ Nhặt được món đầu là T04 tắt, và đứng cạnh phế liệu thì 
 
 ## Ý 4: con Driftmoth đầu tiên
 
-Đã hỏi gd-combat, chờ trả lời. Theo kịch bản hiện tại, con đầu tiên được dạy ở chuyến sau khi sửa neo, tức ngày 2, không phải ngày 1.
+gd-combat: làm được, không phá luật LOCKED nào. Số và hành vi ở luật 45a của [combat-driftlife.md](../gdd/he-thong/combat-driftlife.md) (PROPOSED, chưa sim, chưa chơi thử): con đó đứng yên, không chạy, chỉ một lần mỗi thế giới. Máu, sát thương, sao giữ như thường.
+
+Con này gặp sau khi sửa neo, tức ngày 2, không tính vào số câu ngày 1. Đi kèm một câu duy nhất, thay cho T13, T19, T39:
+
+| Mã | Câu | Số từ | Dấu trỏ | Tắt khi |
+|---|---|---|---|---|
+| T13 | Giữ Tether tới đầy vòng | 5 | ghim đúng con đó, từ 7 u | bắt được, con đó chết hoặc hết giờ |
+
+T19 bỏ (vòng đầy dần đã nói). T39 bỏ (vòng rung là dấu hiệu).
