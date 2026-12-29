@@ -104,7 +104,7 @@ export const KIEU = `${NAP_PHONG}
 .ui-sao i{width:22px;height:22px;background:url(anh/ui/sao-dac.webp) center/contain no-repeat}
 .ui-sao i.rong{background-image:url(anh/ui/sao-rong.webp)}
 .ui-chi-dan[data-o=man],.ui-chi-dan[data-o=tram]{bottom:20px}
-.ui-chi-dan[data-o=cang]{bottom:54px}
+.ui-chi-dan[data-o=cang]{bottom:54px;left:calc(1310px + var(--ria,0px))} /* giữa phần còn lại bên phải bảng Fabricator (canvas, render/cang-hud.mjs BANG), câu dài không đè số trên bảng */
 .ui-goc:has(>.ui-chi-dan:not([hidden])) .ui-cang-goi{display:none}
 .ui-chi-dan.canh{color:var(--ui-canh-bao)}
 /* Màn chạm: 14 px thật (--px ở lop.mjs). Lúc bay đứng trên cả tam giác của ô dụng cụ đang cầm (ui/cham.mjs .dt-o). */
@@ -721,7 +721,7 @@ html .ui-goc.dt-may:has(.ui-cb.gon)>.ui-chi-dan{left:calc(max(32px,env(safe-area
 .ui-cang-gio{position:absolute;left:96px;top:54px}
 .ui-cang-tally{position:absolute;right:96px;top:54px;display:flex;align-items:center;gap:20px;white-space:nowrap}
 .ui-cang-tally .cho{color:var(--ui-canh-bao);font-weight:600}
-.ui-cang-goi{position:absolute;left:50%;bottom:54px;transform:translateX(-50%);max-width:800px;font-size:26px;font-weight:600;text-align:center}
+.ui-cang-goi{position:absolute;left:1310px;bottom:54px;transform:translateX(-50%);max-width:800px;font-size:26px;font-weight:600;text-align:center}
 .ui-cang-bang{position:absolute;left:620px;bottom:130px;width:max-content;max-width:900px;display:flex;flex-direction:column;gap:14px;padding:20px 26px;pointer-events:auto}
 .ui-cang-bang .dau-bang{display:flex;justify-content:space-between;gap:32px;font-size:26px;font-weight:700}
 .ui-cang-bang .luoi{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
