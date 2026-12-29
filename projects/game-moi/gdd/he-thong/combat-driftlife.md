@@ -346,7 +346,7 @@ Tính trên 47.190 thế đứng ngẫu nhiên: người đứng yên, đang bay
 Chạy hẳn ra góc xa thì không khung nào giữ được cả hai: phòng rộng hơn màn, mà trần trôi thì phải giữ. Lúc đó người chơi cách nó hơn 7 u, Tether cũng không tới. Hai dấu dưới đây lo phần còn khuất:
 
 - **Đòn từ ngoài màn**: mũi tên mép màn của luật 54, đã có.
-- **Dấu lõi** (PROPOSED, chưa có trong mã): lõi đang lộ mà tim lõi ở ngoài màn, cách mép dưới 0,9 u, hoặc nằm dưới dãy ô trang bị, thì hiện một dấu lõi sáng ở mép màn theo hướng nó, tránh các ô HUD. Dấu đập theo nhịp lõi, một giây cuối đập nhanh. Thấy lại lõi thì tắt ngay. Không ghi số, không ghi giây. Đang ngắm vào Scrapmaw mà có cả dấu đích của luật 37c thì chỉ hiện dấu lõi.
+- **Dấu lõi** (PROPOSED, chưa có trong mã): lõi đang lộ mà tim lõi ở ngoài màn, cách mép màn chưa tới 0,9 u, hoặc nằm dưới dãy ô trang bị, thì hiện một dấu lõi sáng ở mép màn theo hướng nó, tránh các ô HUD. Dấu đập theo nhịp lõi, một giây cuối đập nhanh. Thấy lại lõi thì tắt ngay. Không ghi số, không ghi giây. Đang ngắm vào Scrapmaw mà có cả dấu đích của luật 37c thì chỉ hiện dấu lõi.
 
 ### 2.11 Luật chung của boss
 
