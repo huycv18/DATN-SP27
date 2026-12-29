@@ -11,7 +11,7 @@ Một câu: tỉnh dậy trên trạm hỏng giữa bãi vỡ của tàu mẹ, m
 |---|---|
 | Engine / nền tảng | Unity, PC (có thể mở rộng đa nền tảng) |
 | Multiplayer | Chơi đơn hoặc co-op online 2 đến 4 người, đều là cách chơi chính (chốt 2026-11-20). MVP có co-op 2 người (Lead chốt 2026-11-23) |
-| Art | Không gian game 3D, đồ họa 2.5D, góc nhìn isometric kiểu Hades 2, ngoài không gian nhân vật bay lơ lửng: Unity dựng cảnh 3D, nhân vật người chơi là model 3D, mọi asset khác là 2D (Lead chốt 2026-11-23, đổi camera 2026-12-20, nhân vật 3D 2026-12-24) |
+| Art | Không gian game 3D, đồ họa 2.5D, góc nhìn isometric kiểu Hades 2, ngoài không gian nhân vật bay lơ lửng: Unity dựng cảnh 3D, nhân vật người chơi và boss Scrapmaw là model 3D, mọi asset khác là 2D (Lead chốt 2026-11-23, đổi camera 2026-12-20, nhân vật 3D 2026-12-24) |
 | Kinh doanh | Bán đứt, không gói bán |
 | Thể loại | Hành động nhập vai phiêu lưu kết hợp mô phỏng quản lý (khá giống Dave the Diver) |
 | Nhóm | 1 Game Designer, 4 Game Developer, 1 Artist 2D |
@@ -32,6 +32,7 @@ Vì là dự án Unity: việc cần Unity Editor làm ở phiên cục bộ ho�
 - Trả lời tiếng Việt có dấu, thuật ngữ kỹ thuật giữ tiếng Anh. Kết luận trước, ngắn. Không emoji, không gạch dài, chỉ dùng "-". Số liệu để trong bảng.
 - Nhánh claude-cty: tự commit khi việc đã qua cổng máy và tự push nhánh claude-cty lên origin ngay sau đó, không cần hỏi (Lead 2026-11-25: "tự động commit và push"). Nhánh khác và `main` vẫn chỉ push khi Lead bảo. Không --no-verify. Commit đứng tên Huy, không thêm Co-Authored-By.
 - Tri thức dự án ghi vào file trong repo (CLAUDE.md, DECISIONS.md), không để trong memory của máy.
+- Không chạy `find /` trong Git Bash (quét cả registry của Windows, từng ngốn khoảng 5 GB RAM), chỉ tìm trong thư mục cụ thể.
 
 ## DECISIONS (repo)
 - 2026-11-19: Dùng GitHub private repo làm nơi lưu bản chính để làm việc từ nhiều nơi.

@@ -262,7 +262,7 @@ Dành cho nhóm Dev Unity. Rút từ sổ quyết định tới hết ngày 2026
 | Unity dựng cảnh 3D. Camera isometric Rotation (45, 45, 0), orthographic, người chơi không xoay được | LOCKED | 2026-12-20 | `ky-thuat.md` 2.6 Camera isometric và dựng cảnh |
 | Nhân vật người chơi là model 3D. Công trình, vách, xác tàu, đồ vật là hình 2D | LOCKED | 2026-12-24 | `ky-thuat.md` 2.6 Camera isometric và dựng cảnh |
 | Vũ khí và dụng cụ đang cầm trên tay là model 3D. Icon, cửa hàng, đồ rơi vẫn là tranh 2D | LOCKED | 2026-12-25, GD-122 | `DECISIONS.md` 2026-12-25: Đi bộ trong trạm, ánh sáng và bóng |
-| NPC, thương nhân, Driftlife, Scrapmaw là 2D. Đây là cách GDM hiểu, Lead chưa nói riêng từng nhóm | PROPOSED | 2026-12-24 | `ky-thuat.md` 2.6 Camera isometric và dựng cảnh |
+| NPC, thương nhân, Driftlife là 2D. Đây là cách GDM hiểu, Lead chưa nói riêng từng nhóm | PROPOSED | 2026-12-24 | `ky-thuat.md` 2.6 Camera isometric và dựng cảnh |
 | Model 3D vẽ ra ảnh trong suốt rồi đặt vào cảnh như một sprite, để che đúng với hình 2D | PROPOSED | 2026-12-24 | `ky-thuat.md` 2.6 Camera isometric và dựng cảnh |
 | Camera cỡ khung 5,7 ngoài không gian và trong Cinder | PROPOSED | 2026-12-24 | `ky-thuat.md` 2.6 Camera isometric và dựng cảnh |
 | Cảng cỡ khung 6,5 để thấy cả ba tàu | PROPOSED | 2026-12-24 | `ky-thuat.md` 2.6 Camera isometric và dựng cảnh |

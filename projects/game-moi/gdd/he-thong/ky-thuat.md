@@ -288,7 +288,7 @@ sequenceDiagram
 
 Một camera cho ngoài không gian, trạm và cảng. Mỗi máy tự chạy camera của mình, camera không gửi qua mạng. Số px: `demo-gameplay/spec-canh-bay-ngoai.md` mục 1.
 
-34. **Dựng cảnh:** cảnh 3D trong Unity. Nhân vật người chơi (Việt, Niamh, Jonas, Mei) và món đang cầm trên tay là model 3D, mọi asset khác là 2D (LOCKED, Lead 2026-12-24 và 2026-12-25). Mặt phẳng chơi là XZ (y = 0), cũng là lớp L1. +X chạy lên phải màn, +Z chạy lên trái màn, thẳng lên màn là đường chéo +X +Z. Trạm Ember ở phía -X nên nằm góc dưới trái. 1 u là 1 đơn vị Unity, nhân vật cao 1 u. Mọi tốc độ, tầm, bán kính trong GDD là u trên mặt phẳng này.
+34. **Dựng cảnh:** cảnh 3D trong Unity. Nhân vật người chơi (Việt, Niamh, Jonas, Mei) và món đang cầm trên tay là model 3D (LOCKED, Lead 2026-12-24 và 2026-12-25). Boss Scrapmaw cũng là model 3D (LOCKED, Lead 2026-12-29 "Đổi sang 3D"). Mọi asset khác là 2D, gồm Driftlife, trụ lõi và tấm neo trong phòng boss. Mặt phẳng chơi là XZ (y = 0), cũng là lớp L1. +X chạy lên phải màn, +Z chạy lên trái màn, thẳng lên màn là đường chéo +X +Z. Trạm Ember ở phía -X nên nằm góc dưới trái. 1 u là 1 đơn vị Unity, nhân vật cao 1 u. Mọi tốc độ, tầm, bán kính trong GDD là u trên mặt phẳng này.
 35. **Camera:** Rotation (45, 45, 0) cố định, orthographic, người chơi không xoay được (LOCKED, Lead 2026-12-20).
    - Camera cách tâm nhìn 40 u dọc hướng nhìn, tức lệch (-20, +28,3, -20). Near 0,3, far 120.
    - Ở 1920 x 1080, size 5,7 (LOCKED 2026-12-25, bỏ chỉnh khung nhìn trong Cài đặt): 1 đơn vị màn là 95 px. Điểm lệch (dX, dZ) so với tâm và cao h u rơi vào `sx = 960 + (dX - dZ) x 67`, `sy = 540 - (dX + dZ) x 47,4 - h x 67`.
