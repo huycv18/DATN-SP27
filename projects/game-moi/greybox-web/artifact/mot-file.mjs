@@ -13,7 +13,7 @@ if (!vao || !raFile) throw new Error('Cách dùng: node artifact/mot-file.mjs <t
 const GOC = 'https://demo.local/'; // địa chỉ giả, chỉ để ghép đường dẫn, không gọi mạng
 const goi = resolve(vao);
 const tep = readdirSync(goi, { recursive: true }).map((p) => p.replaceAll('\\', '/'))
-  .filter((p) => statSync(join(goi, p)).isFile() && p !== '.gom' && p !== 'index.html' && !p.startsWith('vo/') && !p.startsWith('anh/splash/')); // splash nhúng vào khung trang ở dưới
+  .filter((p) => statSync(join(goi, p)).isFile() && p !== '.gom' && p !== 'index.html' && !p.startsWith('vo/') && !p.startsWith('anh/splash/') && !p.startsWith('anh/nho/')); // splash nhúng vào khung trang ở dưới, thiếu anh/nho thì game dùng hình thường
 const KIEU = { webp: 'image/webp', png: 'image/png', woff: 'font/woff' };
 const doc = (p) => readFileSync(join(goi, p));
 const b64 = (p) => doc(p).toString('base64');
