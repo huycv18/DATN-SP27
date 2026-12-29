@@ -120,7 +120,9 @@ test('P3 có Scrapmaw 3D thì nhắm chỗ xác trượt tới, bản 2D vẫn n
     for (let i = 0; i < 120; i++) w.step({});
     assert.equal(w.ctx.phim.dang(), 'P3');
     assert.equal(w.ctx.phim.toiNoi(), true);
-    assert.ok(Math.hypot(c.x - dich.x, c.z - dich.z) < 0.01, `3D ${ba3}: nhắm ${c.x.toFixed(2)} ${c.z.toFixed(2)}`);
+    const v = c.toScreen(dich.x, dich.z, ba3 ? 0.8 : 0); // bản 3D: nhắm cao 0,8 u trên xác, cộng nửa phần chỗ chết cao hơn
+    const bu = ba3 ? Math.max(0, c.toScreen(dich.x, dich.z).y - c.toScreen(boss.x, boss.z).y) / 2 : 0;
+    assert.ok(Math.hypot(v.x - SCREEN_W / 2, v.y - SCREEN_H / 2 - bu) < 1, `3D ${ba3}: lệch ${(v.x - SCREEN_W / 2).toFixed(1)} ${(v.y - SCREEN_H / 2).toFixed(1)}`);
   }
   datManCham(false);
   datMayCham(false);
