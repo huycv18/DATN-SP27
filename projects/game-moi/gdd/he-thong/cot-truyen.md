@@ -273,13 +273,13 @@ flowchart TD
 | Mốc | Tên | Điều kiện | Nơi | Mở gì |
 |---|---|---|---|---|
 | C1.1 | Tỉnh dậy | Bắt đầu thế giới | Ember, buồng ngủ đông KH01 | Cửa khí, Vành đai ngoài. Trang bị đầu: Plasma Tether và Mining Drill (LOCKED D-C1-16) |
-| C1.2 | Hãm trôi và neo | Khoang neo KH04 Hoạt động | Ember | Trạm ngừng xoay, tàu ghé được. Lối vào N1, khu Ingrid (LOCKED D-C1-05). Ngay tối đó Tikko cập một cửa neo và Giờ giao thương hướng dẫn mở (chưa cần Linh, chưa cần sửa Cảng) |
-| C1.8 | Đơn đầu tiên | Giao thành công đơn hướng dẫn cho Tikko | Ember, cảng chạy tạm một dock | Tally đầu tiên, hình vẽ của Tikko, tối nào cũng bán tạm được một dock. Night Expedition từ tối ngày 2 (LOCKED D-C1-07). Van vào danh mục Shop, mua được khi có Shop (LOCKED D-C1-03) |
+| C1.2 | Hãm trôi và neo | Khoang neo KH04 Hoạt động | Ember | Trạm ngừng xoay, tàu ghé được. Lối vào N1, khu Ingrid (LOCKED D-C1-05). Sửa neo tốn cả buổi chiều, xong là tối: Tikko cập một cửa neo và Giờ giao thương hướng dẫn mở (chưa cần Linh, chưa cần sửa Cảng) |
+| C1.8 | Đơn đầu tiên | Giao thành công đơn hướng dẫn cho Tikko | Ember, cảng chạy tạm một dock | Tally đầu tiên, hình vẽ của Tikko, tối nào cũng bán tạm được một dock. Night Expedition khi có thêm C1.5 (LOCKED D-C1-07). Van vào danh mục Shop, mua được khi có Shop (LOCKED D-C1-03) |
 | C1.3 | Một trạm khác | Tới lối vào N1 | N1 | Vật truyện của N1 hiện ra |
 | C1.4 | Người đầu tiên | Buồng của Ingrid về tới Ember | Ember | Ingrid tỉnh ngay trong ngày và giao quest sửa Xưởng KH05 (LOCKED D-ST-05) |
 | C1.5 | Xưởng sáng đèn | Xưởng KH05 Hoạt động | Ember, xưởng | Chế được Bộ kích nguồn TOL-401 (LOCKED D-C1-16). Thermal Cutter và Salvage Cutter mua sau phiên bán đầu (Lead 2026-12-28). Bộ kích nguồn mở khu Linh |
 | C1.6 | Người thứ hai | Buồng của Linh về tới Ember | Ember | Linh tỉnh ngay trong ngày và giao quest sửa KH06 và KH07 (LOCKED D-ST-05) |
-| C1.10 | Hình vẽ của Tikko | C1.6 xong và C1.8 xong, không kể thứ tự | Ember | Manh mối Scrapmaw, khu Scrapmaw trong Cinder (cửa D2, LOCKED D-C1-01, 02, 05, P-GDM-03) |
+| C1.10 | Hình vẽ của Tikko | C1.6 xong và C1.8 xong, không kể thứ tự | Ember | Cảnh Linh đọc hình vẽ. Mốc này chỉ ghi lại cảnh, không là điều kiện của thứ gì: cửa D2 và khu Scrapmaw mở khi có C1.6 và C1.8 (LOCKED D-C1-01, 02, 05, P-GDM-03) |
 | C1.7 | Lời gọi đầu tiên | Khoang liên lạc KH06 Hoạt động và cảng KH07 Hoạt động | Ember, khoang liên lạc | Liên lạc, đủ ba dock, Shop, các hoạt động Giờ giao thương mở lại theo thứ tự dạy (luật ở [tram-va-cang.md](tram-va-cang.md)) |
 | C1.9 | Sóng của Lantern (đóng chương) | Giai đoạn 1 của động cơ chính đã lắp (cần van tiết lưu ENG-101, loot Scrapmaw SMP-191 và vật liệu) | Ember, khoang liên lạc | Vành đai trong, lối vào N3, chương 2 (K25, LOCKED D-C1-03) |
 
@@ -302,6 +302,8 @@ Kiểu chơi mới và cách truyện đưa vào:
 
 ##### Tối ngày 1: Tikko ghé, chưa ai dịch `MVP`
 
+Sửa neo xong, cảnh chạy liền một mạch, không chữ: bãi vỡ ngoài cửa sổ chậm dần rồi đứng yên, trời tối, đèn dock bật sáng (một dock, hai dock còn tối), một con tàu nhỏ trờ tới và gọi bằng tiếng líu ríu kèm bong bóng hình. Không bắt bay thêm chuyến, không bắt ngủ. Chỉ áp cho ngày sửa neo.
+
 Trước C1.6, Tikko không nói tiếng người: không phát câu có giọng (VO_TIK_C18_0, VO_TIK_04 đến VO_TIK_10), không hiện câu chữ, chỉ có bong bóng hình. Tiếng líu ríu không lời thì được. Người chơi một mình, không ai giải thích hộ.
 
 | Lúc | Bong bóng hình | Người chơi hiểu |
@@ -310,11 +312,14 @@ Trước C1.6, Tikko không nói tiếng người: không phát câu có giọng
 | Gọi món | Kiện hàng phế liệu, dấu hỏi | Muốn mua hàng phế liệu |
 | Chờ lâu | Đồng hồ cát, mặt sốt ruột | Đang đợi |
 | Nhận hàng | Kiện hàng, đồng Tally, mặt cười | Trả tiền, hài lòng |
+| Hết phiên, màn báo cáo | Bình Oxy, đồng Tally | Tikko bán lại bình Oxy, Tally tiêu được ngay |
 | Rời bến | Tờ hình vẽ đưa lại: con to ôm một quả cầu sáng, đứng sau một cánh cửa | Một lời nhắn chưa đọc được. Hình nằm trong Sổ tay |
 
 ##### Linh đọc hình vẽ (C1.10) `MVP`
 
-Phát ngay sau câu tỉnh dậy của Linh, trước câu giao việc. Nếu lúc đó đơn đầu chưa giao thì phát sau phiên giao đơn. Linh đọc được chữ Oru cạnh hình, nên câu Tikko nói tối đó giờ được dịch: hai câu VO_TIK_C18_2 và VO_TIK_C18_3 phát lại bằng giọng đã có.
+Phát ngay sau câu tỉnh dậy của Linh, trước câu giao việc, khi đơn đầu đã giao. Linh đọc được chữ Oru cạnh hình, nên câu Tikko nói tối đó giờ được dịch: hai câu VO_TIK_C18_2 và VO_TIK_C18_3 phát lại bằng giọng đã có.
+
+Nhánh Linh đã về mà chưa bán đơn nào (thường là bản lưu cũ): không có tàu líu ríu, không bong bóng hình, không tờ hình vẽ, không cảnh C1.10. Phiên đầu dùng cảnh cũ vì đã có người dịch: bong bóng VO_TIK_C18_0 lúc giao xong đơn, sau phiên là VO_TIK_C18_1 đến C18_3. C1.10 ghi xong không phát gì, cửa D2 mở theo C1.6 và C1.8.
 
 Người vớt của chương:
 
@@ -363,17 +368,18 @@ Câu cần thu (chưa thu, chưa có giọng thì hiện chữ):
 | VO_LIN_17 | Mới | Linh đọc hình vẽ |
 | VO_LIN_18 | Mới | Linh gọi tên Scrapmaw |
 
-Giọng đã thu nhưng mạch mới không phát: VO_LIN_05, VO_LIN_07, VO_TIK_C18_0, VO_TIK_C18_1. Giữ file và mã.
+Giọng đã thu: VO_LIN_05 và VO_LIN_07 mạch mới không phát, giữ file và mã. VO_TIK_C18_0 và C18_1 chỉ còn phát ở nhánh Linh đã về mà chưa bán đơn nào.
 
 ##### Bản lưu cũ `MVP`
 
-Mã mốc cũ giữ nguyên nghĩa, chỉ thêm C1.10.
+Mã mốc cũ giữ nguyên nghĩa. C1.10 thêm vào nhưng không bắt buộc, điều kiện mở cửa suy từ phòng và mốc đã có.
 
 | Bản lưu đang ở | Xử lý |
 |---|---|
-| Đã có C1.6 và C1.8 | Ghi C1.10 xong ngay khi mở, không phát cảnh, cửa D2 mở như cũ |
-| Đã có C1.2, chưa có C1.8 | Tối kế tiếp mở phiên hướng dẫn. Nếu Linh đã ở trạm thì Tikko có người dịch, C1.10 phát sau phiên |
-| Chưa có C1.2 | Theo mạch mới |
+| Đã bán đơn (có C1.8) | Giữ nguyên. Đã có cả C1.6 thì ghi C1.10 xong, không phát cảnh |
+| Đã sửa neo, chưa bán, Linh chưa về | Tối kế tiếp Tikko ghé, theo mạch mới |
+| Linh đã về, chưa bán | Tối kế tiếp mở phiên hướng dẫn, dùng cảnh cũ (nhánh ở mục Linh đọc hình vẽ) |
+| Chưa sửa neo | Theo mạch mới |
 
 #### Chương 2 - Không cô độc `Sau MVP`
 
@@ -789,11 +795,11 @@ Số suy ra từ tham số:
 | 1 | Người chơi tới cửa khu Linh trước khi có Bộ kích nguồn | Cửa không mở. Một dòng radio gợi ý về Xưởng. Không có cảnh | `MVP` |
 | 2 | Đang kéo buồng ngủ đông thì hết Oxy và chuyến thất bại | Buồng nằm lại vị trí gốc ở chuyến sau (luật 5). Người trong buồng vẫn sống. Vật nhiệm vụ nhỏ trong Cargo: chọn giữ lại thì về trạm, không chọn thì về khe V của nó ở chuyến sau | `MVP` |
 | 3 | Người chơi bỏ qua mọi cảnh | Mốc đã xong từ trước khi cảnh phát (luật 19). Sổ tay vẫn đủ tóm tắt và dòng mục tiêu | `MVP` |
-| 4 | Người chơi không mở Giờ giao thương | Mốc cần Giờ giao thương (C1.8, C2.3, C3.2, C3.3, C3.4, C4.7, C5.2) đứng ở trạng thái Mở. Sổ tay ghi rõ việc cần làm. Night Expedition chỉ có sau C1.8 nên chương 1 không đi vòng được | `MVP` |
+| 4 | Người chơi không mở Giờ giao thương | Mốc cần Giờ giao thương (C1.8, C2.3, C3.2, C3.3, C3.4, C4.7, C5.2) đứng ở trạng thái Mở. Sổ tay ghi rõ việc cần làm. Night Expedition chỉ có sau C1.8 và C1.5 nên chương 1 không đi vòng được | `MVP` |
 | 5 | Đơn hướng dẫn đầu tiên hỏng (hết giờ, chưa giao) | Đơn được đặt lại ở phiên sau cho tới khi giao được (cách cấp nguyên liệu: [chuong-1.md](chuong-1.md) và [tram-va-cang.md](tram-va-cang.md), LOCKED P-GDM-13). C1.8 đứng ở trạng thái Mở | `MVP` |
 | 6 | Người chơi ở trong vùng mới mở nhưng mốc mở lối vào map nhánh chưa xong | Lối vào đóng (luật 13). Vùng chưa mở bị chặn theo [map.md](map.md) | `MVP` |
 | 7 | Nhiều mốc xong liền nhau trong một lần kiểm | Cả chuỗi xong ngay (mục 2.3). Cảnh của chúng xếp hàng theo thứ tự mốc, mỗi điểm nghỉ phát một cảnh | `MVP` |
-| 8 | Van tiết lưu mua trước khi hạ Scrapmaw, hoặc hạ Scrapmaw trước khi mua van | Cả hai thứ tự đều được. Hai nhánh chạy song song sau C1.10. Vật liệu chưa đủ thì dòng mục tiêu ghi thứ còn thiếu | `MVP` |
+| 8 | Van tiết lưu mua trước khi hạ Scrapmaw, hoặc hạ Scrapmaw trước khi mua van | Cả hai thứ tự đều được. Hai nhánh chạy song song sau khi có C1.6 và C1.8. Vật liệu chưa đủ thì dòng mục tiêu ghi thứ còn thiếu | `MVP` |
 | 9 | Nhặt vật manh mối theo thứ tự khác bảng | Được. Mốc chỉ xét đủ, không xét thứ tự nhặt | `MVP` |
 | 10 | Thẻ tên MM1.3 không được nhặt | Không chặn gì. Màn hình cuối vẫn hiện tên | `MVP` |
 | 11 | Chơi bốn người, Ember không có buồng tắt | Dùng biến thể cảnh tỉnh dậy cho bốn người. Lời mọi nhân vật không nhắc tới buồng tắt của Ember | `MVP` |
@@ -831,7 +837,7 @@ Số suy ra từ tham số:
 | Dữ liệu cảnh | Bảng: mã cảnh, mốc sở hữu hoặc điều kiện riêng (hai cảnh mở chương 4 và 5), loại (ngắn, dài), kênh, danh sách mã câu | `MVP` |
 | Dữ liệu vật truyện | Bảng: mã truyện, ID vật của [vat-pham.md](vat-pham.md), loại (manh mối, nhiệm vụ), map nhánh, khe, mốc làm nó hiện, mã mục Sổ tay, khoang nhận nếu là vật nhiệm vụ | `MVP` |
 | Loại điều kiện cần có | Bắt đầu thế giới. Tới một lối vào hoặc một khu. Một khoang Hoạt động. Một buồng ngủ đông về tới trạm. Giao thành công đơn hướng dẫn. Boss đã hạ. Boss xong (hạ hoặc xua, chỉ chương sau, REFERENCE). Đã nhặt một vật manh mối. Đã nộp một vật nhiệm vụ. Một vật hoặc sinh vật về tới kho. Giao xong đơn cho một tàu. Một tàu cập bến lần thứ n. Một phiên Giờ giao thương có một tàu đã xong. Sự cố đầu tiên xảy ra. Ngày kế tiếp sau một mốc (chỉ C3.7, C4.6). Giai đoạn động cơ xong. Mọi người có mặt xác nhận. Lần đầu vào một vùng (chỉ dùng cho radio và sự kiện hình mở chương 2, 3) | `MVP` |
-| Cửa và mở khóa theo mốc | Cửa khu Linh (chìa TOL-401), cửa D2 của khu Scrapmaw (C1.10), mở bán van ở Shop (C1.8), Night Expedition (C1.8) đều đọc trạng thái mốc | `MVP` |
+| Cửa và mở khóa theo mốc | Cửa khu Linh (chìa TOL-401), cửa D2 của khu Scrapmaw (C1.6 và C1.8), mở bán van ở Shop (C1.8), Night Expedition (C1.8 và C1.5) đều đọc trạng thái mốc | `MVP` |
 | Lưu | Trạng thái mọi mốc, mọi vật truyện, số lần cập bến của từng tàu có tên, số đơn đã giao cho từng thương nhân có tên, và với mỗi người chơi: hàng chờ cảnh và danh sách cảnh đã xem. Lưu theo thế giới của host | `MVP` |
 | Chuỗi văn bản | Mỗi câu một mã, tách khỏi code, dùng bảng dịch của Unity Localization. Chừa khung gấp đôi độ dài bản gốc | `MVP` |
 | Đồng bộ co-op | Trạng thái mốc và vật truyện là trạng thái chung, host quyết và đồng bộ. Hàng chờ cảnh và cảnh đã xem là của từng người. Cảnh phát riêng từng máy | `MVP` |
@@ -907,7 +913,7 @@ Nơi phải đổi cùng lúc khi đổi truyện: [chuong-1.md](chuong-1.md), [
 | 7 | Hai người chơi: người thứ nhất nhặt MM1.1, Sổ tay của người thứ hai có MM1.1 ở lần mở kế tiếp | Khi có build |
 | 8 | Đổi số người tỉnh dậy từ 1 tới 4: không câu thoại nào sai với số người | Đọc soát bảng chuỗi |
 | 9 | Che tên người nói: người đọc ngoài phòng đoán đúng ít nhất 2 trên 3 câu mẫu của mỗi người vớt | gd-qa |
-| 10 | Sau C1.10, người chơi nói được hai việc còn lại (hạ Scrapmaw, mua van) mà không mở Sổ tay, ít nhất 7 trên 10 người | Khi có build, chỉ tiêu ước |
+| 10 | Sau C1.6 và C1.8, người chơi nói được hai việc còn lại (hạ Scrapmaw, mua van) mà không mở Sổ tay, ít nhất 7 trên 10 người | Khi có build, chỉ tiêu ước |
 | 11 | Mỗi vật truyện có đủ ID trong [vat-pham.md](vat-pham.md), khe trong [map.md](map.md) và mốc làm nó hiện | Validator của gd-tech |
 | 12 | Chạy chuỗi mốc từng chương theo bảng "Vật nhiệm vụ và chỗ tiêu": không có trạng thái nào mà mốc đang mở cần một vật đã bị tiêu | Test của gd-tech |
 | 13 | Hai người chơi: mốc xong từ người nào cũng chỉ ghi một lần, mỗi người thấy mỗi cảnh nhiều nhất một lần | Khi có build |
@@ -1287,3 +1293,4 @@ Khi tỉnh khỏi giấc ngủ đông, Nguyễn Việt phát hiện trạm Ember
 | 2026-12-23 | GD-105: thêm thoại cảnh chương 1 cho UI-05, C1.4, C1.6, C1.7, C1.9 (11 câu mới PROPOSED, mã VO_EMB, VO_ING_06, 07, VO_LIN_04 đến 09, VO_BRA_04) | Dev ghép vào greybox web | gd-story |
 | 2026-12-24 | Tóc Niamh trong trạm thả qua gối, thay đuôi ngựa | Lead lấy bản hình mới của nhánh Art, DECISIONS 2026-12-24 | GDM |
 | 2026-12-29 | GD-166: bán chuyến đầu ngay tối ngày 1. C1.8 xảy ra ngay sau C1.2, Tikko không ai dịch. Thêm mốc C1.10 (Linh đọc hình vẽ, mở khu Scrapmaw). Câu mới VO_LIN_15 đến 18 (PROPOSED, chưa thu). Thêm luật bản lưu cũ | Lead 2026-12-29, briefs/dot68-onboarding-ban-som.md | gd-story |
+| 2026-12-29 | GD-166 theo bảng GDM chốt: sửa neo xong là tối, cảnh nối tới Tikko gọi. Thêm nhánh Linh đã về mà chưa bán. C1.10 không là điều kiện bắt buộc. Night Expedition cần C1.8 và C1.5 | briefs/dot68-onboarding-ban-som.md, commit cfbeaa8a | gd-story |
