@@ -88,7 +88,7 @@ STT	Asset Name	Phiên bản	Priority	Link	Note
 87	Font sans đủ dấu tiếng Việt, số có độ rộng đều (tối thiểu 12 px ở 720p)	MVP	Highest		Nguồn: ux-ui.md mục 7
 88	Màu và hình slot đồng đội: 4 màu, 4 hình (tam giác ngược, tròn, vuông, thoi), phải qua kiểm tra mù màu	MVP	High		Nguồn: ux-ui.md mục 7
 89	Biểu tượng ping (Tới đây, Cảnh báo, Cần Oxy, Tìm thấy), bánh ping và chỉ báo ngoài màn	MVP	Highest		Nguồn: ux-ui.md mục 2.6 và 7
-90	Biểu tượng trạng thái Oxy: bình đủ, 50%, 25%, 10%, biểu tượng Hao nhanh	MVP	Highest		Nguồn: ux-ui.md mục 2.6
+90	Biểu tượng trạng thái Oxy: bình đủ, 50%, 25%, 10%, dấu › khi hao nhanh hơn thường	MVP	Highest		Nguồn: ux-ui.md mục 2.6
 91	HUD ngoài không gian: thanh Oxy, thanh kg Cargo, 4 ô Toolbelt, khung Minimap, hàng đồng đội, lời nhắc phím, vòng giữ phím	MVP	Highest		Nguồn: ux-ui.md mục 2.6 và 7. Ghép từ bộ kit UI
 92	UI Cargo: lưới 6 x 4 có cuộn, thanh kg, cảnh báo đầy, màn thất bại chọn 1 món giữ lại	MVP	Highest		Nguồn: nguoi-choi.md mục 7, ux-ui.md mục 7. Dùng icon vật phẩm, không vẽ riêng
 93	UI trạm: Kho, Xưởng và nâng cấp, Shop, sửa khoang, động cơ, chọn hoạt động buổi tối, ngủ	MVP	High		Nguồn: ux-ui.md mục 2.2 đến 2.5. Ghép từ bộ kit UI, chỉ thêm biểu tượng tab
