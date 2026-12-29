@@ -1683,7 +1683,7 @@ Mọi thứ ở đây chỉ là hình. Đổi số nào ở trang này cũng kh�
 7. Sàn tranh, rồi bóng rơi lên sàn, rồi bóng rơi xuống tàu lớn bên dưới.
 8. Bóng đổ của đèn và nắng.
 9. Dấu trên sàn: hành lang, dòng bụi ở rìa, ngách, cửa, vết vỡ quặng, nền vùng báo đòn, dải hazard.
-10. Vòng dưới chân người và vạch đứt nối xuống bóng.
+10. Vòng dưới chân người. Vạch đứt nối xuống bóng đã bỏ (Lead 2026-12-29).
 11. Vật đứng ở L1: vách, xác tàu, quặng, Driftlife, đồ rơi, người. Xếp theo mục Che khuất.
 12. Mái của tàu lớn. Mái mờ đi khi người ở trong lòng tàu.
 13. Bản đồ sáng, nhân lên mọi thứ đã vẽ.

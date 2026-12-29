@@ -67,7 +67,7 @@ STT	Asset Name	Phiên bản	Priority	Link	Note
 66	Kit lớp sâu ngoài không gian: lớp 2 gồm 8 mảnh xác, lớp 3 thêm 2 mảnh, lớp 4 một vành tàu mẹ, lớp 0 dùng lại	MVP	High		Nguồn: do-sau-thi-giac.md mục 7. Lớp 3 còn dùng 8 mảnh lớp 2 phóng to tô tối. Lớp 0 dùng dầm, cáp lớp 2 và đá lớp 1 tô gần đen. Đổi tint theo khu
 67	Kit thiên thạch 6 hình: 4 vật cản cỡ 1 đến 4 u, 1 vân quặng, 1 thiên thạch xa	MVP	High		Nguồn: do-sau-thi-giac.md mục 7. Lớp 0 và lớp 2 dùng lại hình lớp 1
 68	Sinh vật cảnh lớp sâu dùng lại sprite Driftlife	MVP	Low		Nguồn: do-sau-thi-giac.md mục 7. Không vẽ mới, tô bóng tối và làm nhòe. Sinh vật khổng lồ lớp 4 để Sau MVP
-69	Đọc hình khi có lớp sâu: viền slot nét đứt, vòng tầm bay dưới chân, vạch thả xuống lớp dưới	MVP	High		Nguồn: nguoi-choi.md mục 7, do-sau-thi-giac.md mục 7. Vẽ bằng shader và vài hình đơn giản
+69	Đọc hình khi có lớp sâu: viền slot nét đứt, vòng tầm bay dưới chân	MVP	High		Nguồn: nguoi-choi.md mục 7, do-sau-thi-giac.md mục 7. Vẽ bằng shader và vài hình đơn giản
 70	Trạm cụm module: trung tâm kết nối và 8 chức năng (Buồng ngủ đông, Cửa khí, Kho, Khoang neo, Xưởng, Khoang liên lạc và Shop, Cảng, Động cơ chính), mỗi phòng 2 trạng thái Hỏng và Hoạt động	MVP	Highest		Nguồn: tram-va-cang.md mục 7 và Bố cục trạm. Một bộ kit sàn, vách, cửa dùng chung cho các phòng, khác đồ đạc. Hỏng là cùng kit tối, lạnh, thêm mảnh vỡ. Kit dùng lại nội thất Seed Station khi được
 71	Đồ đạc trạm: kho, máy neo, bàn liên lạc và quầy Shop, buồng ngủ đông, cửa khí, cửa sổ nhìn ra bãi vỡ, vách bịt chỗ nối chưa mở	MVP	High		Nguồn: tram-va-cang.md mục Bố cục trạm và mục 7. Nền cửa sổ dùng lại kit ngoài không gian
 72	Động cơ chính: 5 phần sáng dần (MVP bật phần đầu)	MVP	Medium		Nguồn: tram-va-cang.md mục 7. Vẽ một lần cả 5 phần, bật tắt bằng đèn
