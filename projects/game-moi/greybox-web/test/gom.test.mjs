@@ -1,5 +1,6 @@
 // Cổng đóng gói (GD-135): rút gọn mã không đổi nghĩa, hình trùng gộp một lần, file trùng và hình đèn quá cỡ thì dừng.
 import { test, assert, docJson } from './khung.mjs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { rutGon } from '../artifact/rut-gon.mjs';
 import { gopTrung, gopNho, soatTrung, soatDen } from '../artifact/soat-hinh.mjs';
 import { dongGoi } from '../../../../art/C/31-hinh-dien-thoai/goi.mjs';
@@ -93,4 +94,16 @@ test('bộ hình nhẹ: mọi hình trong bảng gói ra đều đọc lại đ�
   assert.equal(daTai.at(-1), 'nho/nguoi');
   assert.equal(nho.lay('the-novent-logo.png'), null);
   assert.equal(taoGoiNho(null).co, false);
+});
+
+// gom.mjs chỉ để lẻ hình có trong bảng hình (sau khi gộp) và logo. Mã gọi thẳng url(anh/…) ngoài số đó thì lúc đóng gói mới dừng.
+test('mọi url(anh/…) viết thẳng trong mã đều là file gói để lẻ', () => {
+  const goc = new URL('../', import.meta.url);
+  const hinh = (ten) => (existsSync(new URL(`anh/${ten}`, goc)) ? readFileSync(new URL(`anh/${ten}`, goc)) : null);
+  const { bangAnh } = gopNho(gopTrung(JSON.parse(readFileSync(new URL('anh/bang-anh.json', goc), 'utf8')), hinh), hinh);
+  const co = new Set(['the-novent-logo.png', ...bangAnh.match(/[^"\\]+\.(?:png|webp|jpg)/g)].filter((t) => !t.startsWith('canh/')).map((t) => `anh/${t}`));
+  const goi = readdirSync(new URL('src/', goc), { recursive: true }).filter((p) => p.endsWith('.mjs'))
+    .flatMap((p) => [...readFileSync(new URL(`src/${p.replaceAll('\\', '/')}`, goc), 'utf8').matchAll(/url\(["']?(anh\/[^)"'$]+)["']?\)/g)].map(([, f]) => [p, f]));
+  assert.ok(goi.length > 20, 'phép dò không thấy lệnh gọi hình nào');
+  assert.deepEqual(goi.filter(([, f]) => !co.has(f)), []);
 });

@@ -2,6 +2,7 @@
 // khi vẽ lại, phím. Màn đang mở không chặn mô phỏng: chỗ gọi tự quyết có dừng hay không.
 import { el, veLaiPhim } from './bo.mjs';
 import { KIEU } from './kieu.mjs';
+import { urlHinh } from './hinh-vat.mjs';
 import { CO } from './mau.mjs';
 import { SCREEN_W } from '../core/camera.mjs';
 import { noiTayCam } from './tay-cam.mjs';
@@ -36,6 +37,8 @@ export function taoLop(khung, { doc = document, cua = window, vao = null } = {})
   const lopMan = el('div', 'ui-man-lop');
   const goc = el('div', 'ui-goc', [hud, lopMan]);
   if (!vao) goc.classList.add('noi');
+  // Tranh nằm trong gói mở đầu của bản đóng gói nên đi qua urlHinh, kieu.mjs không gọi thẳng đường dẫn anh/. Đặt ở html vì nút trạm trên điện thoại nằm ngoài .ui-goc.
+  urlHinh('ui/tranh/ve-tikko.webp').then((f) => doc.documentElement?.style?.setProperty('--hinh-tikko', `url("${f}")`));
   (vao ?? doc.body).append(goc);
   let cu = { khoa: null, chu: null };
   let moBoi = null; // data-khoa của nút đã mở hộp xác nhận

@@ -330,7 +330,7 @@ html[data-goiy~="tut.t31"] .dt .oxy::after{box-shadow:0 0 0 2px var(--ui-chu),0 
 html[data-goiy~="tut.t65"] [data-khoa="Sổ tay"]{position:relative;outline:3px solid var(--ui-amber);outline-offset:2px}
 html[data-goiy~="tut.t65"] .dt .dt-tram button:nth-child(1){outline:3px solid var(--ui-amber);outline-offset:2px}
 html[data-goiy~="tut.t65"] [data-khoa="Sổ tay"]::after,
-html[data-goiy~="tut.t65"] .dt .dt-tram button:nth-child(1)::after{content:'';position:absolute;z-index:1;width:72px;height:72px;left:calc(50% - 36px);background:center/contain no-repeat url(anh/ui/tranh/ve-tikko.webp);pointer-events:none;animation:var(--goiy-bay,ui-bay-hinh 2s ease-in infinite)}
+html[data-goiy~="tut.t65"] .dt .dt-tram button:nth-child(1)::after{content:'';position:absolute;z-index:1;width:72px;height:72px;left:calc(50% - 36px);background:center/contain no-repeat var(--hinh-tikko);pointer-events:none;animation:var(--goiy-bay,ui-bay-hinh 2s ease-in infinite)}
 html[data-goiy~="tut.t65"] [data-khoa="Sổ tay"]::after{top:calc(100% + 8px);--bay-tu:translate(-40vw,40vh)}
 html[data-goiy~="tut.t65"] .dt .dt-tram button:nth-child(1)::after{bottom:calc(100% + 8px);--bay-tu:translate(-30vw,-35vh)}
 @keyframes ui-bay-hinh{0%{transform:var(--bay-tu) scale(3);opacity:0}15%{opacity:1}75%{transform:none;opacity:1}100%{transform:translateY(0) scale(.5);opacity:0}}
