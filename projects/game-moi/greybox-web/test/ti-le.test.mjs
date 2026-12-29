@@ -1,4 +1,5 @@
-// GD-152: tỉ lệ khung hình chỉ đổi cái nhìn thấy. Luật chơi ở 16:9 và 3:1 ra cùng kết quả.
+// GD-152: tỉ lệ khung hình chỉ đổi cái nhìn thấy. Luật chơi ở 16:9 và 3:1 ra cùng kết quả,
+// trừ luật 37c (bắn vào con chỉ khung rộng mới thấy, phép kiểm ở trang-bi.test.mjs).
 import { test, assert, khoaNgauNhien } from './khung.mjs';
 import { createCamera, truotNgam, datRong, SCREEN_W } from '../src/core/camera.mjs';
 import { rongKhung } from '../src/ui/khung.mjs';

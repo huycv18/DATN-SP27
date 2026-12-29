@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { test, assert, gan, docJson, busGia } from './khung.mjs';
 import * as gear from '../src/gear/index.mjs';
 import * as player from '../src/player/index.mjs';
+import { createCamera, datRong } from '../src/core/camera.mjs';
 import { dungBang } from '../src/params/index.mjs';
 
 const DT = 1 / 50;
@@ -681,4 +682,21 @@ test('giữ bắn sai dụng cụ lâu hơn thời gian báo rồi nhả: dòng 
   cam(ctx, 1);
   chay(ctx, 400);
   assert.equal(ctx.gear.notice, null);
+});
+
+test('37c khung rộng (GD-152): con ở ngoài khung 16:9 mà trong khung 3:1 và trong tầm thì Rifle trúng', () => {
+  const hp = (rong) => {
+    datRong(rong);
+    try {
+      const d = 10 / Math.SQRT2; // 10 u sang ngang màn hình: khung 16:9 chỉ thấy tới 8,9 u
+      const ctx = tao({ creatures: [con('moth', 100 + d, 100 - d)] });
+      ctx.camera = createCamera({ x: 100, z: 100 });
+      cam(ctx, 3);
+      chay(ctx, 1, { fire: true, aimX: 100 + d, aimZ: 100 - d });
+      return ctx.creatures[0]?.hp ?? 0; // chết thì rời danh sách
+    } finally { datRong(1920); }
+  };
+  const day = hp(1920);
+  assert.equal(day, con('moth').hp);
+  assert.ok(hp(3240) < day, 'khung rộng thấy con vật thì phải bắn trúng');
 });

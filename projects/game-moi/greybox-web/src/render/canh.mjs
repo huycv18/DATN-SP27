@@ -338,7 +338,9 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm, makeCanvas: t
  * shortcut: mảng soi gương thấy được nếu nhìn kỹ, Art vẽ tranh trạm và Cảng rộng tới 3:1 thì bỏ. */
 export function latMep(g, x0, x1) {
   const net = g.canvas.width / SCREEN_W;
-  for (const [mep, rong, ra] of [[x0, x0, -1], [x1, SCREEN_W - x1, 1]]) {
+  // Lật quanh điểm lùi vào trong tranh một pixel vẽ: cột mép bị làm mịn nửa trong suốt, lật đúng mép thì hiện vệt.
+  const trong = [(Math.ceil(x0 * net) + 1) / net, (Math.floor(x1 * net) - 1) / net];
+  for (const [mep, rong, ra] of [[trong[0], x0 >= 1 ? trong[0] : 0, -1], [trong[1], SCREEN_W - x1 >= 1 ? SCREEN_W - trong[1] : 0, 1]]) {
     if (!(rong >= 1 && net > 0)) continue;
     const tu = ra < 0 ? mep : mep - rong; // dải trong tranh, sát mép
     g.save();

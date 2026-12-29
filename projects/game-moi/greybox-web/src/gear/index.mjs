@@ -5,7 +5,7 @@ import { weaponStats, miningStats, captureProfile, stasisProfile, num, yes } fro
 import { emptyCargo, addStack, takeStack, addSpecimen, takeSpecimen, addDrop, troiDrops, recount } from './cargo.mjs';
 import { rayCircle, chamThan, blocked } from './geometry.mjs';
 import { toolReason, handRule } from './nguon.mjs';
-import { SCREEN_H, RONG_CHUAN, le } from '../core/camera.mjs';
+import { SCREEN_W, SCREEN_H } from '../core/camera.mjs';
 
 const states = new WeakMap();
 const fresh = () => ({ cooldown: {}, beam: null, mine: { nodeId: null, ticks: 0 }, noticeTicks: 0, dropSeq: 0, uidSeq: 0, dt: 1 / 50 });
@@ -113,7 +113,7 @@ function aim(ctx) {
 const bodyOf = (c) => c.hitRadius ?? c.radius; // thân trúng đạn, khác bán kính va chạm
 
 // Điểm chân có nằm trong khung hình của người bắn không (combat-driftlife.md 37c).
-const trongKhung = (ctx, c) => { const p = ctx.camera?.toScreen(c.x, c.z); return !p || (p.x >= le() && p.x <= le() + RONG_CHUAN && p.y >= 0 && p.y <= SCREEN_H); };
+const trongKhung = (ctx, c) => { const p = ctx.camera?.toScreen(c.x, c.z); return !p || (p.x >= 0 && p.x <= SCREEN_W && p.y >= 0 && p.y <= SCREEN_H); };
 
 // Con vật đầu tiên trên đường ngắm, trong tầm và không bị vật cản chắn. chiThay: bỏ qua con chưa vào khung hình.
 function firstHit(ctx, range, chiThay = false) {
