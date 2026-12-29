@@ -8,7 +8,7 @@ Số là cỡ khung (`Camera.Size`), càng nhỏ càng gần. Chuỗi "5,7 / 3,6
 
 1. **Lùi ra khi cần nhìn nhiều thứ:** nguy hiểm, nơi mới, đông tàu.
 2. **Lại gần khi chỉ còn một việc quan trọng:** nói chuyện, làm việc tay, khoảnh khắc thắng.
-3. **Còn con vật đang tấn công trong 8 u thì không lại gần**, trừ lúc đang kéo Tether như hiện nay.
+3. **Còn con vật đang tấn công trong 8 u thì không lại gần.** Hai ngoại lệ: đang kéo Tether như hiện nay, và lúc Scrapmaw lộ lõi.
 4. **Không bao giờ đổi khung vì hướng ngắm hay hướng bay.** Bản 140 làm vậy và Lead bị chóng mặt.
 
 ## Đang có trong game
@@ -27,16 +27,36 @@ Ngoài các lúc này camera đứng yên một cỡ, nên cảnh yên, cảnh n
 
 ## Đề xuất thêm
 
-| Ưu tiên | Lúc | Đổi | Cỡ khung | Vào / ra (giây) |
-|---|---|---|---|---|
-| 1 | Hạ Scrapmaw | Lại gần, giữ 1,5 giây | 4,6 / 3,8 | 0,5 / 1,2 |
-| 1 | Scrapmaw mở ngực lộ lõi | Lại gần | 5,4 / 4,8 | 0,5 / 0,5 |
-| 1 | Scrapmaw rời tổ sang phase 2 | Lùi ra | 6,4 / 5,4 | 1,5 / theo trận |
-| 2 | Nói chuyện với Ingrid, Linh, khách đặc biệt | Lại gần, hai người vào giữa | 4,6 / 3,4 | 0,6 / 0,6 |
-| 2 | Lần đầu thấy một khu, Station Cinder, xác tàu lớn | Lùi ra 2 giây, mỗi nơi một lần | 7,5 / 5,4 | 1,0 / 1,2 |
-| 3 | Driftlife nguy hiểm báo động trong 8 u | Lùi ra, giữ tới 2 giây sau khi yên | 6,3 / 4,2 | 0,8 / 1,2 |
-| 4 | Khoan, cắt, mở hòm giữ quá 0,6 giây | Lại gần nhẹ | 5,2 / 3,3 | 0,6 / 0,3 |
-| 5 | Về gần trạm, trong 8 u | Lùi ra để thấy cả trạm | 6,3 / 4,2 | 1,0 / 1,0 |
+Cột "từ" là khung ngay trước đó. Giây tính theo trần tốc độ ở mục Luật chung. Mọi dòng đã kiểm bằng phép tính.
+
+| Ưu tiên | Lúc | Đổi | Máy tính: từ, tới | Giây vào / ra | Điện thoại: từ, tới | Giây vào / ra |
+|---|---|---|---|---|---|---|
+| 1 | Hạ Scrapmaw | Lại gần, giữ 1,5 giây | 6 tới 4,8 | 1,2 / 1,2 | 5,4 tới 4,6 | 1,2 / 1,5 |
+| 1 | Scrapmaw lộ lõi | Lại gần nhẹ | 6 tới 5,5 | 0,6 / 0,6 | 5,4 tới 5,0 | 0,6 / 0,6 |
+| 1 | Scrapmaw rời tổ sang phase 2 | Lùi ra | 6 tới 6,4 | 2,0 / theo trận | 4,6 tới 5,4 | 2,0 / theo trận |
+| 2 | Nói chuyện với Ingrid, Linh, khách đặc biệt | Lại gần, hai người vào giữa | 5,7 tới 4,8 | 0,9 / 0,9 | 4,2 tới 3,6 | 0,9 / 0,9 |
+| 2 | Lần đầu thấy một khu, Station Cinder, xác tàu lớn | Lùi ra, giữ 2 giây, mỗi nơi một lần | 5,7 tới 7,0 | 1,4 / 1,4 | 3,6 tới 4,8 | 1,8 / 1,8 |
+| 3 | Driftlife nguy hiểm báo động trong 8 u | Lùi ra, giữ tới 2 giây sau khi yên | 5,7 tới 6,3 | 0,8 / 1,2 | 3,6 tới 4,2 | 0,9 / 1,2 |
+| 4 | Khoan, cắt, mở hòm giữ quá 0,6 giây | Lại gần nhẹ | 5,7 tới 5,2 | 0,6 / 0,6 | 3,6 tới 3,3 | 0,6 / 0,6 |
+| 5 | Về gần trạm, trong 8 u | Lùi ra để thấy cả trạm | 5,7 tới 6,3 | 1,0 / 1,0 | 3,6 tới 4,2 | 1,0 / 1,0 |
+
+Khung trước đó khác cột "từ" (ví dụ đang cầm súng) thì tính lại giây theo trần, không giữ nguyên số giây.
+
+### Lộ lõi: ngoại lệ của nguyên tắc 3
+
+Được lại gần vì trong 5 giây lộ lõi không có đòn nào nhắm vào người chơi:
+
+- Scrapmaw không ra đòn: `boss.mjs` xóa đòn đang có khi `exposed` còn dương. Luật 69c ghi đòn khép chỉ tới sau khi vỏ khép.
+- Lõi phòng không phóng điện, đang báo dở thì hủy (luật 69f).
+
+Cách chạy:
+
+1. Chờ 0,3 giây cho nó dội ngược xong rồi mới lại gần.
+2. Còn 1,2 giây lộ lõi thì lùi ra, để khung rộng trở lại trước đòn khép.
+3. Lõi rạn thêm một nấc làm vỏ khép sớm thì lùi ra ngay. Đòn khép có thời gian báo, mà lùi hết khung chỉ mất 0,6 giây.
+4. Lúc đang gần, trọn lõi, hai càng và chót đuôi phải còn trong khung 962 x 325. Không đạt thì bỏ dòng này trên điện thoại.
+
+Chờ gd-combat xác nhận bằng sim trận.
 
 Bắt được con vật, vớt được người: dùng tiếp nhịp bung của Tether đang có.
 
@@ -46,7 +66,9 @@ Bắt được con vật, vớt được người: dùng tiếp nhịp bung củ
 
 - Mỗi lúc chỉ một tình huống được giữ khung. Số ưu tiên nhỏ thắng. Cùng số thì cái tới sau thắng.
 - Vào một khung thì giữ ít nhất 1,5 giây, để không phập phồng khi con vật ra vào ranh 8 u. Riêng bị trúng đòn lúc đang lại gần thì bung ra ngay.
-- Đổi cỡ theo đường cong êm hai đầu, không tuyến tính. Tối đa 1,5 cỡ mỗi giây trên máy tính, 1 trên điện thoại. Riêng nhịp bung khi trúng đòn được nhanh hơn.
+- Đổi cỡ theo đường cong êm hai đầu. **Trần tính ở chỗ nhanh nhất, không phải trung bình:** 1,5 cỡ mỗi giây trên máy tính, 1 trên điện thoại. Đường cong êm nhanh gấp 1,5 trung bình, nên thời gian ít nhất là 1,5 nhân số cỡ phải đổi, chia cho trần.
+- Riêng nhịp bung khi trúng đòn được tới 3 trên máy tính, 2 trên điện thoại, vì đổi rất ít.
+- Trần áp cho cả chỗ đang có. Hai chỗ điện thoại đang vượt, Dev 1 đo và sửa luôn: vào và ra trận Scrapmaw (`dauTruong` theo nhịp 0,5 giây), đổi sang súng xa (3,6 tới 4,2 trong 0,8 giây, cần 0,9).
 - Người chơi luôn ở giữa như hiện nay. Chỉ nói chuyện và cảnh boss mới được dời tâm. Trên điện thoại giữ giới hạn trôi 90 px mỗi giây.
 - Bật Giảm chuyển động: bỏ hết bảng đề xuất, giữ bảng đang có.
 - Tốc độ, tầm bắn, tầm nhìn của Driftlife không đổi theo khung.
