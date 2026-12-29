@@ -365,6 +365,24 @@ Cỡ và vị trí không phụ thuộc món (hình và tên món sẽ đổi �
 | HTR-04 | Trạng thái phòng | Trên cửa phòng | Hỏng, Cần người phụ trách, Hoạt động | Biểu tượng khóa, ánh sáng |
 | HTR-05 | Ready thu gọn | Dưới mục tiêu ở UI-10 | Số người Ready trên số online, tên từng người theo màu slot, host có nút Mời ra. Hiện từ lúc có người Ready tới khi cả nhóm đi (D-UX-01) | Tick, hình slot, chữ |
 
+#### Khung thoại trên điện thoại (UI-53, UI-05, GD-185, PROPOSED, bản 149)
+
+Chỉ màn chạm thấp (`html.cham .ui-goc.dt-may`), máy tính giữ nguyên. Số là px màn thật (nhân `var(--px)` khi đặt trong khung 1920). Câu, giọng và thứ tự không đổi. Ảnh: `ux/wireframe-png/thoai-dt/`, dựng bằng `ux/ve-thoai-dt.py` (nền trong ảnh là nền mượn).
+
+| Phần | Số |
+|---|---|
+| Khung lời | Sát đáy, cách đáy 8, cách hai mép 32 hoặc lề an toàn nếu lớn hơn. Cao 116. Nền giấy, viền cam 3, bo 14 |
+| Chân dung | Rộng 148, cao tối đa 190, chạm đáy màn, mép ngoài trùng mép khung, cắt dưới vai. Việt và Niamh bên phải, người khác bên trái |
+| Lời | Cỡ 17, dòng 24, tối đa hai dòng. Chừa 160 phía chân dung, 20 phía kia. Canh trái cả hai bên |
+| Biển tên | Kiểu đang có, cỡ 15 đậm, cao 28, cưỡi mép trên khung, nằm đầu vùng chữ (người bên phải thì cuối vùng chữ) |
+| Dấu sang câu | Tam giác cam 14 x 9, góc dưới phải vùng chữ, thay nút "Tiếp" và "Xong". Nháy mờ 100% và 35%, chu kỳ 1 giây. "Giảm chuyển động" thì đứng yên |
+| Chống chạm đúp | Câu mới hiện thì 0,4 giây đầu không nhận chạm, hết 0,4 giây mới hiện dấu |
+| Sang câu | Chạm bất kỳ đâu trừ Bỏ qua. Câu cuối chạm là đóng |
+| Bỏ qua | Góc trên phải, 88 x 44, cách mép trên 8 (hoặc lề an toàn), chữ 14, không ghi Esc |
+| Khoảng im trong cảnh (GD-175) | Ẩn khung lời và biển tên, không nhận chạm, như đang chạy |
+| Không có chân dung (Trạm Ember) | Bỏ chân dung, chừa 20 hai bên |
+| Cảnh tỉnh dậy (UI-05) | Giữ tranh và dải phụ đề, cao tối đa 40% màn. Phụ đề cỡ 17, tối đa hai dòng, cùng dấu sang câu và chống chạm đúp. "Bỏ qua" lên góc trên phải, "Tắt gợi ý" đứng bên trái nó. Trên điện thoại chạm là sang câu, không bỏ cả cảnh |
+
 #### Đồng hồ buổi và quãng cách (HTR-02, HUD-22, GD-178, GD-179, PROPOSED)
 
 Lead 2026-12-29 chọn mặt đồng hồ ba múi và chỉ hiện trong trạm. Ra ngoài (kể cả Cinder) đồng hồ ẩn, chỗ đó không đặt gì thay, thanh Oxy và dòng mục tiêu giữ chỗ cũ. Hình: `ux/wireframe-png/hud-buoi/` và `ux/wireframe-png/quang-cach/`.
