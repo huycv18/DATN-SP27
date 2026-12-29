@@ -1,7 +1,7 @@
 // createWorld: trình duyệt và bộ test dùng chung. Không đụng DOM, không fetch, không đồng hồ thật.
 import { createEvents } from './events.mjs';
 import { createRng } from './rng.mjs';
-import { createCamera, createFollow, truotNgam, truotVeTram, bienCamera, tranhMep, soCham } from './camera.mjs';
+import { createCamera, createFollow, truotNgam, truotVeTram, bienCamera, tranhMep, soCham, kepChan } from './camera.mjs';
 import { createGongSuc, dichOMep } from './gong-suc.mjs';
 import { DT } from './loop.mjs';
 import { param } from './params.mjs';
@@ -15,9 +15,9 @@ const PORT_CAMERA_SIZE = 6.5; // cảng giữ cỡ riêng, ba tàu phải vừa 
 const BOSS_CAMERA_SIZE = 6; // PROPOSED
 const BOSS_LECH = 4;
 const bossDangDanh = (ctx) => (ctx.map?.scene === 'cinder' && ['p1', 'transition', 'p2'].includes(ctx.boss?.state) ? ctx.boss : null);
-function truotVeBoss(p, boss) {
+function truotVeBoss(p, boss, lech = BOSS_LECH) {
   const [dx, dz] = [(boss.x - p.x) / 2, (boss.z - p.z) / 2];
-  const k = Math.min(1, BOSS_LECH / (Math.hypot(dx, dz) || 1));
+  const k = Math.min(1, lech / (Math.hypot(dx, dz) || 1));
   return { x: dx * k, z: dz * k };
 }
 
@@ -152,7 +152,9 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
       if (xaCo === null) truot = boss ? truotVeBoss(ctx.player, boss) : truotNgam(camera, ctx.player, ctx.input, Number(tam)) ?? truotVeTram(ctx.map, ctx.player);
       else {
         // GD-160: chỉ còn lệch về Scrapmaw và về cửa trạm, cả hai đổi chậm. Lệch boss đi có trần tốc độ, kể cả lúc hết trận.
-        const dich = boss ? truotVeBoss(ctx.player, boss) : { x: 0, z: 0 };
+        // Pha 2 đứng quanh lõi phòng thì bớt lệch, để thấy đường ra khỏi vùng phóng điện.
+        const gan = boss?.state === 'p2' && Math.hypot(ctx.player.x - boss.core.x, ctx.player.z - boss.core.z) <= soCham(ctx, 'BossCoreRadius');
+        const dich = boss ? truotVeBoss(ctx.player, boss, gan ? soCham(ctx, 'BossCoreLean') : BOSS_LECH) : { x: 0, z: 0 };
         const [ex, ez] = [dich.x - lx, dich.z - lz];
         const P = camera.proj();
         const xa = Math.hypot(P.X(ex, ez), P.Y(ex, ez)) * camera.scale(); // px ảo
@@ -169,6 +171,7 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
       gong.buoc(DT, { tia, con, pl: ctx.player, coDich: !!con && dichOMep(camera, ctx.creatures, con.id) });
       gong.dat(camera, { pl: ctx.player, con, bien: bienCamera(ctx.map), giam: giamChuyenDong(), giuTam: xaCo !== null });
       tranhMep(camera, bienCamera(ctx.map)?.mep);
+      if (boss && xaCo !== null) kepChan(camera, ctx.player, soCham(ctx, 'BossFootUp'), soCham(ctx, 'BossFootDown')); // chân không chui xuống dãy ô dụng cụ
     }
     if (where !== 'trip') gong.xoa();
     return ctx;

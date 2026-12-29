@@ -74,11 +74,14 @@ export function createCamera({ x = 0, z = 0, size = BASE_SIZE, smoothTime = 0.25
 
 // GD-156: màn chạm dùng số riêng, đọc ở bảng Camera (greybox-map.json). Số ở đây chỉ là mặc định khi data thiếu.
 const CHAM = {
-  Size: 3.6, StationSize: 4.2, BossSize: 5, PortSize: 5.4, DeadZone: 0, StationDown: 150,
+  Size: 3.6, StationSize: 4.2, BossSize: 4.2, PortSize: 5.4, DeadZone: 0, StationDown: 150,
   // GD-160: camera bám sát người. Không nhìn trước, không trượt theo ngắm, vì tâm nhìn chạy qua lại làm chóng mặt.
   SmoothTime: 0, // khóa thẳng vào người: làm mượt 0,1 giây thì Dash (15 u/s) kéo người trượt trên màn hơn 700 px mỗi giây
   SizeFar: 4.2, SizeSwap: 0.8, // cầm Stasis Gun hay Plasma Rifle thì khung SizeFar, đổi món thì đổi êm trong SizeSwap giây
   BossDrift: 190, // px ảo mỗi giây (chừng 57 px thật ở màn cao 325), trần độ trôi khi lệch về Scrapmaw
+  // Trận Scrapmaw (combat-driftlife.md 2.10): chân người cách đáy, cách mép trên chừng này px ảo (72 và 52 px thật ở màn cao 325),
+  // pha 2 đứng quanh lõi phòng trong BossCoreRadius u thì chỉ lệch BossCoreLean u.
+  BossFootDown: 240, BossFootUp: 173, BossCoreRadius: 4.4, BossCoreLean: 1.5,
 };
 /** Số riêng của màn chạm, máy tính trả null nên nơi gọi viết `soCham(...) ?? số máy tính`. */
 export const soCham = (ctx, ten) => (mayManCham() ? param(ctx, `Camera.${ten}Touch`, CHAM[ten]) : null);
@@ -99,6 +102,15 @@ export function truotNgam(camera, p, input, tam) {
   const tro = camera.toScreen(input.aimX, input.aimZ);
   const k = can * Math.min(1, Math.max(0, (phan(tro.x - SCREEN_W / 2, tro.y - SCREEN_H / 2) - 0.55) / 0.35));
   return k ? { x: (dx / d) * k, z: (dz / d) * k } : null;
+}
+
+/** Dời camera dọc màn cho điểm chân người chơi nằm trong dải từ `tren` tới cách đáy `duoi` (px ảo). */
+export function kepChan(cam, p, tren, duoi) {
+  const y = cam.toScreen(p.x, p.z).y;
+  const P = cam.proj();
+  const u = (kep(y, tren, SCREEN_H - duoi) - y) / (PX_U * P.sb * cam.scale()); // dọc theo W
+  cam.x += u * P.sa;
+  cam.z += u * P.ca;
 }
 
 const VE_TRAM = { x: -2, z: 0 }; // u, khung cửa khí Art đã dựng cảnh theo

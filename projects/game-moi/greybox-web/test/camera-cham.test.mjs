@@ -139,6 +139,22 @@ test('màn chạm: lệch về Scrapmaw trôi không quá 60 px/s, lúc vào tr�
   assert.ok(nhanh <= 60, `trôi ${nhanh.toFixed(0)} px/s`);
 });
 
+test('màn chạm: đánh Scrapmaw size 4,2, chân người nằm giữa hai dải, pha 2 quanh lõi lệch 1,5 u', async () => {
+  const t = await thu(true);
+  t.ctx.map = { scene: 'cinder' };
+  const p = Object.assign(t.ctx.player, { x: 30, z: 12 });
+  const boss = (dx, dz, them = {}) => { t.ctx.boss = { state: 'p1', x: p.x + dx, z: p.z + dz, core: { x: 30, z: 12 }, ...them }; t.bay(0, 0, 8); return t.ctx.camera; };
+  const chan = () => t.ctx.camera.toScreen(p.x, p.z).y;
+  gan(boss(8, 8).size, 4.2, 1e-3);
+  gan(chan(), 1080 - 240, 0.5, 'boss phía trên màn: chân dừng trên dãy ô dụng cụ');
+  boss(-8, -8);
+  assert.ok(chan() >= 173 - 0.5, `boss phía dưới màn: chân sát mép trên ${chan()}`);
+  const xa = (c) => Math.hypot(c.x - p.x, c.z - p.z);
+  gan(xa(boss(8, -8)), 4, 0.05, 'lệch ngang đủ 4 u');
+  gan(xa(boss(8, -8, { state: 'p2' })), 1.5, 0.05, 'pha 2 quanh lõi');
+  gan(xa(boss(8, -8, { state: 'p2', core: { x: 40, z: 12 } })), 4, 0.05, 'pha 2 xa lõi');
+});
+
 test('màn chạm: kéo Tether chỉ phóng khung, không kéo camera khỏi người', () => {
   const lech = (giuTam) => {
     const g = createGongSuc();
