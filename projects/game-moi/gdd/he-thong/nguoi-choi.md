@@ -355,7 +355,8 @@ Số cuối nằm ở Master Config (CFG-02, CFG-05). Bảng này là số khở
 | OxygenCache | RestoreAmount | 60 | PROTOTYPE, số minh họa |
 | OxygenCache | UseDuration, UseLimitPerTrip, SpawnProfileID | 2 giây, 4 (tổng số điểm mỗi chuyến, mỗi điểm một lần), chưa có | PROPOSED, co-op TBD-05 |
 | PlayerMovement | MaxMoveSpeed, Acceleration | 4,8, 18 (bậc 1: 5,2, 18) | REFERENCE |
-| PlayerMovement | Deceleration | 16 | PROPOSED |
+| PlayerMovement | Deceleration (choáng, luồng, cú đẩy, giật súng) | 12 | REFERENCE |
+| PlayerMovement | BrakeDeceleration (tự hãm khi thả tay) | 16 | PROPOSED |
 | PlayerMovement | TurnSpeed | 1200 độ/giây, nửa vòng 0,15 giây (đang chạy trên bản web) | PROPOSED, TBD-03 |
 | PlayerMovement | WallSlide, CornerCorrection, ExternalForceSpeedCap | bật, 0,25 u, 12 u/s | PROTOTYPE |
 | PlayerMovement | CargoSpeedMultiplier | 1 | LOCKED |
