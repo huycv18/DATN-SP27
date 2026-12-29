@@ -130,6 +130,9 @@ if (coNho > 0) {
   const nho = dongGoi(bangNho, (ten) => (existsSync(join(A, ten)) ? readFileSync(join(A, ten)) : null), nguoi.map((t) => `nhan-vat/${t}`));
   const thieu = Object.values(JSON.parse(nho.bangAnh).pictures ?? {}).filter((t) => !t.startsWith('data:') && !file.includes(`anh/${t}`));
   if (thieu.length) throw new Error(`Bộ nhẹ trỏ tranh màn không có trong bản gom: ${thieu.join(', ')}`);
+  // Mảnh giao diện điện thoại (GD-154) đi chung gói tranh màn, lấy luôn hình 2x của bộ gốc. PC không tải.
+  const { MANH_DT } = await import('../src/ui/manh-dt.mjs');
+  for (const t of MANH_DT) nho.goi['tranh-man'][`ui/${t}.webp`] = nhung(`ui/${t}.webp`);
   ghi('anh/nho/bang-anh.json', nho.bangAnh);
   ghi('anh/nho/goi.json', JSON.stringify(Object.fromEntries(Object.entries(nho.goi).map(([k, g]) => [k, Object.keys(g)]))));
   for (const [k, g] of Object.entries(nho.goi)) ghi(`anh/nho/${k}.json`, JSON.stringify(g));

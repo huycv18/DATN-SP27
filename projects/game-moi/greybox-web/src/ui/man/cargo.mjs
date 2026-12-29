@@ -5,6 +5,7 @@
 import { el, nut, thanh, chinhSo, trong, dongMon } from '../bo.mjs';
 import { tenVat, LOAI, KHOANG, kiemSua, coTrongKho } from '../../game/index.mjs';
 import { phongMucTieu } from '../../tools/tram.mjs';
+import { dungTui } from '../tui.mjs';
 
 export const id = 'cargo';
 
@@ -46,12 +47,15 @@ export function moHinh(ctx, ui = {}) {
     day: c.capKg > 0 && c.kg >= c.capKg - 1e-6,
     mon: mon.map((m) => ({
       khoa: m.khoa, ten: m.ten, soLuong: m.can ? `${m.can.co}/${m.can.can}` : `x${m.max}`, kg: `${so(m.max * m.kgMot)} kg`,
-      sao: m.sao, chet: m.chet, can: !!m.can, chon: m.khoa === chon?.khoa,
+      sao: m.sao, chet: m.chet, can: !!m.can, chon: m.khoa === chon?.khoa, sl: m.max,
     })),
     chon: chon && {
       ten: chon.ten,
       n,
       max: chon.max,
+      sao: chon.sao,
+      chet: chon.chet,
+      trong: so(con + n * chon.kgMot), // chỗ trống sau khi thả đúng số đang chọn
       phu: `${chon.uid ? (chon.chet ? 'Mẫu chết. ' : `Sống ${chon.sao} sao. `) : ''}Thả xong còn ${so(con + n * chon.kgMot)} kg trống`,
       tha: chon.uid ? { uid: chon.uid } : { itemId: chon.khoa, qty: n },
     },
@@ -67,6 +71,7 @@ export const thaoTac = (ctx, ui, { ve, dong }) => ({
 });
 
 export function dung(mo, lam = {}) {
+  if (globalThis.document?.querySelector?.('.ui-goc.dt-may')) return dungTui(mo, lam); // màn chạm (GD-154)
   const ds = mo.mon.map((m) => {
     const e = dongMon({ ...m, phu: m.can ? 'Đang cần' : null, lam: () => lam.chon?.(m.khoa) });
     if (m.chon) e.dataset.focus = '1';

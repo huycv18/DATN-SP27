@@ -49,6 +49,8 @@ export function taoLop(khung, { doc = document, cua = window, vao = null } = {})
     goc.style.transform = `scale(${r.width / SCREEN_W})`;
     // Cỡ 48 px màn thật tính theo px của khung 1920, cho nút trên màn chạm (ui/cham.mjs). Bản PC không dùng.
     goc.style.setProperty('--nut-cham', `${Math.ceil((48 * SCREEN_W) / (r.width || SCREEN_W))}px`);
+    // Một px màn thật bằng mấy px của khung 1920, để phần điện thoại tính px thật (ui/tui.mjs).
+    goc.style.setProperty('--px', String(SCREEN_W / (r.width || SCREEN_W)));
   }
   canh();
   cua.addEventListener('resize', canh);

@@ -142,6 +142,14 @@ test('Cargo: gộp theo món, mỗi mẫu một ô, chọn số trong tồn, th�
   lam.tha(mo.chon.tha);
   assert.deepEqual(phat, [['cargo:drop', { uid: 'u1' }]]);
 
+  // Túi điện thoại: "Trống {x} kg" là chỗ sau khi thả đúng số đang chọn.
+  ui.chon = 'x';
+  ui.n = 1;
+  assert.equal(cargo.moHinh(ctx, ui).chon.trong, '28,3');
+  ui.n = 2;
+  assert.equal(cargo.moHinh(ctx, ui).chon.trong, '28,8');
+  lam.chon('u1');
+
   ctx.trip.state = 'failed';
   ctx.player = { oxygen: 0 };
   assert.equal(cargo.moHinh(ctx, ui).lyDo, 'Đang ngạt');

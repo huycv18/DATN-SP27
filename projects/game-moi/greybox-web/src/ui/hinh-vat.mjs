@@ -35,6 +35,8 @@ export function napHinhMan(pictures = {}, khoang = {}, vung = [], lay = () => nu
   tre = lay;
   man = pictures;
 }
+/** Địa chỉ của một file trong anh/: data URI khi file nằm trong gói nhẹ. */
+export const urlHinh = (f) => Promise.resolve(tuGoi(f) ?? duong(f));
 /** Địa chỉ hình của một khóa, để chờ tải trước. Không có thì null. */
 export const srcMan = (khoa) => Promise.resolve(man[khoa] ? tuGoi(man[khoa]) ?? duong(man[khoa]) : null);
 /** khoa thử lần lượt, null khi không có hình nào. */

@@ -158,6 +158,10 @@ ${Object.entries(HINH_TRAM).map(([ten, d], i) => `.dt-tram button:nth-child(${i 
 .dt-muc{position:absolute;max-width:180px;text-align:right;text-shadow:0 0 6px var(--ui-hud-lot),0 0 3px var(--ui-hud-lot)}
 .dt-bao{position:absolute;left:50%;top:calc(var(--t) + 8px);transform:translateX(-50%);max-width:min(46vw,360px);text-align:center;text-shadow:0 0 6px var(--ui-hud-lot),0 0 3px var(--ui-hud-lot)}
 .dt-bao .canh{color:var(--ui-hud-chu-y);font-size:16px}
+/* Túi đồ mở (GD-154): còn cần trái, Oxy, mục tiêu, cảnh báo. Phần còn lại nhường cho bảng. */
+.dt.tui :is(.dt-can.phai,.dash,.phanh,.viec,.tu-choi,.dt-o,.map,.dung,.kg){display:none!important}
+.dt.tui .dt-muc{left:calc(var(--l) + 12px)!important;right:auto!important;top:calc(var(--t) + 48px)!important;text-align:left}
+.dt.tui .dt-bao{left:calc(50% - 200px);max-width:min(360px,calc(100% - 430px))}
 .dt-xoay{display:none;position:fixed;inset:0;place-items:center;pointer-events:auto;background:var(--ui-nen);font-size:18px}
 @media (orientation:portrait){.dt-xoay{display:grid}}
 @media (max-height:359px){.dt-muc{display:none}}
@@ -273,6 +277,7 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
 
   const veCan = () => { const e = el('div', 'dt-can', el('i')); e.num = e.firstChild; return e; };
   const can = { trai: veCan(), phai: veCan() };
+  can.phai.classList.add('phai');
   const lop = el('div', 'dt', [can.trai, can.phai, oxy, kg, binh, dungLai, banDo, tram, mucTieu, bao, hop, dash, phanh, nutViec, tuChoi]);
   const xoay = el('div', 'dt-xoay', 'Xoay ngang máy để chơi');
   // World Map bản PC chỉ đóng bằng phím. Gửi Esc: phím M bị ô phím "M" trên chính màn đó nuốt mất (lop.mjs).
@@ -318,6 +323,7 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
     if (e.pointerType === 'mouse' || lop.hidden || !trenTranh(e.target)) return;
     e.preventDefault();
     const ben = vungCham(e.clientX, e.clientY, cua.innerWidth, le());
+    if (menu() === 'cargo' && ben !== 'trai') { phim('Escape'); return; } // chạm ra ngoài là đóng túi, vùng cần trái thì vẫn bay
     if (ben && !ngon[ben] && (ben === 'trai' || noi() === 'trip')) {
       ngon[ben] = { id: e.pointerId, goc: { x: e.clientX, y: e.clientY }, ban: false };
       keo(ben, e);
@@ -337,6 +343,7 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
   let oCu = '';
   let baoCu = '';
   let an = true;
+  let coTui = false;
   ctx.events.on('trip:start', () => { nho = {}; });
 
   return {
@@ -346,8 +353,12 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
       goc.classList.toggle('dt-may', hien);
       ngoai.hidden = !hien;
       dongBanDo.hidden = menu() !== 'bando';
-      const tat = !hien || menu() !== null;
+      const tui = menu() === 'cargo'; // túi mở: vẫn bay được bằng cần trái
+      const tat = !hien || (menu() !== null && !tui);
       if (tat && !an) nhaHet();
+      else if (tui && !coTui) { nhaCan('phai'); for (const n of nhaDs) n(); } // đang bắn hay giữ nút thì nhả
+      coTui = tui;
+      lop.classList.toggle('tui', tui);
       an = tat;
       lop.hidden = tat;
       if (tat) return;
