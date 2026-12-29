@@ -50,14 +50,14 @@ function theoTienDo(ctx) {
   if (!g.rooms.KH05) return viec('Sửa Xưởng', ra('Ra ngoài kiếm đồ sửa Xưởng'));
   if (!m['C1.6']) {
     if (g.equipment['TOL-401']) return viec('Vào Cinder, qua cửa khóa nguồn, kéo buồng của Linh về Bến kéo', ra('Vào Cinder, kéo buồng Linh về'));
-    const che = !banToi && kiemChe(ctx, ctx.c1.Recipe.find((r) => r.OutputID === 'TOL-401').RecipeID, 1, { cheThieu: true }).ok;
+    const che = !banToi && g.where !== 'trip' && kiemChe(ctx, ctx.c1.Recipe.find((r) => r.OutputID === 'TOL-401').RecipeID, 1, { cheThieu: true }).ok;
     return viec('Chế Bộ kích nguồn ở Xưởng', che ? { cau: 'Chế Bộ kích nguồn ở Xưởng', dich: 'KH05' } : ra('Ra ngoài kiếm đồ chế Bộ kích nguồn'));
   }
   const sua = khoangCanSua(g);
   if (sua && sua !== 'ENG1') return viec('Sửa Khoang liên lạc và Cảng', ra(`Ra ngoài kiếm đồ sửa ${KHOANG[sua].ten}`));
   // Đủ phòng mà chưa bán đơn nào (bản lưu cũ, hoặc bỏ qua mọi tối): chờ tối, Tikko ghé.
   if (!m['C1.8']) return { viec: 'Chờ tới pha Tối rồi mở phiên hướng dẫn cho Tikko', ...(g.phase === 'afternoon' ? { cau: 'Ngủ một giấc ngắn chờ cảng mở', dich: 'ngu' } : ra('Ra ngoài được. Tối về giao đơn cho Tikko')) };
-  return viec(g.rooms.ENG1 ? 'Động cơ giai đoạn 1 đã lắp. Hết chương 1' : lapDongCo(ctx), banToi ? null : sauCung(ctx));
+  return viec(g.rooms.ENG1 ? 'Động cơ giai đoạn 1 đã lắp. Hết chương 1' : lapDongCo(ctx), banToi || g.where === 'trip' ? null : sauCung(ctx));
 }
 
 export function mucTieu(ctx) {
@@ -69,7 +69,8 @@ export function mucTieu(ctx) {
   if (ctx.boss?.state === 'p2') kq.viec = 'Dụ nó húc tường rồi bắn lõi';
   if (g.phase === 'sleep') return { ...kq, ...NGU, phong: null };
   const sua = khoangCanSua(g);
-  const du = !!sua && kiemSua(ctx, sua).ok;
+  // Lúc bay chỉ cần viec và phong, không hỏi công thức mỗi khung hình.
+  const du = !!sua && (g.where !== 'trip' || sua === 'ENG1') && kiemSua(ctx, sua).ok;
   if (du) Object.assign(kq, { cau: `Đủ đồ rồi. Đi sửa ${KHOANG[sua].ten}`, dich: sua });
   // Động cơ chỉ liệt kê vật liệu khi đã đủ, lúc thiếu thì dòng việc đã kể.
   return { ...kq, phong: sua === 'ENG1' && !du ? null : sua };
