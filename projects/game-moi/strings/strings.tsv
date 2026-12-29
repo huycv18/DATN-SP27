@@ -200,6 +200,7 @@ lbl.phase.morning	Sáng	8	HTR-02
 lbl.phase.afternoon	Chiều	8	HTR-02
 lbl.phase.evening	Tối	8	HTR-02
 lbl.day	Ngày {n}	10	HTR-02
+hud.dist	{n} m	10	HUD-22
 lbl.wait_names	Chờ: {names}	32	HTR-01
 lbl.proposes_shift	{name} muốn mở bán	28	HTR-01
 lbl.proposes_night	{name} muốn đi đêm	28	HTR-01

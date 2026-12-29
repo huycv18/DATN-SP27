@@ -21,7 +21,7 @@ Làm: xem, bấm một lần là bỏ qua cả cảnh.
 Về: tự sang trạm.
 Nút chính: Bỏ qua.
 Vào từ: Tạo thế giới, Tham gia thế giới. Ra tới: Trạm Station Ember."	MVP
-5	Trạm Station Ember	"=IMAGE(""https://raw.githubusercontent.com/huycv18/DATN-SP27/24cae394d70215609d64607ac818e46911affe99/projects/game-moi/ux/wireframe-png/UI-10.png"")"	ux-ui.md mục 2.4 và 2.5, mục 2.7 và 2.8. Figma Wireframe MVP	"Thẻ buổi trên trái: số ngày và ba hình Sáng, Chiều, Tối. Đổi buổi thì tên buổi hiện giữa màn 1,2 giây.
+5	Trạm Station Ember	"=IMAGE(""https://raw.githubusercontent.com/huycv18/DATN-SP27/24cae394d70215609d64607ac818e46911affe99/projects/game-moi/ux/wireframe-png/UI-10.png"")"	ux-ui.md mục 2.4 và 2.5, mục 2.7 và 2.8. Figma Wireframe MVP	"Đồng hồ buổi trên trái: mặt tròn ba múi Sáng, Chiều, Tối và biển số ngày. Đổi buổi thì tên buổi hiện giữa màn 1,2 giây.
 Ở: Station Ember, cụm module một tầng quanh trung tâm kết nối.
 Làm: đi tới phòng theo mục tiêu, xem Kho, công thức, bản đồ và Sổ tay từ xa.
 Về: cửa khí để ra ngoài.
@@ -118,7 +118,7 @@ Về: Esc.
 Nút chính: Cho ăn.
 Vào từ: Trạm Station Ember. Ra tới: Trạm Station Ember.
 Chưa có khung Figma."	Sau MVP
-18	HUD ngoài không gian	"=IMAGE(""https://raw.githubusercontent.com/huycv18/DATN-SP27/24cae394d70215609d64607ac818e46911affe99/projects/game-moi/ux/wireframe-png/UI-30.png"")"	ux-ui.md mục 2.4 và 2.5, mục 2.6. Figma Wireframe MVP	"Thẻ buổi cạnh Minimap, điện thoại thu còn hình buổi và số ngày.
+18	HUD ngoài không gian	"=IMAGE(""https://raw.githubusercontent.com/huycv18/DATN-SP27/24cae394d70215609d64607ac818e46911affe99/projects/game-moi/ux/wireframe-png/UI-30.png"")"	ux-ui.md mục 2.4 và 2.5, mục 2.6. Figma Wireframe MVP	"Cạnh thanh Oxy có số mét tới trạm, không có đồng hồ buổi.
 Ở: ngoài không gian.
 Làm: bay, nhặt, khoan, mở container, bắn, bắt, chia Oxy, thoát.
 Về: Recovery Corridor hoặc Recall Beacon.
