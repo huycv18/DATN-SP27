@@ -660,7 +660,7 @@ Phiên đủ ba dock đầu tiên là giai đoạn 1. Nén và làm mát mỗi t
 
 - G50 (PROPOSED I-C1-06, MVP): đơn đầu được thiết kế sẵn, điều kiện chuẩn bị nói rõ, thử lại được.
 - G51 (PROPOSED, MVP): phiên hướng dẫn chọn sẵn một loại phế liệu CGO-101, số lượng 1, một tàu là TA01, vào dock 2. Chỉ Delivery bật. Hết kiên nhẫn thì Tikko hiện bong bóng sốt ruột và đặt lại đúng đơn đó, tàu không rời, món đã chế vẫn giao được, không trừ RP. Quá 180 giây mà chưa giao thì phiên đóng, tối sau Tikko quay lại. Bỏ qua tối đó thì tối sau Tikko vẫn tới. Lặp tới khi giao được. Kho thiếu phế liệu thì game cấp đủ nguyên liệu cho đúng 1 suất, Tikko mang theo (LOCKED P-GDM-13).
-- G51b (PROPOSED GD-166, MVP): trước khi Linh tỉnh (C1.6), mọi tàu chỉ dùng bong bóng hình và tiếng líu ríu, không chữ, không câu có giọng. Nội dung từng bong bóng ở [cot-truyen.md](cot-truyen.md). Giao xong, Tikko để lại tờ hình vẽ rồi rời bến.
+- G51b (PROPOSED GD-166, MVP): trước khi Linh tỉnh (C1.6), mọi tàu chỉ dùng bong bóng hình và tiếng líu ríu, không chữ, không câu có giọng. Nội dung từng bong bóng ở [cot-truyen.md](cot-truyen.md). Giao xong đơn đầu, tàu đứng yên: bong bóng trả Tally hiện 2 giây, bong bóng đưa tờ hình vẽ hiện 3 giây, rồi Tikko mới chào và rời bến. Đồng hồ phiên dừng trong 5 giây đó. Các đơn sau giữ nhịp thường.
 - G52 (PROPOSED): đơn hướng dẫn trả đúng giá CGO-101, hiện là 35 Tally, không có tip. Số 60 Tally trong mô hình cũ của gói không còn dùng.
 
 Các bước người chơi học: mở phiên, nhìn bong bóng, nhìn máy chế, lấy hàng, giao, đọc báo cáo. Cảnh báo mất nguyên liệu không dạy ở đây vì phiên một suất không thể thừa, dời sang phiên đủ ba dock đầu tiên. Lời và nhịp dẫn do gd-ux và gd-story viết.
