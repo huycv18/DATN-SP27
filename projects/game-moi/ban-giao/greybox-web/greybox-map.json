@@ -1622,7 +1622,7 @@
   ],
   "LandmarkDecor": [
     {"LandmarkID": "LM-AIRLOCK", "LayerID": "L2", "Center": [4,36], "Size": [16,10], "RotationDeg": 0, "Height": -2, "Note": "Sàn bến, cho thấy bóng người từ giây đầu"},
-    {"LandmarkID": "LM-CINDER", "LayerID": "L1", "Center": [100,68], "Size": [3,1], "RotationDeg": 0, "Height": 2.5, "Note": "Đèn nháy trên vỏ Cinder, không va chạm"}
+    {"LandmarkID": "LM-CINDER", "LayerID": "L1", "Center": [105.3,69.7], "Size": [3,1], "RotationDeg": 0, "Height": 2.5, "Note": "Đèn nháy trên vỏ Cinder, không va chạm"}
   ],
   "ShadowVisualProfile": [
     {"ShadowVisualProfileID": "default", "MaxReceiverDistance": 5, "SizeFloor": 0.5, "SizeDistanceDivisor": 10, "OpacityFloor": 0.2, "OpacityBase": 0.353, "OpacityDistanceDivisor": 11, "BlurBase": 3, "BlurPerUnit": 3.3, "ShipLookDistance": 4, "HeightGain": 6, "StrengthMultiplier": 2.1, "PlayerRingRadius": 0.4, "ReceiverTransition": 0.25, "OffsetPerHeight": 0.16, "OffsetDirection": [1,-1]}

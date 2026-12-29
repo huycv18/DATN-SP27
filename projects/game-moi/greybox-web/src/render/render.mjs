@@ -685,27 +685,32 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   }
 
   // Đèn trên vỏ Station Cinder: chỗ đặt theo khai-bao-A.json (chua_co_khoa) của Art. Ba đèn vách còn sáng, ba đèn chết.
-  const DEN_VACH = [[87.6, 66.2, 2.4, 'on'], [113.4, 70.4, 2.4, 'on'], [95, 58.6, 1.6, 'on'], [93.4, 71.6, 2.4], [104.8, 66.4, 2.4], [105.4, 62.6, 1.6]];
-  function datDen(cam, khoa, x, z, h, sang) {
+  const DEN_VACH = [[89.7, 65.4, 2.4, 'on'], [113.4, 70.4, 2.4, 'on'], [95, 58.6, 1.6, 'on'], [84.8, 68.5, 2.4], [98.8, 65.8, 2.4], [105.4, 62.6, 1.6]];
+  // Thân đèn vẽ dưới lớp tối như vỏ trạm, quầng sáng gom vào quang để vẽ sau lớp tối.
+  function datDen(cam, khoa, x, z, h, sang, quang, toi) {
     const entry = findImage([khoa], { state: sang ? 'on' : null });
     if (!entry) return false;
     const box = spriteBox(entry, ...basePoint(x, z, h, P), 1);
+    painter.night = toi(x, z); // tối theo chỗ đứng như vỏ trạm bên cạnh (mucToi)
     painter.sprite(cam, entry.img, box, 1, false);
-    if (sang) glow(g, cam, x, z, 1.8, MAU.wreckLamp, h + 0.3);
+    painter.night = 0;
+    if (sang) quang.push([x, z, h + 0.3]);
     return true;
   }
 
   // Đèn nháy và các mảnh đặt tay ở L1 (không va chạm).
-  function lamps(cam, time, night) {
-    if (ctx.map?.landmarks?.some((l) => l.id === 'LM-CINDER')) for (const [x, z, h, sang] of DEN_VACH) datDen(cam, 'cinder:den', x, z, h, sang);
+  function lamps(cam, time, night, toi) {
+    const quang = [];
+    if (ctx.map?.landmarks?.some((l) => l.id === 'LM-CINDER')) for (const [x, z, h, sang] of DEN_VACH) datDen(cam, 'cinder:den', x, z, h, sang, quang, toi);
     for (const mark of ctx.data?.LandmarkDecor ?? []) {
       if (mark.LayerID !== 'L1') continue;
       const sang = itNhay() || Math.floor(time) % 2 === 0; // đổi tối đa một lần mỗi giây (Art 2026-12-24)
-      if (mark.LandmarkID === 'LM-CINDER' && datDen(cam, 'cinder:hieu', mark.Center[0], mark.Center[1], 2.4, sang)) continue;
+      if (mark.LandmarkID === 'LM-CINDER' && datDen(cam, 'cinder:hieu', mark.Center[0], mark.Center[1], 2.4, sang, quang, toi)) continue;
       if (!sang) continue;
       if (night) glow(g, cam, mark.Center[0], mark.Center[1], 1.8, MAU.cinder, mark.Height);
       prism(g, cam, footprint({ shape: 'box', x: mark.Center[0], z: mark.Center[1], w: mark.Size[0], d: mark.Size[1] }), 0.3, MAU.cinder, { y0: mark.Height });
     }
+    return quang;
   }
 
   // Hình Scrapmaw và vùng báo đòn to hơn phòng: cắt theo lòng phòng của con vật, để không thò ra ngoài vách.
@@ -1674,13 +1679,14 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const cheLoi = truCheLoi(order, cam);
       anhSang.ghi(noiSang, 'L1', () => drawScene(order, hidden, cam, pl, dt, noiSang, cheLoi));
       ngach.noc(g, cam, c.map, pl, dt, SCREEN_W, SCREEN_H, painter, findImage(['keel:roof'], { types: ['floor'] }));
+      const quangDen = !isCinder(c.map) && !view.tatDen ? lamps(cam, time, night, (x, z) => { const t = khongGian.toi(c.map, x, z); return t ? 1 - (1 - night) * (1 - t) : night; }) : [];
       if (noiSang) {
         const vach = (id) => { const z = phongNay && c.map.zones.find((v) => v.id === id); return z ? [[z.minX, z.minZ], [z.maxX, z.minZ], [z.maxX, z.maxZ], [z.minX, z.maxZ]] : null; };
         anhSang.phu(cam, noiSang, { phong: vach, mu: pl, phat: (canhNay?.khac ?? []).filter((m) => m.entry.room.lop === 'sang' && visible(m.box)), chan: (id) => canh.chanDen(id, canhNay.che, P), bien: noiSang.nang ? { id: 'BEN-EMBER', ...c.map.spawn } : null }, time);
         if (!phongNay) anhSang.vienXa(cam, noiSang);
       }
       if (canhNay && !view.tatDen) giuNguoi(ctx, g, () => canh.sang(cam, canhNay.khac, P, time, canhNay.che), !pl || hidden.size > 0 || !!trum3);
-      if (!isCinder(c.map) && !view.tatDen) lamps(cam, time, night);
+      for (const [x, z, h] of quangDen) glow(g, cam, x, z, 1.8, MAU.wreckLamp, h);
       const towed = pl && isCinder(c.map) ? ctx.tow?.pods.find((p) => p.id === ctx.tow.attachedId) : null;
       if (towed) drawRope(g, cam, pl, towed);
 
