@@ -23,7 +23,7 @@ Tọa độ là tâm phần tử (x, y), px. L, R là mép an toàn trái phải
 | Phần tử | Cỡ px (mm) | Neo | 844 x 390 | 915 x 412 |
 |---|---|---|---|---|
 | Oxy: số và cột | 190 x 36 | L+12, trên 8 | 154, 26 | 139, 26 |
-| Cargo, chạm để mở | 140 x 40 | dưới Oxy | 129, 66 | 114, 66 |
+| Túi đồ (đổi ở GD-154, mục 1b) | 60 x 60 | R-222, B-38 | 575, 331 | 646, 358 |
 | Bình Oxy, giữ để dùng, chỉ khi có bình | 48 x 48 (8,3) | phải Oxy | 283, 32 | 268, 32 |
 | Minimap, chạm mở Bản đồ | 112 x 80 | R-8, trên 8 | 733, 48 | 819, 48 |
 | Tạm dừng | 48 x 48 (8,3) | trái Minimap | 645, 32 | 731, 32 |
@@ -39,8 +39,28 @@ Tọa độ là tâm phần tử (x, y), px. L, R là mép an toàn trái phải
 - Vùng ngón cái phải: x từ R-270 tới R, y dưới 140, trừ ba nút.
 - Vùng cấm đặt nút: hai dải tai thỏ, dải vạch dưới, ô giữa 260 x 180 quanh nhân vật.
 - Cảnh báo Oxy (HUD-21): viền bốn góc như PC, chữ đặt giữa trên, y 20. Không đè nút nào.
-- Màn cao dưới 360 px thì ẩn dòng mục tiêu, nếu không nó đè nút ngữ cảnh.
+- Màn cao dưới 360 px thì dòng mục tiêu chuyển sang trái, ngay dưới Oxy (GD-154, mục 1b).
 - Đang bay không có nút Sổ tay (PC cũng chỉ mở ở trạm). Ở trạm, chỗ Minimap thay bằng Sổ tay, Kho, Bản đồ, mỗi nút 48.
+
+## 1b. GD-154: HUD mới, màn thấp và nền sáng
+
+Cỡ 962 x 325 là vùng chơi trên máy Lead. Lề giả định trái phải 32, dưới 16 (chạy thật đọc `env()`), nên R = 930, B = 309.
+
+| Phần tử ở 962 x 325 | Tâm | Ghi chú |
+|---|---|---|
+| Oxy, thanh có hình bình ở đầu | 139, 26 | số nằm trên tấm nền, cột Oxy chạy dưới số |
+| Mục tiêu, một dòng, rộng tối đa 200 | dưới Oxy, y 62 | chỗ ô kg cũ, còn trên vùng cần trái (y từ 90) |
+| Minimap, Tạm dừng | 866, 48 và 778, 32 | như cũ |
+| Nút ngữ cảnh | 862, 140 | đỉnh 114, không đè Minimap |
+| Phanh, Dash | 789, 202 và 781, 274 | |
+| Cần phải | 858, 237 | |
+| Túi đồ | 708, 271 | |
+| Toolbelt | x 379 tới 583, y 281 | |
+
+- **Túi đồ rời góc trái sang ngón phải.** Ở góc trái thì mở túi phải nhấc ngón đang bay. Nút là hình túi có mức đầy dâng theo kg, số "15/30" cỡ 14. Đầy thì viền vàng và dấu ▲.
+- Phanh, Dash là hình, chữ 14 ở dưới hình, trong cùng nút 56.
+- Cần: đang nghỉ mờ, đang giữ thì viền sáng.
+- Đọc trên nền sáng (cảnh phủ kín hai bên, GD-152): mọi chữ và hình HUD nằm trên tấm nền đặc từ 85% (navy `#1B2050`), viền sáng 2 px và viền tối ngoài 1 px (`#0C0F2C`). Không đặt chữ thẳng lên cảnh, kể cả mục tiêu và cảnh báo. Cần đang nghỉ mờ 45% nhưng viền tối giữ 100%. Chữ `#EAF1FF` trên nền này, dưới là trắng, còn tương phản khoảng 8:1 (tính).
 
 ## 2. Luật cần và nút
 
@@ -112,13 +132,52 @@ Chung: đầu màn 48 px (tên, Tally, Đóng 48 x 48), thân cuộn dọc, nút
 | Shop | danh sách, giá, đang có, nút Mua | hình lớn còn 72 px | như Xưởng |
 | Khoang (sửa) | tên, mở được gì, ba nhóm có/thiếu, nút Sửa | tranh khoang to | thân cuộn |
 | Cảng | góc trên trái: món đang có (icon 40 và số). Giữa trên: giờ. Góc trên phải: Tally, Tạm dừng. Thẻ gọi món trên tàu chữ 14 | khung menu to, gợi ý phím | không cuộn |
-| Cargo lúc bay | bảng bên phải rộng 300, kg, danh sách, Thả | mô tả | danh sách cuộn, thời gian vẫn chạy |
+| Túi đồ lúc bay | xem mục 3b | | |
 | Bản đồ | tràn màn, kéo một ngón, chụm hai ngón, ba nút + − Trọn, nút Đóng | chú giải luôn mở (gom vào nút Chú giải) | không |
 | Sổ tay | mục trái 200, nội dung phải | | hai cột |
 | Thoại | dải đáy cao 132, chân dung 96, tên, câu. Chạm dải là Tiếp. Bỏ qua ở góc trên phải | che tối toàn màn đậm | câu dài thì cuộn |
 | Tạm dừng | Tiếp tục, Sổ tay, Cài đặt, Về màn mở đầu, một cột giữa 260 x 48 | dòng phím | không |
 
 Cửa khí, báo cáo buổi tối, Cài đặt, chuẩn bị bán theo cùng khuôn: một đầu, thân cuộn, nút chính ghim đáy. Cài đặt thêm "Cỡ nút" 100, 115, 130% và "Đổi bên hai cần" (đề xuất, làm ở bước 3). Đổi phím ẩn trên màn chạm.
+
+### 3b. Túi đồ lúc bay (GD-154)
+
+Bảng neo mép phải, rộng 362, từ y 8 tới B-4 (cao khoảng 297 ở 962 x 325, 357 ở 844 x 390). Mép trái của bảng ở x 564 và 431, không che nhân vật.
+
+```
++-----------------------------+
+| [dây đai cân ####--] | Tên  |
+| [o][o][o]            | ★★   |
+| [o][o][o]            | còn x kg
+| [o][o][o]            | [−] 2 [+]
+| [  Đóng, hình túi  ] | [ THẢ ]
++-----------------------------+
+   cột lưới 180          cột việc 156
+```
+
+| Phần | Luật |
+|---|---|
+| Lưới | ô 56, hở 6, ba cột. Thấy 9 ô ở cao 325, 12 ô ở 390, hơn thì vuốt dọc. Kéo quá 8 px là vuốt, không tính là chọn |
+| Ô | hình vật phẩm to, số ở góc, sao của Driftlife, dấu ✕ mẫu chết, dấu cờ lê cho món đang cần sửa phòng. Không có chữ tên |
+| Chọn sẵn | món đầu theo thứ tự nên thả (như `cargo.mjs` đang xếp), nên đa số trường hợp không phải với lên lưới |
+| Cột việc | tên món (tối đa 2 dòng), sao, "Còn {x} kg", − số + (nút 48, giữ thì chạy), nút Thả 148 x 56 sát đáy. Món một cái thì ẩn − + |
+| Đóng | nút dưới cột lưới, tâm R-222, B-38, đúng chỗ nút túi. Một chỗ vừa mở vừa đóng |
+| Chạm ra ngoài | đóng. Trừ vùng cần trái (x dưới L+270): chạm ở đó là bay |
+| Mở, đóng | trượt từ phải 0,15 giây, Giảm chuyển động thì hiện ngay. Thời gian vẫn chạy |
+| Đang mở | cần trái, Oxy, cảnh báo, Minimap còn. Cần phải, Dash, Phanh, nút ngữ cảnh, Toolbelt ẩn. Đang giữ luồng hay khoan thì nhả |
+| Lỗi | đang ngạt hay hết chuyến: Thả mờ, dòng lý do thay "Còn {x} kg". Túi trống: hình khoang rỗng, không có nút Thả |
+
+Kiểm tay một ngón (ngón cái phải, ngón trái giữ cần bay suốt), tính trên bố cục, chưa thử trên máy:
+
+| Việc | Chạm | Tâm ở 962 x 325 | Cách nút túi |
+|---|---|---|---|
+| Mở | 1 | 708, 271 | 0 |
+| Chọn món khác (không bắt buộc) | 1 | cột x 602 tới 726, y từ 76 | tới khoảng 210 px |
+| Chỉnh số | 0 tới vài | 852, 215 | 155 px |
+| Thả | 1 | 852, 281 | 144 px |
+| Đóng | 1 | 708, 271 | 0 |
+
+Rủi ro: lúc túi mở không Dash được, phải đóng trước (một chạm, 0,15 giây). Ô trên cùng bên trái của lưới là chỗ xa ngón nhất, khoảng 70 mm từ góc máy.
 
 ## 4. Chữ nhắc và dạy đầu game
 
