@@ -344,7 +344,7 @@ Kim ngắn, không đè hình buổi. Giữa hai lần đổi buổi kim đứng
 
 Chữ nhỏ nhất 13 px ở 962x325, 20,8 px ở 1080p (sàn 20 px). Đồng hồ thuộc vùng HUD: thẻ phòng đang đứng trượt xuống dưới nó.
 
-Hao nhanh: chỉ dùng dấu "›" cạnh số mét, không chữ. Mức thường không có dấu, hao tăng rõ một dấu "›", gần mức cao nhất hai dấu "››". Đọc được không cần màu. Ngưỡng lấy từ đường cong của gd-world khi luật hao theo độ xa (GD-179 phần B) được chốt. Bản 147 để tắt dấu này.
+Hao nhanh: chỉ dùng dấu "›" cạnh số mét, không chữ. Mức thường không có dấu, hao tăng rõ một dấu "›", gần mức cao nhất hai dấu "››". Đọc được không cần màu. Ngưỡng lấy từ đường cong của gd-world khi luật hao theo độ xa (GD-179 phần B) được chốt. Bản 147: hiện một dấu "›" khi đang hao nhanh theo luật đang có (đang kéo đồ, hoặc hệ số Oxy của môi trường trên 1). Hao theo độ xa và hai dấu chờ luật.
 
 Cửa khí (UI-11), đầu bảng: "Chuyến sáng", "Chuyến chiều" hoặc "Chuyến đêm".
 
