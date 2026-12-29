@@ -200,6 +200,15 @@ export function init(ctx) {
     });
   });
   // seconds là số của súng, hệ số loài (StasisDurationMultiplier) nhân ở đây.
+  // Bảng cheat (GD-159): gọi thêm một con cạnh người, và hai nút trận Scrapmaw.
+  let goi = 0;
+  ctx.events.on('creature:call', ({ speciesId, x, z }) => {
+    if (!ctx.game) return;
+    const id = `goi-${++goi}`;
+    current(ctx, st).push(...spawnGroup(ctx, st, createRng(hashSeed(ctx.map.seed ?? 0, id)), { id, contentId: speciesId, x, z, count: 1 }));
+    publish(ctx, st);
+  });
+  ctx.events.on('boss:cheat', ({ lam }) => { if (ctx.game) st.boss[lam](); });
   ctx.events.on('creature:stasis', ({ id, seconds }) => withAgent(id, (a) => {
     if (a.stasis.immune) return;
     endAttack(a);

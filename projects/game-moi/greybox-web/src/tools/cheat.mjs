@@ -1,8 +1,12 @@
 // Bảng cheat để thử game (GD-159). Không đụng DOM: giữ ván thật và các phép sửa ván. Bảng ở ui/man/cheat.mjs.
 // Luật giữ ván: chép ván thật sang khóa riêng trước cheat đầu tiên, không bao giờ chép đè, chỉ xóa bản chép khi người chơi chọn.
-import { KHOA_LUU, TRANG_BI, docBanLuu, loiLuu, tenVat } from '../game/index.mjs';
-import { HANG } from '../game/so-tam.mjs';
+import { KHOA_LUU, TRANG_BI, docBanLuu, loiLuu, moPhien, tenVat } from '../game/index.mjs';
+import { HANG, LOAI } from '../game/so-tam.mjs';
 import { weaponStats } from '../gear/c1.mjs';
+import { TETHER } from '../gear/so-tam.mjs';
+import { isFree } from '../creature/geometry.mjs';
+import { products, planMenu, so } from '../trade/menu.mjs';
+import { SO_TAM } from '../trade/so-tam.mjs';
 import { KHOA_THAT } from '../data/cai-dat.mjs';
 
 export { KHOA_THAT };
@@ -62,7 +66,8 @@ export function cheat(ctx, luu, sua) {
   if (!ctx.game) return tu('Chưa bắt đầu chơi');
   const c = chepVanThat(ctx, luu);
   if (!c.ok) return c;
-  sua(ctx.game, ctx);
+  const r = sua(ctx.game, ctx);
+  if (r?.ok === false) return r;
   ctx.game.flags.cheat = true; // số đo người chơi bỏ qua ván này
   try { luu.setItem(KHOA_LUU, JSON.stringify(ctx.game)); } catch (err) { return tu(`Không lưu được: ${err.message}`); }
   ctx.events.emit('game:changed', {});
@@ -120,8 +125,117 @@ function datDungCu(g, id, cap) {
 const DO = [['oxygen', 'Bình Oxy bộ đồ', 'Oxygen'], ['cargo', 'Cargo', 'Cargo'], ['thruster', 'Thruster và Dash', 'Thruster'], ['suit', 'Vỏ bộ đồ', 'Suit']];
 const capChu = (cap) => (cap ? `bậc ${cap}` : 'chưa có');
 
-/** Ba thẻ của bảng. Nút: { id, chu, lyDo, sua } đổi ván, hoặc { id, chu, lyDo, moc } nhảy mốc. chon: món đang chọn ở thẻ Đồ. */
-export function cacThe(ctx, chon = 0) {
+const LON = 1e6; // đủ để hạ mọi thứ
+export const CONG_TAC = [['oxy', 'Không mất Oxy'], ['dan', 'Không hết đạn'], ['cargo', 'Cargo không giới hạn'], ['motPhat', 'Một phát là hạ'], ['nhanh', 'Bay nhanh gấp đôi'], ['banDo', 'Mở hết bản đồ']];
+const gocCua = new WeakMap(); // ctx -> số gốc của các khóa đang đổi tạm
+function datTam(ctx, khoa, bat, gia) {
+  const goc = gocCua.get(ctx) ?? gocCua.set(ctx, {}).get(ctx);
+  if (bat) { goc[khoa] ??= ctx.params[khoa]; ctx.params[khoa] = gia(goc[khoa]); } else if (khoa in goc) { ctx.params[khoa] = goc[khoa]; delete goc[khoa]; }
+}
+const dangBay = (ctx) => ctx.game?.where === 'trip' && ctx.trip?.state === 'flying';
+
+/** Giữ các công tắc lúc bay, gọi đều đặn. bat rỗng là trả mọi thứ về thường. */
+export function giuCongTac(ctx, bat) {
+  datTam(ctx, 'PlayerMovement.MaxMoveSpeed', bat.nhanh, (v) => v * 2);
+  datTam(ctx, 'PlayerMovement.Acceleration', bat.nhanh, (v) => v * 2);
+  datTam(ctx, 'NavigationProfile.RevealRadius', bat.banDo, () => 1e4);
+  const g = ctx.game;
+  if (!g) return;
+  // Sức chứa do game đặt theo bậc Cargo mỗi chuyến, nên trả về cũng tính theo bậc.
+  const kg = ctx.c1.so.CargoStats[`cargo_lv${g.suit.cargo}`].CapacityKg;
+  if (bat.cargo || ctx.params['CargoStats.CapacityKg'] === LON) {
+    ctx.params['CargoStats.CapacityKg'] = bat.cargo ? LON : kg;
+    if (ctx.cargo) ctx.cargo.capKg = bat.cargo ? LON : kg;
+  }
+  if (!dangBay(ctx)) return;
+  if (bat.oxy) ctx.player.oxygen = ctx.player.oxygenMax;
+  if (bat.dan) for (const id of Object.keys(ctx.gear.ammo)) ctx.gear.ammo[id] = Number(weaponStats(ctx, id).AmmoCapacity);
+}
+
+/** Một phát là hạ: con trúng đòn mà còn sống thì nhận thêm một đòn rất lớn. Gọi một lần, sau init của các module. */
+export function noiMotPhat(ctx, bat) {
+  ctx.events.on('creature:damage', ({ id, amount, source }) => {
+    if (bat().motPhat && amount < LON && ctx.creatures.some((c) => c.id === id)) ctx.events.emit('creature:damage', { id, amount: LON, source });
+  });
+}
+
+// Chỗ trống gần điểm muốn tới nhất, dò theo vòng.
+function choTrong(ctx, { x, z }) {
+  const r = ctx.player.radius;
+  for (let xa = 0; xa <= 8; xa += 0.5) {
+    for (let k = 0; k < 16; k++) {
+      const p = { x: x + Math.cos((k * Math.PI) / 8) * xa, z: z + Math.sin((k * Math.PI) / 8) * xa };
+      if (isFree(ctx.map, p.x, p.z, r)) return p;
+    }
+  }
+  return { x, z };
+}
+const dat = (ctx, diem) => Object.assign(ctx.player, choTrong(ctx, diem), { vx: 0, vz: 0 });
+const giua = (o) => ({ x: (o.minX + o.maxX) / 2, z: (o.minZ + o.maxZ) / 2 });
+const sangCanh = (ctx, to) => { if (ctx.map.scene !== to) ctx.events.emit('scene:request', { to }); };
+const beaconGan = (ctx) => (ctx.map.beacons ?? []).filter((b) => b.active !== false)
+  .sort((a, b) => Math.hypot(a.x - ctx.player.x, a.z - ctx.player.z) - Math.hypot(b.x - ctx.player.x, b.z - ctx.player.z))[0];
+
+function vaoPhongBoss(ctx) {
+  sangCanh(ctx, 'cinder');
+  for (const d of ctx.map.doors) ctx.events.emit('door:open', { id: d.id }); // không kẹt sau cửa
+  const phong = ctx.map.zones.find((z) => z.id === 'C6');
+  dat(ctx, { x: phong.minX + 2, z: giua(phong).z });
+}
+
+function theLucBay(ctx, bat) {
+  const lyBay = dangBay(ctx) ? null : 'Chỉ dùng khi đang bay';
+  const cong = lyBay ? null : ctx.map.portals.find((p) => p.to === 'cinder');
+  const khoa = lyBay ?? (ctx.map.scene !== 'cinder' && cong?.locked ? 'Cổng Cinder đang khóa' : null);
+  const toi = (id, chu, lyDo, sua) => ({ id, chu, lyDo, sua, dong: true });
+  return [
+    ...CONG_TAC.map(([k, chu]) => ({ id: `bat:${k}`, chu: `${chu}: ${bat[k] ? 'Bật' : 'Tắt'}`, lyDo: null, sua: () => { bat[k] = !bat[k]; } })),
+    { id: 'oxy-day', chu: 'Đầy Oxy ngay', lyDo: lyBay, sua: () => { ctx.player.oxygen = ctx.player.oxygenMax; } },
+    toi('toi:ember', 'Tới cửa Ember', lyBay, () => { sangCanh(ctx, 'wake'); dat(ctx, ctx.map.spawn); }),
+    toi('toi:cinder', 'Tới cửa Cinder', lyBay, () => { sangCanh(ctx, 'wake'); dat(ctx, giua(ctx.map.portals.find((p) => p.to === 'cinder'))); }),
+    toi('toi:beacon', 'Tới Recall Beacon gần nhất', lyBay ?? (beaconGan(ctx) ? null : 'Chỗ này không có Beacon'), () => dat(ctx, beaconGan(ctx))),
+    toi('toi:boss', 'Tới phòng Scrapmaw', khoa, () => vaoPhongBoss(ctx)),
+    ...Object.entries(LOAI).map(([speciesId, ten]) => toi(`goi:${speciesId}`, `Gọi ${ten}`, lyBay, () => {
+      const p = ctx.player;
+      ctx.events.emit('creature:call', { speciesId, ...choTrong(ctx, { x: p.x + p.faceX * 4, z: p.z + p.faceZ * 4 }) });
+    })),
+  ];
+}
+
+// Kho bù đủ nguyên liệu rồi chọn món. Phiên hướng dẫn chỉ bán đúng một Hàng phế liệu.
+function moPhienNgay(ctx, moPhien) {
+  const g = ctx.game;
+  for (const loai of ['RawMaterial', 'RefinedMaterial']) for (const x of nhom(ctx, loai)) g.storage.items[x] = Math.max(DAY, g.storage.items[x] ?? 0);
+  g.phase = 'evening';
+  const ds = products(ctx);
+  const menu = g.milestones['C1.8']
+    ? [...new Map(ds.map((p) => [p.productId, p])).values()].slice(0, so(ctx, 'Menu', 'MaxProductTypes')).map((p) => ({ key: p.key, qty: Math.min(3, p.max) }))
+    : [{ key: SO_TAM.tutorialProduct, qty: 1 }];
+  return planMenu(ctx, menu).ok ? moPhien(ctx, menu) : tu(planMenu(ctx, menu).lyDo);
+}
+
+let tauGoi = 0;
+function theTranCang(ctx) {
+  const g = ctx.game;
+  const lyBoss = !dangBay(ctx) || ctx.map.scene !== 'cinder' || !ctx.boss ? 'Chỉ dùng khi đang ở Cinder' : null;
+  const chet = ctx.boss?.state === 'dead';
+  const phien = ctx.trade?.state === 'open' ? null : 'Chỉ dùng trong phiên bán';
+  const boss = (id, chu, lyDo, sua) => ({ id, chu, lyDo: lyBoss ?? lyDo, sua, dong: true });
+  return [
+    boss('boss:loi', 'Scrapmaw: sang giai đoạn lõi', ['idle', 'p1'].includes(ctx.boss?.state) ? null : 'Đã qua giai đoạn xúc tu', () => {
+      for (const c of ctx.creatures.filter((v) => v.part === 'anchor')) ctx.events.emit('creature:damage', { id: c.id, amount: LON, source: TETHER });
+    }),
+    boss('boss:ha', 'Scrapmaw: hạ luôn', chet ? 'Đã hạ' : null, () => { ctx.events.emit('boss:cheat', { lam: 'ha' }); }),
+    boss('boss:lai', 'Scrapmaw: đánh lại', null, (v) => { v.flags.bossDown = false; ctx.events.emit('boss:cheat', { lam: 'lai' }); vaoPhongBoss(ctx); }),
+    { id: 'cang:mo', chu: 'Mở phiên bán ngay', dong: true, lyDo: oTram(g) ?? (g.rooms.KH06 && g.rooms.KH07 ? null : 'Cần qua mốc Cảng xong'), sua: () => moPhienNgay(ctx, moPhien) },
+    { id: 'cang:tau', chu: 'Gọi tàu tới', dong: true, lyDo: phien, sua: () => { ctx.trade.queue.push({ id: 900 + ++tauGoi, type: ctx.trade.stage === 'tutorial' ? SO_TAM.tutorialShip : 'TA02', wait: 0 }); } },
+    { id: 'cang:gio', chu: 'Cộng 60 giây', lyDo: phien, sua: () => { ctx.trade.duration += 60; } },
+  ];
+}
+
+/** Năm thẻ của bảng. Nút: { id, chu, lyDo, sua, dong } đổi ván (dong: đóng bảng sau khi bấm), hoặc { id, chu, lyDo, moc } nhảy mốc.
+ *  chon: món đang chọn ở thẻ Đồ. bat: công tắc lúc bay. */
+export function cacThe(ctx, chon = 0, bat = {}) {
   const g = ctx.game;
   const tram = oTram(g);
   const nut = (id, chu, sua, lyDo = null) => ({ id, chu, sua, lyDo });
@@ -165,5 +279,6 @@ export function cacThe(ctx, chon = 0) {
     nut('dan', 'Đầy đạn', (v, c) => { for (const id of Object.keys(c.gear.ammo)) c.gear.ammo[id] = Number(weaponStats(c, id).AmmoCapacity); }, g.where === 'trip' && ctx.gear ? null : 'Chỉ dùng khi đang bay'),
   ];
 
-  return [{ id: 'tien', ten: 'Tiến trình', nut: tienTrinh }, { id: 'do', ten: 'Đồ và Tally', nut: doVaTally }, { id: 'vukhi', ten: 'Vũ khí', nut: vuKhi }];
+  return [{ id: 'tien', ten: 'Tiến trình', nut: tienTrinh }, { id: 'do', ten: 'Đồ và Tally', nut: doVaTally }, { id: 'vukhi', ten: 'Vũ khí', nut: vuKhi },
+    { id: 'bay', ten: 'Lúc bay', nut: theLucBay(ctx, bat) }, { id: 'tran', ten: 'Trận và Cảng', nut: theTranCang(ctx) }];
 }

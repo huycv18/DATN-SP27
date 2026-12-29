@@ -4,7 +4,7 @@ import { el, man as manPc, panel, nut, tab, xacNhan } from '../bo.mjs';
 import { laDtMay, dungCheat } from '../man-dt.mjs';
 import { bienCss, PHONG } from '../mau.mjs';
 import { bangCheat } from '../../data/cai-dat.mjs';
-import { cacThe, cheat, nhay, traVanThat, giuVanCheat, dangGiu } from '../../tools/cheat.mjs';
+import { cacThe, cheat, nhay, traVanThat, giuVanCheat, dangGiu, giuCongTac, noiMotPhat } from '../../tools/cheat.mjs';
 import { MAU } from '../../tools/cheat-mau.mjs';
 
 const HOI = {
@@ -21,11 +21,18 @@ const KIEU = `.cheat-nut,.cheat-van{${bienCss()};position:fixed;z-index:31}
 .ui-man-lop .dt-man .cheat:disabled{opacity:.55}
 .ui-man-lop .dt-man .cheat-tin{position:static;width:100%;text-align:center;font-weight:800;font-size:16px;color:var(--ui-chu)}
 .ui-man-lop .dt-man .cot button.cheat{position:relative;width:200px;height:48px;margin-top:10px}
-.ui-cheat .ui-luoi{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}`;
+.ui-cheat .ui-luoi{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+body:has(.cheat-luoi,.ui-cheat) .ui-chi-dan{visibility:hidden}`;
 
 /** viec: { ve(), veMoDau(), choiTiep() } của trang. duoc(): đang ở chỗ hiện được nút. dung(mo): tạm dừng hay chạy lại. */
 export function moCheat({ ctx, trang, viec, luu, khung, duoc, dung }) {
   let the = 'tien'; let chon = 0; let hoi = null; let loi = null;
+  let bat = {}; // công tắc lúc bay, không lưu: tải lại trang là tắt
+  noiMotPhat(ctx, () => bat);
+  setInterval(() => {
+    if (!bangCheat() || (ctx.game && !ctx.game.flags.cheat)) bat = {}; // ván thật không bao giờ dính công tắc
+    giuCongTac(ctx, bat);
+  }, 100);
   const ve = () => viec.ve();
   const dong = () => { trang.cheat = null; hoi = null; loi = null; dung(); ve(); };
   const mo = () => {
@@ -41,12 +48,12 @@ export function moCheat({ ctx, trang, viec, luu, khung, duoc, dung }) {
   };
 
   function moHinh() {
-    const ds = cacThe(ctx, chon);
+    const ds = cacThe(ctx, chon, bat);
     return { the, loi, hoi: hoi && HOI[hoi], giu: dangGiu(luu), cacThe: ds.map(({ id, ten }) => ({ id, ten })), nut: ds.find((t) => t.id === the).nut };
   }
   // Tra lại nút lúc bấm: ván đổi thì phép sửa theo ván mới.
   function bam(id) {
-    const n = cacThe(ctx, chon).flatMap((t) => t.nut).find((x) => x.id === id);
+    const n = cacThe(ctx, chon, bat).flatMap((t) => t.nut).find((x) => x.id === id);
     if (!n || n.lyDo) return;
     if (n.buoc) { chon += n.buoc; ve(); return; }
     if (n.moc) {
@@ -56,7 +63,7 @@ export function moCheat({ ctx, trang, viec, luu, khung, duoc, dung }) {
       xong(r);
       return;
     }
-    xong(cheat(ctx, luu, n.sua));
+    xong(cheat(ctx, luu, n.sua), n.dong);
   }
   function dongY() {
     const viecHoi = hoi; hoi = null;
@@ -112,8 +119,9 @@ export function moCheat({ ctx, trang, viec, luu, khung, duoc, dung }) {
     chuVan.style.left = `${k.left + k.width / 2}px`;
     chuVan.style.top = `${k.top + 2}px`;
     const canh = thay('.dt .dung') ?? thay('.dt-tram button');
-    nutMo.style.left = `${canh ? canh.left - nutMo.offsetWidth - 10 : k.right - nutMo.offsetWidth - 10}px`;
-    nutMo.style.top = `${canh ? canh.top + (canh.height - 48) / 2 : k.top + 10}px`;
+    const duoi = canh && ctx.game.where === 'port'; // trong phiên bán, ô Tally nằm ngay trái nút tạm dừng
+    nutMo.style.left = `${duoi ? canh.right - nutMo.offsetWidth : canh ? canh.left - nutMo.offsetWidth - 10 : k.right - nutMo.offsetWidth - 10}px`;
+    nutMo.style.top = `${duoi ? canh.bottom + 8 : canh ? canh.top + (canh.height - 48) / 2 : k.top + 10}px`;
   };
   setInterval(dat, 200);
   dat();

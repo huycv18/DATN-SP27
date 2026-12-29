@@ -212,6 +212,20 @@ export function createBoss(ctx, shared) {
     return true;
   }
 
+  // Bảng cheat (GD-159): hạ luôn hoặc đánh lại.
+  function ha() {
+    if (!b || b.state === 'dead') return;
+    for (const a of b.anchors) a.view.hp = 0;
+    cancel();
+    die();
+    changed();
+  }
+  function lai() {
+    if (!b) return;
+    abandon();
+    changed();
+  }
+
   const inRoom = () => {
     const p = ctx.player;
     const z = room.zone;
@@ -348,5 +362,5 @@ export function createBoss(ctx, shared) {
     publish();
   }
 
-  return { reset, enter, step, damage, targets };
+  return { reset, enter, step, damage, targets, ha, lai };
 }
