@@ -165,6 +165,25 @@ test('Chết: húc hướng nào thì ngực rỗng cũng quay về camera, thâ
     const L = r.dang.len[i];
     const lech = Math.acos(-(L[0] * cam[0] + L[1] * cam[1] + L[2] * cam[2])) / RAD;
     assert.ok(lech < 58, `hướng ${g}: ngực lệch mắt người chơi ${lech.toFixed(0)} độ`);
-    assert.ok(r.dang.hang[i][1] < 2, `ngực còn cao ${r.dang.hang[i][1].toFixed(1)}`);
+    assert.ok(r.dang.hang[i][1] < 1.5 && r.dang.dau[1] < 1.1, `ngực còn cao ${r.dang.hang[i][1].toFixed(1)}, miệng ${r.dang.dau[1].toFixed(1)}`);
+    assert.ok(r.xac === 1 && r.dang.dau[1] >= 0.9, 'đầu lún sàn hoặc da chưa xỉn');
+  }
+});
+
+test('Hạ Scrapmaw ở nhiều chỗ trong phòng: lõi rơi ra sàn, cách thân 2,6 u, trong phòng và không dính trụ', async () => {
+  for (const [x, z] of [[42.2, 2.2], [42.2, 9.8], [53.8, 2.2], [53.8, 9.8], [44, 6], [48, 9.6], [48, 2.4]]) {
+    const setup = { init: (ctx) => { ctx.game = { where: 'trip', flags: {}, storage: { items: {} }, rooms: {} }; ctx.c1 = c1; } };
+    const { ctx, step } = await createWorld(data, { modules: { params: setup, map, creature } });
+    ctx.events.emit('scene:request', { to: 'cinder' });
+    ctx.events.emit('door:open', { id: 'D2' });
+    ctx.player = { x: 48, z: 3, radius: 0.4, invulnerable: true };
+    step({});
+    for (const id of ['BS-1:NEO-N', 'BS-1:NEO-S', 'BS-1:NEO-E']) ctx.events.emit('creature:damage', { id, amount: 99, source: 'TOL-601' });
+    for (let i = 0; i < 101; i++) step({});
+    Object.assign(ctx.creatures.find((c) => c.id === 'BS-1'), { x, z });
+    ctx.events.emit('boss:cheat', { lam: 'ha' });
+    const n = ctx.map.nodes.find((o) => o.id === 'BS-1:LOOT');
+    assert.ok(Math.abs(Math.hypot(n.x - x, n.z - z) - 2.6) < 0.01, `chết ở ${x}, ${z}: lõi ở ${n.x.toFixed(1)}, ${n.z.toFixed(1)}`);
+    assert.ok(n.x > 40.5 && n.x < 55.5 && n.z > 0.5 && n.z < 11.5 && Math.hypot(n.x - 48, n.z - 6) > 1.2);
   }
 });

@@ -37,7 +37,7 @@ bool khoet(vec3 p) {
   return d > -1.5 * hong.w && d < 1.25 * hong.w && length(v + hongH * d) < 0.86 * hong.w * (1.0 - max(d, 0.0) / (1.3 * hong.w));
 }`;
 const MANH = `
-uniform sampler2D hinh; uniform float coHinh; uniform vec3 nenHinh; uniform float damHinh; uniform float trang[${NHOM.length}]; uniform vec4 thung;
+uniform sampler2D hinh; uniform float coHinh; uniform vec3 nenHinh; uniform float damHinh; uniform float trang[${NHOM.length}]; uniform vec4 thung; uniform float xin; // 0 là sống, 1 là xác: da xỉn đi
 ${KHOET}
 varying vec3 vP; varying vec2 vU; varying vec3 vM; varying vec3 vN; varying float vT; varying float vA; varying float vI; varying float vS; varying float vG;
 void main() {
@@ -58,13 +58,21 @@ void main() {
   c += vec3(0.5, 0.34, 0.02) * a * (0.42 + 0.8 * c) * ho;
   c *= mix(1.0, 0.32, smoothstep(0.66, 0.78, vT));
   c = mix(c, vec3(0.114, 0.098, 0.188), smoothstep(0.88, 0.93, vT)); // nét mực ở chỗ khúc này đè khúc kia
+  c = mix(c, (0.55 * c + 0.45 * dot(c, vec3(0.3, 0.5, 0.2))) * vec3(0.78, 0.76, 0.84), xin);
   gl_FragColor = vec4(mix(min(c, 1.0), vec3(1.0), trang[int(vG + 0.5)]), 1.0);
 }`;
 const RA = 'varying vec3 vP; varying vec2 vU; varying vec3 vM; varying vec3 vN; varying float vT; varying float vA; varying float vI; varying float vS; varying float vG;';
 const CHUNG = `
 uniform float pha; // 0 là pha 1 quấn trụ, 1 là pha 2 rời trụ
-uniform vec3 truPhong; // pha 2: trụ lõi phòng so với con vật. Đèn trụ của cảnh rọi gắt, da gần trụ tự hạ màu một nửa phần đó
-vec3 hamTru(vec3 p) { return mix(vec3(1.0), vec3(0.77, 0.81, 0.89), pha * (1.0 - smoothstep(1.4, 4.2, length(p.xz - truPhong.xz)))); }
+uniform vec3 truPhong; // trụ lõi phòng so với con vật, pha 1 là (0, 0, 0)
+// Đèn trụ (c6-loi: cao 1,5 u, tầm 9,2 u) được anh-sang.mjs cộng sáng lên cả hình đã giữ màu: một vùng bẹt trên sàn, một vùng tròn quanh bóng đèn.
+// Tính lại đúng phần đó rồi trừ sẵn, để da ra màu tím xám của tranh ở mọi chỗ đứng.
+vec3 hamTru(vec3 p) {
+  vec2 v = (viewMatrix * vec4(p, 1.0)).xy;
+  vec2 a = (v - (viewMatrix * vec4(truPhong, 1.0)).xy) / vec2(6.9, 4.88); vec2 b = (v - (viewMatrix * vec4(truPhong + vec3(0.0, 1.5, 0.0), 1.0)).xy) / 3.68;
+  float s = pow(max(0.0, 1.0 - dot(a, a)), 2.0) + pow(max(0.0, 1.0 - dot(b, b)), 2.0);
+  return 1.0 - 0.275 * s * vec3(1.0, 0.69, 0.33);
+}
 const vec3 LOI = vec3(${LOI.map((v) => v.toFixed(3)).join(', ')});
 float anhLoi(vec3 p, vec3 n, float vong) { vec3 l = LOI - p; float xa = length(l); return max(0.0, dot(n, l / xa) + vong) * clamp(1.75 - xa / ${(1.7 * NO).toFixed(3)}, 0.0, 1.0); }
 float bongDo(vec3 p) { return 0.12 * p.y; }`;
@@ -178,7 +186,8 @@ export function taoKhoi(T, k, hv = {}, canh = 24) {
   const trang = { value: new Float32Array(NHOM.length) }; // độ trắng của từng nhóm
   const quanh = { value: new Float32Array(SO_QUANH * 4) };
   const pha = { value: 0 };
-  const truPhong = { value: new T.Vector3(99, 0, 99) };
+  const truPhong = { value: new T.Vector3() };
+  const xin = { value: 0 };
   const thung = { value: new T.Vector4(0, 0, 0, -1) }; // chỗ da bị khoét cho khoang ngực: tâm, bán kính
   const thungH = { value: new T.Vector3(0, 0, 1) }; // khoang ngực mở về hướng nào
   const hong = { value: new T.Vector4(0, 0, 0, 0.001) }; // tâm và bán kính miệng
@@ -190,7 +199,7 @@ export function taoKhoi(T, k, hv = {}, canh = 24) {
     const anh = hv[ten] ?? null;
     const hinh = new T.Texture(anh);
     Object.assign(hinh, { flipY: false, wrapS: T.RepeatWrapping, wrapT: T.RepeatWrapping, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter, anisotropy: 4, needsUpdate: !!anh });
-    return { hinh: { value: hinh }, coHinh: { value: anh ? 1 : 0 }, nenHinh: { value: new T.Vector3(...(rgb[ten] ?? [1, 1, 1])) }, damHinh: { value: { da: 1, loi: 1.7, vo: 1.3, rang: 1.3 }[ten] ?? 1 }, trang, pha, thung, thungH, hong, hongH, truPhong };
+    return { hinh: { value: hinh }, coHinh: { value: anh ? 1 : 0 }, nenHinh: { value: new T.Vector3(...(rgb[ten] ?? [1, 1, 1])) }, damHinh: { value: { da: 1, loi: 1.7, vo: 1.3, rang: 1.3 }[ten] ?? 1 }, trang, pha, thung, thungH, hong, hongH, truPhong, xin };
   })());
   const lamBong = { transparent: true, depthFunc: T.LessDepth };
   const cung = {}; // chất của khối cứng theo hoa văn
@@ -560,9 +569,9 @@ export function taoKhoi(T, k, hv = {}, canh = 24) {
     const buoc = (CHO_THAN.length - 4) / (SO_QUANH - 1);
     for (let i = 0; i < SO_QUANH; i++) { const q = hang[3 + Math.round(i * buoc)]; quanh.value.set([q[0], q[1], -q[2], q[3]], i * 4); }
   };
-  const datHam = (ham, xoe, tho = null) => {
+  const datHam = (ham, xoe, tho = null, xe = 0) => { // xe: miệng xệ dẹt xuống
     const mo = ham > 1 ? ham : 0.6 + 0.4 * ham; // khép thì vành lợi chỉ bóp nhẹ, không nhỏ hơn cổ
-    mieng.scale.set(mo, mo, 1);
+    mieng.scale.set(mo * (1 + 0.1 * xe), mo * (1 - 0.3 * xe), 1);
     const nhip = tho === null ? 0 : 0.05 * nhipTho(tho - 0.35);
     rang[0](xoe + nhip); rang[1](xoe * 0.6 + nhip);
   };
@@ -582,6 +591,7 @@ export function taoKhoi(T, k, hv = {}, canh = 24) {
     goc, xucTu, cang, sau, trang: trang.value, hangThan: null, dau, mieng,
     /** dang: xem bienThan. mat: hướng miệng nhìn (radian, hệ game, đã gồm phần lệch về camera). cui: chúi xuống, radian. ham: độ há của vành lợi. xoe: răng xòe quanh chân, radian, âm là chụm vào họng. */
     datThan(dang, { mat: huong, cui = 0, ham = 1, xoe = 0 }) {
+      truPhong.value.set(0, 0, 0); xin.value = 0;
       const hang = hangThan(dang);
       const [mx, my, mz] = bienThan(dang)(DAU);
       const ngua = SO.dau.ngua - cui;
@@ -603,7 +613,7 @@ export function taoKhoi(T, k, hv = {}, canh = 24) {
       return hang;
     },
     /** Pha 2. d: dang2(). vo: 0 vỏ ngực khép, 1 bật hết. nac: số nấc lõi đã rạn. tru: [x, z] trụ lõi phòng so với con vật. moc: gai, vỏ và càng đã mọc ra bao nhiêu. coTru: thân còn quấn trụ. giap1: còn mang giáp pha 1. */
-    datThan2(d, { mat: huong, cui = 0, ham = 1, xoe = 0, tho = null, vo = 0, nac = 0, tru = null, moc = 1, coTru = false, co = { tu: 0.8, lui: 0.2 * NO }, giap1 = false }) {
+    datThan2(d, { mat: huong, cui = 0, ham = 1, xoe = 0, tho = null, vo = 0, nac = 0, tru = null, moc = 1, coTru = false, co = { tu: 0.8, lui: 0.2 * NO }, giap1 = false, xac = 0, sangLoi = 0.4 }) {
       doiPha(giap1 ? 0 : 1, coTru, false);
       const ngua = d.ngua - cui;
       const h = [Math.cos(huong) * Math.cos(ngua), Math.sin(ngua), Math.sin(huong) * Math.cos(ngua)];
@@ -615,8 +625,9 @@ export function taoKhoi(T, k, hv = {}, canh = 24) {
       dau.rotation.y = 0;
       mieng.position.set(d.dau[0] / NO, d.dau[1] / NO, -d.dau[2] / NO);
       mieng.rotation.set(-ngua, gocKep(huong + Math.PI / 2), 0, 'YXZ');
-      datHam(ham, xoe, tho);
-      if (!giap1) pha2.dat(d, { vo, nac, moc });
+      datHam(ham, xoe, tho, xac);
+      xin.value = xac;
+      if (!giap1) pha2.dat(d, { vo, nac, moc, nhay: Math.max(0, (sangLoi - 0.4) / 0.6) });
       if (tru) truPhong.value.set(tru[0], 0, -tru[1]);
       return d.hang;
     },

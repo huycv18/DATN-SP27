@@ -189,7 +189,11 @@ export function createBoss(ctx, shared) {
     b.core.view.attack = null;
     b.exposed = 0;
     ctx.events.emit('boss:down', { id: ID });
-    addBossLoot(ctx, ctx.map, v.x, v.z);
+    // Lõi lăn ra sàn về phía camera, cách thân một khoảng để thấy mà nhặt. Bí chỗ thì nằm ngay tại thân.
+    const c = room.core;
+    const cho = [0, 35, -35, 70, -70, 110, -110].map((lech) => ((lech - 135) * Math.PI) / 180).map((a) => ({ x: v.x + Math.cos(a) * 2.6, z: v.z + Math.sin(a) * 2.6 }))
+      .find((q) => q.x > room.zone.minX + 0.6 && q.x < room.zone.maxX - 0.6 && q.z > room.zone.minZ + 0.6 && q.z < room.zone.maxZ - 0.6 && isFree(ctx.map, q.x, q.z, 0.5) && Math.hypot(q.x - c.x, q.z - c.z) > pillar() + 0.5);
+    addBossLoot(ctx, ctx.map, cho?.x ?? v.x, cho?.z ?? v.z);
   }
 
   // Hủy đòn đang ra và cả lượt.

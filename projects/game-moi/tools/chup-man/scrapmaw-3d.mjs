@@ -65,7 +65,7 @@ const dat = (dt) => `(async()=>{
       step0({});
     }
     const q = c.creatures.find((o) => o.id === 'BS-1'); const a = q?.attack;
-    return (V.buoc * 0.02).toFixed(2) + ' ' + c.boss.state + (c.boss.exposed ? ' lộ ' + c.boss.exposedTime.toFixed(1) : '') + (a ? ' ' + a.name.slice(9) + ' ' + a.phase + ' ' + a.t.toFixed(2) : '') + ' rạn ' + c.boss.cracks;
+    return (V.buoc * 0.02).toFixed(2) + ' ' + c.boss.state + (c.boss.exposed ? ' lộ ' + c.boss.exposedTime.toFixed(1) : '') + (a ? ' ' + a.name.slice(9) + ' ' + a.phase + ' ' + a.t.toFixed(2) : '') + ' rạn ' + c.boss.cracks + (c.boss.state === 'dead' ? ((n) => n ? ' thân ' + [c.boss.x, c.boss.z].map((v) => v.toFixed(1)) + ' lõi ' + [n.x, n.z].map((v) => v.toFixed(1)) : '')(c.map.nodes.find((o) => o.id === 'BS-1:LOOT')) : '');
   };
   V.bat = () => { c.render.trum3D = V.t3; };
   V.shader = () => { const { gl } = c.render.nhanVat.doNghe; const x = gl.getContext(); return gl.info.programs.filter((p) => !x.getProgramParameter(p.program, x.LINK_STATUS)).map((p) => p.name + ' ' + x.getShaderInfoLog(p.vertexShader) + x.getShaderInfoLog(p.fragmentShader)); }; // shader hỏng thì lưới biến mất mà không báo

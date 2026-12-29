@@ -2,7 +2,7 @@
 // Trục thân: x về phía càng C1, y lên, z về sau. Điểm trong bảng là [dọc, ngang, cao] với dọc = -z, ngang = x.
 import { RAD, GOC2, CHO_THAN, dungDang2, kep, mem, goc, tron } from './so.mjs';
 import { theoMoc, mucChop, HUONG_CAM } from './dong-tac.mjs';
-import { YEN2, BAO2, DANH2, CUOI2, THAN2, LAO2, HAM2, CHAN2, LO, KHEP, DAM2, ROI, CHET } from './bang-dong-tac-2.mjs';
+import { YEN2, BAO2, DANH2, CUOI2, THAN2, LAO2, HAM2, CHAN2, LO, KHEP, DAM2, ROI, CHET, XAC } from './bang-dong-tac-2.mjs';
 
 const TEN = ['C1', 'C2', 'C3'];
 const TAU = Math.PI * 2;
@@ -107,6 +107,7 @@ export function createDongTac2() {
   let quay = 0; // radian mỗi giây
   let lo = null; // lúc húc { x, z, g, luc }
   let khep = null; // { luc, mo, vo, ran }
+  let phaLoi = 0; // nhịp nháy của lõi, 0 tới 1
   let chet = null; // { luc, mo, vo, g }
   let nacCu = 0;
   let mauCu = null;
@@ -243,6 +244,13 @@ export function createDongTac2() {
     for (let i = 3, tr = goiDuoi; i >= 0; i--) { duoi[i] += (tr - duoi[i]) * (1 - Math.exp(-dt / tre)); tr = duoi[i]; }
 
     const than = thanTheo(P, mo, duoi);
+    if (chet) { // đổ vào dáng xác
+      const [w, wDau] = [theoMoc(CHET.xac, tC), theoMoc(CHET.dauGuc, tC)];
+      than.m = than.m.map((q, i) => { const k = i > 6 ? wDau : w; return [...tron(q.slice(0, 3), XAC.than[i], k), q[3]]; });
+      than.dau = tron(than.dau, XAC.dau, wDau);
+      than.ngua += (XAC.ngua * RAD - than.ngua) * wDau;
+      for (const t of TEN) than.vai[t] = tron(than.vai[t], XAC.vai[t], w);
+    }
     const b0 = { x: boss.x + doi[0], z: boss.z + doi[1] };
 
     // ---- Chân ----
@@ -344,7 +352,8 @@ export function createDongTac2() {
     const cang = {};
     for (const t of TEN) {
       const M = veThan(chan[t].p, b0, g);
-      const h = chan[t].vach ? don([0.05, -0.15, -1]) : lo || chet ? don(tron(GOC_TAY[t].huong, don(tru3(GOC2[1].cang[t][4].slice(0, 3), GOC2[1].cang[t][3].slice(0, 3))), mo)) : GOC_TAY[t].huong;
+      const buong = chet && tC > 0.5 ? CHET.tay[t].at(-1)[1] : null; // móng nằm xuôi theo tay trên sàn
+      const h = buong ? don([buong[1], -0.3, -buong[0]]) : chan[t].vach ? don([0.05, -0.15, -1]) : lo || chet ? don(tron(GOC_TAY[t].huong, don(tru3(GOC2[1].cang[t][4].slice(0, 3), GOC2[1].cang[t][3].slice(0, 3))), mo)) : GOC_TAY[t].huong;
       chan[t].h = don(tron(chan[t].h, h, 1 - Math.exp(-dt / 0.06)));
       cang[t] = tayTheo(t, than.vai[t], M, chan[t].h);
     }
@@ -360,11 +369,14 @@ export function createDongTac2() {
     }
     while (cham.length && time - cham[0].luc > 1.4) cham.shift();
     if (nhin === null) nhin = mat;
+    if (chet) nhin = mat + XAC.quay * RAD * theoMoc(CHET.dauGuc, tC);
     if (dang?.name === 'scrapmaw_tail' && T > 0.4 && T < 0.92 && player) nhin = mat + kep(goc(Math.atan2(player.z - boss.z, player.x - boss.x) - mat), -0.7, 0.7);
     const d = dungDang2({ ...than, cang, g, doi, phong: P.phong, tho: giam || chet ? null : time * ((boss.cracks ?? 0) >= 2 ? 1.4 : 1), sauTho: (boss.cracks ?? 0) >= 2 ? 0.05 : 0.03 });
-    const nhip = lo ? 0.8 + 0.2 * muc * Math.sin(time * TAU * ((boss.exposedTime ?? 9) < 2 ? 2.2 : 1)) : 1;
+    const nhanhLoi = Math.min(3, [0.8, 1.4, 2.1, 3][Math.min(3, boss.cracks ?? 0)] * ((boss.exposedTime ?? 9) < 2 ? 1.5 : 1)); // lần mỗi giây, rạn càng nhiều nháy càng nhanh. Không quá 3 để khỏi hại mắt
+    phaLoi = (phaLoi + nhanhLoi * dt) % 1; // cộng dồn để đổi nhịp không giật
+    const nhip = lo ? 0.7 + 0.3 * muc * Math.sin(phaLoi * TAU) : 1;
     return {
-      dang: d, mat: nhin, ham: P.ham, xoe: P.rang * RAD, tho: giam || chet ? null : time, vo, nac: chet && tC > 0.1 ? 4 : Math.min(3, boss.cracks ?? 0), sangLoi: nhip, cham, vet, rungTam: 0,
+      dang: d, mat: nhin, ham: P.ham, xoe: P.rang * RAD, tho: giam || chet ? null : time, vo, nac: chet && tC > 0.1 ? 4 : Math.min(3, boss.cracks ?? 0), sangLoi: nhip, xac: chet ? theoMoc(CHET.xin, tC) : 0, cham, vet, rungTam: 0,
       trang: { loi: mucChop(time - chop) * (giam ? 0.5 : 1) }, chan, huong, mo, P,
     };
   }
