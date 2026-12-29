@@ -408,7 +408,7 @@ Luật nội dung map ở [map.md](map.md). Mục này là các bước máy ph�
    - Nội dung không dồn hết vào một góc, không có vùng trống quá lớn (V-012).
 48. **Đối chiếu giữa các máy:** dựng xong, mỗi máy gửi mã hash của bố cục. Lệch với host thì không vào chuyến, ghi lỗi và về trạm, pha chưa bị tính (PROPOSED).
 49. **Trong chuyến:** không sinh lại tài nguyên hay Driftlife (REFERENCE K8). Host gửi phần đã đổi, ví dụ node đã vỡ.
-50. **Qua chuyến sau:** Landmark đã biết giữ trên bản đồ, phần động dựng lại (LOCKED D-EXP-49).
+50. **Qua chuyến sau:** Landmark đã biết giữ trên bản đồ, phần động dựng lại (LOCKED D-EXP-49). Vùng đã mở sương cũng giữ, mờ hơn ô đã thấy trong chuyến này (Lead 2026-12-29, GD-158). Bản đồ map nhánh dựng tay giữ hết.
 
 ```mermaid
 flowchart TD

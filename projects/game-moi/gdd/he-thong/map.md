@@ -847,7 +847,7 @@ Miệng ngách rộng 8 đến 10 u.
 ### 6.1 Dữ liệu và lưu
 
 - Mỗi chunk là một prefab. Marker là điểm đặt sẵn, không va chạm. Trường dữ liệu theo CFG-03 (mục 3.10).
-- Lưu theo thế giới: seed của chuyến đang chạy, mốc cố định đã biết, trạng thái map nhánh (cửa, boss, vật đã lấy, buồng đã cứu). Địa hình đã khám phá và Beacon chỉ sống trong một chuyến.
+- Lưu theo thế giới: seed của chuyến đang chạy, mốc cố định đã biết, trạng thái map nhánh (cửa, boss, vật đã lấy, buồng đã cứu). Vùng đã khám phá trên bản đồ giữ qua chuyến và qua ngày (Lead 2026-12-29, GD-158). Vật cản, container và Beacon ở Vành đai ngoài đổi mỗi chuyến nên chỉ hiện ở ô đã thấy trong chuyến đang bay.
 - Host chọn nội dung và giữ trạng thái node, container, hazard. Đồng bộ ở [ky-thuat.md](ky-thuat.md) mục 2.2.
 - Khám phá là một lớp dữ liệu chung của nhóm, gộp từ mọi người chơi.
 
