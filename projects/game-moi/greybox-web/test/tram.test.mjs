@@ -933,8 +933,8 @@ test('cảnh C1.2 không chữ, đơn đầu chưa có Linh thì không thoại,
   assert.notEqual(doc()?.loai, 'thoai');
   assert.equal(g.flags.canh, undefined);
   const ma = (m) => canhCua({ milestones: m }, 'C1.6').map((c) => c.ma.slice(3)).join(' ');
-  assert.equal(ma({ 'C1.8': 1 }), 'LIN_19 LIN_20 LIN_21 EMB_12 TIK_C18_4 TIK_C18_5 LIN_22 ING_14 LIN_23');
-  assert.equal(ma({}), 'LIN_19 LIN_23');
+  assert.equal(ma({ 'C1.8': 1 }), 'LIN_04 LIN_20 LIN_21 EMB_12 TIK_C18_2 TIK_C18_6 LIN_22 ING_14 LIN_23');
+  assert.equal(ma({}), 'LIN_04 LIN_23');
   assert.equal(canhCua({ milestones: { 'C1.6': 1 } }, 'C1.8').length, 4); // Linh về trước: cảnh cũ
   assert.deepEqual(CANH['C1.9'].filter((c) => c.im).map((c) => c.ma), ['VO_BRA_06'], 'im 2 giây trước câu của Bram');
 });
@@ -997,9 +997,9 @@ test('UI-51: cỡ 125% chỉ phóng cỡ chữ và nút, cỡ 100% không ghi đ
 
 test('cảnh thoại của gd-story: xếp đúng lúc, đúng thứ tự mã', async () => {
   assert.deepEqual(Object.fromEntries(Object.entries(CANH).map(([k, v]) => [k, v.map((c) => c.ma.slice(3)).join(' ')])), {
-    'UI-05': 'EMB_08 EMB_09 EMB_10 EMB_11', 'C1.4': 'ING_12 ING_13', 'sua-KH05': 'ING_07', 'C1.2': '', 'C1.6': 'LIN_19 LIN_23',
-    'C1.7': 'LIN_06 LIN_24', 'C1.10': 'LIN_20 LIN_21 EMB_12 TIK_C18_4 TIK_C18_5 LIN_22 ING_14', 'khen-mau': 'ING_04', 'C1.8': 'TIK_C18_1 TIK_C18_4 TIK_C18_5 ING_14',
-    'C1.9': 'EMB_13 BRA_05 LIN_25 BRA_06 LIN_26 BRA_07 BRA_08 LIN_27',
+    'UI-05': 'EMB_08 EMB_09 EMB_10 EMB_11', 'C1.4': 'ING_01 ING_13', 'sua-KH05': 'ING_07', 'C1.2': '', 'C1.6': 'LIN_04 LIN_23',
+    'C1.7': 'LIN_06 LIN_15', 'C1.10': 'LIN_20 LIN_21 EMB_12 TIK_C18_2 TIK_C18_6 LIN_22 ING_14', 'khen-mau': 'ING_04', 'C1.8': 'TIK_C18_1 TIK_C18_2 TIK_C18_6 ING_14',
+    'C1.9': 'EMB_13 BRA_05 LIN_25 BRA_06 LIN_26 BRA_04 LIN_09',
   });
   const { ctx } = await moi();
   const g = ctx.game;

@@ -4,8 +4,8 @@ export const THE_CHUONG_1 = 'Chương 1: Tỉnh dậy'; // hud.chapter.1, hiện
 
 // Nét mặt của chân dung theo câu, tên theo khai-bao-chan-dung.json. Câu không ghi thì để mặt thường.
 const MAT = {
-  VO_ING_12: 'met', VO_ING_13: 'tap_trung', VO_ING_07: 'buc', VO_ING_04: 'vui',
-  VO_LIN_19: 'boi_roi', VO_LIN_23: 'lo', VO_LIN_06: 'lich_su', VO_LIN_24: 'lich_su', VO_LIN_25: 'lich_su',
+  VO_ING_01: 'met', VO_ING_13: 'tap_trung', VO_ING_07: 'buc', VO_ING_04: 'vui',
+  VO_LIN_04: 'boi_roi', VO_LIN_23: 'lo', VO_LIN_06: 'lich_su', VO_LIN_15: 'lich_su', VO_LIN_25: 'lich_su',
 };
 const c = (ma, ten, cau) => ({ ma, ten, cau, mat: MAT[ma] });
 // Khóa là mã mốc. Ngoài ra: 'UI-05' cảnh tỉnh dậy, 'sua-KH05' lúc nộp đủ vật liệu Xưởng, 'khen-mau' mẫu sống ba sao đầu tiên.
@@ -20,26 +20,26 @@ export const CANH = {
   ],
   'C1.2': [], // cảnh không chữ, dựng ở ui/man/neo.mjs
   'C1.4': [
-    c('VO_ING_12', 'Ingrid', 'Chuyện cảm ơn để sau. Cho tôi mượn cái cờ lê.'),
+    c('VO_ING_01', 'Ingrid', 'Thôi, cảm ơn để sau đi, đưa tôi cái cờ lê cái đã.'),
     c('VO_ING_13', 'Ingrid', 'Vỏ thủng. Dây đứt. Máy nằm im cả. Được, vẫn cứu được.'),
   ],
   'sua-KH05': [
     c('VO_ING_07', 'Ingrid', 'Trời ạ, bo mạch gì mà cháy quá nửa rồi. Thôi thôi, đưa hết đây.'),
   ],
   'C1.6': [
-    c('VO_LIN_19', 'Linh', 'Cảm ơn nha! Tôi nằm trong đó bao lâu rồi? Còn ai nữa không?'),
+    c('VO_LIN_04', 'Linh', 'Ôi cảm ơn đã kéo tôi về nha! Mà tôi mới dậy là nói nhiều lắm đó, xin lỗi trước.'),
     c('VO_LIN_23', 'Linh', 'Sửa bộ đàm với cảng đi. Ngoài kia có khách mà mình gọi không được.'),
   ],
   'C1.7': [
     c('VO_LIN_06', 'Linh', 'A lô, trạm Ember đây, chúng tôi còn sống, cảng đang mở.'),
-    c('VO_LIN_24', 'Linh', 'Bến mở đủ ba cửa. Ai nghe được thì ghé.'),
+    c('VO_LIN_15', 'Linh', 'Trạm mở đủ ba cửa rồi nha, ai nghe được thì ghé chơi!'),
   ],
   'khen-mau': [c('VO_ING_04', 'Ingrid', 'Ồ, còn nguyên cơ à, bắt khéo đấy. Đừng có nướng nó thành vụn nhé.')],
   // Chỉ phát khi Linh về trước đơn đầu (bản lưu cũ): đã có người dịch nên không có tàu líu ríu.
   'C1.8': [
     c('VO_TIK_C18_1', 'Tikko', 'Hàng ngon ghê! Mà Tikko không thích mắc nợ đâu, Tikko trả thêm một chuyện nha?'),
-    c('VO_TIK_C18_4', 'Tikko', 'Trong cái trạm vỡ kia có Con Ôm Sáng ngủ. Tàu Oru đi vòng hết.'),
-    c('VO_TIK_C18_5', 'Tikko', 'Người trạm đèn muốn cái sáng thì đi cửa này. Tikko vẽ rồi.'),
+    c('VO_TIK_C18_2', 'Tikko', 'Này, trong xác Cinder ấy, có con to lắm, nó ôm khư khư cái lõi, tàu Oru né hết.'),
+    c('VO_TIK_C18_6', 'Tikko', 'Muốn lấy lõi thì đi cửa này. Tikko vẽ rồi, vẽ đẹp nữa.'),
     c('VO_ING_14', 'Ingrid', 'Lõi ở khoang máy hả? Đúng thứ động cơ mình đang thiếu.'),
   ],
   // Linh đọc hình vẽ Tikko để lại. Không tự xếp hàng, chèn vào cảnh C1.6 (canhCua).
@@ -47,8 +47,8 @@ export const CANH = {
     c('VO_LIN_20', 'Linh', 'Khoan, đang nói gì vậy ta? Chữ Oru này tôi học hồi ở phái bộ.'),
     c('VO_LIN_21', 'Linh', 'Để tôi coi hết đã. Đọc sót một nét là sai cả đường đi.'),
     c('VO_EMB_12', 'Trạm Ember', 'Đang phát lại bản ghi tối đầu.'),
-    c('VO_TIK_C18_4', 'Tikko', 'Trong cái trạm vỡ kia có Con Ôm Sáng ngủ. Tàu Oru đi vòng hết.'),
-    c('VO_TIK_C18_5', 'Tikko', 'Người trạm đèn muốn cái sáng thì đi cửa này. Tikko vẽ rồi.'),
+    c('VO_TIK_C18_2', 'Tikko', 'Này, trong xác Cinder ấy, có con to lắm, nó ôm khư khư cái lõi, tàu Oru né hết.'),
+    c('VO_TIK_C18_6', 'Tikko', 'Muốn lấy lõi thì đi cửa này. Tikko vẽ rồi, vẽ đẹp nữa.'),
     c('VO_LIN_22', 'Linh', 'Chữ này là tên con đó. Tôi tạm dịch là Scrapmaw.'),
     c('VO_ING_14', 'Ingrid', 'Lõi ở khoang máy hả? Đúng thứ động cơ mình đang thiếu.'),
   ],
@@ -58,9 +58,8 @@ export const CANH = {
     c('VO_LIN_25', 'Linh', 'Có! Ember đây! Tụi tôi nghe được!'),
     { ...c('VO_BRA_06', 'Bram', 'Nói lại lần nữa được hông?'), im: 2 }, // im 2 giây sau câu của Linh rồi mới có câu này
     c('VO_LIN_26', 'Linh', 'Ember đây. Tụi tôi nghe ông.'),
-    c('VO_BRA_07', 'Bram', 'Ờ. Nghe rồi.'),
-    c('VO_BRA_08', 'Bram', 'Rạn vụn tôi chạy đò hoài. Ghi lẹ đi, tôi đọc đường cho mà qua.'),
-    c('VO_LIN_27', 'Linh', 'Có đường qua Rạn vụn rồi.'),
+    c('VO_BRA_04', 'Bram', 'Ối trời, có người thiệt! Lantern ở Vành đai trong, ghi toạ độ lẹ, ui cái lưng.'),
+    c('VO_LIN_09', 'Linh', 'Ý ông ấy là mừng lắm đó. Ủa khoan, trong sóng có một khe qua Rạn vụn nè!'),
   ],
 };
 
