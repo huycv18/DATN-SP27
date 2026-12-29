@@ -43,6 +43,19 @@ Dùng `dt-the-ngang`, đang chọn thì `dt-the-ngang-chon` (chữ và hình d�
 | Chữ | cỡ 14, từ x 58. Tên đậm 700, giá hoặc đủ thiếu đậm 600, thiếu thì `#B3261E` |
 | Tên hai dòng | vẫn đủ chỗ cho dòng giá, dòng cách nhau 14 px |
 
+### Cài đặt, hàng và thanh kéo
+
+Hình mẫu: `art/C/32-ui-dien-thoai/cai-dat.png`. Mọi hàng nằm trên MỘT tấm `dt-khung-nap`, ngăn nhau bằng đường chỉ khâu, không để mỗi hàng một khung: khung cao 48 hở 2 thì viền chồng lên nhau, và nút 48 tràn ra ngoài khung.
+
+| Phần | Số ở 962 x 325 |
+|---|---|
+| Tấm nền | `dt-khung-nap` ở 46, 46, cỡ 610 x 196, danh sách cuộn bên trong |
+| Hàng | cao 49, ngăn bằng nét đứt 1 px `#8C89AB`, nét 5 hở 4 |
+| Hàng đang chọn | `ui/dau-chon.webp` cao 18 ở mép trái, tên mục đậm 800. Hàng khác đậm 600 |
+| Nút `‹` `›` và − + | nhìn 40 x 40, vùng chạm vẫn 48 x 48. `‹` `›` dùng `dt-nut-vai-*`, chữ cỡ 24 đậm 800 |
+| Thanh kéo | rãnh `dt-dai-ranh` cao 18, phần đã kéo `dt-dai-cam`, núm `dt-dai-khoa` 12 x 28. Vùng chạm cao 48 |
+| Số % | cách nút + ít nhất 8 px |
+
 ## Túi đồ mở, vị trí ở 962 x 325
 
 | Mảnh | x, y | Rộng x cao |
