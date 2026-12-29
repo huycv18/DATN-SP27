@@ -256,6 +256,7 @@ export function attackStep(ctx, st, a, dt) {
     }
   } else if (at.phase === 'active') {
     let dam = false;
+    const { x: x0, z: z0 } = v;
     let move = null; // a.dash: con tự lo quãng lao (Scrapmaw), trả { stop, nose, ram, stopOnHit }
     if (at.def.shape === 'line' && !at.def.still && a.dash) move = a.dash(at, dt);
     else if (at.def.shape === 'line' && !at.def.still) {
@@ -270,6 +271,7 @@ export function attackStep(ctx, st, a, dt) {
       v.z = to.z;
     }
     strike(ctx, st, a, move?.nose);
+    if (move?.ram && at.hit) { v.x = x0; v.z = z0; } // trúng người cùng bước thì hãm trước khi chạm (69c)
     if (move?.ram && !at.hit) { // đâm đầu vào vách hay trụ mà không trúng người: hết đòn ngay, không hồi
       a.ram(at, move.ram);
       ctx.events.emit('creature:bump', { id: v.id, speciesId: v.speciesId, x: move.ram.x, z: move.ram.z, dirX: at.dirX, dirZ: at.dirZ });
