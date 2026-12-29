@@ -38,6 +38,16 @@ Lỗi của lượt đầu: đi từ nguyên liệu ra đồ vật. Lượt này
 
 **Người viết:** gd-quan chủ trì, vì món đi từ khách. gd-items góp công thức. gd-story góp lý do từng loại tàu qua đây. Một file: `ban-giao/hang-ban/thiet-ke-hang-ban.md`, viết để Lead đọc một lượt là hiểu, tối đa ba trang.
 
+**Khung ba vai của trạm.** Lead: "Chúng ta vừa sửa chữa, cứu hộ và bán hàng ở trạm".
+
+| Vai | Tàu tới với | Trạm làm gì | Đã có trong GDD | Còn phải nghĩ |
+|---|---|---|---|---|
+| Bán | Còn chạy tốt, sắp hết thứ gì đó | Giao đúng món | Toàn bộ giờ bán | Món từ nhu cầu thật |
+| Sửa | Hỏng thấy được bằng mắt | Giao đúng phụ tùng, rồi làm dịch vụ | Recharging, Hull Repair, Diagnostics (LOCKED D-TRADE-15, 16, D-C1-04) | Nối món với dịch vụ: Bộ vá vỏ đi với Hull Repair, Pin khởi động đi với Recharging |
+| Cứu | Không tự tới được, đang trôi ngoài bãi | Ban ngày tìm thấy, kéo về hoặc mang đồ tới chữa | Kéo buồng ngủ đông, hành lang thu hồi | Một tàu cứu được ban ngày thì tối thành khách, trả hậu hoặc thành khách quen |
+
+Vai Cứu nối ban ngày với ban đêm, là chỗ game hiện còn thiếu. Nhưng nó là nội dung mới, có thể vượt MVP: tài liệu phải tách rõ phần làm được ngay bằng cơ chế đang có và phần để sau, kèm ước lượng công.
+
 **Chưa vẽ gì cho tới khi Lead duyệt tài liệu.**
 
 ## Đề gốc
