@@ -50,11 +50,11 @@ Cập nhật lần cuối: 2026-12-23, theo gói bàn giao 22/12 (GD-SRC-01). B�
 
 Các sim trước 22/12 chạy trên luật giao thùng, túi tính Khối và bắt bằng lưới nên hết hiệu lực (P-GDM-06). Sim đang dùng là `sim/chuong-1.mjs`, bản in ở `tools/ket-qua/sim-chuong-1.md`. Đây là phép tính trên mô hình, chưa phải playtest.
 
-| Chỉ số, một người | Mục tiêu | Sim 29/12/2026 (dòng Một chuyến và Thất bại giữ số 24/12) |
+| Chỉ số, một người | Mục tiêu | Sim 29/12/2026 |
 |---|---|---|
-| Cả chương 1, người trung bình | 90 đến 120 phút | 93 (chỉ van) đến 118 (thêm Oxy, Cargo) |
-| Cả chương 1, người mới và người giỏi, chỉ van | Như trên | 155 và 80 |
-| Một chuyến | 4 đến 6 phút | 4,0 đến 5,7 |
-| Thất bại, cẩn thận và tham | Dưới 5% và 15 đến 40% | 0 đến 1% và 22%, 44% khi không chừa Oxy |
+| Cả chương 1, người trung bình | 90 đến 120 phút | 93 (chỉ van) đến 117 (thêm Oxy, Cargo) |
+| Cả chương 1, người mới và người giỏi, chỉ van | Như trên | 123 và 80 |
+| Một chuyến | 4 đến 6 phút | 3,8 đến 5,8 |
+| Thất bại, cẩn thận và tham | Dưới 5% và 15 đến 40% | Cẩn thận 0 đến 4%. Tham 3% bay gần, 43% nhắm xa. Không chừa Oxy 17% và 66% |
 | Tally một phiên thường | Gói ước lượng 1.346 | 1.363 |
-| Phần ngoài trời | Khoảng 60% | 46 đến 53%, chưa đạt |
+| Phần ngoài trời | Khoảng 60% | 45 đến 52%, chưa đạt |
