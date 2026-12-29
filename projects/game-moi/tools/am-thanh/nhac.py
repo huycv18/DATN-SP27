@@ -74,6 +74,13 @@ def xuat_not(he):
     so['ngoai']['vang'] = [round(dai * 1.12, 2), som, sang, 0.8]
     so['ngoai']['loc'] = {'nha': 1600}  # lớp Nhà nghe như vọng từ trong trạm ra
     so['tram']['muc'], so['ngoai']['muc'] = tron(he['BGM_Station_Day_A']), tron(he['BGM_Wake_Near_A'])
+    for ten, (ham, dich) in CHANG_3.items():
+        lop = ham()
+        b = next(iter(lop.values()))[0]
+        tong = sum(x for _, x in lop.values())
+        so[ten] = {'dai': b.n / SR, 'vang': b.thong_so_vang, 'muc': tron(he_muc([tong], dich)),
+                   'lop': {t: sorted(([tron(e[0]), e[1], *map(tron, e[2:])] for e in ban.not_), key=lambda e: e[0]) for t, (ban, _) in lop.items()}}
+        print(f'{ten}: {b.n / SR:.1f} s, ' + ', '.join(f'{t} {len(v)} nốt' for t, v in so[ten]['lop'].items()) + f", mức {so[ten]['muc']}")
     ma = '// Sinh bởi tools/am-thanh/nhac.py, đừng sửa tay. Một nốt: [giây, nhạc cụ, mức, lệch trái phải, gửi vang, ...tham số của nhạc cụ].\n'
     ma += 'export default ' + json.dumps(so, separators=(',', ':')) + ';\n'
     (GOC_TEP / 'greybox-web' / 'src' / 'am-thanh' / 'nhac-a.mjs').write_text(ma, encoding='utf-8', newline='\n')
@@ -401,6 +408,107 @@ def khoang_b():
         xa.dat(chuong(hz(52), 0.9, 4.5), p, 0.12, 0.2, 1.0)
         xa.dat(trong_cham(hz(28), 0.9, 1.0), p, 0.2, 0, 0.5)
     return [b.xong(4.5, 120, 3000) * k for b, k in zip((gan, giua, xa), (1, 0.7, 0.45))]  # hai lớp thêm không được lấn nền
+
+
+# ---- Bốn bài chặng 3 (GD-140, am-nhac.md 4): chỉ có trong game, không xuất WAV ----
+# Mỗi bài trả về {lớp: Ban}. Các lớp của một bài cùng độ dài, chạy song song, game chỉ mở đóng.
+
+def _cac_lop(bai, giay, phach, ten):
+    return {t: Ban(f'{bai}-{t}', giay, phach) for t in ten}
+
+
+def boss():
+    """Scrapmaw, 120 nhịp, 8 ô: chủ đề đảo ngược (Rê Sol Đô Mi) ép xuống quãng trầm. Lõi lộ thì đổi sang lớp 'loi'."""
+    L = _cac_lop('boss', 16.0, 32, ('nen', 'neo1', 'neo2', 'neo3', 'loi'))
+    r = L['nen'].r
+    dao = [38, 31, 36, 40]
+    for o in range(8):
+        dau = o * 4
+        for k in range(8):  # trầm đi móc đơn trên Rê, cuối ô nhích nửa cung cho gắt
+            L['nen'].dat(bass(hz(39 if k == 7 and o % 2 else 38), 0.22, 0.9 if k % 2 == 0 else 0.55), dau + k / 2, 0.22, 0, 0.05)
+        for p in (0, 2):
+            L['nen'].dat(trong_cham(46, 0.95, 0.22), dau + p, 0.3, 0, 0.15)
+        L['nen'].dat(men(L['nen'].r, hz(dao[o % 4] + 12), 1.8, 0.9, 420, 0.3, 0.6), dau, 0.16, 0, 0.3)
+        for p in (1, 3):  # neo 1: trống đáp và chổi gõ
+            L['neo1'].dat(trong_cham(62, 0.8, 0.14), dau + p, 0.2, 0.2, 0.2)
+        for k in range(8):
+            L['neo1'].dat(xat(L['neo1'].r, 0.05, 5000, 9000, 0.9 if k % 2 else 0.6), dau + k / 2 + 0.01, 0.045, 0.35, 0.05)
+        for p, i in [(0, 0), (0.75, 1), (1.5, 2), (2.5, 3), (3.25, 0)]:  # neo 2: mõ gỗ lảy chủ đề đảo, lệch phách
+            L['neo2'].dat(moc(hz([50, 43, 48, 52][(i + o) % 4]), 0.8, 0.18), dau + p, 0.13, -0.3, 0.2)
+        for m, ben in [(50, -0.5), (51, 0.5)]:  # neo 3: dây căng chỏi nửa cung, giật mỗi ô
+            L['neo3'].dat(men(L['neo3'].r, hz(m), 0.9, 0.8, 1300, 0.08, 0.7), dau + 2.5, 0.07, ben, 0.3)
+        for p in range(4):  # lõi lộ: bốn cú mỗi ô, chủ đề quay xuôi, đi lên
+            L['loi'].dat(trong_cham(50, 0.9, 0.16), dau + p, 0.28, 0, 0.1)
+        L['loi'].dat(dan_phim(hz([62, 69, 64, 60][o % 4]), 0.9, 0.9), dau, 0.2, 0.15, 0.3)
+        L['loi'].dat(dan_phim(hz([62, 69, 64, 60][o % 4] + 12), 0.4, 0.7), dau + 2.5, 0.12, -0.2, 0.3)
+        for k in range(16):
+            L['loi'].dat(xat(L['loi'].r, 0.04, 3500, 8000, r.uniform(0.5, 0.9)), dau + k / 4, 0.035, -0.3, 0.05)
+    return {t: (b, b.xong(1.4, 40, 2200)) for t, b in L.items()}
+
+
+def cang():
+    """Giờ giao thương, 108 nhịp, 16 ô: cùng chủ đề, tươi và đung đưa. Tàu đậu thêm thì thêm lớp, không dồn dập."""
+    O = {'F': [53, 57, 60, 64], 'Dm': [50, 57, 60, 65], 'Gm': [50, 55, 58, 65], 'C': [52, 58, 62, 64], 'Bb': [50, 57, 58, 65], 'Am': [52, 55, 60, 64]}
+    GOC = {'F': 41, 'Dm': 38, 'Gm': 43, 'C': 36, 'Bb': 46, 'Am': 45}
+    nhip = 'F Dm Gm C F Dm Bb C Bb Am Gm C F Dm Gm C'.split()
+    L = _cac_lop('cang', 64 * 60 / 108, 64, ('nen', 'tau1', 'tau2', 'tau3'))
+    r = L['nen'].r
+    le = 2 / 3
+    for i, ten in enumerate(nhip):
+        dau = i * 4
+        for p, luc in [(le, 0.7), (1 + le, 0.55), (2 + le, 0.75), (3 + le, 0.5)]:  # phím điện đánh lệch phách
+            for j, m in enumerate(O[ten][1:]):
+                L['nen'].dat(dan_phim(hz(m), 0.28, luc * r.uniform(0.85, 1)), dau + p + j * 0.012, 0.13, -0.3 + 0.2 * j, 0.2)
+        for p, m in [(0, GOC[ten]), (2, GOC[ten] + 7)]:
+            L['nen'].dat(bass(hz(m), 0.45, 0.85), dau + p, 0.22, 0, 0.03)
+        for p in (1, 3):
+            L['nen'].dat(xat(L['nen'].r, 0.14, 1400, 5500, 0.9), dau + p, 0.1, -0.1, 0.2)
+        for p in range(4):  # tàu thứ hai: lắc đều và trống nhỏ
+            L['tau2'].dat(xat(L['tau2'].r, 0.06, 6000, 11000, 0.6), dau + p, 0.05, 0.4, 0.05)
+            L['tau2'].dat(xat(L['tau2'].r, 0.06, 6000, 11000, 0.9), dau + p + le, 0.05, 0.45, 0.05)
+        for p in (0, 2 + le):
+            L['tau2'].dat(trong_cham(56, 0.8, 0.14), dau + p, 0.12, 0, 0.05)
+    # Tàu đầu tiên: mõ gỗ chơi chủ đề Rê La Mi Đô theo kiểu đung đưa, hỏi rồi đáp.
+    cau = [(0, 0, 74), (0, le, 81), (0, 1 + le, 76), (0, 3, 72), (1, le, 74), (1, 2, 77), (2, 0, 74), (2, le, 81), (2, 1 + le, 79), (2, 3, 76), (3, le, 72), (3, 2, 76)]
+    for o0 in (0, 4, 8, 12):
+        for o, p, m in cau:
+            L['tau1'].dat(moc(hz(m + (-2 if o0 == 8 else 0)), r.uniform(0.7, 1), 0.3), (o0 + o) * 4 + p, 0.17, 0.3, 0.3)
+    for o, p, m, d in [(1, 0, 69, 2), (3, 0, 72, 2.5), (5, 0, 74, 2), (7, 0, 76, 2), (9, 0, 77, 2), (11, 0, 76, 2.5), (13, 0, 74, 1.5), (13, 2, 77, 1.5), (15, 0, 72, 3)]:
+        L['tau3'].dat(huyt(L['tau3'].r, hz(m), d * 60 / 108, 0.8), o * 4 + p, 0.09, -0.25, 0.3)
+    return {t: (b, b.xong(1.0, 35, 4000)) for t, b in L.items()}
+
+
+def cinder():
+    """Station Cinder, 60 nhịp: đúng nhạc cụ của trạm Ember nhưng thấp hơn một chút, lệch nhau và thiếu nốt."""
+    L = _cac_lop('cinder', 32.0, 32, ('nen', 'phim', 'may'))
+    r = L['phim'].r
+    lech = lambda m: hz(m - 0.28 + r.uniform(-0.09, 0.09))  # thấp chừng 28 cent, mỗi nốt một kiểu
+    for i, m in enumerate([38, 34, 31, 33]):
+        L['nen'].dat(men(L['nen'].r, lech(m), 8.0, 0.8, 380, 3.0, 3.5), i * 8, 0.2, 0, 0.3)
+        L['nen'].dat(men(L['nen'].r, lech(m + 19), 6.0, 0.6, 700, 3.0, 3.0), i * 8 + 1.5, 0.05, 0.4, 0.5)
+    # Chủ đề mất nốt: Rê La Mi (thiếu Đô), rồi Rê _ Mi, hợp âm trạm cụt một chân.
+    for p, m, d in [(1, 62, 2.0), (2.6, 69, 1.6), (4.3, 64, 3.5), (11, 62, 2.0), (14.2, 64, 3.0), (19, 53, 3.0), (19.05, 60, 3.0), (25, 69, 1.2), (27.5, 62, 3.5)]:
+        L['phim'].dat(dan_phim(lech(m), d, 0.55), p, 0.2, r.uniform(-0.4, 0.4), 0.8, 0.05)
+    L['phim'].dat(moc(lech(76), 0.45, 0.5), 8.4, 0.08, 0.5, 0.9, 0.05)
+    L['phim'].dat(moc(lech(74), 0.3, 0.5), 22.7, 0.08, -0.5, 0.9, 0.05)
+    for i in range(8):  # máy còn chạy dở: phụt hơi và cạch sắt, cứ bốn giây một lần
+        L['may'].dat(xat(L['may'].r, 1.4, 250, 1400, 0.8, 0.5), i * 4 + 0.3, 0.07, -0.5, 0.4)
+        L['may'].dat(trong_cham(70, 0.6, 0.07), i * 4 + 2.1 + (0.35 if i % 3 == 2 else 0), 0.11, 0.55, 0.6)
+    return {t: (b, b.xong(3.2, 90, 2200)) for t, b in L.items()}
+
+
+def menu():
+    """Menu chính: phím điện một mình, nhịp tự do, rất thưa."""
+    L = _cac_lop('menu', 48.0, 48, ('phim',))
+    for p, m, d, luc in [(1, 62, 3.0, .7), (3.4, 69, 2.5, .6), (6.8, 64, 3.0, .55), (8.1, 60, 4.0, .6),
+                         (15, 50, 4.0, .5), (15.08, 57, 4.0, .45), (19.5, 77, 2.0, .45), (21.2, 76, 3.5, .4),
+                         (28, 62, 2.0, .65), (29.3, 69, 2.0, .6), (31.5, 76, 2.5, .5), (33.6, 72, 4.0, .5),
+                         (40, 46, 5.0, .5), (40.1, 53, 5.0, .45), (42.8, 74, 3.0, .45)]:
+        L['phim'].dat(dan_phim(hz(m), d, luc), p, 0.22, (m - 64) / 40, 0.6, 0.02)
+    return {t: (b, b.xong(3.0, 80, 3000)) for t, b in L.items()}
+
+
+CHANG_3 = {'boss': (boss, -21)}  # LUFS khi bật đủ lớp, như hai bài cũ
 
 
 # ---- Chuẩn mức và ghi ----

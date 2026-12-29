@@ -431,16 +431,30 @@ export function createAmThanh(ctx, {
     return ra;
   }
 
-  // Nhạc chỉ có khi đang chơi một bản lưu. Cinder, trận Scrapmaw và cảnh tỉnh dậy để lặng (Cinder, boss, cảng có bài riêng ở chặng 3).
+  // Bài và lớp theo chỗ đứng (am-nhac.md 3, 4). Chưa vào bản lưu nào là menu chính. Cảnh tỉnh dậy để lặng.
   function capNhac(m) {
     const bat = m.nhac !== 0 && m.tong !== 0;
     const p = ctx.player;
     const boss = ctx.boss && ['p1', 'transition', 'p2'].includes(ctx.boss.state);
     let bai = null;
+    let lop;
     const cau = cauDangHien();
-    if (ctx.game && !cau.includes(CANH['UI-05'][0].ma)) { // cảnh tỉnh dậy không có nhạc
-      if (noiO() !== 'trip') bai = 'tram';
-      else if (dangBay() && ctx.map?.scene === 'wake' && !boss) bai = 'ngoai';
+    if (!ctx.game) bai = 'menu';
+    else if (cau.includes(CANH['UI-05'][0].ma)) bai = null;
+    else if (noiO() === 'port') {
+      bai = 'cang';
+      const tau = (ctx.trade?.docks ?? []).filter((d) => d.ship?.state === 'docking' || d.ship?.state === 'waiting').length;
+      lop = { tau1: +(tau >= 1), tau2: +(tau >= 2), tau3: +(tau >= 3) };
+    } else if (noiO() !== 'trip') bai = 'tram';
+    else if (dangBay() && ctx.map?.scene === 'wake' && !boss) bai = 'ngoai';
+    else if (dangBay() && ctx.map?.scene === 'cinder') {
+      const c6 = ctx.map.zones?.find((z) => z.id === 'C6');
+      if (boss) { // lặng tới khi Scrapmaw động đậy, mỗi neo vỡ thêm một lớp, lõi lộ thì đổi đoạn
+        bai = 'boss';
+        const vo = (ctx.boss.anchors ?? []).filter((a) => a.broken).length;
+        const lo = ctx.boss.exposed > 0;
+        lop = { neo1: +(vo >= 1), neo2: +(vo >= 2 && !lo), neo3: +(vo >= 3 && !lo), loi: +lo };
+      } else if (!(c6 && p.x >= c6.minX && p.x <= c6.maxX && p.z >= c6.minZ && p.z <= c6.maxZ)) bai = 'cinder'; // trong phòng lõi: lặng trước trận, lõi ngân sau trận
     }
     const ngoai = bai === 'ngoai';
     const cua = ctx.map?.spawn;
@@ -450,7 +464,8 @@ export function createAmThanh(ctx, {
       khu: ngoai ? khuTai(ctx.map, p.x, p.z)?.id ?? null : null,
       nguy: ngoai && (ctx.creatures ?? []).some((c) => (c.state === 'alert' || c.state === 'attack') && Math.hypot(c.x - p.x, c.z - p.z) < SO_NHAC.NGUY),
       cuaXa: ngoai && cua ? Math.hypot(p.x - cua.x, p.z - cua.z) : null,
-      con: ngoai ? p.oxygen / p.oxygenMax : 1,
+      con: noiO() === 'trip' && p.oxygenMax ? p.oxygen / p.oxygenMax : 1,
+      lop,
       khoang: g?.rooms, phong: noiO() === 'station' ? ctx.tram?.phong : null,
       cau: cauNhan(ngoai),
       dung: !!ctx.debug?.paused,

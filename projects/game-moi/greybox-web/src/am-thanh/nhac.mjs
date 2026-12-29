@@ -1,7 +1,8 @@
 // Nhạc nền theo chỗ đứng (GD-140, gdd/he-thong/am-nhac.md): chọn bài, mở đóng lớp, khoảng lặng, câu nhấn. Phát tiếng ở nhac-may.mjs.
 // Mọi số ở đây là PROPOSED. Giờ tính theo đồng hồ âm thanh, nên ẩn tab thì đồng hồ đứng theo.
 export const SO = Object.freeze({
-  MUC: { tram: 0.6, ngoai: 0.35 }, // để nhạc nằm dưới SFX và tiếng thép ở thanh mặc định
+  MUC: { tram: 0.6, ngoai: 0.35, boss: 0.35, cang: 0.45, cinder: 0.4, menu: 0.6 }, // để nhạc nằm dưới SFX và tiếng thép ở thanh mặc định
+  VAO_CINDER: 4, // giây lặng từ ngoài vào Cinder, rồi phím điện mới vọng tới
   VAO: { nen: 4, chude: 2, giua: 6, xa: 8 }, // giây một lớp vào hay ra
   NGHI_CHU_DE: [40, 90], LANG: [20, 40], NGHI_TRAM: [15, 30],
   RA_NGOAI: [5, 8], // lặng sau cửa khí
@@ -52,7 +53,7 @@ export function createNhac({ ac, dich, nap = napMacDinh, ngau = Math.random }) {
   let am = null;
   let kho;
   let cu = null; // bài đang phát
-  let ten = null; // 'tram' | 'ngoai' | null đang muốn
+  let ten = null; // một khóa của nhac-a.mjs, hoặc null
   let choToi = 0; // chưa tới giờ này thì chưa mở bài
   let baiTruoc = null; // bài gần nhất, qua cửa khí có một đoạn không bài nào
   let roiLuc = -9; // lúc rời trạm
@@ -140,8 +141,9 @@ export function createNhac({ ac, dich, nap = napMacDinh, ngau = Math.random }) {
   return {
     /** Đang ở bài nào, pha nào, còn lặng bao lâu. Cho trang nghe thử. */
     trangThai: () => ({ bai: ten, pha: pha?.loai ?? null, cho: Math.max(0, choToi - ac.currentTime) }),
-    /** canh: { bat, bai, khu, nguy, cuaXa (u tới cửa Ember), con (phần Oxy còn), khoang, phong, cau (tên câu nhấn vừa có), dung, noi } */
-    cap({ bat = true, bai = null, khu: khuThat = null, nguy = false, cuaXa = null, con = 1, khoang = null, phong = null, cau = [], dung: tamDung = false, noi = false } = {}) {
+    /** canh: { bat, bai, khu, nguy, cuaXa (u tới cửa Ember), con (phần Oxy còn), khoang, phong, cau (tên câu nhấn vừa có), dung, noi,
+     * lop: mức từng lớp của bài chặng 3 (boss, cang), lớp không ghi thì mở } */
+    cap({ bat = true, bai = null, khu: khuThat = null, nguy = false, cuaXa = null, con = 1, khoang = null, phong = null, cau = [], dung: tamDung = false, noi = false, lop = {} } = {}) {
       if (!bat) { if (cu || kho) dung(); return; }
       if (!thu) {
         if (bai && !dangTai) {
@@ -161,10 +163,12 @@ export function createNhac({ ac, dich, nap = napMacDinh, ngau = Math.random }) {
       const gio = ac.currentTime;
       if (bai !== ten) {
         if (ten === 'tram') roiLuc = gio;
+        const oNhip = 4 * 60 / 84; // mở bán thì vào từ đầu ô nhịp kế của bài trạm
+        const choCang = bai === 'cang' && ten === 'tram' && cu ? cu.goc + Math.ceil((gio - cu.goc) / oNhip) * oNhip - gio : 0;
         cu?.dong(ten === 'tram' ? 1.5 : 2);
         cu = null;
         ten = bai;
-        choToi = gio + (bai === 'ngoai' && baiTruoc === 'tram' ? trong(SO.RA_NGOAI) : 0);
+        choToi = gio + (bai === 'ngoai' && baiTruoc === 'tram' ? trong(SO.RA_NGOAI) : bai === 'cinder' && baiTruoc === 'ngoai' ? SO.VAO_CINDER : choCang);
         baiTruoc = bai ?? baiTruoc;
         pha = null;
         soVong = 0;
@@ -173,12 +177,13 @@ export function createNhac({ ac, dich, nap = napMacDinh, ngau = Math.random }) {
       }
       // Cửa khí đóng: nhạc trạm đục dần rồi mới tắt. Lọc mở lại trước khi nền ngoài vào.
       const roi = ten !== 'tram' && gio < roiLuc + 1.5;
-      const duc = roi || tamDung ? 500 : ten === 'ngoai' && con <= 0.25 ? 600 : 20000; // Oxy thấp: nghe như qua nước
+      const duc = roi || tamDung ? 500 : ten !== 'tram' && con <= 0.25 ? 600 : 20000; // Oxy thấp: nghe như qua nước
       duong(tamDung ? 1 / 3 : noi ? 0.5 : 1, duc);
       nhan(cau, gio);
       if (nguy) nguyToi = gio + SO.GIU_NGUY;
       if (!ten || gio < choToi) return;
       const b = thu.bai[ten];
+      if (!b) return; // bài chưa có nốt thì lặng
       if (!cu) {
         cu = thu.moBai(ac, { ...b, muc: b.muc * SO.MUC[ten] }, loc, {
           tu: ten === 'ngoai' ? b.dai - 2.5 : 0, // vào trước đầu vòng một chút cho đủ nền dây
@@ -197,6 +202,12 @@ export function createNhac({ ac, dich, nap = napMacDinh, ngau = Math.random }) {
         }
         lopTram(khoang, phong);
         cu.lich(Math.min(gio + TRUOC, pha.het));
+        return;
+      }
+      if (ten !== 'ngoai') {
+        const tat = con <= 0.1 ? 0.12 : 1; // gần hết Oxy thì nhạc gần như tắt
+        for (const l of Object.keys(b.lop)) cu.muc(l, (lop[l] ?? 1) * tat, 0.4);
+        cu.lich(gio + TRUOC);
         return;
       }
       const veNha = cuaXa !== null && cuaXa < SO.GAN_NHA;
