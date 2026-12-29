@@ -1,6 +1,6 @@
 # Ba hình cho phần mở đầu (GD-166)
 
-Có hình cho cảnh sửa neo xong, tờ Tikko vẽ trong Sổ tay và bong bóng của Tikko lúc chưa ai dịch. Xem trước: `art/C/34-mo-dau/to-canh-neo.png` và `to-bong.png`. GDM duyệt 2026-12-29, Dev nối được.
+Có hình cho cảnh sửa neo xong, tờ Tikko vẽ trong Sổ tay và bong bóng của Tikko lúc chưa ai dịch. Xem trước: `art/C/34-mo-dau/to-canh-neo.png` và `to-bong.png`. GDM duyệt cảnh neo và tờ vẽ 2026-12-29. Bong bóng bản vẽ lại chờ Lead duyệt.
 
 | Hình | File trong `greybox-web/anh/` | Cỡ | Nơi dùng |
 |---|---|---|---|
@@ -47,4 +47,6 @@ Nhìn lần đầu giống lò xo quấn quanh cái đèn, trên đầu có bán
 
 - Cỡ nhỏ nhất còn đọc được là rộng 90 px màn. Nên để từ 120 px.
 - Đuôi chỉ xuống góc trái, chót ở (30, 127) của ô. Đừng lật ngang, hình bên trong sẽ lật theo.
+- Bản vẽ lại 2026-12-29: mọi hình cùng nét mực với tàu và kiện hàng, thay bản đầu bị Lead chê lẫn hai kiểu. File, số ô và cỡ ô giữ nguyên, không phải sửa mã.
+- Chân dung Tikko ba nét mặt (vui, sốt ruột, chào) ở `art/C/34-mo-dau/chan-dung-tikko-*.png`, cao 480 px, nền trong. Dùng được cho wiki và khung thoại.
 - Khi đã có người dịch thì bỏ bộ này, dùng bong bóng chữ như cũ.
