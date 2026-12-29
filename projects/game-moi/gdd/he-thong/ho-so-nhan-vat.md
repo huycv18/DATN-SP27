@@ -190,6 +190,11 @@ Không làm phiền người chơi:
 5. Không tìm được đường hoặc quá giờ dự kiến 5 giây thì bỏ việc, về chỗ làm. Lúc vào cảnh trạm, NPC đã đứng sẵn ở chỗ theo buổi, không diễn đường đi.
 6. Co-op: máy host quyết chỗ đứng và việc đang làm, mọi máy thấy như nhau. Ngoái nhìn tính theo người chơi gần nhất.
 
+Ingrid mang theo gì và chiếm bao nhiêu chỗ (`art/C/37-ingrid-3d/README.md`):
+
+- Cờ lê lớn 0,8 u để lại ở Xưởng, dựa cạnh chỗ làm. Rời phòng thì đi tay không, không vác, không kéo lê.
+- Ingrid ngang 0,67 u tính cả hai tay, tay dang chừng 20 độ khi đi. Qua cửa thì đi giữa cửa. Đứng cạnh người khác thì tâm hai người cách nhau ít nhất 0,9 u.
+
 Ví dụ: chiều ngày 2, Ingrid gõ xong một lượt búa rồi đi ra Trung tâm. Gặp Linh ở giữa đường, hai người nhìn nhau 3 giây. Việt chạy tới, Ingrid chỉ liếc theo. Việt bấm nói thì Ingrid dừng và quay lại.
 
 ### 2b.3 Thương nhân The Veyl (TR-1 đến TR-5)
