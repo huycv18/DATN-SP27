@@ -165,4 +165,4 @@ Mã lớn nhất đã cấp: GD-129
 | GD-158 | game-moi | Bản đồ phóng bằng hai ngón trên điện thoại, vùng đã mở giữ qua ngày. Đề `projects/game-moi/briefs/dot63-ban-do.md` | Tech Lead giao một Dev | Lead chơi hai ngày liền | done (bản 142), chờ Lead thử |  |
 | GD-159 | game-moi | Bảng cheat: nhảy tiến trình, Tally và đồ, vũ khí, lúc bay, trận và Cảng. Đề `projects/game-moi/briefs/dot64-bang-cheat.md` | Tech Lead giao một Dev | GDM soi năm thẻ, Lead dùng thử | done (bản 142), chờ Lead thử |  |
 | GD-160 | game-moi | Camera điện thoại thôi lắc: bám sát người, bỏ nhìn trước và trượt theo ngắm. Đề `projects/game-moi/briefs/dot65-camera-va-di-chay.md` phần A | Dev 1 | Phép đo lắc dưới 45 px, Lead hết chóng mặt | done (bản 141), chờ Lead xem còn chóng mặt không |  |
-| GD-161 | game-moi | Tách đi bộ và chạy trong trạm: giữ Shift, nút Chạy trên điện thoại. Cùng đề, phần B | Tech Lead giao | Lead chơi thử | done (bản 142), nút Chạy còn mượn hình Dash |  |
+| GD-161 | game-moi | Tách đi bộ và chạy trong trạm: giữ Shift, nút Chạy trên điện thoại. Cùng đề, phần B | Tech Lead giao | Lead chơi thử | done (bản 142, 143) |  |
