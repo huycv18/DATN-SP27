@@ -5,7 +5,7 @@ import { test, assert, busGia, cho as choPhep } from './khung.mjs';
 import * as thoai from '../src/data/thoai.mjs';
 import { datNhap } from '../src/data/nhan-phim.mjs';
 import * as trade from '../src/trade/index.mjs';
-import { planMenu, stageOf } from '../src/trade/menu.mjs';
+import { planMenu, stageOf, productName } from '../src/trade/menu.mjs';
 import { SO_TAM } from '../src/trade/so-tam.mjs';
 import { napC1 } from '../src/data/chuong-1.mjs';
 import { createCamera, datRong, RONG_CHUAN } from '../src/core/camera.mjs';
@@ -149,20 +149,21 @@ test('điện thoại 962 x 325: mọi chữ trong cảnh đủ 14 px thật, th
   const t = mo(ctx, THUONG);
   const px = 1080 / 325;
   const ve = () => {
-    const [ra, the, luu] = [[], [], []];
+    const [ra, the, luu, tron] = [[], [], [], []];
     let m = { x: 0, y: 0, k: 1 };
     const lam = {
       save: () => luu.push(m), restore: () => { m = luu.pop(); },
       translate: (x, y) => { m = { ...m, x: m.x + x * m.k, y: m.y + y * m.k }; }, scale: (k) => { m = { ...m, k: m.k * k }; },
       rect: (x, y, w, h) => { if (h > 60) the.push({ x: m.x + x * m.k, y: m.y + y * m.k, w: w * m.k, h: h * m.k }); },
       measureText: (s) => ({ width: s.length * 11 }),
+      arc: (x, y, r) => tron.push({ x: m.x + x * m.k, y: m.y + y * m.k, r: r * m.k }),
     };
     const g = new Proxy({}, {
-      get: (o, k) => (k in o ? o[k] : k === 'fillText' ? (s, x) => ra.push({ s, x: (m.x + x * m.k) / px, co: (Number(/(\d+(?:\.\d+)?)px/.exec(o.font)[1]) * m.k) / px }) : lam[k] ?? (() => ({ addColorStop() {} }))),
+      get: (o, k) => (k in o ? o[k] : k === 'fillText' ? (s, x, y, rong) => ra.push({ s, rong, k: m.k, y: m.y + y * m.k, x: (m.x + x * m.k) / px, co: (Number(/(\d+(?:\.\d+)?)px/.exec(o.font)[1]) * m.k) / px }) : lam[k] ?? (() => ({ addColorStop() {} }))),
       set: (o, k, v) => { o[k] = v; return true; },
     });
     drawPort(g, createCamera(), ctx, 1);
-    return { ra, the };
+    return { ra, the, tron };
   };
   try {
     Object.assign(globalThis, { innerWidth: 962, innerHeight: 325 });
@@ -184,6 +185,21 @@ test('điện thoại 962 x 325: mọi chữ trong cảnh đủ 14 px thật, th
     assert.ok(xNhan('CGO-161:1') > xNhan('CGO-101'), 'nhãn chưa né ô sao');
     Object.assign(t, { orders: don, hand: null, counter: [null, null, null] });
     const chu = (v) => v.ra.map((r) => r.s);
+    // GD-183: bảy tên món, đồng hồ tàu vội không đè chữ và chữ không tràn khỏi thẻ.
+    for (const p of ctx.c1.TradeProduct) {
+      t.orders = don.map((d, i) => ({ ...d, key: p.TradeProductID >= 'CGO-16' ? `${p.TradeProductID}:3` : p.TradeProductID, dock: i }));
+      const v = ve();
+      const ten = v.ra.filter((r) => r.s === productName(ctx, p.TradeProductID));
+      assert.ok(ten.length >= 3, p.TradeProductID);
+      for (const r of ten) {
+        const phai = r.x * px + Math.min(r.rong ?? Infinity, r.s.length * 11) * r.k;
+        const the = v.the.find((c) => r.x * px >= c.x && r.x * px < c.x + c.w && r.y >= c.y && r.y < c.y + c.h);
+        if (!the) continue; // nhãn quầy không nằm trong thẻ
+        assert.ok(phai <= the.x + the.w, `${r.s} tràn thẻ`);
+        for (const c of v.tron) assert.ok(!(c.x + c.r > r.x * px && c.x - c.r < phai && c.y + c.r > r.y - 10 * r.k && c.y - c.r < r.y + 10 * r.k), `${r.s} bị đè ${JSON.stringify(c)}`);
+      }
+    }
+    t.orders = don;
     // GD-166: cảng một dock thì thẻ đơn dock 2 né xuống dưới bóng đã dời sang phải (thẻ cao nhất là thẻ đơn).
     const yThe = () => Math.min(...ve().the.filter((r) => r.x > 2000).map((r) => r.y));
     const [chang, cu] = [t.stage, ctx.game.milestones];

@@ -190,7 +190,7 @@ function phong(g, x, y, f, ve) {
 }
 
 // Chữ có viền tối, trả về bề rộng. canh: left, center, right.
-function chu(g, s, x, y, { co = 20, dam = 600, mau = MAU.chu, canh = 'left', vien = true } = {}) {
+function chu(g, s, x, y, { co = 20, dam = 600, mau = MAU.chu, canh = 'left', vien = true, rong } = {}) {
   g.font = phongCanvas(co, dam);
   g.textAlign = canh;
   g.textBaseline = 'middle';
@@ -198,10 +198,10 @@ function chu(g, s, x, y, { co = 20, dam = 600, mau = MAU.chu, canh = 'left', vie
     g.lineWidth = 5;
     g.lineJoin = 'round';
     g.strokeStyle = MAU.nen;
-    g.strokeText(s, x, y);
+    g.strokeText(s, x, y, rong);
   }
   g.fillStyle = mau;
-  g.fillText(s, x, y);
+  g.fillText(s, x, y, rong); // rong: chữ dài hơn thì ép hẹp lại, không tràn khỏi thẻ
   g.textAlign = 'left';
   g.textBaseline = 'alphabetic';
   return rongChu(g, s, co);
@@ -477,10 +477,10 @@ function theDonDt(g, x, y, tau, f) {
   nen(g, x, y, THE_DT, CAO_DON_DT);
   veMon(g, x + 8 + 22 * u, y + 6 + 22 * u, (44 * u) / 2.7, don.key);
   const tx = x + 16 + 44 * u;
-  chu(g, tenGon(don.ten), tx, y + 22, { dam: 700 });
+  chu(g, tenGon(don.ten), tx, y + 22, { dam: 700, rong: x + THE_DT - 8 - tx });
   if (don.sao) veSao(g, tx, y + 50, don.sao, 16 * u);
   else if (don.chet) chu(g, '✕ Chết', tx, y + 50, { mau: NGUY });
-  if (tau.voi) dauVoi(g, x + THE_DT - 18, y + 18, 7 * u);
+  if (tau.voi) dauVoi(g, x + THE_DT - 18, y + 48, 7 * u); // hàng sao: hàng trên để trọn cho tên món
   hangCho(g, x, y + CAO_DON_DT - 15, don);
 }
 const caoDvDt = (d) => 72 + (d.rieng ? 26 : 0) + (d.tienDo !== null ? 24 : 0);

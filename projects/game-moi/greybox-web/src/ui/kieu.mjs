@@ -115,7 +115,6 @@ html.cham .ui-goc.dt-may .ui-cang-goi{left:calc((313px + max(32px,env(safe-area-
 html.cham .ui-chi-dan[data-o=cang]{left:calc((313px + max(32px,env(safe-area-inset-left)))*var(--px));transform:none}
 html.cham .ui-goc.dt-may .ui-cang-menu .mon{min-height:calc(34px*var(--px));gap:calc(5px*var(--px));white-space:nowrap}
 html.cham .ui-goc.dt-may .ui-cang-menu .mon .ui-icon{width:calc(30px*var(--px));height:calc(30px*var(--px))}
-html.cham .ui-goc.dt-may .ui-cang-menu .mon.het .ten{display:none}
 html.cham .ui-goc.dt-may .ui-cang-menu .mon :is(b,small){font-size:inherit}
 html.cham .ui-chi-dan{font-size:calc(14px*var(--px))}
 /* Báo cáo phiên trên điện thoại (GD-166): chữ 14 px thật, khung Kiếm được rộng gấp đôi để bóng Tikko đứng cạnh nút. */
@@ -662,12 +661,13 @@ html .ui-goc .ui-man-lop .ui-cb.gon .ui-cb-khoa .dau{width:calc(20px*var(--px));
 html .ui-goc.dt-may:has(.ui-cb.gon)>.ui-chi-dan{left:calc(max(32px,env(safe-area-inset-left))*var(--px));transform:none;bottom:calc(10px*var(--px))}
 
 /* HUD cảng */
-.ui-cang-menu{position:absolute;left:96px;bottom:54px;padding:14px 20px}
-.ui-cang-menu .mon{display:flex;align-items:center;gap:12px;min-height:68px;white-space:nowrap}
+.ui-cang-menu{position:absolute;left:96px;bottom:54px;padding:14px 16px}
+.ui-cang-menu .mon{display:flex;align-items:center;gap:8px;min-height:68px;white-space:nowrap}
 .ui-cang-menu .mon .ui-icon{width:64px;height:64px}
 .ui-cang-menu .mon small{font-size:var(--ui-co-phu)}
 .ui-cang-menu .mon small.sao{color:var(--ui-amber)}
 .ui-cang-menu .mon .ten{display:flex;flex-direction:column;line-height:1.1}
+.ui-cang-menu .mon .duoi{display:flex;gap:8px}
 .ui-cang-menu .mon b{margin-left:auto;font-size:26px}
 .ui-cang-menu .mon.het{opacity:.5}
 .ui-cang-gio{position:absolute;left:96px;top:54px}
