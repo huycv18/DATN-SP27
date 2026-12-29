@@ -8,7 +8,8 @@ import * as manCaiDat from '../ui/man/cai-dat.mjs';
 import { nhanVat, mayManCham } from '../data/cai-dat.mjs';
 import * as manTinhDay from '../ui/man/tinh-day.mjs';
 import * as manThoai from '../ui/man/thoai.mjs';
-import { CANH, NOI, cauNoi, THE_CHUONG_1 } from '../data/thoai.mjs';
+import { CANH, NOI, cauNoi, canhCua, THE_CHUONG_1 } from '../data/thoai.mjs';
+import * as manNeo from '../ui/man/neo.mjs';
 import { KET, THUA, CACH_CHAM, BAT_YEU } from '../data/chi-dan.mjs';
 import * as game from '../game/index.mjs';
 import { mucTieu, khoangCanSua } from '../game/muc-tieu.mjs';
@@ -45,7 +46,7 @@ const kgMon = (ctx, id) => Number(ctx.c1.ItemDefinition.find((v) => v.ItemDefini
 
 // ---- UI-53 ----
 function moThoai(ctx, ui) {
-  const ds = CANH[ctx.game.flags.canh[0]];
+  const ds = canhCua(ctx.game, ctx.game.flags.canh[0]);
   const i = Math.min(ui.cau ?? 0, ds.length - 1);
   const { ten, cau, mat } = ds[i];
   return { ten, cau, mat, cuoi: i === ds.length - 1 };
@@ -396,7 +397,8 @@ export function hanhDong(ctx, ui, viec) {
     tiepCanh() {
       ctx.events.emit('ui:thoai', {});
       if (ui.noi) return doi({ noi: null });
-      const ds = CANH[ctx.game.flags.canh?.[0]];
+      const id = ctx.game.flags.canh?.[0];
+      const ds = id && canhCua(ctx.game, id);
       if (!ds) return;
       if ((ui.cau ?? 0) + 1 < ds.length) return doi({ cau: (ui.cau ?? 0) + 1 });
       ui.cau = 0;
@@ -546,7 +548,12 @@ export function moHinhTram(ctx, ui, viec) {
   if (g.where === 'port') return null;
   if (ui.xemBaoCao && g.lastTrade) return ra('baocao', manBaoCaoPhien, manBaoCaoPhien.moHinh(ctx));
   if (ui.xemKetQua && g.lastResult) return ra('ketqua', manKetChuyen, moKetQua(ctx));
-  if (!ui.dangMo && g.where === 'station' && CANH[g.flags.canh?.[0]]) return ra('thoai', manThoai, moThoai(ctx, ui));
+  // Đơn đầu khi chưa có Linh thì không có cảnh thoại: bỏ khỏi hàng chờ.
+  while (g.where === 'station' && g.flags.canh?.[0] === 'C1.8' && !g.milestones['C1.6']) g.flags.canh.shift();
+  if (g.flags.canh && !g.flags.canh.length) delete g.flags.canh;
+  if (!ui.dangMo && g.where === 'station' && CANH[g.flags.canh?.[0]]) {
+    return g.flags.canh[0] === 'C1.2' ? ra('neo', manNeo, {}) : ra('thoai', manThoai, moThoai(ctx, ui));
+  }
   if (g.milestones['C1.9'] && !g.flags.daXemKet) return ra('hetchuong', manHetChuong, moHetChuong(ctx));
   if (ui.noi && g.where === 'station') return ra('thoai', manThoai, { ...ui.noi, cuoi: true });
   if (ui.menu) return ra('menu', manChuanBi, manChuanBi.moHinh(ctx, ui));

@@ -5,7 +5,7 @@ export const THE_CHUONG_1 = 'Chương 1: Tỉnh dậy'; // hud.chapter.1, hiện
 // Nét mặt của chân dung theo câu, tên theo khai-bao-chan-dung.json. Câu không ghi thì để mặt thường.
 const MAT = {
   VO_ING_01: 'met', VO_ING_06: 'tap_trung', VO_ING_07: 'buc', VO_ING_04: 'vui',
-  VO_LIN_04: 'boi_roi', VO_LIN_05: 'lo', VO_LIN_06: 'lich_su', VO_LIN_07: 'lich_su', VO_LIN_08: 'lich_su',
+  VO_LIN_04: 'boi_roi', VO_LIN_16: 'lo', VO_LIN_06: 'lich_su', VO_LIN_15: 'lich_su', VO_LIN_08: 'lich_su',
 };
 const c = (ma, ten, cau) => ({ ma, ten, cau, mat: MAT[ma] });
 // Khóa là mã mốc. Ngoài ra: 'UI-05' cảnh tỉnh dậy, 'sua-KH05' lúc nộp đủ vật liệu Xưởng, 'khen-mau' mẫu sống ba sao đầu tiên.
@@ -14,6 +14,7 @@ export const CANH = {
     c('VO_EMB_01', 'Trạm Ember', 'Trạm Ember đây, trạm đang trôi, vẫn chưa neo lại được.'),
     c('VO_EMB_02', 'Trạm Ember', 'Buồng ngủ đông vừa mở. Liên lạc hỏng, cảng cũng hỏng.'),
   ],
+  'C1.2': [], // cảnh không chữ, dựng ở ui/man/neo.mjs
   'C1.4': [
     c('VO_ING_01', 'Ingrid', 'Thôi, cảm ơn để sau đi, đưa tôi cái cờ lê cái đã.'),
     c('VO_ING_06', 'Ingrid', 'Xưởng hỏng bét rồi, kiếm mảnh vỏ, quặng, cáp với bo mạch về đây.'),
@@ -23,17 +24,24 @@ export const CANH = {
   ],
   'C1.6': [
     c('VO_LIN_04', 'Linh', 'Ôi cảm ơn đã kéo tôi về nha! Mà tôi mới dậy là nói nhiều lắm đó, xin lỗi trước.'),
-    c('VO_LIN_05', 'Linh', 'Sửa giúp tôi liên lạc với cảng đi, chứ không gọi được thì ai mà ghé.'),
+    c('VO_LIN_16', 'Linh', 'Sửa giúp tôi liên lạc với cảng đi, gọi được thì mới có thêm khách chứ.'),
   ],
   'C1.7': [
     c('VO_LIN_06', 'Linh', 'A lô, trạm Ember đây, chúng tôi còn sống, cảng đang mở.'),
-    c('VO_LIN_07', 'Linh', 'Ai nghe được thì ghé nha, khách tới là được tiếp tử tế.'),
+    c('VO_LIN_15', 'Linh', 'Trạm mở đủ ba cửa rồi nha, ai nghe được thì ghé chơi!'),
   ],
   'khen-mau': [c('VO_ING_04', 'Ingrid', 'Ồ, còn nguyên cơ à, bắt khéo đấy. Đừng có nướng nó thành vụn nhé.')],
   'C1.8': [
     c('VO_TIK_C18_1', 'Tikko', 'Hàng ngon ghê! Mà Tikko không thích mắc nợ đâu, Tikko trả thêm một chuyện nha?'),
     c('VO_TIK_C18_2', 'Tikko', 'Này, trong xác Cinder ấy, có con to lắm, nó ôm khư khư cái lõi, tàu Oru né hết.'),
     c('VO_TIK_C18_3', 'Tikko', 'Cái lõi đó hả, động cơ nhà Ember thèm lắm. Chốt cửa ở đâu, để Tikko chỉ cho.'),
+  ],
+  // Linh đọc hình vẽ Tikko để lại. Không tự xếp hàng, chèn vào cảnh C1.6 (canhCua). Giọng VO_LIN_17, 18 chưa thu.
+  'C1.10': [
+    c('VO_LIN_17', 'Linh', 'Khoan, hình này tôi đọc được nè. Để tôi dịch xem Tikko nói gì.'),
+    c('VO_TIK_C18_2', 'Tikko', 'Này, trong xác Cinder ấy, có con to lắm, nó ôm khư khư cái lõi, tàu Oru né hết.'),
+    c('VO_TIK_C18_3', 'Tikko', 'Cái lõi đó hả, động cơ nhà Ember thèm lắm. Chốt cửa ở đâu, để Tikko chỉ cho.'),
+    c('VO_LIN_18', 'Linh', 'Chữ bên cạnh ghi Scrapmaw. Nó nằm sau cửa khoang máy ở Cinder đó.'),
   ],
   'C1.9': [
     c('VO_BRA_01', 'Bram', 'A lô, có ai ngoài đó không? Lantern đây. Làm ơn đi, ai nghe thì trả lời với.'),
@@ -42,6 +50,13 @@ export const CANH = {
     c('VO_LIN_09', 'Linh', 'Ý ông ấy là mừng lắm đó. Ủa khoan, trong sóng có một khe qua Rạn vụn nè!'),
   ],
 };
+
+/** Câu của một cảnh theo trạng thái: đơn đầu và Linh tới trước sau đều được (cot-truyen.md, C1.8 và C1.10). */
+export function canhCua({ milestones: m }, id) {
+  if (id === 'C1.6' && m['C1.8']) return [CANH[id][0], ...CANH['C1.10'], ...CANH[id].slice(1)]; // đã bán trước khi Linh về: cô đọc hình vẽ
+  if (id === 'C1.8' && !m['C1.6']) return []; // chưa ai dịch, tàu chỉ có bong bóng hình
+  return CANH[id];
+}
 
 // Nói chuyện trên trạm (GD-136, briefs/dot52, PROPOSED, chưa có giọng). Trong mỗi người, câu hợp trạng thái hơn đứng trước.
 const n = (ma, ten, cau, khi) => ({ ma, ten, cau, khi });

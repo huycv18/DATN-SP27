@@ -36,7 +36,9 @@ function acGia() {
   };
   return ac;
 }
-const MA_CANH = [...Object.values(CANH).flat(), ...Object.values(BONG_BONG)].map((d) => d.ma);
+const CHUA_THU = ['VO_LIN_15', 'VO_LIN_16', 'VO_LIN_17', 'VO_LIN_18']; // GD-166: chưa thu, trong game chỉ hiện chữ
+const GIU_FILE = ['VO_LIN_05', 'VO_LIN_07']; // đã thu, mạch mới không phát, vẫn giữ trong gói (cot-truyen.md)
+const MA_CANH = [...new Set([...Object.values(CANH).flat(), ...Object.values(BONG_BONG)].map((d) => d.ma).concat(GIU_FILE))].filter((ma) => !CHUA_THU.includes(ma));
 const MA_GIONG = [...MA_CANH, ...Object.values(NHOM).flat()];
 const giongGia = { am: MA_GIONG.map((ten) => ({ ten, file: [{ am: btoa(ten) }] })) }; // giải nén giả trả lại đúng mã
 const xaHang = () => new Promise((xong) => setImmediate(xong));

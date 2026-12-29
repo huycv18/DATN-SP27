@@ -2,7 +2,7 @@
 import { test, assert, docJson, busGia, khoaNgauNhien } from './khung.mjs';
 import * as params from '../src/params/index.mjs';
 import { readFileSync } from 'node:fs';
-import { CANH, NOI, cauNoi } from '../src/data/thoai.mjs';
+import { CANH, NOI, cauNoi, canhCua } from '../src/data/thoai.mjs';
 import { KHOA_CAI_DAT, napCaiDat, datCaiDat, coGiaoDien, giamChuyenDong } from '../src/data/cai-dat.mjs';
 import { cssCoGiaoDien } from '../src/ui/man/cai-dat.mjs';
 import { createWorld } from '../src/core/world.mjs';
@@ -512,6 +512,8 @@ test('màn trạm: mục tiêu, nút tắt có lý do, sửa Khoang neo, xuất 
   lam.sua();
   assert.equal(g.rooms.KH04, true);
   assert.equal(g.phase, 'evening', 'sửa neo xong là tối (T9b)');
+  assert.equal(xem().loai, 'neo', 'sửa neo xong có cảnh không chữ');
+  lam.tiepCanh();
   assert.equal(xem().loai, 'tram');
   g.phase = 'afternoon';
   lam.moPhong('cuakhi');
@@ -868,6 +870,7 @@ test('UI-53 hiện ở mốc truyện khi đã về trạm, đọc hết hoặc 
   const g = ctx.game;
   assert.equal(g.flags.canh, undefined);
   g.flags.canh = ['C1.4', 'C1.8'];
+  g.milestones['C1.6'] = 1; // có Linh dịch thì đơn đầu mới có thoại
   const ui = {};
   const lam = hanhDong(ctx, ui, { ve() {}, bao() {} });
   const doc = () => moHinhTram(ctx, ui, {});
@@ -892,6 +895,26 @@ test('câu thoại đúng nguyên văn cot-truyen.md và không quá 80 ký tự
     const dongTsv = chuoi.split(/\r?\n/).find((l) => l.startsWith(`${c.ma}\t`));
     if (dongTsv) assert.equal(c.cau, dongTsv.split('\t')[1], c.ma);
   }
+});
+
+test('cảnh C1.2 không chữ, đơn đầu chưa có Linh thì không thoại, Linh về sau đơn đầu thì đọc hình vẽ', async () => {
+  const { ctx } = await moi();
+  const g = ctx.game;
+  const ui = {};
+  const lam = hanhDong(ctx, ui, { ve() {}, bao() {} });
+  const doc = () => moHinhTram(ctx, ui, {});
+  g.flags.canh = ['C1.2'];
+  assert.equal(doc().loai, 'neo');
+  lam.tiepCanh();
+  assert.equal(g.flags.canh, undefined);
+  Object.assign(g.milestones, { 'C1.8': 1 });
+  g.flags.canh = ['C1.8'];
+  assert.notEqual(doc()?.loai, 'thoai');
+  assert.equal(g.flags.canh, undefined);
+  const ma = (m) => canhCua({ milestones: m }, 'C1.6').map((c) => c.ma.slice(3)).join(' ');
+  assert.equal(ma({ 'C1.8': 1 }), 'LIN_04 LIN_17 TIK_C18_2 TIK_C18_3 LIN_18 LIN_16');
+  assert.equal(ma({}), 'LIN_04 LIN_16');
+  assert.equal(canhCua({ milestones: { 'C1.6': 1 } }, 'C1.8').length, 3); // Linh về trước: cảnh cũ
 });
 
 test('GD-136: câu nói trên trạm theo trạng thái, không lặp câu vừa nói, E mở một câu rồi đóng', async () => {
@@ -952,8 +975,8 @@ test('UI-51: cỡ 125% chỉ phóng cỡ chữ và nút, cỡ 100% không ghi đ
 
 test('cảnh thoại của gd-story: xếp đúng lúc, đúng thứ tự mã', async () => {
   assert.deepEqual(Object.fromEntries(Object.entries(CANH).map(([k, v]) => [k, v.map((c) => c.ma.slice(3)).join(' ')])), {
-    'UI-05': 'EMB_01 EMB_02', 'C1.4': 'ING_01 ING_06', 'sua-KH05': 'ING_07', 'C1.6': 'LIN_04 LIN_05',
-    'C1.7': 'LIN_06 LIN_07', 'khen-mau': 'ING_04', 'C1.8': 'TIK_C18_1 TIK_C18_2 TIK_C18_3', 'C1.9': 'BRA_01 LIN_08 BRA_04 LIN_09',
+    'UI-05': 'EMB_01 EMB_02', 'C1.4': 'ING_01 ING_06', 'sua-KH05': 'ING_07', 'C1.2': '', 'C1.6': 'LIN_04 LIN_16',
+    'C1.7': 'LIN_06 LIN_15', 'C1.10': 'LIN_17 TIK_C18_2 TIK_C18_3 LIN_18', 'khen-mau': 'ING_04', 'C1.8': 'TIK_C18_1 TIK_C18_2 TIK_C18_3', 'C1.9': 'BRA_01 LIN_08 BRA_04 LIN_09',
   });
   const { ctx } = await moi();
   const g = ctx.game;
