@@ -414,7 +414,7 @@ Bỏ đòn gọi 2 Sting Krill (PROPOSED). Bảng cũ đã ghi có thể bỏ. K
 | Pha 2, lõi còn trên nửa | Một cú hãm, một cú đâm vách, lộ lõi, rồi Quét đuôi hoặc Đâm càng | 5 | Né, dụ nó đâm vách, áp vào bắn lõi, rút ra trước khi vỏ khép |
 | Pha 2, lõi còn từ nửa trở xuống | Hai cú hãm, một cú đâm vách, lộ lõi, rồi Quét đuôi hoặc Đâm càng | 5 | Như trên, phải né thêm một cú mới được bắn |
 
-Số nằm ở `config/chuong-1/`: `AttackPattern.csv`, `AttackSet.csv`, và các dòng `BS-1-P1-N3`, `BS-1-P1-N2`, `BS-1-P1-N1`, `BS-1-P2-LOI`, `BS-1-P2-LOI-NUA`, `BS-1-XT`, `BS-1-LOI-NAC` của `ThamSoDon.csv`. Mã đọc thẳng các hàng này từ `f74c1e23`. Luật 69 tới 69g đã có số trong config nhưng mã chưa làm (GD-164, Dev 3):
+Số nằm ở `config/chuong-1/`: `AttackPattern.csv`, `AttackSet.csv`, và các dòng `BS-1-P1-N3`, `BS-1-P1-N2`, `BS-1-P1-N1`, `BS-1-P2-LOI`, `BS-1-P2-LOI-NUA`, `BS-1-XT`, `BS-1-LOI-NAC` của `ThamSoDon.csv`. Mã đọc thẳng các hàng này từ `f74c1e23`. Luật 69 tới 69g có trong mã từ `b7f58b5f`, gd-qa đã chấm đạt (GD-164). Luật 72a có số trong config, mã Dev 3 đang viết:
 
 - `AttackType` `Line` là vùng đứng yên dài `AttackLength` tính từ mép thân, rộng `AttackWidth`, thân không di chuyển, vật cản và trụ không chặn.
 - `AvailableAttackSetID` là đòn mở, `FollowUpAttackSetID` là đòn nối, `ClosingAttackSetID` là đòn khép.
