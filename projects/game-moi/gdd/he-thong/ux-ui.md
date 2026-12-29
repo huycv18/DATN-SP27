@@ -448,13 +448,13 @@ Luật chung:
 flowchart TD
   A["Tỉnh dậy: T30, T01, T02"] --> B["Chuyến đầu: T03 đến T11, T08, T38, T09"]
   B --> C["Sửa neo: T12, T32"]
-  C --> H["Đơn đầu tối ngày 1: T21 đến T26, T64, T65"]
+  C --> H["Đơn đầu tối ngày 1: T21 đến T24, T64, T65"]
   H --> D["Driftlife: T13, T19, T39, T14, T31"]
   H --> E["Cinder, Ingrid: T16, T29"]
   E --> F["Xưởng: T17, T40, T41, đi đêm T48"]
   F --> G["Linh, khu boss T51"]
   G --> I["Liên lạc và cảng đủ ba dock, van T28"]
-  I --> J["Nâng cấp và bảy hoạt động mở dần: T27, T42 đến T47, T58"]
+  I --> J["Phiên đủ ba dock, nâng cấp, bảy hoạt động: T26, T66, T27, T42 đến T47, T58"]
   D --> K["Công cụ mới: T49, T59, T50"]
 ```
 
@@ -980,6 +980,7 @@ Mỗi key một dòng. Giới hạn là số ký tự tối đa của chuỗi g�
 | tut.t65 | Hình của Tikko nằm trong Sổ tay | 40 | T65 |
 | tut.t66 | Nạp mà không dùng sẽ mất | 40 | T66 |
 | lbl.goal_sleep | Nghỉ ở Buồng ngủ đông | 30 | UI-10 |
+| lbl.goal_core | Dụ nó húc tường rồi bắn lõi | 30 | UI-30 |
 | lbl.hint_off | Tắt gợi ý | 16 | T30 |
 | tut.t51 | Đã biết chỗ con thú lớn | 40 | T51 |
 | tut.t28 | Shop có van cần cho động cơ | 40 | T28 |
