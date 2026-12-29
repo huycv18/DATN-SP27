@@ -1,6 +1,6 @@
 // GD-182: NPC 3D đi lại trên trạm, sau công tắc ?npc3d=1. Tắt thì trạm y như cũ. Vị trí không lưu vào ván.
 // Luật: gdd/he-thong/ho-so-nhan-vat.md mục 2b.2. Mọi số ở đây là PROPOSED.
-import { NPC, PHONG, choNPC, sangTranh, tuTranh, timDuong, diTheoDuong, xoayBo } from './index.mjs';
+import { NPC, PHONG, choNPC, sangTranh, tuTranh, timDuong, diTheoDuong, xoayBo, chanQuanh } from './index.mjs';
 import { mucTieu } from '../game/muc-tieu.mjs';
 import { soBuoc } from '../render/nguoi.mjs';
 
@@ -20,6 +20,8 @@ export const SINH_HOAT = {
 /** Những NPC đang đi lại: bật công tắc và có model. Còn lại đứng yên bằng hình 2D và chặn đường như cũ. */
 export const dangDong = (ctx) => new Set(ctx.npc3d ?? /[?&]npc3d=1/.test(globalThis.location?.search ?? '') ? Object.keys(SINH_HOAT).filter((ma) => ctx.render?.nhanVat?.coNPC?.(SINH_HOAT[ma].id)) : []);
 
+// Người chơi đứng chắn: còn cách GAN_NGUOI thì vòng qua vùng TRANH quanh họ, không có đường vòng thì đứng chờ. u, s.
+const [GAN_NGUOI, TRANH, CHO_LAU] = [0.75, 0.55, 5];
 const kho = new WeakMap(); // ctx.tram -> { mã: trạng thái }, vào trạm lại thì người đã ở sẵn chỗ
 const giua = ([a, b]) => a + Math.random() * (b - a);
 const lechGoc = (a) => Math.atan2(Math.sin(a), Math.cos(a));
@@ -31,7 +33,7 @@ function moi(ctx, ma) {
   return {
     ...tuTranh(...nha), faceX: huong * Math.SQRT1_2, faceZ: huong * Math.SQRT1_2, nhinX: huong * Math.SQRT1_2, nhinZ: huong * Math.SQRT1_2,
     nha: tuTranh(...nha), duong: [], v: 0, vx: 0, vz: 0, mode: 'normal',
-    viec: 'lam', gio: 0, con: giua(SINH_HOAT[ma].lam), daLam: 0, nguong: giua(SINH_HOAT[ma].diSau), han: 0, noi: 0, dau: 0, gan: false, xem: 0, hoi: false,
+    viec: 'lam', gio: 0, doi: 0, con: giua(SINH_HOAT[ma].lam), daLam: 0, nguong: giua(SINH_HOAT[ma].diSau), han: 0, noi: 0, dau: 0, gan: false, xem: 0, hoi: false,
   };
 }
 
@@ -64,6 +66,23 @@ function diToi(st, n, dich, viec, toc) {
   let a = n;
   for (const b of duong.map(([x, y]) => tuTranh(x, y))) { dai += Math.hypot(b.x - a.x, b.z - a.z); a = b; }
   Object.assign(n, { duong, viec, dai, han: dai / toc + 5 });
+  return true;
+}
+
+/** Chỗ kế trên đường có người chơi ngay trước mặt không. */
+function vuong(n, me, duong = n.duong) {
+  const d = Math.hypot(me.x - n.x, me.z - n.z);
+  if (d >= GAN_NGUOI || !duong.length) return false;
+  const b = tuTranh(...duong[0]);
+  return ((me.x - n.x) * (b.x - n.x) + (me.z - n.z) * (b.z - n.z)) / (d * Math.hypot(b.x - n.x, b.z - n.z) || 1) > 0.3;
+}
+
+/** Tìm đường vòng quanh người chơi tới đúng chỗ đang đi. Trả false thì phải đứng chờ. */
+function vongQua(st, n, me) {
+  const p = sangTranh(n);
+  const duong = timDuong(chanQuanh(st.san, me, TRANH), [p.x, p.y], n.duong.at(-1));
+  if (!duong || vuong(n, me, duong)) return false;
+  n.duong = duong;
   return true;
 }
 
@@ -103,7 +122,12 @@ export function buocNPC(ctx, st, me, dt) {
       if (!oBuong && n.gio >= n.xem) { const m = mucTieu(ctx); Object.assign(n, { xem: n.gio + 0.5, hoi: m.phong === NPC[ma].kh || m.dich === NPC[ma].kh }); } // hỏi công thức mỗi nửa giây là đủ
       const cho = !oBuong && ctx.game.phase !== 'sleep' && !n.hoi;
       if (!cho && (n.viec === 'di' || n.viec === 'dung')) veNha(st, n, S.toc);
-      if (n.duong.length) {
+      if (n.duong.length && vuong(n, me) && !(n.doi % 0.5 < dt && vongQua(st, n, me))) {
+        n.v = 0;
+        n.doi += dt;
+        if (n.doi > CHO_LAU && n.viec === 'di') { n.doi = 0; veNha(st, n, S.toc); } // thôi không tới đó nữa, quay về
+      } else if (n.duong.length) {
+        n.doi = 0;
         n.han -= dt;
         let con = 0;
         let p0 = sangTranh(n);

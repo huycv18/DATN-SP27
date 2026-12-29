@@ -5,7 +5,7 @@ import DO from './so-do.mjs';
 // Việt còn 0,905 và Niamh 0,684, nên dựng model cao hơn bấy nhiêu.
 export const NGUOI = { viet: { cao: 1, bu: 1 / 0.905 }, niamh: { cao: 0.94, bu: 0.8 / 0.684 }, jonas: { cao: 0.94, bu: 1.04 }, mei: { cao: 0.82, bu: 1.09 } }; // Jonas và Mei: jonas-mei.md của Art
 // NPC trên trạm (GD-182): chỉ có đồ trạm, không nằm trong bốn người chơi.
-export const NPC_3D = { ingrid: { cao: 0.95, bu: 1.04 } };
+export const NPC_3D = { ingrid: { cao: 0.95, bu: 1.1 } }; // bu 1,1: đo trên màn cạnh Việt ra đúng 0,95
 export const coModelCua = (id) => (NGUOI[id] ?? NPC_3D[id]).cao * (NGUOI[id] ?? NPC_3D[id]).bu;
 export const HINH = (id, bo) => (id === 'ingrid' ? 'ingrid-3d' : `${id}-${bo}`); // ingrid-tram.webp là hình 2D
 

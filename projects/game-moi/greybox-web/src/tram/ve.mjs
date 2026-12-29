@@ -15,7 +15,7 @@ import { dan } from '../render/ghep-hinh.mjs';
 import { nong } from '../render/nong.mjs';
 import { vatCua, vatTron } from '../render/anh-sang.mjs';
 import { CO, GOC, VONG, HUY_HIEU } from './du-lieu.mjs';
-import { CO_TRANH, PX_U_TRANH, PHONG, NPC, sangTranh, tuTranh, tranhDaSua, choNPC, khoaTranh, maCanh, phongTai } from './index.mjs';
+import { CO_TRANH, PX_U_TRANH, PHONG, NPC, sangTranh, tuTranh, tranhDaSua, choNPC, khoaTranh, maCanh, phongTai, VACH_CUA } from './index.mjs';
 import { dangDong, viTriNPC, veNPC3D } from './npc.mjs';
 
 const CAO = PX_U_TRANH; // px tranh từ chân tới đỉnh đầu
@@ -56,6 +56,14 @@ function tranhNen(g) {
 export function cheNguoi(foot, chieu, p) {
   const d = foot.map((q) => chieu(...q)).sort((a, b) => a[0] - b[0]);
   return p[1] < yChan([d[0], d[3]], p[0]);
+}
+// Mảnh "Vách nam và tây" của Xưởng vẽ thêm đoạn xéo ở cửa: trong tầm ngang của đoạn đó thì xét che theo chân riêng.
+const CHAN_CUA = [[0, 1], [2, 1], [2, 3], [0, 3]].map(([a, b]) => [VACH_CUA[a], VACH_CUA[b]]);
+const VACH_XEO = /^KH05-.*Vách nam và tây/;
+export function chanMon(d, chieu, p) {
+  if (!VACH_XEO.test(d.entry.name)) return d.entry.room.foot;
+  const xs = CHAN_CUA.map((q) => chieu(...q)[0]);
+  return p[0] >= Math.min(...xs) && p[0] <= Math.max(...xs) ? CHAN_CUA : d.entry.room.foot;
 }
 const doiBen = new Map(); // mã phòng -> { nay, truoc, luc }: tranh phòng bên, đổi khi vừa sửa xong
 let nocCu = null; // phòng vừa đứng: tranh ngoài của nó còn làm nóc Trung tâm lúc đang mờ
@@ -427,12 +435,14 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
   nguoi.sort((a, b) => a.p.y - b.p.y);
   const mon = lop('L1');
   let daVe = new Set();
-  for (const n of nguoi) {
+  const che = (d, m) => { const q = tuTranh(m.p.x, m.p.y), p = chieu(q.x, q.z); return !!d.entry.room.foot && cheNguoi(chanMon(d, chieu, p), chieu, p); };
+  for (const [i, n] of nguoi.entries()) {
     // Món nằm sau người thì vẽ trước người, món nằm trước thì để lại cho lượt sau.
     const [a, b] = [n.p.x, n.p.y];
     const q = tuTranh(a, b);
     const treo = (d) => !!cap && /Ống vòng/.test(d.entry.name); // khung cáp treo trên cửa: người luôn vẽ đè lên, không hiện mờ xuyên qua
-    const sau = mon.filter((d) => !daVe.has(d) && (treo(d) || !(d.entry.room.foot && cheNguoi(d.entry.room.foot, chieu, chieu(q.x, q.z)))));
+    const sau = mon.filter((d) => !daVe.has(d) && (treo(d) || !(VACH_XEO.test(d.entry.name) ? nguoi.slice(i).some((m) => che(d, m)) : che(d, n))));
+    // Vách xéo: còn ai đứng sau nó thì chưa vẽ, không thì người đứng xa làm nó vẽ sớm và người gần đè lên.
     veLop(sau);
     daVe = new Set([...daVe, ...sau]);
     // Đứng sát bàn máy thì tranh của bàn đè mất bóng trên sàn: tô thêm bóng ngay dưới chân người chơi.

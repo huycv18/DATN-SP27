@@ -450,6 +450,21 @@ INGRID_TRAM = [
     dict(ten="giay", phang=1, khongBat=2, khop="goi", doi=1, mu=2.5, vien=2, mau="#807687", T="698:234-262 706:228-265 714:220-266 722:213-266 730:211-265 737:213-263",
          N="698:1070-1112 706:1064-1115 714:1052-1116 722:1041-1117 730:1038-1116 737:1042-1113", S="698:1525-1556 706:1523-1560 714:1522-1568 722:1522-1578 730:1521-1580 737:1525-1577"),
 ]
+# Góc nghiêng của Ingrid cho thân: tay che ngang hông. Vẽ tiếp viền tạp dề và đai vào chỗ che, dời búa với túi búa
+# ra trước cho trùng chỗ ở góc trước (hai góc vẽ lệch nhau thì góc chéo thấy hai cây búa). Tọa độ theo tranh gốc.
+_TAPDE, _DAI, _MUC = "#5F82B2", "#4C4A67", "#2A2540"
+_BUA = [(1012, 486), (1018, 476), (1046, 468), (1076, 477), (1086, 492), (1072, 500), (1060, 498), (1058, 508), (1073, 512), (1073, 584), (1034, 585), (1016, 573), (1011, 514), (1044, 505), (1044, 497), (1024, 498)]
+_VIEN = [(1030, 300), (1031, 345), (1036, 400), (1045, 435), (1062, 452), (1085, 485), (1100, 525), (1108, 575), (1096, 600)]
+_NEN = [[(940, 300), *_VIEN, (940, 600)], _TAPDE], [[(940, 506), (1240, 500), (1240, 536), (940, 544)], _DAI]
+INGRID_VA = dict(che=TAY_CHE_NI, nen="#AA9FB4", lop=_NEN, net=[(_VIEN, _MUC, 3), ([(940, 506), (1240, 500)], _MUC, 2), ([(940, 544), (1240, 536)], _MUC, 2)],
+                 doi=(_BUA, -55),
+                 # Góc sau cũng vẽ búa, nhìn nghiêng thấy thêm một cây: xóa đầu búa ở góc sau, giữ túi.
+                 xoa=[([(1305, 488), (1310, 474), (1326, 465), (1352, 464), (1373, 473), (1383, 490), (1376, 499), (1357, 495), (1357, 501), (1330, 501), (1330, 495), (1308, 497)], "#E0DEDB")])
+for _o in INGRID_TRAM:
+    if _o["ten"] in ("than", "hong"):
+        _o["va"] = True
+        _o["che"].pop("N")  # tay đã được vẽ đè trên bản tranh vá
+KHUNG["ingrid-tram"]["va"] = INGRID_VA
 BO = {"ingrid-tram": INGRID_TRAM, "viet-ngoai": VIET_NGOAI, "viet-tram": VIET_TRAM, "niamh-ngoai": NIAMH_NGOAI, "niamh-tram": NIAMH_TRAM, "jonas-ngoai": JONAS_NGOAI, "jonas-tram": JONAS_TRAM, "mei-ngoai": MEI_NGOAI, "mei-tram": MEI_TRAM}
 # Khăn vai rời của Việt: vùng vẽ ở góc trước. lech: mũi khăn trong tranh lệch khỏi trục người mấy px. Khăn của Niamh liền thân, nằm trong nét vẽ của "than".
 KHAN = {

@@ -78,6 +78,20 @@ function boGocKet(o) {
 }
 const HO = 0.15; // u, chừa quanh máy cho thân người
 const CHAN_NPC = 0.45; // u, vùng chặn tròn quanh Ingrid và Linh ở mọi chỗ đứng (GD-136)
+// Đoạn vách xéo ở cửa Xưởng: tranh KH05 vẽ nó nhưng chân mảnh và mặt nạ sàn không có, ai cũng đi xuyên. [x0, z0, x1, z1], u.
+export const VACH_CUA = [-2.45, 4.9, -2.1, 6.35];
+/** Bản sàn có thêm vùng chặn tròn r u quanh một người, để NPC vòng tránh (GD-182). */
+export function chanQuanh(san, c, r) {
+  const ra = san.slice(), p = sangTranh(c), o = Math.ceil((r * PX_U_TRANH) / O);
+  const [ix, iy] = [Math.floor(p.x / O), Math.floor(p.y / O)];
+  for (let y = Math.max(0, iy - o); y <= Math.min(NY - 1, iy + o); y++) {
+    for (let x = Math.max(0, ix - o); x <= Math.min(NX - 1, ix + o); x++) {
+      const q = tuTranh(...tamO(y * NX + x));
+      if (Math.hypot(q.x - c.x, q.z - c.z) < r) ra[y * NX + x] = 0;
+    }
+  }
+  return ra;
+}
 /** Sàn theo trạng thái từng phòng: phòng nào xong thì lấy bản đã sửa trong vòng tường của phòng đó. */
 export function taoSan(g, dong = new Set()) { // dong: NPC đang đi lại (GD-182), không chặn đường
   const o = HONG.slice();
@@ -86,7 +100,7 @@ export function taoSan(g, dong = new Set()) { // dong: NPC đang đi lại (GD-1
     const id = phongTai(...tamO(i));
     if (id && tranhDaSua(g, id)) o[i] = DA_SUA[i];
   }
-  const vat = [...(VAT.HUB ?? []), ...MA.filter((id) => tranhDaSua(g, id)).flatMap((id) => VAT[PHONG[id].kh] ?? [])];
+  const vat = [VACH_CUA, ...(VAT.HUB ?? []), ...MA.filter((id) => tranhDaSua(g, id)).flatMap((id) => VAT[PHONG[id].kh] ?? [])];
   const nguoi = Object.keys(NPC).filter((ma) => !dong.has(ma)).map((ma) => choNPC(g, ma)).filter(Boolean);
   if (vat.length || nguoi.length) {
     for (let i = 0; i < o.length; i++) {

@@ -142,11 +142,11 @@ test('đi bằng tay: đi bộ 1,4 và không tự chạy, giữ nút chạy th�
   buoc(ctx, { moveX: -1 }, 15);
   gan(ctx.tram.faceX, -1, 1e-6);
   gan(ctx.tram.vx, -1.4, 1e-6, 'nhả nút chạy thì về đi bộ');
-  // Vách tây bắc của trung tâm nằm chéo: giữ lên thì trượt theo vách, không dính.
+  // Vách tây bắc của trung tâm nằm chéo: giữ lên thì trượt theo vách, không dính. Trượt tới chân vách xéo cửa Xưởng thì dừng (VACH_CUA).
   Object.assign(ctx.tram, tuTranh(560, 560));
   buoc(ctx, { moveX: Math.SQRT1_2, moveZ: Math.SQRT1_2 }, 255);
   const p = chan(ctx);
-  assert.ok(p.y < 440 + LY && p.x > 600 + LX, `trượt tới ${p.x.toFixed(0)}, ${p.y.toFixed(0)}`);
+  assert.ok(p.y < 455 + LY && p.x > 600 + LX, `trượt tới ${p.x.toFixed(0)}, ${p.y.toFixed(0)}`);
   // Vách bắc nằm ngang.
   Object.assign(ctx.tram, tuTranh(760, 500));
   buoc(ctx, { moveX: Math.SQRT1_2, moveZ: Math.SQRT1_2 }, 165);

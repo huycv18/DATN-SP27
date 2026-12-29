@@ -36,10 +36,37 @@ def noi(bang, f):
     return bang[-1]
 
 
+def va_tranh(im, va):
+    """Vẽ đè chỗ tay che (chỉ trong vùng che), rồi dời một món: cắt theo đa giác, lấp chỗ cũ bằng cùng các lớp nền, dán lệch dx px."""
+    def lop(vung):
+        nen = Image.new("RGB", im.size, va["nen"])
+        g = ImageDraw.Draw(nen)
+        for ds, mau in va["lop"]:
+            g.polygon(ds, fill=mau)
+        for ds, mau, rong in va["net"]:
+            g.line(ds, fill=mau, width=rong)
+        mat = Image.new("L", im.size, 0)
+        ImageDraw.Draw(mat).polygon(vung, fill=255)
+        return nen, mat
+    mon, dx = va["doi"]
+    goc = im.copy()
+    ra = im.copy()
+    nen, mat = lop(va["che"])
+    ra.paste(nen, (0, 0), mat)
+    nen, mat = lop(mon)
+    ra.paste(nen, (0, 0), mat)
+    ra.paste(goc, (dx, 0), mat)
+    for ds, mau in va.get("xoa", ()):
+        ImageDraw.Draw(ra).polygon(ds, fill=mau)
+    return ra
+
+
 class Anh:
-    def __init__(self, ten):
+    def __init__(self, ten, va=None):
         k = KHUNG[ten]
         self.k, self.im = k, Image.open(NGUON / k.get("tranh", f"gen/{ten}-xoay-a-1.png")).convert("RGB")
+        if va:
+            self.im = va_tranh(self.im, va)
         if k.get("latN"):  # tranh vẽ góc nghiêng quay trái, các tờ khác quay phải: lật tại chỗ quanh trục, nửa rộng latN px
             x0 = k["giua"][1] + k["lech"][1] - k["latN"]
             o = (x0, 0, x0 + 2 * k["latN"] + 1, self.im.height)
@@ -278,6 +305,7 @@ def xep(manh, rong=1024):
 
 def lam(ten):
     anh, k = Anh(ten), KHUNG[ten]
+    anh_va = Anh(ten, k["va"]) if k.get("va") else None
     gT, gN, gS = k["giua"]
     cao, dinh = k["cao"], k["dinh"]
     X = lambda x: round((x - gT) / cao, 5)
@@ -318,7 +346,7 @@ def lam(ten):
                     khoa = f'{o["ten"]}{ben}.{v}'
                     mau = o["mau"][v] if isinstance(o.get("mau"), dict) else o.get("mau")
                     mau = [(y, hexa(c)) for y, c in mau] if isinstance(mau, list) else hexa(mau)
-                    manh[khoa] = nan(anh, i, bao[v], che.get(v, []), mau, o.get("vien", vien), bool(o.get("phang")), o.get("soc"), o.get("vanh", 0), hexa(o.get("mauVanh")), o["ten"].startswith("ban-tay"), v in o.get("doiXung", ""))
+                    manh[khoa] = nan(anh_va if o.get("va") else anh, i, bao[v], che.get(v, []), mau, o.get("vien", vien), bool(o.get("phang")), o.get("soc"), o.get("vanh", 0), hexa(o.get("mauVanh")), o["ten"].startswith("ban-tay"), v in o.get("doiXung", ""))
                     uv[v] = khoa
             # Khối: ngang lấy góc trước (hoặc sau), dày lấy góc nghiêng.
             ngang = bao["T"] or [(y, gT + gS - b, gT + gS - a) for y, a, b in bao["S"]]

@@ -202,9 +202,13 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
       const ti = g.getTransform?.().a ?? 1;
       if (g.canvas && (ra2.x > g.canvas.width / ti || ra2.y > g.canvas.height / ti || ra2.x + canhMan < 0 || ra2.y + canhMan < 0)) return null; // ngoài khung hình
       const px = Math.min(1024, Math.max(64, Math.ceil((canhMan * NET) / 32) * 32));
-      // Đang đi thì dựng lại hình 30 lần mỗi giây, đứng thì 14 lần: máy chậm 4 lần đứng tốn nửa. Chỗ đứng vẫn theo từng khung.
-      if (n.luc !== null && time - n.luc < (Math.hypot(pl.vx, pl.vz) > 0.05 ? 1 / 32 : 1 / 14) && n.tam.width === px) { g.drawImage(n.tam, ra2.x, ra2.y, canhMan, canhMan); return ra2; }
-      const dt = n.luc === null ? 0 : Math.min(0.1, Math.max(0, time - n.luc));
+      // Dựng model đắt (GD-182): đi 20 lần mỗi giây, làm 12, nghỉ 8, đứng yên hẳn thì dùng lại hình cũ. Chỗ đứng vẫn theo từng khung.
+      const di = Math.hypot(pl.vx, pl.vz) > 0.05;
+      const khoa = [viec?.[0], quayDau.toFixed(1), pl.nhinX.toFixed(1), pl.nhinZ.toFixed(1), pl.faceX.toFixed(1), cam.yawDeg].join();
+      if (di || khoa !== n.khoa) Object.assign(n, { khoa, doiLuc: time }); // vừa đổi dáng thì còn chuyển thêm một lúc
+      const cach = di ? 1 / 20 : viec ? (viec[0].startsWith('lam') ? 1 / 12 : 1 / 8) : time - n.doiLuc < 0.8 ? 1 / 20 : Infinity;
+      if (n.luc !== null && time - n.luc < cach && n.tam.width === px) { g.drawImage(n.tam, ra2.x, ra2.y, canhMan, canhMan); return ra2; }
+      const dt = n.luc === null ? 0 : Math.min(0.15, Math.max(0, time - n.luc));
       n.luc = time;
       n.dang = tronDang(n.dang, dangCua(pl, time, { dung: true, yen, id }), dt);
       const kenh = n.dien.buoc(viec, dt);

@@ -42,10 +42,10 @@ export const NET = {
     lacHong: 5, dauTruoc: 3, vangTay: 0.4,
     thung: { truoc: 0.34, cao: 0.41, tay: [0.195, 0.56, 0.28] },
   },
-  ingrid: { // NPC (GD-182): bước ngắn, chắc, đặt cả bàn chân. Vai đưa ngang nhiều hơn tay đưa trước sau, tay dang chừng 20 độ
+  ingrid: { // NPC (GD-182): bước ngắn, chắc, đặt cả bàn chân. Vai đưa ngang nhiều hơn tay đưa trước sau, xương tay đã xòe sẵn 25 độ theo tranh nên không xòe thêm
     nhip: 1.0, rong: 1.1, rongDung: 1.1, mui: 14,
     nhun: 0.8, lac: 0.012,
-    hong: 4, vai: 9, xoeTay: 24, vungDi: 9, vungChay: 18,
+    hong: 4, vai: 9, xoeTay: 0, vungDi: 9, vungChay: 18,
     nhac: 0.028, treThan: 0.08, nang: 1.3, cam: 0,
     lacHong: 4, dauTruoc: 6, vangTay: 0.2,
     thung: { truoc: 0.34, cao: 0.41, tay: [0.195, 0.56, 0.28] },

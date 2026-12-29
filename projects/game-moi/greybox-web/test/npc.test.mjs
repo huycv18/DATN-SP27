@@ -111,3 +111,26 @@ test('Xưởng chưa sửa thì chỉ đứng ở buồng, sửa xong thì tự 
   buoc(ctx, {}, 40 / DT);
   assert.ok(u(viTriNPC(ctx, MA), nha()) < 0.05, 'không về tới Xưởng');
 });
+
+test('người chơi đứng chắn đường: vòng qua hay đứng chờ, không đi xuyên, không đẩy, họ đi thì đi tiếp', () => {
+  const ctx = tao(DU());
+  const n = () => viTriNPC(ctx, MA);
+  // Đứng ở lối ra cửa Xưởng và ở một chỗ Ingrid hay tới.
+  for (const chan of [[701, 450], [724, 648], [764, 413]]) {
+    Object.assign(ctx.tram, tram.tuTranh(...chan), { duong: [] });
+    const cho = [ctx.tram.x, ctx.tram.z];
+    let gan = 9, cu = n();
+    for (let i = 0; i < 300 / DT; i++) {
+      buoc(ctx);
+      const p = n();
+      if (u(p, chan) < u(cu, chan) - 1e-4) gan = Math.min(gan, u(p, chan)); // chỉ tính bước lại gần: lúc đặt người chơi Ingrid có thể đang đứng đúng đó
+      cu = p;
+    }
+    assert.ok(gan >= 0.45, `đi sát người chơi ${gan.toFixed(2)} u ở ${chan}`);
+    assert.deepEqual([ctx.tram.x, ctx.tram.z], cho, 'đẩy người chơi');
+    Object.assign(ctx.tram, tram.tuTranh(1500, 700));
+    let xa = 0, ve = 0;
+    for (let i = 0; i < 300 / DT; i++) { buoc(ctx); xa = Math.max(xa, u(n(), nha())); if (xa > 2 && u(n(), nha()) < 0.05) ve++; }
+    assert.ok(xa > 2 && ve, `kẹt sau khi người chơi đi, xa nhất ${xa.toFixed(1)} u`);
+  }
+});
