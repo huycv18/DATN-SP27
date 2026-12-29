@@ -303,7 +303,7 @@ Một camera cho ngoài không gian, trạm và cảng. Mỗi máy tự chạy c
    - Trong trạm và cảng, sàn là mặt nhận, d = 0: bóng 100% cỡ, đậm 60%, không nhòe.
    - Bóng lệch theo hướng sáng từ trên trái 0,16 x d u theo (+X, -Z) (PROTOTYPE).
    - Bóng của L2 đến L4 vẽ sẵn trong art, không tính lúc chạy.
-   - Người chơi có thêm vòng màu slot và vạch đứt nối xuống bóng. Dưới là vực thì chỉ còn vòng màu và một dấu mờ hướng xuống.
+   - Người chơi có thêm vòng màu slot. Không vẽ vạch nối xuống bóng hay dấu hướng xuống (Lead bỏ 2026-12-29, GD-157).
 36c. **Nhân vật người chơi là model 3D, hiện như một sprite (PROPOSED).**
    - Mỗi model ở layer riêng, camera chính không vẽ. Một camera phụ orthographic cùng Rotation (45, 45, 0) vẽ model ra RenderTexture nền trong suốt. Ảnh đó đặt vào cảnh trên một quad quay cùng góc camera, pivot ở điểm chân, cùng Sorting Layer với sprite đứng.
    - Lý do: sprite không ghi độ sâu, model có. Vẽ model thẳng vào cảnh thì model đè lên mọi sprite, còn bật kiểm độ sâu với quad thì đầu người đứng sau vách lòi ra trước vách. Đưa model về một ảnh thì luật 37, 40 và bóng dùng chung một đường với sprite. Bản web đã ghép theo cách này.

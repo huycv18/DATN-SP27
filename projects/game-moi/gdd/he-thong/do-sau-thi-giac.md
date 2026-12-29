@@ -106,8 +106,8 @@ Số đang chạy từ bản 131 (GD-143, PROTOTYPE), bảng `ShadowVisualProfil
 - Vật dập dềnh lên cao (4.4b) thì d cộng thêm độ cao lúc đó nhân 6 (`HeightGain`), xuống thấp thì trừ: bóng co, nhòe, nhạt theo nhịp của vật. Chỗ bóng rơi không đổi.
 - Đồ rơi ra cũng có bóng. Bề rộng bóng theo cỡ thật của vật.
 
-- Người chơi có thêm vòng màu slot bán kính 0,4 u ở tầm bay và vạch đứt nối xuống bóng.
-- Bên dưới là vực thì chỉ còn vòng màu và một dấu mờ hướng xuống.
+- Người chơi có thêm vòng màu slot bán kính 0,4 u ở tầm bay. Không có vạch nối xuống bóng (Lead bỏ 2026-12-29, GD-157).
+- Bên dưới là vực thì chỉ còn vòng màu.
 - Bóng Driftlife bằng 45% độ đậm của người, trên sàn 29%, để bóng người luôn dễ tìm nhất. Thứ tự nhận: sàn tranh, mảnh trôi, tàu lớn L3 trong tranh (bóng rơi ở sâu 2,5 u). Ngoài các mặt đó là khoảng không, không có bóng.
 - Ban đêm và trên tàu lớn, đèn bộ đồ hắt một vệt sáng nhạt quanh bóng người để bóng không chìm vào nền tối.
 - L4 không nhận bóng. Bay từ mặt nhận này sang mặt khác thì bóng cũ mờ đi, bóng mới rõ dần trong 0,25 giây.

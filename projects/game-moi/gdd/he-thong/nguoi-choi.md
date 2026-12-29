@@ -472,7 +472,7 @@ Thứ tự xử lý mỗi khung vật lý (REFERENCE): nhận input, cập nhậ
 | Corridor | Dải sáng dọc rìa gần | Chuông nhẹ khi vào | "Về trạm" | Cao |
 | Lơ lửng | Idle trôi ±0,2 u, chu kỳ 2 giây, không vòng dưới chân đứng | Xì rất nhẹ | Không | Cao |
 | Bị lớp L0 che | Viền nét đứt màu slot theo silhouette, chỉ lộ phần bị che. Người chơi, đồng đội, cứu đồng đội luôn đọc được (LOCKED D-MAP-01) | Không | Không | Cao |
-| Vòng tầm bay, vạch thả | Ellipse màu slot r 0,4 u trên lớp L1, vạch đứt xuống mặt nhận khi cách tối đa 5 u (`do-sau-thi-giac.md`) | Không | Không | Trung bình |
+| Vòng tầm bay | Ellipse màu slot r 0,4 u trên lớp L1 (`do-sau-thi-giac.md`). Bỏ vạch thả 2026-12-29 | Không | Không | Trung bình |
 
 Phản hồi bật tắt được từng lớp khi thử. Chi tiết art nhân vật ở [ho-so-nhan-vat.md](ho-so-nhan-vat.md) mục 7.
 
