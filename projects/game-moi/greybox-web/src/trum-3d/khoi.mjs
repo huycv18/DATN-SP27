@@ -31,8 +31,10 @@ const SO_QUANH = 20; // số quả cầu dọc thân dùng để tính khe tối
 // Tô hai nấc ranh cứng như tranh. vT khe áp nhau, vA ánh lõi, vI mặt trong khúc uốn, vS chỗ dọc ống tính bằng số nếp, vG nhóm để chớp trắng.
 // Chỗ da thân không vẽ: lỗ khoang ngực pha 2, và phần cổ lọt vào phễu họng khi miệng ngoảnh lệch so với cổ. Khối cứng có vP ở rất xa nên không dính.
 const KHOET = `uniform vec3 thungH; uniform vec4 hong; uniform vec3 hongH;
+varying float vCo; // chỗ này cách miệng bao xa dọc thân: phễu họng chỉ được khoét đoạn cổ sát miệng, đầu ngoảnh gắt cũng không thủng lưng
 bool khoet(vec3 p) {
   if (distance(p, thung.xyz) < thung.w && dot(p - thung.xyz, thungH) > -0.6 * thung.w) return true; // chỉ khoét mặt bụng, thân bẹp xuống cũng không thủng sang lưng
+  if (vCo > 1.5 * hong.w) return false;
   vec3 v = p - hong.xyz; float d = -dot(v, hongH);
   return d > -1.5 * hong.w && d < 1.25 * hong.w && length(v + hongH * d) < 0.86 * hong.w * (1.0 - max(d, 0.0) / (1.3 * hong.w));
 }`;
@@ -81,12 +83,13 @@ export const SO_MON = 18; // số món cứng của pha 2 dời theo ma trận
 // Đỉnh của khối cứng. BONG: đổ xuống sàn. VIEN: vỏ viền. MON: từng món dời theo ma trận riêng trong shader, CPU không đụng tới đỉnh.
 const DINH_CUNG = `${CHUNG}
 attribute vec2 uvH; attribute vec3 mau; attribute float toi; attribute float am; attribute float trong; attribute float nep; attribute float nhom;
-uniform float net;
+uniform float net; varying float vCo;
 #ifdef MON
 attribute float mon; uniform mat4 M[${SO_MON}];
 #endif
 ${RA}
 void main() {
+  vCo = 999.0;
   vec3 p = position; vec3 n = normal;
 #ifdef MON
   mat4 m = M[int(mon + 0.5)]; p = (m * vec4(p, 1.0)).xyz; n = mat3(m) * n;
@@ -114,7 +117,7 @@ uniform vec4 Q[${SO_QUANH}];
 #endif
 attribute vec4 cho; // vòng, góc quanh ống, cao hơn da, lõm
 attribute vec2 uvH; attribute vec3 mau; attribute float vien; attribute float nhom;
-uniform float net;
+uniform float net; varying float vCo;
 ${RA}
 float khe(vec3 p, float s) {
   float xa = length(p.xz) - ${(0.8 * NO).toFixed(3)} + 99.0 * pha;
@@ -131,6 +134,11 @@ void main() {
   float f = cho.x - float(i);
   vec4 h = mix(H[i], H[i + 1], f); vec4 d = mix(D[i], D[i + 1], f); vec4 u = mix(U[i], U[i + 1], f);
   vec3 t = normalize(d.xyz);
+#ifdef THAN
+  vCo = U[SO_VONG - 1].w - u.w;
+#else
+  vCo = 999.0;
+#endif
 #ifdef CO_LEN
   vec3 len = mix(L[i], L[i + 1], f).xyz; len = normalize(len - t * dot(len, t));
 #else

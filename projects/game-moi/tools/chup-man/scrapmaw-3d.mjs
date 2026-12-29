@@ -1,5 +1,5 @@
 // GD-163: chụp mẫu Scrapmaw 3D trong Khoang máy thật, cạnh Việt và cạnh bản 2D, ở 962 x 325 và 1920 x 1080, rồi đo thời gian vẽ.
-//   node projects/game-moi/tools/chup-man/scrapmaw-3d.mjs <thư mục ra> [pc|dt] [do|do2|dem:<giây>|tam|p2|clip:<đòn>:<2d|3d>|tran:<bỏ qua giây>:<số khung>[:<số bước mỗi khung, 4>[:<nấc lõi đã rạn sẵn>[:2d]]]]     dem: chạy trận thật pha 2 rồi đếm khung người nằm dưới nút, lõi lộ hay miệng ra ngoài màn (cỡ điện thoại). tran: trận thật từ lúc vỡ neo cuối, 12,5 khung mỗi giây, camera thật, người né vệt, lõi lộ thì áp sát và bắn. tam: đầu quay tám hướng. p2: pha 2, dáng rình tám hướng và dáng mở ngực. do2: như do, ở pha 2. clip: quay một đòn từng khung 30 hình mỗi giây. do: không chụp, đo thời gian khung khi không có trùm, bản 2D, bản 3D, máy thường và giả chậm 4 lần. Mỗi lượt mở một Edge, tự tắt sau 90 giây. Máy đang nặng thì chạy từng cỡ màn
+//   node projects/game-moi/tools/chup-man/scrapmaw-3d.mjs <thư mục ra> [pc|dt] [do|do2|dem:<giây>|tam|p2|clip:<đòn>:<2d|3d>|tron:<bỏ qua giây>:<số khung>:<bước>|tran:<bỏ qua giây>:<số khung>[:<số bước mỗi khung, 4>[:<nấc lõi đã rạn sẵn>[:2d]]]]     dem: chạy trận thật pha 2 rồi đếm khung người nằm dưới nút, lõi lộ hay miệng ra ngoài màn (cỡ điện thoại). tran: trận thật từ lúc vỡ neo cuối, 12,5 khung mỗi giây, camera thật, người né vệt, lõi lộ thì áp sát và bắn. tam: đầu quay tám hướng. p2: pha 2, dáng rình tám hướng và dáng mở ngực. do2: như do, ở pha 2. clip: quay một đòn từng khung 30 hình mỗi giây. do: không chụp, đo thời gian khung khi không có trùm, bản 2D, bản 3D, máy thường và giả chậm 4 lần. Mỗi lượt mở một Edge, tự tắt sau 90 giây. Máy đang nặng thì chạy từng cỡ màn
 // Mở trang với ?trum3d=1, bật tắt mẫu bằng ctx.render.trum3D để chụp bản 2D và 3D cùng một chỗ.
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -67,6 +67,50 @@ const dat = (dt) => `(async()=>{
     const q = c.creatures.find((o) => o.id === 'BS-1'); const a = q?.attack;
     return (V.buoc * 0.02).toFixed(2) + ' ' + c.boss.state + (c.boss.exposed ? ' lộ ' + c.boss.exposedTime.toFixed(1) : '') + (a ? ' ' + a.name.slice(9) + ' ' + a.phase + ' ' + a.t.toFixed(2) : '') + ' rạn ' + c.boss.cracks + (c.boss.state === 'dead' ? ((n) => n ? ' thân ' + [c.boss.x, c.boss.z].map((v) => v.toFixed(1)) + ' lõi ' + [n.x, n.z].map((v) => v.toFixed(1)) : '')(c.map.nodes.find((o) => o.id === 'BS-1:LOOT')) : '');
   };
+  // Trận trọn vẹn bằng đúng nút của game: đi vào cửa, phá ba neo, né, bắn lõi, nhặt lõi. Oxy cạn thì công cụ tự bơm và đếm số lần.
+  const DUONG = { S: [[44.2, 1.9]], E: [[48, 1.7], [52.6, 2.2], [53.4, 3.4]], N: [[54, 8], [52.4, 10.2]] };
+  V.choi = (n) => {
+    const p = c.player;
+    for (let i = 0; i < n; i++) {
+      V.buoc = (V.buoc ?? 0) + 1;
+      const b = c.boss; const ds = c.creatures; const q = ds.find((o) => o.id === 'BS-1'); const a = q?.attack;
+      if (p.oxygen < 120) { p.oxygen = 330; V.bom = (V.bom ?? 0) + 1; }
+      let [dich, ngam, dash, nhat] = [[p.x, p.z], null, false, false];
+      const neo = ['S', 'E', 'N'].find((k) => ds.some((o) => o.id === 'BS-1:NEO-' + k && o.hp > 0));
+      if (b?.state === 'dead') {
+        const l = c.map.nodes.find((o) => o.id === 'BS-1:LOOT');
+        if (l && !l.done) { dich = [l.x, l.z]; nhat = Math.hypot(l.x - p.x, l.z - p.z) < 1.1 && V.buoc % 10 === 0; } else V.xong ??= V.buoc;
+      } else if (p.x < 41) dich = [42.5, 6];
+      else if (b?.state === 'transition') dich = [43.5, 2.6];
+      else if (b?.state !== 'p2' && neo) {
+        if (V.neo !== neo) { V.neo = neo; V.moc = 0; }
+        const m = DUONG[neo]; if (V.moc < m.length - 1 && Math.hypot(m[V.moc][0] - p.x, m[V.moc][1] - p.z) < 0.7) V.moc++;
+        dich = m[V.moc];
+        const o = ds.find((v) => v.id === 'BS-1:NEO-' + neo); if (V.moc === m.length - 1) ngam = [o.x, o.z];
+      } else if (b) {
+        const [dx, dz] = [p.x - b.x, p.z - b.z]; const l = Math.hypot(dx, dz) || 1;
+        const xa = b.exposed ? 3.2 : 5.2;
+        const goc = Math.atan2(dz, dx) + (b.exposed ? 0 : 0.25);
+        dich = [b.x + Math.cos(goc) * xa, b.z + Math.sin(goc) * xa];
+        if (b.exposed && b.exposedTime < 4.4) ngam = [b.x, b.z];
+      }
+      if (a?.shape === 'line') {
+        const g = a.dirDeg * Math.PI / 180; const l = (p.z - a.z) * Math.cos(g) - (p.x - a.x) * Math.sin(g); const doc = (p.x - a.x) * Math.cos(g) + (p.z - a.z) * Math.sin(g);
+        if (Math.abs(l) < a.radius + 1 && doc > -1 && (a.phase !== 'telegraph' || a.t > 0.35)) {
+          let k = l >= 0 ? 1 : -1; const thu = (v) => { const x = p.x - Math.sin(g) * 2 * v; const z = p.z + Math.cos(g) * 2 * v; return x > 40.8 && x < 55.2 && z > 0.8 && z < 11.2 && Math.hypot(x - 48, z - 6) > (b.state === 'p2' ? 1.6 : 3.6); };
+          if (!thu(k) && thu(-k)) k = -k;
+          dich = [p.x - Math.sin(g) * 3 * k, p.z + Math.cos(g) * 3 * k];
+          dash = a.phase === 'telegraph' && a.t > a.telegraph - 0.42 && V.dash !== a.name + a.dirDeg; if (dash) V.dash = a.name + a.dirDeg;
+        }
+      } else if (a && a.phase !== 'recover' && b.state === 'p2') { const l = Math.hypot(p.x - b.x, p.z - b.z) || 1; dich = [p.x + (p.x - b.x) / l * 3, p.z + (p.z - b.z) / l * 3]; }
+      dich = [b && p.x > 41 ? Math.max(b.state === 'p2' ? 43 : 40.8, Math.min(55.2, dich[0])) : dich[0], Math.max(0.8, Math.min(11.2, dich[1]))];
+      const [dx, dz] = [dich[0] - p.x, dich[1] - p.z]; const d = Math.hypot(dx, dz);
+      const di = d < 0.25 ? 0 : Math.min(1, d);
+      step0({ moveX: di * dx / (d || 1), moveZ: di * dz / (d || 1), dash, interact: nhat, aimActive: !!ngam, aimX: ngam?.[0] ?? p.x + dx, aimZ: ngam?.[1] ?? p.z + dz, fire: !!ngam && V.buoc % 5 === 0, fireHeld: !!ngam });
+    }
+    const b = c.boss; const a = c.creatures.find((o) => o.id === 'BS-1')?.attack;
+    return [(V.buoc * 0.02).toFixed(1), b?.state, b?.exposed ? 'lộ' : '', a ? a.name.slice(9) + ' ' + a.phase : '', 'rạn', b?.cracks, 'neo', c.creatures.filter((o) => o.part === 'anchor').map((o) => o.hp.toFixed(0)).join('/'), 'người', p.x.toFixed(1), p.z.toFixed(1), 'oxy', p.oxygen.toFixed(0), 'bơm', V.bom ?? 0, V.xong ? 'NHẶT XONG' : ''].join(' ');
+  };
   V.bat = () => { c.render.trum3D = V.t3; };
   V.shader = () => { const { gl } = c.render.nhanVat.doNghe; const x = gl.getContext(); return gl.info.programs.filter((p) => !x.getProgramParameter(p.program, x.LINK_STATUS)).map((p) => p.name + ' ' + x.getShaderInfoLog(p.vertexShader) + x.getShaderInfoLog(p.fragmentShader)); }; // shader hỏng thì lưới biến mất mà không báo
   return 1;
@@ -76,6 +120,7 @@ try {
   for (const [ten, w, hh, dt] of [['pc', 1920, 1080, 0], ['dt', 962, 325, 1]].filter(([t]) => !process.argv[3] || t === process.argv[3])) {
     await e.lenh('Emulation.setDeviceMetricsOverride', { width: w, height: hh, deviceScaleFactor: dt ? 2 : 1, mobile: !!dt });
     await e.lenh('Emulation.setTouchEmulationEnabled', { enabled: !!dt, maxTouchPoints: 5 });
+    if (process.env.GIAM) await e.lenh('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] }); // GIAM=1: chụp ở chế độ Giảm chuyển động
     await e.lenh('Page.navigate', { url: `${goc}?choi=1&trum3d=1&cham=${dt}` });
     await doi('window.greybox?.ctx?.c1', 'trang'); await h.js(TRANG); await doi('greybox.ctx.render?.nhanVat&&greybox.ctx.render.trum3D', 'mẫu 3D', 40);
     await h.js(`T.bay(${JSON.stringify(GIUA)})`); await h.cho(0.6);
@@ -138,6 +183,19 @@ try {
             const ten=a.name.slice(9),R=((Q.don??={})[ten]??={bao:0,toiNguoiNgoai:0,caVungNgoai:0});R.bao++;if(toi.some((v)=>ngoai(v))){R.toiNguoiNgoai++;Q.vetChoNguoiNgoai++}if(het.some((v)=>ngoai(v)))R.caVungNgoai++}}
         return 1})()`);
       console.log(ten, 'đếm', await h.js('JSON.stringify({...V.kq,loi:[...__loi,...V.shader()].slice(0,3)})'));
+      continue;
+    }
+    if (process.argv[4]?.startsWith('tron')) { // tron:<bỏ qua giây>:<số khung>:<bước mỗi khung>, số khung 0 là chỉ in diễn biến từng giây
+      const [, boQua, n, moi = 4] = process.argv[4].split(':').map(Number);
+      await h.js("V.dung=true;greybox.world.step=()=>{};V.bat();T.toi(38.4,6);greybox.ctx.player.oxygen=400;1"); await h.cho(0.6);
+      const nhat = [];
+      for (let i = 0; i < boQua * 5; i++) { const s = await h.js('(async()=>{const s=V.choi(10);await new Promise((r)=>requestAnimationFrame(r));return s})()'); if (!n && i % 5 === 4) console.log(s); if (!n && s.endsWith('XONG')) { console.log(s); break; } }
+      for (let i = 0; i < n; i++) {
+        nhat.push(await h.js(`(async()=>{let s;for(let k=0;k<${moi};k++){s=V.choi(1);if(k%2)await new Promise((r)=>requestAnimationFrame(r))}return s})()`));
+        writeFileSync(join(RA, `${ten}-tron-${String(boQua * 50 / moi + i).padStart(4, '0')}.jpg`), Buffer.from((await e.lenh('Page.captureScreenshot', { format: 'jpeg', quality: 82 })).data, 'base64'));
+        if (nhat.at(-1).endsWith('XONG') && (nhat.xong = (nhat.xong ?? 0) + 1) > 30) break;
+      }
+      console.log(ten, 'trọn trận', nhat.length, 'khung', nhat.at(-1), await h.js('JSON.stringify([...__loi,...V.shader()].slice(0,2))'));
       continue;
     }
     if (process.argv[4]?.startsWith('tran')) {
