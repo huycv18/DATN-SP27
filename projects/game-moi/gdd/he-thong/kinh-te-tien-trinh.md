@@ -27,7 +27,7 @@ Cách đọc nhãn: LOCKED, PROTOTYPE, REFERENCE, PROPOSED, TBD theo [khung game
 | Giá bán từng sản phẩm | Cố định theo họ và phẩm cấp. Chương 1: 35 đến 65 Tally cho hàng thường, 20 đến 210 cho hàng Driftlife | LOCKED D-TRADE-30, số PROPOSED |
 | Thứ không bao giờ khóa chương | Số ngày, số phiên bán, Hạng cảng, nâng cấp | LOCKED D-ECO-01, 02 |
 | Thời lượng mục tiêu, một người | Chương 1 từ 90 đến 120 phút, cả game 12 đến 15 giờ | LOCKED D-ECO-04 |
-| Kết quả sim | Chương 1, một người: 94 phút khi chỉ mua van, 118 phút khi mua thêm Oxy và Cargo. Các chương sau chưa có | Phép tính trên mô hình, mục 3.4 |
+| Kết quả sim | Chương 1, một người: 93 phút khi chỉ mua van, 118 phút khi mua thêm Oxy và Cargo. Các chương sau chưa có | Phép tính trên mô hình, mục 3.4 |
 
 ## 1. Mục đích
 
@@ -166,7 +166,7 @@ Thứ tự cuối phiên bán: Fabricator làm xong sản phẩm đang chế, t�
 
 - Vật liệu từng cấp ở [vat-pham.md](vat-pham.md) mục Nâng cấp.
 - Giá trị trước và sau của Oxy, Cargo, Thruster, Suit do [nguoi-choi.md](nguoi-choi.md) giữ. Chỉ số vũ khí và dụng cụ do [combat-driftlife.md](combat-driftlife.md) và [vat-pham.md](vat-pham.md) giữ.
-- Bốn mốc mua món (bậc 0 lên 1) tổng 900 Tally, khoảng 0,6 phiên bán. Sim chương 1 ngày 2026-12-28 (200 lượt): người trung bình mua đủ bốn món và Oxy mất 119 phút P50, chỉ mua van 97 phút. Sau GD-166 là 116 và 94 phút.
+- Bốn mốc mua món (bậc 0 lên 1) tổng 900 Tally, khoảng 0,6 phiên bán. Sim chương 1 ngày 2026-12-28 (200 lượt): người trung bình mua đủ bốn món và Oxy mất 119 phút P50, chỉ mua van 97 phút. Sau GD-166 là 116 và 93 phút.
 - Vật tư thường ở Shop cũng là khoản tùy chọn. Danh sách thử (PROPOSED):
 
 | Món | Tally | Số lượng mỗi ngày |
@@ -314,37 +314,37 @@ Ràng buộc cho người điền công thức: nếu 18 sản phẩm chỉ làm
 
 | Người chơi, một người | Mua gì | Phút P50 | P10 đến P90 | Đánh boss P50 (P90) | P50 nếu thắng ngay | Lượt quá 120 phút |
 |---|---|---|---|---|---|---|
-| Trung bình | Chỉ van | 94 | 84 đến 105 | 2 (4) | 92 | 1% |
-| Trung bình | Tether cấp 2, rồi van | 97 | 89 đến 110 | 2 (4) | 93 | 3% |
-| Trung bình | Oxy, rồi van | 112 | 100 đến 129 | 2 (3) | 110 | 23% |
-| Trung bình | Oxy, Cargo, rồi van | 118 | 110 đến 136 | 2 (3) | 115 | 46% |
-| Trung bình | Bốn dụng cụ, rồi van | 108 | 96 đến 120 | 1 (3) | 100 | 10% |
-| Trung bình | Bốn dụng cụ, Oxy, rồi van | 116 | 109 đến 133 | 2 (3) | 113 | 37% |
-| Trung bình | Van, rồi Oxy, Cargo, Thruster | 131 | 119 đến 144 | 2 (3) | 130 | 86% |
-| Trung bình | Mua hết | 188 | 173 đến 207 | 2 (3) | 182 | 100% |
-| Mới chơi | Chỉ van | 150 | 114 đến 250 | 9 (28) | 108 | 85% |
-| Mới chơi | Oxy, rồi van | 188 | 139 đến 287 | 10 (29) | 128 | 100% |
-| Giỏi | Chỉ van | 80 | 70 đến 84 | 1 (1) | 80 | 0% |
-| Giỏi | Oxy, rồi van | 88 | 83 đến 101 | 1 (1) | 88 | 1% |
+| Trung bình | Chỉ van | 93 | 84 đến 103 | 2 (3) | 93 | 1% |
+| Trung bình | Tether cấp 2, rồi van | 97 | 89 đến 108 | 2 (3) | 94 | 1% |
+| Trung bình | Oxy, rồi van | 112 | 100 đến 126 | 2 (3) | 110 | 16% |
+| Trung bình | Oxy, Cargo, rồi van | 118 | 112 đến 133 | 2 (3) | 115 | 43% |
+| Trung bình | Bốn dụng cụ, rồi van | 106 | 96 đến 116 | 2 (3) | 102 | 5% |
+| Trung bình | Bốn dụng cụ, Oxy, rồi van | 116 | 110 đến 131 | 2 (3) | 113 | 36% |
+| Trung bình | Van, rồi Oxy, Cargo, Thruster | 131 | 119 đến 144 | 2 (3) | 130 | 88% |
+| Trung bình | Mua hết | 186 | 174 đến 204 | 2 (3) | 182 | 100% |
+| Mới chơi | Chỉ van | 155 | 117 đến 277 | 10 (33) | 108 | 86% |
+| Mới chơi | Oxy, rồi van | 199 | 144 đến 288 | 12 (31) | 128 | 100% |
+| Giỏi | Chỉ van | 80 | 70 đến 86 | 1 (1) | 80 | 0% |
+| Giỏi | Oxy, rồi van | 88 | 82 đến 101 | 1 (1) | 88 | 0% |
 
-Mỗi lần thua boss tốn thêm khoảng 4,3 phút (người trung bình) và 4,9 phút (người mới): chuẩn bị, bay tới, đọc manh mối, đánh rồi làm lại.
+Mỗi lần thua boss tốn thêm khoảng 4,3 phút (người trung bình) và 4,8 phút (người mới): chuẩn bị, bay tới, đọc manh mối, đánh rồi làm lại.
 
 | Chỉ số | Mục tiêu | Sim | Đạt |
 |---|---|---|---|
-| Thời lượng, người trung bình đi theo truyện | 90 đến 120 phút | 94 khi chỉ mua van, 112 khi thêm Oxy, 118 khi thêm Oxy và Cargo | Đạt |
-| Thời lượng, người giỏi và người mới | 90 đến 120 phút | Giỏi 80 đến 88, mới 150 đến 188. Người mới lâu vì đánh boss 9 đến 10 lần, thắng ngay thì 108 | Chưa đạt |
+| Thời lượng, người trung bình đi theo truyện | 90 đến 120 phút | 93 khi chỉ mua van, 112 khi thêm Oxy, 118 khi thêm Oxy và Cargo | Đạt |
+| Thời lượng, người giỏi và người mới | 90 đến 120 phút | Giỏi 80 đến 88, mới 155 đến 199. Người mới lâu vì đánh boss 10 đến 12 lần, thắng ngay thì 108 | Chưa đạt |
 | Sửa xong Khoang neo (GD-166) | 8 phút trở xuống, sau đúng một chuyến | Trung bình 9, người mới 11 phút. Đúng một chuyến ở 100% lượt | Chưa đạt về phút |
 | Xong đơn đầu (GD-166) | 14 phút trở xuống | Trung bình 11, người mới 14 phút, P90 14,1 | Đạt, người mới sát mốc |
-| Đoạn chỉ kiếm tiền (GD-166): hạ boss xong, đủ vật liệu, chỉ thiếu Tally | 25 phút trở xuống | Mua Oxy 12, P90 17. Thêm Cargo 13, P90 20 | Đạt |
+| Đoạn chỉ kiếm tiền (GD-166): hạ boss xong, đủ vật liệu, chỉ thiếu Tally | 25 phút trở xuống | Mua Oxy 7, P90 17. Thêm Cargo 13, P90 20 | Đạt |
 | Bán tạm không lợi hơn đủ ba dock | Tally mỗi tối thấp hơn hẳn | 3 suất ra khoảng 123 Tally một tối, phiên thường khoảng 1.340 | Đạt |
 | Một chuyến đầu game, người mới và trung bình | 4 đến 6 phút | Bay gần 4,1 và 4,1. Nhắm xa 3,9 và 4,1 | Sát mốc dưới, người mới nhắm xa dưới mốc |
 | Một chuyến khi đủ dụng cụ | 4 đến 6 phút | Bay gần 3,9, người giỏi 3,6, người tham 5,2, có Oxy và Cargo 5,4 | Chưa đạt hẳn |
 | Thất bại, chơi cẩn thận | Dưới 5% | 0 đến 1% | Đạt |
 | Thất bại, chơi tham | 15 đến 40% | Chừa 8 Oxy: 8% bay gần, 46% nhắm xa. Không chừa Oxy: 23% và 66%. Về muộn: 75% và 95% | Chưa đạt |
-| Tally một phiên thường, menu trộn | Gói ước lượng 1.346 | Trung bình 1.309 đến 1.361, người mới 1.056 đến 1.182, người giỏi 1.471 đến 1.478 | Đạt, trừ người mới |
+| Tally một phiên thường, menu trộn | Gói ước lượng 1.346 | Trung bình 1.321 đến 1.368, người mới 1.052 đến 1.182, người giỏi 1.475 đến 1.479 | Đạt, trừ người mới |
 | Máy chạy trong phiên thường | 65 đến 90% | Người mới 63%, trung bình 70%, hai người 81% | Đạt, trừ người mới |
-| Thời gian ở ngoài trời | Khoảng 60% | 46 đến 52%, riêng hồ sơ tham 52% | Chưa đạt |
-| Mọi lần chạy đều xong chương | 100% | Trung bình và giỏi 100%, người mới 93 đến 96%, kẹt ở Scrapmaw | Chưa đạt |
+| Thời gian ở ngoài trời | Khoảng 60% | 46 đến 53% | Chưa đạt |
+| Mọi lần chạy đều xong chương | 100% | Trung bình và giỏi 100%, người mới 94 đến 96%, kẹt ở Scrapmaw | Chưa đạt |
 
 Đọc kết quả:
 

@@ -105,8 +105,9 @@ const KHUNG = { size: 5.7, tiLe: 16 / 9, nghieng: 45, truot: 4, ngam: 0.4 }; // 
 export const mepMan = goc => { const a = goc * Math.PI / 180, lon = v => Math.max(1e-9, Math.abs(v)); return Math.min(KHUNG.size * KHUNG.tiLe / lon(Math.cos(a)), KHUNG.size / Math.sin(KHUNG.nghieng * Math.PI / 180) / lon(Math.sin(a))); };
 export function sungTia(v) {
   const than = Math.max(...Object.values(CS).map(c => c.HitboxRadius)), truot = g => Math.max(0, v.EffectiveRange + than - mepMan(g)); // cả thân con vật phải nằm trong khung
-  const nua = giay => Math.ceil((giay - KHUNG.ngam) / v.FireInterval - 1e-9), loi = P('BossDefinition', 'BS-1', 'MaxHP'), mo = P('BossPart', 'BS-1-LOI-NAC', 'VulnerableDuration');
-  return { than, truot, phat: hp => Math.ceil(hp / v.DamagePerHit), giay: hp => (Math.ceil(hp / v.DamagePerHit) - 1) * v.FireInterval, tong: v.DamagePerHit * v.AmmoCapacity, truotMot: 1 / v.AmmoCapacity, mo, cua: nua(mo) * v.DamagePerHit, soCua: Math.ceil(loi / (nua(mo) * v.DamagePerHit)), loi };
+  const nua = giay => Math.ceil((giay - KHUNG.ngam) / v.FireInterval - 1e-9), loi = P('BossDefinition', 'BS-1', 'MaxHP'), mo = P('BossPart', 'BS-1-LOI-NAC', 'VulnerableDuration'), soNac = P('BossPart', 'BS-1-LOI-NAC', 'CrackStages');
+  // Luật 68a: mỗi lần lộ lõi rạn tối đa một nấc, sát thương thừa bị bỏ, nên số cửa sổ tính theo từng nấc.
+  return { than, truot, phat: hp => Math.ceil(hp / v.DamagePerHit), giay: hp => (Math.ceil(hp / v.DamagePerHit) - 1) * v.FireInterval, tong: v.DamagePerHit * v.AmmoCapacity, truotMot: 1 / v.AmmoCapacity, mo, cua: nua(mo) * v.DamagePerHit, soCua: soNac * Math.ceil(loi / soNac / (nua(mo) * v.DamagePerHit)) };
 }
 
 // ---- Chuyến ----
@@ -390,7 +391,7 @@ export function kiem() {
     if (!co) E('V-014', `${l} Tether ${cap}, ${n} người không bắt được`); if (!sao3) E('V-015', `${l} Tether ${cap}, ${n} người không tới 3 sao`);
   }
   for (const r of B.EquipmentLevelStats) if (r.EquipmentID === 'TOL-602' && r.DamagePerHit !== 0) E('V-019', 'Stasis Gun phải 0 sát thương');
-  for (const r of B.EquipmentLevelStats) if (r.EquipmentID === 'TOL-603') { const s = sungTia(r); for (const g of [0, 90, 180, 270]) if (s.truot(g) > KHUNG.truot) E('Rifle', `${r.EquipmentLevelStatsID} tầm ${r.EffectiveRange} vượt mép màn, hướng ${g} độ`); if (s.truotMot > 0.2) E('Rifle', `${r.EquipmentLevelStatsID} trượt một phát mất ${pc0(s.truotMot)} đạn`); if (s.cua >= s.loi) E('Rifle', `${r.EquipmentLevelStatsID} phá lõi trong một cửa sổ`); }
+  for (const r of B.EquipmentLevelStats) if (r.EquipmentID === 'TOL-603') { const s = sungTia(r); for (const g of [0, 90, 180, 270]) if (s.truot(g) > KHUNG.truot) E('Rifle', `${r.EquipmentLevelStatsID} tầm ${r.EffectiveRange} vượt mép màn, hướng ${g} độ`); if (s.truotMot > 0.2) E('Rifle', `${r.EquipmentLevelStatsID} trượt một phát mất ${pc0(s.truotMot)} đạn`); if (s.soCua < 2) E('Rifle', `${r.EquipmentLevelStatsID} phá lõi trong một cửa sổ`); }
   // Enum theo FieldRegistry
   { const dongCsv = l => { const c = []; let t = '', q = false; for (const x of l) { if (x === '"') q = !q; else if (x === ',' && !q) { c.push(t); t = ''; } else t += x; } c.push(t); return c; };
     for (const l of readFileSync(join(DIR, '..', 'FieldRegistry.csv'), 'utf8').split(/\r?\n/)) { const m = dongCsv(l), e = (m.find(x => x.startsWith('enum:')) || '').slice(5).split(','); if (e.length < 2) continue; const co = B[m[1]]; if (co && m[2] in co[0]) for (const r of co) if (r[m[2]] !== '' && r[m[2]] != null && !e.includes(String(r[m[2]]))) E('V-001', `${m[1]}.${m[2]} = ${r[m[2]]} ngoài enum`); } }
@@ -423,7 +424,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url).toLowerCase() === process.
     for (const [t, g] of [['Lên, xuống', 90], ['Trái, phải', 0], ['Chéo 45 độ', 45]]) w(`| ${t} | ${f(mepMan(g), 2)} | ${f(a.truot(g), 2)} | ${f(b.truot(g), 2)} | ${f(mepMan(g) - a.truot(g), 2)} |`); w('');
     w('Số phát trúng để hạ và số giây từ phát đầu tới phát cuối:'); w(''); w('| Mục tiêu | HP | Rifle cấp 1 | Rifle cấp 2 | Tether cấp 1 |'); w('|---|---|---|---|---|');
     for (const [t, hp] of LO) w(`| ${t} | ${hp} | ${[a, b, c].map(s => `${s.phat(hp)} phát, ${f(s.giay(hp))} giây`).join(' | ')} |`); w('');
-    w(`Lõi lộ, trừ ${f(KHUNG.ngam)} giây kịp ngắm, mọi phát đều trúng:`); w(''); w('| Súng | Sát thương mỗi cửa sổ ' + f(a.mo) + ' giây | So với Tether | Số cửa sổ để vỡ lõi |'); w('|---|---|---|---|');
+    w(`Lõi lộ, trừ ${f(KHUNG.ngam)} giây kịp ngắm, mọi phát đều trúng:`); w(''); w('| Súng | Sát thương mỗi cửa sổ ' + f(a.mo) + ' giây | So với Tether | Số cửa sổ để vỡ lõi, tối đa một nấc mỗi lần |'); w('|---|---|---|---|');
     for (const [t, s] of [['Tether cấp 1', c], ['Rifle cấp 1', a], ['Rifle cấp 2', b]]) w(`| ${t} | ${s.cua} | ${f(s.cua / c.cua)} lần | ${s.soCua} |`); w('');
     w('| Rifle | Đạn | Sát thương mỗi phát | Tổng mỗi chuyến | Trượt một phát mất |'); w('|---|---|---|---|---|'); for (const [t, v, s] of [['Cấp 1', R1, a], ['Cấp 2', R2, b]]) w(`| ${t} | ${v.AmmoCapacity} | ${v.DamagePerHit} | ${s.tong} | ${f(s.truotMot * 100)}% đạn |`); w(''); }
   w('## 5. Một chuyến ngoài trời, ban ngày'); w('');
