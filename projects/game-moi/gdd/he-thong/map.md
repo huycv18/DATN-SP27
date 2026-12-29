@@ -309,7 +309,7 @@ Lead 2026-12-29: "Map sẽ làm mới sau 1 ngày chứ không phải là phiên
 5. **Đồ trong hòm cố định theo seed.** Mở buổi sáng hay buổi chiều đều ra như nhau, thua rồi mở lại cũng vậy.
 6. **Co-op.** Cả nhóm dùng chung một danh sách đã lấy. Ít nhất một người về được trạm thì mọi thứ nhóm đã lấy trong chuyến tính là đã lấy. Cả nhóm thua thì map về như lúc xuất phát.
 7. **Khoang neo còn hỏng** thì không áp mục này: mọi chuyến dùng map chuyến đầu, luôn đủ đồ (mục 2.4.1).
-8. **Báo cho người chơi.** Sáng ra có một dòng ngắn: "Bãi vỡ đã trôi khác đi qua đêm."
+8. **Báo cho người chơi.** Sáng ra có một dòng ngắn: "Đêm qua bãi vỡ đã trôi khác đi."
 9. **Không kẹt.** Đo 200 seed: khu Gần và Giữa của một ngày luôn đủ vật liệu cho Xưởng, cho Khoang liên lạc, hoặc cho Cảng, tính từng khoang. Bán lỡ hay tiêu lỡ thì ngày sau có lại.
 
 Ví dụ: sáng ngày 3 người chơi mở hai hòm ở Tháp Đôi và khoan bốn node, rồi về. Chiều quay lại, hai hòm và bốn node đó đã trống nên phải bay xa hơn. Chuyến chiều thua giữa đường sau khi mở thêm một hòm ở Bãi Tàu Vỡ. Đêm đó hòm này lại còn nguyên, còn hai hòm buổi sáng thì vẫn trống.

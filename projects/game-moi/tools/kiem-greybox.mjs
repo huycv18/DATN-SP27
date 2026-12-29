@@ -625,7 +625,7 @@ export function caHong() {
       const thu = (c) => T.ChunkDefinition.find(({ ChunkDefinitionID: id, DepthTags }) => id.startsWith('G-') && !dung.has(id) && DepthTags.includes(khu[c.GridPosition[0]]) && HUONG_DS.some(([p, [dx, dy, q]]) => !cong[id].includes(p) && cong[o[`${c.GridPosition[0] + dx},${c.GridPosition[1] + dy}`]]?.includes(q)));
       const c = C.find((q) => q.ChunkID.startsWith('G-') && thu(q)), moi = thu(c).ChunkDefinitionID;
       J.FallbackLayout.GddOverrides = [{ GridPosition: c.GridPosition, GddChunkID: c.ChunkID, ChunkID: moi, Reason: 'thử' }]; c.ChunkID = moi; }, 'cổng lệch'],
-    ['Nội dung mẫu không còn SLV-104', 'K9', (J) => { for (const s of J.FallbackLayout.SpawnSample) if (s.ContentID === 'SLV-104') s.ContentID = 'SLV-105'; }, 'ít nhất 2'],
+    ['Nội dung mẫu không còn SLV-104', 'K9', (J) => { for (const s of J.FallbackLayout.SpawnSample) if (s.ContentID === 'SLV-104') s.ContentID = 'SLV-105'; }, 'ít nhất 10'],
     ['Cho ghép theo seed nhận cổng lệch', 'K9', (J) => { J.GeneratorSettings.RequireMatchingConnectors = false; }, 'cổng lệch'],
     ['Bịt cửa nam của chunk Cinder ở map dự phòng', 'K5', (J) => { ch(J, 'AN-CINDER').Obstacles.push(vat(20, 5.5, 26, 3)); }],
     ['Đổi bố cục mà không tăng phiên bản', 'K0', (J) => { ch(J, 'G-M04').Obstacles[0].RotationDeg = 40; }],
