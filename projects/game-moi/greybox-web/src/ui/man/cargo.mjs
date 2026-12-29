@@ -6,6 +6,9 @@ import { el, nut, thanh, chinhSo, trong, dongMon } from '../bo.mjs';
 import { tenVat, LOAI, KHOANG, kiemSua, coTrongKho } from '../../game/index.mjs';
 import { phongMucTieu } from '../../tools/tram.mjs';
 import { dungTui } from '../tui.mjs';
+import { unitKg } from '../../gear/c1.mjs';
+import { BOTTLE_ITEM } from '../../gear/so-tam.mjs';
+import { nhanPhim } from '../../data/nhan-phim.mjs';
 
 export const id = 'cargo';
 
@@ -30,7 +33,17 @@ function cacMon(ctx) {
     khoa: m.uid, uid: m.uid, ten: LOAI[m.speciesId] ?? 'Driftlife', max: 1, kgMot: m.kg, sao: m.live ? m.star : 0, chet: !m.live, can: null,
   }));
   const nhom = (m) => (m.chet ? 0 : m.can ? 2 : 1);
-  return [...mau, ...vat].sort((a, b) => nhom(a) - nhom(b) || b.max * b.kgMot - a.max * a.kgMot);
+  const ds = [...mau, ...vat].sort((a, b) => nhom(a) - nhom(b) || b.max * b.kgMot - a.max * a.kgMot);
+  // Bình Oxy tính kg nên phải thấy trong túi. Không thả được, luôn xếp cuối (ux/dien-thoai.md 3b).
+  const binh = ctx.player?.bottles ?? 0;
+  if (binh > 0) ds.push({ khoa: 'binh', binh: true, ten: tenVat(ctx, BOTTLE_ITEM), max: binh, kgMot: unitKg(ctx, BOTTLE_ITEM), sao: 0, chet: false, can: null });
+  return ds;
+}
+
+/** Cách dùng bình theo thiết bị đang cầm. */
+function cachDungBinh() {
+  const p = nhanPhim('G');
+  return p ? `Dùng ${p === 'G' ? 'phím' : 'nút'} ${p}` : 'Dùng nút bình';
 }
 
 export function moHinh(ctx, ui = {}) {
@@ -47,17 +60,18 @@ export function moHinh(ctx, ui = {}) {
     day: c.capKg > 0 && c.kg >= c.capKg - 1e-6,
     mon: mon.map((m) => ({
       khoa: m.khoa, ten: m.ten, soLuong: m.can ? `${m.can.co}/${m.can.can}` : `x${m.max}`, kg: `${so(m.max * m.kgMot)} kg`,
-      sao: m.sao, chet: m.chet, can: !!m.can, chon: m.khoa === chon?.khoa, sl: m.max,
+      sao: m.sao, chet: m.chet, can: !!m.can, chon: m.khoa === chon?.khoa, sl: m.max, binh: !!m.binh,
     })),
     chon: chon && {
       ten: chon.ten,
       n,
       max: chon.max,
+      binh: !!chon.binh,
       sao: chon.sao,
       chet: chon.chet,
       trong: so(con + n * chon.kgMot), // chỗ trống sau khi thả đúng số đang chọn
-      phu: `${chon.uid ? (chon.chet ? 'Mẫu chết. ' : `Sống ${chon.sao} sao. `) : ''}Thả xong còn ${so(con + n * chon.kgMot)} kg trống`,
-      tha: chon.uid ? { uid: chon.uid } : { itemId: chon.khoa, qty: n },
+      phu: chon.binh ? cachDungBinh() : `${chon.uid ? (chon.chet ? 'Mẫu chết. ' : `Sống ${chon.sao} sao. `) : ''}Thả xong còn ${so(con + n * chon.kgMot)} kg trống`,
+      tha: chon.binh ? null : chon.uid ? { uid: chon.uid } : { itemId: chon.khoa, qty: n },
     },
     lyDo: bay ? null : (ctx.player?.oxygen ?? 0) <= 0 ? 'Đang ngạt' : 'Chuyến đã kết thúc',
   };
@@ -87,8 +101,8 @@ export function dung(mo, lam = {}) {
     (() => { const o = el('div', 'ui-panel-than', ds.length ? ds : trong('Túi trống')); o.dataset.cuon = 'cargo'; return o; })(),
     c && el('div', 'ui-cargo-day', [
       el('div', 'mon', [el('b', null, c.ten), el('div', 'ui-phu', c.phu)]),
-      c.max > 1 ? chinhSo({ giaTri: c.n, min: 1, max: c.max, doi: (n) => lam.datSo?.(n) }) : null,
-      nut({ chu: 'Thả', phim: 'R', phimTat: true, chinh: true, khoa: 'tha', tat: !!mo.lyDo, lyDo: mo.lyDo, lam: () => lam.tha?.(c.tha) }),
+      !c.binh && c.max > 1 ? chinhSo({ giaTri: c.n, min: 1, max: c.max, doi: (n) => lam.datSo?.(n) }) : null,
+      !c.binh && nut({ chu: 'Thả', phim: 'R', phimTat: true, chinh: true, khoa: 'tha', tat: !!mo.lyDo, lyDo: mo.lyDo, lam: () => lam.tha?.(c.tha) }),
     ]),
   ]));
   e.dataset.bay = '1';

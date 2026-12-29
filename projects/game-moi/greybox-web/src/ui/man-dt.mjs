@@ -73,11 +73,13 @@ ${M} .cong:disabled::before{background-image:var(--dt-cong-khoa)}
 ${M} .giua{left:calc(var(--ml) + 10px);right:calc(var(--mr) + 264px);top:56px;bottom:calc(var(--mb) + 16px);display:flex;flex-wrap:wrap;gap:8px 4px;justify-content:center;align-content:safe center;overflow-x:hidden;overflow-y:auto;touch-action:pan-y;pointer-events:auto}
 ${M} .the{position:relative;width:120px;height:112px;color:var(--ui-muc);border:0 solid transparent;border-image:var(--dt-khung-hong) 58 50 46 50 fill / 20px 17px 16px 17px / 5px round}
 /* border-width là 0 nên toạ độ con tính từ mép thẻ. */
-${M} .the img{left:12px;top:16px;width:96px;height:70px}
-${M} .the .hinh-chung{left:24px;top:20px;width:72px;height:64px}
-${M} .the .sl{left:0;right:0;top:88px;text-align:center;font-weight:800;white-space:nowrap}
-${M} .the .sao-dac{top:22px}
-${M} .the .chet{left:4px;top:22px}
+${M} .the img{left:12px;top:14px;width:96px;height:50px}
+${M} .the .hinh-chung{left:34px;top:16px;width:52px;height:46px}
+/* Tên tối đa hai dòng, căn giữa trong ô cao cố định để số lượng không nhảy. */
+${M} .the .ten-mon{left:4px;right:4px;top:63px;height:27px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;line-height:13px;font-weight:700;overflow:hidden}
+${M} .the .sl{left:0;right:0;top:90px;line-height:17px;text-align:center;font-weight:800;white-space:nowrap}
+${M} .the .sao-dac{top:18px}
+${M} .the .chet{left:4px;top:18px}
 ${M} .the.chon::before{content:'';position:absolute;inset:-1px;border:4px solid var(--ui-amber);border-radius:11px;background:color-mix(in srgb,var(--ui-amber) 22%,transparent)}
 ${M} .trong-chuyen{width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--ui-muc);font-size:18px;font-weight:800}
 ${M} .trong-chuyen i{position:static;width:76px;height:84px;background:var(--dt-ba-lo-rong) 0 0/100% 100%}
@@ -219,7 +221,7 @@ export function dungXuong(mo, lam = {}) {
 }
 
 const theMon = (m, lam) => {
-  const con = [icon(m.ten, m.chet), sao(m.sao, 6), m.chet && el('i', 'chet'), el('div', 'sl', m.soLuong)];
+  const con = [icon(m.ten, m.chet), sao(m.sao, 6), m.chet && el('i', 'chet'), el('div', 'ten-mon', m.ten), el('div', 'sl', m.soLuong)];
   const b = lam ? nutM(`the${m.chon ? ' chon' : ''}`, `loot:${m.i}`, con, lam) : el('div', 'the', con);
   b.setAttribute('aria-label', m.ten);
   return b;

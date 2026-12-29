@@ -5,6 +5,7 @@ import { napManhDt } from './manh-dt.mjs';
 import { SCREEN_W } from '../core/camera.mjs';
 import { toanManHinhBiChan, xinToanManHinh } from './khung.mjs';
 import { hinhVat, hinhMa } from './hinh-vat.mjs';
+import { vien } from './tui.mjs';
 import { bienCss, PHONG } from './mau.mjs';
 import { KHUNG_NUT_PHU } from './kieu.mjs';
 import { moHinhHudUi } from './hud.mjs';
@@ -192,8 +193,6 @@ ${hop('.dt .dt-o button', 'dt-dc-thuong', '-17px -4px -6px')}
 .dt .dt-o button.cam::before{background-image:var(--dt-dc-cam)}
 .dt .dt-o button.khoa::before{background-image:var(--dt-dc-trong)}
 .dt-o img,.dt-o svg{position:absolute;left:5px;top:5px;width:38px;height:38px;object-fit:contain;fill:none;stroke:currentColor;stroke-width:5}
-.dt-o b{position:absolute;right:3px;bottom:0;font-size:14px;line-height:16px}
-.dt-o .cam b{color:var(--ui-muc)}
 .dt .kg{right:calc(var(--mr) + 192px);bottom:calc(var(--mb) + 8px);width:60px;height:60px}
 ${hop('.dt .kg', 'dt-nut-tui-thuong', '-5px')}
 .dt .kg.day::before{background-image:var(--dt-nut-tui-day)}
@@ -204,7 +203,10 @@ ${hop('.dt .kg', 'dt-nut-tui-thuong', '-5px')}
 .dt .kg .tam-giac{left:47px;top:-6px;width:18px;height:17px;background:var(--dt-day) 0 0/100% 100%;display:none}
 .dt .kg.day .tam-giac{display:block}
 .dt .kg span{left:0;right:0;top:42px;line-height:17px;font-weight:700;text-align:center;white-space:nowrap}
-.dt .binh{left:calc(var(--ml) + 214px);top:calc(var(--t) + 4px);width:48px;height:48px;line-height:16px;padding:0 6px}
+.dt .binh{left:calc(var(--ml) + 214px);top:calc(var(--t) + 4px);width:48px;height:48px;padding:0}
+.dt .binh img{position:absolute;left:8px;top:6px;width:32px;height:32px;object-fit:contain}
+/* Số đạn và số bình nằm trong nhãn ở góc phải dưới, như số lượng trong túi. */
+.dt :is(.dt-o,.binh) b{position:absolute;box-sizing:border-box;right:-1px;bottom:-1px;height:17px;min-width:17px;padding:0 4px;font-size:14px;line-height:17px;font-weight:800;text-align:center;color:var(--ui-muc);${vien('dt-nhan', 16, '8px', '2px')}}
 .dt .dung{width:48px;height:48px}
 .dt .dung::after{content:'';position:absolute;left:16px;top:14px;width:5px;height:20px;background:var(--ui-chu);box-shadow:11px 0 var(--ui-chu)}
 ${khung('.dt .binh', 'dt-tam', 38, '19px')}
@@ -341,6 +343,7 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
   const kg = nut('kg', '', { bam: () => phim('Tab') });
   kg.append(tuiRuot, el('i', 'balo'), el('i', 'tam-giac'), tuiSo);
   const binh = nut('binh', '', { giu: (v) => { trai.giu.useOxygenHeld = v; } });
+  const binhSo = el('b');
   const dungLai = nut('dung', '', { bam: () => phim('Escape') });
   dungLai.setAttribute('aria-label', 'Tạm dừng');
   const banDo = nut('map', '', { bam: () => phim('KeyM') });
@@ -508,7 +511,11 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
         chu(tuiSo, `${Math.floor(mo.kg + 1e-6)}/${so(mo.kgMax)}`); // nút túi làm tròn xuống
       }
       an_(binh, !mo.binh);
-      chu(binh, mo.binh ? `Bình ${ctx.player.bottles}` : '');
+      if (mo.binh && binhSo.textContent !== String(ctx.player.bottles)) {
+        if (!binh.firstChild) binh.append(hinhMa('CON-101') ?? el('span', null, 'Bình'), binhSo);
+        chu(binhSo, String(ctx.player.bottles));
+        binh.setAttribute('aria-label', `Bình Oxy, còn ${ctx.player.bottles}`);
+      }
       an_(mucTieu, !mo.mucTieu);
       chu(mucChu, mo.mucTieu);
       const dong = [['canh', mo.canhBao], ['', mo.haoNhanh ? '›› Hao nhanh' : null], ['', mo.thieuDash ? '✕ Không đủ Oxy để Dash' : null],

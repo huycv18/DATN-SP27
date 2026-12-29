@@ -155,6 +155,48 @@ test('Cargo: gộp theo món, mỗi mẫu một ô, chọn số trong tồn, th�
   assert.equal(cargo.moHinh(ctx, ui).lyDo, 'Đang ngạt');
 });
 
+test('Cargo: chỉ còn bình Oxy thì bình là ô được chọn, không "Túi trống", không nút Thả', async () => {
+  const cargo = await import('../src/ui/man/cargo.mjs');
+  const { datNhap } = await import('../src/data/nhan-phim.mjs');
+  const ctx = {
+    c1: { ItemDefinition: [{ ItemDefinitionID: 'CON-101', NameKey: 'Bình Oxy dự phòng', UnitWeightKg: '1' }] },
+    cargo: { kg: 2, capKg: 30, stacks: [], specimens: [] }, trip: { state: 'flying' }, player: { bottles: 2, oxygen: 100 },
+  };
+  const mo = cargo.moHinh(ctx, {});
+  assert.deepEqual(mo.mon.map((m) => [m.khoa, m.soLuong, m.binh, m.chon]), [['binh', 'x2', true, true]]);
+  assert.equal(mo.chon.tha, null);
+  const chu = [];
+  for (const [nhap, mong] of [['cham', 'Dùng nút bình'], ['tay', 'Dùng nút D-pad ↓'], ['phim', 'Dùng phím G']]) {
+    datNhap(nhap);
+    assert.equal(cargo.moHinh(ctx, {}).chon.phu, mong);
+  }
+  // Vẽ cả hai bản (máy tính, điện thoại) rồi soát chữ và khóa nút.
+  const tao = () => {
+    const e = { nodeType: 1, con: [], style: {}, dataset: {}, classList: { add() {}, toggle() {} },
+      append: (...c) => e.con.push(...c), setAttribute() {}, addEventListener() {} };
+    return e;
+  };
+  const cu = globalThis.document;
+  try {
+    for (const cham of [false, true]) {
+      const doc = { createElement: tao, head: tao(), getElementById: () => null, querySelector: (s) => (cham && s === '.ui-goc.dt-may' ? {} : null) };
+      globalThis.document = doc;
+      const chu = [];
+      const khoa = [];
+      const duyet = (e) => {
+        if (typeof e === 'string') return chu.push(e);
+        if (e.textContent) chu.push(e.textContent);
+        if (e.dataset?.khoa) khoa.push(e.dataset.khoa);
+        return e.con?.forEach(duyet);
+      };
+      duyet(cargo.dung(cargo.moHinh(ctx, {})));
+      assert.ok(chu.some((s) => s.startsWith('Dùng ')), `${cham}`);
+      assert.ok(!chu.includes('Túi trống'), `${cham}`);
+      assert.ok(khoa.includes('binh') && !khoa.includes('tha'), `${cham}: ${khoa}`);
+    }
+  } finally { globalThis.document = cu; datNhap(null); }
+});
+
 test('mọi biến --ui-* dùng trong CSS đều có khai báo (thiếu thì trình duyệt bỏ cả dòng, chữ dính mép)', async () => {
   const { KIEU } = await import('../src/ui/kieu.mjs');
   const { bienCss } = await import('../src/ui/mau.mjs');

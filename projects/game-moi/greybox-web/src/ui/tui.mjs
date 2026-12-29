@@ -133,6 +133,7 @@ export function nutSo(lop, buoc, n, max, datSo) {
 function cotMon(mo, lam) {
   const c = mo.chon;
   if (!c) return [el('i', 'rong'), el('div', 'rong-chu', 'Túi trống'), el('div', 'rong-kg', `Trống ${mo.con} kg`)];
+  if (c.binh) return [el('div', 'ten', c.ten), el('div', 'to', icon(c.ten)), el('b', 'nhan nhan-to', `x${c.max}`), el('div', 'con', c.phu)];
   const tha = nutDt('tha', 'tha', [el('i'), el('span', null, 'Thả')], () => lam.tha?.(c.tha));
   tha.dataset.phim = 'R';
   tha.disabled = !!mo.lyDo;
