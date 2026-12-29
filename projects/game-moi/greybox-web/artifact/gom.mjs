@@ -8,12 +8,14 @@ import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { rutGon } from './rut-gon.mjs';
+import { gopMa } from './gop-ma.mjs';
 import { gopTrung, gopNho, soatTrung, soatDen } from './soat-hinh.mjs';
 
 const WEB = resolve(fileURLToPath(new URL('../', import.meta.url)));
 const GAME = resolve(WEB, '..');
 const { MODULE_ORDER } = await import(new URL('../src/core/world.mjs', import.meta.url));
 const { PHAN, TONG } = await import(new URL('../src/splash.mjs', import.meta.url));
+const { HINH: HINH_3D } = await import(new URL('../src/trum-3d/noi.mjs', import.meta.url));
 const { BANG } = await import(new URL('../src/data/chuong-1.mjs', import.meta.url));
 
 const ra = process.argv[2] && resolve(process.argv[2]);
@@ -61,7 +63,12 @@ const TOI_DA_FILE = 512;
 const MO_DAU = ['ui/tranh/neo-canh.webp', 'ui/tranh/neo-canh.json', 'ui/tranh/ve-tikko.webp', 'ui/bong-tikko.webp', 'ui/bong-tikko.json', 'ui/tau-hong.webp', 'ui/tau-hong.json', 'ui/dong-ho-buoi.webp', 'ui/dong-ho-buoi.json'];
 ghi('anh/mo-dau.json', JSON.stringify(Object.fromEntries(MO_DAU.map((f) => [f, f.endsWith('.json') ? JSON.parse(doc(WEB, 'anh', f)) : nhung(f)]))));
 
-const code = readdirSync(join(WEB, 'src'), { recursive: true }).map((p) => `src/${p.replaceAll('\\', '/')}`).filter((p) => p.endsWith('.mjs'));
+const code = readdirSync(join(WEB, 'src'), { recursive: true }).map((p) => `src/${p.replaceAll('\\', '/')}`).filter((p) => p.endsWith('.mjs') && !p.startsWith('src/trum-3d/'));
+// Scrapmaw 3D (GD-169): chín module và mười bảy hình thành hai file.
+const ma3D = Object.fromEntries(readdirSync(join(WEB, 'src/trum-3d')).map((t) => [t, doc(WEB, 'src/trum-3d', t).replaceAll('\r\n', '\n')]));
+ma3D['noi.mjs'] = thay(ma3D['noi.mjs'], 'const GOI_HINH = false;', 'const GOI_HINH = true;');
+ghi('src/trum-3d/noi.mjs', rutGon(gopMa(ma3D, 'noi.mjs')));
+ghi('anh/trum-3d.json', JSON.stringify(Object.fromEntries(HINH_3D.map((t) => [t, nhung(t)]))));
 for (const p of code) {
   let chu = doc(WEB, p);
   if (p === 'src/main.mjs') for (const t of ['greybox-map', 'map-dang-a']) chu = thay(chu, `'../ban-giao/greybox-web/${t}.json'`, `'du-lieu/${t}.json'`);
@@ -175,7 +182,7 @@ const tranhSplash = ['anh/the-novent-logo.png']; // tranh do index.html chọn r
 const tranhHome = [...['nen-home', 'nen-home-viet', 'nen-home-niamh', 'nen-home-jonas', 'nen-home-mei'].map((t) => `anh/tam-concept/nen/${t}.webp`)];
 // Máy chạm lấy tranh Home từ gói hình nhẹ nên không xin trước file của bản PC.
 for (const p of [...tranhSplash, ...tranhHome]) if (!file.includes(p)) throw new Error(`Home thiếu hình ${p}`);
-html = thay(html, '</head>', `<link rel="preload" as="font" type="font/woff" href="phong/montserrat.woff" crossorigin>\n${tranhSplash.map((p) => `<link rel="preload" as="image" href="${p}" fetchpriority="high">`).join('\n')}\n${canTai.filter((p) => !/\/cheat(-mau)?\.mjs$/.test(p)) /* bảng cheat chỉ tải khi bật */.map((p) => `<link rel="modulepreload" href="${p}" fetchpriority="low">`).join('\n')}\n${tranhHome.map((p) => `<link rel="preload" as="image" href="${p}" media="not all and (hover: none) and (pointer: coarse)">`).join('\n')}\n</head>`);
+html = thay(html, '</head>', `<link rel="preload" as="font" type="font/woff" href="phong/montserrat.woff" crossorigin>\n${tranhSplash.map((p) => `<link rel="preload" as="image" href="${p}" fetchpriority="high">`).join('\n')}\n${canTai.filter((p) => !/\/cheat(-mau)?\.mjs$|\/trum-3d\//.test(p)) /* bảng cheat và Scrapmaw 3D chỉ tải khi bật */.map((p) => `<link rel="modulepreload" href="${p}" fetchpriority="low">`).join('\n')}\n${tranhHome.map((p) => `<link rel="preload" as="image" href="${p}" media="not all and (hover: none) and (pointer: coarse)">`).join('\n')}\n</head>`);
 html = thay(html, '<div id="loi" hidden></div>', `<script>(() => { const ds = [...document.querySelectorAll('link[rel=modulepreload]')]; let n = 0; for (const l of ds) l.onload = l.onerror = () => NOVENT_TAI((++n / ds.length) * ${PHAN.ma / TONG}); })()</script>\n<div id="loi" hidden></div>`);
 ghi('index.html', html);
 

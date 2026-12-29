@@ -2,6 +2,7 @@
 import { test, assert, docJson } from './khung.mjs';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { rutGon } from '../artifact/rut-gon.mjs';
+import { gopMa } from '../artifact/gop-ma.mjs';
 import { gopTrung, gopNho, soatTrung, soatDen } from '../artifact/soat-hinh.mjs';
 import { dongGoi } from '../../../../art/C/31-hinh-dien-thoai/goi.mjs';
 import { taoGoiNho } from '../src/render/goi-nho.mjs';
@@ -106,4 +107,23 @@ test('mọi url(anh/…) viết thẳng trong mã đều là file gói để l�
     .flatMap((p) => [...readFileSync(new URL(`src/${p.replaceAll('\\', '/')}`, goc), 'utf8').matchAll(/url\(["']?(anh\/[^)"'$]+)["']?\)/g)].map(([, f]) => [p, f]));
   assert.ok(goi.length > 20, 'phép dò không thấy lệnh gọi hình nào');
   assert.deepEqual(goi.filter(([, f]) => !co.has(f)), []);
+});
+
+test('Scrapmaw 3D gộp thành một file vẫn ra đúng dáng như bản rời, hình đóng gói đều có file', async () => {
+  const goc = new URL('../src/trum-3d/', import.meta.url);
+  const ma = Object.fromEntries(readdirSync(goc).map((t) => [t, readFileSync(new URL(t, goc), 'utf8').replaceAll('\r\n', '\n')]));
+  const chay = async (chinh) => { // gộp phần động tác rồi chạy thử từ data:, import ngoài nhóm đổi sang đường dẫn đủ
+    const can = new Set([chinh]);
+    for (const t of can) for (const [, f] of ma[t].matchAll(/from '\.\/([\w-]+\.mjs)'/g)) can.add(f);
+    const gop = rutGon(gopMa(Object.fromEntries([...can].map((t) => [t, ma[t]])), chinh)).replace(/from\s*'(\.\.\/[^']+)'/g, (_, p) => `from '${new URL(p, goc).href}'`);
+    return import(`data:text/javascript;base64,${Buffer.from(gop).toString('base64')}`);
+  };
+  const [moi, cu] = [await chay('dong-tac-2.mjs'), await import('../src/trum-3d/dong-tac-2.mjs')];
+  assert.deepEqual(Object.keys(moi).sort(), Object.keys(cu).sort());
+  const dang = (m) => { const d = m.createDongTac2(); let r; for (let t = 0; t < 3; t += 0.02) r = d.capNhat({ boss: { x: 44, z: 6, state: t < 1.5 ? 'p2' : 'dead', cracks: 3, core: { x: 48, z: 6 } }, faceDeg: 40 * t, mauThan: 9, player: { x: 46, z: 4 }, D: () => 6, time: t, dt: 0.02 }); return JSON.stringify(r.dang); };
+  assert.equal(dang(moi), dang(cu));
+  assert.equal(gopMa(ma, 'noi.mjs').match(/^export const \w+/gm).join(), 'export const HINH,export const noiTrum3D');
+  assert.throws(() => gopMa({ 'a.mjs': "import x from './b.mjs';" }, 'a.mjs'), /chưa hiểu/);
+  const { HINH } = await import('../src/trum-3d/noi.mjs');
+  assert.deepEqual(HINH.filter((t) => !existsSync(new URL(`../anh/${t}`, import.meta.url))), []);
 });

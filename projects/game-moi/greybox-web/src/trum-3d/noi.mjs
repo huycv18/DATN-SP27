@@ -5,16 +5,24 @@ import { NO } from './so.mjs';
 import { ROI } from './bang-dong-tac-2.mjs';
 import { taoScrapmaw } from './scrapmaw.mjs';
 
-const tai = async (ten) => { const im = new Image(); im.src = `anh/${ten}`; await im.decode(); return im; };
+const VACH = ['N', 'E', 'S']; // ba tấm neo
+const HOA_VAN = ['da', 'vo', 'loi', 'rang', 'khoang', 'voTrong', 'gan'];
+const KIEU_TAM = ['_tam', '_broken', '_tam_cracked'];
+const TRANH_TRU = 'tam-concept/D/CORE_phong_p1.webp';
+const tranhTam = (v, kieu) => `tam-concept/D/BS-1_NEO-${v}${kieu}.webp`;
+/** Mọi hình mẫu này cần. Lúc đóng gói gom.mjs dồn chúng vào anh/trum-3d.json và bật GOI_HINH. */
+export const HINH = [TRANH_TRU, ...HOA_VAN.map((t) => `trum-3d/hv-${t}.webp`), ...KIEU_TAM.flatMap((k) => VACH.map((v) => tranhTam(v, k)))];
+const GOI_HINH = false;
 const TRU = { px: 162, len: 111.7 }; // CORE_phong_p1: px mỗi u, chân đế cách mép dưới bao nhiêu px
 const TAM = { len: { S: 9.7 }, lenVo: { S: 12.5 }, chung: 1.7, chungVo: 2.2 }; // ba tấm neo, 108 px mỗi u
 
 export async function noiTrum3D({ ctx, makeCanvas }) {
-  const ten = ['N', 'E', 'S'];
+  const goi = GOI_HINH ? await fetch('anh/trum-3d.json').then((r) => { if (!r.ok) throw new Error(`thiếu hình (${r.status})`); return r.json(); }) : {};
+  const tai = async (ten) => { const im = new Image(); im.src = goi[ten] ?? `anh/${ten}`; await im.decode(); return im; };
   const [tru, hv, tam, vo, nut] = await Promise.all([
-    tai('tam-concept/D/CORE_phong_p1.webp'),
-    Promise.all(['da', 'vo', 'loi', 'rang', 'khoang', 'voTrong', 'gan'].map(async (t) => [t, await tai(`trum-3d/hv-${t}.webp`)])).then(Object.fromEntries),
-    ...['_tam', '_broken', '_tam_cracked'].map((duoi) => Promise.all(ten.map(async (t) => [`NEO-${t}`, await tai(`tam-concept/D/BS-1_NEO-${t}${duoi}.webp`)])).then(Object.fromEntries)),
+    tai(TRANH_TRU),
+    Promise.all(HOA_VAN.map(async (t) => [t, await tai(`trum-3d/hv-${t}.webp`)])).then(Object.fromEntries),
+    ...KIEU_TAM.map((duoi) => Promise.all(VACH.map(async (t) => [`NEO-${t}`, await tai(tranhTam(t, duoi))])).then(Object.fromEntries)),
   ]);
   const dat = (k, cam, im, x, z, px, len) => { const p = cam.toScreen(x, z, 0); const t = (108 * cam.scale()) / px; k.drawImage(im, p.x - (im.width * t) / 2, p.y + (len - im.height) * t, im.width * t, im.height * t); };
   const truoc = (z) => z < ctx.boss.z - 3; // vách gần camera nhất
