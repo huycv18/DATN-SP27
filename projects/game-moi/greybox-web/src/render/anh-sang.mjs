@@ -2,6 +2,7 @@
 // Hai lượt: bong() ngay sau khi vẽ sàn nên bóng chỉ nằm trên sàn, phu() sau khi vẽ xong cảnh và trước lớp Ánh sáng của tranh.
 // Số ở SceneLight.csv, LightSource.csv và LightFlicker.csv (tám kiểu đèn), nơi chưa có dòng thì vẽ như cũ. Tắt nhanh: ctx.render.anhSang = false (bảng F8).
 import { SCREEN_W, SCREEN_H } from '../core/camera.mjs';
+import { createBongHinh } from './bong-hinh.mjs';
 import { hexToRgb } from './mau.mjs';
 import { mucDen } from '../data/cai-dat.mjs';
 import { profilesOf } from './lop.mjs';
@@ -100,6 +101,7 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
   // Mỗi khung chỉ làm vài tấm, tấm chưa kịp làm thì bỏ qua khung đó.
   const banNho = new WeakMap();
   let conLam = 0;
+  const bongHinh = createBongHinh(makeCanvas);
   function nhoCua(anh, w, h) {
     const cu = banNho.get(anh);
     if (cu && cu.width >= w * 0.7) return cu;
@@ -442,9 +444,14 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
         g.restore();
       }
       const trongKhung = (v) => { const [x, y] = diem(cam, v.x, v.z); return x > -90 && x < W + 90 && y > -90 && y < H + 90; };
+      const hinh = [];
       for (const v of vat.filter(trongKhung)) {
         const ds = (n.nang ? [bongCua(v, { bong: n.bongNang }, n.nang, n.moiCao)] : n.den.filter((d) => d.bong > 0 && !pointInPoly(d.x, d.z, v.foot)).map((d) => bongCua(v, d, null, n.moiCao))) // đèn nằm trong chính món đó thì món không đổ bóng của nó
           .filter(Boolean).map((b) => (v.nguoi ? { ...b, dam: Math.max(b.dam, 0.25) * n.bongNguoi } : b)).sort((a, b) => b.dam - a.dam).slice(0, 2);
+        if (v.hinh) { // bóng theo hình (GD-173): không đa giác, không chấm chạm chân. Vẽ sau, thẳng lên khung: tấm đệm 1/4 làm mất dáng
+          hinh.push([v, ds.length ? ds : [{ huong: n.nang ?? [1, -1], dam: 0.2 }]]); // ngoài tầm mọi đèn thì vẫn có bóng nhạt
+          continue;
+        }
         // Vật rỗng ruột như thang nâng nhìn xuyên được, nên bóng không phủ lên chính chân của nó.
         if (ds.length) {
           c.save();
@@ -489,6 +496,18 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
       g.globalCompositeOperation = 'multiply';
       g.imageSmoothingQuality = 'high';
       g.drawImage(kho.m.c, 0, 0, SCREEN_W, SCREEN_H);
+      g.restore();
+      g.save();
+      g.globalAlpha *= n.muc;
+      for (const [v, ds] of hinh) {
+        for (const b of ds) {
+          const xa = v.nguoi ? 0 : Math.max(b.dai ?? 0, v.h * 2); // con vật bay: đẩy ra theo hướng sáng, ngay dưới bụng thì thân che mất
+          const [x, z] = [v.x + b.huong[0] * xa, v.z + b.huong[1] * xa];
+          const p = cam.toScreen(x, z);
+          const q = cam.toScreen(x + b.huong[0], z + b.huong[1]);
+          bongHinh(g, v.khoa, v.hinh, p.x, p.y, [q.x - p.x, q.y - p.y], { dam: Math.min(0.65, Math.max(v.nguoi ? 0.5 : 0.35, b.dam * 1.2)), nhoe: 4 });
+        }
+      }
       g.restore();
     },
     /** Khối tối và nguồn sáng, nhân lên cả cảnh. Hình đã qua chep() thì giữ nguyên độ sáng. mu: người đang bật đèn mũ.

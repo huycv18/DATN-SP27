@@ -158,6 +158,7 @@ async function main() {
   let khung3D = mayCham() ? undefined : moKhung3D(makeCanvas); // chỉ dùng cho lần dựng đầu
   const dung3D = () => taoNhanVat({ makeCanvas, canvas: khung3D, napAnh: taiNguoi, khiMat: () => setTimeout(() => { if (ctx.render.nhanVat?.mat) dung3D(); }, 5000) })
     .then(async (nv) => { khung3D = undefined; if (!nv) return; await nv.dungSan(nhanVat()); ctx.render.nhanVat = nv; });
+  ctx.render.bongHinh = query.get('bong') === '1'; // bóng theo hình (GD-173), chờ Lead xem rồi mới bật mặc định
   if (query.get('trum3d') === '1') import('./trum-3d/noi.mjs').then((m) => m.noiTrum3D({ ctx, makeCanvas })).then((t) => { ctx.render.trum3D = t; }).catch((err) => console.warn(`Không nạp được Scrapmaw 3D, dùng bản 2D: ${err.message}`)); // bản mẫu GD-163, mặc định tắt
   const taiNguoi = (ten) => nho.lay(`nhan-vat/${ten}.webp`)?.then((src) => new Promise((xong, hong) => { const i = new Image(); i.onload = () => xong(i); i.onerror = () => hong(new Error(ten)); i.src = src; })) ?? taiAnh(ten);
   const thuLai = (ten) => taiNguoi(ten).catch(() => new Promise((xong) => { setTimeout(xong, 1500); }).then(() => taiNguoi(ten)));

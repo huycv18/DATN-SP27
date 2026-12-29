@@ -1,7 +1,8 @@
 // Vẽ cảnh trong trạm: tranh theo từng phòng, người, mảnh che, dấu trên phòng, lời nhắc E. Chỉ đọc ctx.tram.
 import { SCREEN_W, SCREEN_H, PX_U, createCamera } from '../core/camera.mjs';
 import { DT } from '../core/loop.mjs';
-import { giuNguoi, veNguoi } from '../render/nguoi.mjs';
+import { giuNguoi, veNguoi, hinhNguoi } from '../render/nguoi.mjs';
+import { bongNguoi } from '../render/bong-hinh.mjs';
 import { cylinder } from '../render/khoi.mjs';
 import { tam } from '../render/bat.mjs';
 import { MAU, MAU_HUD, phongCanvas } from '../ui/mau.mjs';
@@ -394,7 +395,7 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
     }
     const nenNgoai = [...lop('ngoai', 'san').map((d) => d.box), ...canh(maCanh(ctx.game, null)).filter((e) => e.room.lop === 'ngoai').map((e) => khungHinh(e, P0))];
     if (nenNgoai.length) tanMep(g, (Math.min(...nenNgoai.map((b) => b.x0)) - ox0) * kz + SCREEN_W / 2, (Math.max(...nenNgoai.map((b) => b.x1)) - ox0) * kz + SCREEN_W / 2);
-    anhSang?.bong(cam, noiSang, [...lop('L1').filter((d) => (d.a ?? 1) > 0.5 && d.entry.room.foot && !/^(Vách|Trụ|Ống vòng|Holo)/.test(d.entry.name.split('|').pop())).map((d) => vatCua(d.entry.room.foot, d.entry.room.h)), { ...vatTron(me.x, me.z, 0.2, 1), nguoi: true }, ...Object.keys(NPC).map((ma) => choNPC(ctx.game, ma)).filter((c) => c && hienO(phongTai(...c)) > 0.5).map((c) => { const q = tuTranh(...c); return vatTron(q.x, q.z, 0.2, 1); })], time);
+    anhSang?.bong(cam, noiSang, [...lop('L1').filter((d) => (d.a ?? 1) > 0.5 && d.entry.room.foot && !/^(Vách|Trụ|Ống vòng|Holo)/.test(d.entry.name.split('|').pop())).map((d) => vatCua(d.entry.room.foot, d.entry.room.h)), { ...vatTron(me.x, me.z, 0.2, 1), nguoi: true, khoa: 'player', hinh: ctx.render.bongHinh ? bongNguoi(hinhNguoi(ctx), cam, me) : null }, ...Object.keys(NPC).map((ma) => choNPC(ctx.game, ma)).filter((c) => c && hienO(phongTai(...c)) > 0.5).map((c) => { const q = tuTranh(...c); return vatTron(q.x, q.z, 0.2, 1); })], time);
   }
 
   // Người đứng xa vẽ trước. Sau mỗi người vẽ lại các mảnh nằm trước người đó.
