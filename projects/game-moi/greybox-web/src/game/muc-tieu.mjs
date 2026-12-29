@@ -66,7 +66,7 @@ export function mucTieu(ctx) {
   const kq = theoTienDo(ctx);
   // Đang đánh Scrapmaw thì chỉ nói việc trước mắt, một dòng, không che miệng boss.
   if (ctx.boss?.state === 'p1') kq.viec = `Xúc tu còn ${ctx.boss.anchors.filter((a) => !a.broken).length}/${ctx.boss.anchors.length}`;
-  if (ctx.boss?.state === 'p2') kq.viec = 'Dụ nó húc tường rồi bắn lõi';
+  if (ctx.boss?.state === 'transition' || ctx.boss?.state === 'p2') kq.viec = 'Dụ nó húc tường rồi bắn lõi';
   if (g.phase === 'sleep') return { ...kq, ...NGU, phong: null };
   const sua = khoangCanSua(g);
   // Lúc bay chỉ cần viec và phong, không hỏi công thức mỗi khung hình.

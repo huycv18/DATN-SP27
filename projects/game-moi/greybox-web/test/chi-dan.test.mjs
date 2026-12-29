@@ -114,9 +114,21 @@ test('đang đánh Scrapmaw chỉ hiện chỉ dẫn của trận, câu khác ch
   ctx.creatures = [{ x: 1, z: 0, hp: 9, part: true, attack: { phase: 'telegraph' } }];
   assert.equal(cd.goi(null, 0.1).ma, 'tut.t14');
   ctx.creatures = [];
+  ctx.player.oxygen = 10;
+  assert.equal(cd.goi(null, 0.15).ma, 'tut.t63', 'giữa trận vẫn báo sắp hết Oxy');
+  ctx.player.oxygen = 300;
   ctx.boss = { state: 'dead' };
-  assert.equal(cd.goi(null, 0.2), null, 'nghỉ 2 giây');
-  assert.equal(cd.goi(null, 2.3).ma, 'tut.t15');
+  assert.equal(cd.goi(null, 3), null, 'thân boss chưa gục hết');
+  assert.equal(cd.goi(null, 7).ma, 'tut.t15');
+});
+
+test('đã giao đơn đầu thì không dạy lại bài nhập môn', () => {
+  const ctx = gia();
+  ctx.map.nodes = [{ id: 'p', kind: 'Loose', x: 1, z: 0 }];
+  ctx.game.flags.daHoc = { 'tut.t04': 1, 'tut.t05': 1 };
+  assert.equal(createChiDan(ctx).goi(null, 0).ma, 'tut.t07');
+  ctx.game.milestones = { 'C1.8': 3 };
+  assert.equal(createChiDan(ctx).goi(null, 0), null);
 });
 
 test('cảnh báo chiếm thanh, câu cũ quay lại sau', () => {

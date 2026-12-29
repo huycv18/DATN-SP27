@@ -8,6 +8,7 @@ import { trongVien } from '../map/vien.mjs';
 const GIAY_DOC = 8;    // câu chỉ để đọc
 const GIAY_NHAY = 20;  // chưa làm thì đích nhấp nháy
 const KHOAN = 'TOL-604';
+const CHO_SAU_TRAN = 6; // giây sau khi hạ Scrapmaw, cho thân nó gục hết
 const xa = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 
 /** Hai vòng sáng của chuyến đầu: 12 u và 19 u từ cửa khí, theo hướng trống đầu tiên. */
@@ -95,7 +96,9 @@ export const BUOC = [
 
 /** Đang đánh Scrapmaw thì chỉ hiện chỉ dẫn của trận, câu khác chờ xong trận. */
 export const dangDanhBoss = (ctx) => ctx.map?.scene === 'cinder' && ['p1', 'transition', 'p2'].includes(ctx.boss?.state);
-const CUA_TRAN = new Set(['demo.oxy25', 'tut.t14', 'tut.t39', 'tut.t19']); // hết Oxy, né đòn, giữ Tether
+const CUA_TRAN = new Set(['tut.t63', 'tut.t14', 'tut.t39', 'tut.t19']); // hết Oxy, né đòn, giữ Tether
+// Bài của ngày đầu: ai đã giao đơn đầu (C1.8) thì đã làm qua, không nhắc lại.
+const NHAP_MON = new Set(['01', '02', '03', '04', '05', '06', '07', '08', '09', '11', '12', '21', '22', '23', '24', '31', '38'].map((n) => `tut.t${n}`).concat('demo.run'));
 
 /** Bộ nhớ của một lần mở trang. goi(manDangMo, giay) trả { ma, phim, canh, dich, nhay } hoặc null. giay là giờ thật, chạy cả khi đứng. */
 export function createChiDan(ctx) {
@@ -107,10 +110,11 @@ export function createChiDan(ctx) {
   let beam = 'idle';
   let dang = null; // câu đang hiện
   let nghiDen = 0;
+  let hetTran = 0;
   const them = (k) => { dem[k] = (dem[k] ?? 0) + 1; };
   const moi = () => { dem = { nhat: 0, vo: 0, thung: 0, bat: 0, chet: 0, giu: 0, giuLai: 0, thoat: 0, dash: 0, ne: 0, ve: 0 }; };
   moi();
-  ctx.events.on('trip:start', () => { moi(); chuyen = new Set(); dang = null; nghiDen = 0; });
+  ctx.events.on('trip:start', () => { moi(); chuyen = new Set(); dang = null; nghiDen = 0; hetTran = 0; });
   ctx.events.on('node:done', ({ nodeId } = {}) => {
     const k = ctx.map?.nodes?.find((n) => n.id === nodeId)?.kind;
     them({ Loose: 'nhat', Node: 'vo', Container: 'thung' }[k] ?? 'khac');
@@ -148,9 +152,11 @@ export function createChiDan(ctx) {
         buong: ctx.tow?.attachedId ? null : ganNhat(p, ctx.tow?.pods ?? [], 4, (v) => !v.delivered),
       };
       let chon = null;
-      const tran = dangDanhBoss(ctx);
+      if (dangDanhBoss(ctx)) hetTran = giay + CHO_SAU_TRAN;
+      const tran = ctx.map.scene === 'cinder' && giay < hetTran;
+      const quaNhapMon = !!g.milestones?.['C1.8'];
       for (const b of BUOC) {
-        if (hoc[b.id] || chuyen.has(b.id)) continue;
+        if (hoc[b.id] || chuyen.has(b.id) || (quaNhapMon && NHAP_MON.has(b.id))) continue;
         if (b.xong?.(s) && (!b.sau || hoc[b.sau])) { hoc[b.id] = 1; continue; }
         if (!chon && (!tran || CUA_TRAN.has(b.id)) && (!b.sau || hoc[b.sau]) && b.khi(s)) chon = b;
       }
