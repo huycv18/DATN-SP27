@@ -1,6 +1,6 @@
 // Chớp trắng bộ phận trúng đòn (GD-165) và hình cú đâm vách (GD-164).
 import { test, assert } from './khung.mjs';
-import { boCham, createTrumTrung, mucChop } from '../src/render/trum-trung.mjs';
+import { boCham, bung, createTrumTrung, mucChop } from '../src/render/trum-trung.mjs';
 import { DANG, dangTrum, ghepKhop } from '../src/render/khop.mjs';
 
 test('chớp: 85% trong 0,06 giây rồi tắt, hết sau 0,16 giây', () => {
@@ -66,10 +66,10 @@ test('đâm vách: đầu rướn tới vách, hình dính lại khi thân dội
   };
   const luc = buoc(1, 14.6);
   const dauX = 14.6 + 1 + luc.dx; // đầu trong tấm lệch phải 1 u
-  assert.ok(Math.abs(dauX + 0.6 - 16) < 0.01, `mép đầu ở ${dauX + 0.6}`);
+  assert.ok(Math.abs(dauX + 1 - 16) < 0.01, `mép đầu ở ${dauX + 1}`);
   assert.ok(luc.sx < 1 && luc.sy > 1); // dồn theo chiều ngang
   const giu = buoc(1.05, 14.1); // thân đã dội 0,5 u
-  assert.ok(Math.abs(14.1 + 1 + giu.dx + 0.6 - 16) < 0.01);
+  assert.ok(Math.abs(14.1 + 1 + giu.dx + 1 - 16) < 0.01);
   const sau = buoc(1.4, 11.8);
   assert.equal(sau.dx, 0);
 });
@@ -100,4 +100,9 @@ test('vỏ mở: chớp thêm bộ phận tia chạm trước tiên, ngực thì
   const dau = t.bo(rig, cam, cr, { x: 8, z: -0.2 }, false, 0);
   assert.deepEqual(t.bo(rig, cam, cr, { x: 0.7, z: -8 }, false, 0), dau);
   assert.deepEqual(t.bo(rig, cam, cr, { x: -8, z: -0.2 }, true, 0), dau); // cùng nhịp thì không đổi
+});
+
+test('rời tổ: pha 2 hiện nhỏ, rơi xuống, bung quá cỡ 1,15 rồi về cỡ thật trước khi hết chuyển pha', () => {
+  assert.deepEqual([bung(1.2).to, bung(1.6).to, bung(2).to].map((v) => +v.toFixed(2)), [0.8, 1.15, 1]);
+  assert.ok(bung(1.2).cao > 1 && bung(1.5).cao === 0, 'đáp xong sau 0,3 giây');
 });

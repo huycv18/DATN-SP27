@@ -1,4 +1,5 @@
 // Hình Scrapmaw lúc trúng đòn (GD-165) và lúc đâm vách (GD-164). Chỉ chỉnh phần hình, vùng va chạm và cú dội do boss.mjs lo.
+import { MAU } from './mau.mjs';
 import { daiTrongPhong } from './tay.mjs';
 import { raySolid } from '../gear/geometry.mjs';
 
@@ -9,9 +10,33 @@ export const mucChop = (t) => (t >= 0 && t < 0.16 ? 0.85 * Math.min(1, (0.16 - t
 const VACH = 'scrapmaw_charge_wall';
 const GIU = 0.08; // giây hình còn dính vách trong lúc thân đã dội
 const NHA = 0.22; // rồi nhả về theo thân
-const TOI_DA = 2.2; // u, hình xê nhiều nhất
-const DAU_R = 0.6; // u, nửa bề ngang đầu
+const TOI_DA = 3; // u, hình xê nhiều nhất
+const DAU_R = 1; // u, nửa bề ngang đầu
 const kep = (v) => Math.max(0, Math.min(1, v));
+
+// Rời tổ (GD-167). doi: giây từ lúc vỡ tổ. Tấm pha 2 hiện ở giây 1,2: rơi từ trên xuống trong 0,3 giây và bung quá cỡ 1,15, gầm, rồi về cỡ thật trước giây 2.
+const muot = (k) => kep(k) * kep(k) * (3 - 2 * kep(k));
+export const bung = (doi) => ({ to: doi < 1.5 ? 0.8 + 0.35 * muot((doi - 1.2) / 0.3) : 1.15 - 0.15 * muot((doi - 1.85) / 0.15), cao: 1.3 * (1 - kep((doi - 1.2) / 0.3) ** 2) });
+
+/** Bóng loang ra ở chỗ sắp đáp, trước khi thân chạm sàn. */
+export function veBongBung(g, cam, x, z, doi) {
+  const to = muot((doi - 0.5) / 0.9);
+  const dam = 0.55 * to * (1 - muot((doi - 1.6) / 0.4));
+  if (dam <= 0) return;
+  const r = 0.4 + 2.4 * to;
+  g.beginPath();
+  for (let i = 0; i < 28; i++) {
+    const a = (i / 28) * Math.PI * 2;
+    const k = r * (1 + 0.12 * Math.sin(a * 5 + 1)); // mép loang, không tròn đều
+    const p = cam.toScreen(x + Math.cos(a) * k, z + Math.sin(a) * k, 0);
+    g[i ? 'lineTo' : 'moveTo'](p.x, p.y);
+  }
+  g.closePath();
+  g.globalAlpha = dam;
+  g.fillStyle = MAU.ink;
+  g.fill();
+  g.globalAlpha = 1;
+}
 
 // Bộ phận chớp cùng lõi khi vỏ mở (GD-165). Ngực và hai nửa vỏ là một nhóm.
 const NHOM = [['dau'], ['than'], ['dot1', 'duoi1', 'duoi2', 'duoi3'], ['c1Goc', 'c1Khuyu', 'c1Mong'], ['c2Goc', 'c2Khuyu', 'c2Mong'], ['c3Goc', 'c3Khuyu', 'c3Mong'], ['voT', 'voP']];
@@ -164,6 +189,12 @@ export function createTrumTrung() {
       const { exposed, exposedTime } = ctx.boss;
       if (moCu && !exposed) khepLuc = time;
       moCu = !!exposed;
+      if (dang === 'troi' && ctx.player) { // rình: đầu bám theo người (GD-167)
+        const [p, q] = [cam.toScreen(cr.x, cr.z, fly), cam.toScreen(ctx.player.x, ctx.player.z, fly)];
+        const d = Math.hypot(q.x - p.x, q.y - p.y) || 1;
+        const [ux, uy] = [(q.x - p.x) / d, (q.y - p.y) / d];
+        cong('dau', [-10 * uy, 0, 10 * ux * lat1, 10 * uy]);
+      }
       if (giam) return ra;
       if (dang === 'mo' && exposed && exposedTime < 0.5) { const r = 5 * Math.sin(time * 55); cong('voT', [r]); cong('voP', [-r]); }
       const lac = (time - khepLuc) / 0.4;

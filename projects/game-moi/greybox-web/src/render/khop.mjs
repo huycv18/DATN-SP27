@@ -85,8 +85,13 @@ const P1 = {
   quayT: { giay: 0.09, moc: [{ ...RUT, dau: [0, -0.5, 11, 26] }] },
 };
 // Pha 2. Vỏ bật quanh bản lề (co âm), lõi và vết nứt chỉ hiện khi vỏ mở.
-const LEN_P2 = { dot1: 10, duoi1: 14, duoi2: 16, duoi3: 18, c1Goc: -14, c2Goc: 16, c3Goc: -12, c1Khuyu: -14, c2Khuyu: 18 };
-const XUONG_P2 = { dot1: -12, duoi1: -18, duoi2: -22, duoi3: -24, c1Goc: 20, c2Goc: -14, c3Goc: 18, c3Khuyu: -16 };
+// Rình lúc rảnh (GD-167): thân hạ thấp, đuôi dựng, hai càng trước sau thay nhau cào sàn. Càng bù ngược độ hạ để mũi vẫn ở sàn.
+const rinh = (a, b, song) => ({
+  than: [8, 1, 0, 14], dau: [4, 1, -4, 8], dot1: 16 + song, duoi1: 22 + song, duoi2: 25 + song, duoi3: 30 + song,
+  c1Goc: [a[0], 1, 0, -12], c1Khuyu: a[1], c2Goc: [12, 1, 0, -10], c2Khuyu: 14, c3Goc: [b[0], 1, 0, -12], c3Khuyu: b[1],
+});
+const [VUON, AN, KEO, NHAC] = [[-26, -22], [-6, -4], [16, 20], [-10, -30]];
+const RINH = [rinh(VUON, KEO, -3), rinh(AN, NHAC, 0), rinh(KEO, VUON, 3), rinh(NHAC, AN, 0)];
 const LAY_DA = { than: 14, dau: -10, dot1: 18, duoi1: 24, duoi2: 26, duoi3: 30, c1Goc: 38, c1Khuyu: 44, c2Goc: 30, c2Khuyu: 34, c3Goc: 34, c3Khuyu: 30 };
 const LAO_P2 = { than: 22, dau: -6, dot1: -16, duoi1: -26, duoi2: -28, duoi3: -20, c1Goc: 42, c1Khuyu: 30, c2Goc: 38, c2Khuyu: 26, c3Goc: 36, c3Khuyu: 34 };
 const MO_VO = { voT: [-6, -0.75], voP: [6, -0.8], dau: -8, c1Goc: -28, c2Goc: 18, c3Goc: 30 };
@@ -126,7 +131,7 @@ const P2 = {
   sung: { giay: 1, moc: [KHUNG], hien: CHET },
   bung: { giay: 1, moc: [VO_BUNG], hien: CHET },
   ru: { giay: 0.9, tienDo: true, moc: [VO_BUNG, RU1, RU2, RU3, RU4], hien: CHET },
-  troi: { giay: 1.2, moc: [LEN_P2, XUONG_P2] },
+  troi: { giay: 2.2, moc: RINH },
   bao: { giay: 1, tienDo: true, moc: [nua(LAY_DA), { ...LAY_DA, duoi3: 34 }] },
   lao: { giay: 0.25, tienDo: true, moc: [LAO_VOT, LAO_P2] },
   // Cú đâm vách: thu người sâu hơn hẳn cú hãm, ghìm yên ở mốc cuối (GD-164).
@@ -176,7 +181,7 @@ export const LE_RIENG = { 'DL-G05': [440, 130] };
 export function dangTrum({ state, staggered, exposed }, don, { trai = false, trung = false, quay = Infinity, doi = 0, tam, vuaDam = false, ham = 0 } = {}) {
   const phase = don?.phase;
   if (state === 'transition') {
-    if ((tam ?? (doi < 1.2 ? 'p1' : 'p2')) === 'p2') return ['BS-1-p2', doi < 1.35 ? 'gam' : 'lao'];
+    if ((tam ?? (doi < 1.2 ? 'p1' : 'p2')) === 'p2') return ['BS-1-p2', doi < 1.85 ? 'gam' : 'troi'];
     return ['BS-1-p1', `${doi < 0.5 ? 'vo' : 'noi'}${trai ? 'T' : ''}`];
   }
   if (state === 'dead') return ['BS-1-p2', doi < 0.3 ? 'sung' : doi < GIAY_LOI_VO ? 'bung' : 'ru'];

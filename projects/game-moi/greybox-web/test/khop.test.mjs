@@ -214,7 +214,7 @@ test('nối dáng: đầu quay mặt thì độ co nhảy thẳng, góc vẫn tr
 
 test('vỡ tổ và chết: theo giờ GDM chốt, dùng bộ phận hai pha, chết 1,5 giây', () => {
   const trum = (state, doi, them) => dangTrum({ state }, null, { doi, ...them }).join(' ');
-  assert.deepEqual([0, 0.8, 1.25, 1.8].map((s) => trum('transition', s)), ['BS-1-p1 vo', 'BS-1-p1 noi', 'BS-1-p2 gam', 'BS-1-p2 lao']);
+  assert.deepEqual([0, 0.8, 1.25, 1.9].map((s) => trum('transition', s)), ['BS-1-p1 vo', 'BS-1-p1 noi', 'BS-1-p2 gam', 'BS-1-p2 troi']);
   assert.equal(trum('transition', 1.25, { tam: 'p1', trai: true }), 'BS-1-p1 noiT');
   assert.deepEqual([0, 0.4, 1].map((s) => trum('dead', s)), ['BS-1-p2 sung', 'BS-1-p2 bung', 'BS-1-p2 ru']);
   const [som, cuoi] = [gocCua('BS-1-p2', 'ru', 0.25), gocCua('BS-1-p2', 'ru', 1)];
