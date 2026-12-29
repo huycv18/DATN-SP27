@@ -1,7 +1,7 @@
 // Điểm vào của trình duyệt: nạp map, dựng world, chạy bước 1/50 giây, vẽ mỗi khung có nội suy.
 import { createWorld, MODULE_ORDER } from './core/world.mjs';
 import { createStepper, advanceSim, DT } from './core/loop.mjs';
-import { createCamera, SCREEN_W, SCREEN_H, PX_X, PX_Y } from './core/camera.mjs';
+import { createCamera, SCREEN_W, SCREEN_H, PX_X, PX_Y, soCham } from './core/camera.mjs';
 import { createInput, createBamGiu } from './core/input.mjs';
 import { taoGoiNho } from './render/goi-nho.mjs';
 import { createRenderer } from './render/render.mjs';
@@ -207,7 +207,7 @@ async function main() {
   // Phím C: chỉnh góc nhìn. 3 ô lưu nằm ở localStorage của trình duyệt.
   let storage = null;
   try { storage = window.localStorage; } catch { /* trình duyệt chặn thì không lưu */ }
-  const viewControl = createViewControl(ctx.camera, { storage, baseSize: () => ctx.params?.['Camera.Size'] ?? 5 });
+  const viewControl = createViewControl(ctx.camera, { storage, baseSize: () => soCham(ctx, 'Size') ?? ctx.params?.['Camera.Size'] ?? 5 });
   mountViewPanel(viewControl, ctx.camera, { win: window, canvas, hasImages: () => images.size > 0 && ctx.render.imageMode !== 'khoi' });
 
   // N (chế độ thử): đổi người điều khiển giữa Việt và Niamh, chỉ đổi hình. Người chơi chọn ở Thế giới mới.

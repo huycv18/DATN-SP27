@@ -96,7 +96,7 @@ function nong(g, cam, p, dam) {
 }
 
 const wide = createCamera();
-export const portCamera = (cam) => Object.assign(wide, { x: cam.x, z: cam.z, size: PORT_SIZE, yawDeg: cam.yawDeg, pitchDeg: cam.pitchDeg });
+export const portCamera = (cam) => Object.assign(wide, { x: cam.x, z: cam.z, size: mayManCham() ? cam.size : PORT_SIZE, yawDeg: cam.yawDeg, pitchDeg: cam.pitchDeg });
 
 // hinh: { lot(cam, poly) lát sàn, vach(cam, hộp) vẽ vách, dat(cam, khóa, chỗ, trạng thái) đặt hình }. Thiếu cái nào thì vẽ khối cái đó.
 // canh: các tấm của cảnh CANH_CANG. Có thì thay sàn, vách, máy, quầy, kệ, khay và khung dock. Hàng, tàu, người giữ nguyên.

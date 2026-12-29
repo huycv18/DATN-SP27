@@ -1,6 +1,6 @@
 // Đi lại trong Station Ember (briefs/dot27-di-trong-tram.md, ux-tung-man.md U1.3).
 // Trạm có mặt phẳng XZ riêng, gốc ở điểm GOC của tranh. Tranh vẽ đúng phép chiếu 45, 45 của game, 55 px cho 1 u (DECISIONS.md 2026-12-25).
-import { createCamera, createFollow, SCREEN_W, SCREEN_H, RONG_CHUAN, le } from '../core/camera.mjs';
+import { createCamera, createFollow, SCREEN_W, SCREEN_H, RONG_CHUAN, le, soCham } from '../core/camera.mjs';
 import { param } from '../core/params.mjs';
 import { so } from '../trade/menu.mjs';
 import { giamChuyenDong, mayManCham } from '../data/cai-dat.mjs';
@@ -193,7 +193,7 @@ const dat = (t, [x, y]) => { Object.assign(t, tuTranh(x, y), { vx: 0, vz: 0, da:
 // GD-146: cả trạm liền một khối. Phòng mở đóng nóc tại chỗ, không đổi cảnh, cùng một cỡ camera.
 // Công tắc StationMovement.DoorInPlace. 0: trạm chạy như bản 131.
 const taiCho = (ctx) => so(ctx, 'StationMovement', 'DoorInPlace') === 1;
-export const coKhung = (ctx, phong) => (phong && phong !== 'KH07' && !taiCho(ctx) ? so(ctx, 'StationMovement', 'RoomCameraSize') : param(ctx, 'Camera.Size', 5.7));
+export const coKhung = (ctx, phong) => soCham(ctx, 'StationSize') ?? (phong && phong !== 'KH07' && !taiCho(ctx) ? so(ctx, 'StationMovement', 'RoomCameraSize') : param(ctx, 'Camera.Size', 5.7));
 
 /** Điểm cửa (u): chỗ đường đi từ Trung tâm tới chỗ E của phòng cắt vòng tường. */
 export function diemCua(san, phong) {
@@ -260,7 +260,7 @@ function keoKhung(t, ctx, dt = Infinity) {
   const p = sangTranh(cam);
   const k = cam.size / CO_TRANH; // px tranh cho 1 px màn
   const giu = (v, co, man, them = 0) => (co <= man * k ? co / 2 : Math.max((man / 2) * k - them, Math.min(co - (man / 2) * k, v)));
-  Object.assign(cam, tuTranh(giu(p.x, CO[0], SCREEN_W), giu(p.y, CO[1], SCREEN_H, CHUA_HUD * k)));
+  Object.assign(cam, tuTranh(giu(p.x, CO[0], SCREEN_W), giu(p.y + (soCham(ctx, 'StationDown') ?? 0) * k, CO[1], SCREEN_H, CHUA_HUD * k)));
 }
 
 function vaoTram(ctx, st) {

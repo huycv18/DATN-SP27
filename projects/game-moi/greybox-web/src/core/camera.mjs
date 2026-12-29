@@ -1,4 +1,6 @@
 // Camera orthographic, góc xoay và góc nghiêng chỉnh được. Thuần tính toán, không đụng DOM.
+import { param } from './params.mjs';
+import { mayManCham } from '../data/cai-dat.mjs';
 export const RONG_CHUAN = 1920; // khung 16:9: gốc tranh trạm, bố cục màn đầy và các luật tính theo mép màn
 export const SCREEN_H = 1080;
 export let SCREEN_W = RONG_CHUAN; // bề rộng khung thật, đổi theo màn hình (GD-152, ui/khung.mjs). Chiều cao giữ nguyên.
@@ -70,11 +72,23 @@ export function createCamera({ x = 0, z = 0, size = BASE_SIZE, smoothTime = 0.25
   return cam;
 }
 
+// GD-156: màn chạm dùng số riêng, đọc ở bảng Camera (greybox-map.json). Số ở đây chỉ là mặc định khi data thiếu.
+const CHAM = { Size: 4.2, StationSize: 4.8, BossSize: 5, PortSize: 5.4, DeadZone: 0, LookAhead: 1.2, AimPan: 3.5, StationDown: 150 };
+/** Số riêng của màn chạm, máy tính trả null nên nơi gọi viết `soCham(...) ?? số máy tính`. */
+export const soCham = (ctx, ten) => (mayManCham() ? param(ctx, `Camera.${ten}Touch`, CHAM[ten]) : null);
+/** Màn chạm: bù phần camera tụt sau người (tre giây x vận tốc) rồi dời thêm, bay hết tốc thì tâm nhìn nằm trước người `truoc` u. */
+export function nhinTruoc(p, tre, truoc, tocDa) {
+  const v = Math.hypot(p.vx ?? 0, p.vz ?? 0);
+  const k = v ? Math.min(1, tocDa / v) * (tre + truoc / tocDa) : 0; // Dash nhanh hơn tốc đa không đẩy xa hơn
+  return { x: (p.vx ?? 0) * k, z: (p.vz ?? 0) * k };
+}
+
 const TRUOT = 4; // u, camera trượt tối đa (ky-thuat.md luật 35)
 const QUA_TAM = 0.7; // u, để cả thân con vật ở cuối tầm nằm trong khung
-/** Cầm súng bắn xa hơn mép màn mà ngắm ra gần mép thì camera trượt về phía con trỏ. tam: tầm súng (u). null là không trượt. */
-export function truotNgam(camera, p, input, tam) {
-  if (!input.aimActive || !(tam > 10)) return null; // chỉ Plasma Rifle bắn xa hơn mép màn
+/** Cầm súng bắn xa hơn mép màn mà ngắm ra gần mép thì camera trượt về phía con trỏ. tam: tầm súng (u). null là không trượt.
+ *  tran: trần trượt của màn chạm. Cần ngắm chỉ cho hướng, nên súng nào cũng trượt đủ ngay. */
+export function truotNgam(camera, p, input, tam, tran = null) {
+  if (!input.aimActive || !(tam > (tran === null ? 10 : 0))) return null; // máy tính chỉ Plasma Rifle bắn xa hơn mép màn
   const [dx, dz] = [input.aimX - p.x, input.aimZ - p.z];
   const d = Math.hypot(dx, dz);
   if (!d) return null;
@@ -82,7 +96,8 @@ export function truotNgam(camera, p, input, tam) {
   const phan = (x, y) => Math.max(Math.abs(x) / (RONG_CHUAN / 2), Math.abs(y) / (SCREEN_H / 2)); // khung 16:9 ở giữa: tỉ lệ màn không đổi cách trượt
   const P = camera.proj();
   const mep = 1 / (camera.scale() * phan(P.X(dx / d, dz / d), P.Y(dx / d, dz / d))); // u, từ người tới mép màn theo hướng ngắm
-  const can = Math.min(TRUOT, Math.max(0, tam + QUA_TAM - mep));
+  const can = Math.min(tran ?? TRUOT, Math.max(0, tam + QUA_TAM - mep));
+  if (tran !== null) return can ? { x: (dx / d) * can, z: (dz / d) * can } : null;
   // Theo chỗ con trỏ trên màn, không theo khoảng cách tới người: camera trượt không làm số này đổi nên không nhảy.
   const tro = camera.toScreen(input.aimX, input.aimZ);
   const k = can * Math.min(1, Math.max(0, (phan(tro.x - SCREEN_W / 2, tro.y - SCREEN_H / 2) - 0.55) / 0.35));
@@ -91,9 +106,9 @@ export function truotNgam(camera, p, input, tam) {
 
 const VE_TRAM = { x: -2, z: 0 }; // u, khung cửa khí Art đã dựng cảnh theo
 /** Đứng gần cửa khí Ember thì camera lệch về phía trạm (GD-113), bay ra 13 u thì về giữa. null là không lệch. */
-export function truotVeTram(map, p) {
+export function truotVeTram(map, p, ti = 1) {
   if (map?.scene !== 'wake' || !map.spawn) return null;
-  const k = Math.min(1, Math.max(0, (13 - Math.hypot(p.x - map.spawn.x, p.z - map.spawn.z)) / 8));
+  const k = ti * Math.min(1, Math.max(0, (13 - Math.hypot(p.x - map.spawn.x, p.z - map.spawn.z)) / 8));
   return k ? { x: VE_TRAM.x * k, z: VE_TRAM.z * k } : null;
 }
 
@@ -136,8 +151,8 @@ export function createFollow(camera) {
   };
   return {
     snap(x, z, bien = null) { camera.x = gx = kep(x, bien?.minX, bien?.maxX); camera.z = gz = kep(z, bien?.minZ, bien?.maxZ); vx = vz = ox = oz = 0; [sx, sz] = [camera.x, camera.z]; },
-    /** truot: { x, z } u, camera lệch thêm về phía đó, trượt chậm. bien: { minX, maxX, minZ, maxZ } của tâm camera. */
-    update(x, z, dt, truot = null, bien = null) {
+    /** truot: { x, z } u, camera lệch thêm về phía đó, trượt chậm. bien: { minX, maxX, minZ, maxZ } của tâm camera. tau: giây trượt. */
+    update(x, z, dt, truot = null, bien = null, tau = 0.45) {
       camera.x = sx;
       camera.z = sz;
       const dx = x - gx;
@@ -151,7 +166,7 @@ export function createFollow(camera) {
       const t = Math.max(0.0001, camera.smoothTime);
       [camera.x, vx] = damp(camera.x, gx, vx, t, dt);
       [camera.z, vz] = damp(camera.z, gz, vz, t, dt);
-      const k = 1 - Math.exp(-dt / 0.45);
+      const k = 1 - Math.exp(-dt / tau);
       ox += ((truot?.x ?? 0) - ox) * k;
       oz += ((truot?.z ?? 0) - oz) * k;
       [sx, sz] = [camera.x, camera.z]; // chỗ camera khi chưa trượt và chưa kẹp

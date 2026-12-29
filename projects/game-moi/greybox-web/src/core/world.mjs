@@ -1,7 +1,7 @@
 // createWorld: trình duyệt và bộ test dùng chung. Không đụng DOM, không fetch, không đồng hồ thật.
 import { createEvents } from './events.mjs';
 import { createRng } from './rng.mjs';
-import { createCamera, createFollow, truotNgam, truotVeTram, bienCamera, tranhMep } from './camera.mjs';
+import { createCamera, createFollow, truotNgam, truotVeTram, bienCamera, tranhMep, soCham, nhinTruoc } from './camera.mjs';
 import { createGongSuc, dichOMep } from './gong-suc.mjs';
 import { DT } from './loop.mjs';
 import { param } from './params.mjs';
@@ -106,9 +106,9 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
   }
 
   const applyCameraParams = () => {
-    camera.size = camera.userSize ?? param(ctx, 'Camera.Size', 5) + (ctx.debug?.wideView ? wideBy(ctx.map?.wide, ctx.player) : 0);
+    camera.size = camera.userSize ?? (soCham(ctx, 'Size') ?? param(ctx, 'Camera.Size', 5)) + (ctx.debug?.wideView ? wideBy(ctx.map?.wide, ctx.player) : 0);
     camera.smoothTime = param(ctx, 'Camera.SmoothTime', 0.25);
-    camera.deadZone = param(ctx, 'Camera.DeadZone', 1);
+    camera.deadZone = soCham(ctx, 'DeadZone') ?? param(ctx, 'Camera.DeadZone', 1);
   };
   applyCameraParams();
   let dauTruong = 0; // 0 là khung thường, 1 là khung trận boss, chuyển dần
@@ -124,7 +124,7 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
     }
     // Cảng: camera đứng giữa sàn và lùi ra, để cả sàn 15 x 10 u cùng tàu nằm lọt giữa các dòng HUD.
     if ((ctx.game?.where ?? where) === 'port') {
-      camera.size = Math.max(camera.size, PORT_CAMERA_SIZE);
+      camera.size = Math.max(camera.size, soCham(ctx, 'PortSize') ?? PORT_CAMERA_SIZE);
       follow.snap(0, 0);
     }
     else if (jumped) { jumped = false; gong.xoa(); snapToPlayer(); }
@@ -133,8 +133,25 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
       const tam = sung && !giamChuyenDong() ? weaponStats(ctx, sung)?.EffectiveRange : 0;
       const boss = bossDangDanh(ctx);
       dauTruong += ((boss ? 1 : 0) - dauTruong) * Math.min(1, DT / 0.5);
-      if (!camera.userSize) camera.size += Math.max(0, BOSS_CAMERA_SIZE - camera.size) * dauTruong;
-      follow.update(ctx.player.x, ctx.player.z, DT, boss ? truotVeBoss(ctx.player, boss) : truotNgam(camera, ctx.player, ctx.input, Number(tam)) ?? truotVeTram(ctx.map, ctx.player), bienCamera(ctx.map));
+      if (!camera.userSize) camera.size += Math.max(0, (soCham(ctx, 'BossSize') ?? BOSS_CAMERA_SIZE) - camera.size) * dauTruong;
+      const tran = soCham(ctx, 'AimPan'); // null là máy tính
+      let truot;
+      let tau;
+      if (boss) truot = truotVeBoss(ctx.player, boss);
+      else if (tran === null) truot = truotNgam(camera, ctx.player, ctx.input, Number(tam)) ?? truotVeTram(ctx.map, ctx.player);
+      else {
+        // GD-156: đang ngắm thì ngắm thắng, không cộng nhìn trước. Phần bù độ tụt thì giữ để người vẫn ở giữa.
+        const ngam = !!ctx.input.aimActive;
+        const truoc = ngam ? 0 : soCham(ctx, 'LookAhead') * (giamChuyenDong() ? 0.5 : 1);
+        const cac = [
+          truotNgam(camera, ctx.player, ctx.input, Number(tam), tran),
+          truotVeTram(ctx.map, ctx.player, camera.size / param(ctx, 'Camera.Size', 5.7)), // khung gần thì phần lệch nhỏ theo
+          nhinTruoc(ctx.player, camera.smoothTime, truoc, param(ctx, 'PlayerMovement.MaxMoveSpeed', 4.6)),
+        ];
+        truot = cac.reduce((a, b) => ({ x: a.x + (b?.x ?? 0), z: a.z + (b?.z ?? 0) }), { x: 0, z: 0 });
+        tau = ngam ? undefined : 0.26; // vào ra khoảng 0,6 giây
+      }
+      follow.update(ctx.player.x, ctx.player.z, DT, truot, bienCamera(ctx.map), tau);
       // Người bị hạ thì trang bị ngừng cập nhật, luồng cũ còn nguyên: chỉ tính lúc còn đang bay.
       const tia = ctx.game && ctx.trip?.state === 'flying' && ctx.gear?.beam?.state !== 'idle' ? ctx.gear?.beam : null;
       const con = tia && ctx.creatures?.find((c) => c.id === tia.targetId);
