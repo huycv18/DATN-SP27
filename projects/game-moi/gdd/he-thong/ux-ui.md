@@ -309,7 +309,7 @@ Luật Giờ giao thương ở [tram-va-cang.md](tram-va-cang.md), giá và Tall
 | HCH-04 | Menu còn lại | Trái | Mỗi loại: còn bao nhiêu suất nhận đơn trên số lượng đã chọn, giữ chỗ khi nhận đơn và trả lại khi đơn hủy (LOCKED D-TRADE-10). Hết thì chữ "Hết suất" | Số, chữ |
 | HCH-15 | Khoang chất thải | Cạnh khu bảo trì | Vạch đầy. Từ 70% (`Waste.WarningThreshold`, PROTOTYPE) đổi hình và chữ "Gần đầy", đầy thì tam giác trên khay, bảng máy ghi "Khay đầy" | Vạch, chữ |
 | HCH-16 | Nhiệt Fabricator | Cạnh máy | Vạch nhiệt của máy. Nóng thì máy chạy chậm và chữ "Máy nóng", quá nhiệt thì dừng và chữ "Quá nhiệt" | Vạch, chữ, khói |
-| HCH-17 | Trạng thái dock | Trên mỗi dock | Trống, Có tàu, Cần reset khóa neo | Biểu tượng khóa |
+| HCH-17 | Trạng thái dock | Trên mỗi dock | Chỉ hiện khi dock chưa dùng được: "Dock n: chưa sửa", "Dock n: khóa neo kẹt". Có tàu hay trống thì nhìn là thấy, không ghi chữ. Chữ nằm dưới người chơi | Biểu tượng khóa |
 | HCH-11 | Lời nhắc thao tác | Cạnh nhân vật | "E Lấy", "E Giao", "Giữ E Nén", "Giữ E Làm mát", "Giữ E Reset", "R Từ chối" | Chữ, glyph |
 | HCH-09 | Tally của nhóm | Trên phải ở UI-10 | Số Tally chung | Số |
 | HCH-10 | Sơ đồ trạm thu nhỏ | Góc phải ở UI-10 | Cụm module, phòng hỏng, người chơi | Hình phòng |
