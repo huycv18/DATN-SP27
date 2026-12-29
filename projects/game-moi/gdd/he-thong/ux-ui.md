@@ -139,7 +139,7 @@ Ví dụ: buổi tối bạn muốn bán, bạn bấm Giờ giao thương ở UI
 | UI-17 | Ở: phòng đang hỏng. Làm: xem vật liệu cần, bấm xác nhận một lần, xem cảnh sửa ngắn. Về: Esc hoặc bước ra. | Sửa |
 | UI-18 | Ở: khoang động cơ. Làm: xem giai đoạn, ba thứ còn thiếu (van, loot boss, vật liệu), lắp. Về: Esc. | Lắp giai đoạn |
 | UI-19 | Ở: Sổ tay chung của nhóm. Làm: đọc theo mục Mục tiêu, Driftlife, Vật phẩm, Bản đồ, Công thức, Manh mối, Cách chơi (cách chia mục PROPOSED). Về: Esc. | Đọc mục tiêu |
-| UI-38 | Ở: cuối buổi chiều. Làm: chọn Giờ giao thương, Night Expedition (sau tutorial) hoặc bỏ qua. Về: Esc quay lại trạm, chưa chọn gì. | Chọn một hoạt động |
+| UI-38 | Ở: cuối buổi chiều. Làm: chọn Giờ giao thương, Night Expedition (sau tutorial) hoặc bỏ qua. Cảng còn chạy tạm thì có thêm nút "Sửa Cảng" cạnh Quay lại, mở màn sửa KH07 (PROPOSED, GD-166). Về: Esc quay lại trạm, chưa chọn gì. | Chọn một hoạt động |
 | UI-44 | Ở: Buồng ngủ đông. Làm: Ready, lưu và sang ngày mới. Về: Esc bỏ Ready. | Ngủ |
 | UI-21 | Ở: phòng nghiên cứu. Làm: đổi mẫu lấy bản thiết kế. Về: Esc. | Nghiên cứu |
 | UI-22 | Ở: khoang sinh quyển. Làm: nuôi Driftlife. Về: Esc. | Cho ăn |
@@ -179,7 +179,7 @@ Ví dụ: buổi tối bạn muốn bán, bạn bấm Giờ giao thương ở UI
 | UI-17 | Không có phòng hỏng đang đứng: màn không mở | Cảnh sửa ngắn | Vật liệu cần và đang có | "Không đủ vật liệu" | Đang sửa thì nút khóa, chỉ một người bấm được |
 | UI-18 | Chưa mở giai đoạn | Cảnh lắp | Ba điều còn thiếu | "Không đủ vật liệu" | Đã lắp hiện "Xong" |
 | UI-19 | Chưa có manh mối | Không | Mục tiêu và mốc | Không | Mục chương sau ẩn |
-| UI-38 | Chỉ còn Giờ giao thương và bỏ qua khi chưa mở đi đêm | Chờ đồng đội trả lời | Ba lựa chọn | Đồng đội bấm Không thì về lại lựa chọn | Cảng chưa sửa thì ô bán khóa |
+| UI-38 | Chỉ còn Giờ giao thương và bỏ qua khi chưa mở đi đêm | Chờ đồng đội trả lời | Ba lựa chọn | Đồng đội bấm Không thì về lại lựa chọn | Khoang neo chưa sửa thì ô bán khóa. Neo xong mà KH06, KH07 chưa cùng chạy thì vẫn bán được ở Cảng tạm |
 | UI-44 | Không có | "Đang lưu" | Ai đã Ready | "Lưu lỗi, thử lại" | Không |
 | UI-21 | "Chưa có mẫu" | Không | Mẫu và bản thiết kế | Không | "Hết bản thiết kế" |
 | UI-22 | "Chưa có mẫu" | Không | Ô nuôi | Không | Sau MVP |
@@ -713,6 +713,7 @@ Mỗi key một dòng. Giới hạn là số ký tự tối đa của chuỗi g�
 | btn.trade | Giờ giao thương | 18 | UI-38 |
 | btn.night | Đi đêm | 10 | UI-38 |
 | btn.skip_evening | Bỏ qua tối nay | 18 | UI-38 |
+| btn.repair_port | Sửa Cảng | 18 | UI-38 |
 | btn.agree | Đồng ý | 10 | HTR-01 |
 | btn.no | Không | 8 | HTR-01 |
 | btn.open_shift | Mở bán | 8 | UI-14 |

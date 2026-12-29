@@ -78,6 +78,7 @@ btn.install	Lắp	8	UI-18
 btn.trade	Giờ giao thương	18	UI-38
 btn.night	Đi đêm	10	UI-38
 btn.skip_evening	Bỏ qua và đi ngủ	18	UI-38
+btn.repair_port	Sửa Cảng	18	UI-38
 btn.agree	Đồng ý	10	HTR-01
 btn.no	Không	8	HTR-01
 btn.open_shift	Mở bán	8	UI-14
