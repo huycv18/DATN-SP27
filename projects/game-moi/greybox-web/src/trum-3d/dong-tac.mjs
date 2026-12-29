@@ -248,9 +248,9 @@ export function createDongTac() {
         const T = quat.T;
         const k = mem((T - 0.1) / 0.6) * (quat.huy === null ? 1 : 1 - mem(quat.huy / 0.4));
         huong += goc(quat.goc - huong) * k;
-        if (T > QUAT.ve.tu && quat.huy === null) { // co dọc theo vệt cũ cho ngắn đã, rồi mới dạt sang bên gần camera. Còn dài mà quét ngang thì người chơi tưởng là đòn
-          const ben = Math.cos(quat.goc + 1 - HUONG_CAM) > Math.cos(quat.goc - 1 - HUONG_CAM) ? 1 : -1;
-          huong = quat.goc + ben * QUAT.lui.lech * RAD * mem((T - QUAT.lui.tu) / 0.5);
+        if (T > QUAT.ve.tu && quat.huy === null) { // co dọc theo vệt cũ cho ngắn đã, rồi mới dạt sang hông trái hay phải trên màn, chỗ dáng cong ngọn nhìn thấy trọn. Còn dài mà quét ngang thì người chơi tưởng là đòn
+          const canh = HUONG_CAM + (goc(quat.goc - HUONG_CAM) < 0 ? -1 : 1) * QUAT.lui.lech * RAD;
+          huong = quat.goc + goc(canh - quat.goc) * mem((T - QUAT.lui.tu) / 0.5);
           n.huongNghi = huong;
           n.luiLuc = time + QUAT.lui.cho;
         }
