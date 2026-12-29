@@ -309,9 +309,9 @@ Trước C1.6, Tikko không nói tiếng người: không phát câu có giọng
 | Lúc | Bong bóng hình | Người chơi hiểu |
 |---|---|---|
 | Tàu cập cửa neo | Con tàu nhỏ, mũi tên tới ô cửa sáng đèn, mặt cười | Thấy đèn nên ghé |
-| Gọi món | Kiện hàng phế liệu, dấu hỏi | Muốn mua hàng phế liệu |
+| Gọi món | Bộ vá vỏ, dấu hỏi (từ bản 148) | Muốn mua bộ vá cho vỏ tàu |
 | Chờ lâu | Đồng hồ cát, mặt sốt ruột | Đang đợi |
-| Nhận hàng | Kiện hàng, đồng Tally, mặt cười | Trả tiền, hài lòng |
+| Nhận hàng | Bộ vá vỏ, đồng Tally, mặt cười (từ bản 148) | Trả tiền, hài lòng |
 | Hết phiên, màn báo cáo | Bình Oxy, đồng Tally | Tikko bán 1 bình Oxy mỗi tối, Tally tiêu được ngay |
 | Rời bến | Tờ sơ đồ đưa lại: con to ôm một quả cầu sáng sau một cánh cửa, có chữ Oru, ký hiệu cửa và mấy cái neo quanh con vật | Một lời nhắn chưa đọc được. Hình nằm trong Sổ tay |
 
@@ -367,6 +367,8 @@ Cảnh đóng (cảnh của C1.9, pha Tối hoặc điểm nghỉ kế tiếp): 
 | 24 | C1.9, cảnh đóng | VO_BRA_07 | Bram | Ờ. Nghe rồi. | Yeah. Heard you. | Hộp thoại |
 | 25 | C1.9, cảnh đóng | VO_BRA_08 | Bram | Rạn vụn tôi chạy đò hoài. Ghi lẹ đi, tôi đọc đường cho mà qua. | I run the Shoals all the time. Write fast, I'll read you the way. | Hộp thoại |
 | 26 | C1.9, cảnh đóng | VO_LIN_27 | Linh | Có đường qua Rạn vụn rồi. | We've got a way through the Shoals. | Hộp thoại |
+
+Sổ tay, câu dưới hình vẽ của Tikko (hiện từ C1.6, `notebook.ve_tikko`): "Linh đọc được: trong xác Cinder có Scrapmaw ôm cái lõi."
 
 Câu phải thu (chưa có giọng thì hiện chữ): VO_EMB_08, VO_EMB_09, VO_EMB_10, VO_EMB_11, VO_ING_12, VO_ING_13, VO_LIN_19, VO_LIN_20, VO_LIN_21, VO_EMB_12, VO_TIK_C18_4, VO_TIK_C18_5, VO_LIN_22, VO_ING_14, VO_LIN_23, VO_LIN_24, VO_EMB_13, VO_BRA_05, VO_LIN_25, VO_BRA_06, VO_LIN_26, VO_BRA_07, VO_BRA_08, VO_LIN_27.
 
