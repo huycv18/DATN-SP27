@@ -22,6 +22,8 @@ export async function noiTrum3D({ ctx, makeCanvas }) {
     dat(k, cam, (v ? vo : tile <= 0.5 ? nut : tam)[`NEO-${kieu}`], x, z, 108, v ? TAM.lenVo[kieu] ?? TAM.chungVo : TAM.len[kieu] ?? TAM.chung);
   };
   let [trum, cua, cu, serial, donCu] = [null, null, null, 0, null];
+  let vach = null; // chỗ Scrapmaw vừa húc
+  ctx.events.on('boss:vach', (e) => { vach = e; });
   return {
     get trum() { return trum; },
     hoatDong() {
@@ -45,7 +47,8 @@ export async function noiTrum3D({ ctx, makeCanvas }) {
       cu = cu === null || time < cu - 1 ? time : Math.max(cu, time); // nội suy khung có thể lùi giờ một chút, đừng cộng dồn hai lần
       const hinh = cua.hinh;
       trum.ve(g, cam, b, {
-        don, serial, faceDeg: than?.faceDeg ?? 0, mau: Object.fromEntries(Object.entries(neo).map(([id, c]) => [id, c.hp])), player: pl, time, dt, giam: giamChuyenDong(),
+        vach,
+        don, serial, faceDeg: than?.faceDeg ?? 0, mauThan: than?.hp ?? null, mau: Object.fromEntries(Object.entries(neo).map(([id, c]) => [id, c.hp])), player: pl, time, dt, giam: giamChuyenDong(),
         D: (goc) => daiTrongPhong(12, phong, b.x, b.z, goc),
         nguoi: hinh && { x: pl.x, z: pl.z, hinh },
         tru: (k) => b.state !== 'p2' && dat(k, cam, tru, b.x, b.z, TRU.px / NO, TRU.len),

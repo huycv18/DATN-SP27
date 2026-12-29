@@ -152,30 +152,43 @@ export const SO2 = {
   nguc: { cho: 0.76, r: 0.76, sau: 0.68, vo: 64, loi: [0.33, 0.6], loiLui: 0.1, gan: 6 },
 };
 const MAU_DUONG = 8; // số điểm mỗi đoạn của đường thân
-/** Dáng pha 2. mo: 0 là rình, 1 là mở ngực. g: góc xoay quanh trục đứng (hướng mặt cộng 90 độ). Trả hang như hangThan, len: hướng sống lưng ở từng vòng, dau, cang. */
-export function dang2({ mo = 0, g = 0, tho = null } = {}) {
+const phong2 = (ds) => ds.map((q) => q.map((v) => v * NO));
+/** Dáng gốc pha 2 đã nhân NO, trục của Art: x phía càng C1, y lên, z về sau. Khóa 0 là rình, 1 là mở ngực. */
+export const GOC2 = [SO2, SO2.mo].map(({ than, dau: [x, y, z, ngua], cang }) => ({ than: phong2(than), dau: [x * NO, y * NO, z * NO], ngua, cang: Object.fromEntries(Object.entries(cang).map(([t, ds]) => [t, phong2(ds)])) }));
+
+/** Dựng pha 2 từ mốc thân m, tâm miệng dau, tay cang (trục như GOC2). g: góc xoay quanh trục đứng, tức hướng mặt cộng 90 độ. doi: [x, z] dời cả con. phong: phình bán kính.
+ *  Trả hang như hangThan, len: hướng sống lưng ở từng vòng, trượt dọc thân nên đuôi văng ngang hay thân dựng đứng đều không lật vỏ. */
+export function dungDang2({ m, dau, ngua, cang, g = 0, doi = [0, 0], phong = 1, tho = null, sauTho = 0.03 }) {
   const [c, s] = [Math.cos(g), Math.sin(g)];
-  const xoay = ([x, y, z, ...con]) => [x * c - z * s, y, x * s + z * c, ...con];
-  const pha = (a, b) => a.map((q, i) => tron(q, b[i], mo).map((v) => v * NO));
-  const m = pha(SO2.than, SO2.mo.than);
+  const xoay = ([x, y, z, ...con]) => [x * c - z * s + doi[0], y, x * s + z * c + doi[1], ...con];
+  const huong = ([x, y, z]) => [x * c - z * s, y, x * s + z * c];
   const n = (m.length - 1) * MAU_DUONG;
   const ds = Array.from({ length: n + 1 }, (_, i) => cong(m, i / n));
   const dai = [0];
   for (let i = 1; i <= n; i++) dai.push(dai[i - 1] + Math.hypot(ds[i][0] - ds[i - 1][0], ds[i][1] - ds[i - 1][1], ds[i][2] - ds[i - 1][2]));
-  const phong = tho === null ? 0 : 0.03 * nhipTho(tho);
+  const vong = CHO_THAN.length;
+  const [hang, T, L] = [[], [], Array(vong)];
   let j = 0;
-  const [hang, len] = [[], []];
   for (const [v] of CHO_THAN) {
     const q = v * dai[n];
     while (j < n - 1 && dai[j + 1] < q) j++;
-    const p = tron(ds[j], ds[j + 1], (q - dai[j]) / (dai[j + 1] - dai[j]));
+    const p = tron(ds[j], ds[j + 1], (q - dai[j]) / Math.max(1e-6, dai[j + 1] - dai[j]));
     const [a, b] = [ds[Math.max(0, j - 1)], ds[Math.min(n, j + 2)]];
-    const [ty, tz] = [b[1] - a[1], b[2] - a[2]];
-    const l = Math.hypot(ty, tz) || 1;
-    p[3] *= 1 + phong;
+    const l = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]) || 1;
+    T.push([(b[0] - a[0]) / l, (b[1] - a[1]) / l, (b[2] - a[2]) / l]);
+    p[3] = Math.max(0.01, p[3]) * phong * (tho === null ? 1 : 1 + sauTho * nhipTho(tho - 0.3 * (1 - v)));
     hang.push(xoay(p));
-    len.push(xoay([0, -tz / l, ty / l])); // vuông góc với thân trong mặt phẳng dọc, không lấy hướng lên trời kẻo lật lúc thân dựng đứng
   }
-  const [hx, hy, hz, ngua] = tron(SO2.dau, SO2.mo.dau, mo);
-  return { hang, len, dai: dai[n], ngua, dau: xoay([hx * NO, hy * NO, hz * NO]), cang: Object.fromEntries(Object.keys(SO2.cang).map((t) => [t, pha(SO2.cang[t], SO2.mo.cang[t]).map(xoay)])) };
+  const vuong = (l, t) => { const d = l[0] * t[0] + l[1] * t[1] + l[2] * t[2]; const r = l.map((v, i) => v - d * t[i]); const k = Math.hypot(...r) || 1; return r.map((v) => v / k); };
+  const giua = Math.round(vong * 0.6);
+  L[giua] = vuong([0, -T[giua][2], T[giua][1]], T[giua]);
+  for (let i = giua + 1; i < vong; i++) L[i] = vuong(L[i - 1], T[i]);
+  for (let i = giua - 1; i >= 0; i--) L[i] = vuong(L[i + 1], T[i]);
+  return { hang, len: L.map(huong), dai: dai[n], ngua, dau: xoay(dau), cang: Object.fromEntries(Object.entries(cang).map(([t, k]) => [t, k.map(xoay)])) };
+}
+/** Dáng đứng pha 2. mo: 0 là rình, 1 là mở ngực. */
+export function dang2({ mo = 0, g = 0, tho = null } = {}) {
+  const [a, b] = GOC2;
+  const pha = (x, y) => x.map((q, i) => tron(q, y[i], mo));
+  return dungDang2({ m: pha(a.than, b.than), dau: tron(a.dau, b.dau, mo), ngua: a.ngua + (b.ngua - a.ngua) * mo, cang: Object.fromEntries(Object.keys(a.cang).map((t) => [t, pha(a.cang[t], b.cang[t])])), g, tho });
 }

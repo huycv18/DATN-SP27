@@ -6,7 +6,8 @@ import { mayManCham } from '../data/cai-dat.mjs';
 import { RAD, NHOM, SO } from './so.mjs';
 import { taoKhoi } from './khoi.mjs';
 import { LOP_LOI } from './khoi-2.mjs';
-import { createDongTac, createDongTac2 } from './dong-tac.mjs';
+import { createDongTac } from './dong-tac.mjs';
+import { createDongTac2 } from './dong-tac-2.mjs';
 
 const TRAN = 1024; // px, cạnh khung lớn nhất trên điện thoại
 const NET = 0.042; // u: 4 px ở 1920x1080 lúc đánh trùm (cỡ khung 5,7), camera gần thì dày theo như viền của hình 2D
