@@ -330,7 +330,7 @@ Luật Giờ giao thương ở [tram-va-cang.md](tram-va-cang.md), giá và Tall
 | Menu đủ 4 loại | Đầu màn ghi "Menu 4/4 loại", món loại khác mờ, nút + tắt |
 | Cảng chạy tạm | Đầu màn ghi "Menu tối đa {n} suất", đủ suất thì mọi nút + tắt, món chưa mở khóa mờ. Dòng "Còn thiếu {n} {vật liệu} để {việc}" giữ ở Sẽ nạp (G85) |
 | Phiên hướng dẫn | Một thẻ Bộ vá vỏ, số lượng 1, không có − +. Mở bán luôn bật vì Tikko mang theo nếu kho thiếu |
-| Fabricator lúc bán | Món đang chế = hai hình nguyên liệu, vạch tiến độ, nhiệt, chất thải, hàng chờ bằng hình món 28 px trở lên. Không có trạng thái thiếu vì đã nạp đủ |
+| Fabricator lúc bán | Hình món đang chế (không kèm nguyên liệu), vạch tiến độ, nhiệt, chất thải, hàng chờ bằng hình món 28 px trở lên. Không có trạng thái thiếu vì đã nạp đủ |
 
 - Nút + tính theo phần kho còn lại sau cả menu cộng tồn, không tính riêng từng món.
 - Đổi suất một món làm suất tối đa của món khác tụt: hình nguyên liệu chung nháy một nhịp (viền hổ phách 0,6 giây) cùng lúc ở hai thẻ và ở Sẽ nạp. Hết nhịp thì món nào không thêm được nữa giữ ô xám. Bật "Giảm chuyển động" thì viền đứng yên 1 giây, không nháy. Ảnh: `962-tut-suat.png`.

@@ -114,16 +114,13 @@ v.chu(1408,204+len(CAN)*84+24,f'Dùng {DUNG} có sẵn',24)
 v.nut(760,968,400,80,'Mở bán',30,not THIEU,True)
 im.save(OUT+'1920-chuan-bi.png',optimize=True)
 
-# ---- ô Fabricator lúc bán: món đang chế, gồm gì, và hàng chờ. Đồ đã nạp nên không có trạng thái thiếu
+# ---- ô Fabricator lúc bán: món đang chế và hàng chờ. Đồ đã nạp nên không có trạng thái thiếu
 for W,(x,y,w,h,k) in ((962,(14,45,136,152,1)),(1920,(290,806,330,256,1))):
     im=Image.open(f'ux/wireframe-png/kien-hang/{W}-sau.png').convert('RGB'); v=Ve(im,1); b=1 if W==962 else 2
     nhiet=im.crop((18,70,118,104) if b==1 else (300,920,590,982))   # hai dòng nhiệt, chất thải đang có, giữ nguyên
     v.hop(x,y,w,h,NAVY,SANG,8,1.5); v.chu(x+8,y+9*b+2,'Đang chế',13*b if b==1 else 22,SANG,800)
     r=y+19*b+4; ic=40 if b==1 else 72
-    v.mon('te',x+6,r,ic); v.chu(x+ic+13,r+ic/2,'=',16*b,SANG,800,'mm')
-    for i,kk in enumerate(MON['te'][3]):
-        ni=28 if b==1 else 56; ex=x+(ic+22 if b==1 else ic+28)+i*(ni+(6 if b==1 else 8))
-        v.hop(ex-2,r+(ic-ni)/2-2,ni+4,ni+4,GIAY,MO,6,1); v.nl(kk,ex,r+(ic-ni)/2,ni)
+    v.mon('te',x+(w-ic)/2,r,ic)
     v.d.rectangle(v.p(x+8,r+ic+6,x+w-8,r+ic+12),outline=SANG); v.d.rectangle(v.p(x+10,r+ic+8,x+w*.55,r+ic+10),fill=SANG)
     q=r+ic+18; im.paste(nhiet,(x+(8 if b==1 else 10),q)); v.d=ImageDraw.Draw(im)
     qc=28 if b==1 else 46
