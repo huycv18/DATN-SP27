@@ -105,7 +105,9 @@ Cảnh sửa neo xong đang có là màn vẽ riêng, giữ nguyên.
 
 ### Luật của cảnh phim
 
-- **Bấm hay chạm bất kỳ là bỏ qua,** sau 0,3 giây đầu. Bỏ qua thì về khung thường trong 0,3 giây.
+- **Bấm hay chạm bất kỳ là bỏ qua,** chỉ tính cú bấm mới bắt đầu sau khi cảnh chạy, phím hay ngón tay đang giữ sẵn thì không tính. Bỏ qua thì về khung thường trong 0,3 giây.
+- P3 không nhận bỏ qua trong 1 giây đầu, vì người chơi còn đang bấm bắn lúc boss gục.
+- P4 hoãn khi còn con vật đuổi trong 8 u hoặc Oxy đang ở mức cảnh báo. Hết nguy hiểm mà còn đứng gần nơi đó thì mới chạy.
 - Trong cảnh, mô phỏng dừng: không mất Oxy, không bị đánh. P2 và P3 thì chỉ Scrapmaw được chạy.
 - Ẩn HUD. Máy tính thêm hai dải đen trên dưới, mỗi dải 9% chiều cao. Điện thoại màn đã dẹt nên không thêm dải đen.
 - Mỗi cảnh chỉ một hướng lia đi và một hướng lia về. Không rung, trừ một nhịp lúc gầm.
@@ -116,9 +118,26 @@ Cảnh sửa neo xong đang có là màn vẽ riêng, giữ nguyên.
 
 P1, P3, P4 và P5 thay cho dòng cùng tên trong bảng đổi khung ở lần đầu. Những lần sau dùng bảng đó.
 
+## Đã soát hình cho P3 và P4
+
+Tính từ bảng hình và tranh nền, chưa xem trong game.
+
+| Điều cần biết | Kết quả |
+|---|---|
+| P3 đẩy tới 4,8 trên máy tính có vỡ nét không | Không. Xác Scrapmaw, tấm khớp phase 2 và mảnh neo có 108 px mỗi u, màn cần 113, tức phóng 1,04 lần |
+| P3 tới 4,6 trên điện thoại | Không. Xa hơn khung bay thường 3,6 nên nét hơn lúc đang chơi |
+| Cinder có hở nền khi lùi ra không | Không. 300 chỗ đứng, mỗi chỗ thử khung 7,0 máy tính và 5,4 điện thoại, đều kín hình |
+| Bến Ember khi lùi ra 7,0 | Có thể lộ mép cắt bên trái khi người đứng ở z trên 43 (ở khung 5,7 là trên 46). P4 đừng chạy khi còn cách cửa khí dưới 15 u |
+
+Ba chỗ hình có thể hỏng khi lia, Dev 1 để ý lúc dựng:
+
+1. **Hình nạp trễ.** Hình được xin theo chỗ camera đang đứng. Lia tới mốc xa thì phải xin hình ở điểm đến trước ít nhất 1 giây, nạp chưa đủ thì hoãn cảnh.
+2. **Vách và nóc trong Cinder** ẩn theo chỗ người đứng, không theo camera. Lia sang phòng khác thì vách phòng đó hiện lại và che cảnh. Ẩn theo điểm camera nhìn trong lúc chạy cảnh.
+3. **Scrapmaw phase 1 bản 2D** chỉ có 70 px mỗi u, đẩy tới 4,8 sẽ mờ rõ (phóng 1,6 lần). P1 chờ bản 3D là đúng.
+
 ## Làm trước
 
-Đợt đầu bốn dòng đổi khung, thấy khác nhất và ít rủi ro: nói chuyện, lần đầu thấy nơi mới, hạ Scrapmaw, lộ lõi. Kèm bốn cảnh phim P1, P3, P4, P5. Hai dòng Driftlife báo động và khoan cắt xảy ra liên tục nên dễ gây chóng mặt, làm đợt hai sau khi Lead chơi đợt đầu. Dòng về gần trạm để cuối.
+Theo đề GD-184: bản 149 làm nói chuyện, lộ lõi, P3 và P4. P1, P2 đi cùng boss 3D. P5 đi cùng NPC 3D. P6 tới P9 chờ Lead xem đợt đầu. Hai dòng Driftlife báo động và khoan cắt xảy ra liên tục nên dễ gây chóng mặt, làm đợt hai sau khi Lead chơi đợt đầu. Dòng về gần trạm để cuối.
 
 ## Đạt khi
 
