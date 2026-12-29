@@ -555,7 +555,7 @@ Số ở đây là điểm khởi đầu để dựng greybox. Nơi chỉnh là 
 | Bề rộng Recovery Corridor | Chưa chốt. Greybox thử 6 u | | Dễ về | Dễ bay lố | TBD-07 |
 | Rạn vụn | Dày 8 u | | | | REFERENCE |
 
-Khu tính theo vùng, hẻm và ngách (mục 3.11). Bảng dưới là quãng bay thẳng của map chữ nhật cũ, giữ để tra vì mục 8 còn dùng (PROPOSED):
+Khu tính theo vùng, hẻm và ngách (mục 3.11). Bảng dưới là quãng bay thẳng của map chữ nhật cũ, tính trước GD-179 với bình 330 và hao đều, giữ để tra vì mục 8 còn dùng (PROPOSED):
 
 | Khu | Cột | x (u) | Giây bay thẳng từ cuối khu về hành lang | Giây có đường vòng (nhân 1,3) | Phần bình Oxy 330 |
 |---|---|---|---|---|---|
