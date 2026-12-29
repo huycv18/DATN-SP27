@@ -685,7 +685,7 @@ Cả hai dưới 4 phút. Riêng phần máy và tàu đo bằng `sim/cang-tam.m
 Cảng hỏng nhưng còn một dock sáng đèn. Người chơi được bán ngay từ ngày 1, ít và rẻ, để biết mình sửa cảng để làm gì. Cả mục là PROPOSED GD-166, MVP.
 
 - G79: Cảng chạy tạm có hiệu lực từ lúc KH04 Hoạt động tới lúc KH06 và KH07 cùng Hoạt động. Mới xong một trong hai khoang thì vẫn chạy tạm. Trạng thái suy từ khoang đã sửa và mốc C1.8, không lưu cờ riêng.
-- G80: chỉ dock 2 nhận tàu, vì nó đối diện máy, đi một đường thẳng. Dock 1, dock 3, van làm mát và máy nén tối đèn, đứng gần không hiện phím. Bố cục cảng không đổi, vẫn là 3 dock chữ U (LOCKED D-TRADE-22).
+- G80: chỉ dock 2 nhận tàu, vì nó đối diện máy, đi một đường thẳng. Dock 1, dock 3, van làm mát và máy nén tối đèn, đứng gần không hiện phím. Bố cục cảng không đổi, vẫn là 3 dock chữ U (LOCKED D-TRADE-22): `PortLayout.DockCount` giữ 3, dock 1 và dock 3 ở trạng thái đóng, không nhận tàu.
 - G81: chỉ bán CGO-101, tối đa 5 suất. Kho có hàng khác cũng không chọn được, màn chuẩn bị ghi "Sửa xong cảng mới bán được". Chỉ Delivery bật. Máy không nóng, khay không đầy, khóa neo không kẹt, tàu không nhờ dịch vụ (G48).
 - G82: tàu nối nhau vào dock ngay khi dock trống, không theo giờ đến. Bán hết suất đã nạp thì phiên đóng (G62). Vì vậy chơi bình thường thì không thừa nguyên liệu, không có tàu bỏ đi từ hàng chờ. Trần 180 giây, tới trần thì đóng theo B14. Không báo trước có bao nhiêu tàu, đúng D-TRADE-14.
 - G83: tàu đầu mỗi tối là TA01, các tàu sau là TA02. Giá, tip, kiên nhẫn theo luật thường.
