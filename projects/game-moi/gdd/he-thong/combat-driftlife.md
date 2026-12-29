@@ -305,24 +305,24 @@ Theo đề `briefs/dot65-camera-va-di-chay.md` phần A: camera khóa thẳng v�
 
 Đã có trong mã từ `51997151`. Kiểm bằng 40.000 cảnh ngẫu nhiên có một tới năm con, có vật cản: 4.236 phát trúng con khuất đều có dấu, dấu luôn đúng con bị trúng, không dấu nào thừa hay đè HUD. Còn hai chỗ chưa theo luật, đã báo Dev 5: hết đạn vẫn hiện dấu, và xúc tu Scrapmaw đang xét theo chân neo nên 12% số thế ngắm hiện dấu dù chỗ ngắm vẫn thấy trên màn.
 
-**Scrapmaw, khung 4,2: đạt** (PROPOSED). Tính bằng mã thật `38eb2fd4`. "Đạt" là lúc báo đòn thì người chơi ở trong khung và thấy ngay ít nhất một chỗ né. Cách đặt camera trong trận, chỉ cho màn chạm:
+**Scrapmaw, khung 4,6: đạt** (PROPOSED, GDM chọn 4,6 vì ở 4,2 có tới một phần năm số lần lao không thấy thân nó). Tính bằng mã thật `3c29cd93`. "Đạt" là lúc báo đòn thì người chơi ở trong khung và thấy ngay ít nhất một chỗ né. Cách đặt camera trong trận, chỉ cho màn chạm:
 
 1. Lệch về phía Scrapmaw tối đa 4 u. Pha 2, khi người chơi đứng trong 4,4 u quanh lõi phòng thì tối đa 1,5 u, để thấy đường ra khỏi vùng phóng điện.
 2. Phần lệch trôi không quá 60 px thật mỗi giây.
 3. Chân người chơi cách đáy màn ít nhất 72 px thật, cách mép trên ít nhất 52 px thật, để không nằm dưới dãy ô trang bị.
 
-| Đòn | Thấy chỗ né ở 4,2 | Thấy thân Scrapmaw ở 4,2 |
+| Đòn | Thấy chỗ né ở 4,6 | Thấy thân Scrapmaw ở 4,6 |
 |---|---|---|
-| Đâm càng, pha 1 | 100% | 99% |
-| Đâm càng, pha 2 | 100% | 89% |
+| Đâm càng, pha 1 | 100% | 100% |
+| Đâm càng, pha 2 | 100% | 93% |
 | Quật xúc tu | 100% | 100% |
 | Quét càng | 100% | 100% |
-| Lao băng phòng, cú một | 100% | 88% |
-| Lao băng phòng, cú hai và cú ba | 100% | 80% |
+| Lao băng phòng, cú một | 100% | 91% |
+| Lao băng phòng, cú hai và cú ba | 100% | 85% |
 | Quét đuôi | 100% | 100% |
-| Lõi phòng phóng điện | 100% | 98% |
+| Lõi phòng phóng điện | 100% | 99% |
 
-Tính trên 47.190 thế đứng ngẫu nhiên: người đứng yên, đang bay, hoặc vừa Dash. Lúc thân Scrapmaw ở ngoài màn thì vệt báo vẫn chạy qua người chơi và có mũi tên của luật 54. Chân người chơi không lần nào nằm dưới dãy ô trang bị. Lõi phòng phóng điện: khoảng 0,2% thế đứng, khi người chơi vừa bay hoặc Dash vào vùng, thì chỗ né gần nhất hiện chậm tới 0,7 giây, nhưng lúc nào cũng thấy ngay một chỗ né khác xa hơn không quá 1,8 u. Bản 141 còn dùng khung 5, cũng đạt.
+Tính trên 47.190 thế đứng ngẫu nhiên: người đứng yên, đang bay, hoặc vừa Dash. Lúc thân Scrapmaw ở ngoài màn thì vệt báo vẫn chạy qua người chơi và có mũi tên của luật 54. Chân người chơi không lần nào nằm dưới dãy ô trang bị. Lõi phòng phóng điện: dưới 0,1% thế đứng, khi người chơi vừa bay hoặc Dash vào vùng, thì chỗ né gần nhất hiện chậm tới 0,3 giây, nhưng lúc nào cũng thấy ngay một chỗ né khác xa hơn không quá 1,8 u. Bản 141 còn dùng khung 5, cũng đạt.
 
 ### 2.11 Luật chung của boss
 
@@ -411,7 +411,7 @@ Số nằm ở `config/chuong-1/`: `AttackPattern.csv`, `AttackSet.csv`, và cá
 
 Cỡ (PROPOSED): pha 1 cao 3 u, cả vòng quấn rộng 5 u. Pha 2 dài 6 u, để miệng không nhỏ hẳn đi khi nó rời tổ. Phòng 16 x 12 u, nên prototype phải kiểm nó xoay và lao quanh lõi phòng không kẹt.
 
-Camera trong trận (PROPOSED): cỡ khung lùi từ 5,7 ra 6 và lệch về phía Scrapmaw, tối đa 4 u, để thấy trọn thân nó mà người chơi không ra mép màn. Hết trận thì về khung thường. Trên điện thoại cỡ khung trong trận là 4,2 với cách đặt riêng, ở mục 2.10.
+Camera trong trận (PROPOSED): cỡ khung lùi từ 5,7 ra 6 và lệch về phía Scrapmaw, tối đa 4 u, để thấy trọn thân nó mà người chơi không ra mép màn. Hết trận thì về khung thường. Trên điện thoại cỡ khung trong trận là 4,6 với cách đặt riêng, ở mục 2.10.
 
 Số thử của trận (PROPOSED): mỗi xúc tu 27, lõi 72 chia bốn nấc, reset sau 10 giây không còn ai trong phòng. Tether cấp 1 gây 3 mỗi phát mỗi 0,8 giây, nên một xúc tu đứt sau 9 phát trúng và lõi vỡ sau 24 phát trúng, mỗi nấc 6 phát. HP cũ 600 cần 200 phát trúng, dài hơn nhiều mục tiêu 1,5 đến 2 phút (PROPOSED), nên đã bỏ. Scrapmaw miễn nhiễm Tê liệt để Stasis Gun không bỏ qua được cơ chế lộ lõi.
 
@@ -888,6 +888,7 @@ Dữ kiện Dave the Diver từ `docs/knowledge/indie/06-dave-the-diver-cau-truc
 
 | Ngày | Thay đổi | Lý do | Ai |
 |---|---|---|---|
+| 2026-12-29 | Khung trận Scrapmaw trên điện thoại từ 4,2 thành 4,6, chạy lại bảng | GDM chọn giữa 4,2 và 5 để thấy thân Scrapmaw nhiều hơn (GD-156) | gd-combat |
 | 2026-12-29 | Dấu đích: kiểm mã đạt, thêm luật cho xúc tu Scrapmaw, lúc hết đạn và loài chưa có hình | Dev 5 xong mã `51997151` và hỏi ba điểm (GD-160) | gd-combat |
 | 2026-12-29 | Soát trận Scrapmaw khung 4,2 trên mã thật, đạt. Cập nhật bảng thấy thân | Dev 1 xong mã `38eb2fd4` (GD-156) | gd-combat |
 | 2026-12-29 | Soát camera điện thoại trên mã thật của bản 141, đạt | Dev 1 xong mã `6b53b218` (GD-160) | gd-combat |
