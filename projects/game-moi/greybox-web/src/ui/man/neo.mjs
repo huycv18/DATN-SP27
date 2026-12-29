@@ -40,7 +40,8 @@ async function nap() {
 function quang(g, x, y, [r0, r1], mau, a) {
   const G = g.createRadialGradient(x, y, 0, x, y, r1);
   const c = [1, 3, 5].map((i) => parseInt(mau.slice(i, i + 2), 16));
-  for (const d of [0, r0 / 2, r0, r1 / 4, r1 / 2, r1 * 0.75, r1].sort((p, q) => p - q)) {
+  // Lõi cong (mũ 0,7) nên cần nhiều mốc trong r0, thiếu thì rìa quầng ngả xanh lục.
+  for (const d of [0, r0 / 4, r0 / 2, r0 * 0.75, r0 * 0.9, r0, r1 / 4, r1 / 2, r1 * 0.75, r1].sort((p, q) => p - q)) {
     const loi = r0 ? Math.max(0, 1 - d / r0) : 0;
     const v = (Math.max(0, 1 - d / r1) ** 2.4 * 0.75 + loi ** 0.7) * a;
     G.addColorStop(d / r1, `#${c.map((k) => Math.min(255, Math.round(v * (k + (255 - k) * loi * 0.6))).toString(16).padStart(2, '0')).join('')}`);
@@ -114,7 +115,7 @@ export function dung(mo, lam = {}) {
   const tiep = laFocus(nut({ chu: 'Tiếp', phim: 'E', phimTat: true, chinh: true, lam: bam, khoa: 'tiep' }));
   tiep.dataset.space = '1';
   Object.assign(tiep.style, { position: 'absolute', right: '48px', bottom: '48px' });
-  const e = el('div', null, [cv, tiep]);
+  const e = el('div', 'ui-neo', [cv, tiep]);
   Object.assign(e.style, { position: 'absolute', inset: '0', pointerEvents: 'auto', isolation: 'isolate', background: 'var(--ui-nen)' });
   e.addEventListener('click', (v) => { if (!v.target.closest?.('button')) bam(); });
   const g = cv.getContext?.('2d');
