@@ -31,11 +31,23 @@ Nửa sau của game là bán hàng mà một tiếng đầu người chơi khô
 |---|---|
 | D-C1-01, 02 bán xong đơn hướng dẫn mới có boss | Giữ. Thêm điều kiện Linh đã về, để đúng thứ tự Ingrid, Linh, Scrapmaw của D-C1-05 |
 | D-C1-03 van bán ở Shop sau hướng dẫn | Giữ. Shop vẫn cần Khoang liên lạc |
-| D-C1-07 Night Expedition sau hướng dẫn | Giữ. Mở từ tối ngày 2 |
+| D-C1-07 Night Expedition sau hướng dẫn | Giữ. Thêm điều kiện Xưởng đã chạy, để không dạy dồn |
 | D-C1-16 hai máy cắt sau Ingrid và Xưởng | Giữ. Có Tally sớm cũng không mua được trước Xưởng |
 | D-ST-05 người cứu về tỉnh trong ngày, sửa phòng của mình | Giữ |
 
 Thấy luật khóa nào khác bị chạm thì dừng ở chỗ đó và báo GDM.
+
+## GDM chốt sau khi Tech Lead đọc mã (2026-12-29, PROPOSED)
+
+| Chỗ thiếu | Chốt |
+|---|---|
+| Xong đơn đầu đang mở cùng lúc bốn thứ | Tách ra. Cửa boss D2: xong đơn đầu và Linh đã về. Van: vẫn ở Shop, cần Khoang liên lạc. Night Expedition: xong đơn đầu và Xưởng đã chạy. Bậc bán thường: đủ KH06, KH07. Động cơ giai đoạn 1 không được mở sớm theo |
+| Từ Chiều sang Tối ở ngày 1 | Sửa neo tốn cả buổi chiều. Cảnh sửa xong là trời tối, đèn dock sáng, Tikko gọi. Không bắt bay chuyến hai, không bắt ngủ. Chỉ áp cho ngày sửa neo |
+| Không còn gì để bán sau khi sửa neo | Tikko mang đủ nguyên liệu cho đơn đầu (đã khóa ở P-GDM-13). Từ tối ngày 2 người chơi tự có hàng |
+| Tally kiếm sớm chưa tiêu được | Hết phiên bán tạm, Tikko bán lại bình Oxy mang theo theo giá Shop, mỗi tối vài bình, ngay ở màn báo cáo. Bán hàng, mua Oxy, mai bay xa hơn: người chơi thấy trọn vòng chơi trong ngày 1. Số bình và giá do gd-economy |
+| Hình Cảng lúc phòng còn hỏng | Dùng tranh đang có, tắt đèn hai dock và khu máy, chỉ sáng một dock. Không vẽ tranh mới |
+| Ba chuỗi mục tiêu tách rời trong mã | Gộp về một nguồn trong đợt này |
+| Bản lưu cũ | Không thêm mốc bắt buộc, điều kiện suy từ phòng và mốc đã có, theo bảng của Tech Lead: đã bán thì giữ nguyên, đã sửa neo thì tối kế tiếp Tikko ghé, Linh đã về mà chưa bán thì dùng cảnh cũ |
 
 ## Chỉn chu nghĩa là gì
 
