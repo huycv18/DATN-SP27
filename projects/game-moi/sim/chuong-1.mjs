@@ -8,6 +8,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const GOC = join(dirname(fileURLToPath(import.meta.url)), '..', 'config', 'chuong-1'), RIENG = process.env.C1_CONFIG; // C1_CONFIG: thư mục chứa vài CSV đè lên bộ số chính, để đo thử mà không sửa config
+if (RIENG && !existsSync(join(RIENG, 'TradeProduct.csv')) && !existsSync(join(RIENG, 'Ingredient.csv'))) throw Error('C1_CONFIG không có CSV nào: ' + RIENG);
 const cho = t => RIENG && existsSync(join(RIENG, t + '.csv')) ? RIENG : GOC;
 const doc = t => {
   const [h, ...r] = readFileSync(join(cho(t), t + '.csv'), 'utf8').trim().split(/\r?\n/).map(l => l.split(','));
@@ -22,7 +23,7 @@ const EQ = by('EquipmentLevelStats', 'EquipmentLevelStatsID'), MT = by('MiningTo
 const UPG = by('UpgradeLevel', 'UpgradeLevelID'), PROD = by('TradeProduct', 'TradeProductID'), SHOP = by('ShopEntry', 'ItemID');
 const REC = {}; for (const r of B.Ingredient) (REC[r.RecipeID] ??= {})[r.RequiredItemID] = r.RequiredQuantity;
 const REFINE = { 'COM-101': 'RCP-101', 'COM-102': 'RCP-102', 'COM-103': 'RCP-103', 'COM-104': 'RCP-104', 'COM-105': 'RCP-105' };
-const LOAI = { 'DL-G01': 'CGO-151', 'DL-G02': 'CGO-152', 'DL-G04': 'CGO-153', 'DL-G05': 'CGO-154' };
+const LOAI = {}; for (const p of B.TradeProduct) for (const k in REC[p.RecipeID]) if (k.startsWith('DL')) LOAI[k] = p.TradeProductID; // loài -> món làm từ loài đó
 
 // Giả định mô hình
 const GD = {
@@ -259,7 +260,7 @@ export function phien(R, p, menu, { nguoi = 1, giaiDoan = 2 } = {}) {
   const den = Array.from({ length: so }, () => R() * S('TradeSession', 'ArrivalWindowEnd')).sort((a, b) => a - b);
   const dock = Array.from({ length: S('PortLayout', 'DockCount') }, () => ({ tt: 'trong' })), cho = [], hang = [], ra = []; const v = S('StationMovement', 'PortMoveSpeed'), vBung = v * S('StationMovement', 'CarrySpeedRatio');
   let job = null, nhiet = 0, rac = 0, chay = 0, nong = false;
-  const K = { tau: so, nhan: 0, giao: 0, hong: 0, boDi: 0, hetMenu: 0, hangTien: 0, tip: 0, dv: 0, dvXong: 0, dvMoi: 0, dvHong: 0, rp: 0, nap, xai: 0, thua: 0, nhanh: 0, ranh: 0 };
+  const K = { tau: so, nhan: 0, giao: 0, hong: 0, boDi: 0, hangTien: 0, tip: 0, dv: 0, dvXong: 0, dvMoi: 0, dvHong: 0, rp: 0, nap, xai: 0, thua: 0, nhanh: 0, ranh: 0 };
   const ng = Array.from({ length: nguoi }, () => ({ x: 0, ban: 0, lam: null }));
   const X = { ra: 0, rac: 4, mat: 4, dock: i => [9, 8, 9][i] };
   const roiDock = d => { d.tt = 'roi'; d.h = S('Ship', 'UndockingDuration'); };
@@ -267,11 +268,14 @@ export function phien(R, p, menu, { nguoi = 1, giaiDoan = 2 } = {}) {
     while (den.length && den[0] <= t) { den.shift(); if (cho.length < P('DemandProfile', 'c1_rank1', 'OuterQueueCapacity')) cho.push(t); else K.boDi++; }
     while (cho.length && t - cho[0] > P('DemandProfile', 'c1_rank1', 'OutsideQueueTimeout')) { cho.shift(); K.boDi++; }
     for (const d of dock) {
-      if (d.tt === 'trong' && cho.length && t < S('TradeSession', 'LateOrderAcceptanceCutoff')) { cho.shift(); d.tt = 'cap'; d.h = S('Ship', 'DockingDuration'); }
-      else if (d.tt === 'cap' && (d.h -= dt) <= 0) {
-        const co = Object.entries(con).filter(([, a]) => a.some(n => n > 0)); if (!co.length) { K.hetMenu++; roiDock(d); continue; }
+      // Rút món và giữ suất ngay lúc gọi tàu vào (GD-183). Hết suất thì tàu ngoài không vào. Đơn và kiên nhẫn bắt đầu khi tàu cập xong.
+      if (d.tt === 'trong' && cho.length && t < S('TradeSession', 'LateOrderAcceptanceCutoff')) {
+        const co = Object.entries(con).filter(([, a]) => a.some(n => n > 0)); if (!co.length) continue;
         const [id, a] = co[Math.floor(R() * co.length)], b = chon(R, a.map((n, i) => i).filter(i => a[i] > 0), () => 1); a[b]--;
-        d.don = { id, b, dock: d, gia: giaBac(PROD[id], PROD[id].PriceBase != null ? undefined : b) }; hang.push(d.don); d.tt = 'cho'; d.max = d.kn = S('PatienceProfile', 'BaseOrderPatience') * (1 - S('PatienceProfile', 'OrderPatienceVariation') + 2 * S('PatienceProfile', 'OrderPatienceVariation') * R()); K.nhan++;
+        cho.shift(); d.tt = 'cap'; d.h = S('Ship', 'DockingDuration'); d.don = { id, b, dock: d, gia: giaBac(PROD[id], PROD[id].PriceBase != null ? undefined : b) };
+      }
+      else if (d.tt === 'cap' && (d.h -= dt) <= 0) {
+        hang.push(d.don); d.tt = 'cho'; d.max = d.kn = S('PatienceProfile', 'BaseOrderPatience') * (1 - S('PatienceProfile', 'OrderPatienceVariation') + 2 * S('PatienceProfile', 'OrderPatienceVariation') * R()); K.nhan++;
         d.dv = giaiDoan >= 2 && R() < S('ServiceProfile', 'PreDeliveryRequestChance') ? 'truoc' : null; if (d.dv) K.dvMoi++;
       } else if (d.tt === 'cho' && (d.kn -= dt) <= 0) { K.hong++; K.rp += S('Reputation', 'OrderFailureRP'); d.don.huy = true; const i = hang.indexOf(d.don); if (i >= 0) { hang.splice(i, 1); con[d.don.id][d.don.b]++; } d.don = null; roiDock(d); }
       else if (d.tt === 'sau' && (d.kn -= dt) <= 0) roiDock(d);
@@ -494,13 +498,13 @@ if (process.argv[1] && fileURLToPath(import.meta.url).toLowerCase() === process.
     w('Tỷ lệ map đủ mọi loại vật liệu trong một chuyến, rồi trong hai chuyến liền: ' + Object.entries(can).map(([t, c]) => `${t} ${pc(co1.filter(o => du(o, c)).length / N)} và ${pc(hai.filter(o => du(o, c)).length / N)}`).join(', ') + '.'); w(''); }
   w('Người tham tới mức nào thì hỏng (hồ sơ trung bình, đủ dụng cụ, luôn đổi đồ rẻ lấy đồ quý). Mỗi ô ghi bay gần rồi nhắm xa:'); w(''); w('| Oxy chừa lại khi quay về | Sai số ước lượng đường về | Phút P50 | Thất bại |'); w('|---|---|---|---|'); for (const [mg, no] of [[20, .25], [8, .25], [0, .25], [0, .4], [-10, .4]]) { const kk = [false, true].map(nhamXa => lap(R => chuyen(R, { ...HS.tb_tham, ReturnOxygenMargin: mg, ReturnEstimateNoise: no }, { ...DU, nhamXa }))); w(`| ${mg} | ${pc(no)} | ${kk.map(k => f(phan(k.map(x => x.t / 60), .5))).join(' và ')} | ${kk.map(k => pc(k.filter(x => x.hong).length / N)).join(' và ')} |`); } w('');
   // Bộ món cũ bán quặng và nước, bộ món trộn GD-183 thì không có hai món đó.
-  const moi = !PROD['CGO-113'], [X, Y] = moi ? ['CGO-102', 'CGO-104'] : ['CGO-103', 'CGO-113'], ten = id => PROD[id].NameKey;
-  const M = { [X]: [6], [Y]: [6], 'CGO-151': [0, 0, 2, 4], 'CGO-152': [0, 1, 1, 4] }; const M2 = { [X]: [8], [Y]: [8], 'CGO-151': [0, 0, 3, 5], 'CGO-152': [0, 1, 3, 4] };
+  const moi = !PROD['CGO-113'], [X, Y] = moi ? ['CGO-115', 'CGO-116'] : ['CGO-103', 'CGO-113'], [G1, G2, G4, G5] = ['DL-G01', 'DL-G02', 'DL-G04', 'DL-G05'].map(l => LOAI[l]), ten = id => PROD[id].NameKey;
+  const M = { [X]: [6], [Y]: [6], [G1]: [0, 0, 2, 4], [G2]: [0, 1, 1, 4] }; const M2 = { [X]: [8], [Y]: [8], [G1]: [0, 0, 3, 5], [G2]: [0, 1, 3, 4] };
   w('## 6. Một phiên Giờ giao thương'); w(''); w(`Menu thử, mỗi món 6 suất: ${Object.keys(M).map(ten).join(', ')}. Hai người nạp 8 mỗi món.`); w(''); w('| Hồ sơ | Người | Giai đoạn | Đơn nhận | Đơn giao | Giao trên đơn nhận | Tàu bỏ đi | Máy chạy | Người rảnh | Hàng, tip, dịch vụ (Tally) | Tổng | RP |'); w('|---|---|---|---|---|---|---|---|---|---|---|---|');
   for (const [h, n, gdn] of [['moi_can_than', 1, 1], ['tb_can_than', 1, 1], ['moi_can_than', 1, 2], ['tb_can_than', 1, 2], ['gioi_can_bang', 1, 2], ['tb_can_than', 2, 2]]) { const k = lap(R => phien(R, HS[h], n > 1 ? M2 : M, { nguoi: n, giaiDoan: gdn })), a = q => tb(k.map(x => x[q])); w(`| ${h} | ${n} | ${gdn} | ${f(a('nhan'))} | ${f(a('giao'))} | ${pc(a('giao') / a('nhan'))} | ${f(a('boDi'))} | ${pc(a('may'))} | ${pc(a('ranh'))} | ${Math.round(a('hangTien'))}, ${Math.round(a('tip'))}, ${Math.round(a('dv'))} | ${Math.round(a('tien'))} | ${f(a('rp'))} |`); } w('');
-  const NEN = { 'CGO-152': [0, 0, 0, 6], 'CGO-153': [0, 0, 0, 6], [moi ? 'CGO-104' : 'CGO-109']: [6] };
+  const NEN = { [G2]: [0, 0, 0, 6], [G4]: [0, 0, 0, 6], [moi ? Y : 'CGO-109']: [6] };
   w(`Thay một món trong menu (hồ sơ trung bình, một người, mỗi món 6 suất, 3 sao): ${Object.keys(NEN).map(ten).join(', ')} và món thứ tư dưới đây.`); w(''); w('| Món thứ tư | Đơn giao | Đơn hỏng | Tổng Tally | RP |'); w('|---|---|---|---|---|');
-  for (const [ten4, them4] of [[ten(X), { [X]: [6] }], [ten('CGO-151'), { 'CGO-151': [0, 0, 0, 6] }], [ten('CGO-154') + ', 3 suất', { 'CGO-154': [0, 0, 0, 3] }], [ten('CGO-154') + ', 6 suất', { 'CGO-154': [0, 0, 0, 6] }]]) { const k = lap(R => phien(R, HS.tb_can_than, { ...NEN, ...them4 })), a = q => tb(k.map(x => x[q])); w(`| ${ten4} | ${f(a('giao'))} | ${f(a('hong'))} | ${Math.round(a('tien'))} | ${f(a('rp'))} |`); } w('');
+  for (const [ten4, them4] of [[ten(X), { [X]: [6] }], [ten(G1), { [G1]: [0, 0, 0, 6] }], [ten(G5) + ', 3 suất', { [G5]: [0, 0, 0, 3] }], [ten(G5) + ', 6 suất', { [G5]: [0, 0, 0, 6] }]]) { const k = lap(R => phien(R, HS.tb_can_than, { ...NEN, ...them4 })), a = q => tb(k.map(x => x[q])); w(`| ${ten4} | ${f(a('giao'))} | ${f(a('hong'))} | ${Math.round(a('tien'))} | ${f(a('rp'))} |`); } w('');
   w('Tiền mỗi giây máy và mỗi kg thô:'); w(''); w('| Sản phẩm | Tally mỗi giây máy | Tally mỗi kg |'); w('|---|---|---|');
   for (const p of B.TradeProduct) { const { sinh, thoC } = phanMon(p), nang = (sinh ? (CS[sinh].MinWeight + CS[sinh].MaxWeight) / 2 : 0) + kg(thoC), g = p.PriceBase ? [p.PriceBase] : [p.PriceDead, p.PriceStar3]; w(`| ${p.NameKey} | ${g.map(x => f(x / p.ProductionDuration)).join(' đến ')} | ${g.map(x => f(x / nang, 0)).join(' đến ')} |`); } w('');
   w('## 7. Cả chương 1, một người'); w(''); w('Chiến lược ghi thứ người chơi quyết mua hết rồi mới lắp động cơ. "Van trước" là mua van trước nâng cấp.'); w(''); w('| Hồ sơ | Chiến lược | Phút P10 | P50 | P90 | Ngày P50 | Chuyến P50 | Phiên bán P50 | Tally mỗi phiên | Phần bay | Chuyến hỏng | Xong | Lượt thiếu vật liệu | Lần đánh boss P50 | P90 | P50 nếu thắng ngay | Lượt quá 120 phút | Phút mỗi lần thua P50 |'); w('|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|');
