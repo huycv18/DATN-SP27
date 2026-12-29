@@ -1,6 +1,7 @@
 // Chữ chỉ dẫn người mới (ban-giao/greybox-web/demo-d4.md mục 6). Mã tut.* chép nguyên văn từ strings/strings.tsv, test so lại.
 // {tên} là phím, đổi thành ô phím lúc vẽ.
 export const CHU = {
+  'tut.t01': '{move} đi tới điểm sáng',
   'tut.t02': 'Mục tiêu ở góc phải, {notebook} Sổ tay',
   'tut.t03': 'Chọn đồ ở Cửa khí rồi Sẵn sàng',
   'tut.t04': '{move} để bay tới vòng sáng',
@@ -10,28 +11,39 @@ export const CHU = {
   'demo.drill': 'Bấm {slot} để cầm khoan',
   'tut.t08': 'Giữ {tool} để khoan cho tới khi vỡ',
   'tut.t38': 'Giữ {interact} để mở container',
-  'demo.return': 'Bay về hành lang sáng, bấm {interact}',
+  'tut.t09': 'Bay vào hành lang thu hồi để về',
+  'tut.t16': 'Giữ {interact} để kéo buồng ngủ',
   'tut.t13': 'Giữ {tool} để Tether bám con vật',
   'tut.t19': 'Giữ bám tới khi đầy vòng để bắt',
   'tut.t39': 'Vòng rung: ngắm theo trước khi thoát',
   'tut.t14': 'Thấy báo đòn thì {dash} để né',
   'tut.t31': 'Mỗi lần Dash tốn Oxy',
   'tut.t06': 'Oxy vừa là thời gian, vừa là mạng',
-  'demo.oxy50': 'Oxy còn nửa. Tính đường về đi.',
-  'demo.oxy25': 'Oxy sắp hết. Về ngay!',
-  'demo.rim': 'Xa quá bị dòng cuốn đẩy vào đấy.',
-  'demo.nook': 'Hốc có đèn là bên trong có đồ.',
+  'tut.t62': 'Oxy còn nửa. Tính đường về đi.',
+  'tut.t63': 'Oxy sắp hết. Về ngay!',
+  'tut.t60': 'Xa quá bị dòng cuốn đẩy vào đấy.',
+  'tut.t61': 'Hốc có đèn là bên trong có đồ.',
   'tut.t15': 'Giữ {recall} ở Beacon để về',
   'tut.t12': 'Đủ vật liệu thì xác nhận sửa',
   'tut.t32': '{map} mở bản đồ',
-  'tut.t21': 'Nạp mà không dùng sẽ mất',
+  'tut.t21': 'Bấm Mở bán để đón khách',
   'tut.t22': 'Tàu chờ có hạn, xem thanh trên tàu',
+  'tut.t23': '{interact} lấy thành phẩm đã xong',
+  'tut.t24': '{interact} giao cho tàu đúng món',
   'tut.t26': 'Xem phần Mất để biết đã phí gì',
+  'tut.t64': 'Tikko bán bình Oxy. Mai bay xa hơn',
+  'tut.t65': 'Hình của Tikko nằm trong Sổ tay',
+  'tut.t66': 'Nạp mà không dùng sẽ mất',
   'demo.run': 'Giữ {run} để chạy',
 };
 // Màn chạm: ghép "tên nút + việc" đọc không ra câu nói, hoặc chỉ vào thứ không có trên màn, thì viết riêng.
 export const CHU_CHAM = {
+  'tut.t01': 'Kéo cần trái đi tới điểm sáng',
   'tut.t02': 'Mục tiêu ở góc phải, chạm vào để xem đủ', // lúc bay không có nút Sổ tay
+  'tut.t09': 'Bay về hành lang sáng rồi bấm Về trạm',
+  'tut.t16': 'Tới sát buồng ngủ rồi giữ Kéo',
+  'tut.t23': 'Tới quầy rồi bấm Lấy',
+  'tut.t24': 'Tới dock của tàu rồi bấm Giao',
   'tut.t04': 'Kéo cần trái để bay tới vòng sáng',
   'tut.t07': 'Tới sát phế liệu rồi bấm Nhặt',
   'tut.t08': 'Giữ nút Khoan cho tới khi vỡ',
@@ -42,7 +54,6 @@ export const CHU_CHAM = {
   'tut.t32': 'Chạm nút Bản đồ để xem bản đồ lớn', // hiện lúc đang ở trạm, ở đó không có bản đồ nhỏ
   'tut.t38': 'Tới sát container rồi giữ Mở',
   'demo.drill': 'Chạm ô khoan để cầm lên',
-  'demo.return': 'Bay về hành lang sáng rồi bấm Về trạm',
   'demo.run': 'Chạm nút Chạy để chạy',
 };
 export const PHIM = { notebook: 'J', move: 'W A S D', brake: 'Space', interact: 'E', bag: 'Tab', tool: 'Chuột trái', dash: 'Shift', run: 'Shift', recall: 'F', map: 'M' };

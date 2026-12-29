@@ -1,6 +1,7 @@
 // UI-05 Cảnh tỉnh dậy, chơi một mình (cot-truyen.md 2.7): một buồng mở, ba buồng tắt. Bấm một lần là bỏ qua.
 // Ảnh Buồng ngủ đông phủ kín khung (ART-77), một buồng mở. Chưa có hình thì vẽ khối buồng. Hai dòng radio tự động của trạm hiện cùng cảnh.
 import { el, nut } from '../bo.mjs';
+import { daNeo, goiY, datCaiDat } from '../../data/cai-dat.mjs';
 import { CANH } from '../../data/thoai.mjs';
 import { nenTranh } from '../hinh-vat.mjs';
 import { laFocus } from './chung.mjs';
@@ -20,7 +21,9 @@ export function dung(mo, lam = {}) {
   Object.assign(buong.style, tranh ? { height: '560px' } : { display: 'flex', gap: '64px' }); // có tranh thì chừa chỗ cho hình ở giữa
   const boQua = laFocus(nut({ chu: 'Bỏ qua', phim: 'Esc', lui: true, lam: lam.boCanh, khoa: 'bo-qua' }));
   const radio = el('div', 'ui-phu', (mo.radio ?? []).map((d) => el('div', null, `${d.ten}: ${d.cau}`)));
-  const e = el('div', null, [tranh, buong, radio, boQua]);
+  // Người chơi lại (máy từng sửa xong Khoang neo) tắt được gợi ý ngay từ cảnh đầu (ux-ui.md 2.10).
+  const tat = daNeo() && goiY() ? nut({ chu: 'Tắt gợi ý', lui: true, lam: () => { datCaiDat({ goiY: false }); tat.remove(); }, khoa: 'tat-goi-y' }) : null;
+  const e = el('div', null, [tranh, buong, radio, boQua, tat]);
   if (mo.radio?.length) e.dataset.giong = CANH['UI-05'].map((d) => d.ma).join(' '); // am-thanh đọc lần lượt (GD-128)
   Object.assign(e.style, {
     position: 'absolute', inset: '0', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',

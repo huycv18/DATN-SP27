@@ -1,6 +1,7 @@
 // Chỉ dẫn người mới (demo-d4.md mục 2 đến 4): mỗi lúc một câu, không khóa điều khiển, làm được rồi thì thôi.
 // Chỉ đọc ctx. Bước đã học nằm ở ctx.game.flags.daHoc nên theo bản lưu.
 import * as game from '../game/index.mjs';
+import { daNeo, datCaiDat } from '../data/cai-dat.mjs';
 import { penetration } from '../player/collision.mjs';
 import { trongVien } from '../map/vien.mjs';
 
@@ -47,11 +48,15 @@ function dauChuyenDau(s) {
 const bay = (s) => s.g.where === 'trip' && s.ctx.trip?.state === 'flying' && !s.man;
 const ngoai = (s) => bay(s) && s.map.scene !== 'cinder';
 const man = (...ds) => (s) => ds.includes(s.man);
+const duDock = (s) => !!s.g.rooms.KH06 && !!s.g.rooms.KH07; // trước đó cảng chạy tạm một dock
+const cang = (s) => s.g.where === 'port' && !s.man;
+const NGHI = 2; // giây trống giữa hai câu (ux-ui.md 2.10 luật 7)
 
 // Thứ tự là độ ưu tiên. khi: hiện được chưa. xong: học được rồi. giay: đọc đủ chừng này giây thì thôi. dich: chỗ cần nhìn tới.
 // moiChuyen: nhắc lại ở mỗi chuyến, không vào bản lưu.
 export const BUOC = [
-  { id: 'demo.oxy25', canh: true, moiChuyen: true, giay: GIAY_DOC, khi: (s) => bay(s) && oxy(s) <= 0.25 },
+  { id: 'tut.t63', canh: true, moiChuyen: true, giay: GIAY_DOC, khi: (s) => bay(s) && oxy(s) <= 0.25 },
+  { id: 'tut.t62', canh: true, giay: GIAY_DOC, khi: (s) => bay(s) && oxy(s) <= 0.5 },
   { id: 'tut.t14', canh: true, khi: (s) => bay(s) && (s.ctx.creatures ?? []).some((c) => c.attack?.phase === 'telegraph' && xa(c, s.p) < 7), xong: (s) => s.dem.ne > 0 },
   { id: 'tut.t39', khi: (s) => bay(s) && s.ctx.gear?.beam.state === 'slipping', xong: (s) => s.dem.giuLai > 0 || s.dem.thoat > 0 },
   { id: 'tut.t19', khi: (s) => bay(s) && s.ctx.gear?.beam.state === 'holding', xong: (s) => s.dem.bat > 0 || s.dem.chet > 0 },
@@ -60,25 +65,32 @@ export const BUOC = [
   { id: 'tut.t08', khi: (s) => bay(s) && s.ctx.gear?.slots.includes(KHOAN) && !!s.quang, dich: (s) => s.quang, xong: (s) => s.dem.vo > 0,
     chu: (s) => (s.ctx.gear.slots[s.ctx.gear.active] === KHOAN ? 'tut.t08' : 'demo.drill'), phim: (s) => ({ slot: String(s.ctx.gear.slots.indexOf(KHOAN) + 1) }) },
   { id: 'tut.t38', khi: (s) => bay(s) && !!node('Container', 3.2)(s), dich: node('Container', 3.2), xong: (s) => s.dem.thung > 0 },
+  { id: 'tut.t16', khi: (s) => bay(s) && !!s.buong, dich: (s) => s.buong, xong: (s) => !!s.ctx.tow?.attachedId },
   { id: 'tut.t07', khi: (s) => bay(s) && !!node('Loose', 4)(s), dich: node('Loose', 4), xong: (s) => s.dem.nhat > 0 },
   { id: 'tut.t11', giay: GIAY_DOC, khi: (s) => bay(s) && s.dem.nhat >= 3, xong: (s) => s.man === 'cargo' },
-  { id: 'tut.t13', khi: (s) => bay(s) && !!s.con, dich: (s) => s.con, xong: (s) => s.dem.giu > 0 },
-  { id: 'demo.oxy50', giay: GIAY_DOC, khi: (s) => bay(s) && oxy(s) <= 0.5 },
-  { id: 'demo.return', khi: (s) => ngoai(s) && !!s.map.corridor && (duVe(s) || oxy(s) <= 0.5), dich: hanhLang, xong: (s) => s.dem.ve > 0 },
+  { id: 'tut.t13', khi: (s) => bay(s) && !!s.g.rooms.KH04 && !!s.con, dich: (s) => s.con, xong: (s) => s.dem.giu > 0 },
+  { id: 'tut.t09', khi: (s) => ngoai(s) && !!s.map.corridor && (duVe(s) || oxy(s) <= 0.5), dich: hanhLang, xong: (s) => s.dem.ve > 0 },
   { id: 'tut.t31', giay: GIAY_DOC, khi: (s) => bay(s) && s.dem.dash > 0 },
-  { id: 'demo.rim', giay: GIAY_DOC, khi: (s) => bay(s) && !!s.ctx.rimFlow?.active },
-  { id: 'demo.nook', giay: GIAY_DOC, khi: (s) => ngoai(s) && !!s.ngach, dich: (s) => s.ngach },
+  { id: 'tut.t60', giay: GIAY_DOC, khi: (s) => bay(s) && !!s.ctx.rimFlow?.active },
+  { id: 'tut.t61', giay: GIAY_DOC, khi: (s) => ngoai(s) && !!s.ngach, dich: (s) => s.ngach },
   { id: 'tut.t15', khi: (s) => bay(s) && !!s.beacon, dich: (s) => s.beacon, xong: (s) => s.p.hold?.type === 'recall' },
   { id: 'tut.t06', giay: GIAY_DOC, khi: (s) => bay(s) && s.ctx.trip.time > 15, xong: (s) => s.dem.nhat > 0 },
   // Ở màn trạm mục tiêu nằm bên trái, chỉ lúc bay mới ở góc phải, nên nhắc lúc bay.
   { id: 'tut.t02', giay: GIAY_DOC, sau: 'tut.t05', khi: bay },
   { id: 'tut.t12', khi: (s) => man('tram', 'khoang')(s) && !s.g.rooms.KH04 && duSua(s), xong: (s) => s.g.rooms.KH04 },
-  { id: 'tut.t32', giay: GIAY_DOC, khi: (s) => s.man === 'tram' && s.g.rooms.KH04, xong: (s) => s.man === 'bando' },
+  { id: 'tut.t01', khi: (s) => s.man === 'tram' && s.g.tripIndex === 0 && !s.g.rooms.KH04, xong: (s) => s.man === 'cuakhi' || s.g.tripIndex > 0 },
+  { id: 'tut.t32', giay: GIAY_DOC, khi: (s) => s.man === 'tram' && s.g.rooms.KH04 && (s.g.phase === 'morning' || s.g.phase === 'afternoon'), xong: (s) => s.man === 'bando' },
   { id: 'demo.run', giay: GIAY_DOC, khi: (s) => s.g.where === 'station' && s.man === 'tram', xong: (s) => !!s.ctx.input?.runHeld }, // GD-161. 'tram' là màn lúc đang đi trong trạm
   { id: 'tut.t03', khi: (s) => man('tram', 'cuakhi')(s) && s.g.tripIndex === 0 && !duSua(s), xong: (s) => s.g.tripIndex > 0 },
-  { id: 'tut.t21', khi: man('menu'), xong: (s) => s.g.where === 'port' },
+  { id: 'tut.t21', khi: (s) => man('menu')(s) && !duDock(s), xong: (s) => s.g.where === 'port' },
+  { id: 'tut.t66', khi: (s) => man('menu')(s) && duDock(s), xong: (s) => s.g.where === 'port' },
   { id: 'tut.t22', giay: GIAY_DOC, khi: (s) => s.g.where === 'port' && !s.man && (s.ctx.trade?.docks ?? []).some((d) => d.ship?.state === 'waiting') },
-  { id: 'tut.t26', khi: man('baocao'), xong: (s) => s.man !== 'baocao' && s.lucBuoc['tut.t26'] > 0 },
+  { id: 'tut.t23', khi: (s) => cang(s) && !!s.ctx.trade?.counter?.some(Boolean) && !s.ctx.trade.hand, xong: (s) => !!s.ctx.trade?.hand },
+  { id: 'tut.t24', khi: (s) => cang(s) && !!s.ctx.trade?.hand, xong: (s) => s.ctx.trade?.stats?.done > 0 },
+  { id: 'tut.t26', khi: (s) => man('baocao')(s) && duDock(s), xong: (s) => s.man !== 'baocao' && s.lucBuoc['tut.t26'] > 0 },
+  // Tối đầu: Tikko chìa bình Oxy rồi đưa hình vẽ. Linh đã về thì không có hai câu này (cot-truyen.md, Bản lưu cũ).
+  { id: 'tut.t64', giay: GIAY_DOC, khi: (s) => man('baocao')(s) && !duDock(s) && !s.g.milestones?.['C1.6'], xong: (s) => s.man !== 'baocao' && s.lucBuoc['tut.t64'] > 0 },
+  { id: 'tut.t65', giay: GIAY_DOC, sau: 'tut.t64', khi: (s) => man('baocao')(s) && !s.g.milestones?.['C1.6'] },
 ];
 
 /** Đang đánh Scrapmaw thì chỉ hiện chỉ dẫn của trận, câu khác chờ xong trận. */
@@ -93,10 +105,12 @@ export function createChiDan(ctx) {
   let cu = -1;
   let vong = null; // { map, ds }
   let beam = 'idle';
+  let dang = null; // câu đang hiện
+  let nghiDen = 0;
   const them = (k) => { dem[k] = (dem[k] ?? 0) + 1; };
   const moi = () => { dem = { nhat: 0, vo: 0, thung: 0, bat: 0, chet: 0, giu: 0, giuLai: 0, thoat: 0, dash: 0, ne: 0, ve: 0 }; };
   moi();
-  ctx.events.on('trip:start', () => { moi(); chuyen = new Set(); });
+  ctx.events.on('trip:start', () => { moi(); chuyen = new Set(); dang = null; nghiDen = 0; });
   ctx.events.on('node:done', ({ nodeId } = {}) => {
     const k = ctx.map?.nodes?.find((n) => n.id === nodeId)?.kind;
     them({ Loose: 'nhat', Node: 'vo', Container: 'thung' }[k] ?? 'khac');
@@ -118,6 +132,7 @@ export function createChiDan(ctx) {
       cu = giay;
       if (!g || !ctx.map || !ctx.player) return null;
       const hoc = (g.flags.daHoc ??= {});
+      if (g.rooms.KH04 && !daNeo()) datCaiDat({ daNeo: true });
       if (vong?.map !== ctx.map) vong = { map: ctx.map, ds: ctx.map.scene === 'cinder' ? [] : vongSang(ctx.map) };
       const nay = ctx.gear?.beam?.state ?? 'idle';
       if (beam === 'slipping' && nay === 'holding') them('giuLai');
@@ -130,6 +145,7 @@ export function createChiDan(ctx) {
         con: ganNhat(p, ctx.creatures ?? [], 5, (c) => c.hp > 0 && !c.part),
         beacon: ganNhat(p, ctx.map.beacons ?? [], 7, (b) => b.active !== false),
         ngach: ganNhat(p, (ctx.map.pockets ?? []).filter((v) => v.open).flatMap((v) => v.mouths), 13),
+        buong: ctx.tow?.attachedId ? null : ganNhat(p, ctx.tow?.pods ?? [], 4, (v) => !v.delivered),
       };
       let chon = null;
       const tran = dangDanhBoss(ctx);
@@ -141,7 +157,10 @@ export function createChiDan(ctx) {
       // Chuyến đầu lúc nào cũng có dấu hướng, kể cả khi không còn câu nào để nói (ma null: không vẽ thanh).
       const dau = s.map.chuyenDau && ngoai(s) ? dauChuyenDau(s) : null;
       const chiHuong = dau && { ma: null, phim: {}, canh: false, dich: { r: 1, ...dau }, nhay: false };
-      if (!chon) return chiHuong;
+      // Câu cũ vừa tắt thì nghỉ một nhịp, cảnh báo thì chen ngay.
+      if (dang && chon?.id !== dang) { dang = null; nghiDen = giay + NGHI; }
+      if (!chon || (!chon.canh && giay < nghiDen)) return chiHuong;
+      dang = chon.id;
       if (!daKeu.has(chon.id)) { daKeu.add(chon.id); ctx.events?.emit('ui:goiy', { id: chon.id }); } // gợi ý hiện lần đầu: có tiếng
       luc[chon.id] = (luc[chon.id] ?? 0) + dt;
       if (luc[chon.id] >= (chon.giay ?? chon.bo ?? Infinity)) {

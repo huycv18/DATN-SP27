@@ -4,7 +4,7 @@
 //   phong phòng đang cần vật liệu (liệt kê thứ thiếu, đánh dấu trong Cargo)
 import { KHOANG, coTrongKho, congThuc, tenVat, kiemSua, kiemChe, kiemNangCap } from './index.mjs';
 
-const NGU = { cau: 'Về buồng ngủ đông để qua ngày', dich: 'ngu' };
+const NGU = { cau: 'Nghỉ ở Buồng ngủ đông', dich: 'ngu' }; // lbl.goal_sleep
 const ra = (cau) => ({ cau, dich: 'cuakhi' });
 export const khoangCanSua = ({ rooms, milestones: m }) => (!rooms.KH04 ? 'KH04' : !m['C1.4'] ? null : !rooms.KH05 ? 'KH05' : !m['C1.6'] ? null : ['KH06', 'KH07', 'ENG1'].find((id) => !rooms[id]) ?? null);
 

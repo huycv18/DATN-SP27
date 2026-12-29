@@ -324,9 +324,9 @@ test('mục tiêu ở trạm theo giờ trong ngày: tối chưa có việc thì
   const du = (id) => { for (const i of game.kiemSua(ctx, id).inputs) g.storage.items[i.itemId] = i.qty; };
   la('Ra Cửa khí kiếm đồ sửa Khoang neo', 'cuakhi');
   g.phase = 'evening';
-  la('Về buồng ngủ đông để qua ngày', 'ngu'); // K2: tối, chưa có cảng
+  la('Nghỉ ở Buồng ngủ đông', 'ngu'); // K2: tối, chưa có cảng
   g.phase = 'sleep';
-  la('Về buồng ngủ đông để qua ngày', 'ngu');
+  la('Nghỉ ở Buồng ngủ đông', 'ngu');
   g.phase = 'morning';
   du('KH04');
   la('Đủ đồ rồi. Đi sửa Khoang neo', 'KH04');
