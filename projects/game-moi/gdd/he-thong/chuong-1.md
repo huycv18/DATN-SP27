@@ -132,7 +132,7 @@ Bộ số chương 1 bản đầu đã có ở [bộ số chương 1](../../conf
 
 Mốc theo sim, người chơi trung bình, mua Oxy trước (phút, P50): sửa neo 9, đơn đầu 11, cứu Ingrid 18, Xưởng 32, cứu Linh 41, đủ ba dock 55, hạ Scrapmaw 76, mua van 107, kết chương 112. Trước GD-166 đơn đầu ở phút 60. Đoạn mở truyện 5 phút là giả định, chưa đo.
 
-Đoạn đã hạ boss, đủ vật liệu và chỉ chờ Tally: 12 phút ở P50, 17 ở P90. Người mới còn dài hơn mục tiêu của chương vì trận Scrapmaw, đang xử ở GD-164.
+Đoạn đã hạ boss, đủ vật liệu và chỉ chờ Tally: 7 phút ở P50, 17 ở P90. Người mới chỉ mua van mất 123 phút ở P50, đánh Scrapmaw 4 lần, P90 là 6 lần (đã có luật 72a). Người giỏi chỉ mua van xong ở phút 80.
 
 ## Lịch sử thay đổi
 
