@@ -1,16 +1,27 @@
-// UI-05 Cảnh tỉnh dậy, chơi một mình (cot-truyen.md 2.7): một buồng mở, ba buồng tắt. Bấm một lần là bỏ qua.
-// Ảnh Buồng ngủ đông phủ kín khung (ART-77), một buồng mở. Chưa có hình thì vẽ khối buồng. Hai dòng radio tự động của trạm hiện cùng cảnh.
+// UI-05 Cảnh tỉnh dậy, chơi một mình (cot-truyen.md 2.7): một buồng mở, ba buồng tắt.
+// Ảnh Buồng ngủ đông (ART-77), chưa có hình thì vẽ khối buồng. Radio hiện từng câu thành phụ đề trên dải tối, hết câu cuối tự vào trạm.
 import { el, nut } from '../bo.mjs';
-import { daNeo, goiY, datCaiDat } from '../../data/cai-dat.mjs';
-import { CANH } from '../../data/thoai.mjs';
+import { daNeo, goiY, datCaiDat, giamChuyenDong, mucAm } from '../../data/cai-dat.mjs';
 import { nenTranh } from '../hinh-vat.mjs';
 import { laFocus } from './chung.mjs';
 
 export const id = 'tinh-day';
 
+const NGHI_CAU = 0.25, VAO_SAU = 0.8; // giây
+
+/** Câu đứng trên màn bao lâu. coTieng: theo bản thu (giay). Tắt tiếng: theo tốc độ đọc, giữ khoảng im sau câu (lang). */
+export const giayCau = (d, coTieng) => (coTieng && d.giay ? d.giay : Math.max(d.giay ?? 0, 1.2 + d.cau.length / 18 + (d.lang ?? 0))) + NGHI_CAU;
+
+// Lớp ánh và hơi lạnh đặt theo phần trăm của tranh gốc 16:9, tại buồng đang mở.
+const quang = (trai, tren, rong, cao, mau, ty) => {
+  const e = el('i');
+  Object.assign(e.style, { position: 'absolute', left: `${trai}%`, top: `${tren}%`, width: `${rong}%`, height: `${cao}%`, background: `radial-gradient(closest-side, color-mix(in srgb, var(${mau}) ${ty}%, transparent), transparent)`, mixBlendMode: 'screen', pointerEvents: 'none', opacity: '0' });
+  return e;
+};
+
 export function dung(mo, lam = {}) {
   const tranh = nenTranh('tinh-day');
-  const buong = el('div', null, tranh ? null : mo.buong.map((sang) => {
+  const buong = tranh ? null : el('div', null, mo.buong.map((sang) => {
     const o = el('div');
     Object.assign(o.style, {
       width: '220px', height: '420px', borderRadius: '110px', borderStyle: 'solid', borderWidth: '2px',
@@ -18,25 +29,54 @@ export function dung(mo, lam = {}) {
     });
     return o;
   }));
-  Object.assign(buong.style, tranh ? { height: '560px' } : { display: 'flex', gap: '64px' }); // có tranh thì chừa chỗ cho hình ở giữa
+  if (buong) Object.assign(buong.style, { display: 'flex', gap: '64px' });
+  const hoiLanh = tranh && quang(40, 43, 20, 18, '--ui-chu', 55);
+  const den = tranh && quang(33, 34, 16, 24, '--ui-amber', 80);
+  // Hộp giữ tỉ lệ tranh, phủ kín vùng trên dải phụ đề. Màn dẹt thì cắt lệch lên để giữ buồng.
+  const hop = tranh ? el('div', null, [tranh, hoiLanh, den]) : buong;
+  if (tranh) {
+    Object.assign(hop.style, { position: 'absolute', width: 'max(100cqw, 177.78cqh)', aspectRatio: '16/9', left: 'calc((100cqw - max(100cqw, 177.78cqh)) / 2)', top: 'calc((100cqh - max(100cqw, 177.78cqh) * .5625) * .38)', transformOrigin: '40% 45%', isolation: 'isolate' });
+  }
+  const khung = el('div', null, hop);
+  Object.assign(khung.style, { flex: '1', alignSelf: 'stretch', position: 'relative', overflow: 'hidden', containerType: 'size', display: 'flex', alignItems: 'center', justifyContent: 'center', maskImage: 'linear-gradient(var(--ui-muc) 82%, transparent)' });
+
+  const chu = el('div');
+  Object.assign(chu.style, { fontSize: 'max(34px, calc(15px * var(--px, 1)))', lineHeight: '1.35', color: 'var(--ui-chu)', textAlign: 'center', minHeight: '1.35em', padding: '0 32px' });
   const boQua = laFocus(nut({ chu: 'Bỏ qua', phim: 'Esc', lui: true, lam: lam.boCanh, khoa: 'bo-qua' }));
-  const radio = el('div', 'ui-phu', (mo.radio ?? []).map((d) => el('div', null, `${d.ten}: ${d.cau}`)));
-  // Màn thấp thì khung chữ đè lên tranh, nên lót nền cho dễ đọc.
-  if (mo.radio?.length) Object.assign(radio.style, { background: 'var(--ui-nen)', padding: '8px 20px', borderRadius: '10px', position: 'relative' });
   // Người chơi lại (máy từng sửa xong Khoang neo) tắt được gợi ý ngay từ cảnh đầu (ux-ui.md 2.10).
   const tat = daNeo() && goiY() ? nut({ chu: 'Tắt gợi ý', lui: true, lam: () => { datCaiDat({ goiY: false }); tat.remove(); }, khoa: 'tat-goi-y' }) : null;
-  const e = el('div', null, [tranh, buong, radio, boQua, tat]);
-  if (mo.radio?.length) e.dataset.giong = CANH['UI-05'].map((d) => d.ma).join(' '); // am-thanh đọc lần lượt (GD-128)
-  Object.assign(e.style, {
-    position: 'absolute', inset: '0', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
-    gap: tranh ? '40px' : '96px', background: 'var(--ui-nen)', pointerEvents: 'auto', isolation: 'isolate',
-  });
+  const nutHang = el('div', null, [boQua, tat]);
+  Object.assign(nutHang.style, { display: 'flex', gap: '24px', justifyContent: 'center' });
+  const dai = el('div', null, [chu, nutHang]);
+  Object.assign(dai.style, { alignSelf: 'stretch', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px', padding: '16px 0 32px' });
+
+  const e = el('div', 'ui-tinh-day', [khung, dai]);
+  Object.assign(e.style, { position: 'absolute', inset: '0', display: 'flex', flexDirection: 'column', alignItems: 'center', background: 'var(--ui-nen)', pointerEvents: 'auto', isolation: 'isolate' });
   // Bấm chỗ nào cũng bỏ qua cả cảnh. Nút tự xử lý lượt bấm của nó.
   e.addEventListener('click', (ev) => { if (!ev.target.closest?.('button')) lam.boCanh?.(); });
+
+  // shortcut: nhịp phụ đề theo thời lượng ghi sẵn, không hỏi máy giọng đã đọc xong chưa. Gói giọng tải chậm thì câu đầu mất tiếng.
+  const cau = mo.radio ?? [];
+  const coTieng = mucAm().tong > 0 && mucAm().giong > 0;
+  const chay = (i) => {
+    const d = cau[i];
+    if (!d) return void setTimeout(() => { if (e.isConnected) lam.boCanh?.(); }, VAO_SAU * 1000);
+    chu.textContent = `${d.ten}: ${d.cau}`;
+    if (d.ma) e.dataset.giong = d.ma; // am-thanh đọc câu đang hiện (GD-128)
+    setTimeout(() => { if (e.isConnected) chay(i + 1); }, giayCau(d, coTieng) * 1000);
+  };
+  if (cau.length) chay(0);
+
+  if (tranh && !giamChuyenDong() && hop.animate) {
+    const tong = cau.reduce((n, d) => n + giayCau(d, coTieng), VAO_SAU) * 1000;
+    hop.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.07)' }], { duration: tong, easing: 'ease-out', fill: 'forwards' });
+    hoiLanh.animate([{ opacity: 0, transform: 'translate(0, 0) scale(.8)' }, { opacity: 1, offset: 0.35 }, { opacity: 0, transform: 'translate(45%, 30%) scale(1.8)' }], { duration: 3600, iterations: Infinity });
+    den.animate([{ opacity: 0 }, { opacity: 0.9 }, { opacity: 0.1 }, { opacity: 1 }, { opacity: 0 }], { duration: 700, delay: 900 });
+  }
   return e;
 }
 
 export const mau = {
-  'Một người': { buong: [true, false, false, false], radio: [{ ten: 'Trạm Ember', cau: 'Station Ember. Trạm đang trôi, chưa neo.' }, { ten: 'Trạm Ember', cau: 'Buồng ngủ đông đã mở. Liên lạc hỏng. Cảng hỏng.' }] },
+  'Một người': { buong: [true, false, false, false], radio: [{ ten: 'Trạm Ember', cau: 'Buồng ngủ đông đã mở. Chào mừng trở lại.' }, { ten: 'Trạm Ember', cau: 'Neo đã hỏng. Trạm đang trôi.' }] },
   'Bốn người': { buong: [true, true, true, true], radio: [] },
 };

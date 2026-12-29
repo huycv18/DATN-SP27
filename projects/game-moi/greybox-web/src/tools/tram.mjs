@@ -542,7 +542,7 @@ export function moHinhTram(ctx, ui, viec) {
   const g = ctx.game;
   if (ui.caiDat) return ra('caidat', manCaiDat, {}); // màn tự đọc và đổi src/data/cai-dat.mjs
   if (!g) return ui.moDau ? ra('modau', manMoDau, moMoDau(ctx, ui, viec)) : null;
-  if (ui.canhMo) return ra('tinhday', manTinhDay, { buong: [true, false, false, false], radio: CANH['UI-05'].map(({ ten, cau }) => ({ ten, cau })) });
+  if (ui.canhMo) return ra('tinhday', manTinhDay, { buong: [true, false, false, false], radio: CANH['UI-05'] });
   if (ui.phong === 'sotay') return ra('sotay', manSoTay, moSoTay(ctx, ui));
   if (ui.tamDung) return ra('tamdung', manTamDung, moTamDung(ctx, ui));
   if (g.pendingKeep) return ra('giu', manKetChuyen, moGiu(ctx, ui));

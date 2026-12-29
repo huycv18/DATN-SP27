@@ -10,11 +10,11 @@ const MAT = {
 const c = (ma, ten, cau) => ({ ma, ten, cau, mat: MAT[ma] });
 // Khóa là mã mốc. Ngoài ra: 'UI-05' cảnh tỉnh dậy, 'sua-KH05' lúc nộp đủ vật liệu Xưởng, 'khen-mau' mẫu sống ba sao đầu tiên.
 export const CANH = {
-  'UI-05': [
-    c('VO_EMB_08', 'Trạm Ember', 'Buồng ngủ đông đã mở. Chào mừng trở lại.'),
-    c('VO_EMB_09', 'Trạm Ember', 'Đang kết nối với tàu mẹ Cradle.'),
-    c('VO_EMB_10', 'Trạm Ember', 'Không có tín hiệu.'),
-    c('VO_EMB_11', 'Trạm Ember', 'Neo đã hỏng. Trạm đang trôi.'),
+  'UI-05': [ // giay: độ dài bản thu, phụ đề đi theo. lang: khoảng im sau câu, đã nằm trong bản thu
+    { ...c('VO_EMB_08', 'Trạm Ember', 'Buồng ngủ đông đã mở. Chào mừng trở lại.'), giay: 1.8 },
+    { ...c('VO_EMB_09', 'Trạm Ember', 'Đang kết nối với tàu mẹ Cradle.'), giay: 1.6 },
+    { ...c('VO_EMB_10', 'Trạm Ember', 'Không có tín hiệu.'), giay: 2.8, lang: 2 },
+    { ...c('VO_EMB_11', 'Trạm Ember', 'Neo đã hỏng. Trạm đang trôi.'), giay: 1.2 },
   ],
   'C1.2': [], // cảnh không chữ, dựng ở ui/man/neo.mjs
   'C1.4': [

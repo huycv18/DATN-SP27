@@ -3,6 +3,7 @@ import { test, assert, docJson, busGia, khoaNgauNhien } from './khung.mjs';
 import * as params from '../src/params/index.mjs';
 import { readFileSync } from 'node:fs';
 import { CANH, NOI, cauNoi, canhCua } from '../src/data/thoai.mjs';
+import { giayCau } from '../src/ui/man/tinh-day.mjs';
 import { KHOA_CAI_DAT, napCaiDat, datCaiDat, coGiaoDien, giamChuyenDong } from '../src/data/cai-dat.mjs';
 import { cssCoGiaoDien } from '../src/ui/man/cai-dat.mjs';
 import { createWorld } from '../src/core/world.mjs';
@@ -863,6 +864,13 @@ test('chế độ Chơi không hiện chữ phím F4 của rìa, lời báo bị
   const r = moHinhRia(ctx);
   assert.deepEqual([r.chu, r.cuon], [null, 'Tới rìa: đang bị cuốn vào']);
   assert.equal(moHinhRia({ ...ctx, game: null }).chu, 'Rìa: mở (F4)');
+});
+
+test('UI-05 phụ đề đi theo bản thu, tắt tiếng thì theo tốc độ đọc và giữ khoảng im', () => {
+  const [, , im, cuoi] = CANH['UI-05'];
+  assert.equal(giayCau(cuoi, true), 1.45);
+  assert.ok(giayCau(cuoi, false) > giayCau(cuoi, true), 'đọc bằng mắt lâu hơn nghe');
+  assert.ok(giayCau(im, true) >= 3 && giayCau(im, false) >= 4, 'im sau Không có tín hiệu');
 });
 
 test('UI-05 chỉ hiện khi tạo thế giới mới, bỏ qua một lần là vào trạm', async () => {

@@ -400,7 +400,7 @@ html.cham .ui-dai-pha{font-size:calc(22px*var(--px))}
 .ui-hang-nut.het{${vien('dong-het', 24, 4)}}
 .ui-hang-nut.het .hai-dong,.ui-hang-nut.het>.ui-kem-icon{opacity:.6}
 .ui-panel-than>.ui-hang-nut{flex:none}
-html.cham .ui-goc.dt-may .ui-neo .ui-nut{font-size:calc(16px*var(--px))}
+html.cham .ui-goc.dt-may :is(.ui-neo,.ui-tinh-day) .ui-nut{font-size:calc(16px*var(--px))}
 .ui-tab{display:flex;gap:8px;padding-left:10px}
 .ui-tab-nut{position:relative;flex:1;min-height:58px;font:inherit;font-size:26px;font-weight:600;cursor:pointer;color:var(--ui-chu);background:none;${vien('tab-thuong', '28 24 8 46', '6 6 0')}}
 .ui-tab-nut.dang-chon{color:var(--ui-muc);${vien('tab-chon', '28 24 8 46', '6 6 0')}}
