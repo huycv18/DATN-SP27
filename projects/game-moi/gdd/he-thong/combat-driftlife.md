@@ -292,17 +292,17 @@ Soát bằng mã camera của bản web, khung 962 x 325, ngày 2026-12-29. Chư
 
 Lõi phòng phóng điện: ở size 5 chỉ 0,1% thế đứng xấu nhất chưa thấy chỗ né. Thử thêm 4.059 ca Scrapmaw vừa lao vào vùng phóng thì ca nào cũng thấy chỗ né ngay từ lúc báo, nên giữ size 5. Hai cột phần trăm tính khi camera đã đứng yên. Trận boss giữ kiểu lệch 4 u về phía Scrapmaw, không cộng nhìn trước hay trượt theo ngắm.
 
-**Bốn Driftlife, size 4,2: đạt khi bay và khi ngắm Tether 7 u. Chưa đạt khi camera trượt xa theo ngắm.** Driftmoth và Skitter Ray không có đòn. Arc Eel phát hiện từ 7 u nhưng chỉ ra đòn từ 4,5 u, Sting Krill từ 3,5 u, đều trong khung khi camera không trượt. Camera trượt lên hoặc xuống theo ngắm thì phía sau lưng hẹp lại:
+**Bốn Driftlife, size 4,2: đạt, trần trượt camera theo ngắm là 3,5 u** (PROPOSED). Driftmoth và Skitter Ray không có đòn. Arc Eel phát hiện từ 7 u nhưng chỉ ra đòn từ 4,5 u, Sting Krill từ 3,5 u. Camera trượt lên hoặc xuống theo ngắm thì phía sau lưng hẹp lại, lúc đó mũi tên của luật 54 báo thay:
 
-| Đang đứng, ngắm lên hoặc xuống bằng | Camera trượt | Còn thấy sau lưng | Đòn từ sau lưng |
-|---|---|---|---|
-| Tether cấp 1, 7 u | 1,8 u | 4,2 u | Luôn thấy con vật |
-| Tether cấp 2 hoặc Stasis cấp 1, 8 u | 2,8 u | 3,2 u | Có ca không thấy con vật, vẫn thấy vệt báo |
-| Stasis cấp 2, 9 u | 3,8 u | 2,2 u | Như trên |
-| Plasma Rifle, 11 u | 5,8 u | 0,2 u | Có ca không thấy cả con vật lẫn vệt báo |
+| Đang đứng, ngắm lên hoặc xuống bằng | Camera trượt | Còn thấy sau lưng |
+|---|---|---|
+| Tether cấp 1, 7 u | 1,8 u | 4,2 u |
+| Tether cấp 2 hoặc Stasis cấp 1, 8 u | 2,8 u | 3,2 u |
+| Stasis cấp 2, 9 u, và Plasma Rifle, 11 u | 3,5 u | 2,4 u |
 
-- Mũi tên của luật 54 **chưa có trong bản web** cho đòn của Driftlife, mới có cho mảnh trôi H01. Phải làm trước khi bật size 4,2.
-- Khi chưa có mũi tên, trần trượt trên màn chạm nên là 3,5 u thay cho 6 u (PROPOSED). Ở mức đó mọi đòn còn thấy vệt báo hoặc vùng báo. Đổi lại, ngắm Rifle thẳng lên hoặc xuống chỉ thấy tới 9,4 u.
+- **Mũi tên báo đủ.** Có trong bản web từ `3ccbd66f`. Chạy lại 16.640 lượt trúng đòn của Arc Eel và Sting Krill ở trần 3,5 u: không lượt nào con vật khuất màn hay khuất HUD mà thiếu mũi tên. Mốc "thấy con vật" là tâm thân theo hình vẽ, không phải điểm chân.
+- **Không nâng trần lên 6 u.** Mũi tên vẫn báo đủ, nhưng người chơi bị đẩy sát mép nên khi cầm Rifle, 20% thời gian con vật khuất thì mũi tên nằm ngược phía với nó so với người chơi. Trần 4 u là 9%, trần 3,5 u còn 3%. Đổi lại, ngắm Rifle thẳng lên hoặc xuống chỉ thấy tới 9,4 u.
+- **Tối đa ba mũi tên là đủ.** Thử đàn chín Sting Krill cùng phản công từ sau lưng, có lúc năm con khuất cùng ra đòn. Con không có mũi tên riêng luôn nằm trong 16 độ so với một mũi tên đang hiện.
 
 ### 2.11 Luật chung của boss
 
@@ -866,6 +866,7 @@ Dữ kiện Dave the Diver từ `docs/knowledge/indie/06-dave-the-diver-cau-truc
 
 | Ngày | Thay đổi | Lý do | Ai |
 |---|---|---|---|
+| 2026-12-29 | Mục Camera gần trên điện thoại: mũi tên luật 54 đã có và báo đủ, trần trượt giữ 3,5 u | Kiểm lại mã `3ccbd66f` của Dev 5 (GD-156) | gd-combat |
 | 2026-12-29 | Thêm mục Camera gần trên điện thoại ở 2.10. Không đổi số đòn | GDM giao soát camera size 5 và 4,2 (GD-156) | gd-combat |
 | 2026-12-29 | Độ bền xúc tu 21 thành 27 | GDM chốt sau ba trận đo thật của Dev 3, trận ngắn hơn đích (GD-148) | gd-combat |
 | 2026-12-29 | Luật 66c: hai cáp chập ở Khoang máy tắt khi đánh Scrapmaw. Chạy lại bảng sim, số trận giữ nguyên | GDM duyệt, cáp lấy 12 đến 48 Oxy mỗi trận của bot (GD-148) | gd-combat |
