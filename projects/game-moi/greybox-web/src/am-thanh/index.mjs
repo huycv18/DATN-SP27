@@ -12,7 +12,8 @@ import { TETHER, STASIS, RIFLE } from '../gear/so-tam.mjs';
 import { DT } from '../core/loop.mjs';
 import { so as soBang } from '../trade/menu.mjs';
 
-const CAT = { 'TOL-604': 'SFX_Mine_Drill', 'TOL-605': 'SFX_Mine_Thermal', 'TOL-606': 'SFX_Mine_Salvage' };
+const KHOAN = 'TOL-604'; // khoan đập chạy vòng riêng (GD-153), hai dụng cụ kia mỗi nhịp một tiếng
+const CAT = { 'TOL-605': 'SFX_Mine_Thermal', 'TOL-606': 'SFX_Mine_Salvage' };
 const LOAI = { 'DL-G01': 0, 'DL-G02': 1, 'DL-G04': 2, 'DL-G05': 3, 'BS-1': 4 }; // đúng thứ tự file Alert và Hit
 const DON = { krill_charge: 0, eel_bite: 1, eel_electric: 2, scrapmaw_sweep_near: 3, scrapmaw_stab: 3, scrapmaw_whip: 3, scrapmaw_tail: 3, scrapmaw_charge_long: 4, scrapmaw_charge_repeat: 4 };
 const DE_Y = new Set(['alert', 'flee', 'attack']);
@@ -120,7 +121,8 @@ export function createAmThanh(ctx, {
   nghe('creature:hit', trung);
   nghe('hazard:hit', trung);
   nghe('gear:shot', ({ id }) => { if (BAN[id]) may.phat(BAN[id]); });
-  nghe('node:damage', () => { const ten = CAT[ctx.gear?.slots?.[ctx.gear.active]]; if (ten) may.phat(ten); });
+  let khoanO = null; let khoanNhip = false; // node đang khoan, và đã tới nhịp hư hại đầu chưa
+  nghe('node:damage', () => { const ma = ctx.gear?.slots?.[ctx.gear.active]; if (ma === KHOAN) khoanNhip = true; else if (CAT[ma]) may.phat(CAT[ma]); });
   nghe('gear:shot', ({ hitId }) => { if (hitId === 'BS-1' && !ctx.boss?.exposed) may.phat('SFX_Boss_Armor_Clank'); });
   nghe('door:open', ({ by }) => { if (by === 'socket') may.phat('SFX_Door_Unlock'); });
   nghe('boss:down', () => may.phat('SFX_Core_Break'));
@@ -516,6 +518,14 @@ export function createAmThanh(ctx, {
     const pl = ctx.player;
     if (!ctx.input?.fire) daKeu.clear();
     capNgoaiXa(bay);
+    // Mồi lúc mũi chạm node, vào vòng từ nhịp hư hại đầu để cú "kịch" trùng tia đá, thôi khoan thì một cú yếu.
+    const khoan = bay && ctx.gear?.slots?.[ctx.gear.active] === KHOAN ? ctx.gear.mining?.nodeId ?? null : null;
+    if (khoan !== khoanO) {
+      khoanNhip = false;
+      if (khoan) may.phat('SFX_Mine_Drill_Start'); else if (bay) may.phat('SFX_Mine_Drill_Stop');
+      khoanO = khoan;
+    }
+    may.lap('SFX_Mine_Drill', khoanNhip ? 1 : 0, { tau: 0.02 });
     const toc = bay ? Math.hypot(pl.vx - (pl.forceX ?? 0), pl.vz - (pl.forceZ ?? 0)) : 0; // chỉ phần tự bay, bị luồng cuốn thì bộ đẩy không kêu
     const max = ctx.params?.['PlayerMovement.MaxMoveSpeed'] ?? 5;
     may.lap('SFX_Thrust_Loop', toc > DUNG ? 0.25 + 0.75 * Math.min(1, toc / max) : 0, { cao: 0.92 + 0.12 * Math.min(1.5, toc / max) });

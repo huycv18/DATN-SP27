@@ -14,7 +14,9 @@ export const AM = {
   SFX_Oxy_Beep: { nhom: 'canhBao', muc: 0.8, uu: 10, giuCao: true }, // cảnh báo luôn một cao độ
   SFX_Step: { nhom: 'hieuUng', muc: 0.25, uu: 1 }, // GD-128: nhỏ, hết chỗ thì bị cắt trước
   SFX_Player_Hit: { nhom: 'hieuUng', muc: 1, uu: 8 },
-  SFX_Mine_Drill: { nhom: 'hieuUng', muc: 0.6, uu: 3 },
+  SFX_Mine_Drill: { nhom: 'hieuUng', muc: 0.95, uu: 3 }, // vòng lặp nén ở -24 LUFS, 0.95 cho bằng -20 LUFS x 0.6 của hai tiếng kia
+  SFX_Mine_Drill_Start: { nhom: 'hieuUng', muc: 0.6, uu: 3 },
+  SFX_Mine_Drill_Stop: { nhom: 'hieuUng', muc: 0.45, uu: 3 },
   SFX_Mine_Break: { nhom: 'hieuUng', muc: 0.9, uu: 6 },
   SFX_Pickup: { nhom: 'hieuUng', muc: 0.55, uu: 4 },
   SFX_Tether_Fire: { nhom: 'hieuUng', muc: 0.75, uu: 5 },

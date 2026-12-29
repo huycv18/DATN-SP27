@@ -18,6 +18,7 @@ import numpy as np
 
 from dsp import (SR, bao, bao_hoa, can, dat, dinh, dinh_that, do_to, duong, go, hat, lach_tach, loc, mau, mode, nhieu_ve,
                  pho, phong, qua_mu, sin_theo, troi, truc, vang)
+from khoan import khoan_moi, khoan_nha, khoan_vong  # GD-153
 
 GOC = Path(__file__).resolve().parents[2] / 'am-thanh'
 MUC = {'mot-lan': -20, 'lap': -24, 'canh-bao': -20, 'giao-dien': -30, 'nen': -30}  # LUFS từng nhóm, âm lượng trong game chỉnh ở bộ phát
@@ -110,23 +111,6 @@ def _hoi(r, n, kieu, dai, cao=1.0):
 
 
 # ---- Dụng cụ ----
-
-def mine_drill(r):
-    """Một nhịp khoan nửa giây: mô tơ ghì xuống vì gặp đá, mũi nghiến, vụn văng."""
-    n = mau(0.56)
-    t = truc(n)
-    b = bao(n, [(0, 0.05), (0.012, 0.8), (0.06, 1), (0.36, 0.75), (0.46, 0.2), (0.56, 0.0003)])
-    f = duong(n, [(0, 118), (0.05, 94), (0.2, 102), (0.4, 109), (0.56, 88)]) * (1 + 0.012 * troi(r, n, 18, False)) * r.uniform(0.985, 1.015)
-    p = 2 * np.pi * np.cumsum(f) / SR
-    moto = sum(np.sin(k * p + r.uniform(0, 6)) * k ** -0.6 * (1.6 if k in (3, 7) else 1) for k in range(1, 18))
-    moto = loc(bao_hoa(moto, 2.2), 'low', 1700, 1)
-    ranh = 0.45 + 0.6 * np.maximum(0, np.sin(2 * p)) ** 2 + 0.2 * troi(r, n, 30, False)
-    nghien = nhieu_ve(r, n, lambda t, f: 0.8 * dinh(f, 620, 0.4) + dinh(f, 1480, 0.36) + 0.7 * dinh(f, 2700, 0.4)) * ranh
-    da = lach_tach(r, n, 320, [(410, 0.7, 0.01), (930, 0.9, 0.008), (1710, 0.8, 0.006), (2900, 0.6, 0.004)], tan=0.45)
-    x = can(moto * b, -20) + can(nghien * b, -17) + can(da * b, -17)
-    dat(x, can(go(r, mau(0.2), [(128, 1, 0.04), (246, 0.8, 0.03), (470, 0.6, 0.018), (1120, 0.3, 0.008)], 1.6, 0.5), -17), 0)
-    return qua_mu(bao_hoa(x, 1.8), he=0.75) * np.minimum(1, (n / SR - t) / 0.03)
-
 
 def mine_break(r):
     """Khối đá nứt toác, thân trầm sụp xuống, mảnh va nhau thưa dần, vài mẩu quặng leng keng."""
@@ -864,7 +848,9 @@ BANG = {
     'SFX_Oxy_Beep': ('Bíp Oxy thấp', 'Một tiếng khi Oxy còn 50%. Còn 25% thì lặp mỗi 1,5 giây, còn 10% thì mỗi 0,7 giây', 'canh-bao', [('', '', oxy_beep)]),
     'SFX_Step': ('Bước chân', 'Mỗi lần bàn chân chạm sàn trong trạm và ở cảng', 'mot-lan', [(f'_{i}', f'Bản {i}', step) for i in range(1, 7)]),
     'SFX_Player_Hit': ('Trúng đòn', 'Bị đánh trúng và mất Oxy', 'mot-lan', [('', '', player_hit)]),
-    'SFX_Mine_Drill': ('Khoan quặng', 'Mỗi nhịp khoan vào quặng, nửa giây một nhịp', 'mot-lan', [('', 'Bản 1', mine_drill), ('_2', 'Bản 2', mine_drill), ('_3', 'Bản 3', mine_drill)]),
+    'SFX_Mine_Drill': ('Khoan quặng', 'Kêu liền trong lúc khoan, mỗi nửa giây hai cặp đập kình kịch', 'lap', [('', '', khoan_vong(2))]),
+    'SFX_Mine_Drill_Start': ('Mồi khoan', 'Bắt đầu khoan, trước nhịp đập đều', 'mot-lan', [('', '', khoan_moi)]),
+    'SFX_Mine_Drill_Stop': ('Nhả khoan', 'Thôi khoan: thêm một cú yếu, mô tơ tụt', 'mot-lan', [('', '', khoan_nha)]),
     'SFX_Mine_Break': ('Quặng vỡ', 'Khoan xong, khối quặng vỡ và đồ bung ra', 'mot-lan', [('', '', mine_break)]),
     'SFX_Pickup': ('Nhặt đồ', 'Một món vào Cargo', 'mot-lan', [('', 'Bản 1', pickup), ('_2', 'Bản 2', pickup), ('_3', 'Bản 3', pickup)]),
     'SFX_Tether_Fire': ('Phóng Plasma Tether', 'Bấm dùng Plasma Tether', 'mot-lan', [('', '', tether_fire)]),

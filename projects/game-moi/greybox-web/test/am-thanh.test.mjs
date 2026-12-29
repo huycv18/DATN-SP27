@@ -49,7 +49,7 @@ async function may(them) {
 }
 
 test('gói âm: đủ âm đợt 1, tiếng bước, đợt 2, 20 âm GD-141, 58 âm GD-145, khớp bảng mức, mỗi gói dưới 4 MB, âm lặp có đệm hai đầu', () => {
-  assert.equal(GOI.am.length, 122);
+  assert.equal(GOI.am.length, 124);
   const chan = GOI.am.find((a) => a.ten === 'SFX_Step').file;
   assert.equal(chan.length, 6);
   assert.ok(chan.every((f) => f.dai < 0.15), 'bước chân ngắn dưới 0,15 giây');
@@ -65,7 +65,7 @@ test('gói âm: đủ âm đợt 1, tiếng bước, đợt 2, 20 âm GD-141, 58
   for (const a of GOI.am) for (const f of a.file) {
     assert.ok(f.dai > 0.02 && f.am.startsWith('T2dnU'), `${f.ten} phải là Ogg`); // "OggS"
   }
-  for (const ten of ['SFX_Mine_Drill', 'SFX_Pickup']) assert.equal(GOI.am.find((a) => a.ten === ten).file.length, 3);
+  for (const ten of ['SFX_Mine_Thermal', 'SFX_Pickup']) assert.equal(GOI.am.find((a) => a.ten === ten).file.length, 3);
 });
 
 test('tối đa 24 tiếng: cắt tiếng kém quan trọng và cũ nhất, tiếng kém hơn thì không chen được', async () => {
@@ -76,7 +76,7 @@ test('tối đa 24 tiếng: cắt tiếng kém quan trọng và cũ nhất, ti�
     for (let i = 0; i < 4; i++) { ac.currentTime += 0.05; m.phat(ten); }
   }
   assert.equal(m.soTieng(), TOI_DA);
-  assert.equal(m.phat('SFX_Mine_Drill'), false);
+  assert.equal(m.phat('SFX_Mine_Thermal'), false);
   assert.equal(m.phat('SFX_Rifle_Fire'), true);
   assert.equal(m.soTieng(), TOI_DA);
   assert.ok(m.dangKeu().includes('AMB_Helmet_Breath'), 'âm lặp không bị cắt');
@@ -98,7 +98,7 @@ test('tiếng dồn: 28 lần mỗi giây như hôm 26/12 thì còn thưa và nh
   assert.ok(m.soTieng() <= 4, `${m.soTieng()} tiếng chồng`);
   assert.equal(bao.length, 1);
   assert.match(bao[0], /SFX_Enemy_Hit/);
-  for (let i = 1; i <= 20; i++) { ac.currentTime = 10 + i * 0.5; assert.ok(m.phat('SFX_Mine_Drill'), 'khoan'); assert.ok(m.phat('SFX_Mine_Salvage'), 'cưa'); }
+  for (let i = 1; i <= 20; i++) { ac.currentTime = 10 + i * 0.5; assert.ok(m.phat('SFX_Mine_Thermal'), 'cắt nhiệt'); assert.ok(m.phat('SFX_Mine_Salvage'), 'cưa'); }
   for (let i = 1; i <= 20; i++) { ac.currentTime = 40 + i * 0.7; assert.ok(m.phat('SFX_Oxy_Beep'), 'bíp Oxy'); }
 });
 
@@ -117,7 +117,7 @@ test('biến thể: không lặp lại đúng bản vừa nghe, cao độ lệch
   const bufs = new Set();
   for (let i = 0; i < 60; i++) {
     ac.currentTime += 0.5;
-    m.phat('SFX_Mine_Drill');
+    m.phat('SFX_Mine_Thermal');
     const n = ac.nguon.at(-1);
     assert.notEqual(n.buffer, truoc);
     truoc = n.buffer;
@@ -302,6 +302,22 @@ test('nhạc nền: câu nhấn đọc từ bản lưu, mỗi chuyện một l�
   assert.deepEqual(cau(), [], 'đổi bản lưu');
 });
 
+test('khoan đập (GD-153): mồi, vào vòng từ nhịp đầu, nhả thì một cú yếu', async () => {
+  const g = await game();
+  const dang = () => g.am.may().dangKeu().filter((t) => t.startsWith('SFX_Mine')).sort();
+  g.buoc();
+  g.ctx.gear.mining = { nodeId: 'N' };
+  g.buoc();
+  assert.deepEqual(dang(), ['SFX_Mine_Drill_Start'], 'chưa tới nhịp thì chỉ có mồi');
+  g.keu();
+  g.ctx.events.emit('node:damage', { nodeId: 'N' });
+  g.buoc(); g.buoc();
+  assert.deepEqual(dang(), ['SFX_Mine_Drill'], 'một vòng, không chồng thêm mỗi khung');
+  g.ctx.gear.mining = { nodeId: null };
+  g.buoc();
+  assert.deepEqual(dang(), ['SFX_Mine_Drill_Stop']);
+});
+
 test('mỗi sự kiện ra đúng tiếng', async () => {
   const g = await game();
   g.buoc();
@@ -310,7 +326,7 @@ test('mỗi sự kiện ra đúng tiếng', async () => {
   assert.deepEqual(ra('gear:shot', { id: 'TOL-601' }), ['SFX_Tether_Fire']);
   assert.deepEqual(ra('gear:shot', { id: 'TOL-602' }), ['SFX_Stasis_Fire']);
   assert.deepEqual(ra('gear:shot', { id: 'TOL-603' }), ['SFX_Rifle_Fire']);
-  assert.deepEqual(ra('node:damage', { nodeId: 'N' }), ['SFX_Mine_Drill']);
+  assert.deepEqual(ra('node:damage', { nodeId: 'N' }), [], 'khoan không kêu theo từng nhịp, nó chạy vòng');
   g.ctx.gear.active = 2;
   assert.deepEqual(ra('node:damage', { nodeId: 'N' }), ['SFX_Mine_Thermal']);
   g.ctx.gear.active = 3;

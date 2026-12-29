@@ -100,21 +100,39 @@
  {
   "ten": "SFX_Mine_Drill",
   "viet": "Khoan quặng",
-  "luc": "Mỗi nhịp khoan vào quặng, nửa giây một nhịp",
+  "luc": "Kêu liền trong lúc khoan, mỗi nửa giây hai cặp đập kình kịch",
+  "nhom": "lap",
+  "lap": true,
+  "file": [
+   {
+    "ten": "SFX_Mine_Drill",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Mine_Drill_Start",
+  "viet": "Mồi khoan",
+  "luc": "Bắt đầu khoan, trước nhịp đập đều",
   "nhom": "mot-lan",
   "lap": false,
   "file": [
    {
-    "ten": "SFX_Mine_Drill",
-    "ghiChu": "Bản 1"
-   },
+    "ten": "SFX_Mine_Drill_Start",
+    "ghiChu": ""
+   }
+  ]
+ },
+ {
+  "ten": "SFX_Mine_Drill_Stop",
+  "viet": "Nhả khoan",
+  "luc": "Thôi khoan: thêm một cú yếu, mô tơ tụt",
+  "nhom": "mot-lan",
+  "lap": false,
+  "file": [
    {
-    "ten": "SFX_Mine_Drill_2",
-    "ghiChu": "Bản 2"
-   },
-   {
-    "ten": "SFX_Mine_Drill_3",
-    "ghiChu": "Bản 3"
+    "ten": "SFX_Mine_Drill_Stop",
+    "ghiChu": ""
    }
   ]
  },

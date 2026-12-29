@@ -142,7 +142,9 @@ const trang = () => {
     phat(2.4, 'SFX_Dash');
     phat(3.6, 'SFX_Brake');
     luc(3.7, () => may.lap('SFX_Thrust_Loop', 0));
-    for (let i = 0; i < 5; i++) phat(4.6 + i * 0.5, 'SFX_Mine_Drill');
+    phat(4.1, 'SFX_Mine_Drill_Start');
+    luc(4.6, () => may.lap('SFX_Mine_Drill', 1, { tau: 0.02 }));
+    luc(7.1, () => may.lap('SFX_Mine_Drill', 0, { tau: 0.02 }));
     phat(7.1, 'SFX_Mine_Break');
     phat(8.5, 'SFX_Pickup');
     phat(8.95, 'SFX_Pickup');
