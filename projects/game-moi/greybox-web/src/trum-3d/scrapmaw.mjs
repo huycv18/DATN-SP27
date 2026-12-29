@@ -85,8 +85,8 @@ export function taoScrapmaw({ T, gl, k }, makeCanvas, hv = {}) {
     gio.chep += performance.now() - t1;
   }
 
-  // Lõi đang lộ: quầng xanh sau viên pha lê, rồi vẽ lại đúng viên đó qua giuSang để đèn phòng không nhuộm. Gọi ngay sau ve() vì dùng lại chiều sâu của lượt đó.
-  function veLoi(g, cam, b, o, tl, giuSang, nhip) {
+  // Lõi đang lộ: quầng xanh sau viên pha lê, rồi vẽ lại đúng viên đó đè lên quầng. Gọi ngay sau ve() vì dùng lại chiều sâu của lượt đó.
+  function veLoi(g, cam, b, o, tl, nhip) {
     const c = khoi.choLoi;
     if (!c) return;
     const s = PX_U * cam.scale();
@@ -114,7 +114,7 @@ export function taoScrapmaw({ T, gl, k }, makeCanvas, hv = {}) {
     const k = raLoi.getContext('2d');
     k.globalCompositeOperation = 'copy';
     k.drawImage(cv, (x0 - o.x0) * tl, cv.height - H + (y0 - o.y0) * tl, w, h, 0, 0, w, h);
-    giuSang(() => g.drawImage(raLoi, 0, 0, w, h, x0, y0, w / tl, h / tl));
+    g.drawImage(raLoi, 0, 0, w, h, x0, y0, w / tl, h / tl);
   }
 
   // Bụi hai mép vệt và mảnh vách lúc tay chạm. sau: lớp nằm dưới con vật.
@@ -186,7 +186,7 @@ export function taoScrapmaw({ T, gl, k }, makeCanvas, hv = {}) {
      * nguoi: { x, z, hinh }, hinh là khung người vừa vẽ (nhanVat.hinh), hàm này tự đặt nó lên g. tru(g): vẽ tranh trụ lõi.
      * tam(g, neo): vẽ tranh tấm neo. Tấm bắc và đông nằm sau xúc tu, tấm nam đứng trước tất cả vì vách đó gần camera nhất.
      */
-    ve(g, cam, b, { nguoi = null, tru = () => {}, tam: veTam = () => {}, giuSang = (v) => v(), ...them }) {
+    ve(g, cam, b, { nguoi = null, tru = () => {}, tam: veTam = () => {}, ...them }) {
       gio.ve = gio.chep = 0;
       const t0 = performance.now();
       const pha2 = b.state === 'p2';
@@ -230,7 +230,7 @@ export function taoScrapmaw({ T, gl, k }, makeCanvas, hv = {}) {
       const net = g.canvas.width / SCREEN_W;
       let tl = net;
       if (mayManCham()) tl = Math.min(tl, TRAN / Math.max(o.x1 - o.x0, o.y1 - o.y0));
-      if (o.x1 - o.x0 >= 1 && o.y1 - o.y0 >= 1) { ve(g, cam, b, o, tl); veLoi(g, cam, b, o, tl, giuSang, d.sangLoi ?? 1); }
+      if (o.x1 - o.x0 >= 1 && o.y1 - o.y0 >= 1) { ve(g, cam, b, o, tl); veLoi(g, cam, b, o, tl, d.sangLoi ?? 1); }
       if (nguoi) datNguoi(g, cam, b, o, tl, net, nguoi, tru, che);
       for (const n of b.anchors) if (nam({ z: n.z - b.z })) veTam(g, tamO(n));
       veBui(g, cam, d.cham, them.time, false);

@@ -3,8 +3,8 @@
 import { RAD, NO, NHOM, SO2, CHO_THAN, dang2, cong } from './so.mjs';
 
 const CHO_TAY = [0, 0.09, 0.18, 0.27, 0.35, 0.38, 0.41, 0.5, 0.6, 0.67, 0.7, 0.73, 0.82, 0.91, 1]; // các vòng của tay, hai nếp ở 0,38 và 0,7
-export const LOP_LOI = 5; // lớp riêng của pha lê: vẽ thêm một lượt để đưa ra ngoài đèn phòng
-// Pha lê tô phẳng bốn nấc của Art, không ăn đèn phòng. Vết rạn là nét mực to để đếm được: 1 một vết chéo, 2 thành chữ V, 3 nứt ngang cả viên và mẻ một góc.
+export const LOP_LOI = 5; // lớp riêng của pha lê: vẽ thêm một lượt để nằm trên quầng sáng của nó
+// Pha lê tô phẳng bốn nấc. Vết rạn là nét mực to để đếm được: 1 một vết chéo, 2 thành chữ V, 3 nứt ngang cả viên và mẻ một góc.
 const ME_GOC = 'if (soRan > 2.5 && p.y + 0.55 * p.x < -0.4) discard;'; // rạn 3: mẻ vát mũi dưới, đổi cả hình bóng của viên
 const DINH_LOI = 'varying vec3 vC; varying float vD; void main() { vC = position; vD = dot(normalize(normalMatrix * normal), normalize(vec3(-0.5, 0.55, 0.67))); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }';
 const MANH_LOI = `
