@@ -78,7 +78,7 @@ const CHAM = {
   // GD-160: camera bám sát người. Không nhìn trước, không trượt theo ngắm, vì tâm nhìn chạy qua lại làm chóng mặt.
   DashSmooth: 0, // làm mượt riêng lúc Dash, đang tắt. Lead còn chóng mặt lúc Dash thì đặt DashSmoothTouch 0.1 ở bảng Camera
   SmoothTime: 0, // khóa thẳng vào người: làm mượt 0,1 giây thì Dash (15 u/s) kéo người trượt trên màn hơn 700 px mỗi giây
-  SizeFar: 4.2, SizeSwap: 0.8, // cầm Stasis Gun hay Plasma Rifle thì khung SizeFar, đổi món thì đổi êm trong SizeSwap giây
+  SizeFar: 4.2, SizeSwap: 0.9, // cầm Stasis Gun hay Plasma Rifle thì khung SizeFar, đổi món thì đổi êm trong SizeSwap giây
   BossDrift: 190, // px ảo mỗi giây (chừng 57 px thật ở màn cao 325), trần độ trôi khi lệch về Scrapmaw
   // Trận Scrapmaw (combat-driftlife.md 2.10): chân người cách đáy, cách mép trên chừng này px ảo (72 và 52 px thật ở màn cao 325),
   // pha 2 lệch tối đa BossLean2 u, đứng quanh lõi phòng trong BossCoreRadius u thì chỉ lệch BossCoreLean u, trừ lúc lõi Scrapmaw lộ.
@@ -137,6 +137,27 @@ export function createMuotDash() {
       lech = Math.hypot(c[0] - nay[0], c[1] - nay[1]) > 0.02 || Math.hypot(v[0] - pv[0], v[1] - pv[1]) > 0.2;
       cam.x += c[0] - nay[0];
       cam.z += c[1] - nay[1];
+    },
+  };
+}
+
+// GD-184: trần tốc độ đổi cỡ khung, cỡ mỗi giây, tính ở chỗ nhanh nhất (kich-ban-camera.md, Luật chung).
+export const TRAN_CO = { may: 1.5, cham: 1 };
+/** Cỡ khung đi êm tới đích: tăng và giảm tốc dần, không bao giờ quá trần. */
+export function createCoEm() {
+  let co = null;
+  let v = 0;
+  return {
+    xoa() { co = null; },
+    buoc(dich, dt, tran) {
+      if (co === null) { co = dich; v = 0; return co; }
+      const d = dich - co;
+      const gia = 2 * tran; // tới trần trong nửa giây
+      // Tốc độ lớn nhất mà còn hãm kịp ở đích, tính cho bước rời rạc.
+      const muon = Math.sign(d) * Math.min(tran, Math.sqrt(2 * gia * Math.abs(d) + (gia * dt) ** 2 / 4) - (gia * dt) / 2);
+      v += kep(muon - v, -gia * dt, gia * dt);
+      if (Math.abs(d) <= Math.abs(v * dt) + 1e-9 || Math.abs(d) < 1e-4) { co = dich; v = 0; } else co += v * dt;
+      return co;
     },
   };
 }

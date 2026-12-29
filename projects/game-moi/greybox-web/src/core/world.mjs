@@ -1,7 +1,7 @@
 // createWorld: trình duyệt và bộ test dùng chung. Không đụng DOM, không fetch, không đồng hồ thật.
 import { createEvents } from './events.mjs';
 import { createRng } from './rng.mjs';
-import { createCamera, createFollow, truotNgam, truotVeTram, bienCamera, tranhMep, soCham, kepChan, createMuotDash } from './camera.mjs';
+import { createCamera, createFollow, truotNgam, truotVeTram, bienCamera, tranhMep, soCham, kepChan, createMuotDash, createCoEm, TRAN_CO } from './camera.mjs';
 import { createGongSuc, dichOMep } from './gong-suc.mjs';
 import { DT } from './loop.mjs';
 import { param } from './params.mjs';
@@ -94,6 +94,7 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
   let xaHon = null; // màn chạm: 0 là khung thường, 1 là khung súng xa. null thì lấy thẳng theo món đang cầm
   let [lx, lz] = [0, 0]; // màn chạm: phần đang lệch về Scrapmaw
   const muotDash = createMuotDash();
+  const coEm = createCoEm(); // GD-184: màn chạm, vào và ra trận boss không đổi khung quá trần
   const snapToPlayer = () => {
     xaHon = null;
     lx = lz = 0;
@@ -149,12 +150,14 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
       const sung = ctx.gear?.slots?.[ctx.gear.active];
       const tam = sung && !giamChuyenDong() ? weaponStats(ctx, sung)?.EffectiveRange : 0;
       const boss = bossDangDanh(ctx);
-      dauTruong += ((boss ? 1 : 0) - dauTruong) * Math.min(1, DT / 0.5);
       // Hết trận thì giữ lui để khung thu về một mạch theo dauTruong, thu xong mới xóa.
       if (boss) lui = Math.max(0, Math.min(1, lui + (boss.state === 'p2' ? DT : -DT) / 2));
       else if (dauTruong < 0.01) lui = 0;
       const khung1 = soCham(ctx, 'BossSize'); // null là máy tính
       const khung = khung1 === null ? BOSS_CAMERA_SIZE : khung1 + (soCham(ctx, 'BossSize2') - khung1) * lui * lui * (3 - 2 * lui);
+      // Máy tính chỉ đổi 0,3 cỡ nên giữ nhịp 0,5 giây. Màn chạm đổi tới 1,8 cỡ: đi êm, đổi ra đơn vị của dauTruong cho khỏi quá trần.
+      if (khung1 === null) dauTruong += ((boss ? 1 : 0) - dauTruong) * Math.min(1, DT / 0.5);
+      else dauTruong = coEm.buoc(boss ? 1 : 0, DT, TRAN_CO.cham / Math.max(0.3, khung - camera.size));
       if (!camera.userSize) camera.size += Math.max(0, khung - camera.size) * dauTruong;
       let truot;
       if (xaCo === null) truot = boss ? truotVeBoss(ctx.player, boss) : truotNgam(camera, ctx.player, ctx.input, Number(tam)) ?? truotVeTram(ctx.map, ctx.player);

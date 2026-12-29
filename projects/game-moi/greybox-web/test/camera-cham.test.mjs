@@ -51,7 +51,7 @@ test('màn chạm: size 3,6 ở ngoài, trạm 4,2, camera nằm đúng trên ng
   assert.equal(coKhung(t.ctx, null), 5);
 });
 
-test('màn chạm: cỡ khung theo món đang cầm, đổi món mới đổi và đổi trong 0,8 giây, ngắm không đổi gì', async () => {
+test('màn chạm: cỡ khung theo món đang cầm, đổi món mới đổi và đổi trong 0,9 giây, ngắm không đổi gì', async () => {
   const t = await thu(true);
   const cam = t.ctx.camera;
   const cam_ = (sung, giay, input = {}) => { t.ctx.gear = { slots: [sung], active: 0 }; t.bay(0, 0, giay, input); return cam.size; };
@@ -60,10 +60,10 @@ test('màn chạm: cỡ khung theo món đang cầm, đổi món mới đổi v�
   gan(cam.x - t.ctx.player.x, 0, 0.01, 'ngắm không trượt');
   const nua = cam_('TOL-603', 0.4);
   assert.ok(nua > 3.7 && nua < 4.1, `đang đổi ${nua}`);
-  gan(cam_('TOL-603', 0.45), 4.2, 1e-9, 'Rifle cầm trên tay, chưa ngắm');
+  gan(cam_('TOL-603', 0.55), 4.2, 1e-9, 'Rifle cầm trên tay, chưa ngắm');
   gan(cam_('TOL-603', 1, ngam), 4.2, 1e-9);
   gan(cam_('TOL-602', 1), 4.2, 1e-9, 'Stasis');
-  gan(cam_('TOL-601', 0.85), 3.6, 1e-9, 'về khung gần');
+  gan(cam_('TOL-601', 0.95), 3.6, 1e-9, 'về khung gần');
 });
 
 // Đích đo của GD-160, mã game thật và người chơi thật, quy ra px ở màn 962 x 325.
