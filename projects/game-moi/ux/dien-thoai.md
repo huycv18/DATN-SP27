@@ -2,7 +2,9 @@
 
 gd-ux, 2026-12-29. Đề: `briefs/dot59-dien-thoai.md`. Wireframe chạm thử: [dien-thoai.html](dien-thoai.html). Luật chơi và số giữ như PC, chỉ đổi cách bấm và cách bày.
 
-**Kết luận: giữ khung game 16:9, đặt nút theo mép màn thật (dùng luôn hai dải đen hai bên), giao diện chữ tính bằng px thật, không phóng theo khung 1920.**
+**Đã thay một phần (GD-152, 2026-12-29): Lead muốn cảnh phủ kín màn, xem `briefs/dot60-ti-le-man-hinh.md`. Vị trí nút theo mép màn thật ở file này vẫn dùng.**
+
+**Kết luận cũ: giữ khung game 16:9, đặt nút theo mép màn thật (dùng luôn hai dải đen hai bên), giao diện chữ tính bằng px thật, không phóng theo khung 1920.**
 
 ## 0. Ba điều Dev cần biết trước
 

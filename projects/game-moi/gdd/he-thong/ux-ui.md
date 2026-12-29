@@ -12,7 +12,7 @@ Giao diện gồm màn trong trạm, HUD ngoài không gian, bốn màn của Gi
 
 | Mục | Giá trị | Nhãn |
 |---|---|---|
-| Khung hình | 16:9, khung chuẩn 1920x1080 (2026-12-26). Số px trong tài liệu này ghi theo khung 1280x720, nhân 1,5 ra khung chuẩn. Lề an toàn 5% (64 x 36 px) cho HUD, màn đầy 3% (mục 2.14) | REFERENCE |
+| Khung hình | 16:9, khung chuẩn 1920x1080 (2026-12-26). Màn rộng hơn thì cảnh phủ ra hai bên tới 3:1, chiều cao nhìn thấy giữ nguyên, HUD bám mép thật (GD-152, 2026-12-29). Số px trong tài liệu này ghi theo khung 1280x720, nhân 1,5 ra khung chuẩn. Lề an toàn 5% (64 x 36 px) cho HUD, màn đầy 3% (mục 2.14) | REFERENCE |
 | Cỡ chữ | Thân chữ tối thiểu 12 px ở 720p, chọn 90%, 100%, 110%, 125% | PROPOSED, theo bản web |
 | Chỉ số sống ngoài không gian | Chỉ Oxy. Không HP, stamina, thanh nhiệt của người chơi, không thanh HP boss | LOCKED D-EXP-30, khung K1 |
 | Cảnh báo Oxy | Theo ngưỡng, không tính đường hay Oxy cần để về | LOCKED D-EXP-05 (nguyên văn còn đối chiếu ở TBD-04) |
@@ -877,7 +877,7 @@ Mỗi key một dòng. Giới hạn là số ký tự tối đa của chuỗi g�
 | set.group_controls | Điều khiển | 12 | UI-51 |
 | set.group_access | Hỗ trợ | 12 | UI-51 |
 | set.group_audio | Âm thanh | 12 | UI-51 |
-| set.fullscreen | Toàn màn hình | 16 | UI-51 |
+| set.fullscreen | Chế độ màn hình | 16 | UI-51 |
 | set.brightness | Độ sáng | 12 | UI-51 |
 | set.on | Bật | 6 | UI-51 |
 | set.off | Tắt | 6 | UI-51 |

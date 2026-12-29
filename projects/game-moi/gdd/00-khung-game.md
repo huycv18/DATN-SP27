@@ -294,7 +294,7 @@ Sau MVP, giữ thiết kế: thuyền viên thuê, khoang sinh quyển, Containm
 - Màu: không gian xanh than, tím đậm. Ánh sáng trạm cam ấm. Driftlife phát quang để đọc được trên nền tối. Chế độ The Wardens dùng tông tối xanh tím 3E3E60 và 7078A0, nhấn lục acid 7CFC3A, viền trắng xương EDEBE0. Lục acid không ai khác dùng. 4 slot người chơi mỗi slot một màu kèm một hình: cam ▽, lam ngọc ○, vàng chanh □, hồng tím ◇
 - Nhân vật: silhouette đọc được ở 72 điểm ảnh mỗi u (720p). Mỗi nhân vật tối đa 6 màu chính cộng 2 nhấn. Người chơi bão hòa từ 70%, NPC tới 45%. Rig xương chung cho nhân loại, mảnh bộ đồ hoán đổi theo 4 trục nâng cấp
 - Môi trường: map tổng ghép từ kho mảnh dựng tay (tái dùng tối đa), trạm là cụm module ghép quanh trung tâm kết nối, một tầng, các Seed Station dùng chung một bộ kit, mỗi dải một bảng màu và loại mảnh vỡ riêng
-- UI: 16:9, chữ đọc được ở 1280x720, mỗi trạng thái quan trọng có tín hiệu hình kèm màu
+- UI: thiết kế theo khung 16:9, cảnh phủ kín từ 16:9 tới 3:1, chọn được tỉ lệ và chế độ màn hình ở Cài đặt (GD-152), chữ đọc được ở 1280x720, mỗi trạng thái quan trọng có tín hiệu hình kèm màu
 - Tham chiếu cảm giác: Dave the Diver (đọc rõ, vui mắt, nhân vật nhiều biểu cảm). Chỉ lấy cảm giác, không lấy asset
 - Chi tiết: tab Assets, ho-so-nhan-vat.md mục 7
 
