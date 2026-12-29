@@ -74,7 +74,9 @@ export const BUOC = [
   { id: 'tut.t09', khi: (s) => ngoai(s) && !!s.map.corridor && (duVe(s) || oxy(s) <= 0.5), dich: hanhLang, xong: (s) => s.dem.ve > 0 },
   // Lần đầu quá 80 m ngoài Cinder (HUD-22). Đã hiện thì đọc đủ 8 giây dù quay lại gần.
   { id: 'tut.t68', giay: GIAY_DOC, khi: (s) => ngoai(s) && (xa(s.p, s.map.spawn) > 80 || s.lucBuoc['tut.t68'] > 0) },
-  { id: 'tut.t31', giay: GIAY_DOC, khi: (s) => bay(s) && s.dem.dash > 0 },
+  // phim ở đây là hai số cho thanh Oxy: mức hiện tại (làm tròn 20 vạch như HUD) và phần một lần Dash lấy đi.
+  { id: 'tut.t31', giay: GIAY_DOC, khi: (s) => bay(s) && s.dem.dash > 0,
+    phim: (s) => ({ oxy: Math.ceil(oxy(s) * 20 - 1e-6) / 20, mat: Math.max(0.05, (s.ctx.params?.['DashProfile.DashOxyCost'] ?? 0) / s.p.oxygenMax) }) },
   { id: 'tut.t60', giay: GIAY_DOC, khi: (s) => bay(s) && !!s.ctx.rimFlow?.active },
   { id: 'tut.t61', giay: GIAY_DOC, khi: (s) => ngoai(s) && !!s.ngach, dich: (s) => s.ngach },
   { id: 'tut.t15', khi: (s) => bay(s) && !!s.beacon, dich: (s) => s.beacon, xong: (s) => s.p.hold?.type === 'recall' },
@@ -95,7 +97,8 @@ export const BUOC = [
   { id: 'tut.t26', khi: (s) => man('baocao')(s) && duDock(s), xong: (s) => s.man !== 'baocao' && s.lucBuoc['tut.t26'] > 0 },
   // Tối đầu: Tikko chìa bình Oxy rồi đưa hình vẽ. Linh đã về thì không có hai câu này (cot-truyen.md, Bản lưu cũ).
   { id: 'tut.t64', giay: GIAY_DOC, khi: (s) => man('baocao')(s) && !duDock(s) && !s.g.milestones?.['C1.6'], xong: (s) => s.lucBuoc['tut.t64'] > 0 && (s.man !== 'baocao' || s.g.lastTrade?.oxy > 0) }, // mua rồi thì thôi mời
-  { id: 'tut.t65', giay: GIAY_DOC, sau: 'tut.t64', khi: (s) => man('baocao')(s) && s.g.milestones?.['C1.8'] && !s.g.milestones['C1.6'] }, // chưa giao được đơn thì chưa có hình
+  // Tờ hình bay vào nút Sổ tay, nên đợi về trạm (màn báo cáo không có nút đó). Chưa giao được đơn thì chưa có hình.
+  { id: 'tut.t65', giay: GIAY_DOC, khi: (s) => s.g.where === 'station' && s.man === 'tram' && s.g.milestones?.['C1.8'] && !s.g.milestones['C1.6'] },
 ];
 
 /** Đang đánh Scrapmaw thì chỉ hiện chỉ dẫn của trận, câu khác chờ xong trận. */

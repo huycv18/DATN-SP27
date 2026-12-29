@@ -556,6 +556,8 @@ Bỏ chữ, thay bằng dấu hiệu trong cảnh:
 | T65 | Tờ hình bay vào nút Sổ tay |
 | demo.run | Nút Chạy nhấp nháy |
 
+T65 hiện khi đã về trạm sau đơn đầu (màn báo cáo không có nút Sổ tay). Bật Giảm chuyển động thì các dấu hiệu đứng yên, không nháy, không bay.
+
 Một ô phím tính là một từ. Điện thoại ở T09: nút Về trạm nhấp nháy khi vào hành lang.
 
 Không đổi: câu trong trận Scrapmaw (gồm T19, T39, T14, T63), chữ màn thua (T53). T14 ngoài trận hiện từ ngày 2, Driftmoth không có đòn.

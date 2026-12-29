@@ -128,6 +128,18 @@ test('bản 148: trên máy tính T11, demo.run, demo.drill có câu, làm đư�
   assert.notEqual(c2.goi(null, 12, true)?.ma, 'tut.t11');
 });
 
+test('T31: thanh Oxy nhận mức hiện tại và phần một lần Dash lấy đi', () => {
+  const ctx = gia();
+  ctx.game.flags.daHoc = { 'tut.t04': 1, 'tut.t06': 1, 'tut.t02': 1 };
+  ctx.params = { 'DashProfile.DashOxyCost': 8 };
+  Object.assign(ctx.player, { oxygen: 61, oxygenMax: 100 });
+  const cd = createChiDan(ctx);
+  ctx.events.emit('player:dash');
+  const r = cd.goi(null, 0);
+  assert.ok(co(r, 'tut.t31'));
+  assert.deepEqual([r.phim.oxy, r.phim.mat], [0.65, 0.08]);
+});
+
 // ctx giả vừa đủ cho phần chỉ dẫn đọc.
 function gia(them = {}) {
   const nghe = {};
@@ -207,7 +219,8 @@ test('ngày đầu ở trạm và tối bán đầu: đi tới điểm sáng, m�
   cd.goi('baocao', 8);
   assert.ok(co(cd.goi('baocao', 11), 'tut.t64'));
   for (let t = 11; t < 20; t += 0.4) cd.goi('baocao', t);
-  assert.ok(co(cd.goi('baocao', 23), 'tut.t65'));
+  assert.ok(!co(cd.goi('baocao', 23), 'tut.t65'), 'màn báo cáo không có nút Sổ tay');
+  assert.ok(co(cd.goi('tram', 24), 'tut.t65'), 'về trạm thì tờ hình bay vào nút Sổ tay');
   // Đơn hết giờ, chưa giao được: không nói có hình vẽ. Mua bình Oxy rồi thì lời mời tắt ngay.
   const hut = gia();
   Object.assign(hut.game, { where: 'station', tripIndex: 1, rooms: { KH04: true }, milestones: {}, phase: 'sleep', lastTrade: {} });

@@ -1,5 +1,6 @@
 // Thanh chỉ dẫn ở đáy màn và vòng sáng ở đích (demo-d4.md mục 2). Mô hình: src/tools/chi-dan.mjs.
 import { el } from './bo.mjs';
+import { giamChuyenDong } from '../data/cai-dat.mjs';
 import { CHU, CHU_CHAM, CHU_MAY, PHIM, PHIM_CHAM, PHIM_TAY } from '../data/chi-dan.mjs';
 import { MAU } from './mau.mjs';
 import { SCREEN_W, SCREEN_H } from '../core/camera.mjs';
@@ -32,7 +33,10 @@ export function taoThanh() {
   /** o: 'bay', 'tran' (đang đánh Scrapmaw), 'cang', 'tram' (đang đi trong trạm) hay 'man', để thanh không đè lên thứ khác trên màn. */
   e.capNhat = (mo, o, kieu) => {
     const goc = e.ownerDocument?.documentElement;
-    if (goc) Object.assign(goc.dataset, { goiy: [mo?.ma, ...(mo?.hieu ?? [])].filter(Boolean).join(' '), goiyO: mo?.phim?.slot ?? '' });
+    if (goc) {
+      Object.assign(goc.dataset, { goiy: [mo?.ma, ...(mo?.hieu ?? [])].filter(Boolean).join(' '), goiyO: mo?.phim?.slot ?? '', goiyTinh: giamChuyenDong() ? '1' : '' });
+      for (const k of ['oxy', 'mat']) goc.style?.setProperty(`--goiy-${k}`, mo?.phim?.[k] ?? 0); // đoạn Oxy vừa mất (tut.t31)
+    }
     e.hidden = !mo?.ma;
     if (!mo?.ma) { cu = ''; return; }
     e.dataset.o = o;
