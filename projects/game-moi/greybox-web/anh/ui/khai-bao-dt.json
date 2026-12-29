@@ -1072,6 +1072,46 @@
    ],
    "dung": "Dash khi không đủ Oxy"
   },
+  "dt-chay-tat": {
+   "file": "ui/dt-chay-tat.webp",
+   "anh": [
+    148,
+    132
+   ],
+   "kb": 4.9,
+   "hop": [
+    64,
+    56
+   ],
+   "tran": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "dung": "Chạy đang tắt, chữ màu sáng như Dash",
+   "chu": "#EAF1FF"
+  },
+  "dt-chay-bat": {
+   "file": "ui/dt-chay-bat.webp",
+   "anh": [
+    148,
+    132
+   ],
+   "kb": 5.4,
+   "hop": [
+    64,
+    56
+   ],
+   "tran": [
+    5,
+    5,
+    5,
+    5
+   ],
+   "dung": "Chạy đang bật, chữ màu mực",
+   "chu": "#1D2045"
+  },
   "dt-de-nghi": {
    "file": "ui/dt-de-nghi.webp",
    "anh": [

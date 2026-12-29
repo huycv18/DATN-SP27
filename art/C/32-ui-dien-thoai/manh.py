@@ -63,9 +63,9 @@ def _(s, *o):
     e = s.hop(o[0] - 4, o[1] - 4, o[2] + 4, o[1] + 12, 5, .3); s.phu(s.aa(e - 1.4), KHOI); s.vai(e, CAM, CAM_BONG); s.may(e, (o[0] + 12, -99, o[2] - 12, 99), 3.6, .9, MUC, .6, 8); [s.dinh_tan(x, o[1] + 4, 2.6) for x in (o[0] + 7, o[2] - 7)]
 @khung("dt-khung-nap", 16, dung="nắp vải trắng viền cam: đầu bảng, tên màn, dây đai cân", chu=MUC)
 def _(s, *o): bong(s, o, 9, 3, a=.7); d = s.hop(*o, 9, .4); s.phu(s.aa(d - 1.5), KHOI); s.vai(d, NGA, NGA_BONG); s.vong(d, 1.3, 1.6, CAM); s.may(d, (o[0] + 13, o[1] + 13, o[2] - 13, o[3] - 13), 4.4, .9, MUC, .45, 8)
-def tam(s, o, r, may, sang="#CFD6F2", y1=None):
-    d = s.hop(o[0] + 1, o[1] + 1, o[2] - 1, o[3] - 1, r, .35); s.phu(s.aa(s.hop(o[0] + 1, o[1] + 1, o[2] - 1, o[3] - 1, r, .35, 0, 2) - 1.4), "#0C0F2C", .6); s.phu(s.aa(d - 1.6), "#0C0F2C", .95); s.phu(s.aa(d), NAVY, .92, 1.4); s.vong(d, .8, 1.8, sang)
-    if may: s.may(d, (o[0] + r, o[1] + r, o[2] - r, y1 or o[3] - r), 4.6, .9, VIEN_NAVY, .75 * (s.Y < (y1 or 999)), 8)
+def tam(s, o, r, may, sang="#CFD6F2", y1=None, nen=NAVY, chi=VIEN_NAVY):
+    d = s.hop(o[0] + 1, o[1] + 1, o[2] - 1, o[3] - 1, r, .35); s.phu(s.aa(s.hop(o[0] + 1, o[1] + 1, o[2] - 1, o[3] - 1, r, .35, 0, 2) - 1.4), "#0C0F2C", .6); s.phu(s.aa(d - 1.6), "#0C0F2C", .95); s.phu(s.aa(d), nen, .92, 1.4); s.vong(d, .8, 1.8, sang)
+    if may: s.may(d, (o[0] + r, o[1] + r, o[2] - r, y1 or o[3] - r), 4.6, .9, chi, .75 * (s.Y < (y1 or 999)), 8)
     return d
 khung("dt-tam", 14, dung="tấm nền HUD có chỉ khâu: Tạm dừng, bản đồ nhỏ, cảnh báo", chu=CHU)(lambda s, *o: tam(s, o, 11, True))
 khung("dt-tam-tron", 12, dung="tấm nền HUD trơn cho dòng chữ thấp: mục tiêu", chu=CHU)(lambda s, *o: tam(s, o, 8, False))
@@ -162,6 +162,12 @@ def nut_hanh(h, khoa):
     if khoa: s.c[(s.c[..., 0] - s.c[..., 2] > 60) | (s.c.min(2) > 200) & (np.hypot(s.X - 32, s.Y - 19) < 22)] = rgb("#8F8CA6"); s.phu(s.aa(s.doan([(18, 31), (46, 7)]) - 2.6), KHOI); s.phu(s.aa(s.doan([(18, 31), (46, 7)]) - 1.3), NGA)
     return s
 mon("dt-phanh", hop=[64, 56], tran=[L] * 4, dung="Phanh, chữ cỡ 14 ở tâm (32; 41,5)")(lambda: nut_hanh(h_phanh, False)); mon("dt-dash", hop=[64, 56], tran=[L] * 4, dung="Dash, chữ như trên")(lambda: nut_hanh(h_dash, False)); mon("dt-dash-khoa", hop=[64, 56], tran=[L] * 4, dung="Dash khi không đủ Oxy")(lambda: nut_hanh(h_dash, True))
+def nut_chay(bat):
+    """Chạy trong trạm (GD-161): dáng người nghiêng tới, tay chân sải, vệt gió sau lưng."""
+    s = T(-L, -L, 64 + L, 56 + L, 3); tam(s, (0, 0, 64, 56), 13, True, NGA, 32, *((CAM, MUC) if bat else ())); q = lambda r, *p: s.doan([(34 + a, 18.5 + b) for a, b in p]) - r
+    d = np.min([np.hypot(s.X - 39.5, s.Y - 8.6) - 3.5, q(3., (2.4, -3.6), (-1, 3)), q(1.7, (2.6, -4), (6.6, .2), (11, -2.2)), q(1.7, (1.6, -4.6), (-4.6, -4.4), (-7, .4)), q(2.1, (-.6, 3), (5.6, 5), (4.6, 11.4)), q(2.1, (-1.4, 3), (-4, 8.6), (-10.4, 8.4))], 0)
+    s.phu(s.aa(np.min([q(1.1, (-19, -6), (-11, -6)), q(1.1, (-22, 0), (-12, 0)), q(1.1, (-20, 6), (-11, 6))], 0)), MUC if bat else CAM); s.phu(s.aa(d - 1.5), KHOI); s.phu(s.aa(d), NGA); return s
+for t, dg in (("tat", "Chạy đang tắt, chữ màu sáng như Dash"), ("bat", "Chạy đang bật, chữ màu mực")): mon(f"dt-chay-{t}", hop=[64, 56], tran=[L] * 4, dung=dg, chu=MUC if t == "bat" else CHU)(lambda t=t: nut_chay(t == "bat"))
 
 # ---------------------------------------------------------------- hai cần
 def de(giu):

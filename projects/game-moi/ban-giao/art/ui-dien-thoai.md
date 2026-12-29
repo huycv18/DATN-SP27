@@ -95,6 +95,7 @@ Tâm từng nút theo `ux/dien-thoai.md` mục 1b.
 - **Nút túi:** thứ tự vẽ là `dt-nut-tui-*`, dải mức đầy, `dt-ba-lo`, số. Dải nằm trong `long` (4, 4, 52 x 37), dâng từ đáy, màu `#6C78C8`, từ 80% màu `#F26B1D`, có vạch sáng 1,5 px ở mép trên. Tô bằng CSS, không có hình.
 - **Số kg trên nút túi làm tròn xuống.** 30/30 chỉ hiện khi đầy thật, cùng lúc với `dt-nut-tui-day` và `dt-day`. Trong túi mở thì giữ số lẻ.
 - **Phanh, Dash:** 64 x 56, hình có sẵn trong mảnh, chữ cỡ 14 đậm 600 ở tâm x 32, y 41,5. Tâm nút dời trái 4 px (Phanh 785, Dash 777) để mép phải không đè đế cần. Không đủ Oxy thì `dt-dash-khoa`.
+- **Chạy trong trạm (GD-161):** `dt-chay-tat` nền chàm, chữ màu sáng. `dt-chay-bat` nền cam, chữ màu mực. Cỡ, lề và chỗ đặt chữ như Dash. Hình bật đã có màu cam sẵn, bỏ lớp nhuộm bằng CSS.
 - **Cần:** `dt-de-*` và `dt-num-*` bản `nghi` và `giu`. Bản nghỉ đã mờ sẵn, đừng đặt thêm opacity.
 - **Dụng cụ:** `dt-dai-lung` ở 363, 265, bốn ô `dt-dc-*` ở 379 + 52 mỗi ô, y 257, hình dụng cụ 38 px. Số đạn để trong `dt-nhan` ở góc dưới phải ô, như số lượng trong túi.
 
