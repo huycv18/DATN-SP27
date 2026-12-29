@@ -54,6 +54,9 @@ ${M} .cot *{position:static;flex:none}
 ${M} .cot .ten{font-size:15px;font-weight:800;line-height:18px}
 ${M} .cot .to{position:relative;width:74px;height:74px}
 ${M} .cot .to img{position:absolute;inset:0;width:100%;height:100%}
+${M} .cot .to .sao-dac{position:absolute;top:-2px}
+${M} .cot .mau-chet{display:flex;align-items:center;gap:6px;font-weight:700}
+${M} .cot .mau-chet .chet{position:static}
 ${M} .cot .thieu{color:var(--ui-thieu-trang);font-weight:700}
 ${M} .cot .dau-ten{display:flex;align-items:center;gap:8px;text-align:left}
 ${M} .cot .dau-ten .to{width:48px;height:48px}
@@ -146,7 +149,7 @@ export function dungKho(mo, lam = {}) {
   });
   const loc = [{ id: null, ten: 'Tất cả' }, ...mo.boLoc].map((b) => ({ ten: b.ten, khoa: `loc:${b.id}`, chon: mo.loc === b.id, lam: () => lam.datLoc?.(b.id) }));
   return khung('Kho', null, luoi('kho', o), ct && [
-    el('div', 'to', icon(ct.ten)), el('div', 'ten', ct.ten), el('div', null, `Đang có ${ct.soLuong}${ct.kgMoi ? `, mỗi cái ${ct.kgMoi}` : ''}`),
+    el('div', 'to', [icon(ct.ten, ct.chet), sao(ct.sao, -6)]), el('div', 'ten', ct.ten), ct.chet && el('div', 'mau-chet', [el('i', 'chet'), 'Mẫu chết']), el('div', null, `Đang có ${ct.soLuong}${ct.kgMoi ? `, mỗi cái ${ct.kgMoi}` : ''}`),
     el('b', null, 'Dùng cho'), ct.dung.length ? ct.dung.slice(0, 3).map((d) => el('div', null, d)) : el('div', null, 'Chưa có công thức nào dùng'),
   ], [chip(loc), dong(lam.dong)]);
 }

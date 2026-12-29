@@ -197,6 +197,16 @@ test('Cargo: chỉ còn bình Oxy thì bình là ô được chọn, không "Tú
   } finally { globalThis.document = cu; datNhap(null); }
 });
 
+test('Kho: cột chi tiết biết mẫu đang chọn đã chết hay còn mấy sao', async () => {
+  const kho = await import('../src/ui/man/kho.mjs');
+  const ctx = { c1: { ItemDefinition: [] }, game: { blueprints: [], storage: { items: {}, specimens: [
+    { speciesId: 'DL-G05', live: false, star: 0, kg: 2.6 }, { speciesId: 'DL-G01', live: true, star: 3, kg: 1.2 },
+  ] } } };
+  const xem = (chon) => { const c = kho.moHinh(ctx, { chon }).chiTiet; return [c.chet, c.sao]; };
+  assert.deepEqual(xem('mau:DL-G05:0'), [true, 0]);
+  assert.deepEqual(xem('mau:DL-G01:3'), [false, 3]);
+});
+
 test('mọi biến --ui-* dùng trong CSS đều có khai báo (thiếu thì trình duyệt bỏ cả dòng, chữ dính mép)', async () => {
   const { KIEU } = await import('../src/ui/kieu.mjs');
   const { bienCss } = await import('../src/ui/mau.mjs');

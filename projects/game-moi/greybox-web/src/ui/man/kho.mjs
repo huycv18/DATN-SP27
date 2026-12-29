@@ -62,7 +62,7 @@ export function moHinh(ctx, ui = {}) {
   return {
     loc,
     chiTiet: dangChon ? {
-      khoa: dangChon.khoa, ten: dangChon.ten, soLuong: dangChon.soLuong,
+      khoa: dangChon.khoa, ten: dangChon.ten, soLuong: dangChon.soLuong, sao: dangChon.sao, chet: dangChon.chet,
       kgMoi: dangChon.kg > 0 ? `${so(dangChon.kg / dangChon.soLuong)} kg` : null, dung: dungCho(ctx, dangChon.khoa),
     } : null,
     boLoc: coNhom.map((n) => ({ id: n, ten: NHOM[n][0] })),
