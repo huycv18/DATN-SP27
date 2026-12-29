@@ -142,6 +142,30 @@ test('T23: vòng ở quầy có hàng, cầm lên thì chuyển sang dock của 
   assert.deepEqual(cd.goi(null, 0.1).dich, { x: 9, z: 9, r: 1.6 });
 });
 
+test('ván mới không tải lại trang: câu đọc lại đủ 8 giây, T68 không hiện cạnh trạm, đồ nhặt ván trước không tính', () => {
+  const ctx = gia();
+  const cd = createChiDan(ctx);
+  let t = 0;
+  const chay = (giay) => { let r; for (const het = t + giay; t < het;) r = cd.goi(null, t += 0.4); return r; };
+  ctx.player.x = 90;
+  ctx.events.emit('node:done', { nodeId: 'x' });
+  ctx.map.nodes = [{ id: 'n', kind: 'Loose', x: 91, z: 0 }];
+  assert.equal(chay(1).ma, 'tut.t68', 'xa trạm thì T68 đứng trước');
+  chay(30);
+  assert.ok(ctx.game.flags.daHoc['tut.t06'] && ctx.game.flags.daHoc['tut.t68']);
+  ctx.events.emit('node:done', { nodeId: 'n' });
+  ctx.game = null; // về màn mở đầu
+  assert.equal(cd.goi(null, t += 0.4), null);
+  ctx.game = gia().game; // ván mới
+  ctx.player.x = 0;
+  ctx.map.nodes = [{ id: 'm', kind: 'Loose', x: 1, z: 0 }];
+  const r = chay(1);
+  assert.equal(r.ma, 'tut.t06', 'không phải T68');
+  assert.ok(co(r, 'tut.t07'), 'món đã nhặt ở ván trước không làm ván này coi như đã biết nhặt');
+  assert.equal(chay(6).ma, 'tut.t06', 'giây thứ 7 vẫn còn');
+  assert.notEqual(chay(3)?.ma, 'tut.t06');
+});
+
 // ctx giả vừa đủ cho phần chỉ dẫn đọc.
 function gia(them = {}) {
   const nghe = {};

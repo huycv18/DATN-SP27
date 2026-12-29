@@ -121,6 +121,7 @@ export function createChiDan(ctx) {
   let chuyen = new Set(); // bước moiChuyen đã đọc trong chuyến này
   let luc = {}; // id -> tổng số giây đã hiện
   let cu = -1;
+  let van = null; // ván (ctx.game) mà các biến trên đang nhớ
   let vong = null; // { map, ds }
   let beam = 'idle';
   let dang = null; // câu đang hiện
@@ -128,8 +129,9 @@ export function createChiDan(ctx) {
   let hetTran = 0;
   const them = (k) => { dem[k] = (dem[k] ?? 0) + 1; };
   const moi = () => { dem = { nhat: 0, vo: 0, thung: 0, bat: 0, chet: 0, giu: 0, giuLai: 0, thoat: 0, dash: 0, ne: 0, ve: 0 }; };
-  moi();
-  ctx.events.on('trip:start', () => { moi(); chuyen = new Set(); dang = null; nghiDen = 0; hetTran = 0; });
+  const chuyenMoi = () => { moi(); chuyen = new Set(); dang = null; nghiDen = 0; hetTran = 0; };
+  chuyenMoi();
+  ctx.events.on('trip:start', chuyenMoi);
   ctx.events.on('node:done', ({ nodeId } = {}) => {
     const k = ctx.map?.nodes?.find((n) => n.id === nodeId)?.kind;
     them({ Loose: 'nhat', Node: 'vo', Container: 'thung' }[k] ?? 'khac');
@@ -150,6 +152,9 @@ export function createChiDan(ctx) {
       const dt = cu < 0 ? 0 : Math.max(0, Math.min(0.5, giay - cu));
       cu = giay;
       if (!g || !ctx.map || !ctx.player) return null;
+      // Ván mới, tải bản lưu, nhảy mốc bằng cheat đều thay ctx.game mà không tải lại trang: quên hết điều nhớ từ ván trước.
+      if (van && g !== van) { chuyenMoi(); luc = {}; beam = 'idle'; vong = null; daKeu.clear(); }
+      van = g;
       const hoc = (g.flags.daHoc ??= {});
       if (g.rooms.KH04 && !daNeo()) datCaiDat({ daNeo: true });
       if (vong?.map !== ctx.map) vong = { map: ctx.map, ds: ctx.map.scene === 'cinder' ? [] : vongSang(ctx.map) };
