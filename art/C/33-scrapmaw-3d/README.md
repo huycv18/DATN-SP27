@@ -68,7 +68,7 @@ Số ở `so-do-pha-2.json`. **Nhân mọi số với `phong` (1,2)**, bằng ph
 | `nguc.vo` | Độ mỗi cánh vỏ bật ra, quay quanh mép ngoài của nó |
 | `nguc.loi`, `nguc.loiLui`, `nguc.gan` | Pha lê: nửa ngang, nửa cao, lùi sau mặt da. Số sợi gân treo nó |
 
-- **Lõi phải nhìn thấy trọn** lúc mở ngực ở mọi hướng quay thân có miệng về phía camera. Con vật quay lưng thì xoay cho ngực ló ra, không thì người chơi không có gì để bắn.
+- **Lõi khuất dần theo góc** ngực lệch khỏi camera, đo bằng `do_loi.py`: tới 40 độ thấy 91%, 50 độ 86%, 60 độ 77%, 80 độ 52%, 120 độ mất hẳn. Giữ trong 50 độ, đừng quá 60.
 - **Pha lê** là hai chóp sáu mặt úp đáy vào nhau, nhọn hai đầu. Tô bằng màu `loiPhaLe`, mỗi mặt một nấc, không cần hoa văn. Không nhân nấc đèn ấm, nếu không nó thành trắng.
 - **Vết rạn** `hv-ran.webp` là bốn ô 256 x 384 xếp ngang, nền trong suốt. Mỗi ô quấn một vòng quanh pha lê. Nấc sau giữ nguyên vết của nấc trước. Xoay pha lê cho cột 40% của ô hướng ra trước, vết đầu tiên nằm ở đó.
 - **Góc quanh ống** phải tính theo khung chạy dọc thân từ đuôi, đừng lấy hướng lên trời làm mốc. Lúc thân ngửa quá thẳng đứng, mốc hướng lên bị lật và vỏ nhảy ra sau lưng.
