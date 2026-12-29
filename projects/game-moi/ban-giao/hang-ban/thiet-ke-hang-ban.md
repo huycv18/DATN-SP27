@@ -132,20 +132,21 @@ Giá thử là tổng giá bán riêng nguyên liệu cộng khoảng 30%, trừ
 
 Đơn đầu của Tikko vẫn là 4 mảnh vỏ, 35 Tally, giữ nguyên.
 
-**Mã, để mọi vai dùng chung.** Giữ mã cũ khi nguyên liệu chính còn giữ, để bản lưu, hình và bảng cũ đổi ít nhất.
+**Mã, để mọi vai dùng chung (GDM và Tech Lead chốt).** Chỉ Bộ vá vỏ giữ mã cũ, vì công thức và giá không đổi. Sáu món kia dùng mã mới, không tái dùng mã cũ, để hàng cũ trong bản lưu không biến thành món khác.
 
-| Mã | Công thức | Tên mới | Tên cũ |
-|---|---|---|---|
-| CGO-101 | RCP-601 | Bộ vá vỏ | Hàng phế liệu |
-| CGO-102 | RCP-602 | Cáp kéo tàu | Hàng cáp |
-| CGO-104 | RCP-604 | Bình đẩy | Hàng băng |
-| CGO-151 | RCP-651 | Lõi lọc khí | Hàng Driftmoth |
-| CGO-152 | RCP-652 | Tấm chắn nhiệt | Hàng Skitter Ray |
-| CGO-153 | RCP-653 | Thuốc tê | Hàng Sting Krill |
-| CGO-154 | RCP-654 | Pin khởi động | Hàng Arc Eel |
-| Bỏ | RCP-603, 609, 613 | | CGO-103 Hàng quặng, CGO-109 Hàng đồ Trái Đất, CGO-113 Hàng nước tinh khiết |
+| Mã | Công thức | Món |
+|---|---|---|
+| CGO-101 | RCP-601 | Bộ vá vỏ (trước là Hàng phế liệu) |
+| CGO-115 | RCP-615 | Cáp kéo tàu |
+| CGO-116 | RCP-616 | Bình đẩy |
+| CGO-161 | RCP-661 | Lõi lọc khí |
+| CGO-162 | RCP-662 | Tấm chắn nhiệt |
+| CGO-163 | RCP-663 | Thuốc tê |
+| CGO-164 | RCP-664 | Pin khởi động |
 
-Bản lưu cũ còn hàng trong kho: mọi thành phẩm cũ, kể cả bảy mã được giữ, đổi về đúng nguyên liệu của công thức cũ. Như vậy không ai được một món mới đắt hơn từ hàng cũ, và không ai mất gì.
+Bỏ khỏi menu: CGO-102, 103, 104, 109, 113, 151, 152, 153, 154.
+
+**Bản lưu cũ:** thành phẩm mang mã đã bỏ đổi về nguyên liệu của công thức cũ. Món từ Driftlife trả lại mẫu vật đúng loài và đúng số sao. CGO-101 giữ nguyên. Không ai được lợi, không ai mất gì.
 
 ### 4.2. Số sao nghĩa là gì
 
@@ -443,7 +444,7 @@ Hạn chế: mô hình cho kho đủ hàng, và chưa có luật chỉ một Tik
 | Quyết định | Có chạm không |
 |---|---|
 | D-TRADE-13 món chọn ngẫu nhiên đều | Không. Rút món trước, chọn nghề sau |
-| D-TRADE-05, 10 kiên nhẫn và giữ suất | Có, nhẹ. Đơn và kiên nhẫn vẫn bắt đầu khi tàu cập, nhưng suất được giữ sớm khoảng 3 giây, từ lúc tàu quay đầu vào dock. Phải sửa chữ ở G8 và G19 của `tram-va-cang.md` |
+| D-TRADE-05, 10 kiên nhẫn và giữ suất | Có, nhẹ. Đơn và kiên nhẫn vẫn bắt đầu khi tàu cập, nhưng suất được giữ sớm khoảng 3 giây, từ lúc tàu quay đầu vào dock. Đã sửa chữ ở G8, G19, G20, G62 của `tram-va-cang.md` |
 | D-TRADE-14 không dự báo | Không. Chỉ thấy khi tàu đã hiện ra |
 | D-TRADE-01 máy chỉ chế khi có đơn | Không, vì không chọn cách chế trước |
 | D-TRADE-08, 21, 30 một tàu một món, giao cho tàu nào gọi đúng cũng được, giá cố định | Không |

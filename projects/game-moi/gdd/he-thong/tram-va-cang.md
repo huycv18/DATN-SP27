@@ -62,7 +62,7 @@ Trạng thái đầu game của KH01 đến KH07 và KH13 là REFERENCE (bảng 
 
 ### Tàu và thương nhân
 
-Tàu chỉ khác nhau ở người lái, giọng, hình dáng và nhịp kiên nhẫn. Không tàu nào ưu tiên một loại hàng (LOCKED D-TRADE-13). Bảng tính cách ở mục "Hồ sơ hành vi của tàu".
+Tàu chỉ khác nhau ở người lái, giọng, hình dáng và nhịp kiên nhẫn. Không tàu nào ưu tiên một loại hàng (LOCKED D-TRADE-13): món được rút trước, hình tàu chọn theo món sau (G20b). Bảng tính cách ở mục "Hồ sơ hành vi của tàu".
 
 | ID | Tàu | Ai | Có mặt từ | Phạm vi |
 |---|---|---|---|---|
@@ -328,13 +328,14 @@ Hình khối quyết định của người chơi:
 
 - G6 (LOCKED D-TRADE-09, MVP): người chơi chọn loại sản phẩm và số lượng tối đa cho từng loại. Với họ Driftlife thì đặt số lượng theo từng phẩm cấp (PROPOSED I-C1-03). Loại bán được mở dần khi người chơi tìm ra nguyên liệu và mở chức năng, không cần Blueprint cho từng món, không khóa bằng Hạng cảng (PROPOSED I-C1-09).
 - G7 (REFERENCE, MVP): menu tối đa 4 loại. Đếm theo họ, một loài có 4 phẩm cấp chỉ chiếm một chỗ (LOCKED D-GDD-03). Số lượng tối thiểu mỗi loại là 1 (PROTOTYPE).
-- G8 (LOCKED D-TRADE-10, MVP): số lượng là trần cứng. Tàu đặt đơn thì giữ một suất, đơn hủy thì suất được trả lại. Đã bán cộng đang giữ không bao giờ vượt trần.
+- G8 (LOCKED D-TRADE-10, lúc giữ suất GD-183, MVP): số lượng là trần cứng. Tàu được gọi vào dock thì giữ một suất ngay, trước khi cập. Đơn hủy, hoặc phiên đóng khi tàu còn đang vào, thì suất được trả lại. Đã bán cộng đang giữ không bao giờ vượt trần.
 - G9 (PROPOSED EC-01 của R05, MVP): dùng thành phẩm tồn kho trước, chỉ nạp nguyên liệu cho phần còn thiếu. Ví dụ menu 10 suất phế liệu, kho còn 3 thành phẩm từ phiên trước, người chơi chỉ nạp nguyên liệu cho 7 suất.
 - G10 (LOCKED D-TRADE-11, MVP): bấm mở phiên thì nguyên liệu của mọi suất cần chế bị trừ khỏi kho một lần và chuyển vào Fabricator. Chưa bấm thì chưa trừ gì.
 - G11 (PROPOSED EC-02 của R05, MVP): nhiều công thức dùng chung một nguyên liệu thì cộng dồn trước khi kiểm. Tổng vượt kho thì không mở được và màn hình chỉ rõ nguyên liệu nào thiếu bao nhiêu.
 - G12 (LOCKED D-TRADE-12, D-ST-02, MVP): hết phiên, nguyên liệu đã nạp mà chưa dùng mất 100%, kể cả mẫu sống. Không hoàn lại Tally hay vật phẩm. Màn chuẩn bị luôn hiện câu cảnh báo này cạnh nút mở.
 - G13 (REFERENCE R05 EC-08, MVP): menu trống thì nút mở bị khóa. Bán đúng một loại là hợp lệ, không phải lỗi cần chặn.
 - G14 (PROPOSED, MVP): menu chốt lúc mở phiên, không sửa và không nạp thêm giữa phiên.
+- G14b (PROPOSED GD-183, GDM chốt 2026-12-29, MVP): mở bản lưu cũ có thành phẩm mang mã hàng đã bỏ thì đổi về đúng nguyên liệu của công thức cũ. Món từ Driftlife trả lại mẫu vật đúng loài và đúng số sao, mẫu chết trả mẫu chết. Đổi một lần lúc mở, không mất gì và không ra món mới.
 
 Giữ suất và nguyên liệu luôn khớp nhau. Ở mọi thời điểm, với mỗi loại và phẩm cấp:
 
@@ -346,11 +347,12 @@ Nhờ vậy đơn nào đã nhận thì chắc chắn có đủ hàng hoặc ngu
 
 - G15 (LOCKED D-TRADE-14, MVP): số tàu tiềm năng của phiên dao động quanh một mức trung bình. Mức trung bình theo tiến trình, Current Rank và số người. Tham chiếu 25 tàu cho 1 người, 34 tàu cho 2 người, dao động 15% (REFERENCE).
 - G16 (PROPOSED I-CFG-13, MVP): giờ đến rải theo một đường cong có kiểm soát, có đoạn thưa và đoạn dày để ra nhịp Balanced Pressure (LOCKED D-TRADE-36). Hình dạng đường cong, khoảng cách tối thiểu, số tàu dồn cùng lúc: TBD-24.
-- G17 (LOCKED D-TRADE-22, MVP): 3 dock, mỗi dock một tàu. Dock trống thì tàu chờ lâu nhất vào (cách chọn dock trống đầu tiên là PROTOTYPE).
+- G17 (LOCKED D-TRADE-22, MVP): 3 dock, mỗi dock một tàu. Dock trống thì gọi tàu chờ lâu nhất vào (cách chọn dock trống đầu tiên là PROTOTYPE).
 - G18 (REFERENCE, MVP): mọi dock bận thì tàu chờ ở ngoài. Tàu ngoài chưa đặt đơn, chưa chạy kiên nhẫn. Chờ quá lâu thì tàu bỏ đi, không đổi RP. Hàng chờ chứa 3 tàu, chờ tối đa 30 giây (PROPOSED, bản cũ 20 giây).
-- G19 (LOCKED D-TRADE-08, 13, MVP): tàu vào dock thì đặt đúng 1 sản phẩm, chọn ngẫu nhiên đồng đều trong các loại còn suất. Không xét giá, sở thích hay loại thương nhân.
-- G20 (LOCKED D-GDD-03, MVP): chọn hai bước. Bước một rút đều giữa các họ còn suất. Bước hai rút đều giữa các phẩm cấp còn suất của họ đó. Làm vậy để một loài có 4 phẩm cấp không bị gọi gấp bốn lần một loại phế liệu.
-- G21 (LOCKED D-TRADE-05, MVP): kiên nhẫn bắt đầu chạy khi tàu đặt đơn. Đặt đơn lúc đã vào dock xong là đề xuất của R05 (PROPOSED).
+- G19 (LOCKED D-TRADE-08, 13, lúc rút GD-183, MVP): lúc tàu được gọi vào dock, game rút cho nó đúng 1 sản phẩm, ngẫu nhiên đồng đều trong các loại còn suất. Không xét giá, sở thích hay loại thương nhân. Tàu cập xong thì đơn mới mở: thẻ hiện, kiên nhẫn chạy (G21), máy mới tính tới đơn đó (G25). Không còn loại nào còn suất thì không gọi tàu vào.
+- G20 (LOCKED D-GDD-03, MVP): lần rút ở G19 có hai bước. Bước một rút đều giữa các họ còn suất. Bước hai rút đều giữa các phẩm cấp còn suất của họ đó. Làm vậy để một loài có 4 phẩm cấp không bị gọi gấp bốn lần một món không có sao. Suất mà tàu đang vào dock đã giữ thì không tính là còn.
+- G20b (PROPOSED GD-183, MVP): rút món xong, game mới chọn con tàu hợp với món đó. Tàu hiện màu nghề và chỗ hỏng của món từ lúc quay đầu vào dock, nên người để ý biết trước vài giây (`Ship.DockingDuration`). Mỗi lúc chỉ một TA01 ở cảng: TA01 đang ở dock thì chọn nghề khác. Việc này chỉ đổi hình, không đổi tỉ lệ món. Bảng nghề và chỗ hỏng ở `ban-giao/hang-ban/thiet-ke-hang-ban.md` mục 1 và 2.
+- G21 (LOCKED D-TRADE-05, MVP): kiên nhẫn bắt đầu chạy khi tàu đặt đơn. Đơn mở lúc đã cập xong, dù suất đã giữ từ lúc được gọi (GD-183).
 - G22 (LOCKED D-TRADE-31, MVP): không còn loại nào còn suất thì tàu mới không đặt đơn và không bị tính thất bại. Suất được trả lại do một đơn hủy thì tàu tới sau gọi được.
 
 Ví dụ G20: menu có phế liệu 8, quặng 6, Driftmoth sống 1 sao 1 và 2 sao 2. Có 3 họ nên mỗi họ có một phần ba cơ hội. Tàu rút trúng Driftmoth thì mỗi phẩm cấp có một nửa cơ hội.
@@ -360,10 +362,10 @@ Ví dụ G20: menu có phế liệu 8, quặng 6, Driftmoth sống 1 sao 1 và 2
 ```mermaid
 stateDiagram-v2
   [*] --> ChoNgoai: tàu tới, dock bận
-  [*] --> VaoDock: tàu tới, có dock trống
-  ChoNgoai --> VaoDock: có dock trống
+  [*] --> VaoDock: tàu tới, có dock trống, rút món và giữ suất
+  ChoNgoai --> VaoDock: có dock trống, rút món và giữ suất
   ChoNgoai --> BoDi: chờ quá lâu, không phạt
-  VaoDock --> ChoHang: đặt đơn, giữ suất, kiên nhẫn chạy
+  VaoDock --> ChoHang: cập xong, đơn mở, kiên nhẫn chạy
   ChoHang --> DichVuTruoc: tàu nhờ dịch vụ
   DichVuTruoc --> ChoHang: xong, từ chối hoặc bỏ qua
   ChoHang --> DaGiao: nhận đúng loại và phẩm cấp
@@ -384,10 +386,10 @@ stateDiagram-v2
 | Trạng thái | Đồng hồ nào chạy | Người chơi thấy |
 |---|---|---|
 | Chờ ngoài | Đồng hồ chờ ngoài, không phải kiên nhẫn | Tàu nhỏ ngoài cảng |
-| Vào dock | Không | Tàu trượt vào, kẹp neo đóng |
+| Vào dock | Không | Tàu trượt vào, thấy chỗ hỏng, kẹp neo đóng |
 | Chờ hàng | Kiên nhẫn của đơn | Bong bóng sản phẩm kèm phẩm cấp, thanh kiên nhẫn |
 | Dịch vụ trước | Vẫn là kiên nhẫn của đơn | Thêm biểu tượng dịch vụ, nút Nhận và Từ chối |
-| Đã giao | Không | Giá bay lên, thưởng bay riêng |
+| Đã giao | Không | Chỗ hỏng lành trong khoảng 1 giây, rồi giá bay lên, thưởng bay riêng (G34b) |
 | Dịch vụ sau | Đồng hồ dịch vụ riêng | Biểu tượng dịch vụ kèm vòng đếm khác màu |
 | Cần reset | Không | Khóa neo đỏ, dock chưa nhận tàu |
 
@@ -430,6 +432,7 @@ Ca quầy bị nghẽn: 3 tàu bỏ đi sau khi hàng đã chế xong thì 3 ch�
 - G32 (LOCKED D-TRADE-21, MVP): tàu nhận khi đúng loại và đúng phẩm cấp (phẩm cấp: PROPOSED I-C1-03). Tiền giá ghi ngay lúc giao, mỗi đơn chỉ quyết toán một lần (LOCKED `Delivery.DeliveryRewardTrigger`).
 - G33 (PROTOTYPE, MVP): giao sai thì tàu không nhận, hàng còn trên tay, không phạt.
 - G34 (REFERENCE R05 mục 04, MVP): tàu rời đi khi người chơi đang cầm hàng của nó thì hàng vẫn ở trên tay. Người chơi giao cho tàu khác gọi đúng loại hoặc đặt lại quầy.
+- G34b (LOCKED Lead 2026-12-29 về ý, PROPOSED về số, GD-183, MVP): giao đúng món thì chỗ hỏng của tàu lành ngay trước mắt, rồi tàu mới rời bến. Tàu ở lại dock thêm khoảng 1 giây. Tàu rời khi chưa được giao thì vẫn hỏng, bay chậm và lệch. Không thêm hình phạt nào ngoài luật kiên nhẫn.
 
 ### B8. Kiên nhẫn
 
@@ -769,7 +772,7 @@ flowchart LR
 - G59 (PROPOSED I-CFG-17, MVP): job đang chế lúc hết giờ được tính là xong, thành phẩm về kho, không bán trong phiên này.
 - G60 (PROPOSED EC-04 của R05, MVP): đơn đã nhận mà chưa giao lúc hết giờ tính là đơn thất bại. Tàu ngoài chưa đặt đơn thì không tính.
 - G61 (LOCKED P-GDM-10, MVP): có một mốc ngừng nhận đơn mới trước khi hết giờ, để người chơi không bị phạt vì đơn không thể kịp. Thử ở giây 270 của phiên (PROPOSED).
-- G62 (PROPOSED, MVP): phiên đóng sớm khi mọi tàu đã rời và không còn tàu nào có thể tới hoặc có thể gọi hàng. Kết toán như lúc hết giờ.
+- G62 (PROPOSED, MVP): phiên đóng sớm khi mọi tàu đã rời, không tàu nào đang vào dock, và không còn tàu nào có thể tới hoặc có thể gọi hàng. Kết toán như lúc hết giờ. Hết giờ mà có tàu đang vào dock thì suất nó giữ được trả lại, không tính là đơn thất bại, vì đơn chưa mở.
 
 ```mermaid
 flowchart TD
@@ -1299,3 +1302,4 @@ Tham chiếu: Dave the Diver (quán sushi ban đêm). Chỉ lấy cấu trúc.
 | 2026-12-29 | GD-146: A1 thêm luật trạm liền mạch (mở nóc tại chỗ, camera một cỡ 5,7, bỏ cỡ 5,1 của phòng nhỏ) theo bản web 133 | `ux/tram-di-lai.md`, commit 4aa19a08, GDM duyệt | gd-ux |
 | 2026-12-29 | GD-166: bán chuyến đầu ngay tối ngày sửa xong khoang neo. Thêm B12b Cảng chạy tạm (G79 đến G88), T9b, G51b. Sửa T27, T40, T41, G1, G49, G51, G52, G75, bảng giai đoạn B11, chuỗi sửa A3, trường hợp biên. Thứ tự dạy D-GDD-04 giữ nguyên | Lead 2026-12-29, `briefs/dot68-onboarding-ban-som.md`, số từ `sim/cang-tam.mjs` | gd-quan |
 | 2026-12-29 | GD-166: trần bán tạm 5 xuống 3 suất, Tikko bán 1 bình Oxy giá 35 mỗi tối (bỏ cách tặng tối đầu), điền sẵn chừa cả Bộ kích nguồn | gd-economy chốt, `TempPort` ở `config/chuong-1/ThamSoDon.csv` | gd-quan |
+| 2026-12-29 | GD-183: rút món và giữ suất lúc tàu được gọi vào dock, trước khi cập (G8, G17, G19, G20, G21, G62, sơ đồ B5). Thêm G14b đổi hàng cũ trong bản lưu, G20b chọn hình tàu theo món, G34b tàu lành trước mắt. Tên, giá, công thức bảy món vào sau khi có giá | Lead duyệt bảy món, GDM và Tech Lead chốt | gd-quan |
