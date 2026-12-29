@@ -40,7 +40,7 @@ Cập nhật lần cuối: 2026-12-23, theo gói bàn giao 22/12 (GD-SRC-01). B�
 | Giá nâng cấp vũ khí, dụng cụ | Mua món (bậc 0 lên 1) Thermal Cutter 150, Salvage Cutter 150, Stasis Gun 250, Plasma Rifle 350 Tally. Bậc 2: 300 đến 500 Tally tùy món | PROPOSED | `config/chuong-1/UpgradeLevel.csv` |
 | Suit cấp đầu | 600 Tally, giảm 10% Oxy mất vì đòn và hazard | PROPOSED | Như trên |
 | Giá sản phẩm chương 1 | Hàng thường 35 đến 65 Tally, hàng Driftlife 20 đến 210 | PROPOSED | `config/chuong-1/TradeProduct.csv` |
-| Vật liệu bắt buộc chương 1 | 95,8 kg thô | PROPOSED, hướng tăng LOCKED D-GDD-05 | `config/chuong-1/Ingredient.csv` |
+| Vật liệu bắt buộc chương 1 | 91,0 kg thô | PROPOSED, hướng tăng LOCKED D-GDD-05 | `config/chuong-1/Ingredient.csv` |
 | Tether cấp 1 và 2 | Cùng 3 sát thương, lực bắt 15 và 25 | LOCKED D-GDD-01 cho hướng, số PROTOTYPE | `config/chuong-1/EquipmentLevelStats.csv` |
 | Scrapmaw | Mỗi xúc tu 27, lõi 72 chia bốn nấc | PROPOSED | `config/chuong-1/ThamSoDon.csv` |
 | Mật độ Vành đai ngoài, một người | 25% điểm tài nguyên, 69% điểm Driftlife, rồi nhân 0,8 ở khu Gần, 0,8 ở Giữa, 1,05 ở Xa (GD-125, số ở `ThamSoDon.csv`) | PROPOSED | Như trên |

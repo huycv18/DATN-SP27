@@ -289,12 +289,12 @@ Hàng chương 2 đến 5 giữ các họ phi sinh học (REFERENCE). Sản ph�
 
 ### 2.7 Vật liệu sửa khoang và động cơ
 
-**R1 (K11, D-C1-16, 18).** Sửa khoang trừ vật liệu một lần. Luật sửa ở [tram-va-cang.md](tram-va-cang.md). Kho, Cửa khí và Buồng ngủ đông chạy sẵn nên không có vật liệu sửa. Vật liệu chương 1 dưới đây là PROPOSED, đã tăng theo D-GDD-05, tổng 95,8 kg thô. Các chương sau REFERENCE. Chỗ từng dùng mô sinh học chung nay nhận mẫu chết bất kỳ loài của dải (PROPOSED). Hạch Scrapmaw chỉ còn dùng cho động cơ giai đoạn 1 (PROPOSED).
+**R1 (K11, D-C1-16, 18).** Sửa khoang trừ vật liệu một lần. Luật sửa ở [tram-va-cang.md](tram-va-cang.md). Kho, Cửa khí và Buồng ngủ đông chạy sẵn nên không có vật liệu sửa. Vật liệu chương 1 dưới đây là PROPOSED, đã tăng theo D-GDD-05, tổng 91,0 kg thô. Các chương sau REFERENCE. Chỗ từng dùng mô sinh học chung nay nhận mẫu chết bất kỳ loài của dải (PROPOSED). Hạch Scrapmaw chỉ còn dùng cho động cơ giai đoạn 1 (PROPOSED).
 
 <!--B:REPAIR-->
 | Khoang hoặc mốc | Ghi chú | Vật liệu đề xuất | Nhãn |
 |---|---|---|---|
-| Khoang neo | Chương 1, việc sửa đầu tiên, trước khi có Xưởng | 14 x RES-101, 6 x RES-102, 1 x RES-104 | MVP |
+| Khoang neo | Chương 1, việc sửa đầu tiên, trước khi có Xưởng | 6 x RES-101, 4 x RES-102, 1 x RES-104 | MVP |
 | Xưởng | Chương 1, sau khi cứu Ingrid | 14 x RES-101, 7 x RES-103, 2 x RES-104, 4 x RES-102 | MVP |
 | Khoang liên lạc | Chương 1, sau khi cứu Linh | 3 x RES-104, 8 x RES-103, 4 x RES-102 | MVP |
 | Cảng | Chương 1, 3 dock và Fabricator | 16 x RES-101, 6 x RES-103, 6 x RES-102, 2 x RES-104 | MVP |

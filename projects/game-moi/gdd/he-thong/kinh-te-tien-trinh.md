@@ -131,7 +131,7 @@ Thứ tự cuối phiên bán: Fabricator làm xong sản phẩm đang chế, t�
 
 | Bước | Thứ phải có | Vật liệu | Tally | Nhãn |
 |---|---|---|---|---|
-| Sửa Khoang neo | Chỉ dùng thứ nhặt tay, Mining Drill hoặc container lấy được | 9,7 kg thô, [vat-pham.md](vat-pham.md) mục 2.7 | 0 | Luật LOCKED D-C1-16, số PROPOSED |
+| Sửa Khoang neo | Chỉ dùng thứ nhặt tay, Mining Drill hoặc container lấy được | 4,9 kg thô, [vat-pham.md](vat-pham.md) mục 2.7 | 0 | Luật LOCKED D-C1-16, số PROPOSED |
 | Sửa Xưởng | Như trên | 17,6 kg thô, [vat-pham.md](vat-pham.md) mục 2.7 | 0 | Luật LOCKED D-C1-16, số PROPOSED |
 | Chế Bộ kích nguồn | Mở khu Linh ở Cinder | 7,0 kg thô, [vat-pham.md](vat-pham.md) mục 2.5 | 0 | Luật LOCKED D-C1-05, số PROPOSED |
 | Sửa Khoang liên lạc và Cảng | Mở Shop và Giờ giao thương | 30,3 kg thô, [vat-pham.md](vat-pham.md) mục 2.7 | 0 | Số PROPOSED |
@@ -139,7 +139,7 @@ Thứ tự cuối phiên bán: Fabricator làm xong sản phẩm đang chế, t�
 | Van tiết lưu (ENG-101) | Mua ở Shop sau tutorial | Không | 2.000 | PROTOTYPE C1-07. Số cũ 1.850 là REFERENCE |
 | Loot nhiệm vụ của Scrapmaw (SMP-191) | Hạ Scrapmaw | 1 đơn vị (REFERENCE), không mua được | 0 | Luật LOCKED D-C1-03, D-C1-10 |
 | Vật liệu động cơ giai đoạn 1 | Lắp cùng van và loot boss | 31,2 kg thô, [vat-pham.md](vat-pham.md) mục 2.7 | 0 | Luật LOCKED D-C1-03, số PROPOSED |
-| Tổng bắt buộc | | Khoảng 95,8 kg thô, chưa tính loot boss | 2.000 | Tally PROTOTYPE, vật liệu PROPOSED |
+| Tổng bắt buộc | | Khoảng 91,0 kg thô, chưa tính loot boss | 2.000 | Tally PROTOTYPE, vật liệu PROPOSED |
 
 - Số vật liệu trên quy hết về tài nguyên thô bằng công thức tinh chế và khối lượng ở [vat-pham.md](vat-pham.md): 76 RES-101, 26 RES-102, 37 RES-103, 10 RES-104.
 - Tổng đó hơn ba chuyến đầy Cargo 30 kg. Bản trước là 53,3 kg, chưa tới hai chuyến, nên vật liệu không kéo nhau với bán hàng. Lead duyệt hướng tăng ngày 23/12/2026 (LOCKED D-GDD-05, con số PROPOSED).

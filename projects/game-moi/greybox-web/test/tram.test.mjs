@@ -49,7 +49,7 @@ test('c1: đủ bảng, đúng kiểu, công thức có đầu ra', () => {
   const r = Object.fromEntries(C1.Recipe.map((x) => [x.RecipeID, x]));
   assert.equal(r['RCP-101'].OutputID, 'COM-101');
   assert.equal(r['RCP-601'].OutputID, 'CGO-101');
-  assert.deepEqual(r['RPR-KH04'].inputs, [{ itemId: 'RES-101', qty: 14 }, { itemId: 'RES-102', qty: 6 }, { itemId: 'RES-104', qty: 1 }]);
+  assert.deepEqual(r['RPR-KH04'].inputs, [{ itemId: 'RES-101', qty: 6 }, { itemId: 'RES-102', qty: 4 }, { itemId: 'RES-104', qty: 1 }]);
   assert.throws(() => docCsv('A,B\n1\n'), /lệch cột/);
 });
 
@@ -88,12 +88,12 @@ test('ghi bản lưu lỗi thì vẫn chơi tiếp và báo', async () => {
 });
 
 test('sửa Khoang neo: thiếu thì không trừ gì, đủ thì trừ đúng một lần và đạt C1.2', async () => {
-  const { ctx, g } = await moi({ do_: { 'RES-101': 15, 'RES-102': 5, 'RES-104': 1 } });
+  const { ctx, g } = await moi({ do_: { 'RES-101': 7, 'RES-102': 3, 'RES-104': 1 } });
   const r = game.sua(ctx, 'KH04');
   assert.equal(r.ok, false);
   assert.deepEqual(r.thieu, [{ itemId: 'RES-102', qty: 1 }]);
-  assert.equal(g.storage.items['RES-101'], 15);
-  g.storage.items['RES-102'] = 6;
+  assert.equal(g.storage.items['RES-101'], 7);
+  g.storage.items['RES-102'] = 4;
   assert.equal(game.sua(ctx, 'KH04').ok, true);
   assert.deepEqual(g.storage.items, { 'RES-101': 1 });
   assert.equal(g.milestones['C1.2'], 1);
@@ -484,15 +484,15 @@ test('cửa khí: che màn trước rồi mới tính, bấm lặp không chạy
 });
 
 test('màn trạm: mục tiêu, nút tắt có lý do, sửa Khoang neo, xuất phát, giữ một món, xem kết quả', async () => {
-  const { ctx, g } = await moi({ do_: { 'RES-101': 14, 'RES-102': 6, 'RES-104': 1 } });
+  const { ctx, g } = await moi({ do_: { 'RES-101': 6, 'RES-102': 4, 'RES-104': 1 } });
   const { xem, lam, ui } = man(ctx);
   assert.equal(xem().loai, 'tram');
   assert.match(xem().mo.tieuDe, /Ngày 1, pha Sáng/);
   assert.deepEqual(xem().mo.o.filter((o) => o.mucTieu).map((o) => o.id), ['KH04']);
   ctx.game.storage.items['RES-101'] = 3;
   assert.deepEqual(xem().mo.o.filter((o) => o.mucTieu).map((o) => o.id), ['cuakhi'], 'thiếu vật liệu thì mũi tên chỉ ra Cửa khí, khớp lời chỉ dẫn');
-  ctx.game.storage.items['RES-101'] = 14;
-  assert.deepEqual(xem().mo.thieu.map((t) => [t.co, t.can]), [[14, 14], [6, 6], [1, 1]]);
+  ctx.game.storage.items['RES-101'] = 6;
+  assert.deepEqual(xem().mo.thieu.map((t) => [t.co, t.can]), [[6, 6], [4, 4], [1, 1]]);
   lam.moPhong('ngu');
   assert.deepEqual([xem().mo.ok, xem().mo.lyDo, xem().mo.boQua], [false, 'Chưa tới tối', false]);
   lam.dong();
@@ -982,9 +982,9 @@ test('Ingrid và Linh có hình trong bảng hình do gop-anh.mjs dựng lại l
 test('Đã về trạm (GD-154): câu việc tiếp theo nói còn thiếu gì để sửa khoang mục tiêu', async () => {
   const { ctx, g } = await moi();
   const { ui, xem } = man(ctx);
-  chuyen(ctx, 'extracted', { stacks: [dong('RES-101', 14)] });
+  chuyen(ctx, 'extracted', { stacks: [dong('RES-101', 6)] });
   ui.xemKetQua = true;
-  assert.equal(xem().mo.viec, `Còn thiếu 6 ${game.tenVat(ctx, 'RES-102')} để sửa Khoang neo.`);
-  Object.assign(g.storage.items, { 'RES-102': 6, 'RES-104': 1 });
+  assert.equal(xem().mo.viec, `Còn thiếu 4 ${game.tenVat(ctx, 'RES-102')} để sửa Khoang neo.`);
+  Object.assign(g.storage.items, { 'RES-102': 4, 'RES-104': 1 });
   assert.equal(xem().mo.viec, 'Đủ đồ sửa Khoang neo.');
 });
