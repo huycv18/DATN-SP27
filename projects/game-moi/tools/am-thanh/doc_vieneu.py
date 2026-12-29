@@ -24,10 +24,10 @@ VAI = {'Trạm Ember': (0, 4.8), 'Ingrid': (0, 5.0), 'Linh': (1, 5.5), 'Tikko': 
 
 NGHI = {'/': .2, '//': .45}  # giây nghỉ theo dấu ở cột Chỗ ngắt
 NGHI_TOI_DA = {'/': .35, '//': .8}
-THAP_HON = {'VO_LIN_26': 6, 'VO_BRA_06': 4, 'VO_BRA_07': 5}  # dB dưới mức chung, câu gốc LIN_25 và BRA_05 ở mức chung
+THAP_HON = {'VO_LIN_26': 6, 'VO_BRA_06': 4}  # dB dưới mức chung, câu gốc LIN_25 và BRA_05 ở mức chung
 
-# Ba câu máy đọc nhanh hơn kịch bản quá 20%: chỉ đổi chỗ ngắt và dấu câu đưa cho máy, không đổi chữ
-CHO_NGAT = {'VO_EMB_10': 'Không có, / tín hiệu.', 'VO_BRA_06': 'Nói lại / lần nữa... được hông?', 'VO_LIN_27': 'Có đường, / qua Rạn vụn rồi.'}
+# Hai câu máy đọc nhanh hơn kịch bản quá 20%: chỉ đổi chỗ ngắt và dấu câu đưa cho máy, không đổi chữ
+CHO_NGAT = {'VO_EMB_10': 'Không có, / tín hiệu.', 'VO_BRA_06': 'Nói lại / lần nữa... được hông?'}
 
 
 def bang_doc(them=None):

@@ -96,7 +96,7 @@ t1 = np.sin(2 * np.pi * 200 * np.arange(8000) / 8000)
 giay, nghi, muc = do_cau(np.r_[0 * t1, t1, 0 * t1[:3600], .5 * t1, 0 * t1], 8000)
 assert abs(giay - 2.45) < .03 and len(nghi) == 1 and abs(nghi[0] - .45) < .03 and abs(muc + 5) < .5
 
-THAP_HON = {'VO_LIN_26': ('VO_LIN_25', 6), 'VO_BRA_06': ('VO_BRA_05', 4), 'VO_BRA_07': ('VO_BRA_05', 5)}
+THAP_HON = {'VO_LIN_26': ('VO_LIN_25', 6), 'VO_BRA_06': ('VO_BRA_05', 4)}
 def soi(thu_muc):
     do, loi = {}, []
     for c in g.bang((g.GOC_THAT / 'ban-giao' / 'long-tieng' / 'kich-ban-thu-gd175.md').read_text(encoding='utf-8')):
@@ -118,7 +118,7 @@ def soi(thu_muc):
 
 do, loi = soi(g.GOC_THAT / 'am-thanh' / 'goc' / 'giong')
 assert not loi, '\n'.join(loi)
-print(f'đã soi {len(do)}/24 câu GD-175')
+print(f'đã soi {len(do)}/23 câu GD-175')
 print('ĐẠT test_giong')
 
 try:  # phần VieNeu chỉ chạy được bằng python của C:/Users/AHy/VieNeu-TTS
@@ -142,6 +142,6 @@ else:
     moi = g.GOC_THAT / 'ban-giao' / 'long-tieng' / 'kich-ban-thu-gd175.md'
     ten2 = v.bang_doc(moi)
     cau2 = [c for c in g.bang(moi.read_text(encoding='utf-8')) if c.get('Mã', '').startswith('VO_')]
-    assert len(cau2) == 24 and {c['Giọng'] for c in cau2} <= set(v.VAI) and all(c['Lọc'] in ('Có', 'Không') for c in cau2)
+    assert len(cau2) == 23 and {c['Giọng'] for c in cau2} <= set(v.VAI) and all(c['Lọc'] in ('Có', 'Không') for c in cau2)
     assert ten2['Cradle'] == 'crây đồ' and not [c for c in cau2 if any(t in v.chu_doc(c, ten2) for t in ten2)]
     print('ĐẠT doc_vieneu')
