@@ -158,5 +158,5 @@ Mã lớn nhất đã cấp: GD-129
 | GD-151 | game-moi | Bản web chơi được trên điện thoại bằng tay, cùng link. Đề `projects/game-moi/briefs/dot59-dien-thoai.md` | gd-ux, Tech Lead giao một Dev riêng | Sau bản 131 | bản thử đủ chương 1 (135), chờ Lead thử máy thật |  |
 | GD-152 | game-moi | Cài đặt: tỉ lệ khung hình và chế độ màn hình, cảnh phủ kín màn. Đề `projects/game-moi/briefs/dot60-ti-le-man-hinh.md` | Tech Lead giao Dev 2 | Lead xem trên điện thoại | done (bản 136), chờ Lead xem trên máy |  |
 | GD-153 | game-moi | Tiếng máy khoan đổi sang khoan đập, nghe rõ từng cặp nhịp. Đề `projects/game-moi/briefs/dot61-nhac-khoan-ui-dien-thoai.md` | Dev 1 | Lead nghe trong game | done (bản 136), chờ Lead nghe |  |
-| GD-154 | game-moi | Giao diện điện thoại cho ra game: túi đồ, HUD chạm, các bảng. Cùng đề đợt 61 | gd-ux, Art Lead, rồi Dev 2 | GDM soi hình mẫu, sau GD-152 | doing (bản 138, túi đồ đã dựng) |  |
+| GD-154 | game-moi | Giao diện điện thoại cho ra game: túi đồ, HUD chạm, các bảng. Cùng đề đợt 61 | gd-ux, Art Lead, rồi Dev 2 | GDM soi hình mẫu, sau GD-152 | bản 138, còn việc nhỏ ở 139, chờ Lead xem trên máy |  |
 | GD-155 | game-moi | Vẽ nối hai bên tranh Cảng và mép tây bến Ember cho đủ khung 3:1, phần đang có giữ nguyên từng điểm ảnh | Art Lead, sau hình mẫu GD-154 | GDM soi ở 962 x 325 và 2560 x 1080 | done (bản 137) |  |
