@@ -154,7 +154,7 @@ Ví dụ: buổi tối bạn muốn bán, bạn bấm Giờ giao thương ở UI
 | UI-14 | Ở: cảng trước phiên. Làm: chọn loại sản phẩm, phẩm cấp và số lượng tối đa, xem nguyên liệu sẽ nạp. Cảng chạy tạm thì chỉ chọn được phế liệu, hàng khác ghi "Sửa xong cảng mới bán được". Về: Quay lại, chưa trừ gì. | Mở bán |
 | UI-40 | Ở: cảng đang bán, thời gian chạy. Làm: lấy thành phẩm, giao đúng loại, bảo trì, phục vụ dịch vụ. Về: hết giờ thì sang báo cáo. | Giao hàng |
 | UI-46 | Ở: UI nhỏ cạnh thiết bị hoặc tàu. Làm: thao tác bảo trì hoặc dịch vụ, có thể từ chối dịch vụ. Về: xong hoặc rời ra. | Làm thao tác |
-| UI-43 | Ở: phiên bán vừa đóng. Làm: xem doanh thu, dịch vụ, uy tín, nguyên liệu mất. Cảng chạy tạm thì bỏ dòng Dịch vụ và Uy tín, thêm ô bình Oxy của Tikko (tối đầu tặng, sau bán theo giá Shop, khi Shop mở thì bỏ). Về: Tiếp tục. | Tiếp tục |
+| UI-43 | Ở: phiên bán vừa đóng. Làm: xem doanh thu, dịch vụ, uy tín, nguyên liệu mất. Cảng chạy tạm thì bỏ dòng Dịch vụ và Uy tín, thêm ô Tikko bán 1 bình Oxy mỗi tối, kể cả tối đầu, giá Shop 35 Tally, mua hoặc không (khi Shop mở thì bỏ). Về: Tiếp tục. | Tiếp tục |
 | UI-50 | Ở: menu. Làm: tiếp tục, mời bạn, Sổ tay, cài đặt, về menu chính. Về: Esc. | Tiếp tục |
 | UI-51 | Ở: cài đặt. Làm: chỉnh ba trang Hình ảnh, Điều khiển, Hỗ trợ, bản Unity thêm âm thanh và đổi phím. Về: Esc. | Chỉnh một mục |
 | UI-52 | Ở: đổi phím. Làm: chọn hành động, bấm phím mới. Về: Esc. | Gán phím |
@@ -458,32 +458,32 @@ flowchart TD
   D --> K["Công cụ mới: T49, T59, T50"]
 ```
 
-Phiên bán đầu (PROPOSED I-C1-06, GD-166): mở ngay tối ngày sửa xong khoang neo, ở Cảng chạy tạm một dock ([tram-va-cang.md](tram-va-cang.md) B12b). Một đơn phế liệu CGO-101 chọn sẵn, Tikko không nói tiếng người, chỉ bong bóng hình. Tàu không rời khi người chơi chưa biết làm. Hết giờ thì tối sau Tikko quay lại, kho thiếu thì được cấp đủ 1 suất, người chơi không thể kẹt (LOCKED P-GDM-13). Giao xong: Tally đầu tiên, hình vẽ, một bình Oxy tặng. Từ tối ngày 2 là bán tạm (nhiều suất, bán lại bình Oxy ở màn báo cáo) tới khi KH06 và KH07 cùng Hoạt động.
+Phiên bán đầu (PROPOSED I-C1-06, GD-166): mở ngay tối ngày sửa xong khoang neo, ở Cảng chạy tạm một dock ([tram-va-cang.md](tram-va-cang.md) B12b). Một đơn phế liệu CGO-101 chọn sẵn, Tikko không nói tiếng người, chỉ bong bóng hình. Tàu không rời khi người chơi chưa biết làm. Hết giờ thì tối sau Tikko quay lại, kho thiếu thì được cấp đủ 1 suất, người chơi không thể kẹt (LOCKED P-GDM-13). Giao xong: Tally đầu tiên, hình vẽ. Màn báo cáo mỗi tối, kể cả tối đầu, Tikko bán 1 bình Oxy giá 35 Tally. Từ tối ngày 2 là bán tạm (nhiều suất) tới khi KH06 và KH07 cùng Hoạt động.
 
 #### Kịch bản 20 phút đầu (GD-166, PROPOSED)
 
-Phút là ước tính cho người mới, chưa chơi thật. Chuyến đầu theo [map.md](map.md) 2.4.1 và `config/chuong-1/FirstTripNode.csv`. Chữ ở mục 2.13, máy chạm dùng bản chữ theo nút chạm (`dien-thoai.md` mục 4).
+Mốc phút theo sim người mới (P50 ở `tools/ket-qua/sim-chuong-1.md`: sửa neo 11, đơn đầu 14, cứu Ingrid 22. Người trung bình 9, 11, 18), phút giữa các mốc là chia ước tính, chưa chơi thật. Chuyến đầu theo [map.md](map.md) 2.4.1 và `config/chuong-1/FirstTripNode.csv`. Chữ ở mục 2.13, máy chạm dùng bản chữ theo nút chạm (`dien-thoai.md` mục 4).
 
 | Phút | Thấy | Làm | Học | Chữ | Tắt khi |
 |---|---|---|---|---|---|
 | 0 tới 1 | Cảnh tỉnh dậy, trạm đang xoay | Xem hoặc bỏ qua | Bối cảnh | T30, T01 | Cảnh xong, tới điểm sáng |
-| 1 tới 2 | Điểm sáng ở Kho rồi Cửa khí, mục tiêu "Sửa Khoang neo" | Đi, mở Cửa khí, Sẵn sàng | Đi trong trạm, ra ngoài | T02, T03 | Rời trạm |
-| 2 | Vòng sáng thứ nhất (12, 36). Phế liệu đầu nằm ngay trước nó | Bay | Bay, trượt | T04 (ưu tiên hơn T07) | Tới vòng 1 |
-| 2 | Vòng sáng thứ hai (19, 36) | Phanh trong vòng | Phanh | T05 | Dừng trong vòng |
-| 2 tới 3 | Ba phế liệu ở bến | Nhặt, mở túi | Nhặt tay, túi tính kg. 15 giây sau khi ra ngoài: Oxy | T07, T06, T11 | Nhặt 1 món, mở túi 1 lần |
-| 3 tới 4 | Bốn phế liệu vòng xuống nam (chỗ 4 đến 7), Driftmoth bay gần | Nhặt theo dấu hướng | Đi theo dấu | Không có dòng mới. Driftmoth để dạy sau khi sửa neo | |
-| 4 | Node khoan (chỗ 8) | Khoan | Khoan | T08 | Node vỡ |
-| 4 tới 5 | Phế liệu rồi hòm đầu (chỗ 9, 10) | Giữ để mở hòm | Container | T38 | Mở xong |
-| 5 | Đủ đồ và đã mở hòm: dấu hướng chỉ hành lang, cạnh hòm thứ hai | Bay về | Lối về. Oxy còn 50% thì luôn chỉ về | T09 (hoặc T62) | Về tới trạm |
-| 6 tới 7 | Khoang neo sáng, đường đi ngắn | Sửa | Vật liệu làm trạm sống lại | T12 | Sửa xong |
-| 7 tới 8 | Cảnh: trạm ngừng xoay, trời tối, một dock sáng, tàu nhỏ gọi | Xem | Phần thưởng đầu | Không chữ (cot-truyen.md) | |
-| 8 tới 9 | Màn chuẩn bị, 1 phế liệu chọn sẵn, nút Mở bán sáng | Mở bán | Nạp hàng | T21 | Mở bán |
-| 9 tới 11 | Tikko ở dock 2, bong bóng hình | Lấy thành phẩm, giao | Vòng bán hàng | T22, T23, T24 | Giao xong, thấy Tally |
-| 11 tới 12 | Báo cáo, Tikko chìa bình Oxy rồi đưa tờ hình vẽ | Đọc, nhận, Tiếp tục | Có Tally, mai bay xa hơn. Một điều chưa giải được | T26, T64, T65 | Bấm Tiếp tục |
-| 12 tới 13 | Buổi tối xong, sang ngày 2 | Ngủ | Một ngày | | |
-| 13 tới 15 | Lối tới Cinder mở | Mở bản đồ, ra ngoài | Bản đồ | T32 | Mở 1 lần |
-| 15 tới 18 | Driftmoth, rồi đòn báo trước | Bám, bắt, né | Tether, bắt sống, Dash | T13, T19, T39, T14, T31 | Làm được từng việc |
-| 18 tới 20 | Cinder, buồng ngủ phát nhịp tim | Kéo Ingrid về | Cứu người là kéo | T29, T16 | Buồng qua lối thoát |
+| 1 tới 3 | Điểm sáng ở Kho rồi Cửa khí, mục tiêu "Sửa Khoang neo" | Đi, mở Cửa khí, Sẵn sàng | Đi trong trạm, ra ngoài | T02, T03 | Rời trạm |
+| 3 | Vòng sáng thứ nhất (12, 36). Phế liệu đầu nằm ngay trước nó | Bay | Bay, trượt | T04 (ưu tiên hơn T07) | Tới vòng 1 |
+| 3 | Vòng sáng thứ hai (19, 36) | Phanh trong vòng | Phanh | T05 | Dừng trong vòng |
+| 3 tới 5 | Ba phế liệu ở bến | Nhặt, mở túi | Nhặt tay, túi tính kg. 15 giây sau khi ra ngoài: Oxy | T07, T06, T11 | Nhặt 1 món, mở túi 1 lần |
+| 5 tới 6 | Bốn phế liệu vòng xuống nam (chỗ 4 đến 7), Driftmoth bay gần | Nhặt theo dấu hướng | Đi theo dấu | Không có dòng mới. Driftmoth để dạy sau khi sửa neo | |
+| 6 | Node khoan (chỗ 8) | Khoan | Khoan | T08 | Node vỡ |
+| 6 tới 8 | Phế liệu rồi hòm đầu (chỗ 9, 10) | Giữ để mở hòm | Container | T38 | Mở xong |
+| 8 tới 9 | Đủ đồ và đã mở hòm: dấu hướng chỉ hành lang, cạnh hòm thứ hai | Bay về | Lối về. Oxy còn 50% thì luôn chỉ về | T09 (hoặc T62) | Về tới trạm |
+| 10 tới 11 | Khoang neo sáng, đường đi ngắn | Sửa | Vật liệu làm trạm sống lại | T12 | Sửa xong |
+| 11 tới 12 | Cảnh: trạm ngừng xoay, trời tối, một dock sáng, tàu nhỏ gọi | Xem | Phần thưởng đầu | Không chữ (cot-truyen.md) | |
+| 12 | Màn chuẩn bị, 1 phế liệu chọn sẵn, nút Mở bán sáng | Mở bán | Nạp hàng | T21 | Mở bán |
+| 12 tới 14 | Tikko ở dock 2, bong bóng hình | Lấy thành phẩm, giao | Vòng bán hàng | T22, T23, T24 | Giao xong, thấy Tally |
+| 14 tới 15 | Báo cáo, Tikko chìa bình Oxy kèm đồng Tally rồi đưa tờ hình vẽ | Đọc, mua hoặc không, Tiếp tục | Có Tally, tiêu được ngay. Một điều chưa giải được | T64, T65 | Bấm Tiếp tục |
+| 15 tới 16 | Mục tiêu "Nghỉ ở Buồng ngủ đông", dấu hướng tới KH01 | Đi tới KH01, Ngủ | Một ngày | `lbl.goal_sleep` | Sang ngày 2 |
+| 16 tới 18 | Lối tới Cinder mở | Mở bản đồ, ra ngoài | Bản đồ | T32 | Mở 1 lần |
+| 18 tới 20 | Driftmoth, rồi đòn báo trước | Bám, bắt, né | Tether, bắt sống, Dash | T13, T19, T39, T14, T31 | Làm được từng việc |
+| 20 tới 22 | Cinder, buồng ngủ phát nhịp tim | Kéo Ingrid về | Cứu người là kéo | T29, T16 | Buồng qua lối thoát |
 
 - Chuyến đầu thua hoặc về thiếu: chuyến sau cùng map, cùng đồ. Dòng đã làm được không hiện lại.
 - Đơn đầu hết giờ: tối sau Tikko quay lại, T21 đến T24 chỉ hiện cho việc chưa làm được.
@@ -530,9 +530,10 @@ Bảy hoạt động mở theo tình huống và mốc, không theo ngày hay H�
 | T22 | Tàu đặt đơn, kiên nhẫn chạy từ lúc đó | Tàu đầu tiên vào dock | Bong bóng trên tàu | Chỉ nhìn | Sau 8 giây hoặc lấy hàng | D-TRADE-05 |
 | T23 | Máy tự chế, bạn lấy thành phẩm | Thành phẩm đầu tiên xong | Quầy thành phẩm sáng | Bấm Lấy | Lấy được | D-TRADE-01 |
 | T24 | Giao đúng loại cho tàu đang gọi | Cầm thành phẩm đầu | Dock của tàu sáng | Đi tới, bấm Giao | Giao xong, thấy Tally | D-TRADE-21 |
-| T26 | Phiên nào cũng có báo cáo, nguyên liệu thừa mất | Báo cáo đầu tiên | Phần Mất hiện rõ, có thể bằng 0 | Đọc, bấm Tiếp tục | Bấm Tiếp tục | D-TRADE-12 |
-| T64 | Tally tiêu được ngay, mai bay xa hơn | Báo cáo tối đầu | Tikko tặng 1 bình Oxy, từ tối sau thì bán | Nhận | Bấm Tiếp tục | tram-va-cang.md B12b |
+| T26 | Phiên nào cũng có báo cáo, nguyên liệu thừa mất | Báo cáo đầu tiên của phiên đủ ba dock | Phần Mất hiện rõ, có thể bằng 0 | Đọc, bấm Tiếp tục | Bấm Tiếp tục | D-TRADE-12 |
+| T64 | Tally tiêu được ngay, mai bay xa hơn | Báo cáo tối đầu | Tikko bán 1 bình Oxy 35 Tally, mỗi tối 1 bình | Mua hoặc bỏ | Mua hoặc bấm Tiếp tục | tram-va-cang.md G86 |
 | T65 | Có điều chưa đọc được, giữ lại | Tikko đưa hình vẽ | Hình nằm trong Sổ tay | Chỉ nhìn | Sau 8 giây | cot-truyen.md |
+| T66 | Nạp thừa thì mất nguyên liệu | Mở UI-14 lần đầu khi đủ ba dock | Dòng cảnh báo mất sáng lên | Xem Menu, bấm Mở bán | Mở bán | D-TRADE-12 |
 | T51 | Biết chỗ con thú lớn | Có Linh và đã giao đơn đầu (C1.6 và C1.8) | Linh đọc hình vẽ, khu Scrapmaw mở | Đọc | Đóng thoại | D-C1-02 |
 | T28 | Van qua chương mua ở Shop | Vào Khoang liên lạc lần đầu sau đơn đầu | Van nằm đầu danh sách, giá hiện rõ | Xem, mua khi đủ Tally | Xem 1 lần | D-C1-03, D-ST-07 |
 | T48 | Buổi tối chọn bán, đi đêm hoặc bỏ qua | Pha Tối đầu tiên có đủ đi đêm (đã giao đơn đầu và Xưởng đã chạy) | UI-38 ba lựa chọn | Chọn một | Chọn xong | D-C1-07 |
@@ -970,13 +971,15 @@ Mỗi key một dòng. Giới hạn là số ký tự tối đa của chuỗi g�
 | tut.t17 | Chọn công thức rồi bấm Chế | 40 | T17 |
 | tut.t40 | Bộ kích nguồn mở được cửa này | 40 | T40 |
 | tut.t41 | Đổi ô đúng dụng cụ cho từng vật liệu | 40 | T41 |
-| tut.t21 | Nạp mà không dùng sẽ mất | 40 | T21 |
+| tut.t21 | Bấm Mở bán để đón khách | 40 | T21 |
 | tut.t22 | Tàu chờ có hạn, xem thanh trên tàu | 40 | T22 |
 | tut.t23 | {interact} lấy thành phẩm đã xong | 40 | T23 |
 | tut.t24 | {interact} giao cho tàu đúng món | 40 | T24 |
 | tut.t26 | Xem phần Mất để biết đã phí gì | 40 | T26 |
-| tut.t64 | Được tặng bình Oxy. Mai bay xa hơn | 40 | T64 |
+| tut.t64 | Tikko bán bình Oxy. Mai bay xa hơn | 40 | T64 |
 | tut.t65 | Hình của Tikko nằm trong Sổ tay | 40 | T65 |
+| tut.t66 | Nạp mà không dùng sẽ mất | 40 | T66 |
+| lbl.goal_sleep | Nghỉ ở Buồng ngủ đông | 30 | UI-10 |
 | lbl.hint_off | Tắt gợi ý | 16 | T30 |
 | tut.t51 | Đã biết chỗ con thú lớn | 40 | T51 |
 | tut.t28 | Shop có van cần cho động cơ | 40 | T28 |
