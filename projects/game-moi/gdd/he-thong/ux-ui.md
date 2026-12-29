@@ -222,7 +222,7 @@ Luật chơi của Oxy, ngạt, Cargo và Toolbelt nằm ở [nguoi-choi.md](ngu
 | HUD-14 | Vòng thao tác giữ | Quanh nhân vật | Khi giữ mở container, kéo, chia Oxy, trao đồ, lấy Oxy, bắt tay, kích Recall, dùng bình | Vòng đầy dần, chữ nêu cách hủy | Vòng, chữ |
 | HUD-11 | Tên khu và môi trường | Trên giữa | Qua ranh khu | Tên khu hiện 2 giây | Chữ |
 | HUD-13 | Mục tiêu | Dưới Minimap | Chương 1 | Một dòng mục tiêu hiện tại của Sổ tay | Chữ |
-| HUD-22 | Ô buổi | Trái nút Tạm dừng (máy tính: trái Minimap) | Ngoài không gian | Hình buổi của chuyến đang đi và "Ngày {n}". Không nhấp nháy, không đếm giờ | Hình, chữ |
+| HUD-22 | Thẻ buổi lúc bay | Máy tính: trái Minimap. Điện thoại: trái nút Tạm dừng | Ngoài không gian | Máy tính dùng thẻ HTR-02. Điện thoại thu còn hình buổi và "Ngày {n}" | Hình, chữ |
 | HUD-08 | Số ping còn | Dưới phải | Khi có ping đang hiện | "Ping {n}" | Chữ |
 | HUD-16 | Bánh ping | Quanh nhân vật | Khi giữ phím ping | Bốn ô có biểu tượng và chữ. Thả mà chưa chọn là hủy. Không dừng thời gian | Biểu tượng, chữ |
 
@@ -317,61 +317,37 @@ Luật Giờ giao thương ở [tram-va-cang.md](tram-va-cang.md), giá và Tall
 | ID | Phần tử | Vị trí | Nội dung và số | Tín hiệu không dựa vào màu |
 |---|---|---|---|---|
 | HTR-01 | Xác nhận cả nhóm | Giữa trên | Danh sách người online kèm tick. Ai chưa Ready hiện tên, host thấy thêm nút Mời ra (LOCKED D-GDD-06). Một mình thì bỏ qua hộp này | Tick, chữ |
-| HTR-02 | Buổi trong ngày | Trên trái ở UI-10, thay chữ "pha Tối" cạnh tên trạm | Số ngày, ba ô Sáng, Chiều, Tối và một dòng nói còn mấy chuyến. Chi tiết ở mục "Buổi trong ngày" ngay dưới | Hình riêng mỗi buổi, hình và chữ lý do, ô đang ở to hơn |
+| HTR-02 | Thẻ buổi | Trên trái ở UI-10, thay chữ "pha Tối" cạnh tên trạm | "Ngày {n}" và ba hình Sáng, Chiều, Tối, chi tiết ở mục "Buổi trong ngày" ngay dưới | Hình riêng mỗi buổi, buổi đang ở to hơn và kèm tên |
 | HTR-03 | Đã lưu | Góc dưới phải | "Đã lưu" sau mỗi điểm tự lưu (khung K23) | Chữ, biểu tượng |
 | HTR-04 | Trạng thái phòng | Trên cửa phòng | Hỏng, Cần người phụ trách, Hoạt động | Biểu tượng khóa, ánh sáng |
 | HTR-05 | Ready thu gọn | Dưới mục tiêu ở UI-10 | Số người Ready trên số online, tên từng người theo màu slot, host có nút Mời ra. Hiện từ lúc có người Ready tới khi cả nhóm đi (D-UX-01) | Tick, hình slot, chữ |
 
 #### Buổi trong ngày (HTR-02, HUD-22, GD-178, PROPOSED)
 
-Liếc là biết ngày mấy, buổi nào, còn mấy chuyến. Buổi đổi theo việc người chơi làm (R02-DAY, K22), nên không có đồng hồ kim hay thanh thời gian. Hình: `ux/wireframe-png/hud-buoi/` (962x325 và 1920x1080).
+Đơn giản như Dave the Diver (Lead 2026-12-29): chỉ nói ngày mấy và buổi nào. Không kết quả chuyến, không biểu tượng việc làm, không dòng giải thích, ngày 1 không có gì riêng. Hình: `ux/wireframe-png/hud-buoi/`.
 
-| Ô | Đang ở (to, nền kem, viền cam) | Chưa tới (mờ) | Đã dùng (nền tối, nhỏ) |
-|---|---|---|---|
-| Sáng: nửa mặt trời mọc | tên, dấu cửa đi ra, "Ra ngoài" | tên, dấu cửa đi ra | dấu lý do và chữ |
-| Chiều: mặt trời tròn | như Sáng | như Sáng | dấu lý do và chữ |
-| Tối: trăng liềm | tên, dấu quầy, "Bán hàng", đã mở đi đêm thì "Bán, đi đêm" | tên, dấu quầy, đã mở đi đêm thì thêm dấu cửa đi ra | dấu lý do và chữ |
+Một thẻ: "Ngày {n}" rồi ba hình Sáng (mặt trời mọc), Chiều (mặt trời), Tối (trăng), dùng hình ở `ban-giao/art/hud-buoi.md`.
 
-| Lý do đã dùng | Dấu | Chữ |
-|---|---|---|
-| Chuyến về được, kể cả đi đêm | dấu tích | Đã về |
-| Ô Tối, phiên bán đã đóng | dấu tích | Đã bán |
-| Chuyến thất bại | dấu X | Thất bại |
-| Bỏ qua | hai mũi nhọn | Bỏ qua |
-| Buổi đã dùng để sửa neo | cờ lê | Sửa neo |
-
-Dòng dưới dải (máy tính và điện thoại cùng chữ):
-
-| Lúc | Chữ |
+| Buổi | Cách hiện |
 |---|---|
-| Sáng | Còn 2 chuyến trước khi tối |
-| Chiều | Còn 1 chuyến trước khi tối |
-| Tối, chưa mở đi đêm | Tối: mở cảng bán hàng |
-| Tối, đã mở đi đêm | Tối: bán hàng hoặc đi đêm |
-| Đã xong buổi tối | Hết ngày. Về Buồng ngủ đông |
-| Buổi chiều, neo chưa sửa và kho đã đủ đồ | Chiều nay: sửa Khoang neo |
-| Ngày 1, buổi tối | Tối: Tikko ghé cảng |
+| Đang ở | ô nền kem viền cam, hình và tên buổi |
+| Đã qua | chỉ hình, mờ |
+| Chưa tới | chỉ hình, trong vòng viền nhạt |
 
-Cờ lê (ô Chiều đang ở mang "Sửa neo" thay "Ra ngoài") và dòng "Chiều nay: sửa Khoang neo" chỉ hiện khi neo chưa sửa và kho đã đủ đồ, thường là chiều ngày 1. Chưa đủ đồ, và cả buổi sáng ngày 1, thì hiện như ngày thường.
+Xong việc buổi tối thì ô Tối vẫn là ô đang ở cho tới khi ngủ.
 
-Chỗ đặt:
-
-| Phần tử | 962 x 325 | 1920 x 1080 |
+| Phần tử | 962 x 325 | 1920 x 1080 (gấp 1,6) |
 |---|---|---|
-| Dải HTR-02 | x L+12, y 6, rộng tới 300 (ô đang ở 100, ô khác 68), cao 52. Dòng chữ dưới, y 62 tới 86. Bỏ tên trạm | ngay phải tên trạm, x 420, y 27, cỡ gấp 1,6 |
-| Ô HUD-22, 64 x 40 | tâm 718, 32 | trái Minimap, y 42, cỡ gấp 1,6 |
+| Thẻ ở trạm (HTR-02) | x L+12, y 6, cao 44, rộng khoảng 230. Bỏ tên trạm | ngay phải tên trạm, x 420, y 27 |
+| Thẻ lúc bay (HUD-22) | thu còn hình và ngày, 64 x 40, tâm 718, 32 | thẻ đầy đủ, ngay trái Minimap, y 42 |
 
-Chữ nhỏ nhất: 13 px ở 962x325, kể cả nhãn "Ngày" trên HUD-22 (số ngày 22). Ở 1080p gấp 1,6 nên chữ nhỏ nhất 20,8 px, đạt sàn 20 px (mục trợ năng). Dải và dòng dưới nó thuộc vùng HUD: thẻ phòng đang đứng trượt xuống dưới mép dưới của dải, không nằm khuất sau nó.
+Chữ nhỏ nhất 13 px ở 962x325, 20,8 px ở 1080p (sàn 20 px). Thẻ thuộc vùng HUD: thẻ phòng đang đứng trượt xuống dưới nó.
 
-Lúc đổi buổi (sau báo cáo chuyến, về tới trạm): màn tối 60%, dải ra giữa màn, khung đang ở trượt sang ô kế trong 0,4 giây, một dòng chữ bên dưới. Tự tắt sau 1,8 giây, chạm hoặc bấm phím bất kỳ là qua. Cài đặt giảm chuyển động thì không trượt. Chữ: "Đã sang chiều. Còn 1 chuyến trước khi tối", "Trời tối. Ra cảng mở bán", đã mở đi đêm thì "Trời tối. Bán hàng hoặc đi đêm". Không chạy khi đã có cảnh sửa neo (ngày 1 chưa sửa được neo mà sang chiều thì vẫn chạy), hết ngày dùng màn lật ngày đang có.
+Lúc đổi sang chiều hoặc tối (về tới trạm): ô sáng trên thẻ chuyển sang hình kế, chữ "Buổi chiều" hoặc "Buổi tối" hiện giữa màn 1,2 giây rồi tắt. Không tối màn, không câu giải thích, chạm là qua. Cài đặt giảm chuyển động thì ô đổi ngay, không trượt. Hết ngày dùng màn lật ngày đang có.
 
-Cửa khí (UI-11), dòng đầu bảng, kèm dòng nhỏ "Thất bại cũng mất buổi":
+Cửa khí (UI-11), đầu bảng: "Chuyến sáng", "Chuyến chiều" hoặc "Chuyến đêm".
 
-| Chuyến | Chữ |
-|---|---|
-| Sáng | Chuyến sáng. Về là sang chiều |
-| Chiều | Chuyến chiều. Về là trời tối |
-| Đêm | Chuyến đêm. Về là hết ngày |
+Việc ban ngày ra ngoài được hai chuyến chỉ nói một lần, ở câu dạy T67.
 
 #### Đi trong trạm: tên phòng và dấu mục tiêu (UI-10, PROTOTYPE, bản web 133)
 
@@ -379,7 +355,7 @@ Luật cửa mở đóng ở [tram-va-cang.md](tram-va-cang.md) A1.
 
 | Phần tử | Luật |
 |---|---|
-| Thẻ phòng đang đứng | Ghim trên nóc phòng, khuất dưới HUD (kể cả dải buổi HTR-02) thì trượt theo mép |
+| Thẻ phòng đang đứng | Ghim trên nóc phòng, khuất dưới HUD (kể cả thẻ buổi HTR-02) thì trượt theo mép |
 | Thẻ ở cửa | Tên phòng bên kia, trên đầu người, hiện từ 2,5 u và ẩn khi quá 2,7 u. Chỉ cửa gần nhất. Vừa đi qua cửa nào thì thẻ cửa đó ẩn tới khi đi xa. Phòng hỏng thêm dấu hỏng |
 | Dấu mục tiêu | Dẫn từng cửa. Đang ở phòng khác: đặt ở cửa ra, kèm "Tới: <phòng>". Ở Trung tâm: đặt ở cửa phòng đích kèm tên. Ngoài khung thì ghim mép màn về phía cửa đó |
 | Bấm để tự đi | Bấm bảng tên (kể cả bảng ghim ở mép màn) hoặc nóc phòng thì nhân vật tự đi tới |
@@ -562,7 +538,7 @@ Bảy hoạt động mở theo tình huống và mốc, không theo ngày hay H�
 | T62 | Nửa Oxy thì tính đường về | Oxy 50% lần đầu | Không dựng riêng | Chỉ nhìn dòng "Oxy còn nửa. Tính đường về đi." | Sau 8 giây | D-EXP-05, PROPOSED chờ người chơi thử |
 | T63 | Còn một phần tư thì về | Oxy 25%, lần nào cũng hiện | Không dựng riêng | Chỉ nhìn dòng "Oxy sắp hết. Về ngay!" | Sau 8 giây hoặc đã về | D-EXP-05, PROPOSED chờ người chơi thử |
 | T32 | Bản đồ chỉ hiện thứ đã thấy | Chuyến sau khi sửa neo | Lối tới Cinder mở | Mở World Map | Mở 1 lần | D-EXP-49 |
-| T67 | Ban ngày có hai chuyến | Ngày 2, buổi sáng, trong trạm, lần đầu có đủ hai chuyến ban ngày | Mũi tên chỉ vào dải HTR-02 | Chỉ nhìn | Sau 8 giây hoặc khi rời trạm | R02-DAY, PROPOSED |
+| T67 | Ban ngày có hai chuyến | Ngày 2, buổi sáng, trong trạm, lần đầu có đủ hai chuyến ban ngày | Mũi tên chỉ vào thẻ HTR-02 | Chỉ nhìn | Sau 8 giây hoặc khi rời trạm | R02-DAY, PROPOSED |
 | T13 | Tether gây sát thương và giữ con vật | Driftlife đầu tiên trong tầm, sau khi đã sửa neo | Một Driftmoth, hiền | Ngắm, giữ nút dùng | Bám trúng 1 lần | D-EXP-15, D-EXP-16 |
 | T19 | Bắt sống hơn bắn chết | Vòng bắt đầu đầy lần đầu | Cùng con hoặc con kế | Giữ tới khi đầy vòng | Bắt được 1 con, hoặc sau lần chết đầu | D-C1-14 |
 | T39 | Lệch thì còn kịp kéo lại | Lần lệch đầu tiên | Không dựng riêng | Bẻ ngắm theo con vật | Kéo lại được, hoặc thoát | D-EXP-20 |
@@ -1009,28 +985,11 @@ Mỗi key một dòng. Giới hạn là số ký tự tối đa của chuỗi g�
 | tut.t12 | Đủ vật liệu thì xác nhận sửa | 40 | T12 |
 | tut.t32 | {map} mở bản đồ | 40 | T32 |
 | tut.t67 | Hôm nay bay được 2 chuyến trước khi tối | 40 | T67 |
-| lbl.day.left2 | Còn 2 chuyến trước khi tối | 30 | HTR-02 |
-| lbl.day.left1 | Còn 1 chuyến trước khi tối | 30 | HTR-02 |
-| lbl.day.eve | Tối: mở cảng bán hàng | 30 | HTR-02 |
-| lbl.day.eve_night | Tối: bán hàng hoặc đi đêm | 30 | HTR-02 |
-| lbl.day.over | Hết ngày. Về Buồng ngủ đông | 30 | HTR-02 |
-| lbl.day.d1_noon | Chiều nay: sửa Khoang neo | 30 | HTR-02 |
-| lbl.day.d1_eve | Tối: Tikko ghé cảng | 30 | HTR-02 |
-| lbl.cell.trip | Ra ngoài | 10 | HTR-02 |
-| lbl.cell.sell | Bán hàng | 10 | HTR-02 |
-| lbl.cell.sell_night | Bán, đi đêm | 12 | HTR-02 |
-| lbl.used.back | Đã về | 10 | HTR-02 |
-| lbl.used.sold | Đã bán | 10 | HTR-02 |
-| lbl.used.fail | Thất bại | 10 | HTR-02 |
-| lbl.used.skip | Bỏ qua | 10 | HTR-02 |
-| lbl.used.repair | Sửa neo | 10 | HTR-02 |
-| toast.phase.noon | Đã sang chiều. Còn 1 chuyến trước khi tối | 44 | HTR-02 |
-| toast.phase.eve | Trời tối. Ra cảng mở bán | 40 | HTR-02 |
-| toast.phase.eve_night | Trời tối. Bán hàng hoặc đi đêm | 40 | HTR-02 |
-| lbl.gate.morning | Chuyến sáng. Về là sang chiều | 36 | UI-11 |
-| lbl.gate.noon | Chuyến chiều. Về là trời tối | 36 | UI-11 |
-| lbl.gate.night | Chuyến đêm. Về là hết ngày | 36 | UI-11 |
-| lbl.gate.fail | Thất bại cũng mất buổi | 30 | UI-11 |
+| toast.phase.noon | Buổi chiều | 12 | HTR-02 |
+| toast.phase.eve | Buổi tối | 12 | HTR-02 |
+| lbl.gate.morning | Chuyến sáng | 16 | UI-11 |
+| lbl.gate.noon | Chuyến chiều | 16 | UI-11 |
+| lbl.gate.night | Chuyến đêm | 16 | UI-11 |
 | tut.t13 | Giữ {tool} để Tether bám con vật | 40 | T13 |
 | tut.t19 | Giữ bám tới khi đầy vòng để bắt | 40 | T19 |
 | tut.t39 | Vòng rung: ngắm theo trước khi thoát | 40 | T39 |
