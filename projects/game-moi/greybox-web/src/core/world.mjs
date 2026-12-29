@@ -119,6 +119,7 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
   };
   applyCameraParams();
   let dauTruong = 0; // 0 là khung thường, 1 là khung trận boss, chuyển dần
+  let lui = 0; // màn chạm: 0 khung pha 1, 1 khung pha 2 (2.10), lùi trong 2 giây Scrapmaw rời tổ
 
   const step = (input) => {
     Object.assign(ctx.input, emptyInput(), input);
@@ -149,7 +150,12 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
       const tam = sung && !giamChuyenDong() ? weaponStats(ctx, sung)?.EffectiveRange : 0;
       const boss = bossDangDanh(ctx);
       dauTruong += ((boss ? 1 : 0) - dauTruong) * Math.min(1, DT / 0.5);
-      if (!camera.userSize) camera.size += Math.max(0, (soCham(ctx, 'BossSize') ?? BOSS_CAMERA_SIZE) - camera.size) * dauTruong;
+      // Hết trận thì giữ lui để khung thu về một mạch theo dauTruong, thu xong mới xóa.
+      if (boss) lui = Math.max(0, Math.min(1, lui + (boss.state === 'p1' ? -DT : DT) / 2));
+      else if (dauTruong < 0.01) lui = 0;
+      const khung1 = soCham(ctx, 'BossSize'); // null là máy tính
+      const khung = khung1 === null ? BOSS_CAMERA_SIZE : khung1 + (soCham(ctx, 'BossSize2') - khung1) * lui * lui * (3 - 2 * lui);
+      if (!camera.userSize) camera.size += Math.max(0, khung - camera.size) * dauTruong;
       let truot;
       if (xaCo === null) truot = boss ? truotVeBoss(ctx.player, boss) : truotNgam(camera, ctx.player, ctx.input, Number(tam)) ?? truotVeTram(ctx.map, ctx.player);
       else {

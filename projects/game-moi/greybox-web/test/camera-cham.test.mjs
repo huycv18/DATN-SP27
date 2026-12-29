@@ -219,3 +219,38 @@ test('cùng ván cùng phím ra kết quả như nhau ở hai size', async () =>
   assert.equal(await chay(true), await chay(false));
   datManCham(false);
 });
+
+test('màn chạm: pha 2 Scrapmaw lùi khung 4,6 ra 5,2 một mạch trong 2 giây, đánh lại về 4,6, máy tính giữ 6', async () => {
+  const t = await thu(true);
+  t.ctx.map = { scene: 'cinder' };
+  const boss = (state) => { t.ctx.boss = state && { state, x: 30, z: 12, core: { x: 30, z: 12 } }; };
+  Object.assign(t.ctx.player, { x: 30, z: 12 });
+  const co = [];
+  const chay = (giay) => { for (let i = 0; i < giay * 50; i++) { t.bay(0, 0, 0.02); co.push(t.ctx.camera.size); } return co.at(-1); };
+  boss('p1');
+  gan(chay(8), 4.6, 1e-3);
+  co.length = 0;
+  boss('transition');
+  gan(chay(1), 4.9, 0.01, 'nửa đường');
+  gan(chay(1), 5.2, 1e-3, 'xong lúc hết chuyển pha');
+  boss('p2');
+  gan(chay(3), 5.2, 1e-3);
+  assert.ok(co.every((s, i) => !i || (s >= co[i - 1] - 1e-9 && s - co[i - 1] < 0.01)), 'chỉ lùi ra, không giật');
+  boss('p1'); // đánh lại
+  gan(chay(3), 4.6, 1e-3);
+  boss('p2');
+  chay(3);
+  co.length = 0;
+  boss(null); // hết trận: thu về khung thường một mạch, không phóng ra lại
+  gan(chay(6), 3.6, 1e-3);
+  assert.ok(co.every((s, i) => !i || s <= co[i - 1] + 1e-9), 'chỉ thu vào');
+  boss('p1');
+  gan(chay(8), 4.6, 1e-3, 'trận sau bắt đầu ở khung pha 1');
+
+  const pc = await thu(false);
+  pc.ctx.map = { scene: 'cinder' };
+  Object.assign(pc.ctx.player, { x: 30, z: 12 });
+  pc.ctx.boss = { state: 'p2', x: 30, z: 12, core: { x: 30, z: 12 } };
+  pc.bay(0, 0, 8);
+  gan(pc.ctx.camera.size, 6, 1e-3);
+});
