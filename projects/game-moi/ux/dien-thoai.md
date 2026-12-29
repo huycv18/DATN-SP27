@@ -31,12 +31,11 @@ Tọa độ là tâm phần tử (x, y), px. L, R là mép an toàn trái phải
 | Toolbelt 4 ô | ô 48 x 48, hở 4 | giữa, B-4 | x 320 tới 524, y 341 | x 355 tới 559, y 367 |
 | Cần trái (bóng mờ khi chưa chạm) | đế 112 (19), núm 48 | L+60, B-72 | 107, 297 | 92, 324 |
 | Cần phải | đế 112, núm 48 | R-60, B-72 | 737, 297 | 823, 324 |
-| Dash | 64 x 56 (11 x 9,7) | R-153, B-35 | 644, 334 | 730, 361 |
-| Phanh | 64 x 56 (11 x 9,7) | R-145, B-107 | 652, 262 | 738, 289 |
+| Dash | 64 x 56 (11 x 9,7) | R-156, B-92 | 641, 277 | 727, 304 |
 | Nút ngữ cảnh | 128 x 52 | R-68, B-169 | 729, 200 | 815, 227 |
 
 - Vùng ngón cái trái: x từ L tới L+270, y dưới 90. Đặt ngón ở đâu trong đó thì cần hiện ở đó.
-- Vùng ngón cái phải: x từ R-270 tới R, y dưới 140, trừ ba nút.
+- Vùng ngón cái phải: x từ R-270 tới R, y dưới 140, trừ hai nút.
 - Vùng cấm đặt nút: hai dải tai thỏ, dải vạch dưới, ô giữa 260 x 180 quanh nhân vật.
 - Cảnh báo Oxy (HUD-21): viền bốn góc như PC, chữ đặt giữa trên, y 20. Không đè nút nào.
 - Màn cao dưới 360 px thì dòng mục tiêu chuyển sang trái, ngay dưới Oxy (GD-154, mục 1b).
@@ -52,13 +51,13 @@ Cỡ 962 x 325 là vùng chơi trên máy Lead. Lề giả định trái phải 
 | Mục tiêu, một dòng, rộng tối đa 200 | dưới Oxy, y 62 | chỗ ô kg cũ, còn trên vùng cần trái (y từ 90) |
 | Minimap, Tạm dừng | 866, 48 và 778, 32 | như cũ |
 | Nút ngữ cảnh | 862, 140 | đỉnh 114, không đè Minimap |
-| Phanh, Dash | 785, 202 và 777, 274 | 64 x 56 |
+| Dash | 774, 217 | 64 x 56. Một mình trên đường chéo phía trên trái cần phải, cách vành cần 8 px (GD-172) |
 | Cần phải | 870, 237 | |
 | Túi đồ | 708, 271 | |
 | Toolbelt | x 379 tới 583, y 281 | |
 
 - **Túi đồ rời góc trái sang ngón phải.** Ở góc trái thì mở túi phải nhấc ngón đang bay. Nút là hình túi có mức đầy dâng theo kg, số "14/30" cỡ 14, kg làm tròn xuống (30/30 chỉ hiện khi đầy thật), số lẻ xem trong túi. Đầy thì viền vàng và dấu ▲.
-- Phanh, Dash là hình, chữ 14 ở dưới hình, trong cùng nút 64 x 56.
+- Dash là hình, chữ 14 ở dưới hình, trong cùng nút 64 x 56. Ở trạm, nút Chạy đứng cùng cột với Dash (R-156), trên thanh nút của trạm.
 - Nút bình Oxy là hình bình và số bình còn (ví dụ 2), không ghi chữ "Bình".
 - Cần: đang nghỉ mờ, đang giữ thì viền sáng.
 - Đọc trên nền sáng (cảnh phủ kín hai bên, GD-152): mọi chữ và hình HUD nằm trên tấm nền đặc từ 85% (navy `#1B2050`), viền sáng 2 px và viền tối ngoài 1 px (`#0C0F2C`). Không đặt chữ thẳng lên cảnh, kể cả mục tiêu và cảnh báo. Cần đang nghỉ mờ 45% nhưng viền tối giữ 100%. Chữ `#EAF1FF` trên nền này, dưới là trắng, còn tương phản khoảng 8:1 (tính).
@@ -89,8 +88,8 @@ Góc lệch e là góc giữa hướng kéo và hướng tới mục tiêu. Góc
 
 Đang giữ luồng, ngón được lệch tới dung sai của loài chia 0,4: DL-G02 35 độ, DL-G05 40, DL-G04 45, DL-G01 50. Thứ tự khó dễ giữ như PC. Grace, tầm và thời gian bắt không đổi.
 
-### Dash, Phanh, ô Toolbelt
-- Dash bấm một lần. Không đủ Oxy thì nút mờ, có dấu ✕. Phanh giữ.
+### Dash, ô Toolbelt
+- Dash bấm một lần. Không đủ Oxy thì nút mờ, có dấu ✕. Không có nút phanh, thả cần trái là tự hãm (GD-172).
 - Chạm ô Toolbelt là đổi đồ. Ô đang cầm viền cam.
 
 ### Nút ngữ cảnh
@@ -109,10 +108,10 @@ Góc lệch e là góc giữa hướng kéo và hướng tới mục tiêu. Góc
 - Cài đặt "Bấm phím" (bấm một lần thay cho giữ) áp cả cho nút này và cần phải.
 
 ### Scrapmaw
-Dash và Phanh luôn hiện. Nút ngữ cảnh chỉ hiện khi có việc. Không thêm thanh máu hay bảng phase (LOCKED D-EXP-30).
+Dash luôn hiện. Nút ngữ cảnh chỉ hiện khi có việc. Không thêm thanh máu hay bảng phase (LOCKED D-EXP-30).
 
 ### Cảng, lúc giao hàng
-- Chỉ có cần trái, nút ngữ cảnh, và nút Từ chối (48, trên nút ngữ cảnh) khi đứng ở dock có dịch vụ. Cần phải, Dash, Phanh ẩn.
+- Chỉ có cần trái, nút ngữ cảnh, và nút Từ chối (48, trên nút ngữ cảnh) khi đứng ở dock có dịch vụ. Cần phải, Dash ẩn.
 - Chữ nút nêu đúng việc và đích: "Lấy Gel Oxy", "Giao tàu 2", "Giữ: Nén rác", "Giữ: Làm mát", "Giữ: Nạp".
 - Nạp năng lượng: giữ rồi thả trong vùng sáng. Thanh vẽ ở trên tàu nên ngón không che.
 - Bảng chẩn đoán: chạm thẳng module, ô tối thiểu 48.
@@ -165,7 +164,7 @@ Bảng neo mép phải. Cỡ và mảnh theo `ban-giao/art/ui-dien-thoai.md` (r�
 | Đóng | nút dưới cột lưới, tâm R-222, B-38, đúng chỗ nút túi. Một chỗ vừa mở vừa đóng |
 | Chạm ra ngoài | đóng. Trừ vùng cần trái (x dưới L+270): chạm ở đó là bay |
 | Mở, đóng | trượt từ phải 0,15 giây, Giảm chuyển động thì hiện ngay. Thời gian vẫn chạy |
-| Đang mở | cần trái, Oxy, mục tiêu, cảnh báo còn. Minimap, Tạm dừng (bảng phủ đúng chỗ), cần phải, Dash, Phanh, nút ngữ cảnh, Toolbelt ẩn. Đang giữ luồng hay khoan thì nhả |
+| Đang mở | cần trái, Oxy, mục tiêu, cảnh báo còn. Minimap, Tạm dừng (bảng phủ đúng chỗ), cần phải, Dash, nút ngữ cảnh, Toolbelt ẩn. Đang giữ luồng hay khoan thì nhả |
 | Bình Oxy mang theo | hiện thành một ô trong lưới (hình `CON-101`, số bình còn), xếp cuối, vì kg của bình đã tính vào túi. Chọn ô này thì cột việc ghi tên, "Dùng nút bình", không có − + và nút Thả (bình không thả được, giữ như hiện nay). Chỉ còn bình thì ô bình được chọn sẵn. Dùng hết thì ô biến mất |
 | Lỗi | đang ngạt hay hết chuyến: Thả mờ, dòng lý do thay dòng "Trống {x} kg". Túi trống (không món nào, không bình nào): hình khoang rỗng, "Túi trống", "Trống {x} kg", không có nút Thả |
 
@@ -295,7 +294,7 @@ Giữ nguyên câu `tut.*`, chỉ đổi bảng tên phím (`data/chi-dan.mjs` `
 | `{move}` | W A S D | Cần trái |
 | `{tool}` | Chuột trái | Cần phải |
 | `{interact}` | E | tên nút ngữ cảnh đang hiện |
-| `{dash}`, `{brake}` | Shift, Space | Dash, Phanh |
+| `{dash}` | Shift | Dash |
 | `{bag}` | Tab | Cargo |
 | `{map}` | M | Bản đồ nhỏ |
 | `{notebook}` | J | Sổ tay |
@@ -306,7 +305,7 @@ Câu viết cứng tên phím, cần bản chạm (chữ đề xuất, chưa th�
 
 | Đang là | Màn chạm |
 |---|---|
-| UI_TIP_01 | Chạm Dash để lướt, giữ Phanh để dừng |
+| UI_TIP_01 | Chạm Dash để lướt, thả cần để dừng |
 | UI_TIP_03 | Giữ Về trạm ở Recall Beacon để về |
 | UI_TIP_04 | Chạm Cargo xem túi, chạm bản đồ nhỏ để mở |
 | UI_SLEEP_NEXT | Chạm để chơi tiếp |
@@ -325,7 +324,7 @@ Ba bước dạy, mỗi bước xong bằng việc làm thật, không bằng n�
 | 2 Ngắm và dùng đồ | node đầu (T08) | mũi tên từ cần phải về node. "Kéo cần phải về phía quặng, giữ cho vỡ" | node vỡ |
 | 3 Nút ngữ cảnh | vật rơi đầu (T07) | nút Nhặt nhấp nháy. "Nút này đổi theo việc trước mặt" | nhặt xong |
 
-Dash và Phanh dạy ở đúng câu PC đang dạy.
+Dash dạy ở đúng câu PC đang dạy.
 
 ## 5. Nghiệm thu bước sau
 - Hai cỡ 844 x 390, 915 x 412 và cao 320: không nút nào đè nhau, đè Oxy, cảnh báo hay nhân vật.

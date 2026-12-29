@@ -413,7 +413,6 @@ Bảng này là bảng phím mặc định duy nhất của game. GDD khác link
 | Bắn hoặc dùng dụng cụ (giữ để Tether bám) | Chuột trái | RT | Ngoài không gian |
 | Chọn ô Toolbelt | 1 đến 4, bánh xe | D-pad trái và phải | Ngoài không gian |
 | Dash | Shift trái | RB | Ngoài không gian |
-| Phanh | Space | LT | Ngoài không gian |
 | Tương tác (bấm nhặt, giữ mở, kéo, trao đồ, lấy Oxy, bắt tay, về trạm ở hành lang) | E | A | Mọi nơi |
 | Từ chối dịch vụ | R | B | Cảng |
 | Thả món | R | X | Cargo đang mở |
@@ -468,8 +467,7 @@ Mốc phút theo sim người mới (P50 ở `tools/ket-qua/sim-chuong-1.md`: s�
 |---|---|---|---|---|---|
 | 0 tới 1 | Cảnh tỉnh dậy, trạm đang xoay | Xem hoặc bỏ qua | Bối cảnh | T30, T01 | Cảnh xong, tới điểm sáng |
 | 1 tới 3 | Điểm sáng ở Kho rồi Cửa khí, mục tiêu "Sửa Khoang neo" | Đi, mở Cửa khí, Sẵn sàng | Đi trong trạm, ra ngoài | T02, T03 | Rời trạm |
-| 3 | Vòng sáng thứ nhất (12, 36). Phế liệu đầu nằm ngay trước nó | Bay | Bay, trượt | T04 (ưu tiên hơn T07) | Tới vòng 1 |
-| 3 | Vòng sáng thứ hai (19, 36) | Phanh trong vòng | Phanh | T05 | Dừng trong vòng |
+| 3 | Vòng sáng (12, 36). Phế liệu đầu nằm ngay trước nó | Bay, buông để dừng | Bay, thả tay là tự hãm | T04 (ưu tiên hơn T07) | Tới vòng |
 | 3 tới 5 | Ba phế liệu ở bến | Nhặt, mở túi | Nhặt tay, túi tính kg. 15 giây sau khi ra ngoài: Oxy | T07, T06, T11 | Nhặt 1 món, mở túi 1 lần |
 | 5 tới 6 | Bốn phế liệu vòng xuống nam (chỗ 4 đến 7), Driftmoth bay gần | Nhặt theo dấu hướng | Đi theo dấu | Không có dòng mới. Driftmoth để dạy sau khi sửa neo | |
 | 6 | Node khoan (chỗ 8) | Khoan | Khoan | T08 | Node vỡ |
@@ -498,8 +496,7 @@ Bảy hoạt động mở theo tình huống và mốc, không theo ngày hay H�
 | T01 | Mình điều khiển được, trạm đang hỏng | Sau cảnh tỉnh dậy, cả người vào sau | Chỉ Buồng ngủ đông, Cửa khí, Kho dùng được. Điểm sáng ở Kho | Đi tới điểm sáng | Tới điểm sáng | chuong-1.md mục 1 |
 | T02 | Luôn biết việc kế tiếp | Tới điểm sáng | Mục tiêu "Sửa Khoang neo" ở góc phải | Mở Sổ tay một lần, không bắt buộc | Sau 8 giây | cot-truyen.md |
 | T03 | Ra ngoài là chọn đồ rồi cả nhóm sẵn sàng | Đứng ở Cửa khí lần đầu | Toolbelt có sẵn Plasma Tether và Mining Drill | Mở Cửa khí, bấm Ready | Rời trạm | D-EXP-65, D-C1-16 |
-| T04 | Bay trực tiếp, buông thì trượt nhẹ | Ra ngoài lần đầu, hiện trước mọi dòng khác ngoài kia | Vùng gần lối thoát, vòng sáng cách 12 u, không hazard | Bay tới vòng | Tới vòng | D-EXP-01 |
-| T05 | Phanh để dừng đúng chỗ | Trượt quá vòng đầu | Vòng thứ hai nhỏ hơn | Giữ phanh | Dừng trong vòng | D-EXP-01 |
+| T04 | Bay trực tiếp, buông thì tự hãm và dừng | Ra ngoài lần đầu, hiện trước mọi dòng khác ngoài kia | Vùng gần lối thoát, vòng sáng cách 12 u, không hazard | Bay tới vòng | Tới vòng | D-EXP-01 |
 | T06 | Oxy vừa là thời gian vừa là mạng | 15 giây sau khi ra ngoài | Thanh Oxy sáng viền | Chỉ nhìn | Sau 8 giây hoặc nhặt món đầu | K1 |
 | T07 | Nhặt bằng tay, không tự hút | Phế liệu rời đầu tiên trong 2 u | Ba mảnh phế liệu trôi | Bấm Tương tác | Nhặt được 1 món | D-EXP-09 |
 | T11 | Cargo tính bằng kg | Sau món thứ ba | Cargo có từ 2 loại | Mở Cargo | Mở Cargo một lần | D-EXP-41A |
@@ -948,7 +945,6 @@ Mỗi key một dòng. Giới hạn là số ký tự tối đa của chuỗi g�
 | tut.t02 | Mục tiêu ở góc phải, {notebook} Sổ tay | 40 | T02 |
 | tut.t03 | Chọn đồ ở Cửa khí rồi Sẵn sàng | 40 | T03 |
 | tut.t04 | {move} để bay tới vòng sáng | 40 | T04 |
-| tut.t05 | Giữ {brake} để dừng gọn | 40 | T05 |
 | tut.t06 | Oxy vừa là thời gian, vừa là mạng | 40 | T06 |
 | tut.t07 | {interact} để nhặt phế liệu | 40 | T07 |
 | tut.t11 | {bag} mở Cargo, tính bằng kg | 40 | T11 |

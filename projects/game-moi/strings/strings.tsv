@@ -310,7 +310,6 @@ tut.t01	{move} đi tới điểm sáng	40	T01
 tut.t02	Mục tiêu ở góc phải, {notebook} Sổ tay	40	T02
 tut.t03	Chọn đồ ở Cửa khí rồi Sẵn sàng	40	T03
 tut.t04	{move} để bay tới vòng sáng	40	T04
-tut.t05	Giữ {brake} để dừng gọn	40	T05
 tut.t06	Oxy vừa là thời gian, vừa là mạng	40	T06
 tut.t07	{interact} để nhặt phế liệu	40	T07
 tut.t11	{bag} mở Cargo, tính bằng kg	40	T11
@@ -386,7 +385,7 @@ NOI_LIN_01	Tôi vẫn nghe thấy tiếng rè, tức là ngoài kia còn sóng �
 NOI_LIN_02	Tối nay có khách thì mình bán gì ta? Kiếm được gì ngon ngon thì mang về nha.	80	UI-53
 NOI_LIN_03	Sóng đẹp lắm, mở cảng đi, tôi gọi khách cho.	80	UI-53
 NOI_LIN_04	Nãy giờ tôi nín thở chờ bạn về đó. Ừ, thở được rồi.	80	UI-53
-UI_TIP_01	Shift để lướt nhanh, Space để phanh	40	Splash
+UI_TIP_01	Shift lướt nhanh, thả tay là dừng	40	Splash
 UI_TIP_02	Oxy sắp cạn thì giữ G để dùng bình	40	Splash
 UI_TIP_03	Giữ F ở Recall Beacon để về trạm	40	Splash
 UI_TIP_04	Bấm Tab xem túi đồ, M xem bản đồ	40	Splash
