@@ -1,0 +1,12 @@
+Reference image 1 is a sheet with two rough lamp blocks on a flat pure green background. Reference image 2 is finished art of the same 2.5D isometric game: the roof of the wrecked station where these lamps are bolted. Match its line, paint, colors, materials and level of detail exactly.
+Paint the two lamps as finished art: same places, same outer shapes, same sizes, same tilt, same camera.
+
+1. Left, a roof work lamp, LIT: low slate metal base plate with chamfered corners and four bolts, on it a rectangular warm amber glass lamp body with a dark metal frame along its edges and two thin guard bars across it.
+2. Right, a broken warning light bar: long low slate metal rail with bolts and a short cable stub, its near end snapped off with torn metal. On the rail three round beacon lamps with a metal collar at the foot and a small guard ring. The middle one is LIT warm amber glass. The first and the last are DEAD: dark navy glass, cracked.
+The lit glass is flat amber with a lighter core, no halo, no rays, no glow outside the glass.
+
+BACKGROUND: one flat pure green, exactly the same green, no floor, no shadow on it, no green on the lamps.
+CAMERA LOCK: orthographic isometric camera looking down at 45 degrees, same crop, no perspective. Wide 16:9 landscape.
+VALUE: metal in medium dusty plum and slate grey, same brightness as reference image 2.
+STYLE: clean dark navy ink outlines, closed outer outline, flat matte colors with two or three tones, subtle paper grain. Light from the upper left. Few large details, it is seen very small in the game.
+No people, no creatures, no text, no letters, no numbers, no logos, no frame.
