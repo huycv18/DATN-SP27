@@ -534,7 +534,7 @@ Ngày 1 còn 5 câu dạy và 3 câu cảnh báo, mỗi câu tối đa 6 từ, m
 
 Ô mục tiêu khi cần sửa neo ghi "Sửa Khoang neo cho tàu ghé". Đây là mục tiêu, không tính là câu hướng dẫn.
 
-Bản 148, trả tạm CHỈ trên máy tính (GDM): T11 "{bag} mở Cargo, tính bằng kg", demo.run "Giữ {run} để chạy", demo.drill "Bấm {slot} để cầm khoan". Điện thoại không đổi. Gỡ ở bản 149 khi dấu hiệu thay thế trên máy tính đủ rõ.
+Bản 149: ba câu trả tạm của bản 148 đã gỡ. Trên máy tính ô kg và ô khoan nháy, demo.run hiện đúng một ô phím Shift (RB nếu cầm tay cầm) nháy ở thanh chỉ dẫn vì không có nút Chạy.
 
 Bỏ chữ, thay bằng dấu hiệu trong cảnh:
 

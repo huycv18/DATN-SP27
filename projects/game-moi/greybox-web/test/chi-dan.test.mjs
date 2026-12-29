@@ -20,9 +20,8 @@ test('chữ: mã tut.* khớp strings.tsv, không câu nào quá 40 ký tự, ph
   for (const b of BUOC) assert.equal(!CHU[b.id], DAU_HIEU.includes(b.id), `${b.id}: câu hay dấu hiệu`);
   // GD-181: câu ngày 1 tối đa 6 từ, ô phím tính một từ.
   for (const n of ['01', '06', '08', '09', '23', '60', '62', '63']) for (const c of [CHU[`tut.t${n}`], CHU_CHAM[`tut.t${n}`] ?? '']) assert.ok(c.split(/\s+/).length <= 6, c);
-  assert.deepEqual(tachChu('tut.t11'), [{ phim: 'Tab' }, ' mở Cargo, tính bằng kg']);
-  assert.deepEqual(tachChu('tut.t11', {}, true), [], 'điện thoại không có câu này');
-  for (const [ma, chu] of Object.entries(CHU_MAY)) if (ma.startsWith('tut.')) assert.equal(chu, nguon[ma], ma);
+  assert.deepEqual(tachChu('demo.run'), [{ phim: 'Shift' }], 'máy tính: chỉ một ô phím');
+  assert.deepEqual(tachChu('demo.run', {}, true), []);
   assert.deepEqual(tachChu('tut.t08'), ['Giữ ', { phim: 'Chuột trái' }, ' tới khi vỡ']);
 });
 
@@ -103,7 +102,7 @@ test('T68: quá 80 m ngoài Cinder mới hiện, đọc đủ 8 giây dù quay l
   assert.notEqual(createChiDan(trong).goi(null, 0)?.ma, 'tut.t68');
 });
 
-test('bản 148: trên máy tính T11, demo.run, demo.drill có câu, làm được thì tắt; điện thoại chỉ có dấu hiệu', () => {
+test('bản 149: Shift trên máy tính là ô phím, T11 và khoan chỉ còn dấu hiệu', () => {
   const ctx = gia();
   Object.assign(ctx.game, { where: 'station', day: 1, rooms: { KH04: true }, flags: { daHoc: { 'tut.t32': 1 } } });
   ctx.input = {};
@@ -116,16 +115,8 @@ test('bản 148: trên máy tính T11, demo.run, demo.drill có câu, làm đư�
   const bay = gia();
   bay.game.flags.daHoc = { 'tut.t04': 1, 'tut.t06': 1, 'tut.t02': 1 };
   bay.map.nodes = [{ id: 'q', kind: 'Node', contentId: 'SLV-102', x: 3, z: 0 }];
-  const c2 = createChiDan(bay);
-  assert.equal(c2.goi(null, 0, true).ma, 'demo.drill');
-  bay.gear.active = 1;
-  assert.equal(c2.goi(null, 3, true).ma, 'tut.t08');
-  bay.map.nodes = [{ id: 'p', kind: 'Loose', x: 40, z: 0 }];
-  for (let i = 0; i < 3; i++) bay.events.emit('node:done', { nodeId: 'p' });
-  c2.goi(null, 6, true);
-  assert.equal(c2.goi(null, 9, true).ma, 'tut.t11');
-  assert.notEqual(c2.goi('cargo', 9.1, true)?.ma, 'tut.t11');
-  assert.notEqual(c2.goi(null, 12, true)?.ma, 'tut.t11');
+  const r = createChiDan(bay).goi(null, 0, true);
+  assert.deepEqual([r.ma, r.hieu, r.phim.slot], [null, ['demo.drill'], '2']);
 });
 
 test('T31: thanh Oxy nhận mức hiện tại và phần một lần Dash lấy đi', () => {

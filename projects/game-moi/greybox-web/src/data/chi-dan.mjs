@@ -32,12 +32,9 @@ export const CHU_CHAM = {
   'tut.t15': 'Tới Beacon rồi giữ nút Về trạm',
   'tut.t32': 'Chạm nút Bản đồ để xem bản đồ lớn', // hiện lúc đang ở trạm, ở đó không có bản đồ nhỏ
 };
-// Câu chỉ hiện trên máy tính, trả tạm cho bản 148 (GDM): phím người mới không tự đoán được. Điện thoại vẫn chỉ có dấu hiệu.
-// shortcut: gỡ ở bản 149 khi dấu hiệu trên máy tính đủ rõ.
+// Chỉ hiện trên máy tính: không có nút Chạy để nháy, nên thanh chỉ dẫn đưa ra đúng một ô phím.
 export const CHU_MAY = {
-  'tut.t11': '{bag} mở Cargo, tính bằng kg',
-  'demo.drill': 'Bấm {slot} để cầm khoan',
-  'demo.run': 'Giữ {run} để chạy',
+  'demo.run': '{run}',
 };
 export const PHIM = { notebook: 'J', move: 'W A S D', interact: 'E', bag: 'Tab', tool: 'Chuột trái', dash: 'Shift', run: 'Shift', recall: 'F', map: 'M' };
 // Tay cầm, bố cục Xbox (core/input.mjs, ui/tay-cam.mjs). Sổ tay nằm trong menu Start.
