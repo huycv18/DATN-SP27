@@ -4,7 +4,7 @@
 //   node artifact/mot-file.mjs <thư mục gom> <file.html>
 // Trang mở từ file:// không cho import hay fetch file bên cạnh, nên code thành blob qua import map,
 // dữ liệu và hình nằm sẵn trong trang.
-import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
@@ -38,6 +38,16 @@ for (const p of tep) {
 const co = ma['src/main.mjs'].split(/\bGOI_CANH ?= ?true\b/);
 if (co.length !== 2) throw new Error('src/main.mjs không còn cờ GOI_CANH');
 ma['src/main.mjs'] = co.join('GOI_CANH=false');
+// Khung nút điện thoại nằm trong gói hình nhẹ mà bản này bỏ. Máy cảm ứng vẫn cần, nên thả riêng chúng vào mo-dau.json, nơi urlHinh đọc sẵn.
+if (existsSync(join(goi, 'anh/nho/tranh-man.json'))) {
+  const { MANH_DT } = await import('../src/ui/manh-dt.mjs');
+  const [nho, moDau] = [JSON.parse(doc('anh/nho/tranh-man.json')), JSON.parse(chu['anh/mo-dau.json'])];
+  for (const t of MANH_DT.map((v) => `ui/${v}.webp`)) { if (!nho[t]) throw new Error(`Gói hình nhẹ thiếu ${t}`); moDau[t] = nho[t]; }
+  const noi = ma['src/ui/hinh-vat.mjs'].split(/\bGOI_MO_DAU ?= ?\[[^\]]*\]/);
+  if (noi.length !== 2) throw new Error('src/ui/hinh-vat.mjs không còn danh sách GOI_MO_DAU');
+  ma['src/ui/hinh-vat.mjs'] = noi.join(`GOI_MO_DAU=${JSON.stringify(Object.keys(moDau))}`);
+  chu['anh/mo-dau.json'] = JSON.stringify(moDau);
+} else console.warn('Gói không có hình nhẹ (--nho): mở trên máy cảm ứng sẽ thiếu khung nút.');
 
 // Trang khai bảng mã windows-1252 nên mỗi ký tự trong thẻ goi là đúng một byte, khỏi phồng một phần ba như base64.
 // Bốn byte trình đọc HTML làm sai (NUL, CR, <) hoặc dùng làm dấu (=) thì ghi thành hai: = rồi byte + 64.
