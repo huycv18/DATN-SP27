@@ -1,7 +1,7 @@
 // Sinh vật cắt bộ phận có khớp (GD-149).
 import { readFileSync, existsSync } from 'node:fs';
 import { test, assert } from './khung.mjs';
-import { DANG, LE, SO_KHUNG, createKhop, dangKhop, dangTrum, ghepKhop, gocCua, gocKhung, noiDang, themGoc, tron } from '../src/render/khop.mjs';
+import { DANG, LE, SO_CANVAS, SO_KHUNG, createKhop, dangKhop, dangTrum, ghepKhop, gocCua, gocKhung, noiDang, themGoc, tron } from '../src/render/khop.mjs';
 import { readImage } from '../src/render/anh.mjs';
 
 const WEB = new URL('../', import.meta.url);
@@ -21,7 +21,7 @@ test('khớp: mọi dáng chỉ gọi bộ phận có thật và nằm lệch g�
     const bp = new Map(rig.boPhan.map((b) => [b.ten, b]));
     for (const [dang, d] of Object.entries(ds)) {
       if (['bung', 'ru'].includes(dang) || /^(vo|noi)T?$/.test(dang)) continue; // vỡ tổ và chết cho quá tầm khớp
-      for (let i = 0; i < SO_KHUNG; i++) {
+      for (let i = 0; i < SO_KHUNG; i += 0.125) {
         for (const [ten, so] of Object.entries(gocKhung(d, i))) {
           const b = bp.get(ten);
           assert.ok(b, `${ma} ${dang}: không có ${ten}`);
@@ -58,19 +58,99 @@ test('khớp: bộ phận co gần hết thì không vẽ, khỏi còn một v�
   assert.equal(ra.filter((x) => x[0] === 'drawImage').length, rig.boPhan.length - 1);
 });
 
-test('khớp: mỗi khung ghép một lần, khung vẽ nới đều để hình không xê', () => {
+test('khớp: gọi mỗi khung màn thì ghép lại mỗi lần trên canvas riêng của con đó, khung vẽ nới đều để hình không xê', () => {
   const rig = rigCua('DL-G01');
   let dung = 0;
-  const khop = createKhop((w, h) => { dung += 1; return { width: w, height: h, getContext: () => ctxGia().c }; });
+  let ve = 0;
+  const khop = createKhop((w, h) => { dung += 1; return { width: w, height: h, getContext: () => new Proxy({}, { get: (_, ten) => () => { if (ten === 'drawImage') ve += 1; }, set: () => true }) }; });
   const entry = { khop: rig, khopAnh: 'anh', pxPerU: 216 };
   const box = { x0: 10, y0: 20, x1: 154, y1: 148 };
-  const a = khop.khung(entry, 'DL-G01', 'troi', 0, box);
-  assert.equal(khop.khung(entry, 'DL-G01', 'troi', 1, box).img, a.img);
-  assert.equal(dung, 1);
+  const a = khop.song(entry, 'DL-G01', 'troi', 0, box, { khoa: 'c1' });
+  const motLan = ve;
+  assert.equal(khop.song(entry, 'DL-G01', 'troi', 1 / 33, box, { khoa: 'c1' }).img, a.img);
+  assert.deepEqual([dung, ve], [1, 2 * motLan]);
+  assert.ok(a.img.song);
   assert.deepEqual([a.img.width, a.img.height], [144 + 2 * LE, 128 + 2 * LE]);
   assert.deepEqual(a.box, { x0: 10 - LE, y0: 20 - LE, x1: 154 + LE, y1: 148 + LE });
-  for (let i = 0; i < 3 * SO_KHUNG; i++) khop.khung(entry, 'DL-G01', 'troi', i / SO_KHUNG, box);
-  assert.equal(dung, SO_KHUNG);
+  assert.notEqual(khop.song(entry, 'DL-G01', 'troi', 0, box, { khoa: 'c2' }).img, a.img);
+  for (let i = 0; i < SO_CANVAS; i++) khop.song(entry, 'DL-G01', 'troi', 0, box, { khoa: `them${i}` });
+  assert.notEqual(khop.song(entry, 'DL-G01', 'troi', 0, box, { khoa: 'c1' }).img, a.img, 'con lâu không vẽ nhất đã bị bỏ');
+});
+
+// GD-162: chống tái phạm "Driftlife giật".
+const LOAI = ['DL-G01', 'DL-G02', 'DL-G04', 'DL-G05'];
+const soGoc = (goc) => Object.entries(goc).flatMap(([ten, v]) => (ten.endsWith('Dai') ? v.map((g, i) => [`${ten}${i}`, g]) : [[ten, v[0]]]));
+
+test('khớp trôi: mỗi khung màn 60 Hz góc đều đổi', () => {
+  for (const ma of LOAI) {
+    const n = Math.round(DANG[ma].troi.giay * 60);
+    const tai = (f) => soGoc(gocCua(ma, 'troi', 0.0137 + f / (DANG[ma].troi.giay * 60))); // lệch pha như mỗi con trong game
+    let truoc = tai(0);
+    for (let f = 1; f <= n; f++) {
+      const nay = tai(f);
+      assert.ok(nay.some(([, g], i) => Math.abs(g - truoc[i][1]) > 1e-6), `${ma} khung ${f} đứng im`);
+      truoc = nay;
+    }
+  }
+});
+
+// Tốc độ góc của từng bộ phận quanh chỗ i (đơn vị gocKhung) của dáng trôi.
+const tocTroi = (ma, i) => {
+  const tai = (j) => soGoc(gocKhung(DANG[ma].troi, ((j % SO_KHUNG) + SO_KHUNG) % SO_KHUNG));
+  const [a, b] = [tai(i - 1e-4), tai(i + 1e-4)];
+  return new Map(a.map(([ten, g], n) => [ten, Math.abs(b[n][1] - g) / 2e-4]));
+};
+const nhanhNhat = (ma, ten) => Math.max(...Array.from({ length: 480 }, (_, j) => tocTroi(ma, (j / 480) * SO_KHUNG + 2e-4).get(ten)));
+
+test('khớp trôi: qua mốc giữa (dáng nghỉ) không khựng, tốc độ còn ít nhất nửa lúc nhanh nhất của cú quạt', () => {
+  for (const ma of ['DL-G01', 'DL-G02', 'DL-G04']) { // vòng bốn mốc, hai mốc dáng nghỉ xen giữa hai đầu hành trình
+    const { moc } = DANG[ma].troi;
+    const giua = [0, 1, 2, 3].filter((m) => !Object.keys(moc[m]).length);
+    assert.equal(giua.length, 2, ma);
+    for (const m of giua) {
+      for (const [ten, v] of tocTroi(ma, (m * SO_KHUNG) / 4)) {
+        const max = nhanhNhat(ma, ten);
+        if (max > 0) assert.ok(v >= 0.5 * max, `${ma} ${ten} mốc ${m}: ${(v / max).toFixed(2)}`);
+      }
+    }
+  }
+});
+
+test('khớp trôi Arc Eel: sóng chạy dọc thân, không mốc nào cả thân cùng đứng lại', () => {
+  const tren = (i) => Math.max(...tocTroi('DL-G05', i).values());
+  const max = Math.max(...Array.from({ length: 480 }, (_, j) => tren((j / 480) * SO_KHUNG + 2e-4)));
+  for (let m = 0; m < 4; m++) assert.ok(tren((m * SO_KHUNG) / 4) >= 0.4 * max, `mốc ${m}: ${(tren((m * SO_KHUNG) / 4) / max).toFixed(2)}`);
+});
+
+test('khớp: ghép mỗi khung một con không quá 60 lượt vẽ, kể cả con có dải uốn', () => {
+  for (const ma of LOAI) {
+    const { c, ra } = ctxGia();
+    ghepKhop(c, rigCua(ma), 'anh', {}, { vien: 'vien' });
+    const n = ra.filter((x) => x[0] === 'drawImage').length;
+    assert.ok(n <= 60, `${ma}: ${n} lượt`);
+  }
+});
+
+test('khớp: dải uốn vẫn vẽ khi góc khúc đi qua 0', () => {
+  for (const ma of ['DL-G02', 'DL-G05']) {
+    const rig = rigCua(ma);
+    const dai = rig.boPhan.filter((b) => b.doan);
+    const dem = (goc) => { const { c, ra } = ctxGia(); ghepKhop(c, rig, 'anh', goc); return ra.filter((x) => x[0] === 'drawImage').length; };
+    assert.ok(dai.length);
+    assert.equal(dem(Object.fromEntries(dai.map((b) => [b.ten, Array(b.doan).fill(0)]))), dem({}), ma);
+  }
+});
+
+test('khớp: đòn, lấy đà, trúng đòn vẫn dừng ở từng dáng mốc như cũ', () => {
+  for (const [ma, ds] of Object.entries(DANG)) {
+    for (const [dang, d] of Object.entries(ds).filter(([, v]) => (v.motLan || v.tienDo) && v.moc.length > 1)) {
+      for (let m = 0; m < d.moc.length; m++) {
+        const i = (m * SO_KHUNG) / d.moc.length;
+        const [a, b] = [i, i + 1e-4].map((j) => soGoc(gocKhung(d, j)));
+        for (let n = 0; n < a.length; n++) assert.ok(Math.abs(b[n][1] - a[n][1]) / 1e-4 < 0.05, `${ma} ${dang} ${a[n][0]} mốc ${m}`);
+      }
+    }
+  }
 });
 
 test('khớp: dáng theo trạng thái, bảng hình mang ảnh gom theo tấm nghỉ', () => {
@@ -84,14 +164,7 @@ test('khớp: dáng theo trạng thái, bảng hình mang ảnh gom theo tấm n
   assert.deepEqual(Object.keys(readImage(BANG['DL-G01_drift']).files), ['file'], 'chưa thay bảng thì là hình tĩnh');
 });
 
-test('khớp: khung đã ghép không quá trần bộ nhớ, ảnh viền vẽ trước, đòn đổi màu càng', () => {
-  const tao = (w, h) => ({ width: w, height: h, getContext: () => ctxGia().c });
-  const khop = createKhop(tao, 3 * (144 + 2 * LE) * (128 + 2 * LE) * 4);
-  const entry = { khop: rigCua('DL-G01'), khopAnh: 'anh', pxPerU: 216 };
-  const box = { x0: 0, y0: 0, x1: 144, y1: 128 };
-  const dau = khop.khung(entry, 'DL-G01', 'troi', 0, box).img;
-  for (let i = 1; i < 5; i++) khop.khung(entry, 'DL-G01', 'troi', (i + 0.5) / SO_KHUNG, box); // giữa khung, khỏi lệch vì số thực
-  assert.notEqual(khop.khung(entry, 'DL-G01', 'troi', 0, box).img, dau, 'khung cũ nhất đã bị bỏ');
+test('khớp: ảnh viền vẽ trước, đòn đổi màu càng', () => {
   const rig = rigCua('DL-G04');
   const { c, ra } = ctxGia();
   ghepKhop(c, rig, 'anh', {}, { vien: 'vien', nhuom: (b) => (b.ten === 'cangGan' ? 'cam' : null) });

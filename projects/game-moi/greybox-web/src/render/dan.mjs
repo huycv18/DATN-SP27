@@ -324,7 +324,7 @@ export function createPainter(g, makeCanvas) {
         if (ringed) { if (!img.song) dat(ringOf(img, pad), pad); else if (alpha >= 1) vienSong(2, MAU.ink); }
         const toi = muc(night, 1);
         dat(!img.song ? nong(tinted(img, toi)) : toi ? phuMau(img, nightFill(toi), 1) : img, 0);
-        if (sam) { g.save(); g.globalAlpha *= sam; dat(ringOf(img, 0, MAU.sky), 0); g.restore(); }
+        if (sam && !img.song) { g.save(); g.globalAlpha *= sam; dat(ringOf(img, 0, MAU.sky), 0); g.restore(); } // hình ghép sống đã tô trong khop.mjs
         if (loe) {
           g.globalAlpha *= loe;
           const trang = img.song ? phuMau(img, '#FFFFFF', 2) : ringOf(img, 0, '#FFFFFF');

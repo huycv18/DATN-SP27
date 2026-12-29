@@ -37,7 +37,7 @@ import { cacVung } from '../ui/hinh-vat.mjs';
 import * as caiDat from '../data/cai-dat.mjs';
 const itNhay = () => giamChuyenDong() || caiDat.giamNhapNhay(); // đèn và cảnh báo sáng đều
 import { createDungCu, dungCuCam, nhipLoai, veTayCam } from './dung-cu.mjs';
-import { createKhop, dangKhop, dangTrum, gocCua, noiDang, themGoc, DANG, GIAY_CHET, LE_RIENG } from './khop.mjs';
+import { createKhop, dangKhop, dangTrum, gocCua, noiDang, themGoc, DANG, GIAY_CHET } from './khop.mjs';
 import { DON_TAY, daiTay, daiTrongPhong, veTay } from './tay.mjs';
 import { VU_KHI } from '../nhan-vat/vu-khi.mjs';
 import { createAnhSang, vatCua, vatTron } from './anh-sang.mjs';
@@ -240,7 +240,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       picture = spriteBox(entry, ...basePoint(x, z, lift, P), fitScale(entry.base, extent));
       box = union(block, picture);
       let hinh = toi && nap ? daToi(entry.img) : entry.img;
-      if (song?.khop) ({ img: hinh, box: picture } = khopVe[song.khop.trum ? 'song' : 'khung'](entry, song.khop.ma, song.khop.dang, song.khop.pha, picture, song.khop));
+      if (song?.khop) ({ img: hinh, box: picture } = khopVe.song(entry, song.khop.ma, song.khop.dang, song.khop.pha, picture, song.khop));
       if (song?.khop) box = union(block, picture);
       if (dangSoan && nap && painter.cho(entry.img, picture, imageMode() !== 'tron')) vatCho++;
       body = () => painter.sprite(cam, hinh, picture, alpha, imageMode() !== 'tron', song ?? undefined);
@@ -314,8 +314,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   const riengCu = new Map(); // mã -> số lệch riêng, khỏi băm lại mỗi khung
   const rieng = (ma) => riengCu.get(ma) ?? (riengCu.set(ma, lech(ma)), riengCu.get(ma));
   const huongCu = new Map(); // id con vật -> đang lật hay không
-  // GD-149, GDM chốt: khung ghép sẵn giữ tối đa 12 MB trên PC, 4 MB ở mức Nhẹ máy và màn chạm.
-  const khopVe = createKhop(makeCanvas, () => (chatLuong() === 'nhe' || globalThis.matchMedia?.('(pointer: coarse)').matches ? 4 : 12) * 1024 * 1024);
+  const khopVe = createKhop(makeCanvas);
   const captureHud = createCaptureHud({ calm: giamChuyenDong });
   const troi = createTroi({ calm: giamChuyenDong });
   const dapDenh = createDapDenh(ctx, { calm: giamChuyenDong });
@@ -782,7 +781,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       return e?.khop ? e : null;
     };
     // Lật theo hướng nhìn trên màn (hình gốc quay sang trái), có khoảng lì để không lật qua lật lại.
-    const songOf = (cr, dang) => {
+    const songOf = (cr, dang, rig) => {
       const a = (cr.faceDeg * Math.PI) / 180;
       const phai = P.side(Math.cos(a), Math.sin(a));
       if (Math.abs(phai) > 0.25) huongCu.set(cr.id, phai > 0);
@@ -801,11 +800,11 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         const giat = t >= 0 && t < 0.35 ? 1 - t / 0.35 : 0;
         nhip = { dx: 0, dy: 0, xoay: 0, sx: 1, sy: 1, uon: 0, pha: time * 38 + 6 * rieng(cr.id), cang: 0.025 + 0.05 * (1 - cr.hp / cr.maxHp) + 0.18 * giat };
       }
-      // Đổi dáng thì co còn 0,85 rồi bung ra trong 0,1 giây, cho khỏi giật.
+      // Hình tĩnh đổi dáng thì co còn 0,85 rồi bung ra trong 0,1 giây. Con có khớp đã nối góc, co thêm là giật (GD-162).
       const d = dangCu.get(cr.id);
       if (d?.dang !== dang) dangCu.set(cr.id, { dang, luc: d ? time : -1 });
       const doi = time - dangCu.get(cr.id).luc;
-      if (nhip && !cr.part && !giamChuyenDong() && doi >= 0 && doi < 0.1) { const k = 0.85 + 1.5 * doi; nhip = { ...nhip, sx: nhip.sx * k, sy: nhip.sy * k }; }
+      if (nhip && !cr.part && !rig && !giamChuyenDong() && doi >= 0 && doi < 0.1) { const k = 0.85 + 1.5 * doi; nhip = { ...nhip, sx: nhip.sx * k, sy: nhip.sy * k }; }
       // Trúng đòn: Driftlife sáng tối đa một nửa, Scrapmaw và neo chỉ sáng nhẹ quanh chỗ trúng (Art, GD-121). Viền sáng một nhịp.
       const giay = cr.part ? 0.1 : 0.15;
       const sangLen = t >= 0 && t < giay ? 1 - t / giay : 0;
@@ -857,7 +856,10 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const h = creatureHeight(cr) + FLY;
       const dang = poseOf(cr, keys);
       const rig = khopCua(cr);
-      const song = songOf(cr, dang);
+      const song = songOf(cr, dang, rig);
+      // Ghép mỗi khung chỉ cho con đang trên màn, gan() còn nhận cả con cách 8 u.
+      const [sx, sy, le] = [P.X(cr.x, cr.z), P.Y(cr.x, cr.z), 6 * PX_PER_U];
+      const trenMan = visible({ x0: sx - le, x1: sx + le, y0: sy - le, y1: sy + le });
       if (vo && tam === 'p2') { const to = 1.66 - 0.66 * k; song.sx *= to; song.sy *= to; }
       if (rig && cr.part === 'body') {
         const a = cr.attack;
@@ -878,13 +880,13 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         if (ctx.boss.state === 'p2' && noiCu.has(`${cr.id}:p2`)) { Object.assign(nho, noiCu.get(`${cr.id}:p2`)); noiCu.delete(`${cr.id}:p2`); noiCu.delete(`${cr.id}:p1`); }
         const goc0 = noiDang(nho, ma, d, pha, time) ?? gocCua(ma, d, pha);
         const goc1 = giam ? goc0 : themGoc(goc0, ma, { tho: Math.sin(time * 2.4), rung: (d.startsWith('bao') && pha > 2 / 3) || d === 'gam' || d === 'sung' || /^(vo|noi)/.test(d) ? 1.5 * Math.sin(time * 45) : 0, vay: d === 'lao' ? Math.sin(time * 18) : d === 'gam' ? 2 * Math.sin(time * 12) : 0 });
-        song.khop = { trum: true, ma, dang: d, pha, goc: goc1, hien: nho.hien, khoa };
+        song.khop = { ma, dang: d, pha, goc: goc1, hien: nho.hien, khoa };
         song.lat = ma === 'BS-1-p2' && trumTrai; // pha 1 tự lật đầu trong dáng, pha 2 lật cả con
         if (d === 'mo' || d === 'khung') { // lõi đập, cửa sổ A (3,2 giây) đập nhanh dần
           const qua = Math.max(0, 3.2 - ctx.boss.exposedTime);
           song.khop.sang = giamChuyenDong() ? 0.2 : 0.22 + 0.2 * Math.sin(d === 'mo' ? qua * (5 + 4 * qua) : time * 9);
         }
-      } else if (rig) {
+      } else if (rig && trenMan) {
         const tu = time - mauCu.get(cr.id).luc;
         const d = dangKhop(cr.speciesId, cr.state, tu >= 0 && tu < 0.35, cr.attack?.phase);
         const { giay, motLan } = DANG[cr.speciesId][d];
@@ -892,9 +894,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         const pha = giamChuyenDong() ? 0 : motLan ? tu / giay : time / giay + rieng(cr.id);
         const nho = noiCu.get(cr.id) ?? noiCu.set(cr.id, {}).get(cr.id);
         const goc = noiDang(nho, cr.speciesId, d, pha, time);
-        // Đang đổi dáng hoặc hình quá lớn thì ghép thẳng mỗi khung, còn lại lấy khung sẵn.
-        song.khop = { ma: cr.speciesId, dang: d, pha, goc, hien: nho.hien, khoa: cr.id, trum: !!goc || !!LE_RIENG[cr.speciesId] };
-        if (!song.khop.trum) khopVe.bo(rig, cr.id);
+        song.khop = { ma: cr.speciesId, dang: d, pha, goc, hien: nho.hien, khoa: cr.id, sam: song.sam };
       }
       const look = dress(cam, keys, {
         x: cr.x, z: cr.z, poly, h, block: boxOf(poly, h), extent: { w: cr.radius * 2, d: cr.radius * 2 }, state: !rig ? dang : cr.part !== 'body' ? null : song.khop.ma === 'BS-1-p2' ? 'p2' : 'p1',

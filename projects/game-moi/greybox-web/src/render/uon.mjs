@@ -1,7 +1,8 @@
 // Chép từ art/C/30-khop-sinh-vat/uon.mjs (commit 7a288f5d), Art đổi thì chép lại. Bản gói web chỉ gom src/.
 // Các lát của một dải uốn, tính trong khung của bộ phận cha. goc: góc động của từng khúc (độ). nghi: 1 là cộng dáng nghỉ, 0 là không.
 export function latUon(b, goc = [], nghi = 1) {
-  const [rong, chong] = b.lat;
+  // Game ghép mỗi khung màn nên lát rộng hơn số của Art (6 px): bớt ba phần tư lượt vẽ, mắt ở cỡ trong game không thấy khác (GD-162).
+  const [rong, chong] = [Math.max(b.lat[0], 24), Math.max(b.lat[1], 16)];
   const x0 = b.xoay[0] - b.dat[0]; // cột của gốc dải trong ảnh
   const L = (b.o[2] - x0) / b.doan;
   const g = b.nghi.map((n, i) => n * nghi + (goc[i] ?? 0));

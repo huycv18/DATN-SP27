@@ -2,10 +2,11 @@
 // Mỗi khung cử động ghép một lần thành canvas riêng rồi đưa qua đường vẽ sprite cũ, nên viền, chớp trắng, tối đêm, lật vẫn như hình tĩnh.
 import { MAU_CANVAS } from '../ui/mau.mjs';
 import { veUon } from './uon.mjs';
+import { MAU } from './mau.mjs';
 
 export const LE = 24; // px ở mật độ tấm nghỉ, chừa cho phần xoay ra ngoài khung
-export const SO_KHUNG = 12; // khung một vòng cử động
-export const TRAN_BYTE = 12 * 1024 * 1024; // trần bộ nhớ khung đã ghép, quá thì bỏ khung lâu không dùng nhất
+export const SO_KHUNG = 12; // đơn vị chia một vòng cử động của gocKhung
+export const SO_CANVAS = 24; // số canvas ghép giữ lại, quá thì bỏ con lâu không vẽ nhất
 const TRUNG_GIAY = 0.45; // giật ngược ở 0,11 giây, về dáng nghỉ ở 0,34 giây
 
 // Mỗi bộ phận: góc (độ, dương theo chiều kim đồng hồ), hoặc [góc, co ngang, dời x, dời y]. Số khởi đầu lấy từ DANG của Art.
@@ -179,19 +180,26 @@ export function dangTrum({ state, staggered, exposed }, don, { trai = false, tru
 }
 
 const doc = (v = 0) => { const [goc, co = 1, x = 0, y = 0] = [v].flat(); return [goc, co, x, y]; };
-/** Góc, độ co và độ dời của mọi bộ phận ở khung i, nối các dáng mốc bằng đường cong cho khỏi giật. */
-export function gocKhung({ moc }, i) {
-  const t = (i / SO_KHUNG) * moc.length;
-  const a = moc[Math.floor(t) % moc.length];
-  const b = moc[(Math.floor(t) + 1) % moc.length];
-  const k = (1 - Math.cos((t % 1) * Math.PI)) / 2;
-  return Object.fromEntries([...new Set([...Object.keys(a), ...Object.keys(b)])].map((ten) => {
+/**
+ * Góc, độ co và độ dời của mọi bộ phận ở khung i (lẻ được), nối các dáng mốc.
+ * Dáng lặp nối bằng Catmull-Rom: liền vận tốc qua mốc giữa, chỉ chậm ở hai đầu hành trình.
+ * Đòn, lấy đà, trúng đòn (motLan, tienDo) giữ nhịp dừng ở từng mốc.
+ */
+export function gocKhung({ moc, motLan: lan, tienDo }, i) {
+  const n = moc.length;
+  const t = (i / SO_KHUNG) * n;
+  const u = t % 1;
+  const bon = [-1, 0, 1, 2].map((d) => moc[(Math.floor(t) + d + n) % n]);
+  const k = (1 - Math.cos(u * Math.PI)) / 2;
+  const noi = lan || tienDo ? (p, q, r) => q + (r - q) * k
+    : (p, q, r, v) => q + 0.5 * u * (r - p + u * (2 * p - 5 * q + 4 * r - v + u * (3 * (q - r) + v - p)));
+  return Object.fromEntries([...new Set(bon.flatMap(Object.keys))].map((ten) => {
     if (ten.endsWith('Dai')) { // dải uốn: danh sách góc từng khúc
-      const [p, q] = [a[ten] ?? [], b[ten] ?? []];
-      return [ten, Array.from({ length: Math.max(p.length, q.length) }, (_, n) => (p[n] ?? 0) + ((q[n] ?? 0) - (p[n] ?? 0)) * k)];
+      const ds = bon.map((m) => m[ten] ?? []);
+      return [ten, Array.from({ length: Math.max(...ds.map((d) => d.length)) }, (_, j) => noi(...ds.map((d) => d[j] ?? 0)))];
     }
-    const y = doc(b[ten]);
-    return [ten, doc(a[ten]).map((x, n) => x + (y[n] - x) * k)];
+    const ds = bon.map((m) => doc(m[ten]));
+    return [ten, ds[0].map((_, j) => noi(...ds.map((d) => d[j])))];
   }));
 }
 
@@ -283,7 +291,9 @@ export function ghepKhop(c, rig, anh, goc, { vien = null, nhuom = null, hien = [
   for (const lop of vien ? [vien, anh] : [anh]) {
     for (const b of thuTu) {
       const [x, y, w, h] = b.o;
-      if (Math.abs(goc[b.ten]?.[1] ?? 1) < 0.05) continue; // co gần hết thì bỏ, vẽ ra chỉ còn một vạch (Art)
+      if (lop === vien && b.doan) continue; // viền của dải uốn: viền ngoài của dan.mjs đã lo, vẽ thêm lượt cắt lát thì nặng (GD-162)
+      // co gần hết thì bỏ, vẽ ra chỉ còn một vạch (Art). Dải uốn không có độ co: phần tử [1] là góc khúc hai, đem so là cả cánh đuôi biến mất (GD-162).
+      if (!b.doan && Math.abs(goc[b.ten]?.[1] ?? 1) < 0.05) continue;
       const thay = lop === anh && nhuom?.(b);
       c.save();
       if (b.doan) { // dải uốn: chỉ theo bộ phận cha, góc từng khúc do veUon tính
@@ -305,11 +315,10 @@ export function ghepKhop(c, rig, anh, goc, { vien = null, nhuom = null, hien = [
   }
 }
 
-export function createKhop(makeCanvas, tran = TRAN_BYTE) { // tran: số byte, hoặc hàm vì mức hình đổi được trong Cài đặt
-  const kho = new Map(); // khóa -> canvas, thứ tự chèn là thứ tự dùng gần nhất
-  const ma_ = new WeakMap(); // mục hình -> số, để hai mục cùng loài không đè nhau
+export function createKhop(makeCanvas) {
+  const kho = new Map(); // khóa -> canvas ghép của một con, thứ tự chèn là thứ tự dùng gần nhất
+  const soCua = new WeakMap(); // mục hình -> số, để hai mục cùng loài không đè nhau
   let soMuc = 0;
-  let byte = 0;
   const toMau = (anh, { mau, bo }) => (b) => {
     if (!bo.includes(b.ten)) return null;
     const [x, y, w, h] = b.o;
@@ -322,7 +331,6 @@ export function createKhop(makeCanvas, tran = TRAN_BYTE) { // tran: số byte, h
     c.fillRect(0, 0, w, h);
     return cv;
   };
-  const songCu = new WeakMap(); // mục hình -> canvas ghép lại mỗi khung
   const mauCu = new WeakMap(); // mục hình -> bộ phận đã phủ màu báo đòn, ghép mỗi khung thì không tô lại
   const nhuomCu = (entry, dang, to) => {
     const nho = mauCu.get(entry) ?? mauCu.set(entry, new Map()).get(entry);
@@ -330,20 +338,24 @@ export function createKhop(makeCanvas, tran = TRAN_BYTE) { // tran: số byte, h
     return (b) => { const khoa = `${dang}|${b.ten}`; if (!nho.has(khoa)) nho.set(khoa, tao(b)); return nho.get(khoa); };
   };
   return {
-    /** Hình lớn: ghép thẳng mỗi khung, mượt liên tục, không tốn bộ nhớ cho khung sẵn. khoa: mỗi con một canvas. */
-    song(entry, ma, dang, pha, box, { sang, khoa = '', goc, hien } = {}) {
+    /** Ghép thẳng mỗi khung màn: cánh, thân, đuôi mượt cùng nhịp với thân trôi (GD-162). khoa: mỗi con một canvas. */
+    song(entry, ma, dang, pha, box, { sang, khoa = '', goc, hien, sam } = {}) {
       const d = DANG[ma][dang];
       const rig = entry.khop;
       const tiLe = entry.pxPerU / rig.pxPerU;
       const w = rig.khung.w * tiLe;
       const [lx, ly] = LE_RIENG[ma]?.map((v) => Math.round(v * tiLe)) ?? (ma.startsWith('BS-1') ? [LE_TRUM, LE_TRUM] : [LE, LE]);
-      if (!songCu.has(entry)) songCu.set(entry, new Map());
-      let canvas = songCu.get(entry).get(khoa);
-      if (!canvas) {
+      if (!soCua.has(entry)) soCua.set(entry, soMuc += 1);
+      const khoaKho = `${soCua.get(entry)}|${khoa}`;
+      let canvas = kho.get(khoaKho);
+      if (canvas) kho.delete(khoaKho);
+      else {
         canvas = makeCanvas(Math.round(w) + lx * 2, Math.round(rig.khung.h * tiLe) + ly * 2);
         canvas.song = true; // dan.mjs: hình đổi từng khung, đừng lấy viền hay bản tối đã nhớ
-        songCu.get(entry).set(khoa, canvas);
       }
+      kho.set(khoaKho, canvas);
+      // shortcut: giữ theo số canvas, màn có hơn SO_CANVAS con khớp cùng lúc thì tạo lại mỗi khung, khi đó nâng số.
+      if (kho.size > SO_CANVAS) kho.delete(kho.keys().next().value);
       const c = canvas.getContext('2d');
       c.setTransform(1, 0, 0, 1, 0, 0);
       c.clearRect(0, 0, canvas.width, canvas.height);
@@ -352,41 +364,17 @@ export function createKhop(makeCanvas, tran = TRAN_BYTE) { // tran: số byte, h
       c.scale(tiLe, tiLe);
       const g = goc ?? gocCua(ma, dang, pha);
       ghepKhop(c, rig, entry.khopAnh, g, { hien: hien ?? d.hien, sang, nghi: g.nghiDai?.[0], vien: entry.khopVien, nhuom: d.to && nhuomCu(entry, dang, d.to) });
+      if (sam) { // mỗi con một độ tối, tô thẳng vào canvas cho đỡ một bản sao mỗi khung
+        c.setTransform(1, 0, 0, 1, 0, 0);
+        c.globalCompositeOperation = 'source-atop';
+        c.globalAlpha = sam;
+        c.fillStyle = MAU.sky;
+        c.fillRect(0, 0, canvas.width, canvas.height);
+        c.globalCompositeOperation = 'source-over';
+        c.globalAlpha = 1;
+      }
       const k = (box.x1 - box.x0) / w;
       return { img: canvas, box: { x0: box.x0 - lx * k, x1: box.x1 + lx * k, y0: box.y0 - ly * k, y1: box.y1 + ly * k } };
-    },
-    /** Bỏ canvas riêng của một con đã trộn xong. */
-    bo(entry, khoa) { songCu.get(entry)?.delete(khoa); },
-    /** Khung đang tới của một con và khung vẽ đã nới đều bốn phía theo LE. pha đếm theo số vòng. */
-    khung(entry, ma, dang, pha, box) {
-      const d = DANG[ma][dang];
-      const vong = d.motLan ? Math.min(0.999, Math.max(0, pha)) : ((pha % 1) + 1) % 1;
-      const n = Math.min(32, Math.max(SO_KHUNG, Math.round(d.giay * 24))); // vòng dài thì nhiều khung hơn cho khỏi khựng
-      const i = d.moc.length > 1 ? Math.floor(vong * n) : 0;
-      if (!ma_.has(entry)) ma_.set(entry, soMuc += 1);
-      const khoa = `${ma_.get(entry)}|${dang}|${i}`;
-      let canvas = kho.get(khoa);
-      const rig = entry.khop;
-      const tiLe = entry.pxPerU / rig.pxPerU;
-      const w = rig.khung.w * tiLe;
-      if (canvas) kho.delete(khoa);
-      else {
-        canvas = makeCanvas(Math.round(w) + LE * 2, Math.round(rig.khung.h * tiLe) + LE * 2);
-        const c = canvas.getContext('2d');
-        c.imageSmoothingQuality = 'high';
-        c.translate(LE, LE);
-        c.scale(tiLe, tiLe);
-        ghepKhop(c, rig, entry.khopAnh, gocKhung(d, (i * SO_KHUNG) / n), { vien: entry.khopVien, nhuom: d.to && toMau(entry.khopAnh, d.to), nghi: d.nghi });
-        byte += canvas.width * canvas.height * 4;
-      }
-      kho.set(khoa, canvas);
-      for (const [k, cu] of kho) {
-        if (byte <= (typeof tran === 'function' ? tran() : tran) || cu === canvas) break;
-        kho.delete(k);
-        byte -= cu.width * cu.height * 4;
-      }
-      const le = ((box.x1 - box.x0) / w) * LE;
-      return { img: canvas, box: { x0: box.x0 - le, x1: box.x1 + le, y0: box.y0 - le, y1: box.y1 + le } };
     },
   };
 }
