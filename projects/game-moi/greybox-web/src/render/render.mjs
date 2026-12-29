@@ -46,7 +46,7 @@ import { createTroi, SAO_TROI } from './troi.mjs';
 import { createDapDenh, lech } from './dap-denh.mjs';
 import { MAU_CANVAS, phongCanvas } from '../ui/mau.mjs';
 import { createNhac } from './nhac.mjs';
-import { bung, createTrumTrung, veBongBung } from './trum-trung.mjs';
+import { createTrumTrung } from './trum-trung.mjs';
 import { drawPort, portCamera, CANH_CANG } from './cang.mjs';
 import { drawTram } from '../tram/ve.mjs';
 import { maCanh, PHONG } from '../tram/index.mjs';
@@ -283,7 +283,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   const noiCu = new Map(); // id sinh vật -> trạng thái nối dáng
   const dutLuc = new Map(); // id neo -> lúc đứt
   let thanCu = null; // thân Scrapmaw lần vẽ cuối, để còn hình lúc gục
-  // Vỡ tổ: giây 1,2 tới 2 rời trụ lõi ra chỗ đứng đầu pha 2.
+  // Vỡ tổ: giây 1,2 tới 2 trượt khỏi trụ, cỡ thu dần. Đầu pha 1 to hơn đầu pha 2 chừng 1,66 lần.
   const truot = (time) => { const k = Math.max(0, Math.min(1, (time - bossCu.luc - 1.2) / 0.8)); return k * k * (3 - 2 * k); };
   const trumTrung = createTrumTrung();
   let neoLuc = -9; let quayLuc = -9; let trumTrai = true; // Scrapmaw: lần cuối neo trúng đạn, đang quay sang bên nào
@@ -708,18 +708,13 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     const casters = [];
     const duoiTranh = [];
     vatCho = 0;
-    const doiVo = ctx.boss?.state === 'transition' ? time - bossCu.luc : -1;
-    const rungDo = doiVo >= 1.2 && doiVo < 1.9 && !giamChuyenDong();
-    const phongTrum = rungDo && map.zones?.find((v) => ctx.boss.x >= v.minX && ctx.boss.x <= v.maxX && ctx.boss.z >= v.minZ && ctx.boss.z <= v.maxZ);
-    const trongPhongTrum = (o) => !!phongTrum && o.x > phongTrum.minX && o.x < phongTrum.maxX && o.z > phongTrum.minZ && o.z < phongTrum.maxZ;
     const add = (poly, h, draw, extra = {}) => {
       const box = extra.box ?? boxOf(poly, h);
       if (!visible(box)) return;
       let x = 0; let z = 0;
       for (const p of poly) { x += p[0]; z += p[1]; }
       if (phongNay && !extra.phong && phongNay.an(x / poly.length, z / poly.length)) return; // đồ trong phòng chưa mở
-      const ve = rungDo && extra.rung ? () => { g.save(); g.translate(Math.sin(time * 55 + x) * 3 * cam.scale(), 0); draw(); g.restore(); } : draw;
-      items.push({ poly, box, key: P.depth(x, z) / poly.length, draw: ve, h, ...extra });
+      items.push({ poly, box, key: P.depth(x, z) / poly.length, draw, h, ...extra });
     };
     const around = (x, z, r) => footprint({ shape: 'circle', x, z, r }, 8);
     // Vật nhỏ ở xa khung hình thì bỏ qua trước khi tính gì khác. Chừa 8 u cho hình to hơn va chạm và cho bóng rơi xuống lớp sâu.
@@ -868,10 +863,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       // Ghép mỗi khung chỉ cho con đang trên màn, gan() còn nhận cả con cách 8 u.
       const [sx, sy, le] = [P.X(cr.x, cr.z), P.Y(cr.x, cr.z), 6 * PX_PER_U];
       const trenMan = visible({ x0: sx - le, x1: sx + le, y0: sy - le, y1: sy + le });
-      if (vo && tam === 'p2') { // rơi xuống, bung quá cỡ rồi về cỡ thật (GD-167)
-        const b = bung(time - bossCu.luc);
-        song.nhip = { ...song.nhip, dy: song.nhip.dy + b.cao, sx: song.nhip.sx * b.to, sy: song.nhip.sy * b.to };
-      }
+      if (vo && tam === 'p2') { const to = 1.66 - 0.66 * k; song.sx *= to; song.sy *= to; }
       if (rig && cr.part === 'body') {
         const a = cr.attack;
         const goc = a ? (a.dirDeg * Math.PI) / 180 : pl ? Math.atan2(pl.z - cr.z, pl.x - cr.x) : Math.PI;
@@ -963,7 +955,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     }
     // Neo đã vỡ và xác Scrapmaw: vật không còn trong danh sách sinh vật nhưng vẫn nằm đó.
     if (coBoss) {
-      for (const a of ctx.boss.anchors) if (a.broken) deco(`BS-1:${a.id}`, a.id, a.x, a.z, 0.6, 0.4, { rung: true }, 'broken');
+      for (const a of ctx.boss.anchors) if (a.broken) deco(`BS-1:${a.id}`, a.id, a.x, a.z, 0.6, 0.4, {}, 'broken');
       if (ctx.boss.state === 'dead' && bossCu.thay) {
         if (time - bossCu.luc < GIAY_CHET && thanCu) addCreature({ ...thanCu, x: ctx.boss.x, z: ctx.boss.z, attack: null }); // đang gục, chưa thành xác
         else deco('BS-1', 'BS-1', ctx.boss.x, ctx.boss.z, 1.4, 1, { xac: true, sang: true }, 'dead'); // sáng như sinh vật, không tối theo phòng (Art)
@@ -987,7 +979,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       s.khung = { khoa: doiHinh, box: look.box, anh: laLon(look.anh) ? look.anh : null, tranh: look.tranh };
       // Tranh bối cảnh đã vẽ sẵn vật này thì nó nằm dưới tranh, chỉ lộ ra ngoài mép tranh. Va chạm vẫn còn.
       if (canhNay?.thay?.has(s.id)) { if (visible(look.box)) duoiTranh.push(dim(look.draw, toi)); continue; }
-      add(s.poly, s.h, dim(look.draw, toi), { box: look.box, id: s.id, solid: true, rung: trongPhongTrum(o), ...(s.id === 'CINDER:CORE' && { theoHinh: true, con: 0.45 }) });
+      add(s.poly, s.h, dim(look.draw, toi), { box: look.box, id: s.id, solid: true, ...(s.id === 'CINDER:CORE' && { theoHinh: true, con: 0.45 }) });
       if (items.length > before) {
         casters.push({ id: s.id, x: o.x, z: o.z, width: Math.min(6, o.shape === 'circle' ? o.r * 2 : Math.min(o.w, o.d) * 1.5) });
       }
@@ -1591,7 +1583,6 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         ring(g, cam, pl.x, pl.z, prof?.PlayerRingRadius ?? pl.radius, { stroke: mauNguoi(), width: 2.5 });
       }
 
-      if (ctx.boss?.state === 'transition') veBongBung(g, cam, ctx.boss.x - 2.6, ctx.boss.z, time - bossCu.luc); // bóng loang trước khi thân đáp (GD-167)
       if (ctx.game) {
         if (!ctx.boss || !findImage(['BS-1'], { state: 'p1' })) drawAnchorChains(g, cam, ctx.boss);
       }
