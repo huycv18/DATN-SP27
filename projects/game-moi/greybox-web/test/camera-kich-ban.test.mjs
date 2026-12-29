@@ -4,6 +4,7 @@ import { createWorld } from '../src/core/world.mjs';
 import { createCoEm, TRAN_CO } from '../src/core/camera.mjs';
 import { DT } from '../src/core/loop.mjs';
 import { datManCham, datMayCham } from '../src/data/cai-dat.mjs';
+import { coThoai } from '../src/tram/ve.mjs';
 
 const DATA = docJson('../ban-giao/greybox-web/greybox-map.json');
 
@@ -47,4 +48,13 @@ test('trong game: vào trận, sang pha 2, hết trận, đổi súng đều kh�
   }
   datManCham(false);
   datMayCham(false);
+});
+
+test('nói chuyện: đúng cỡ đích của Art, 0,9 giây không quá trần', () => {
+  for (const [cham, tu, toi] of [[false, 5.7, 4.8], [true, 4.2, 3.6]]) {
+    assert.ok(Math.abs(coThoai(1, tu, cham) - toi) < 1e-9 && coThoai(0, tu, cham) === tu);
+    let nhanh = 0;
+    for (let p = 0; p < 1; p += DT / 0.9) nhanh = Math.max(nhanh, (coThoai(p, tu, cham) - coThoai(Math.min(1, p + DT / 0.9), tu, cham)) / DT);
+    assert.ok(nhanh <= TRAN_CO[cham ? 'cham' : 'may'] + 1e-6, `${nhanh.toFixed(2)} cỡ/s`);
+  }
 });

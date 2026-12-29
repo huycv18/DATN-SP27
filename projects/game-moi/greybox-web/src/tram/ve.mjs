@@ -270,26 +270,46 @@ export function dichThoai(fx, fy, trai) {
 
 // Đang thoại thì game đứng, nên khung hình nhích theo giờ thật, chỉ ở bước vẽ.
 const nhich = { x: 0, y: 0, luc: 0 };
-function nhichThoai(ctx, me, s) {
+// GD-184: nói chuyện thì lại gần (5,7 còn 4,8, điện thoại 4,2 còn 3,6) và đưa hai người vào giữa, trong 0,9 giây.
+const lai = { p: 0, giua: null };
+/** Cỡ khung khi đã lại gần được p (0 tới 1) phần đường, từ cỡ co. */
+export const coThoai = (p, co, cham) => co * (1 - p * p * (3 - 2 * p) * (1 - (cham ? 3.6 / 4.2 : 4.8 / 5.7)));
+
+/** Chỉnh khung hình theo đoạn thoại, trả tỉ lệ px màn cho 1 px tranh sau khi chỉnh. */
+function nhichThoai(ctx, me) {
   const ten = ctx.render.thoaiTen;
-  let dich = { x: 0, y: 0 };
+  const nay = performance.now();
+  const dt = Math.min(0.1, Math.max(0, (nay - nhich.luc) / 1000));
+  let q = null, cho = null, toiNoi = false;
   if (ten && !giamChuyenDong()) {
     const ma = `NPC-${ten.toUpperCase()}`;
-    const cho = NPC[ma] && viTriNPC(ctx, ma);
-    const toiNoi = ten === NHAN_VAT.find(([id]) => id === nhanVat())[1];
-    const q = cho ? (phongTai(...cho) === ctx.tram.phong ? { x: cho[0], y: cho[1] } : null) : toiNoi ? sangTranh(me) : null;
-    if (q) {
-      const o = tuTranh(q.x, q.y);
-      const p = cam.toScreen(o.x, o.z);
-      dich = dichThoai(p.x, p.y, !NHAN_VAT.some(([, t]) => t === ten));
-    }
+    cho = NPC[ma] && viTriNPC(ctx, ma);
+    toiNoi = ten === NHAN_VAT.find(([id]) => id === nhanVat())[1];
+    q = cho ? (phongTai(...cho) === ctx.tram.phong ? { x: cho[0], y: cho[1] } : null) : toiNoi ? sangTranh(me) : null;
   }
-  const nay = performance.now();
+  // Lượt lời của mình thì giữ khung đang ngắm vào người kia.
+  if (q && cho) { const toi = sangTranh(me); lai.giua = { x: (q.x + toi.x) / 2, y: (q.y + toi.y) / 2 }; }
+  lai.p = giamChuyenDong() ? 0 : Math.max(0, Math.min(1, lai.p + (q && lai.giua ? dt : -dt) / 0.9));
+  if (!lai.p && !q) lai.giua = null;
+  if (lai.p && lai.giua) {
+    const e = lai.p * lai.p * (3 - 2 * lai.p);
+    const c = sangTranh(cam);
+    Object.assign(cam, tuTranh(c.x + (lai.giua.x - c.x) * e, c.y + (lai.giua.y - c.y) * e), { size: coThoai(lai.p, cam.size, mayManCham()) });
+  }
+  const s = CO_TRANH / cam.size;
+  let dich = { x: 0, y: 0 };
+  if (q) {
+    const o = tuTranh(q.x, q.y);
+    const p = cam.toScreen(o.x, o.z);
+    dich = dichThoai(p.x, p.y, !NHAN_VAT.some(([, t]) => t === ten));
+  }
   const a = Math.min(1, (nay - nhich.luc) / 125);
   Object.assign(nhich, { x: nhich.x + (dich.x - nhich.x) * a, y: nhich.y + (dich.y - nhich.y) * a, luc: nay });
-  if (Math.abs(nhich.x) + Math.abs(nhich.y) < 0.5) return;
-  const p = sangTranh(cam);
-  Object.assign(cam, tuTranh(p.x - nhich.x / s, p.y + nhich.y / s));
+  if (Math.abs(nhich.x) + Math.abs(nhich.y) >= 0.5) {
+    const p = sangTranh(cam);
+    Object.assign(cam, tuTranh(p.x - nhich.x / s, p.y + nhich.y / s));
+  }
+  return s;
 }
 
 /**
@@ -301,8 +321,7 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
   const k = Math.max(0, Math.min(1, time / DT - ctx.tick));
   const me = { ...t, ...giua(t.cu, t, k) };
   Object.assign(cam, giua(t.camCu, t.cam, k), { size: t.camCu.size + (t.cam.size - t.camCu.size) * k });
-  const s = CO_TRANH / cam.size;
-  nhichThoai(ctx, me, s);
+  const s = nhichThoai(ctx, me);
   const goc = cam.toScreen(...Object.values(tuTranh(0, 0)));
   const tren = (x, y) => [goc.x + x * s, goc.y + y * s];
 
