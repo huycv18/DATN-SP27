@@ -298,7 +298,7 @@ export function createAmThanh(ctx, {
     const man = doc?.querySelector?.('[data-giong]');
     if (man) return man.dataset.giong.split(' ');
     const t = ctx.trade;
-    const bong = noiO() === 'port' && t?.stage === 'tutorial' && t.stats.delivered
+    const bong = noiO() === 'port' && t?.stage === 'tutorial' && t.stats.delivered && ctx.game?.milestones?.['C1.6']
       && t.docks.some((d) => d.ship?.type === CANG.tutorialShip && ['done', 'undocking'].includes(d.ship.state));
     return bong ? ['VO_TIK_C18_0'] : [];
   }
@@ -308,12 +308,14 @@ export function createAmThanh(ctx, {
     const t = ctx.trade;
     if (noiO() !== 'port' || t?.state !== 'open') return;
     if (t !== cang.trade) cang = { trade: t, job: null, nong: false, tau: new Map(), daGiuc: new Set() };
-    if (cang.job && t.fab.job !== cang.job) giong.ngan('monXong');
+    // Người chưa cứu thì không có giọng: Ingrid ở máy, Linh dịch cho tàu (G51b).
+    const { 'C1.4': ingrid, 'C1.6': linh } = ctx.game?.milestones ?? {};
+    if (ingrid && cang.job && t.fab.job !== cang.job) giong.ngan('monXong');
     cang.job = t.fab.job;
     if (t.overheated && !cang.nong) giong.ngan('quaNong');
     cang.nong = t.overheated;
     for (const { ship } of t.docks) {
-      if (!ship) continue;
+      if (!ship || !linh) continue;
       const truoc = cang.tau.get(ship.id);
       cang.tau.set(ship.id, ship.state);
       const tikko = ship.type === CANG.tutorialShip;
