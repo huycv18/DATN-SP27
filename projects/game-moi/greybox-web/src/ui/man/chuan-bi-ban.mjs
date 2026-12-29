@@ -84,7 +84,8 @@ export function moHinh(ctx, ui = {}) {
     const { productId } = parseKey(key);
     const n = ui.menu?.[key] ?? 0;
     const max = lamDuoc.get(key) ?? 0;
-    const khoa = tam ? productId !== SO_TAM.tutorialProduct : day && !coLoai.has(productId) && !n;
+    // khoa: lý do ghi trên thẻ, null là chọn được.
+    const khoa = tam ? (productId !== SO_TAM.tutorialProduct ? 'Sửa xong cảng' : null) : (day && !coLoai.has(productId) && !n ? `Đủ ${loaiToiDa} loại` : null);
     const het = !huongDan && !khoa && n >= max; // không thêm được suất nào nữa
     const nl = congThuc(ctx, key).map(({ k, qty }) => {
       const thieu = het && trongKho(ctx, k) - (can[k] ?? 0) < qty;
@@ -95,7 +96,7 @@ export function moHinh(ctx, ui = {}) {
     return {
       key, ten: productName(ctx, productId), gia: price(ctx, key), n, nl, ton, khoa, coDinh: huongDan,
       max: huongDan ? 1 : Math.min(tam ? toiDa - tongSuat + n : Infinity, max),
-      mo: khoa || nl.some((x) => x.trang === 'thieu'),
+      mo: !!khoa || nl.some((x) => x.trang === 'thieu'),
     };
   };
 
@@ -106,6 +107,7 @@ export function moHinh(ctx, ui = {}) {
     if (!h) ho.push(h = { id: productId, ten: productName(ctx, productId), hang: [] });
     h.hang.push({ ...the(key), chon: (ui.menu?.[key] ?? 0) > 0 });
   }
+  if (tam) ho.sort((a, b) => (b.id === SO_TAM.tutorialProduct) - (a.id === SO_TAM.tutorialProduct)); // món bán được đứng đầu
 
   const nap = Object.entries(can).map(([k, q]) => ({
     ...hinhNl(ctx, k), can: q, co: trongKho(ctx, k), nhay: nhay.has(k),
@@ -179,16 +181,17 @@ const oNap = (x) => el('div', `ui-cb-o${x.thieu ? ' thieu' : ''}${x.dongCo ? ' d
 
 // Một thẻ món. dt: điện thoại ghi giá bằng số dưới hình. co: thẻ có − số +.
 function theMon(m, lam, { dt, co, bam }) {
+  const khoa = m.khoa && el('span', 'ui-cb-khoa', [el('i', 'dau khoa'), el('span', null, m.khoa)]);
   const e = el(bam ? 'button' : 'div', `ui-cb-the${m.n ? ' chon' : ''}${m.mo ? ' mo' : ''}`, [
     el('span', 'ui-cb-mon', [hinhVat(m.ten, 'ui-icon-to'), m.ton > 0 && el('i', 'ton', m.ton), dt && el('b', null, m.gia)]),
     el('span', 'giua', [el('span', 'ten', m.ten), el('span', 'ds-nl', m.nl.map(oNl))]),
-    !dt && !co && el('span', 'gia', `${m.gia} Tally`),
-    co && (m.coDinh ? el('span', 'co-dinh', 'Số lượng 1') : chinhSo({ giaTri: m.n, min: 0, max: m.khoa ? m.n : m.max, doi: (n) => lam.datSuat?.(m.key, n), khoa: `so:${m.key}` })),
+    !dt && !co && el('span', 'gia', [el('span', null, `${m.gia} Tally`), khoa]),
+    co && (khoa || (m.coDinh ? el('span', 'co-dinh', 'Số lượng 1') : chinhSo({ giaTri: m.n, min: 0, max: m.khoa ? m.n : m.max, doi: (n) => lam.datSuat?.(m.key, n), khoa: `so:${m.key}` }))),
   ]);
   if (bam) {
     e.type = 'button';
     e.dataset.khoa = `sp:${m.key}`;
-    e.disabled = m.khoa || (!m.n && m.max < 1);
+    e.disabled = !!m.khoa || (!m.n && m.max < 1);
     e.addEventListener('click', () => lam.themMon?.(m.key));
   }
   return e;
@@ -217,7 +220,7 @@ export function dung(mo, lam = {}) {
     phu: mo.phienDai,
     phai: lui,
     than: [
-      panel({ ten: 'Làm được', khoa: 'san-pham', rong: 620, con: [ghi([mo.huongDan, mo.rong, mo.tam]), tatCa.map((m) => theMon(m, lam, { bam: true }))] }),
+      panel({ ten: 'Làm được', khoa: 'san-pham', rong: 620, phu: mo.tam, con: [ghi([mo.huongDan, mo.rong]), tatCa.map((m) => theMon(m, lam, { bam: true }))] }),
       panel({
         ten: mo.menuTen, khoa: 'menu', phu: mo.day,
         con: [mo.menu.map((m) => theMon(m, lam, { co: true })), Array.from({ length: Math.max(0, 4 - mo.menu.length) }, () => el('div', 'ui-cb-the trong', 'Ô trống'))],
@@ -235,7 +238,7 @@ export function dung(mo, lam = {}) {
 }
 
 const NL = (ten, can, them) => ({ ten, can, sao: 0, chet: false, trang: null, nhay: false, ...them });
-const THE = (key, ten, gia, nl, them) => ({ key, ten, gia, nl, n: 0, max: 9, ton: 0, khoa: false, coDinh: false, mo: false, chon: false, ...them });
+const THE = (key, ten, gia, nl, them) => ({ key, ten, gia, nl, n: 0, max: 9, ton: 0, khoa: null, coDinh: false, mo: false, chon: false, ...them });
 const VA = THE('a', 'Bộ vá vỏ', 35, [NL('Mảnh vỏ Cradle', 4)], { n: 8, max: 25, chon: true });
 const LOI = THE('b:2', 'Lõi lọc khí', 50, [NL('Driftmoth', 1, { sao: 2 }), NL('Quặng sắt thiên thạch', 1)], { n: 2, max: 2, chon: true });
 const LOI_CHET = THE('b:0', 'Lõi lọc khí', 30, [NL('Driftmoth', 1, { chet: true }), NL('Quặng sắt thiên thạch', 1)], { max: 3 });
@@ -255,10 +258,11 @@ export const mau = {
   'Đã chọn': { ...GOC, coSan: 'Dùng 3 có sẵn' },
   'Hỏi mở bán': { ...GOC, hoi: 'Nạp 10 suất vào máy. Phần không dùng mất' },
   'Menu vượt kho': { ...GOC, nap: [{ ...NAP[0], co: 20, thieu: true }, NAP[1]], lyDo: 'Thiếu nguyên liệu' },
+  'Đủ bốn loại': { ...GOC, day: 'Menu đầy: bỏ bớt một loại để thêm loại khác', ho: [{ id: 'c', hang: [{ ...CAP, khoa: 'Đủ 4 loại', mo: true }] }] },
   'Kho không làm được gì': { ...GOC, ...TRONG, rong: 'Không đủ nguyên liệu cho món nào', ho: [{ id: 'c', hang: [CAP] }] },
   'Cảng chạy tạm': {
     ...GOC, tam: 'Sửa xong cảng mới bán được', menuTen: 'Menu tối đa 3 suất', phienDai: 'Phiên dài 180 giây', lan: 'Còn thiếu 4 Mảnh vỏ Cradle để sửa Xưởng',
-    ho: [{ id: 'a', hang: [{ ...VA, n: 3, max: 3 }] }, { id: 'c', hang: [{ ...CAP, khoa: true }] }], menu: [{ ...VA, n: 3, max: 3 }], suatMoi: 'Nạp 3 suất mới', nap: [{ ...NAP[0], can: 12 }], doanhThu: 'Doanh thu tối đa 105 Tally, chưa tính tip',
+    ho: [{ id: 'a', hang: [{ ...VA, n: 3, max: 3 }] }, { id: 'c', hang: [{ ...CAP, khoa: 'Sửa xong cảng' }] }], menu: [{ ...VA, n: 3, max: 3 }], suatMoi: 'Nạp 3 suất mới', nap: [{ ...NAP[0], can: 12 }], doanhThu: 'Doanh thu tối đa 105 Tally, chưa tính tip',
   },
   'Phiên hướng dẫn': {
     ...GOC, huongDan: 'Tikko gọi 1 Bộ vá vỏ. Kho thiếu phế liệu thì Tikko mang theo', ho: [], menuTen: 'Menu 1/4 loại',

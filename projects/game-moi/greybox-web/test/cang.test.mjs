@@ -549,7 +549,8 @@ test('GD-166: cảng chạy tạm, màn chuẩn bị điền sẵn phần dư, c
   assert.deepEqual([m.menuTen, m.tam, m.phienDai], ['Menu tối đa 3 suất', 'Sửa xong cảng mới bán được', 'Phiên dài 180 giây']);
   assert.ok(m.menu[0].n >= 1 && m.menu[0].n <= 3 && m.menu[0].max === 3);
   assert.equal(m.lan, null, 'điền sẵn không lấn vào việc kế tiếp');
-  assert.ok(m.ho.filter((h) => h.id !== SO_TAM.tutorialProduct).every((h) => h.hang.every((s) => s.khoa)));
+  assert.ok(m.ho.filter((h) => h.id !== SO_TAM.tutorialProduct).every((h) => h.hang.every((s) => s.khoa === 'Sửa xong cảng' && s.mo)));
+  assert.deepEqual([m.ho[0].id, m.ho[0].hang[0].khoa, m.ho.length > 1], [SO_TAM.tutorialProduct, null, true], 'món bán được đứng đầu');
 
   const can = ctx.game.storage.items['RES-101'] = 10;
   assert.equal(chuanBi.menuDau(ctx)[SO_TAM.tutorialProduct], 0, 'không dư thì điền 0, vẫn mở màn');
@@ -577,6 +578,17 @@ test('G11b: màn chuẩn bị báo thiếu đúng mẫu và giảm số suất k
   const m = chuanBi.moHinh(ctx, { menu: { 'CGO-115': 1, 'CGO-161:2': 3 } });
   assert.equal(m.menu.find((d) => d.key === 'CGO-161:2').max, 1);
   assert.deepEqual(m.nap.filter((x) => x.thieu).map((x) => [x.ten, x.sao, x.can - x.co]), [['Quặng sắt thiên thạch', 0, 2], ['Driftmoth', 2, 1]]);
+});
+
+test('GD-183: đủ bốn loại thì món ngoài menu khóa với chữ riêng', () => {
+  const ctx = tao();
+  ctx.game.storage.specimens.push(mau('DL-G04', 3, 'd'));
+  const menu = { 'CGO-101': 1, 'CGO-115': 1, 'CGO-116': 1, 'CGO-161:2': 1 };
+  const hang = chuanBi.moHinh(ctx, { menu }).ho.flatMap((h) => h.hang);
+  // Khóa theo loại: mức sao khác của món đã chọn vẫn chọn được.
+  const loai = new Set(Object.keys(menu).map((k) => k.split(':')[0]));
+  assert.ok(hang.some((x) => x.khoa));
+  for (const x of hang) assert.equal(x.khoa, loai.has(x.key.split(':')[0]) ? null : 'Đủ 4 loại', x.ten);
 });
 
 test('GD-183: thẻ món đỏ khi kho không đủ, xám khi menu lấy hết, nguyên liệu chung nháy, ô động cơ', () => {

@@ -600,6 +600,9 @@ button.ui-cb-the:disabled{cursor:default}
 .ui-cb-the .ten{font-size:26px;line-height:1.2;font-weight:700}
 .ui-cb-the .ds-nl{display:flex;gap:10px}
 .ui-cb-the .gia,.ui-cb-the .co-dinh{flex:none;font-weight:700}
+.ui-cb-the .gia{display:flex;flex-direction:column;align-items:center;gap:4px}
+.ui-cb-khoa{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:var(--ui-co-phu);font-weight:700;text-align:center}
+.ui-goc .ui-cb-khoa .dau{margin:0}
 .ui-cb-the .ui-ly-do{display:none}
 .ui-cb-nl{display:inline-flex;align-items:center;gap:8px;min-width:96px;padding:2px 10px;border:2px solid var(--ui-chu-phu);border-radius:10px}
 .ui-cb-hinh{display:inline-flex;flex-direction:column;align-items:center;flex:none}
@@ -653,6 +656,8 @@ html .ui-goc .ui-man-lop .ui-cb.gon p{margin:0;font-size:calc(13px*var(--px));li
 html .ui-goc .ui-man-lop .ui-cb.gon .ui-cb-phai>.ui-nut,html .ui-goc .ui-man-lop .ui-cb.gon .ui-cb-phai>.ui-nut-bao .ui-nut{flex:none;width:100%;min-height:calc(50px*var(--px));font-size:calc(16px*var(--px))}
 html .ui-goc .ui-man-lop .ui-cb.gon .ui-cb-phai .ui-nut-bao{flex-direction:column;align-items:center;gap:calc(2px*var(--px))}
 html .ui-goc .ui-man-lop .ui-cb.gon .ui-ly-do{font-size:calc(12px*var(--px))}
+html .ui-goc .ui-man-lop .ui-cb.gon .ui-cb-khoa{min-width:calc(92px*var(--px));gap:calc(2px*var(--px));font-size:calc(12px*var(--px));line-height:1.2}
+html .ui-goc .ui-man-lop .ui-cb.gon .ui-cb-khoa .dau{width:calc(20px*var(--px));height:calc(20px*var(--px))}
 /* Bong bóng hướng dẫn đứng bên trái, chừa nút Quay lại. */
 html .ui-goc.dt-may:has(.ui-cb.gon)>.ui-chi-dan{left:calc(max(32px,env(safe-area-inset-left))*var(--px));transform:none;bottom:calc(10px*var(--px))}
 
