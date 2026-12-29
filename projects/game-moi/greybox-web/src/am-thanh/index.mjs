@@ -22,6 +22,14 @@ const BAN = { [TETHER]: 'SFX_Tether_Fire', [STASIS]: 'SFX_Stasis_Fire', [RIFLE]:
 const TAU = { TA01: 0, TA02: 1 }; // còi riêng của từng tàu, đúng thứ tự file
 const NUT = { bam: [0, 1, 2], re: 3, dongY: 4, quayLai: 5 };
 const NANG = 15; // Oxy mất một đòn từ mức này là đòn nặng (combat-driftlife.md 7b)
+/** Hazard đang báo trước mà người đứng trong tầm. Mảnh trôi trôi liên tục, không có pha 'warning', nên tính theo giây còn lại tới chỗ người. */
+function sapTrung(h, p) {
+  if (h.shape !== 'circle') return h.phase === 'warning' && stripDistance(h, p.x, p.z) <= h.width / 2 + 2;
+  const v = Math.hypot(h.vx, h.vz);
+  const [dx, dz] = [p.x - h.x, p.z - h.z];
+  const giay = v ? (dx * h.vx + dz * h.vz) / (v * v) : -1;
+  return giay > 0 && giay <= h.telegraph && Math.abs(dx * h.vz - dz * h.vx) / v <= h.radius + 2;
+}
 const BAO_HAZARD = { MovingDebris: 'SFX_Hazard_Warn_Debris', ElectricCable: 'SFX_Hazard_Warn_Cable', Vent: 'SFX_Hazard_Warn_Pipe' };
 const DUNG = 0.3; // u/s, chậm hơn thì coi như đứng yên
 const CAO_BAT = 0.35; // đầy vòng bắt thì cao độ tăng 35%
@@ -259,15 +267,14 @@ export function createAmThanh(ctx, {
     if (truyen > truoc145.truyen && truoc145.truyen !== null) may.phat('SFX_Story_Clue');
     truoc145 = { hl: bay ? trongHl : undefined, truyen };
 
-    // Báo hazard: chỉ khi người trong tầm bị trúng, mỗi nguồn cách 4 giây, cả màn một tiếng một lúc (GDM: không thành dàn đồng ca).
+    // Báo hazard: chỉ khi người trong tầm sắp bị trúng, mỗi nguồn cách 4 giây, cả màn một tiếng một lúc (GDM: không thành dàn đồng ca).
     for (const h of bay ? ctx.hazards ?? [] : []) {
-      if (h.phase !== 'telegraph' || !(h.kind in BAO_HAZARD)) continue;
+      if (!(h.kind in BAO_HAZARD) || !sapTrung(h, p)) continue;
       const gio = ac.currentTime;
       if (gio - hazardCuoi < 1.2 || gio - (hazardLuc.get(h.id) ?? -9) < 4) continue;
-      if (stripDistance(h, p.x, p.z) > (h.shape === 'circle' ? h.radius : h.width / 2) + 2) continue;
       hazardLuc.set(h.id, gio);
       hazardCuoi = gio;
-      may.phat(BAO_HAZARD[h.kind]);
+      may.phat(BAO_HAZARD[h.kind], { phia: phiaCua(h) });
     }
   }
   nghe('creature:captured', ({ id }) => {

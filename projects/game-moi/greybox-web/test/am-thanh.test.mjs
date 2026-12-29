@@ -13,6 +13,7 @@ import { dungModel } from '../src/nhan-vat/index.mjs';
 import { DANG_THANG } from '../src/nhan-vat/dang.mjs';
 import { createBuoc, saiCua } from '../src/nhan-vat/buoc.mjs';
 import { taoHinh2D } from '../src/nhan-vat/hinh-2d.mjs';
+import { driftState, timedState } from '../src/hazard/phase.mjs';
 
 const BO = docJson('am-thanh/bo-am.json');
 const HOME = docJson('am-thanh/bo-home.json');
@@ -865,12 +866,22 @@ test('GD-145 ngoài không gian: giữ chuột thì báo hết đạn một lầ
   assert.equal(dem('SFX_Ammo_Empty'), 1, 'bấm lại thì kêu tiếp');
   const [x, z] = [10, 5];
   Object.assign(ctx.player, { x, z });
-  const ong = (id, tu) => ({ id, kind: 'Vent', phase: 'telegraph', shape: 'line', width: 2, startX: tu, startZ: z, endX: tu + 2, endZ: z });
+  // Pha lấy từ hàm thật của src/hazard, không đặt tay: đặt tay sai tên thì test vẫn đạt mà game im.
+  const { phase } = timedState({ active: 2, rest: 3, telegraph: 1, offset: 0 }, 125, 1 / 50);
+  const ong = (id, tu) => ({ id, kind: 'Vent', phase, shape: 'line', width: 2, startX: tu, startZ: z, endX: tu + 2, endZ: z });
   ctx.hazards = [ong('a', x - 1), ong('b', x - 1), ong('xa', x + 40)];
   am.cap(); ac.currentTime += 0.5; am.cap();
   assert.equal(dem('SFX_Hazard_Warn_Pipe'), 1, 'hai ống cùng báo thì một tiếng, ống xa im');
   ac.currentTime += 4; am.cap();
   assert.equal(dem('SFX_Hazard_Warn_Pipe'), 1);
+  // Mảnh trôi thật trôi liên tục (Cooldown 0): kêu một lần trước khi tới người, trôi xa hoặc đã qua thì im.
+  const troi = (n, lech = 0) => { const s = driftState({ length: 20, speed: 4, rest: 0, telegraph: 1.5, offset: 0 }, n, 1 / 50); return { id: `m${lech}`, kind: 'MovingDebris', phase: s.phase, shape: 'circle', radius: 1, telegraph: 1.5, x: x - 10 + s.along, z: z + lech, vx: 4, vz: 0 }; };
+  const nghe = (lech) => { const ds = []; for (let n = 0; n < 240; n += 5) { ac.currentTime += 0.1; ctx.hazards = [troi(n, lech)]; am.cap(); if (dem('SFX_Hazard_Warn_Debris')) ds.push(n / 50); } return ds; };
+  ac.currentTime += 4;
+  const luc = nghe(0);
+  assert.equal(luc.length, 1);
+  gan(luc[0], 1, 0.11); // tới người ở giây 2,5, báo trước 1,5 giây
+  assert.deepEqual(nghe(8), []);
 });
 
 test('GD-145 cửa khoang máy: đập cách nhau 6 giây trở lên, xa thì im, vào trận thì tắt', async () => {
