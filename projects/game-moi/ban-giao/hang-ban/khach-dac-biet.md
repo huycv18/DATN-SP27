@@ -14,7 +14,7 @@ Cả hai là Oru mới giàu, nhân vật gốc, chỉ mượn kiểu tính các
 | Nói muốn | Lõi đẩy mạnh nhất bãi vỡ | Một thứ to nhất |
 | Thật ra cần | Một người dám nói thật | Một người thích mình không vì tiền |
 | Vì sao chỉ Ember | Người trạm đèn chưa biết nể ông | Người trạm đèn không biết ông giàu |
-| Món (gd-quan quyết) | Pin khởi động loại mạnh: Arc Eel 3 sao, bo mạch | Tấm chắn nhiệt cỡ lớn: Skitter Ray 3 sao, mảnh vỏ |
+| Món (gd-quan quyết) | Lõi đẩy đặt riêng: 1 Arc Eel, 3 đồ Trái Đất, 1 bo mạch | Tấm chắn nhiệt cỡ lớn: Skitter Ray 3 sao, mảnh vỏ |
 | Nhận xong | Bớt bán vé, mỗi lần nổ lại mang bản vẽ tới hỏi Ingrid | Ghé chỉ để ngồi, vẫn cãi là mình ghé vì làm ăn |
 
 ### A. Fizzo
@@ -44,7 +44,38 @@ Cảnh nhận hàng:
 | Fizzo | Nó chạy! Nó không nổ! Fizzo hơi thất vọng. |
 | Fizzo | Năm sau tới... cái mỏ quặng gần đây. Mai Fizzo hỏi nữa được không? |
 
-### B. Dobu
+Khi cảnh chạy qua loa trạm (tối không bán), đổi hai câu cần nhìn thấy: Linh "Trạm báo đuôi tàu ông có khói kìa.", Ingrid "Nghe tiếng là biết. Ống xả lắp ngược. Đừng lắp thêm gì mạnh."
+
+Ghé khi trạm chưa có món (mỗi lần một câu):
+
+| Ai | Lời |
+|---|---|
+| Fizzo | Chưa có? Tốt! Fizzo cũng chưa sửa xong vụ nổ hôm qua. |
+| Fizzo | Fizzo không giục. Fizzo chỉ bán trước vé ngày giao hàng. |
+| Fizzo | Làm nhanh lên, tàu Fizzo sắp hết chỗ để cháy rồi! |
+
+Ghé sau khi đã xong:
+
+| Ai | Lời |
+|---|---|
+| Fizzo | Ba ngày không nổ! Khách tưởng Fizzo nghỉ làm. |
+| Fizzo | Fizzo hỏi ống này lắp chiều nào. Fizzo biết hỏi rồi đó! |
+| Fizzo | Vé tới Solace đổi thành vé tới mỏ quặng. Vẫn bán hết! |
+
+Một dòng trong Sổ tay:
+
+> Fizzo. Chủ hãng tên lửa. Số lần phóng: 18. Số lần gọi là thành công: 18.
+
+Nhịp trong cảnh nhận, trước câu "Nó chạy!" (món có đồ Trái Đất):
+
+| Ai | Lời |
+|---|---|
+| Linh | Người Trái Đất cũng từng nổ rất nhiều tên lửa rồi mới bay được. |
+| Fizzo | Họ bán vé trước không? |
+| Linh | ...Có người bán. |
+| Fizzo | Thầy! |
+
+### B. Dobu (cất cho chương sau)
 
 Ngoại hình cho họa sĩ: Oru to bè, áo khoác vai rộng gấp đôi người, tàu mạ vàng tróc từng mảng, ngón nào cũng đeo đai ốc mạ vàng như nhẫn.
 
