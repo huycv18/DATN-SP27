@@ -48,6 +48,14 @@ Lỗi của lượt đầu: đi từ nguyên liệu ra đồ vật. Lượt này
 
 Vai Cứu nối ban ngày với ban đêm, là chỗ game hiện còn thiếu. Nhưng nó là nội dung mới, có thể vượt MVP: tài liệu phải tách rõ phần làm được ngay bằng cơ chế đang có và phần để sau, kèm ước lượng công.
 
+**Khách đặc biệt.** Lead: "Trong Dave họ có khách hàng VIP khách đó tới vì những món hàng đặc biệt và khó chế tạo".
+
+- Một con tàu có tên, hỏng thứ mà hàng thường không chữa được. Tàu đậu lại ngoài bến, ngày nào cũng nhìn thấy, tới khi người chơi chế được món đó. Nhờ vậy không cần dự báo tàu, bảng tàu hay đơn đặt trước (đã bỏ).
+- Món đặc biệt khó vì một lý do rõ: cần mẫu 3 sao, cần đồ sâu trong Cinder hay ở khu Xa, hoặc ghép hai món khó. Một món chỉ làm một lần cho một khách.
+- Không hạn giờ, không phạt. Chế xong thì có cảnh tàu sống lại, thưởng hơn Tally: một công thức mới, một mẩu truyện, hoặc thành khách quen.
+- Không chiếm một trong ba dock của giờ bán.
+- Chương 1 chỉ một tới hai người. Các khách có tên ở chương sau (TA03 tới TA11) theo cùng khuôn, chỉ ghi tên, không thiết kế lúc này.
+
 **Chưa vẽ gì cho tới khi Lead duyệt tài liệu.**
 
 ## Đề gốc
