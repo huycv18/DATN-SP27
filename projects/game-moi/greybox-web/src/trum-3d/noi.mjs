@@ -1,0 +1,49 @@
+// Nối Scrapmaw 3D vào cảnh, chỉ nạp khi địa chỉ trang có ?trum3d=1 (main.mjs). Thiếu WebGL, thiếu hình hay qua pha 2 thì cảnh vẽ bản 2D như cũ.
+import { giamChuyenDong } from '../data/cai-dat.mjs';
+import { daiTrongPhong } from '../render/tay.mjs';
+import { NO } from './so.mjs';
+import { taoScrapmaw } from './scrapmaw.mjs';
+
+const tai = async (ten) => { const im = new Image(); im.src = `anh/${ten}`; await im.decode(); return im; };
+const TRU = { px: 162, len: 111.7 }; // CORE_phong_p1: px mỗi u, chân đế cách mép dưới bao nhiêu px
+const TAM = { len: { S: 9.7 }, lenVo: { S: 12.5 }, chung: 1.7, chungVo: 2.2 }; // ba tấm neo, 108 px mỗi u
+
+export async function noiTrum3D({ ctx, makeCanvas }) {
+  const ten = ['N', 'E', 'S'];
+  const [tru, hv, tam, vo, nut] = await Promise.all([
+    tai('tam-concept/D/CORE_phong_p1.webp'),
+    Promise.all(['da', 'vo', 'loi', 'rang'].map(async (t) => [t, await tai(`trum-3d/hv-${t}.webp`)])).then(Object.fromEntries),
+    ...['_tam', '_broken', '_tam_cracked'].map((duoi) => Promise.all(ten.map(async (t) => [`NEO-${t}`, await tai(`tam-concept/D/BS-1_NEO-${t}${duoi}.webp`)])).then(Object.fromEntries)),
+  ]);
+  let [trum, cua, cu, serial, donCu] = [null, null, null, 0, null];
+  return {
+    get trum() { return trum; },
+    hoatDong() {
+      const nv = ctx.render.nhanVat;
+      if (!nv || nv.mat || !['idle', 'p1'].includes(ctx.boss?.state)) { cu = null; return false; }
+      if (cua !== nv) { cua = nv; trum = taoScrapmaw(nv.doNghe, makeCanvas, hv); } // WebGL vừa dựng lại thì dựng lại con vật
+      return true;
+    },
+    ve(g, cam, pl, time) {
+      const b = ctx.boss;
+      const con = ctx.creatures.filter((c) => c.groupId === b.id);
+      const don = con.find((c) => c.part === 'body')?.attack ?? null;
+      if (don && (!donCu || donCu.name !== don.name || (don.phase === 'telegraph' && (donCu.phase !== 'telegraph' || don.t < donCu.t)))) serial += 1;
+      donCu = don && { name: don.name, phase: don.phase, t: don.t };
+      const phong = ctx.map.zones?.find((v) => b.x >= v.minX && b.x <= v.maxX && b.z >= v.minZ && b.z <= v.maxZ);
+      const neo = Object.fromEntries(con.filter((c) => c.part === 'anchor').map((c) => [c.id.slice(b.id.length + 1), c]));
+      const dt = cu === null ? 0 : Math.max(0, Math.min(0.1, time - cu));
+      cu = time;
+      const hinh = cua.hinh;
+      const s = cam.scale();
+      const dat = (k, im, x, z, px, len) => { const p = cam.toScreen(x, z, 0); const t = (108 * s) / px; k.drawImage(im, p.x - (im.width * t) / 2, p.y + (len - im.height) * t, im.width * t, im.height * t); };
+      trum.ve(g, cam, b, {
+        don, serial, mau: Object.fromEntries(Object.entries(neo).map(([id, c]) => [id, c.hp])), player: pl, time, dt, giam: giamChuyenDong(),
+        D: (goc) => daiTrongPhong(12, phong, b.x, b.z, goc),
+        nguoi: hinh && { x: pl.x, z: pl.z, hinh },
+        tru: (k) => dat(k, tru, b.x, b.z, TRU.px / NO, TRU.len),
+        tam: (k, n) => { const c = neo[n.id]; const kieu = n.id.slice(4); dat(k, (n.broken ? vo : c && c.hp <= c.maxHp / 2 ? nut : tam)[n.id], n.x, n.z, 108, n.broken ? TAM.lenVo[kieu] ?? TAM.chungVo : TAM.len[kieu] ?? TAM.chung); },
+      });
+    },
+  };
+}

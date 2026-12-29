@@ -1,0 +1,107 @@
+// Số đo và phép toán của Scrapmaw 3D pha 1 (GD-163). Số của Art: art/C/33-scrapmaw-3d/so-do-pha-1.json.
+// Trục như số đo của Art: X sang phải, Y lên, Z về sau lưng con vật, miệng nhìn -Z, gốc ở chân trụ, đơn vị u. Quay xong thì X, Z trùng trục game.
+export const RAD = Math.PI / 180;
+export const NO = 1.2; // thân và trụ cùng to hơn số của Art 1,2 lần cho bằng bản 2D, vùng va chạm giữ nguyên (GDM, Art)
+/** Nhóm khối, ghi ở thuộc tính nhom của từng đỉnh, để chớp trắng riêng từng bộ phận (dot67 phần B). */
+export const NHOM = ['than', 'duoi', 'dau', 'vo', 'NEO-N', 'NEO-S', 'NEO-E', 'cang'];
+
+export const SO = {
+  than: [[-1.0, 0.3, -0.5, 0.06], [-1.3, 0.34, 0.3, 0.2], [-0.85, 0.42, 1.1, 0.34], [0.2, 0.52, 1.42, 0.46], [1.2, 0.6, 0.8, 0.54], [1.42, 0.66, -0.2, 0.58], [0.82, 0.7, -1.16, 0.58], [-0.2, 0.82, -1.38, 0.6], [-1.12, 1.1, -0.88, 0.66], [-1.42, 1.56, 0.1, 0.72], [-1.0, 2.12, 1.02, 0.78], [0.05, 2.7, 1.3, 0.83], [0.38, 3.08, 0.62, 0.85], [0.14, 3.18, -0.05, 0.86], [0.05, 3.2, -0.62, 0.8]],
+  dau: { tam: [0, 3.24, -0.9], ngua: 0.44, r: 0.9, veCamera: 0.42, lech: 0.72 }, // ngua: radian. veCamera: ngoài đòn mặt lệch về camera nhiều nhất chừng này để còn thấy họng. lech: cổ vươn sang một bên trụ, mặt vẫn nhìn đúng hướng
+  hong: { sau: 1.15, dau: 0.78, cuoi: 0.14, rangTo: [10, 0.86, 0.36, 0.1], rangNho: [8, 0.52, 0.22, 0.062, 0.12] }, // số cái, cách tâm, dài, nửa bề ngang, lùi vào họng
+  tru: [[1.2, 0], [1.2, 0.35], [0.9, 0.35], [0.9, 0.65], [0.74, 0.65], [0.74, 1.49], [0.87, 1.49], [0.87, 1.62], [0.74, 1.62], [0.74, 2.32], [0.87, 2.32], [0.87, 2.45], [0.01, 2.45]],
+  ngan: [0.33, 0.405, 0.48, 0.56, 0.64, 0.715, 0.79, 0.86, 0.925], // chỗ trên thân, 0 là chót đuôi, 1 là miệng
+  vo: [[0.53, 35, 0.5, 45], [0.915, -8, 0.48, 58], [0.8, 25, 0.42, 40]], // chỗ trên thân, góc quanh ống (0 là đỉnh, dương ra ngoài trụ), nửa dài u, nửa góc
+  dom: [[0.28, 80], [0.36, 70], [0.42, 95], [0.485, 100], [0.565, 80], [0.6, 50], [0.64, 100], [0.69, 70], [0.745, 50], [0.86, 85], [0.895, -80], [0.955, 80], [0.955, -82]],
+  cap: [[[-0.75, 2.9, 1.5], [-0.6, 3.6, 1.1], [-0.3, 4.02, 0.6], [0, 4.08, 0.35]], [[0, 4.08, 0.35], [0.35, 4.0, 0.55], [0.72, 3.6, 0.85], [0.75, 2.8, 1.2]], [[-0.4, 3.55, 0.15], [-0.82, 3.15, 0], [-0.9, 2.65, -0.2], [-0.74, 2.3, -0.35]]],
+  xucTu: { r: [[0.62, 0.66], [0.78, 0.55], [1.05, 0.45], [1.5, 0.38], [3, 0.32]], ngon: 0.22, vong: 0.25 }, // vong: giữa đường võng xuống
+  // Ngọn xúc tu, tính từ trụ (trục game) và độ cao, đo trên ba tranh tấm neo BS-1_NEO-*_tam trong game: đúng tâm vành giác hút trên màn.
+  neo: { 'NEO-N': [0, 6.26, 1.24], 'NEO-E': [8.23, 0, 1.36], 'NEO-S': [0.53, -5.7, 1.3] },
+  lech: 60, // độ, đầu quay quá chừng này so với đuôi thì cả thân mới trượt quanh trụ
+};
+export const NGAN_SAU = 0.09;
+
+export const kep = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+export const mem = (v) => { const t = kep(v); return t * t * (3 - 2 * t); };
+export const goc = (g) => Math.atan2(Math.sin(g), Math.cos(g));
+export const tron = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
+/** Điểm trên đường Catmull-Rom qua các mốc, t từ 0 tới 1. */
+export function cong(ds, t) {
+  const q = kep(t) * (ds.length - 1);
+  const i = Math.min(ds.length - 2, Math.floor(q));
+  const f = q - i;
+  const [b, c] = [ds[i], ds[i + 1]];
+  const a = ds[i - 1] ?? b.map((v, j) => 2 * v - c[j]);
+  const d = ds[i + 2] ?? c.map((v, j) => 2 * v - b[j]);
+  return b.map((v, j) => 0.5 * (2 * v + (c[j] - a[j]) * f + (2 * a[j] - 5 * v + 4 * c[j] - d[j]) * f * f + (3 * v - a[j] - 3 * c[j] + d[j]) * f * f * f));
+}
+
+/** Hít 1,2 giây, giữ 0,2, thở 1,4. Trả 0 tới 1. */
+export const nhipTho = (t) => { const g = ((t % 2.8) + 2.8) % 2.8; return g < 1.2 ? mem(g / 1.2) : g < 1.4 ? 1 : 1 - mem((g - 1.4) / 1.4); };
+
+// ---- Vòng của thân: mỗi vòng là một lát ngang của ống, shader dựng da quanh vòng. ----
+const dayDu = (() => { // đường nghỉ chia đều theo độ dài
+  const m = SO.than.map((q) => q.map((v) => v * NO));
+  const ds = Array.from({ length: 841 }, (_, i) => [...cong(m, i / 840), (i / 840) * (m.length - 1)]);
+  const s = [0];
+  for (let i = 1; i < ds.length; i++) s.push(s[i - 1] + Math.hypot(ds[i][0] - ds[i - 1][0], ds[i][1] - ds[i - 1][1], ds[i][2] - ds[i - 1][2]));
+  return { ds, s };
+})();
+export const DAI_THAN = dayDu.s.at(-1);
+const choNghi = (v) => {
+  const { ds, s } = dayDu;
+  const q = kep(v) * DAI_THAN;
+  let i = 0;
+  while (i < s.length - 2 && s[i + 1] < q) i++;
+  return tron(ds[i], ds[i + 1], (q - s[i]) / (s[i + 1] - s[i]));
+};
+/** [chỗ trên thân, lõm] của từng vòng. */
+export const CHO_THAN = [...Array.from({ length: 29 }, (_, i) => [i / 28, 0]).filter(([v]) => !SO.ngan.some((n) => Math.abs(n - v) < 0.018)), ...SO.ngan.flatMap((v) => [[v - 0.008, 0], [v, 1], [v + 0.008, 0]])].sort((a, b) => a[0] - b[0]);
+const NGHI = CHO_THAN.map(([v]) => { const [x, y, z, r, moc] = choNghi(v); return { v, x, y, z, r, k: mem((moc - 6) / 6) }; }); // k: 0 là khúc dưới, 1 là cổ và đầu
+
+/** Dáng thân: gDuoi, gDau hướng của khúc dưới và của đầu (radian). van vặn quanh trụ, siet siết vào trụ, ha nhô lên, nga [x, z] ngả (u ở độ cao 3 u), tho giây của nhịp thở. */
+export function bienThan({ gDau, gDuoi, van = 0, siet = 0, ha = 0, nga = [0, 0], tho = null }) {
+  return ({ x, y, z, r, k, v }) => {
+    const phong = tho === null ? 0 : nhipTho(tho - 0.35 * v);
+    const g = gDuoi + van + (gDau - gDuoi) * k;
+    const [c, s] = [Math.cos(g) * (1 - siet * (1 - k)), Math.sin(g) * (1 - siet * (1 - k))];
+    const h = y + (0.06 * phong + ha) * (0.3 + 0.7 * k);
+    return [x * c - z * s + (nga[0] * h) / 3, h, x * s + z * c + (nga[1] * h) / 3, r * (1 + 0.03 * phong)];
+  };
+}
+export const hangThan = (dang) => NGHI.map(bienThan(dang));
+
+/** Chỗ xúc tu mọc khỏi thân: khúc vừa gần hướng đó vừa ở cao. Lấy trung bình mềm nên đầu quay tới đâu gốc cũng trượt liền, không nhảy khúc. */
+export function gocXucTu(hang, ux, uz) {
+  let [tong, x, y, z, r] = [0, 0, 0, 0, 0];
+  hang.forEach((q, i) => {
+    if (NGHI[i].v < 0.3 || NGHI[i].v > 0.84 || CHO_THAN[i][1]) return;
+    const w = Math.exp((6 / NO) * (q[0] * ux + q[2] * uz + 0.35 * q[1]));
+    tong += w; x += q[0] * w; y += q[1] * w; z += q[2] * w; r += q[3] * w;
+  });
+  [x, y, z, r] = [x / tong, y / tong, z / tong, r / tong];
+  const thieu = Math.max(0, 1.25 * NO - Math.hypot(x, z)); // đang chuyển giữa hai khúc thì đẩy ra khỏi trụ
+  return [x + ux * thieu, y, z + uz * thieu, r];
+}
+
+// Vòng của xúc tu, theo độ dài từ chỗ mọc. Hai nếp ở gốc, bốn nếp thưa dọc thân tay.
+const NEP_TU = [1.0, 1.35, 2.2, 3.1, 4.0, 5.0];
+export const CHO_TU = [-0.05, 0.35, 0.55, 0.7, 0.85, 1.6, 1.85, 2.6, 3.5, 4.5, 5.4, 5.8, 6.2, 6.6].map((s) => [s, 0]).concat(NEP_TU.flatMap((s) => [[s - 0.07, 0], [s, 1], [s + 0.07, 0]])).sort((a, b) => a[0] - b[0]).map(([s, lom]) => [s / 6.6, lom]);
+/** Bán kính xúc tu ở cách chỗ mọc s, dài L, gốc bằng da thân r0. */
+export function dayTu(s, L, r0, ngon = SO.xucTu.ngon) {
+  const m = [[-0.05, r0 * 0.9], [0.35, r0], ...SO.xucTu.r, [Math.max(L, 3.1), ngon]];
+  let i = 0;
+  while (i < m.length - 2 && m[i + 1][0] < s) i++;
+  return m[i][1] + (m[i + 1][1] - m[i][1]) * kep((s - m[i][0]) / (m[i + 1][0] - m[i][0]));
+}
+/** Xúc tu căng từ gốc g tới ngọn n { x, z, h }. vong: võng xuống. lech(s): xê [x, y, z] ở cách gốc s. */
+export function hangTuCang(g, [nx, nz, nh], vong, lech = null) {
+  const v = [nx - g[0], nh - g[1], nz - g[2]];
+  const L = Math.hypot(...v);
+  return CHO_TU.map(([u]) => {
+    const s = Math.min(L, u * Math.max(6.6, 0) <= 2.2 ? u * 6.6 : 2.2 + ((u * 6.6 - 2.2) / 4.4) * (L - 2.2)); // gần gốc giữ đúng chỗ, ngoài đó giãn theo độ dài
+    const t = Math.max(0, s / L);
+    const d = lech?.(s, L) ?? [0, 0, 0];
+    return [g[0] + (v[0] * s) / L + d[0], g[1] + (v[1] * s) / L - vong * 4 * t * (1 - t) + d[1], g[2] + (v[2] * s) / L + d[2], dayTu(s, L, g[3])];
+  });
+}

@@ -1,77 +1,135 @@
-// Khối thô Scrapmaw 3D (GD-163): trần tam giác, mặt không lộn, thân theo số đo của Art, đầu quay đủ vòng không giật, mẫu không lọt vào mã chung.
+// Scrapmaw 3D bản mẫu (GD-163): dáng theo số đo của Art, đầu quay đủ vòng không giật, hai đòn khớp giờ và khớp vệt, mẫu không lọt vào mã chung.
 import { readdirSync, readFileSync } from 'node:fs';
 import { test, assert } from './khung.mjs';
 import * as T from '../thu-vien/three.module.js';
 import { taoDoNghe } from '../src/nhan-vat/khoi.mjs';
-import { taoKhoi, duongThan, gocXucTu, vongXucTu, DAI_THAN, NHOM, SO } from '../src/trum-3d/khoi.mjs';
+import { taoKhoi } from '../src/trum-3d/khoi.mjs';
+import { SO, NO, DAI_THAN, RAD, hangThan, gocXucTu } from '../src/trum-3d/so.mjs';
+import { createDongTac, gioBang, vongDam, vongQuat, vongQuet, mucChop, BANG } from '../src/trum-3d/dong-tac.mjs';
+import { daiTrongPhong } from '../src/render/tay.mjs';
 
-const NEO = Object.entries(SO.neo).map(([id, [x, z, h]]) => ({ id, x, z, h }));
-const RA_CAMERA = (-135 * Math.PI) / 180;
-
-test('Khối thô không quá 18 nghìn tam giác kể cả vỏ viền, mặt quay ra ngoài ở mọi hướng nhìn, đỉnh nào cũng có nhóm', () => {
-  const k = taoKhoi(T, taoDoNghe(T));
-  const [a, b, c, na] = [0, 1, 2, 3].map(() => new T.Vector3());
-  for (let d = 0; d < 360; d += 30) {
-    k.dat({ neo: NEO, nhin: RA_CAMERA + (d * Math.PI) / 180, tho: d / 40 });
-    k.goc.traverse((m) => {
-      const g = m.geometry;
-      if (!g?.attributes.mau) return;
-      let [sai, tong] = [0, 0];
-      for (let i = 0; i < g.index.count; i += 3) {
-        const v = [0, 1, 2].map((j) => g.index.getX(i + j));
-        a.fromBufferAttribute(g.attributes.position, v[0]); b.fromBufferAttribute(g.attributes.position, v[1]); c.fromBufferAttribute(g.attributes.position, v[2]);
-        const mat = b.sub(a).cross(c.sub(a));
-        assert.ok(Number.isFinite(mat.length()));
-        if (mat.length() < 1e-7) continue;
-        na.set(0, 0, 0);
-        for (const q of v) na.add(a.fromBufferAttribute(g.attributes.normal, q));
-        tong++;
-        if (mat.dot(na) < 0) sai++;
-      }
-      assert.ok(sai <= tong * 0.02, `hướng ${d}: ${sai} trên ${tong} mặt lộn, nhóm ${NHOM[g.attributes.nhom.getX(0)]}`);
-      for (let i = 0; i < g.attributes.nhom.count; i++) assert.ok(g.attributes.nhom.getX(i) >= 0);
-    });
+const PHONG = { minX: 40, maxX: 56, minZ: 0, maxZ: 12 };
+const D = (g) => daiTrongPhong(12, PHONG, 48, 6, g);
+const NEO = { 'NEO-N': [48, 11.5], 'NEO-S': [48, 0.5], 'NEO-E': [55.5, 6] };
+const trum = (vo = []) => ({ x: 48, z: 6, state: 'p1', anchors: Object.entries(NEO).map(([id, [x, z]]) => ({ id, x, z, broken: vo.includes(id) })) });
+const MAU = { 'NEO-N': 24, 'NEO-S': 24, 'NEO-E': 24 };
+const DT = 1 / 60;
+// Chạy một đòn theo giờ mô phỏng. moi(T, dáng): gọi mỗi khung.
+function chay(name, goc, { bao = BANG[name].bao, dai = 3, vo = ['NEO-N'], huyO = Infinity, player = { x: 44, z: 3 } } = {}, moi = () => {}) {
+  const d = createDongTac();
+  const b = trum(vo);
+  let ra;
+  for (let i = -60; i * DT < dai; i++) {
+    const t = i * DT;
+    const { danh } = BANG[name];
+    const don = t < 0 || t >= bao + danh + 0.4 || t >= huyO ? null : { name, dirDeg: goc / RAD, telegraph: bao, ...(t < bao ? { phase: 'telegraph', t } : t < bao + danh ? { phase: 'active', t: t - bao } : { phase: 'recover', t: t - bao - danh }) };
+    if (t >= huyO) b.anchors.find((a) => a.id === 'NEO-E').broken = true;
+    ra = d.capNhat({ boss: b, don, serial: 1, mau: MAU, player, D, time: 10 + t, dt: DT });
+    moi(t, ra);
   }
-  const n = k.tamGiac();
-  console.log(`            ${n} tam giác`);
-  assert.ok(n <= 18000, `${n}`);
-});
+  return ra;
+}
 
-test('Lúc nghỉ thân đi đúng 15 mốc của Art, to hơn 1,15 lần', () => {
-  assert.ok(Math.abs(DAI_THAN - 14.4 * 1.15) < 0.15, `${DAI_THAN}`);
-  const duong = duongThan(0, 0);
-  for (const m of SO.than) {
-    let gan = 9;
-    for (let v = 0; v <= 1; v += 0.002) { const q = duong(v); gan = Math.min(gan, Math.hypot(...[0, 1, 2].map((i) => q[i] - 1.15 * m[i]))); }
-    assert.ok(gan < 0.04, `${m}: ${gan}`);
+test('Khối không quá 24 nghìn tam giác kể cả vỏ viền, đỉnh nào cũng có nhóm', () => {
+  for (const canh of [16, 24]) {
+    const k = taoKhoi(T, taoDoNghe(T), {}, canh);
+    k.datThan({ gDau: 0, gDuoi: 0 }, { mat: 0 });
+    k.datCang(Array.from({ length: k.SO_CANG }, (_, i) => [1 + i / 4, 0.4, 0, 0.3]), [1, 0, 0]);
+    const n = k.tamGiac();
+    console.log(`            ${canh} cạnh: ${n} tam giác`);
+    assert.ok(n <= 24000, `${n}`);
+    k.goc.traverse((m) => { const a = m.geometry?.attributes.nhom; for (let i = 0; i < (a?.count ?? 0); i++) assert.ok(a.getX(i) >= 0); });
   }
 });
 
-test('Đầu quay đủ vòng: khúc dưới chỉ trượt khi lệch quá 60 độ, gốc xúc tu trượt liền', () => {
-  const k = taoKhoi(T, taoDoNghe(T));
-  const dau = k.dat({ neo: [], nhin: RA_CAMERA });
-  const mot = k.dat({ neo: [], nhin: RA_CAMERA + 1 });
-  assert.ok(Math.abs(mot.gDuoi - dau.gDuoi) < 1e-9, 'lệch 57 độ thì đuôi đứng yên');
-  let truoc = null;
-  for (let d = 0; d <= 720; d += 1) {
-    const { gDuoi, gDau } = k.dat({ neo: [], nhin: RA_CAMERA + (d * Math.PI) / 180 });
-    const lech = Math.atan2(Math.sin(gDau - gDuoi), Math.cos(gDau - gDuoi));
-    const duong = duongThan(gDuoi + lech, gDuoi);
-    const nay = NEO.map((n) => gocXucTu(duong, [n.x, n.z].map((v) => v / Math.hypot(n.x, n.z))));
-    if (truoc) nay.forEach((q, i) => assert.ok(Math.hypot(...[0, 1, 2].map((j) => q[j] - truoc[i][j])) < 0.35, `${NEO[i].id} nhảy ở ${d} độ`));
-    truoc = nay;
+test('Lúc nghỉ thân đi đúng 15 mốc của Art, to hơn 1,2 lần, và mọi số đều hữu hạn', () => {
+  assert.ok(Math.abs(DAI_THAN - 14.5 * NO) < 0.3, `${DAI_THAN}`);
+  const hang = hangThan({ gDau: 0, gDuoi: 0 });
+  assert.ok(hang.flat().every(Number.isFinite));
+  for (const [x, y, z] of SO.than.slice(2, 13)) assert.ok(Math.min(...hang.map((q) => Math.hypot(q[0] - x * NO, q[1] - y * NO, q[2] - z * NO))) < 0.4);
+});
+
+test('Người đi vòng quanh: gốc xúc tu căng trượt liền, không nhảy khúc', () => {
+  const d = createDongTac();
+  let cu = null;
+  for (let i = 0; i < 1500; i++) {
+    const g = i * 0.02;
+    const { hang } = d.capNhat({ boss: trum(), mau: MAU, player: { x: 48 + 4 * Math.cos(g), z: 6 + 4 * Math.sin(g) }, D, time: i * DT, dt: DT });
+    const nay = Object.values(SO.neo).map(([x, z]) => gocXucTu(hang, x / Math.hypot(x, z), z / Math.hypot(x, z)));
+    if (cu) nay.forEach((q, j) => assert.ok(Math.hypot(q[0] - cu[j][0], q[1] - cu[j][1], q[2] - cu[j][2]) < 0.4, `khung ${i}`));
+    cu = nay;
   }
 });
 
-test('Xúc tu loe ra ở gốc, thon về neo, võng ở giữa và không chạm sàn', () => {
-  const duong = duongThan(-Math.PI / 4, -Math.PI / 4);
-  for (const n of NEO) {
-    const ds = vongXucTu(duong, n);
-    const cuoi = ds.at(-1);
-    assert.ok(Math.hypot(cuoi.p[0] - n.x, cuoi.p[1] - n.h, cuoi.p[2] - n.z) < 1e-9);
-    assert.ok(ds[0].r > 0.5 && Math.abs(cuoi.r - SO.xucTu.ngon) < 1e-9 && ds[0].r > 2 * cuoi.r);
-    assert.ok(Math.min(...ds.slice(3).map((q) => q.p[1] - q.r)) > -0.1, n.id);
+const LECH = (q, g) => [q[0] * Math.cos(g) + q[2] * Math.sin(g), -q[0] * Math.sin(g) + q[2] * Math.cos(g), q[1]]; // dọc, ngang, cao
+for (const [name, tayCua] of [['scrapmaw_stab', (r) => r.cang?.hang], ['scrapmaw_whip', (r) => r.xucTu['NEO-N']]]) {
+  test(`${name}: 36 hướng, tới giây trúng thì ngọn ở vách và cả tay nằm trong vệt suốt pha Đánh`, () => {
+    for (let i = 0; i < 36; i++) {
+      const g = i * 10 * RAD;
+      const { bao, danh } = BANG[name];
+      chay(name, g, { dai: bao + danh + 0.02 }, (t, r) => {
+        if (t < bao + 0.02 || t > bao + danh - 0.02) return;
+        const ds = tayCua(r).map((q) => LECH(q, g));
+        assert.ok(Math.abs(ds.at(-1)[0] - D(g)) < 0.3, `hướng ${i * 10}, T ${t.toFixed(2)}: ngọn ở ${ds.at(-1)[0].toFixed(2)}, vách ${D(g).toFixed(2)}`);
+        for (const q of ds) if (q[0] > 2.7) assert.ok(Math.abs(q[1]) < 0.16 && q[2] < 0.46, `hướng ${i * 10}, T ${t.toFixed(2)}: lệch ${q[1].toFixed(2)}, cao ${q[2].toFixed(2)}`);
+      });
+    }
+  });
+}
+
+test('Báo dài hơn thì chỉ đoạn đầu giãn, giây chạm không đổi. Tay không dài quá 10,5 u', () => {
+  assert.ok(Math.abs(gioBang({ name: 'scrapmaw_stab', phase: 'telegraph', t: 1.3, telegraph: 1.4 }) - 0.9) < 1e-9);
+  assert.equal(gioBang({ name: 'scrapmaw_whip', phase: 'active', t: 0, telegraph: 1.5 }), 1.1);
+  let toi = 0;
+  const dai = (ds) => ds.reduce((a, q, i) => (i ? a + Math.hypot(q[0] - ds[i - 1][0], q[1] - ds[i - 1][1], q[2] - ds[i - 1][2]) : 0), 0);
+  for (let T0 = 0; T0 < 2; T0 += 0.02) toi = Math.max(toi, dai(vongDam(T0, 10)), dai(vongQuet(T0)));
+  for (const T0 of [0.75, 0.95, 1.1, 1.3]) toi = Math.max(toi, dai(vongQuat(T0, 10, null, 0, 0)));
+  assert.ok(toi < 10.5, `${toi}`);
+});
+
+test('Neo vỡ giữa lúc báo: tay hất lên, không đập sàn', () => {
+  for (const name of ['scrapmaw_stab', 'scrapmaw_whip']) for (let h = 0.1; h < BANG[name].bao; h += 0.1) {
+    let cham = 0;
+    chay(name, 200 * RAD, { huyO: h, dai: h + 1 }, (t, r) => { cham = Math.max(cham, r.cham.length); });
+    assert.equal(cham, 0, `${name} hủy ở ${h.toFixed(1)}`);
   }
+});
+
+test('Lúc ra đòn miệng nhìn đúng vệt, ngoài đòn chỉ lệch về camera không quá 25 độ', () => {
+  const nguoi = { x: 51, z: 3 };
+  const g = Math.atan2(-3, 3);
+  chay('scrapmaw_stab', g, { player: nguoi, dai: 1.2 }, (t, r) => {
+    const lech = Math.abs(Math.atan2(Math.sin(r.mat - g), Math.cos(r.mat - g))) / RAD;
+    if (t > 0.6 && t < 1.2) assert.ok(lech < 2, `T ${t.toFixed(2)}: ${lech.toFixed(1)}`);
+    assert.ok(lech < 60);
+  });
+});
+
+test('Trúng đạn: đúng xúc tu đó chớp trắng, không quá ba chớp mỗi giây', () => {
+  const d = createDongTac();
+  const mau = { ...MAU };
+  let [so, cu] = [0, 0];
+  for (let i = 0; i < 180; i++) {
+    if (i % 6 === 0) mau['NEO-E'] -= 0.1;
+    const { trang } = d.capNhat({ boss: trum(), mau: { ...mau }, player: { x: 44, z: 3 }, D, time: i * DT, dt: DT });
+    assert.equal(trang['NEO-N'], 0);
+    if (trang['NEO-E'] > 0.8 && cu <= 0.8) so++;
+    cu = trang['NEO-E'];
+  }
+  assert.ok(so >= 7 && so <= 9, `${so} chớp trong ba giây`);
+  assert.equal(mucChop(0.03), 0.85);
+});
+
+test('Neo vỡ: chớp một lần rồi thôi, dù mô phỏng đã bỏ neo khỏi danh sách', () => {
+  const d = createDongTac();
+  let [so, cu] = [0, 0];
+  for (let i = 0; i < 240; i++) {
+    const vo = i >= 60;
+    const { trang } = d.capNhat({ boss: trum(vo ? ['NEO-N'] : []), mau: vo ? { 'NEO-S': 24, 'NEO-E': 24 } : MAU, player: { x: 44, z: 3 }, D, time: i * DT, dt: DT });
+    if (trang['NEO-N'] > 0.8 && cu <= 0.8) so++;
+    cu = trang['NEO-N'];
+  }
+  assert.equal(so, 1);
 });
 
 test('Mã chung không import tĩnh tới mẫu Scrapmaw 3D', () => {

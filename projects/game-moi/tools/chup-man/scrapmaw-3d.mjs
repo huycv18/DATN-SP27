@@ -1,6 +1,6 @@
 // GD-163: chụp mẫu Scrapmaw 3D trong Khoang máy thật, cạnh Việt và cạnh bản 2D, ở 962 x 325 và 1920 x 1080, rồi đo thời gian vẽ.
-//   node projects/game-moi/tools/chup-man/scrapmaw-3d.mjs <thư mục ra> [pc|dt]     mỗi lượt mở một Edge, tự tắt sau 90 giây. Máy đang nặng thì chạy từng cỡ màn
-// Bản 3D chưa nối vào render: lúc gửi render.mjs cho trang thì chèn chỗ gọi, file trên đĩa giữ nguyên. Con vật vẽ đúng lượt nên ăn đèn phòng như bản 2D.
+//   node projects/game-moi/tools/chup-man/scrapmaw-3d.mjs <thư mục ra> [pc|dt] [do|clip:<đòn>:<2d|3d>]     clip: quay một đòn từng khung 30 hình mỗi giây. do: không chụp, đo thời gian khung khi không có trùm, bản 2D, bản 3D, máy thường và giả chậm 4 lần. Mỗi lượt mở một Edge, tự tắt sau 90 giây. Máy đang nặng thì chạy từng cỡ màn
+// Mở trang với ?trum3d=1, bật tắt mẫu bằng ctx.render.trum3D để chụp bản 2D và 3D cùng một chỗ.
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -11,62 +11,74 @@ const RA = resolve(process.argv[2]); mkdirSync(RA, { recursive: true });
 // Mã của người khác lấy ở bản đã commit: file trên đĩa có thể đang sửa dở.
 const doc = (f) => execFileSync('git', ['show', `HEAD:projects/game-moi/greybox-web/${f}`], { encoding: 'utf8', maxBuffer: 1e8 });
 const dangSua = execFileSync('git', ['diff', '--name-only', 'HEAD', '--', 'projects/game-moi/greybox-web/src'], { encoding: 'utf8', cwd: execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim() }).split('\n').map((f) => f.replace('projects/game-moi/greybox-web/', '')).filter((f) => f.endsWith('.mjs') && !f.startsWith('src/trum-3d/'));
-const daCommit = Object.fromEntries([...new Set([...dangSua, 'src/render/render.mjs'])].map((f) => [`/greybox-web/${f}`, () => doc(f)]));
-const NOI = [
-  ['const addCreature = (goc, tam, alpha = 1) => {', "if (globalThis.TRUM3D && goc.part === 'anchor') return;"],
-  ["const than = cr.part === 'body' && look.image ? ", "globalThis.TRUM3D ? () => globalThis.TRUM3D(g, cam, ctx.boss, pl) : "],
-  ['      truocVach(order);', "\n      if (globalThis.TRUM3D) { const [a, b] = [order.findIndex((o) => o.sang === 'nguoi'), order.findIndex((o) => o.trum)]; if (a > b && b >= 0) order.splice(b, 0, ...order.splice(a, 1)); }"], // người vẽ trước, mẫu tự đặt lại người
-  ['const hidden = occluders(order, self, cam, pl);', "\n      if (globalThis.TRUM3D && pl && P.depth(pl.x, pl.z) < P.depth(ctx.boss.x, ctx.boss.z) + 1) for (const o of [...hidden]) if (o.trum) hidden.delete(o);"],
-  ["!pl || hidden.size > 0", " || !!globalThis.TRUM3D"],
-];
-const renderGoc = daCommit['/greybox-web/src/render/render.mjs'];
-daCommit['/greybox-web/src/render/render.mjs'] = () => NOI.reduce((chu, [cho, them]) => { if (chu.split(cho).length !== 2) throw new Error(`render.mjs đổi rồi, không thấy: ${cho}`); return chu.replace(cho, () => cho + them); }, renderGoc());
+const daCommit = Object.fromEntries([...dangSua].map((f) => [`/greybox-web/${f}`, () => doc(f)]));
 const t = await moTrang({ hanGio: 90, sua: daCommit });
 const { e, h, doi, goc } = t;
 let ma = 0;
 const cho = {}; // chỗ Việt trên ảnh [x, y, bề rộng khung cắt], để cắt ảnh cận cảnh thứ tự che
 // Tâm trụ ở (48, 6). Mỗi cảnh: chỗ Việt đứng, tính từ trụ. Đầu trùm luôn nhìn về Việt.
 const CANH = { 'nhin-truoc': [-2.6, -2.4], 'nhin-trai': [-3.4, 1.0], 'nhin-phai': [2.0, -3.2], 'nhin-sau': [2.6, 2.6], 'viet-truoc-than': [-1.7, -1.7], 'viet-sau-than': [1.9, 1.5], 'viet-trai-than': [-1.75, 1.75], 'viet-phai-than': [2.1, -1.4], 'viet-giua-than-va-xuc-tu': [-0.55, 2.2], 'viet-sau-xuc-tu': [1.0, -3.0] };
-const DAT = `(async()=>{
-  const { taoScrapmaw } = await import('/greybox-web/src/trum-3d/scrapmaw.mjs');
-  const c = greybox.ctx, nv = c.render.nhanVat;
-  const tai = async (f) => { const im = new Image(); im.src = '/greybox-web/anh/' + f; await im.decode(); return im; };
-  const lt = await tai('tam-concept/D/CORE_phong_p1.webp');
-  const neo = Object.fromEntries(await Promise.all(['N', 'E', 'S'].map(async (t) => ['NEO-' + t, { im: await tai('tam-concept/D/BS-1_NEO-' + t + '_tam.webp'), len: t === 'S' ? 9.7 : 1.7 }])));
-  const hv = Object.fromEntries(await Promise.all(['da', 'vo', 'loi', 'rang'].map(async (t) => [t, await tai('trum-3d/hv-' + t + '.webp')])));
-  const V = window.V = { trum: taoScrapmaw(nv.doNghe, (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h }), hv), ms: [] };
+const DAT = `(()=>{
+  const c = greybox.ctx;
+  const V = window.V = { t3: c.render.trum3D, gio: [], dung: false };
+  c.render.trum3D = null;
+  const ve = V.t3.ve;
+  V.t3.ve = (...a) => { ve(...a); V.gio.push({ ...V.t3.trum.gio }); };
+  const than = c.creatures.find((o) => o.speciesId === 'BS-1' && o.part === 'body');
   for (const o of c.creatures.filter((o) => o.speciesId === 'BS-1')) Object.assign(o, { attack: null, state: 'drift' });
-  greybox.world.step = () => { c.tick++; }; // đứng hình mô phỏng, chỉ đồng hồ chạy
-  c.map.props = c.map.props.filter((p) => p.type !== 'BossAnchor');
-  V.dat = (x, z) => { const p = c.player; Object.assign(p, { x: 48 + x, z: 6 + z, vx: 0, vz: 0, oxygen: p.maxOxygen ?? 400 }); Object.assign(c.camera, { size: V.size, x: 48 + x * 0.35 + 0.4, z: 6 + z * 0.35 + 0.4 }); };
-  V.bat = () => { globalThis.TRUM3D = (g, cam, b, p) => {
-    const hinh = nv.hinh, q = nv.doNghe.gl.getContext(), xa = () => q.readPixels(0, 0, 1, 1, q.RGBA, q.UNSIGNED_BYTE, new Uint8Array(4)); // chờ card vẽ xong
-    if (V.do) xa();
-    const t0 = performance.now();
-    V.trum.ve(g, cam, b, { nhin: Math.atan2(p.z - b.z, p.x - b.x), tho: V.tho ?? null, tru: (k) => { const z = cam.toScreen(b.x, b.z, 0), t = 108 * cam.scale() / 162; k.drawImage(lt, z.x - lt.width * t / 2, z.y + 111.7 * t - lt.height * t, lt.width * t, lt.height * t); }, tam: (k, n) => { const z = cam.toScreen(n.x, n.z, 0), t = cam.scale(), { im, len } = neo[n.id]; k.drawImage(im, z.x - im.width * t / 2, z.y + (len - im.height) * t, im.width * t, im.height * t); }, nguoi: { x: p.x, z: p.z, hinh } });
-    if (V.do) { const js = performance.now() - t0; xa(); V.ms.push([performance.now() - t0, js]); }
-  }; };
+  greybox.world.step = () => { if (!V.dung) c.tick++; }; // đứng hình mô phỏng, chỉ đồng hồ chạy. V.dung: cả đồng hồ cũng do công cụ bấm
+  V.dat = (x, z) => { const p = c.player; Object.assign(p, { x: 48 + x, z: 6 + z, vx: 0, vz: 0, oxygen: 400 }); Object.assign(c.camera, { size: V.size, x: 48 + (V.tam?.[0] ?? x * 0.35 + 0.4), z: 6 + (V.tam?.[1] ?? z * 0.35 + 0.4) }); };
+  // Đặt đòn ở giây T kể từ lúc báo, đúng dạng mô phỏng đưa ra.
+  V.datDon = (ten, goc, T, [bao, danh, thu]) => { than.attack = T < 0 || T >= bao + danh + thu ? null : { name: ten, shape: 'line', telegraph: bao, x: 48, z: 6, dirDeg: goc, range: 12, radius: 0.8, ...(T < bao ? { phase: 'telegraph', t: T } : T < bao + danh ? { phase: 'active', t: T - bao } : { phase: 'recover', t: T - bao - danh }) }; };
+  V.doNeo = (id) => { const o = c.creatures.find((q) => q.id === 'BS-1:' + id); c.boss.anchors.find((a) => a.id === id).broken = true; const ds = c.creatures.filter((q) => q !== o); Object.defineProperty(c, 'creatures', { get: () => ds, set() {}, configurable: true }); };
+  V.bat = () => { c.render.trum3D = V.t3; };
   return 1;
-})()`;;;
+})()`;
 try {
-  await e.lenh('Page.addScriptToEvaluateOnNewDocument', { source: "window.__loi=[];addEventListener('error',(e)=>__loi.push(e.message));addEventListener('unhandledrejection',(e)=>__loi.push(String(e.reason?.stack??e.reason)));const c=console.error;console.error=(...a)=>{__loi.push(a.map(String).join(' ').slice(0,300));c(...a)}" });
+  await e.lenh('Page.addScriptToEvaluateOnNewDocument', { source: "window.KHUNG=[];{const r=requestAnimationFrame;window.requestAnimationFrame=(f)=>r((t)=>{const a=performance.now();f(t);const b=performance.now()-a;if(b>.5)KHUNG.push(b)})};window.__loi=[];addEventListener('error',(e)=>__loi.push(e.message));addEventListener('unhandledrejection',(e)=>__loi.push(String(e.reason?.stack??e.reason)));const c=console.error;console.error=(...a)=>{__loi.push(a.map(String).join(' ').slice(0,300));c(...a)}" });
   for (const [ten, w, hh, dt] of [['pc', 1920, 1080, 0], ['dt', 962, 325, 1]].filter(([t]) => !process.argv[3] || t === process.argv[3])) {
     await e.lenh('Emulation.setDeviceMetricsOverride', { width: w, height: hh, deviceScaleFactor: dt ? 2 : 1, mobile: !!dt });
     await e.lenh('Emulation.setTouchEmulationEnabled', { enabled: !!dt, maxTouchPoints: 5 });
-    await e.lenh('Page.navigate', { url: `${goc}?choi=1&cham=${dt}` });
-    await doi('window.greybox?.ctx?.c1', 'trang'); await h.js(TRANG); await doi('greybox.ctx.render?.nhanVat', 'nhân vật 3D', 40);
+    await e.lenh('Page.navigate', { url: `${goc}?choi=1&trum3d=1&cham=${dt}` });
+    await doi('window.greybox?.ctx?.c1', 'trang'); await h.js(TRANG); await doi('greybox.ctx.render?.nhanVat&&greybox.ctx.render.trum3D', 'mẫu 3D', 40);
     await h.js(`T.bay(${JSON.stringify(GIUA)})`); await h.cho(0.6);
     await h.js("(()=>{const c=greybox.ctx;c.events.emit('scene:request',{to:'cinder'});c.events.emit('door:open',{id:'D2'});T.toi(44.4,4.6);return 1})()"); await h.cho(1.2);
     await h.js(DAT); await h.js(`V.size=${dt ? 3.6 : 5.7};V.dat(${CANH['nhin-truoc']})`); await h.cho(dt ? 7 : 3); // cỡ khung thật trong trận, cầm Plasma Tether
+    if (process.argv[4] === 'do') {
+      await h.js("V.phia=(()=>{let i=0;const ds=[[-2.6,-2.4],[-3.4,1],[2,-3.2]];return setInterval(()=>{i+=.02;const c=greybox.ctx.player;c.x=48+3.4*Math.cos(i*.6+3.9);c.z=6+3.4*Math.sin(i*.6+3.9)},16)})();1"); // người đi vòng, đầu trùm quay theo
+      for (const cham of [1, 4]) {
+        await e.lenh('Emulation.setCPUThrottlingRate', { rate: cham });
+        for (const [ban, lenh] of [['không trùm', 'greybox.ctx.render.trum3D={hoatDong:()=>true,ve(){}}'], ['2D', 'greybox.ctx.render.trum3D=null'], ['3D', 'V.bat()'], ['2D lần hai', 'greybox.ctx.render.trum3D=null'], ['3D lần hai', 'V.bat()']]) {
+          await h.js(`${lenh};1`); await h.cho(1.2); await h.js('KHUNG.length=0;V.gio=[];1'); await h.cho(2.5);
+          console.log(ten, `chậm ${cham}`, ban, await h.js("(()=>{const g=(a,p=.5)=>+[...a].sort((x,y)=>x-y)[Math.floor(a.length*p)]?.toFixed(2);return JSON.stringify({khung:KHUNG.length,giua:g(KHUNG),p95:g(KHUNG,.95),...(V.gio.length&&{dung:g(V.gio.map((o)=>o.dung)),ve:g(V.gio.map((o)=>o.ve)),chep:g(V.gio.map((o)=>o.chep))})})})()"));
+        }
+      }
+      await e.lenh('Emulation.setCPUThrottlingRate', { rate: 1 });
+      continue;
+    }
+    if (process.argv[4]?.startsWith('clip')) {
+      const [, don, ban] = process.argv[4].split(':');
+      const [ten2, goc, gio, vo] = { dam: ['scrapmaw_stab', 183, [1, 0.25, 0.5], []], quat: ['scrapmaw_whip', 183, [1.1, 0.25, 0.3], ['NEO-N']], neo: ['scrapmaw_tail', 0, [0, 0, 0], []] }[don];
+      await h.js(`V.tam=${don === 'neo' ? '[0.2,1.6]' : '[-2.4,0.2]'};V.size=${dt ? 4.6 : 5.7};${vo.map((id) => `V.doNeo('${id}');`).join('')}V.dat(-3.6,-2.2);${ban === '3d' ? 'V.bat();' : ''}1`);
+      await h.cho(1.6);
+      await h.js(`V.dung=true;1`);
+      const n = don === 'neo' ? 105 : 84;
+      const trung = { 15: 1, 38: 1, 62: 2 }; // khung nào thì trúng đạn, khung nào thì đứt
+      for (let i = 0; i < n; i++) {
+        const T = i / 30 - 0.2;
+        await h.js(`(async()=>{const c=greybox.ctx;c.tick+=50/30;V.datDon('${ten2}',${goc},${T},${JSON.stringify(gio)});${don === 'neo' && trung[i] ? (trung[i] === 1 ? "c.creatures.find((o)=>o.id==='BS-1:NEO-N').hp-=3;" : "V.doNeo('NEO-N');") : ''}for(let k=0;k<2;k++)await new Promise((r)=>requestAnimationFrame(r));return 1})()`);
+        writeFileSync(join(RA, `${ten}-${don}-${ban}-${String(i).padStart(3, '0')}.png`), await e.chup());
+      }
+      console.log(ten, process.argv[4], n, 'khung', await h.js('JSON.stringify(__loi.slice(0,3))'));
+      continue;
+    }
     const chup = async (f) => writeFileSync(join(RA, `${ten}-${f}.png`), await e.chup());
     for (const f of ['nhin-truoc', 'nhin-trai', 'nhin-phai', 'nhin-sau']) { await h.js(`V.dat(${CANH[f]});1`); await h.cho(0.8); await chup(`2d-${f}`); }
     await h.js(`V.dat(${CANH['nhin-truoc']});1`); await h.cho(0.2); await h.js('V.bat();1'); // thân bắt đầu từ dáng nghỉ await h.cho(0.8);
     for (const [f, o] of Object.entries(CANH)) {
-      await h.js(`V.dat(${o});1`); await h.cho(0.45); await chup(f);
+      await h.js(`V.dat(${o});1`); await h.cho(1.1); await chup(f);
       if (f.startsWith('viet')) (cho[ten] ??= {})[f] = (await h.js('(()=>{const c=greybox.ctx,q=c.camera.toScreen(c.player.x,c.player.z,0.5),k=document.querySelector("canvas").getBoundingClientRect().height*devicePixelRatio/1080;return [q.x*k,q.y*k,640*k].map(Math.round)})()'));
     }
-    await h.js('V.ms=[];V.do=1;V.tho=0;V.dong=setInterval(()=>{V.tho+=0.016},16);1'); await h.cho(2); // đo lúc đang thở, mọi đỉnh tính lại mỗi khung
-    console.log(ten, await h.js("(()=>{const a=V.ms.map((v)=>v[0]).sort((x,y)=>x-y),js=V.ms.map((v)=>v[1]).sort((x,y)=>x-y);const gl=greybox.ctx.render.nhanVat.doNghe.gl;return JSON.stringify({khung:a.length,js:+js[js.length>>1]?.toFixed(2),giua:+a[a.length>>1]?.toFixed(1),p95:+a[Math.floor(a.length*.95)]?.toFixed(1),tamGiac:V.trum.khoi.tamGiac(),khungGL:[gl.domElement.width,gl.domElement.height],size:greybox.ctx.camera.size,canvas:[document.querySelector('canvas').width,document.querySelector('canvas').height],may:(()=>{const q=gl.getContext(),x=q.getExtension('WEBGL_debug_renderer_info');return x&&q.getParameter(x.UNMASKED_RENDERER_WEBGL)})(),loi:__loi.slice(0,3)})})()"));
   }
   writeFileSync(join(RA, `cho-${Object.keys(cho).join('-')}.json`), JSON.stringify(cho));
 } catch (l) { console.log('LỖI', l.message, await h.js('JSON.stringify(window.__loi)').catch(() => '')); ma = 1; } finally { await t.dong(); }

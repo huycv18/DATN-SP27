@@ -3,30 +3,34 @@
 // chỉ ghi chiều sâu. Con vật chỉ vẽ ra màn một lần nên không có đường cắt, cả da lẫn viền.
 import { PX_U, SCREEN_W, SCREEN_H } from '../core/camera.mjs';
 import { mayManCham } from '../data/cai-dat.mjs';
+import { RAD, NHOM, SO } from './so.mjs';
 import { taoKhoi } from './khoi.mjs';
+import { createDongTac } from './dong-tac.mjs';
 
-const RAD = Math.PI / 180;
 const TRAN = 1024; // px, cạnh khung lớn nhất trên điện thoại
 const NET = 0.042; // u: 4 px ở 1920x1080 lúc đánh trùm (cỡ khung 5,7), camera gần thì dày theo như viền của hình 2D
-const KHUNG = { x: 3.2, len: 4.9, xuong: 2.4 }; // u quanh trụ trên màn, đủ thân và đầu ở mọi hướng quay
-const BONG = 'void main() { vec4 w = modelMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * viewMatrix * vec4(w.x + 0.12 * w.y, 0.01, w.z - 0.12 * w.y, 1.0); }';
+const ngau = (i) => { const v = Math.sin(i * 127.1 + 3.7) * 43758.5; return v - Math.floor(v); };
 
 /** hv: { da, vo, loi, rang } ảnh hoa văn đã tải (anh/trum-3d/hv-*.webp). */
 export function taoScrapmaw({ T, gl, k }, makeCanvas, hv = {}) {
   const canh = new T.Scene();
-  const khoi = taoKhoi(T, k, hv);
+  const khoi = taoKhoi(T, k, hv, mayManCham() ? 16 : 24); // số cạnh quanh thân: ở cỡ điện thoại 16 cạnh đã không thấy gãy (Art)
   canh.add(khoi.goc);
   const chan = new T.Mesh(new T.PlaneGeometry(60, 60), khoi.sau); // tấm chắn đứng qua người
   chan.layers.set(2);
   canh.add(chan);
-  const bong = new T.ShaderMaterial({ vertexShader: BONG, fragmentShader: 'void main() { gl_FragColor = vec4(0.02, 0.02, 0.06, 0.38); }', transparent: true, depthFunc: T.LessDepth });
   const ong = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 60);
   const tam = makeCanvas(2, 2); // hình người đã xóa chỗ bị che
   const ra = makeCanvas(2, 2); // hình con vật của khung này. Lớp đèn của cảnh nhớ lại hình để dùng sau, nên không đưa thẳng canvas WebGL
+  const dongTac = createDongTac();
+  const gio = { dung: 0, ve: 0, chep: 0 }; // ms của khung vừa vẽ: tính hình, gọi WebGL, chép sang canvas
   const lop = (n) => { ong.layers.set(n); gl.render(canh, ong); };
+  const nam = (n) => n.z < -3; // tấm nam ở vách gần camera nhất, vẽ sau cùng
+  let cu = null;
 
   /** Vẽ phần trong khung o (px màn) ra góc dưới trái của canvas chung, rồi đặt lên g. nguoi: chỉ phần gần hơn người, dùng để xóa. */
   function ve(g, cam, b, o, tl, nguoi) {
+    const t0 = performance.now();
     const s = PX_U * cam.scale();
     const [W, H] = [Math.ceil((o.x1 - o.x0) * tl), Math.ceil((o.y1 - o.y0) * tl)];
     const cv = gl.domElement;
@@ -50,48 +54,74 @@ export function taoScrapmaw({ T, gl, k }, makeCanvas, hv = {}) {
       chan.position.set(nguoi.x - b.x, 0, b.z - nguoi.z);
       lop(2);
     } else {
-      canh.overrideMaterial = bong;
-      lop(0);
-      canh.overrideMaterial = null;
+      lop(4); // bóng trên sàn
       lop(3); // bóng của vòng quấn trên tranh trụ
     }
     lop(0);
     gl.autoClear = true;
-    if (nguoi) { g.drawImage(cv, 0, cv.height - H, W, H, o.x0, o.y0, W / tl, H / tl); return; }
-    if (ra.width < W || ra.height < H) { ra.width = Math.max(ra.width, W); ra.height = Math.max(ra.height, H); }
-    const c = ra.getContext('2d');
-    c.globalCompositeOperation = 'copy';
-    c.drawImage(cv, 0, cv.height - H, W, H, 0, 0, W, H);
-    g.drawImage(ra, 0, 0, W, H, o.x0, o.y0, W / tl, H / tl);
+    const t1 = performance.now();
+    gio.ve += t1 - t0;
+    if (nguoi) g.drawImage(cv, 0, cv.height - H, W, H, o.x0, o.y0, W / tl, H / tl);
+    else {
+      if (ra.width < W || ra.height < H) { ra.width = Math.max(ra.width, W); ra.height = Math.max(ra.height, H); }
+      const c = ra.getContext('2d');
+      c.globalCompositeOperation = 'copy';
+      c.drawImage(cv, 0, cv.height - H, W, H, 0, 0, W, H);
+      g.drawImage(ra, 0, 0, W, H, o.x0, o.y0, W / tl, H / tl);
+    }
+    gio.chep += performance.now() - t1;
   }
 
-  return {
-    khoi,
-    /**
-     * b: ctx.boss. nhin: hướng đầu, radian trong hệ game. tho: giây của nhịp thở, null là đứng yên.
-     * nguoi: { x, z, hinh }, hinh là khung người vừa vẽ (nhanVat.hinh), hàm này tự đặt nó lên g. tru(g): vẽ tranh trụ lõi.
-     * tam(g, neo): vẽ tranh tấm neo. Tấm bắc và đông nằm sau xúc tu, tấm nam đứng trước tất cả vì vách đó gần camera nhất.
-     */
-    ve(g, cam, b, { nhin = 0, tho = null, nguoi = null, tru = () => {}, tam: veTam = () => {} } = {}) {
-      khoi.dat({ nhin, tho, neo: b.anchors });
-      const nam = (n) => n.z < b.z - 3;
-      const s = PX_U * cam.scale();
-      const p = cam.toScreen(b.x, b.z, 0);
-      const o = { x0: p.x - KHUNG.x * s, x1: p.x + KHUNG.x * s, y0: p.y - KHUNG.len * s, y1: p.y + KHUNG.xuong * s };
-      for (const n of b.anchors) if (!n.broken) { const q = cam.toScreen(n.x, n.z, 1.3); o.x0 = Math.min(o.x0, q.x - 1.8 * s); o.x1 = Math.max(o.x1, q.x + 1.8 * s); o.y0 = Math.min(o.y0, q.y - 1.8 * s); o.y1 = Math.max(o.y1, q.y + 1.8 * s); }
-      Object.assign(o, { x0: Math.max(0, o.x0), y0: Math.max(0, o.y0), x1: Math.min(SCREEN_W, o.x1), y1: Math.min(SCREEN_H, o.y1) });
-      for (const n of b.anchors) if (!nam(n)) veTam(g, n);
-      tru(g);
-      const net = g.canvas.width / SCREEN_W;
-      let tl = net;
-      if (mayManCham()) tl = Math.min(tl, TRAN / Math.max(o.x1 - o.x0, o.y1 - o.y0));
-      if (o.x1 - o.x0 >= 1 && o.y1 - o.y0 >= 1) ve(g, cam, b, o, tl);
-      if (nguoi) datNguoi(g, cam, b, o, tl, net, nguoi, tru);
-      for (const n of b.anchors) if (nam(n)) veTam(g, n);
-    },
-  };
+  // Bụi hai mép vệt và mảnh vách lúc tay chạm. sau: lớp nằm dưới con vật.
+  function veBui(g, cam, cham, time, sau) {
+    const s = PX_U * cam.scale();
+    for (const c of cham) {
+      const [ux, uz] = [Math.cos(c.goc), Math.sin(c.goc)];
+      const quat = c.kieu === 'scrapmaw_whip';
+      const so = Math.round((c.D - 2.4) / 0.55);
+      for (let i = 0; i < so * 2; i++) {
+        const ben = i % 2 ? 1 : -1;
+        const d = 2.6 + ((i >> 1) + ngau(i)) * 0.55;
+        const t = time - c.luc + (quat ? 0.06 * (1 - (d - 2.6) / (c.D - 2.6)) : 0);
+        const dai = 0.45 + 0.3 * ngau(i + 9);
+        if (t < 0 || t > dai) continue;
+        const u = t / dai;
+        const ng = ben * (0.45 + 0.55 * (1 - (1 - u) ** 3) * (0.7 + 0.6 * ngau(i + 5)));
+        const x = c.x + ux * d - uz * ng; const z = c.z + uz * d + ux * ng;
+        if ((cam.proj().depth(x - c.x - ux * d, z - c.z - uz * d) > 0) !== sau) continue; // mép xa nằm dưới tay, mép gần nằm trên
+        const p = cam.toScreen(x, z, 0.15 + 0.5 * u);
+        g.globalAlpha = Math.min(1, 1.5 * (1 - u));
+        g.fillStyle = i % 3 ? '#A58C92' : '#C9B2AE'; // vật cảnh
+        g.strokeStyle = '#4A3A4C'; // vật cảnh
+        g.lineWidth = 0.025 * s * (1 - u);
+        g.beginPath(); // cụm bụi ba múi, nở ra rồi nhỏ dần
+        const to = (0.1 + 0.3 * Math.sin(Math.PI * Math.min(1, 0.25 + 0.75 * u))) * s * (0.7 + 0.5 * ngau(i + 2));
+        for (let j = 0; j < 3; j++) { const a = j * 2.1 + i; const [mx, my] = [p.x + Math.cos(a) * to * 0.55, p.y + Math.sin(a) * to * 0.4]; g.moveTo(mx + to * 0.6, my); g.arc(mx, my, to * 0.6, 0, 7); }
+        g.stroke();
+        g.fill();
+      }
+      if (sau) continue;
+      for (let i = 0; i < 11; i++) { // mảnh vách văng ngược về phòng
+        const t = time - c.luc;
+        const dai = 0.55 + 0.35 * ngau(i + 30);
+        if (t < 0 || t > dai) continue;
+        const [vd, vn, vh] = [-1.5 - 3.5 * ngau(i + 40), (ngau(i + 50) - 0.5) * 5, 2 + 3 * ngau(i + 60)];
+        const d = c.D - 0.1 + vd * t; const ng = vn * t; const h = Math.max(0.05, 0.4 + vh * t - 7 * t * t);
+        const p = cam.toScreen(c.x + ux * d - uz * ng, c.z + uz * d + ux * ng, h);
+        const r = (0.07 + 0.09 * ngau(i + 70)) * s;
+        g.globalAlpha = Math.min(1, (dai - t) / 0.15);
+        g.fillStyle = i % 2 ? '#6F5B66' : '#A48C86'; // vật cảnh
+        g.strokeStyle = '#1D1930'; // vật cảnh
+        g.lineWidth = 0.02 * s;
+        g.beginPath();
+        for (let j = 0; j < 4; j++) { const a = j * 1.57 + t * 14 * (ngau(i) - 0.5) + i; g.lineTo(p.x + Math.cos(a) * r * (j % 2 ? 1 : 0.6), p.y + Math.sin(a) * r * (j % 2 ? 1 : 0.6)); }
+        g.closePath(); g.fill(); g.stroke();
+      }
+    }
+    g.globalAlpha = 1;
+  }
 
-  function datNguoi(g, cam, b, o, tl, net, nguoi, tru) {
+  function datNguoi(g, cam, b, o, tl, net, nguoi, tru, che) {
     const h = nguoi.hinh;
     const canhPx = Math.ceil(h.canh * net);
     if (tam.width !== canhPx) tam.width = tam.height = canhPx;
@@ -103,7 +133,57 @@ export function taoScrapmaw({ T, gl, k }, makeCanvas, hv = {}) {
     const P = cam.proj();
     if (P.depth(b.x, b.z) < P.depth(nguoi.x, nguoi.z)) tru(m); // người ở sau trụ thì trụ cũng che
     const giao = { x0: Math.max(o.x0, h.x), y0: Math.max(o.y0, h.y), x1: Math.min(o.x1, h.x + h.canh), y1: Math.min(o.y1, h.y + h.canh) };
-    if (giao.x1 - giao.x0 >= 1 && giao.y1 - giao.y0 >= 1) ve(m, cam, b, giao, tl, nguoi);
+    if (che && giao.x1 - giao.x0 >= 1 && giao.y1 - giao.y0 >= 1) ve(m, cam, b, giao, tl, nguoi);
     g.drawImage(tam, h.x, h.y, canhPx / net, canhPx / net);
   }
+
+  return {
+    khoi, gio, dongTac,
+    get dang() { return cu; },
+    /**
+     * b: ctx.boss. them: { don, serial, mau, player, D, time, dt, giam, trungO } như capNhat ở dong-tac.mjs.
+     * nguoi: { x, z, hinh }, hinh là khung người vừa vẽ (nhanVat.hinh), hàm này tự đặt nó lên g. tru(g): vẽ tranh trụ lõi.
+     * tam(g, neo): vẽ tranh tấm neo. Tấm bắc và đông nằm sau xúc tu, tấm nam đứng trước tất cả vì vách đó gần camera nhất.
+     */
+    ve(g, cam, b, { nguoi = null, tru = () => {}, tam: veTam = () => {}, ...them }) {
+      gio.ve = gio.chep = 0;
+      const t0 = performance.now();
+      const d = dongTac.capNhat({ boss: b, ...them });
+      cu = d;
+      khoi.datThan(d.dang, d);
+      for (const id of Object.keys(SO.neo)) khoi.datXucTu(id, d.xucTu[id]);
+      khoi.datCang(d.cang?.hang ?? null, d.cang?.huong, d.cang?.chum);
+      NHOM.forEach((ten, i) => { khoi.trang[i] = d.trang[ten] ?? 0; });
+      // Khung vừa đủ quanh mọi vòng, và có vòng nào che người không.
+      const s = PX_U * cam.scale();
+      const P = cam.proj();
+      const o = { x0: Infinity, x1: -Infinity, y0: Infinity, y1: -Infinity };
+      const h = nguoi?.hinh;
+      const sauNguoi = nguoi ? P.depth(nguoi.x, nguoi.z) : 0;
+      let che = false;
+      const xet = (ds, nua) => { for (const q of ds) {
+        const p = cam.toScreen(b.x + q[0], b.z + q[2], q[1]);
+        const r = (q[3] + nua) * s;
+        if (p.x - r < o.x0) o.x0 = p.x - r; if (p.x + r > o.x1) o.x1 = p.x + r; if (p.y - r < o.y0) o.y0 = p.y - r; if (p.y + r > o.y1) o.y1 = p.y + r;
+        if (h && !che && p.x + r > h.x && p.x - r < h.x + h.canh && p.y + r > h.y && p.y - r < h.y + h.canh && P.depth(b.x + q[0], b.z + q[2]) - q[3] - nua < sauNguoi) che = true;
+      } };
+      xet(d.hang, 0.45);
+      xet(d.hang.slice(-6), 0.9); // miệng, vỏ và cáp trên gáy
+      for (const ds of Object.values(d.xucTu)) xet(ds, 0.25);
+      if (d.cang) xet(d.cang.hang, 0.9);
+      Object.assign(o, { x0: Math.max(0, o.x0), y0: Math.max(0, o.y0), x1: Math.min(SCREEN_W, o.x1), y1: Math.min(SCREEN_H, o.y1 + 0.6 * s) });
+      gio.dung = performance.now() - t0;
+      const tamO = (n) => ({ ...n, x: n.x + d.rungTam, z: n.z + d.rungTam });
+      for (const n of b.anchors) if (!nam({ z: n.z - b.z })) veTam(g, tamO(n));
+      veBui(g, cam, d.cham, them.time, true);
+      tru(g);
+      const net = g.canvas.width / SCREEN_W;
+      let tl = net;
+      if (mayManCham()) tl = Math.min(tl, TRAN / Math.max(o.x1 - o.x0, o.y1 - o.y0));
+      if (o.x1 - o.x0 >= 1 && o.y1 - o.y0 >= 1) ve(g, cam, b, o, tl);
+      if (nguoi) datNguoi(g, cam, b, o, tl, net, nguoi, tru, che);
+      for (const n of b.anchors) if (nam({ z: n.z - b.z })) veTam(g, tamO(n));
+      veBui(g, cam, d.cham, them.time, false);
+    },
+  };
 }
