@@ -457,7 +457,7 @@ Bay isometric assisted inertia, aim độc lập. **PK:** `PlayerMovementID` · 
 | MaxMoveSpeed | — | decimal | u/s | Yes | 6 | >0 | REFERENCE | Yes / Chapter | Tốc độ bay tối đa. [D-EXP-01/02; 06 §2; CFG-02] |
 | Acceleration | — | decimal | u/s² | Yes | 18 | >0 | REFERENCE | Yes / Chapter | Gia tốc. [D-EXP-01/02; 06 §2; CFG-02] |
 | Deceleration | — | decimal | u/s² | Yes | 12 | >0 | REFERENCE | Yes / NONE | Giảm tốc khi thả input. [D-EXP-01/02; 06 §2; CFG-02] |
-| BrakeDeceleration | — | decimal | u/s² | Yes | 36 | >=Deceleration | REFERENCE | Yes / NONE | Phanh chủ động. [D-EXP-01/02; 06 §2; CFG-02] |
+| BrakeDeceleration | — | decimal | u/s² | Yes | 16 | >=Deceleration | REFERENCE | Yes / NONE | Giảm tốc khi thả phím hay cần để tự hãm (GD-172). [D-EXP-01/02; 06 §2; CFG-02] |
 | TurnSpeed | — | decimal | deg/s | Yes | — | >0 | TBD | Yes / NONE | Tốc độ đổi hướng. [D-EXP-01/02; 06 §2; CFG-02] |
 | AimIndependent | — | bool | — | Yes | true | true | LOCKED | No / NONE | Ngắm độc lập hướng bay. [D-EXP-01] |
 | WallSlide | — | bool | — | Yes | true | bool | PROTOTYPE | Yes / NONE | Trượt tường. [D-EXP-01/02; 06 §2; CFG-02] |
