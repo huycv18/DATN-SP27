@@ -42,10 +42,10 @@ const NGUOI_PHU = [
 ];
 
 const LOAI = [
-  ['DL-G01', 'Driftmoth', 'Trôi thành đàn quanh mảnh vỡ, không tấn công. Bắn một con thì cả đàn tản ra.', 'Loài dễ bắt nhất, dùng để tập: thấy nó yếu thì ngừng bắn.', 'CGO-151', []],
-  ['DL-G02', 'Skitter Ray', 'Thấy người thì lướt đi, không bao giờ đánh.', 'Tới từ sau lưng, dồn vào góc hoặc dùng @TOL-602. Giữ ngắm và bay theo.', 'CGO-152', []],
-  ['DL-G04', 'Sting Krill', 'Bỏ qua bạn cho tới khi một con bị đánh, rồi cả đàn phản công.', 'Thấy vệt báo thì né ngang. Bay ra xa đàn, hoặc dùng @TOL-602 và @TOL-603.', 'CGO-153', [['Đòn lao chích', 'krill_charge']]],
-  ['DL-G05', 'Arc Eel', 'Đi một mình quanh xác tàu có điện, đuổi kẻ xâm nhập.', 'Né vòng điện bằng Dash, đánh lúc nó đang hồi. Nguy quá thì bỏ chạy.', 'CGO-154', [['Đòn lao cắn', 'eel_bite'], ['Vòng phóng điện', 'eel_electric']]],
+  ['DL-G01', 'Driftmoth', 'Trôi thành đàn quanh mảnh vỡ, không tấn công. Bắn một con thì cả đàn tản ra.', 'Loài dễ bắt nhất, dùng để tập: thấy nó yếu thì ngừng bắn.', []],
+  ['DL-G02', 'Skitter Ray', 'Thấy người thì lướt đi, không bao giờ đánh.', 'Tới từ sau lưng, dồn vào góc hoặc dùng @TOL-602. Giữ ngắm và bay theo.', []],
+  ['DL-G04', 'Sting Krill', 'Bỏ qua bạn cho tới khi một con bị đánh, rồi cả đàn phản công.', 'Thấy vệt báo thì né ngang. Bay ra xa đàn, hoặc dùng @TOL-602 và @TOL-603.', [['Đòn lao chích', 'krill_charge']]],
+  ['DL-G05', 'Arc Eel', 'Đi một mình quanh xác tàu có điện, đuổi kẻ xâm nhập.', 'Né vòng điện bằng Dash, đánh lúc nó đang hồi. Nguy quá thì bỏ chạy.', [['Đòn lao cắn', 'eel_bite'], ['Vòng phóng điện', 'eel_electric']]],
 ];
 const DAI = { Near: 'gần', Mid: 'giữa', Far: 'xa' };
 const SAO = 'Còn từ 70% máu: 3 sao. Từ 30%: 2 sao. Thấp hơn: 1 sao.'; // ngưỡng ở combat-driftlife.md luật 26
@@ -75,7 +75,7 @@ const DUNG_CU = {
 };
 const NANG_CAP = {
   Oxygen: ['Bình Oxy của bộ đồ', null], Cargo: ['Khoang hàng', null], Thruster: ['Động cơ đẩy', 'Bay nhanh hơn, Dash hồi nhanh hơn'],
-  Suit: ['Lớp giáp bộ đồ', 'Trúng đòn và hazard mất ít Oxy hơn 10%'],
+  Suit: ['Lớp giáp bộ đồ', null],
 };
 
 const PHONG = [ // [mã, tên, hình, việc, công thức sửa]
@@ -89,7 +89,7 @@ const PHONG = [ // [mã, tên, hình, việc, công thức sửa]
   ['KH13', 'Động cơ chính', 'KH13_repaired', 'Lắp đủ vật liệu giai đoạn 1 thì đầu đẩy sáng lại một phần và bắt được sóng Station Lantern, khép lại chương 1.', 'RPR-ENG1'],
 ];
 const HOAT_DONG = [
-  ['giao-hang', 'Giao hàng', 'Từ phiên đầu', 'Đọc bong bóng trên tàu, lấy đúng món ở quầy, mang tới dock và bấm giao. Giao nhanh được thêm tip.'],
+  ['giao-hang', 'Giao hàng', 'Từ phiên đầu', 'Đọc bong bóng trên tàu, lấy đúng món ở quầy, mang tới dock và bấm giao. Chỗ hỏng trên tàu được chữa ngay. Giao nhanh được thêm tip.'],
   ['nen-rac', 'Nén chất thải', 'Đã sửa Khoang liên lạc và Cảng', 'Chế hàng làm đầy khay thải. Giữ phím ở máy nén cho khay trống, đầy khay thì máy dừng.'],
   ['lam-mat', 'Làm mát', 'Đã sửa Khoang liên lạc và Cảng', 'Máy chạy lâu thì nóng. Giữ phím ở van làm mát trước khi nó quá nhiệt.'],
   ['mo-khoa-neo', 'Mở khóa neo', 'Sau khi đã từng nén thải và làm mát', 'Thỉnh thoảng tàu đi để lại khóa đỏ. Tới dock giữ phím thì dock mới nhận tàu khác.'],
@@ -120,7 +120,7 @@ export function dungDuLieu(c1, map = docMap()) {
   const nguyen = (ma) => {
     const ds = c1.Ingredient.filter((r) => r.RecipeID === ma);
     if (!ds.length) throw new Error(`Ingredient.csv thiếu ${ma}`);
-    return ds.map((r) => `${r.RequiredQuantity} @${r.RequiredItemID}`).join(', ');
+    return ds.map((r) => `${r.RequiredQuantity} ${r.RequiredItemID.startsWith('DL-') ? 'mẫu ' : ''}@${r.RequiredItemID}`).join(', ');
   };
   const vat = (ma) => tim('ItemDefinition', 'ItemDefinitionID', ma);
   const dps = (ma, bac = 1) => tim('EquipmentLevelStats', 'EquipmentLevelStatsID', `${ma}_lv${bac}`);
@@ -134,8 +134,8 @@ export function dungDuLieu(c1, map = docMap()) {
   ];
 
   // Driftlife
-  const driftlife = LOAI.map(([ma, ten, hanhVi, cach, hang, don]) => {
-    const st = tim('CreatureStats', 'CreatureStatsID', ma), bat = tim('CaptureProfile', 'CaptureProfileID', ma), h = tim('TradeProduct', 'TradeProductID', hang);
+  const driftlife = LOAI.map(([ma, ten, hanhVi, cach, don]) => {
+    const st = tim('CreatureStats', 'CreatureStatsID', ma), bat = tim('CaptureProfile', 'CaptureProfileID', ma);
     const noi = [...new Set(c1.SpawnEntry.filter((e) => e.ContentID === ma && DAI[e.ChunkType] && e.Weight >= 10).map((e) => DAI[e.ChunkType]))];
     if (!noi.length) throw new Error(`SpawnEntry.csv không còn ${ma}`);
     const mau = ma.replace('DL-G0', 'LIV-11').replace('LIV-115', 'LIV-114');
@@ -145,7 +145,8 @@ export function dungDuLieu(c1, map = docMap()) {
       ['Máu', `${st.MaxHP}`],
       ['Bắt sống', `Tether cấp ${bat.MinCaptureTier}${bat.MaxCaptureHPRatio < 1 ? `, đánh còn từ ${so(bat.MaxCaptureHPRatio * 100)}% máu trở xuống` : ''}. Giữ ngắm khoảng ${so(bat.CaptureDuration)} giây${bat.HandCaptureDuration ? '. Đang bị @TOL-602 làm tê liệt thì bắt bằng tay được' : ''}`],
       ['Số sao', SAO], ['Cân nặng', `${so(st.MinWeight)} đến ${so(st.MaxWeight)} kg`],
-      ['Bán được', `@${hang}: mẫu chết ${tien(h.PriceDead)}, sống 1 sao ${tien(h.PriceStar1)}, 2 sao ${tien(h.PriceStar2)}, 3 sao ${tien(h.PriceStar3)}`],
+      ...c1.TradeProduct.filter((h) => c1.Ingredient.some((r) => r.RecipeID === h.RecipeID && r.RequiredItemID === ma))
+        .map((h) => ['Làm được', `@${h.TradeProductID}: mẫu chết ${tien(h.PriceDead)}, sống 1 sao ${tien(h.PriceStar1)}, 2 sao ${tien(h.PriceStar2)}, 3 sao ${tien(h.PriceStar3)}`]),
     ]);
   });
 
@@ -193,6 +194,10 @@ export function dungDuLieu(c1, map = docMap()) {
     ...Object.entries(NANG_CAP).map(([dich, [ten, moTa]]) => {
       const ds = nangCap(dich);
       if (!ds.length) throw new Error(`UpgradeLevel.csv thiếu ${dich}`);
+      if (dich === 'Suit') {
+        const bot = (truong) => Math.round(P('SuitStats', 'suit_lv1', truong) * 100);
+        moTa = `Trúng đòn mất ít Oxy hơn ${100 - bot('CombatOxyDamageMultiplier')}%. Bay xa hao thêm ít hơn ${bot('DistanceOxyReduction')}%`;
+      }
       return muc(ds[0].UpgradeLevelID, ten, icon(ds[0].UpgradeLevelID), ds.map((u) => dong(u, moTa)), 'Nâng cấp');
     }),
   ];
@@ -204,7 +209,7 @@ export function dungDuLieu(c1, map = docMap()) {
     Refine: () => `tinh chế @${c1.Recipe.find((x) => x.RecipeID === r.RecipeID).OutputID}`,
     Craft: () => `chế @${c1.Recipe.find((x) => x.RecipeID === r.RecipeID).OutputID}`,
     Quest: () => 'làm @RCP-205', Repair: () => 'sửa khoang', Upgrade: () => 'nâng cấp', Engine: () => 'lắp động cơ',
-    Trade: () => `đóng @${c1.TradeProduct.find((p) => p.RecipeID === r.RecipeID).TradeProductID}`,
+    Trade: () => `làm @${c1.TradeProduct.find((p) => p.RecipeID === r.RecipeID).TradeProductID}`,
   })[r.Use]()))].join(', ');
   const layTu = (ma) => {
     const ra = [];
@@ -239,9 +244,10 @@ export function dungDuLieu(c1, map = docMap()) {
 
   // Hàng bán
   const hang = c1.TradeProduct.map((p) => muc(p.TradeProductID, p.NameKey, icon(p.TradeProductID), [
-    ['Nguyên liệu', c1.Ingredient.some((r) => r.RecipeID === p.RecipeID && r.RequiredItemID.startsWith('DL')) ? `1 mẫu @${c1.Ingredient.find((r) => r.RecipeID === p.RecipeID).RequiredItemID}` : nguyen(p.RecipeID)],
+    ['Nguyên liệu', nguyen(p.RecipeID)],
     ['Giá bán', p.PriceBase ? tien(p.PriceBase) : `${tien(p.PriceDead)} (mẫu chết) đến ${tien(p.PriceStar3)} (sống 3 sao)`],
     ['Thời gian chế', `${p.ProductionDuration} giây`],
+    ['Bán từ', p.TradeProductID === SO_CANG.tutorialProduct ? 'Tối ngày 1, từ cảng chạy tạm' : 'Khi cảng đủ ba dock'],
   ]));
 
   // Trạm và giờ giao thương
@@ -250,21 +256,25 @@ export function dungDuLieu(c1, map = docMap()) {
     muc('phien', 'Giờ giao thương', '', [
       ['Một phiên', `Tối đa ${so(P('TradeSession', 'c1', 'SessionDuration') / 60)} phút, chọn tối đa ${P('Menu', 'c1', 'MaxProductTypes')} loại hàng rồi bấm Mở bán`],
       ['Ba dock', `Sửa xong @KH06 và @KH07 thì đón được ${P('PortLayout', 'c1', 'DockCount')} tàu cùng lúc`],
-      ['Cảng chạy tạm', `Một dock, chỉ bán @CGO-101, tối đa ${P('TempPort', 'c1', 'MaxOrders')} đơn, phiên ${so(SO_CANG.tempDuration / 60)} phút`],
+      ['Cảng chạy tạm', `Một dock, chỉ bán @${SO_CANG.tutorialProduct}, tối đa ${P('TempPort', 'c1', 'MaxOrders')} đơn, phiên ${so(SO_CANG.tempDuration / 60)} phút`],
       ['Lưu ý', 'Nguyên liệu đã đưa vào menu mà không dùng hết thì mất'],
     ], 'Cảng'),
     ...HOAT_DONG.map(([ma, ten, mo, cach]) => muc(ma, ten, '', [['Mở', mo], ['Cách làm', cach]], 'Hoạt động')),
   ];
 
   // Cách chơi
+  const [gan, ...xa] = [...c1.OxygenDistance].sort((a, b) => a.Distance - b.Distance);
+  const xaTram = `Càng xa trạm thì trời càng tối và Oxy hao càng nhanh: từ ${gan.Distance} m tăng dần, ${xa.map((r) => `${r.Distance} m là gấp ${so(r.ConsumptionMultiplier)}`).join(', ')}. Trong Station Cinder không tăng`;
   const veNgay = `Giữ nút về ${so(map.ExtractionProfile[0].RecallHoldDuration)} giây, trúng đòn thì phải giữ lại`;
   const bang = (ten, khoa) => muc(ten, ten, '', khoa);
   const choi = [
     muc('vong', 'Một ngày', '', [
-      ['Ban ngày', 'Ra ngoài nhặt, khoan, bắt Driftlife. Oxy vừa là thời gian vừa là máu'],
+      ['Ban ngày', 'Sáng và Chiều mỗi buổi một chuyến ra ngoài nhặt, khoan, bắt Driftlife. Oxy vừa là thời gian vừa là máu'],
+      ['Đi xa', xaTram],
+      ['Bãi vỡ', 'Đổi mỗi ngày. Trong ngày, đồ đã lấy và mang về được thì không mọc lại'],
       ['Về trạm', 'Bay vào hành lang thu hồi. Sửa khoang, tinh chế, nâng cấp'],
-      ['Buổi tối', 'Mở cảng bán hàng lấy Tally, rồi ngủ'],
-      ['Đi đêm', 'Mở khi đã giao đơn đầu và sửa Xưởng. Đêm gặp Driftlife với tỉ lệ khác ban ngày'],
+      ['Buổi tối', 'Mở cảng bán hàng lấy Tally, hoặc đi đêm. Xong thì ngủ'],
+      ['Đi đêm', 'Mở khi đã giao đơn đầu và sửa Xưởng. Đi đêm thì tối đó không bán. Đêm gặp Driftlife với tỉ lệ khác ban ngày'],
       ['Tiếp Oxy', `Điểm tiếp Oxy ngoài bãi hồi ${P('OxygenCache', 'cache_c1', 'RestoreAmount')} Oxy. Mỗi chuyến ${P('OxygenCache', 'cache_c1', 'UseLimitPerTrip')} điểm, mỗi điểm dùng một lần`],
       ['Recall Beacon', `Gặp ngoài bãi thì về trạm được. ${veNgay}`],
       ['Hết Oxy', 'Thua chuyến, chỉ giữ lại được một món'],
