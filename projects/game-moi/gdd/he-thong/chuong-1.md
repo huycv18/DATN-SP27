@@ -130,9 +130,9 @@ Mỗi điều kiện truyện phải tới được bằng thứ người chơi 
 
 Bộ số chương 1 bản đầu đã có ở [bộ số chương 1](../../config/chuong-1/README.md): node, loài, sản phẩm, công thức, giá, trang bị, Shop, boss, phiên bán. Còn thiếu: Milestone, Quest và Condition (TBD-C1-01), Shape map, bảng tài nguyên riêng ban đêm và sim chuyến đêm (TBD-C1-02), tham số riêng của Recharging, Hull Repair, Diagnostics (TBD-C1-06).
 
-Mốc theo sim, người chơi trung bình, mua Oxy trước (phút, P50): sửa neo 9, đơn đầu 11, cứu Ingrid 18, Xưởng 32, cứu Linh 41, đủ ba dock 55, hạ Scrapmaw 76, mua van 107, kết chương 112. Trước GD-166 đơn đầu ở phút 60. Đoạn mở truyện 5 phút là giả định, chưa đo.
+Mốc theo sim, người chơi trung bình, mua Oxy trước (phút, P50): sửa neo 9, đơn đầu 11, cứu Ingrid 18, Xưởng 33, cứu Linh 42, đủ ba dock 50, hạ Scrapmaw 73, mua van 109, kết chương 114 (sim 29/12 với map theo ngày GD-176 và thưa Driftlife GD-177). Trước GD-166 đơn đầu ở phút 60. Đoạn mở truyện 5 phút là giả định, chưa đo.
 
-Đoạn đã hạ boss, đủ vật liệu và chỉ chờ Tally: 7 phút ở P50, 17 ở P90. Người mới chỉ mua van mất 123 phút ở P50, đánh Scrapmaw 4 lần, P90 là 6 lần (đã có luật 72a). Người giỏi chỉ mua van xong ở phút 80.
+Đoạn đã hạ boss, đủ vật liệu và chỉ chờ Tally: 13 phút ở P50, 19 ở P90. Người mới chỉ mua van mất 128 phút ở P50, đánh Scrapmaw 5 lần, P90 là 9 lần (đã có luật 72a và bộ số GD-167). Người giỏi chỉ mua van xong ở phút 74.
 
 ## Lịch sử thay đổi
 
