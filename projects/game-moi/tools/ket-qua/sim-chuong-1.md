@@ -57,7 +57,7 @@ Số phát trúng để hạ và số giây từ phát đầu tới phát cuối
 | Skitter Ray | 20 | 2 phát, 1,5 giây | 1 phát, 0,0 giây | 7 phát, 4,8 giây |
 | Sting Krill | 10 | 1 phát, 0,0 giây | 1 phát, 0,0 giây | 4 phát, 2,4 giây |
 | Arc Eel | 80 | 5 phát, 6,0 giây | 4 phát, 4,5 giây | 27 phát, 20,8 giây |
-| Lõi Scrapmaw | undefined | NaN phát, NaN giây | NaN phát, NaN giây | NaN phát, NaN giây |
+| Lõi Scrapmaw | 72 | 5 phát, 6,0 giây | 4 phát, 4,5 giây | 24 phát, 18,4 giây |
 
 Lõi lộ, trừ 0,4 giây kịp ngắm, mọi phát đều trúng:
 
