@@ -30,7 +30,7 @@ MVP có một dải là Vành đai ngoài, chia ba khu Gần, Giữa, Xa, và m�
 | Ban đêm | Cùng 4 loài, đổi phân bố, không quest bắt buộc | LOCKED D-EXP-54, D-C1-07, D-C1-08 |
 | Station Cinder | Một map dựng tay, ba khu mở tuần tự | LOCKED D-C1-05 |
 | Mật độ, tỷ lệ loài, số lượng | Có số thử cho Vành đai ngoài ban ngày, thưa ở Gần và Giữa, dày ở Xa, bảng ở mục 3.6 | PROPOSED, còn lại TBD-08 |
-| Kết quả đo | 3,8 đến 5,8 phút một chuyến ở chương 1, một người, ban ngày. Quãng không gặp thứ đáng dừng dài 5,5 giây ở P90, dưới mốc 8. Chưa đạt: bay gần thì túi đầy kết thúc gần hết số chuyến (D-EXP-67), người giỏi bay gần chỉ 3,8 phút, dưới mốc 4, và người tham thất bại 6% khi bay gần, 50% khi nhắm xa, mốc 15 đến 40% (mục 8.1, 8.2) | Phép tính trên mô hình, `sim/chuong-1.mjs` và `tools/kiem-map-dang-a.mjs` |
+| Kết quả đo | 3,9 đến 5,8 phút một chuyến ở chương 1, một người, ban ngày. Quãng không gặp thứ đáng dừng dài 5,7 giây ở P90, dưới mốc 8. Chưa đạt: bay gần thì túi đầy kết thúc gần hết số chuyến (D-EXP-67), người giỏi bay gần chỉ 3,9 phút, dưới mốc 4, và người tham thất bại 8% khi bay gần, 51% khi nhắm xa, mốc 15 đến 40% (mục 8.1, 8.2) | Phép tính trên mô hình, `sim/chuong-1.mjs` và `tools/kiem-map-dang-a.mjs` |
 
 ## Danh mục
 
@@ -698,16 +698,16 @@ Trong Vành đai ngoài, hai tỷ lệ SP-R và SP-D nhân thêm một hệ số
 
 Tên trường thật có đuôi Near, Mid, Far, ví dụ `DensityMultiplierNear`. Hệ số chỉ áp cho chunk động, không áp cho Ember Mooring và cụm mốc. Ember Mooring luôn giữ 6 SLV-101 và 1 nhóm Driftmoth. Riêng Driftlife ở khu Gần còn bớt thêm theo quãng cách trạm (mục 2.4 ý 13). Khi chơi 2 người, hệ số co-op ở mục 3.8 nhân thêm vào. Khu Gần và Giữa thưa hơn khu Xa để trả công cho quãng về dài. Khu Gần tối đa 1 đàn Sting Krill mỗi chunk. Mật độ tăng ở đợt 26 theo lời Lead "tăng mật độ và số lượng sinh vật hay tài nguyên" (PROTOTYPE). SP-D tăng lần nữa ở GD-125, tỷ lệ gốc 0,44 thành 0,69, vì Lead chơi thử thấy "Mật độ và số lượng quái cực ít và rất thấp" (PROPOSED). Tài nguyên giữ nguyên.
 
-**Thêm Quặng ở khu Gần và Giữa** (PROPOSED, GDM 2026-12-29, GD-183, từ bản 149). Rải xong mọi thứ và bù đủ `MinCount` rồi, mỗi khu thêm số node SLV-102 bằng số SLV-102 đang có trong khu nhân `OreBonus`, phần lẻ bốc ngẫu nhiên. Đếm cả node của cụm mốc và ngách.
+**Thêm Quặng ở khu Gần và Giữa: đang tắt** (GDM 2026-12-30, GD-183, thay mức 0,25 của ngày 29/12). Giữ luật và mã để thử lại sau khi có người chơi thật. Khi hệ số trên 0: rải xong mọi thứ và bù đủ `MinCount` rồi, mỗi khu thêm số node SLV-102 bằng số SLV-102 đang có trong khu nhân `OreBonus`, phần lẻ bốc ngẫu nhiên. Đếm cả node của cụm mốc và ngách.
 
 | Trường | Giá trị |
 |---|---|
-| `OreBonusNear` | 0,25 |
-| `OreBonusMid` | 0,25 |
+| `OreBonusNear` | 0 |
+| `OreBonusMid` | 0 |
 
 - Node thêm đặt vào marker tài nguyên còn trống của khu, cách node khác từ 4 u, cách cửa khí Ember từ 8 u, giữ khoảng cách với Beacon và Cache như node thường. Không đủ chỗ thì đặt ít hơn. Khu Xa không thêm.
 - Dùng luồng ngẫu nhiên riêng: mọi node, đàn và hòm khác giữ nguyên chỗ, ba buổi trong ngày có cùng node thêm.
-- Ví dụ: khu Gần có 12 node Quặng thì thêm 3.
+- Ví dụ: hệ số 0,25, khu Gần có 12 node Quặng thì thêm 3.
 
 Tỷ lệ gốc của Vành đai ngoài thấp hơn bản cũ vì với 40% thì Cargo 30 kg đầy sau khoảng 3 phút, trước khi Oxy kịp thành áp lực. Tỷ lệ từng loại node theo loại chunk và từng loài theo khu, cả ban ngày và ban đêm, ở `config/chuong-1/SpawnEntry.csv` (PROPOSED, chép ở mục 3.9).
 
@@ -1263,23 +1263,23 @@ Khu Xa để tự do, không thêm rào (PROPOSED). Oxy 330 đã tới được 
 
 ### 8.1 Sim trên map thật của game
 
-Chạy `sim/chuong-1.mjs` ngày 2026-12-30, seed 2212, 400 lần mỗi dòng, một người, ban ngày. Sim bốc từ 150 map do chính bộ sinh map của game dựng (`tools/xuat-map-sim.mjs`), nên số ở đây thay mọi số sim trước ngày này. Có đủ luật Oxy theo quãng cách (3.2), bình 360 và 480, và 25% node Quặng thêm (3.6). Đây là phép tính trên mô hình, chưa phải chơi thử (PROPOSED). Bản in đủ: `tools/ket-qua/sim-chuong-1-ban-149.md`, chưa thêm Quặng: `tools/ket-qua/sim-chuong-1.md`.
+Chạy `sim/chuong-1.mjs` ngày 2026-12-30, seed 2212, 400 lần mỗi dòng, một người, ban ngày. Sim bốc từ 150 map do chính bộ sinh map của game dựng (`tools/xuat-map-sim.mjs`), nên số ở đây thay mọi số sim trước ngày này. Có đủ luật Oxy theo quãng cách (3.2), bình 360 và 480, không thêm Quặng (3.6). Dùng chung cho bản 148 và 149. Đây là phép tính trên mô hình, chưa phải chơi thử (PROPOSED). Bản in đủ: `tools/ket-qua/sim-chuong-1.md`.
 
 Mỗi ô ghi bay gần rồi nhắm xa. Bay gần là lấy thứ đáng nhất trong 20 u rồi sang chunk chưa xem gần nhất. Nhắm xa là bay thẳng về phía khu Xa, dọc đường chỉ nhặt tới 1/3 túi. Chuyến không đầy túi thì kết thúc vì Oxy.
 
 | Hồ sơ | Trang bị | Phút P50 | Đầy túi | Thất bại | Tally mang về | Tới khu Xa |
 |---|---|---|---|---|---|---|
-| Người mới cẩn thận | Đầu game | 4,5 và 4,2 | 49% và 0% | 0% và 1% | 596 và 400 | 0% và 1% |
-| Trung bình cẩn thận | Đầu game | 4,4 và 4,3 | 84% và 1% | 0% và 0% | 641 và 490 | 0% và 14% |
-| Trung bình cẩn thận | Đủ dụng cụ | 4,2 và 4,3 | 95% và 4% | 0% và 0% | 635 và 490 | 0% và 12% |
-| Trung bình cân bằng | Đủ dụng cụ | 4,2 và 4,6 | 98% và 8% | 0% và 11% | 637 và 481 | 0% và 35% |
-| Giỏi | Đủ dụng cụ | 3,8 và 4,7 | 100% và 32% | 0% và 12% | 646 và 648 | 0% và 92% |
-| Tham | Đủ dụng cụ | 5,6 và 5,0 | 46% và 16% | 6% và 50% | 600 và 337 | 0% và 63% |
-| Người mới cẩn thận | Oxy 480 | 4,8 và 5,6 | 99% và 10% | 0% và 8% | 635 và 527 | 0% và 64% |
-| Trung bình cẩn thận | Oxy 480 | 4,2 và 5,7 | 100% và 45% | 0% và 4% | 640 và 719 | 0% và 99% |
-| Trung bình cẩn thận | Oxy 480 và Cargo 40 | 5,6 và 5,8 | 98% và 7% | 0% và 4% | 871 và 786 | 0% và 96% |
+| Người mới cẩn thận | Đầu game | 4,5 và 4,2 | 40% và 0% | 0% và 1% | 591 và 397 | 0% và 2% |
+| Trung bình cẩn thận | Đầu game | 4,5 và 4,3 | 78% và 2% | 0% và 0% | 645 và 488 | 0% và 14% |
+| Trung bình cẩn thận | Đủ dụng cụ | 4,3 và 4,3 | 90% và 3% | 0% và 0% | 639 và 494 | 0% và 13% |
+| Trung bình cân bằng | Đủ dụng cụ | 4,3 và 4,6 | 96% và 7% | 0% và 10% | 643 và 489 | 0% và 36% |
+| Giỏi | Đủ dụng cụ | 3,9 và 4,7 | 100% và 30% | 0% và 12% | 652 và 650 | 0% và 93% |
+| Tham | Đủ dụng cụ | 5,6 và 4,9 | 45% và 14% | 8% và 51% | 596 và 330 | 0% và 64% |
+| Người mới cẩn thận | Oxy 480 | 5,0 và 5,6 | 97% và 8% | 0% và 9% | 640 và 519 | 0% và 63% |
+| Trung bình cẩn thận | Oxy 480 | 4,3 và 5,7 | 100% và 42% | 0% và 4% | 647 và 719 | 0% và 99% |
+| Trung bình cẩn thận | Oxy 480 và Cargo 40 | 5,8 và 5,8 | 95% và 5% | 0% và 4% | 883 và 782 | 0% và 96% |
 
-25% node Quặng thêm đổi những gì, trên cùng 150 map:
+Lý do không thêm 25% node Quặng, đo trên cùng 150 map:
 
 | Số đo, P50 hoặc trung bình | Chưa thêm | Thêm 25% |
 |---|---|---|
@@ -1290,10 +1290,10 @@ Mỗi ô ghi bay gần rồi nhắm xa. Bay gần là lấy thứ đáng nhất 
 
 | Mốc | Kết quả |
 |---|---|
-| Chuyến 4 đến 6 phút (D-EXP-66) | Đạt, trừ người giỏi bay gần 3,8 phút |
-| Thất bại khi cẩn thận dưới 5% (D-EXP-68) | Đạt khi bay gần. Nhắm xa thì người mới có Oxy 480 thua 8%, vượt mốc |
-| Thất bại khi tham 15 đến 40% (D-EXP-68) | Chưa đạt. Bay gần 6%, dưới sàn. Nhắm xa 50%, trên trần |
-| Cả Oxy và Cargo đều kết thúc chuyến (D-EXP-67) | Chưa đạt khi bay gần: từ trung bình trở lên, túi đầy kết thúc 84 đến 100% số chuyến, trừ người tham. Nhắm xa thì Oxy kết thúc 55% số chuyến trở lên |
+| Chuyến 4 đến 6 phút (D-EXP-66) | Đạt, trừ người giỏi bay gần 3,9 phút |
+| Thất bại khi cẩn thận dưới 5% (D-EXP-68) | Đạt khi bay gần. Nhắm xa thì người mới có Oxy 480 thua 9%, vượt mốc |
+| Thất bại khi tham 15 đến 40% (D-EXP-68) | Chưa đạt. Bay gần 8%, dưới sàn. Nhắm xa 51%, trên trần. GDM chưa chỉnh, chờ Lead chơi thử |
+| Cả Oxy và Cargo đều kết thúc chuyến (D-EXP-67) | Chưa đạt khi bay gần: từ trung bình trở lên, túi đầy kết thúc 78 đến 100% số chuyến, trừ người tham. Nhắm xa thì Oxy kết thúc 58% số chuyến trở lên. GDM chưa chỉnh, chờ Lead chơi thử |
 | Trần đầy túi khi bay gần 35%, 65%, 80% (gd-world đề xuất 2026-12-29) | Vượt cả ba, kể cả khi chưa thêm Quặng. Trần đặt theo map cũ của sim, cần đặt lại sau khi có người chơi thử |
 | Map của một ngày đủ vật liệu Khoang neo và Xưởng (D-C1-16) | 100% và 100% |
 
@@ -1301,28 +1301,28 @@ Nội dung mỗi map một người, gồm cả Ember Mooring và cụm mốc:
 
 | Nội dung | Cả map, P10 đến P90 | Gần P50 | Giữa P50 | Xa P50 |
 |---|---|---|---|---|
-| Node và hòm | 168 đến 186 | 36 | 64 | 78 |
+| Node và hòm | 162 đến 180 | 33 | 60 | 78 |
 | Nhóm Driftlife | 98 đến 112 | 8 | 42 | 55 |
 | Chunk có hazard | 27 đến 32 | 1 | 11 | 17 |
 
-Vật liệu sửa Khoang neo và Xưởng ở khu Gần và Giữa (D-C1-16), chỉ tính SLV-101 nhặt tay, SLV-102 dùng Mining Drill và container SLV-104. Số node mỗi ngày: ít nhất 58, P10 64, P50 71.
+Vật liệu sửa Khoang neo và Xưởng ở khu Gần và Giữa (D-C1-16), chỉ tính SLV-101 nhặt tay, SLV-102 dùng Mining Drill và container SLV-104. Số node mỗi ngày: ít nhất 52, P10 57, P50 64.
 
 | Vật liệu | Cần cho Khoang neo | Cần cho Xưởng | Có mỗi ngày, P10 | P50 |
 |---|---|---|---|---|
 | RES-101 | 6 | 8 | 35 | 46 |
 | RES-102 | 4 | 8 | 28 | 37 |
-| RES-103 | 0 | 7 | 56 | 68 |
+| RES-103 | 0 | 7 | 46 | 54 |
 | RES-104 | 1 | 2 | 8 | 11 |
 
 Đây là đồ có trên map, không phải đồ một người nhặt kịp. Chuyến đầu có đồ bảo đảm riêng (mục 2.4.1). Chưa đo bằng sim: chuyến đêm, chuyến hai người, các dải sau, tốc độ sinh vật, hệ số chậm và quái biết vòng vật cản.
 
 ### 8.2 Đo trên map ghép thật có hình dáng
 
-Đo bằng `tools/kiem-map-dang-a.mjs --seed 500 --do 60`, ngày 2026-12-30, sau GD-177 và GD-183 (PROPOSED). Điều kiện đo:
+Đo bằng `tools/kiem-map-dang-a.mjs --seed 500 --do 60`, ngày 2026-12-30, sau GD-177 (PROPOSED). Điều kiện đo:
 
 | Điều kiện | Giá trị |
 |---|---|
-| Dữ liệu | `greybox-map.json` có `OreBonus`, một người, ban ngày |
+| Dữ liệu | `greybox-map.json` với `OreBonus` bằng 0, một người, ban ngày |
 | Mật độ | 0,8 ở Gần, 0,8 ở Giữa, 1,05 ở Xa (mục 3.6) |
 | Camera | Size 5,7, đề xuất, Lead có thể chỉnh |
 | Rìa | Số ở mục 2.14 ý 8 |
@@ -1338,16 +1338,16 @@ Vật liệu sửa Khoang neo và Xưởng ở khu Gần và Giữa (D-C1-16), c
 
 | Khu | Node | Kg | Nhóm Driftlife | Đá mỗi 1000 u² |
 |---|---|---|---|---|
-| Gần, không tính node đặt tay ở Ember Mooring | 31,5 | 61 | 8,5 | 0,4 |
-| Giữa | 62,9 | 118 | 42,7 | 0,5 |
+| Gần, không tính node đặt tay ở Ember Mooring | 28,5 | 54 | 8,5 | 0,4 |
+| Giữa | 59,2 | 109 | 42,7 | 0,5 |
 | Xa | 77,1 | 147 | 54,8 | 4,4 |
 
 Số trung bình mỗi map. Khu Gần ít đá nhất, khu Xa gấp khoảng 11 lần khu Gần, đạt luật ở mục 2.14 ý 3.
 
 | Quãng bay trống P90, 60 map, size 5,7 | Trước GD-125 | Sau GD-125 | Hiện nay | Mốc |
 |---|---|---|---|---|
-| Thứ đáng dừng, cả map | 7,6 giây | 4,9 giây | 5,5 giây | 8 giây, đạt |
-| Thứ đáng dừng ở Gần, Giữa, Xa | 9,6, 6,5, 4,7 giây | 5,6, 4,8, 3,7 giây | 6,6, 4,8, 3,7 giây | Chưa đặt mốc theo khu |
+| Thứ đáng dừng, cả map | 7,6 giây | 4,9 giây | 5,7 giây | 8 giây, đạt |
+| Thứ đáng dừng ở Gần, Giữa, Xa | 9,6, 6,5, 4,7 giây | 5,6, 4,8, 3,7 giây | 6,7, 4,9, 3,7 giây | Chưa đặt mốc theo khu |
 | Thứ đáng nhìn, cả map | 6,0 giây | 3,8 giây | 5,5 giây | 8 giây, đạt |
 | Thứ đáng nhìn ở Gần, Giữa, Xa | 7,5, 4,2, 4,7 giây | 4,0, 3,8, 3,7 giây | 5,5, 3,8, 3,7 giây | Chưa đặt mốc theo khu |
 
@@ -1420,7 +1420,7 @@ Số con theo quãng cách cửa khí, ban ngày, để thấy tăng dần chứ
 |---|---|---|
 | Camera có lùi thêm ở vùng trống không | Nền là size 5,7 (20,3 x 16,1 u, đề xuất). Vực Trống rộng 157 u nên vẫn không thấy bờ. Bản web có công tắc lùi thêm 2 ở Vực Trống, mặc định tắt. Đề xuất để tắt: lùi nữa thì nhân vật nhỏ lại | Lead, khi thấy Vực Trống còn chật |
 | Bay thử có thấy trống không, nhất là lượt về | Đã chọn thêm mốc nhìn không vào túi (2.11, PROPOSED). Còn hỏi cảm giác của người bay thử | Lead, sau khi bay thử |
-| Người mới bay thẳng tới khu Xa có thấy bị phạt không | Để tự do, không thêm rào (PROPOSED). Theo sim 2026-12-30, bình 360 nhắm xa thu 490 Tally so với 641 khi bay gần. Bình 480 thì ngược lại, 719 so với 640 | Lead, sau khi bay thử |
+| Người mới bay thẳng tới khu Xa có thấy bị phạt không | Để tự do, không thêm rào (PROPOSED). Theo sim 2026-12-30, bình 360 nhắm xa thu 488 Tally so với 645 khi bay gần. Bình 480 thì ngược lại, 719 so với 647 | Lead, sau khi bay thử |
 | Hai dải sau cách trạm thêm 240 u | Tới Vành đai trong mất 80 giây bay thẳng qua Vành đai ngoài. Cần đường tắt hoặc điểm xuất phát mới khi mở chương 2 | GDM, Sau MVP |
 | Bề rộng Recovery Corridor và cách xác nhận | Đề xuất rộng hơn quãng trôi khi thả phím, xác nhận bằng một lần bấm. Greybox thử 6 u, vỏ trạm lùi về x = -6 | GDM sau prototype, TBD-07 |
 | Đạn rơi trong map sinh ở đâu | `MarkerType` và `ContentType` của CFG-03 chưa có loại cho AmmoPickup. Thêm một loại, hoặc cho đạn rơi từ container | gd-tech, gd-items, TBD-13 |
@@ -1510,3 +1510,4 @@ Nguồn: D-EXP-49, 51, 56, 58, 59, 62, 65. Không cửa, công tắc hay boss n�
 | 2026-12-29 | GD-179, từ bản 148: Oxy hao và độ tối theo quãng cách trạm (3.2) | Lead đồng ý | gd-world |
 | 2026-12-30 | Từ bản 149 thêm 25% node SLV-102 ở khu Gần và Giữa (3.6) | GDM chốt theo sim của gd-economy (GD-183) | gd-world |
 | 2026-12-30 | Thay số sim 8.1 bằng số trên map thật của game, đo lại 8.2, chuyển bảng nội dung map và vật liệu vào 8.1 | gd-economy cho sim đọc map thật (`d1667c8a`, GD-183) | gd-world |
+| 2026-12-30 | Tắt phần thêm Quặng ở 3.6, mục 8.1 và 8.2 dùng số không thêm Quặng | GDM bỏ +25% khỏi bản 149 (GD-183) | gd-world |
