@@ -697,6 +697,7 @@ Bảy hoạt động mở theo tình huống và mốc, không theo ngày hay H�
 | T32 | Bản đồ chỉ hiện thứ đã thấy | Chuyến sau khi sửa neo | Lối tới Cinder mở | Mở World Map | Mở 1 lần | D-EXP-49 |
 | T67 | Ban ngày có hai chuyến | Ngày 2, buổi sáng, trong trạm, lần đầu có đủ hai chuyến ban ngày | Mũi tên chỉ vào đồng hồ buổi HTR-02 | Chỉ nhìn | Sau 8 giây hoặc khi rời trạm | R02-DAY, PROPOSED |
 | T68 | Càng xa trạm, Oxy hao càng nhanh | Lần đầu cách cửa khí quá 80 m, ngoài Cinder, từ bản 148 | Số mét (HUD-22) sáng viền | Chỉ nhìn | Sau 8 giây. Một lần mỗi bản lưu | nguoi-choi.md 2.2 ý 2b |
+| T69 | Bơm Oxy trước khi ra | Lần đầu về trạm mà bình chưa đầy | Chỗ bơm ở Cửa khí sáng viền | Giữ để bơm | Bơm đầy một lần. Một lần mỗi bản lưu | tram-va-cang T39 |
 | T13 | Tether gây sát thương và giữ con vật | Driftlife đầu tiên trong tầm, sau khi đã sửa neo | Một Driftmoth, hiền | Ngắm, giữ nút dùng | Bám trúng 1 lần | D-EXP-15, D-EXP-16 |
 | T19 | Bắt sống hơn bắn chết | Vòng bắt đầu đầy lần đầu | Cùng con hoặc con kế | Giữ tới khi đầy vòng | Bắt được 1 con, hoặc sau lần chết đầu | D-C1-14 |
 | T39 | Lệch thì còn kịp kéo lại | Lần lệch đầu tiên | Không dựng riêng | Bẻ ngắm theo con vật | Kéo lại được, hoặc thoát | D-EXP-20 |
@@ -860,6 +861,8 @@ Mỗi key một dòng. Giới hạn là số ký tự tối đa của chuỗi g�
 | prompt.recall | Giữ {key} về trạm | 24 | HUD-10 |
 | prompt.extract | {key} về trạm | 18 | HUD-10 |
 | prompt.oxy_cache | Giữ {key} lấy Oxy | 24 | HUD-10 |
+| prompt.oxy_pump | Giữ {key} bơm Oxy | 24 | HUD-10 |
+| prompt.oxy_pump_go | Giữ để bơm rồi ra | 24 | UI-11 |
 | prompt.bottle | Giữ {key} dùng bình | 24 | HUD-10 |
 | prompt.need_key | Cần {tool} để mở | 28 | HUD-10 |
 | prompt.weak_tool | Cần dụng cụ tốt hơn | 24 | HUD-10 |
@@ -1150,6 +1153,7 @@ Mỗi key một dòng. Giới hạn là số ký tự tối đa của chuỗi g�
 | tut.t32 | {map} mở bản đồ | 40 | T32 |
 | tut.t67 | Hôm nay bay được 2 chuyến trước khi tối | 40 | T67 |
 | tut.t68 | Càng xa trạm, Oxy hao càng nhanh. | 40 | T68 |
+| tut.t69 | Giữ {use} bơm Oxy trước khi ra | 40 | T69 |
 | toast.phase.noon | Buổi chiều | 12 | HTR-02 |
 | toast.phase.eve | Buổi tối | 12 | HTR-02 |
 | lbl.gate.morning | Chuyến sáng | 16 | UI-11 |

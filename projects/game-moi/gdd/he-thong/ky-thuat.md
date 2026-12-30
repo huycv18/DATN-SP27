@@ -153,7 +153,7 @@ Ví dụ: "Mạng tôi chập. Trên máy bạn, tôi đứng im có biểu tư�
 | Nhóm | Giữ |
 |---|---|
 | WorldSave | Mã thế giới, seed, chương, ngày, pha, pha đã dùng, Tally, RP hiện tại, Highest Rank, cờ truyện, SaveVersion, ConfigVersion |
-| PlayerSave | Theo slot: tên, ngoại hình, vũ khí và dụng cụ sở hữu, cấp, Loadout |
+| PlayerSave | Theo slot: tên, ngoại hình, vũ khí và dụng cụ sở hữu, cấp, Loadout, Oxy đang có (thiếu trường thì coi là đầy, T39h) |
 | WorldUpgradeState | Cấp chung của Suit, Oxy, Thruster, Cargo |
 | WarehouseStack | Loại và số lượng của vật phẩm gộp được |
 | SpecimenInstance | Từng mẫu sống: loài, sao, khối lượng tính bằng gram, đang ở đâu |
