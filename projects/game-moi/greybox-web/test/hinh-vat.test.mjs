@@ -119,9 +119,6 @@ test('phòng Cinder: hiện đúng vách của phòng đang đứng, phòng sau 
   assert.deepEqual([...phongAn(['D2'])], ['C6', 'C7']);
   assert.deepEqual(bang.use['BS-1'].map((t) => bang.images[t].state), ['p1', 'p2'], 'ảnh dự phòng của Scrapmaw');
 });
-  for (const d of [dang({ state: 'idle' }), dang({ state: 'p1' }, don(0)), dang({ state: 'transition' }), dang({ state: 'p2' }), dang({ state: 'p2' }, don(0)), dang({ state: 'p2' }, don(90)),
-    dang({ state: 'p2', exposed: true }), dang({ state: 'p2', staggered: true }), dang({ state: 'dead' })]) assert.ok(co.has(d), d);
-});
 
 test('đầu nòng: số khớp bảng của Art, tia ra ở trước mặt và quay hai bên thì đối xứng', async () => {
   const { readFileSync } = await import('node:fs');
