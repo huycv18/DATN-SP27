@@ -310,7 +310,7 @@ story.box	{câu thoại}	80	UI-53
 story.bubble	{lời bong bóng}	60	UI-40
 notebook.line	{dòng Sổ tay}	60	UI-19
 notebook.ve_tikko	Linh dịch: trong xác Cinder có con vật quấn quanh lõi sáng. Tàu Oru gọi nó là Con Ôm Sáng.	120	UI-19
-tut.t01	{move} theo vệt sáng	40	T01
+tut.t01	{move} đi theo vệt sáng	40	T01
 tut.t02	Mục tiêu ở góc phải, {notebook} Sổ tay	40	T02
 tut.t03	Chọn đồ ở Cửa khí rồi Sẵn sàng	40	T03
 tut.t04	{move} để bay tới vòng sáng	40	T04

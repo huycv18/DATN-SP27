@@ -1,6 +1,6 @@
 // UI-33 World Map: bản đồ vẽ trên canvas (src/tools/ve.mjs), đây là tên màn và chú giải.
-// Không nút, không focus: đang bay thì phím vẫn lái người.
-import { el, panel, phim } from '../bo.mjs';
+// Chỉ có nút X, không nhận focus: đang bay thì phím vẫn lái người. X đóng bằng đúng đường phím Esc.
+import { el, panel, phim, nutX } from '../bo.mjs';
 import { le } from '../../core/camera.mjs';
 import { hinhMan } from '../hinh-vat.mjs';
 import { mayManCham } from '../../data/cai-dat.mjs';
@@ -38,9 +38,17 @@ export function dung(mo) {
     cham ? nutCham(giai) : [
       el('h1', null, 'Bản đồ'),
       el('div', 'ui-phu dong', [phim('M', 'Esc'), ' Đóng', mo.dangBay && '. Thời gian vẫn chạy']),
+      nutDongPc(),
     ],
     giai,
   ]);
+}
+
+function nutDongPc() {
+  const b = nutX(() => { for (const loai of ['keydown', 'keyup']) document.body.dispatchEvent(new KeyboardEvent(loai, { code: 'Escape', key: 'Escape', bubbles: true })); });
+  b.tabIndex = -1;
+  b.addEventListener('pointerdown', (p) => p.preventDefault());
+  return b;
 }
 
 // Màn chạm (GD-158): nút + và - ở mép phải cho người cầm một tay, chú giải thu thành một nút. Đóng bằng "Đóng bản đồ" (ui/cham.mjs).
@@ -52,10 +60,10 @@ function nutCham(giai) {
     const b = el('button', lan ? 'nut-map' : 'nut-map chu', chu);
     b.type = 'button';
     b.setAttribute('aria-label', ten);
-    // Ba nút xếp từ dưới lên, trên nút "Đóng bản đồ" (cách đáy 64 px thật), lùi khỏi tai thỏ.
+    // Ba nút xếp từ dưới lên ở cột phải, lùi khỏi tai thỏ. Nút X đóng nằm góc trên.
     Object.assign(b.style, {
       left: `calc(${phai}px - env(safe-area-inset-right) * var(--px, 1))`,
-      top: `calc(1080px - (env(safe-area-inset-bottom) + 64px) * var(--px, 1) - ${3 - i} * (var(--nut-cham) + 6px * var(--px, 1)))`,
+      top: `calc(1080px - (env(safe-area-inset-bottom) + 8px) * var(--px, 1) - ${3 - i} * (var(--nut-cham) + 6px * var(--px, 1)))`,
     });
     if (lan) b.dataset.phong = lan; // src/tools/index.mjs nghe
     else b.addEventListener('click', () => { giai.style.display = giai.style.display ? '' : 'none'; });

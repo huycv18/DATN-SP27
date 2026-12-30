@@ -143,3 +143,7 @@
 | 2026-12-30 | **LOCKED: hình Linh 3D** theo bản đã bật ở 544085ff (áo xòe rộng ở gấu, bước ngắn, tay lên tai nghe đi vòng trước ngực). Dáng ngồi và cười ngượng chưa có, làm sau thì chấm riêng | Lead: "Duyệt Linh 3D", nói ở phiên Art Lead |
 | 2026-12-30 | **Tên khách VIP: Elonko (trước là Fizzo), Trumbo (trước là Dobu).** Hình theo tờ phác `C/41-khach-vip/to-vip.png`, Elonko thêm xấp vé ở túi áo. Giữ Niamh 3D cũ, không dùng mẫu Meshy | Lead chọn, GDM chuyển lời |
 | 2026-12-30 | Lead: "Duyệt poster" (GDM chuyển, 79c5a27d) | Bốn poster nhân vật cho màn Thế giới mới, hướng khe sáng theo ký hiệu ▽ ◇ ○ □. Người ghép từ hình bay đã có, không vẽ lại. LOCKED |
+| 2026-12-30 | Lead, xem phác phim mở đầu: "Lệch rồi trạm nằm trong tàu mẹ, trước khi phát nổ nó phóng ra rất nhiều trạm con như trạm ember và nhiều trạm trong đó bị vụ nổ phá hủy" | Ember nằm trong sảnh phóng của Cradle cùng hàng chục trạm con. Cradle phóng các trạm ra rồi mới nổ, sóng nổ phá nhiều trạm, Ember bị hất văng. Thay mạch "trạm gắn trên thân tàu". gd-story sửa kịch bản và cốt truyện |
+| 2026-12-30 | Lead: "Làm cổng ở tròn đặt dưới đất ấy" (GDM chuyển) | Bỏ cổng đứng về trạm, đổi sang cửa tròn nằm phẳng trên sàn bến. Phác lượt 2 chờ duyệt |
+| 2026-12-30 | Lead: "Duyệt" (GDM chuyển) | Mười chỗ nét nháp ở `C/44-net-nhap/to-net-nhap.png` và dấu chỉ hướng về trạm ba màu. Vẽ kỹ theo đúng tờ đề xuất |
+| 2026-12-30 | Lead chê phao hành lang ENV-16: "cái này là cái gì mà xấu kinh" (GDM chuyển) | Bỏ ENV-16, thay bằng đèn chìm trên sàn và đèn kẹp cáp ngoài không gian. Phác chờ duyệt |

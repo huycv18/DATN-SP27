@@ -2,7 +2,7 @@
 //   moHinh(ctx, ui)          ui = { chon, n } do chỗ gọi giữ
 //   dung(mo, lam)            lam = thaoTac(ctx, ui, { ve, dong })
 // Đóng bằng Tab (công cụ xử lý) hoặc Esc (lop.mjs bấm nút có lui).
-import { el, nut, thanh, chinhSo, trong, dongMon } from '../bo.mjs';
+import { el, nut, thanh, chinhSo, trong, dongMon, nutX } from '../bo.mjs';
 import { tenVat, LOAI, KHOANG, kiemSua, coTrongKho } from '../../game/index.mjs';
 import { mucTieu } from '../../game/muc-tieu.mjs';
 import { dungTui } from '../tui.mjs';
@@ -95,7 +95,7 @@ export function dung(mo, lam = {}) {
   const kg = thanh({ nhan: '', giaTri: mo.kg, toiDa: mo.capKg, chu: `${so(mo.kg)}/${so(mo.capKg)} kg` });
   kg.classList.toggle('day-kg', mo.day);
   const e = el('div', 'ui-cargo', el('section', 'ui-panel', [
-    el('div', 'ui-cargo-dau', [el('h2', null, 'Cargo'), nut({ chu: 'Đóng', phim: 'Tab', lui: true, lam: lam.dong })]),
+    el('div', 'ui-cargo-dau', [el('h2', null, 'Cargo'), nutX(lam.dong)]),
     el('div', 'ui-cargo-so', mo.day ? '▲ Đầy' : `Còn ${mo.con} kg`),
     kg,
     (() => { const o = el('div', 'ui-panel-than', ds.length ? ds : trong('Túi trống')); o.dataset.cuon = 'cargo'; return o; })(),

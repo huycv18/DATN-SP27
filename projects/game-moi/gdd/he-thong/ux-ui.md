@@ -547,6 +547,20 @@ flowchart LR
 | Tàu trả tiền ở cảng | Giao hàng hoặc xong dịch vụ: 3 đến 6 đồng (2 cộng 1 cho mỗi 40 Tally, làm tròn lên) bung khỏi tàu rồi bay lên ô tiền trong 0,75 giây, cách nhau 0,09 giây. Đồng tới nơi thì ô tiền nhún và kêu SFX_Tally_Coin, đồng sau cao hơn đồng trước |
 | Giảm chuyển động | Không bay, chỉ kêu 2 tiếng |
 
+#### Nút X, nút Chạy, ô nhiệm vụ (mọi bảng, UI-10, GD-205, bản 160)
+
+| Việc | Luật |
+|---|---|
+| Nút đóng | Mỗi bảng đúng một nút X ở góc phải trên (59 x 61 px màn thật, thấy 48). Không còn nút Đóng hay Quay lại riêng, cột "Về" ghi Quay lại ở bảng Từng màn nay là X. Esc và nút B bấm nó |
+| Ngoại lệ | Kết chuyến (bắt chọn một món), Báo cáo phiên, Hết chương giữ nút của màn. Thoại và cảnh giữ Bỏ qua. Hộp xác nhận giữ hai nút (UI-54) |
+| Bản đồ lớn | Cũng là X, trên điện thoại ở góc phải trên, máy tính đóng cùng đường Esc |
+| Nút Chạy (trạm, màn chạm) | Giữ để chạy, thả là đi bộ. Không còn bật tắt |
+| Ô nhiệm vụ | Hình của món còn thiếu (đủ rồi thì hình khoang cần tới) và câu việc, dòng đếm "có/cần" tối đa 3 món. Chạm (hoặc Enter) thì mở cách làm: hình món thiếu, mũi tên, hình khoang, một câu. Chạm lần nữa thì gập |
+| Câu cách làm (GDM duyệt) | Cửa khí: "Theo vệt sáng ra Cửa khí, bay ra nhặt đồ." Ngủ: "Theo vệt sáng tới giường rồi ngủ." Khoang khác: "Theo vệt sáng tới khoang này." Không có đích: "Giờ chưa cần đi đâu." |
+| Việc mới | Ô nảy một lần kèm tiếng và gập lại. Giảm chuyển động thì không nảy. Tải lại trang không nảy |
+| Nút Ngủ | Buổi sáng, chiều còn việc khác thì là nút phụ (nhỏ, không cam). Tới lúc ngủ mới cam |
+| Chữ điện thoại | Sàn 13 px |
+
 ### 2.8 Wireframe
 
 Không dùng ảnh nào làm mẫu: 20 ảnh UX V2, khung Figma cũ, `ux/wireframe-png` và ảnh trên Sheet đều là bản cũ (Lead 2026-12-23: "hãy dựng theo tài liệu md chứ đừng theo ảnh"). Nguồn dựng màn là bản chữ trong file này: luật ở 2.4 đến 2.7, bố cục ở 2.14 và `ban-giao/ui-concept/ux-tung-man.md`. Các mục lấy từ phần chữ của UX V2 vẫn giữ.
@@ -602,7 +616,7 @@ Ngày 1 còn 5 câu dạy và 3 câu cảnh báo, mỗi câu tối đa 6 từ, m
 
 | Mã | Câu (máy tính) | Câu (điện thoại) | Tắt khi |
 |---|---|---|---|
-| T01 | {move} tới vòng sáng | Đi tới vòng sáng | Tới vòng |
+| T01 | {move} đi theo vệt sáng | Không hiện câu, ô nhiệm vụ và vệt sáng nói thay (GD-205) | Tới vòng |
 | T06 | Hết Oxy là thua chuyến | Hết Oxy là thua chuyến | 8 giây. Hiện ngay khi ra ngoài lần đầu, nhặt món không tắt |
 | T08 | Giữ {tool} tới khi vỡ | Giữ Khoan tới khi vỡ | Vỡ 1 node |
 | T09 | Bay về hành lang sáng | Bay về hành lang sáng | Về tới trạm |
@@ -1155,7 +1169,7 @@ Mỗi key một dòng. Giới hạn là số ký tự tối đa của chuỗi g�
 | story.bubble | {lời bong bóng} | 60 | UI-40 |
 | notebook.line | {dòng Sổ tay} | 60 | UI-19 |
 | notebook.ve_tikko | Linh dịch: trong xác Cinder có con vật quấn quanh lõi sáng. Tàu Oru gọi nó là Con Ôm Sáng. | 120 | UI-19 |
-| tut.t01 | {move} tới vòng sáng | 40 | T01 |
+| tut.t01 | {move} đi theo vệt sáng | 40 | T01 |
 | tut.t02 | Mục tiêu ở góc phải, {notebook} Sổ tay | 40 | T02 |
 | tut.t03 | Chọn đồ ở Cửa khí rồi Sẵn sàng | 40 | T03 |
 | tut.t04 | {move} để bay tới vòng sáng | 40 | T04 |
@@ -1521,3 +1535,4 @@ Việc còn chờ nơi khác: TBD-04 (đối chiếu nguyên văn D-EXP-05), TBD
 | 2026-12-29 | GD-146: mục 2.7 thêm thẻ tên phòng, dấu mục tiêu dẫn qua từng cửa, bấm bảng tên để tự đi | `ux/tram-di-lai.md`, commit 4aa19a08, GDM duyệt | gd-ux |
 | 2026-12-30 | GD-199: ô tiền dùng đồng Tally thay chữ, đồng bay lên khi tàu trả tiền | Lead 2026-12-30 | gd-ux |
 | 2026-12-30 | GD-208: thêm dấu chỉ về HUD-23 từ 50% Oxy, sửa HUD-06, HUD-22, T62 | Lead nới luật không chỉ đường về | gd-ux |
+| 2026-12-30 | GD-205: nút X mọi bảng, nút Chạy giữ, ô nhiệm vụ có cách làm, tut.t01 | Theo code bản 160 | gd-ux |

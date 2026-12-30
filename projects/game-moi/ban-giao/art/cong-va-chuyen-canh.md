@@ -1,47 +1,60 @@
 # Cổng về trạm và chuyển cảnh ra vào (GD-208, PROPOSED)
 
-Art Lead soạn 2026-12-30, chờ Lead duyệt phác. Ảnh phác: `art/C/45-cong-tram/to-cong.png`. Mọi số là PROTOTYPE, chưa thử trong game.
+Art Lead soạn 2026-12-30. Lượt 2: Lead bỏ cổng đứng, "Làm cổng ở tròn đặt dưới đất ấy". Ảnh phác: `art/C/45-cong-tram/to-tron.png`, đoạn cửa mở: `tron-thu.webp`. Dấu chỉ hướng Lead đã duyệt. Cửa tròn và đèn dẫn chờ Lead xem. Mọi số là PROTOTYPE, chưa thử trong game.
 
-## Cổng
+## Cửa tròn
 
-- **Chỗ đặt:** đứng ngang vạch sáng trên sàn bến, tâm khoảng (0, 36,9), mặt quay về phía hành lang phao để đón người bay về. Vạch sàn dẫn thẳng vào giữa cửa. Rộng khoảng 4,5 u, cao khoảng 4,5 u. Trụ đèn trong đứng ngay sau cổng thì bỏ, trụ ngoài đang chắn giữa lối vào thì dời sang bên. Hai chân cổng là vật cản mới, gd-world và Dev kiểm lại chỗ xuất phát.
-- **Đóng:** hai cánh khép, vành đèn cam sáng đều. Dùng khi người ở xa hơn 7 u.
-- **Mở:** người vào trong 7 u thì hai cánh trượt vào khung trong 0,5 giây, ánh vàng đổ ra sàn. Ra khỏi 9 u thì khép lại.
-- **Về trạm:** bay vào giữa cổng là về, không phải bấm. Đang đứng yên trong cổng quá 0,4 giây mới tính, để bay ngang qua không bị hút vào. Vừa ra khỏi trạm thì cổng chưa nhận lại cho tới khi người đi xa quá 3 u.
-- **Người và cổng:** nửa khung trước vẽ đè lên người, nửa khung sau nằm dưới, nên cần tách hai lớp khi vẽ kỹ.
+- **Chỗ đặt:** nằm phẳng trên sàn bến, thay vòng đáp xanh, tâm khoảng (1,62; 34,56), vành ngoài bán kính 2,2 u, lòng giếng 1,75 u. Không thêm vật cản. Trụ đèn ở mép dưới đè lên cửa nên bỏ, trụ trong giữ nguyên.
+- **Xa hơn 7 u:** mười cánh khép kín như màn trập. Vành đèn vàng sáng chạy vòng, một vòng 1,7 giây. Cột sáng mờ dựng từ mặt cửa, cao 6 tới 7 u.
+- **Trong 7 u:** cánh xoay và xòe ra trong 0,6 giây, lòng giếng sáng vàng, hơi xì ở mép. Ra khỏi 9 u thì khép lại.
+- **Về trạm:** bay vào trong 1,2 u quanh tâm và ở đó quá 0,4 giây thì chìm xuống. Bay ngang qua không bị hút. Vừa ra khỏi trạm thì cửa chưa nhận lại cho tới khi người đi xa quá 3 u.
+- **Lớp vẽ, từ dưới lên:** lòng giếng, thành giếng, người đang chìm (cắt theo mép gần của miệng giếng), cánh cửa, vành kim loại, vành đèn, cột sáng cộng sáng, người đứng hoặc bay ngang. Người chỉ xuống lớp dưới khi đang chìm hoặc đang trồi.
+
+## Đèn dẫn, thay phao trắng ENV-16
+
+- **Trên sàn bến:** nắp kim loại thấp chìm trong sàn, kính vàng cùng họ vành đèn cửa, có bóng tiếp đất.
+- **Ngoài sàn, giữa không gian:** hai sợi cáp căng dọc hai mép hành lang, đèn kẹp trên cáp. Sợi cáp là ranh vùng bấm Về trạm.
+- Cách nhau 3 u thay vì 6 u, để ở 750 x 260 lúc nào cũng thấy ít nhất hai đèn. Mỗi đèn một hình sáng, một hình tắt, thêm quầng.
+- Sóng sáng chạy về phía cửa, 9 u mỗi giây, các đợt cách nhau 6 u. Giảm chuyển động thì sáng đều.
+- Phao ở ngách cũng dùng đèn kẹp cáp.
 
 ## Thấy đường về từ xa
 
-Chụp thử bản hiện tại ở 750 x 260: đứng cách cổng 3 m mà chỗ cổng đã nằm sát mép trên và sau ô nhiệm vụ. Một mình cổng to không đủ, phải có bốn thứ:
-
-1. **Dấu ở mép màn:** miếng vải navy viền cam có hình cổng, mũi chỉ hướng gắn liền vào miếng. Hiện từ lúc Oxy còn một nửa, hoặc túi đầy. Đổi sang vàng ở 25%, đỏ ở 10%. Lại gần còn 6 u thì tan vào cổng thật.
-2. **Hàng phao đang có** dọc hành lang nháy nối nhau, chạy về phía cổng, cùng lúc với dấu mép màn. Không cần hình mới.
-3. **Máy quay:** đang về và còn trong 8 u thì khung lùi từ 3,6 tới 5,2 trên điện thoại, tâm khung lệch về phía cổng, tối đa 4 u, và ô nhiệm vụ gập còn icon. Máy tính giữ 5,7, chỉ lệch tâm. Khớp dòng "Về gần trạm" trong `kich-ban-camera.md` nhưng lùi xa hơn.
-4. **Cổng:** quầng sáng và vệt vàng đổ dài trên sàn, thấy trước khi thấy khung.
-
-`metrics/duong.mjs` đang khóa luật không hiện quãng đường về và không chỉ đường. Dấu ở mép màn chỉ hướng, không ghi số mét hay Oxy cần để về. GDM xác nhận luật này nới tới đâu trước khi Dev làm.
+1. **Dấu chỉ hướng** cạnh người, hiện từ lúc Oxy còn một nửa hoặc túi đầy: cam, vàng ở 25%, đỏ ở 10%. Lead duyệt và cho nới luật không chỉ đường về. Hình bên trong đổi sang cửa tròn. Còn 6 u thì tan.
+2. **Hai hàng đèn** như trên.
+3. **Cửa:** vành đèn, cột sáng và quầng vàng trên sàn.
+4. **Máy quay giữ nguyên cỡ khung**, vì cửa nằm phẳng. Ở điện thoại, đang về và còn trong 8 u thì tâm khung nhích lên khoảng nửa cửa (2,2 u theo chiều dọc màn) trong 0,6 giây, để hàng ô phía trên không che vành đèn, và ô nhiệm vụ gập còn icon. Ra khỏi 9 u thì trả lại. Máy tính không cần (GDM 2026-12-30).
 
 ## Chuyển cảnh ra ngoài, 2,6 giây
 
 | Giây | Trên màn | Máy quay | Tiếng |
 |---|---|---|---|
-| 0,0 tới 0,5 | Trong Cửa khí. Cửa trong khép sau lưng người, đèn trần chuyển từ trắng sang cam | Đứng yên, lại gần nhẹ | Cửa trượt, khóa chốt |
-| 0,5 tới 1,1 | Hơi trắng xì từ hai bên sàn, người nhấc chân khỏi sàn, tóc và dây trôi lên | Đứng yên | Xì hơi, rồi tiếng nhỏ dần |
-| 1,1 tới 1,5 | Hai cánh cửa ngoài mở, ánh tím ngoài trời tràn vào. Khung sáng này che chỗ đổi cảnh | Đẩy tới cửa | Gần như im |
-| 1,5 tới 2,6 | Ngoài bến. Cổng đang mở, người bay ra khỏi ánh vàng, jetpack bật. Cổng khép sau lưng | Lùi ra từ 4,2 tới cỡ khung bay thường | Jetpack, nhạc ngoài trời vào |
+| 0,0 tới 0,5 | Trong Cửa khí. Cửa trong khép sau lưng người, đèn trần từ trắng sang cam | Đứng yên | Cửa trượt, khóa chốt |
+| 0,5 tới 1,1 | Hơi trắng xì từ sàn, người nhấc chân bay lên khỏi khung | Ngước theo người | Xì hơi, tiếng nhỏ dần |
+| 1,1 tới 1,4 | Ánh vàng phủ kín màn, che chỗ đổi cảnh | Đứng yên | Gần như im |
+| 1,4 tới 2,6 | Trên bến. Cửa đã mở, người trồi lên từ lòng giếng, jetpack bật, cánh khép lại dưới chân | Khung bay thường | Jetpack, nhạc ngoài trời vào |
 
-Điều khiển trả lại ở giây 2,0, lúc người đã ra khỏi cổng. Oxy bắt đầu tính từ lúc trả điều khiển.
+Điều khiển trả lại ở giây 2,1, lúc chân đã cao hơn mặt cửa. Oxy bắt đầu tính từ lúc đó.
 
 ## Chuyển cảnh về trạm, 2,4 giây
 
 | Giây | Trên màn | Máy quay | Tiếng |
 |---|---|---|---|
-| 0,0 tới 0,7 | Người tự bay vào giữa cổng, ánh vàng phủ dần cả màn. Khung sáng này che chỗ đổi cảnh | Lại gần từ khung bay tới 4,2 | Jetpack tắt |
-| 0,7 tới 1,3 | Trong Cửa khí. Cửa ngoài khép, hơi trắng phun từ trần xuống, chân chạm sàn | Đứng yên | Khóa chốt, xì hơi |
-| 1,3 tới 1,9 | Đèn từ cam sang trắng, người chùng gối rồi đứng thẳng | Đứng yên | Tiếng trạm trở lại |
-| 1,9 tới 2,4 | Cửa trong mở, trả điều khiển | Về khung trong trạm | Cửa trượt |
+| 0,0 tới 0,9 | Người chìm dần giữa cửa, cánh khép lại trên đầu | Khung bay thường | Jetpack tắt, cánh cửa xoay |
+| 0,9 tới 1,2 | Ánh vàng phủ kín màn, che chỗ đổi cảnh | Đứng yên | Khóa chốt |
+| 1,2 tới 1,9 | Trong Cửa khí. Người hạ từ trên xuống, chân chạm sàn, hơi trắng phun | Đứng yên | Xì hơi, tiếng trạm trở lại |
+| 1,9 tới 2,4 | Đèn từ cam sang trắng. Bình cạn, nút bơm hiện ngay | Khung trong trạm | Một tiếng "tách" |
 
-GD-211 được duyệt thì bình cạn và nút bơm hiện ngay ở giây 1,9.
+## Chỗ bơm Oxy (GD-211)
+
+Ảnh phác: `art/C/45-cong-tram/to-bom.png`, thử chuyển động: `bom-thu.webp`.
+
+- **Chỗ đặt:** góc phải dưới của Cửa khí, thay hai bình khí, hộp máy và cuộn dây đang có, nối vào ống trên vách. Trạm bơm to hơn đồ cũ, gd-world và Dev kiểm lại lối đi và vật cản.
+- **Cột kính cao gần bằng người**, năm vạch chia. Mức trong cột là Oxy trong bình của người chơi, dâng từ cạn tới đầy trong 2 giây. Màu xanh Oxy, giống thanh Oxy lúc bay.
+- **Giữ nút:** ống nối từ trạm vào bộ đồ, rung nhẹ, cần bơm gạt xuống, bọt khí nổi lên. Thả tay thì mức đứng yên, bấm lại đi tiếp từ đó.
+- **Đầy:** đèn nhỏ đổi sang xanh, một tiếng "tách", ống tự rút về móc trong 0,3 giây.
+- **Điện thoại:** ở khung trong trạm hiện nay cột kính chỉ cao khoảng 40 px màn. Đang bơm thì máy quay lại gần khoảng 1,6 lần, ô nhiệm vụ gập lại, và nút "Giữ để bơm" có thanh dâng cùng cột kính.
+- **Lớp cần khi vẽ kỹ:** trạm bơm với cột rỗng, nước trong cột vẽ bằng code, mặt kính phía trước, cần bơm hai tư thế, ống trên móc và ống đang nối.
 
 ## Luật chung
 
@@ -53,8 +66,8 @@ GD-211 được duyệt thì bình cạn và nút bơm hiện ngay ở giây 1,9
 
 | | Có sẵn | Vẽ thêm |
 |---|---|---|
-| Cửa khí bên trong | `anh/canh/KH02-da-sua` | Hai cánh cửa trong, hai cánh cửa ngoài, lớp đèn cam |
-| Ngoài bến | `anh/canh/BEN-EMBER`, hai trụ đèn | Khung cổng trước và sau, hai cánh, lòng cổng sáng, vệt sáng sàn |
+| Trên bến | `anh/canh/BEN-EMBER` | Mảnh sàn đã bỏ vòng xanh và trụ đèn, lòng giếng, vành kim loại, vành đèn. Cánh cửa vẽ bằng code |
+| Đèn dẫn | Không | Đèn chìm và đèn kẹp cáp, mỗi loại sáng và tắt. Cáp vẽ bằng code |
+| Cửa khí bên trong | `anh/canh/KH02-da-sua` | Nắp tròn trên trần, lớp đèn cam, trạm bơm |
 | Người | Mẫu 3D, dáng bay và dáng đứng | Không |
 | Hơi trắng, ánh phủ | Hiệu ứng khói đang có | Không |
-| Dấu mép màn | Miếng vải của bộ giao diện | Hình cổng nhỏ, ba màu |

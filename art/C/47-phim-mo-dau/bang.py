@@ -1,0 +1,17 @@
+"""Bảng phim mở đầu để trình Lead (GD-207). Lead 2026-12-30: trạm nằm trong tàu mẹ, tàu mẹ phóng nhiều trạm con rồi nổ. python -B -X utf8 bang.py -> to-bang.png"""
+import pathlib
+from PIL import Image, ImageDraw, ImageFont
+D = pathlib.Path(__file__).resolve().parent; P = D.parents[2] / "projects/game-moi/greybox-web/phong/montserrat.woff"
+def F(c, d=500): f = ImageFont.truetype(str(P), c); f.set_variation_by_axes([d]); return f
+C = [("s1", "Trái Đất đã cạn, tàu mẹ bay đi", "4", ""), ("s2", "Bàn tay trên kính buồng ngủ, đèn tắt dần", "3,5", ""), ("s3", "Trong lòng tàu mẹ: hàng chục trạm con, có Ember", "4", ""), ("s4", "Người ngủ sau kính mờ", "3", ""), ("s5a", "Tàu mẹ phóng các trạm con ra", "4", ""), ("s5b", "Rồi nổ, nhiều trạm vỡ, Ember bị hất văng", "5", ""), ("s6", "Im lặng, tàu mẹ xa dần, xác trạm trôi qua", "4", ""), ("s7", "Ember bắn móc vào mảnh vỏ lớn, dây đứt", "4,5", ""), ("s8", "Giữa xác các trạm khác, tàu buôn móc trượt", "4", ""), ("s9", "Cửa khí mở ra bãi vỡ", "3,5", ""), ("s10", "Ngón tay cử động, mắt mở", "3,5", "")]
+def canh(k):
+    if k[:2] == "s5": x, y = ((970, 0) if k == "s5a" else (970, 490)); return Image.open(D / "canh5-khung.png").convert("RGB").crop((x, y, x + 960, y + 480)).resize((1774, 887), Image.LANCZOS)
+    i = Image.open(D / f"goc/{k}.png").convert("RGB")
+    return i
+if __name__ == "__main__":
+    W = 920; o = Image.new("RGB", (2 * W + 60, 90 + 6 * 540), "#ECEAF0"); d = ImageDraw.Draw(o); d.text((20, 20), "Phim mở đầu, 43 giây (bản phác lượt 3)", "#1D2045", F(38, 700))
+    for n, (k, ten, giay, cau) in enumerate(C):
+        x, y = 20 + n % 2 * (W + 20), 90 + n // 2 * 540; i = canh(k).resize((W, W // 2), Image.LANCZOS); q = ImageDraw.Draw(i)
+        if cau: q.text((W / 2, W // 2 - 44), cau, "#F3EFE6", F(25, 600), anchor="mm")
+        o.paste(i, (x, y)); d.text((x, y + 466), f"{n + 1}. {ten}", "#1D2045", F(25, 700)); d.text((x + W, y + 468), f"{giay} giây", "#5A5D80", F(23), anchor="ra")
+    o.save(D / "to-bang.png")
