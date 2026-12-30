@@ -183,6 +183,7 @@ html.cham .ui-chi-dan[data-o=tran]{top:calc((56px + env(safe-area-inset-top))*va
 .ui-so .gia-tri{min-width:64px;text-align:center;font-weight:700}
 
 .ui-hop-nen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--ui-nen-mo)}
+.ui-mo-dau>.ui-hop-nen{isolation:isolate;z-index:1}
 .ui-hop{position:relative;width:760px;display:flex;flex-direction:column;gap:24px;padding:44px;border-radius:20px}
 .ui-hop h2{font-size:var(--ui-co-panel)}
 .ui-hop .nut-hop{display:flex;justify-content:flex-end;align-items:flex-start;gap:16px}
@@ -773,9 +774,9 @@ html .ui-goc .ui-man-lop .ui-cb.gon .ui-cb-khoa .dau{width:calc(20px*var(--px));
 /* Bong bóng hướng dẫn đứng bên trái, chừa nút Quay lại. */
 html .ui-goc.dt-may:has(.ui-cb.gon)>.ui-chi-dan{left:calc(max(32px,env(safe-area-inset-left))*var(--px));transform:none;bottom:calc(10px*var(--px));max-width:calc(100% - (max(32px,env(safe-area-inset-left)) + max(32px,env(safe-area-inset-right)) + 385px)*var(--px));white-space:normal;text-align:center} /* 385: cột Sẽ nạp và nút Quay lại */
 /* Hộp "Mở bán?" trên điện thoại: chữ theo px thật, không theo khung 1920. */
-html .ui-goc.dt-may:has(.ui-cb.gon) .ui-hop{width:calc(360px*var(--px));gap:calc(8px*var(--px));padding:calc(14px*var(--px));font-size:calc(14px*var(--px))}
-html .ui-goc.dt-may:has(.ui-cb.gon) .ui-hop h2{font-size:calc(17px*var(--px))}
-html .ui-goc.dt-may:has(.ui-cb.gon) .ui-hop .ui-nut{min-width:calc(120px*var(--px));min-height:calc(48px*var(--px));font-size:calc(14px*var(--px))}
+html .ui-goc.dt-may:is(:has(.ui-cb.gon),:has(.ui-mo-dau)) .ui-hop{width:calc(360px*var(--px));gap:calc(8px*var(--px));padding:calc(14px*var(--px));font-size:calc(14px*var(--px))}
+html .ui-goc.dt-may:is(:has(.ui-cb.gon),:has(.ui-mo-dau)) .ui-hop h2{font-size:calc(17px*var(--px))}
+html .ui-goc.dt-may:is(:has(.ui-cb.gon),:has(.ui-mo-dau)) .ui-hop .ui-nut{min-width:calc(120px*var(--px));min-height:calc(48px*var(--px));font-size:calc(14px*var(--px))}
 
 /* HUD cảng */
 .ui-cang-menu{position:absolute;left:96px;bottom:54px;padding:14px 16px}
