@@ -676,3 +676,16 @@ test('GD-187: chạm sát mép trái thì chặn vuốt lùi trang, nút và ch�
   assert.equal(chan(MEP_LUI), false);
 });
 
+test('GD-187: thanh dụng cụ bốn ô không đè ô túi trên màn hẹp', () => {
+  const cham = readFileSync(new URL('src/ui/cham.mjs', GOC), 'utf8');
+  const so = (re) => Number(re.exec(cham)[1]);
+  const lui = so(/\.dt-o\{position:absolute;left:min\(50%,calc\(100% - var\(--mr\) - (\d+)px/);
+  const phaiTui = so(/\.dt \.kg\{right:calc\(var\(--mr\) \+ (\d+)px/);
+  const rongTui = so(/\.dt \.kg\{[^}]*width:(\d+)px/);
+  for (const [w, mr] of [[750, 47], [667, 32], [844, 47]]) {
+    const giua = Math.min(w / 2, w - mr - lui);
+    const phaiThanh = giua - 204 / 2 - 16 + 236; // đai lưng rộng hơn hàng ô
+    assert.ok(phaiThanh <= w - mr - phaiTui - rongTui, `${w}: đai tới ${phaiThanh}`);
+  }
+});
+

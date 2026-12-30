@@ -190,7 +190,8 @@ ${hop('.dt .met', 'dt-tam-tron', '0')}
 .ui-thanh-day button{pointer-events:auto}
 .ui-thanh-day:not(:has(button)){display:none}
 .ui-mo-dau .cot-giua{top:560px}
-.dt-o{position:absolute;left:50%;bottom:calc(var(--mb) + 4px);transform:translateX(-50%);display:flex;gap:4px;z-index:0}
+/* Thanh dụng cụ đứng giữa, màn hẹp thì lùi sang trái cho khỏi đè ô túi (GD-187). */
+.dt-o{position:absolute;left:min(50%,calc(100% - var(--mr) - 376px));bottom:calc(var(--mb) + 4px);transform:translateX(-50%);display:flex;gap:4px;z-index:0}
 .dt-o::before{content:'';position:absolute;z-index:-1;left:-16px;top:8px;width:236px;height:32px;background:var(--dt-dai-lung) 0 0/100% 100%}
 .dt .dt-o button{position:relative;width:48px;height:48px}
 ${hop('.dt .dt-o button', 'dt-dc-thuong', '-17px -4px -6px')}
