@@ -80,7 +80,7 @@ export function veDich(g, cam, pl, dich, nhay, time, yen, hud = [], netPx = 0, h
   const ti = netPx ? (g.canvas?.getBoundingClientRect?.().width ?? 0) / SCREEN_W : 0; // px màn trên một đơn vị vẽ
   g.lineWidth = Math.max(nhay ? 7 : 5, ti ? netPx / ti : 0);
   g.globalAlpha = nhay ? 0.35 + 0.65 * nhip : 0.6 + 0.3 * nhip;
-  if (dich.ngam && hinh) { // bốn góc ngàm của Art, nằm trên sàn (art/C/43-chi-duong/README.md, hướng (1, 0))
+  if (hinh) { // bốn góc ngàm của Art, nằm trên sàn (art/C/43-chi-duong/README.md, hướng (1, 0))
     const k = cam.scale() * (1 + 0.04 * nhip);
     const [c, d] = [(108 * Math.SQRT1_2 * k) / 216, (54 * k) / 216];
     g.save();

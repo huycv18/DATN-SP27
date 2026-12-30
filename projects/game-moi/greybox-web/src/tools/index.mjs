@@ -576,7 +576,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
     const mo = goiY() && !trang.che && !trang.cheat ? chiDan.goi(trang.man?.loai ?? (trang.banDoMo ? 'bando' : null), performance.now() / 1000, laMayTinh(nhapDang()), trang.banDoMo) : null;
     thanh?.capNhat(mo, trang.man ? (trang.man.loai === 'tram' ? 'tram' : 'man') : ctx.game?.where === 'port' ? 'cang' : dangDanhBoss(ctx) ? 'tran' : 'bay', nhapDang());
     const oCang = ctx.game?.where === 'port'; // cảnh cảng vẽ bằng máy quay riêng, người là người trong cảng
-    if (mo?.dich && !trang.man && !ctx.phim?.dang()) veDich(g, oCang ? portCamera(view.camera) : view.camera, oCang ? ctx.trade.player : view.player, mo.dich, mo.nhay, view.time, giamChuyenDong(), oHud(ctx.render.canvas), mayManCham() ? 3 : 0, mo.dich.ngam ? ctx.render.tim?.(['ngam-cam']) : null); // điện thoại: vòng dày ít nhất 3 px trên màn
+    if (mo?.dich && !trang.man && !ctx.phim?.dang()) veDich(g, oCang ? portCamera(view.camera) : view.camera, oCang ? ctx.trade.player : view.player, mo.dich, mo.nhay, view.time, giamChuyenDong(), oHud(ctx.render.canvas), mayManCham() ? 3 : 0, ctx.render.tim?.(['ngam-cam'])); // điện thoại: vòng dày ít nhất 3 px trên màn
   });
 
   ctx.render.addOverlay((g, _, view) => {

@@ -469,7 +469,7 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
     const n = ngon[ben];
     n.cuoi = { clientX: e.clientX, clientY: e.clientY };
     const k = keoCan(n.goc, { x: e.clientX, y: e.clientY }, n.coDinh);
-    veKeo(ben, n.goc.x, n.goc.y, k);
+    veKeo(ben, n.goc.x + n.doi.x, n.goc.y + n.doi.y, k);
     can[ben].classList.add('keo');
     if (ben === 'trai') { trai.di = diTu(k, noi() === 'trip'); return; }
     const p = phaiTu(k, n.ban);
@@ -478,6 +478,14 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
     phai.ngam = p.ngam;
     phai.giu = { fireHeld: p.ban };
   };
+  /** Độ dời của vòng cần để (bán kính 56 px) không còn đè lên nút. */
+  function tranhNut(p, r) {
+    const dx = p.x - (r.left + r.right) / 2, dy = p.y - (r.top + r.bottom) / 2;
+    const [ux, uy] = Math.hypot(dx, dy) > 1 ? [dx / Math.hypot(dx, dy), dy / Math.hypot(dx, dy)] : [1, 0];
+    let { x, y } = p;
+    for (let i = 0; i < 40 && Math.hypot(Math.max(r.left - x, 0, x - r.right), Math.max(r.top - y, 0, y - r.bottom)) < 56; i++) { x += ux * 4; y += uy * 4; }
+    return { x: x - p.x, y: y - p.y };
+  }
   cua.addEventListener('pointerdown', (e) => {
     if (e.pointerType === 'mouse' || lop.hidden || !trenTranh(e.target)) return;
     e.preventDefault();
@@ -486,7 +494,7 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
     if (ben && !ngon[ben] && (ben === 'trai' || noi() === 'trip')) {
       const coDinh = kieuCan() === 'coDinh';
       const goc = coDinh ? tamDe(ben) : { x: e.clientX, y: e.clientY };
-      ngon[ben] = { id: e.pointerId, goc, coDinh, ban: false };
+      ngon[ben] = { id: e.pointerId, goc, coDinh, ban: false, doi: ben === 'phai' && !coDinh ? tranhNut(goc, dash.getBoundingClientRect()) : { x: 0, y: 0 } };
       keo(ben, e);
     } else if (noi() === 'station' && e.target === canvas) input.bamCanvas(ctx.render.toCanvas(e)); // chạm vào phòng để đi tới
   });
@@ -595,6 +603,7 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
       oxy.classList.toggle('vua', p > 0.1 && p <= 0.5);
       an_(met, !mo.met);
       chu(met, mo.met);
+      if (met.dataset.so !== met.textContent) met.dataset.so = met.textContent;
       chu(oxyCo, String(mo.oxy));
       chu(oxyTran, `/${mo.oxyMax}`);
       an_(kg, mo.kgMax === null);

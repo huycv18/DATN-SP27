@@ -12,15 +12,15 @@ import { createPainter } from './dan.mjs';
 import { createBongHinh, bongNguoi } from './bong-hinh.mjs';
 import { createStreaks } from './bui.mjs';
 import { isCinder, cinderFloor, drawFloor, drawPortals, drawRope, PROP_SHAPES, UNKNOWN_PROP, SOLID_PROP_COLOR } from './cinder.mjs';
-import { hazardKind, stripPoly, drawHazardFloor, drawHazardOutline, createArrows, conDich } from './hazard.mjs';
+import { hazardKind, stripPoly, drawHazardFloor, drawHazardOutline, createArrows, conDich, veChoang } from './hazard.mjs';
 import {
   attacksOf, trangLoi, drawAttackFill, drawAttackOutline, creatureHeight, drawCreature, drawCreatureMarks, createTenLoai,
-  drawAnchorChains, drawDrop, drawDropLabel, drawNodeWear,
-  SPECIES, FLY, drawCreatureCue, drawIcon,
+  drawAnchorChains, drawDrop, drawDropLabel, taoKheNut,
+  SPECIES, FLY, drawIcon,
 } from './song.mjs';
 import { createCaptureHud } from './bat.mjs';
 import { vePhao, veNgam } from './ngam.mjs';
-import { giamChuyenDong, chatLuong } from '../data/cai-dat.mjs';
+import { giamChuyenDong, chatLuong, nhanVat } from '../data/cai-dat.mjs';
 import { createSights } from './moc-nhin.mjs';
 import { createSongSau, laHo, laTau } from './song-sau.mjs';
 import { createRng, hashSeed } from '../core/rng.mjs';
@@ -325,6 +325,14 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       nhip: dapDenh.cua(HO_NODE[n.kind] ?? 'rock', n.id, n.x, n.z, gioVe), xaNguoi: xa.map((v) => v / L),
     });
   });
+  const kheNut = taoKheNut(makeCanvas, (ten) => findImage([ten], {})?.img, (n) => {
+    const s = shapeOf(ctx, 'Node');
+    const entry = s && findImage([n.id, n.contentId], { state: crackState(n) });
+    if (!entry?.img) return null;
+    const [bx, by] = basePoint(n.x, n.z, 0, P);
+    const o = spriteBox(entry, bx, by, fitScale(entry.base, coCua(s)));
+    return { img: entry.img, dx: o.x0 - bx, dy: o.y0 - by, w: o.x1 - o.x0, h: o.y1 - o.y0 }; // lệch so với chân đá, cỡ ở mức thu phóng 1
+  });
   let giat = 0; // độ giật của dụng cụ khung này
   const mauCu = new Map(); // id con vật -> { hp, luc } để chớp trắng khi mất máu
   const dangCu = new Map(); // id -> { dang, luc } lần đổi dáng gần nhất
@@ -605,9 +613,9 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   // Giảm chuyển động (UI-51): không nháy, người đang bất tử mờ đứng yên.
   const blinking = (pl, time) => (pl.invulnerable && (itNhay() || Math.floor(time * 16) % 2 === 0));
 
-  function playerExtras(cam, pl, r) {
+  function playerExtras(cam, pl, r, time) {
     aimLine(cam, pl);
-    if ((pl.stunTime ?? 0) > 0) ring(g, cam, pl.x, pl.z, r * 1.2, { stroke: MAU.H02, width: 4, h: 1.25, dash: [8, 6] });
+    if ((pl.stunTime ?? 0) > 0) veChoang(g, cam, pl.x, pl.z, r * 1.2, time, itNhay());
   }
 
   function playerBody(cam, pl, time) {
@@ -649,8 +657,32 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     g.lineCap = 'butt';
   }
 
-  // Viền nét đứt của người khi bị vật cản hoặc L0 che.
+  // Bóng người khi bị vật cản hoặc L0 che (art/C/44-net-nhap, mục 6): tấm người vừa vẽ, tô màu người 0,5 và viền 2 px.
+  let bongChe = null;
   function playerOutline(cam, pl) {
+    const h = hinhNguoi(ctx);
+    if (h) {
+      const sk = g.canvas.width / SCREEN_W, le = 2;
+      const canh = Math.ceil((h.canh + le * 2) * sk);
+      if (!bongChe || bongChe.width !== canh) bongChe = makeCanvas(canh, canh);
+      const c = bongChe.getContext('2d');
+      const ve = (dx, dy) => c.drawImage(h.anh, (le + dx) * sk, (le + dy) * sk, h.canh * sk, h.canh * sk);
+      c.globalCompositeOperation = 'source-over';
+      c.clearRect(0, 0, canh, canh);
+      for (const [dx, dy] of [[le, 0], [-le, 0], [0, le], [0, -le]]) ve(dx, dy);
+      c.globalCompositeOperation = 'destination-out';
+      ve(0, 0);
+      c.globalCompositeOperation = 'source-over';
+      c.globalAlpha = 0.5;
+      ve(0, 0);
+      c.globalAlpha = 1;
+      c.globalCompositeOperation = 'source-in';
+      c.fillStyle = mauNguoi();
+      c.fillRect(0, 0, canh, canh);
+      g.drawImage(bongChe, h.x - le, h.y - le, canh / sk, canh / sk);
+      aimLine(cam, pl);
+      return;
+    }
     const k = cam.scale();
     const shape = shapeOf(ctx, 'Player');
     const rx = 108 * pl.radius * k;
@@ -910,7 +942,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const [bx, by] = basePoint(cr.x, cr.z, FLY, P);
       const [ngang, tren, duoi] = TAM_3D[pha] ?? [];
       const box = trum && trum3 ? { x0: bx - ngang * PX_PER_U, x1: bx + ngang * PX_PER_U, y0: by - tren * PX_PER_U, y1: by + duoi * PX_PER_U } : look.box;
-      add(poly, h, look.image ? () => { than(); if (!chet) drawCreatureCue(g, cam, cr); } : look.draw, { box, sang: true, ...(trum && look.image && { trum: true, id: 'TRUM', theoHinh: true, con: 0.45, xac: chet && !trum3 }) }); // trùm che người thì khoét như vách
+      add(poly, h, look.image ? than : look.draw, { box, sang: true, ...(trum && look.image && { trum: true, id: 'TRUM', theoHinh: true, con: 0.45, xac: chet && !trum3 }) }); // trùm che người thì khoét như vách
     };
 
     // Vật trang trí không va chạm: phao hành lang, dấu hiệu ngách, đầu cáp, miệng ống. Thiếu hình thì không vẽ.
@@ -1019,7 +1051,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       };
       const nhip = troiCua(HO_NODE[n.kind] ?? 'rock', n.id, n.x, n.z);
       if (ctx.gear?.mining?.nodeId === n.id && !giamChuyenDong()) nhip.dx = Math.sin(time * 60) * 0.02; // đang khoan thì rung
-      thing([n.id, n.contentId], node, n.x, n.z, () => (iconOf(ICON_VAT[n.contentId] ?? n.contentId, n.x, n.z, nhip) || block(node, n.x, n.z)), { extras: n.done || !showCodes(ctx) ? undefined : label, state: n.done ? 'done' : crackState(n), nhip });
+      thing([n.id, n.contentId], node, n.x, n.z, () => (iconOf(ICON_VAT[n.contentId] ?? n.contentId, n.x, n.z, nhip) || block(node, n.x, n.z)), { extras: () => { kheNut(g, cam, n, node.Height, ctx.gear?.mining?.nodeId, gioVe, giamChuyenDong()); if (!n.done && showCodes(ctx)) label(); }, state: n.done ? 'done' : crackState(n), nhip });
     }
     const creature = shapeOf(ctx, 'Creature');
     for (const cr of creature && !ctx.game ? map.creatures ?? [] : []) {
@@ -1110,7 +1142,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const poly = around(pl.x, pl.z, r);
       const look = dress(cam, ['player'], {
         x: pl.x, z: pl.z, poly, h: height, block: boxOf(poly, height), alpha: blinking(pl, time) ? 0.45 : 1, extent: { w: r * 2, d: r * 2 },
-        draw: () => playerBody(cam, pl, time), extras: () => playerExtras(cam, pl, r),
+        draw: () => playerBody(cam, pl, time), extras: () => playerExtras(cam, pl, r, time),
       });
       add(poly, height, look.draw, { box: look.box, sang: 'nguoi' });
       self = items[items.length - 1];
@@ -1322,6 +1354,8 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   }
 
   // Chế độ Chơi: tên của thứ đứng gần người, vẽ đè lên cảnh.
+  // Đang ngắm mà hiện chữ báo ở vạch ngắm thì tên vật ở gần nhường chỗ.
+  const chuNgam = () => ['xa', 'het'].includes(ctx.gear?.ngam?.kieu);
   function drawNames(cam, map, pl) {
     const nodeHeight = shapeOf(ctx, 'Node')?.Height ?? 0.8;
     for (const n of map.nodes ?? []) {
@@ -1615,7 +1649,11 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         drawHazardFloor(g, cam, h, time, itNhay());
       }
       if (pl && !view.trinhChieu) {
-        ring(g, cam, pl.x, pl.z, prof?.PlayerRingRadius ?? pl.radius, { stroke: mauNguoi(), width: 2.5 });
+        const chan = findImage(['vong-chan-' + nhanVat()], {});
+        if (chan) {
+          const p = cam.toScreen(pl.x, pl.z, 0), k = (108 / 216) * cam.scale();
+          g.drawImage(chan.img, p.x - (chan.img.width * k) / 2, p.y - (chan.img.height * k) / 2, chan.img.width * k, chan.img.height * k);
+        } else ring(g, cam, pl.x, pl.z, prof?.PlayerRingRadius ?? pl.radius, { stroke: mauNguoi(), width: 2.5 });
       }
 
       if (ctx.boss?.state === 'transition') veBongBung(g, cam, ctx.boss.x - raTo(), ctx.boss.z, time - bossCu.luc); // bóng loang trước khi thân đáp (GD-167)
@@ -1664,16 +1702,15 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
 
       const xemPhim = !!ctx.phim?.dang(); // GD-184: đang chạy cảnh quay thì không chữ, không mũi tên
       if (ctx.game && c.map) {
-        trongPhong(cam, ctx.boss, 0, () => drawAttackOutline(g, cam, attacks));
-        drawNodeWear(g, cam, c.map.nodes ?? [], shapeOf(ctx, 'Node')?.Height ?? 0.8, ctx.gear?.mining?.nodeId);
+        trongPhong(cam, ctx.boss, 0, () => drawAttackOutline(g, cam, attacks, itNhay() ? 0 : time));
         if (showCodes(ctx)) for (const drop of dropsHere()) drawDropLabel(g, cam, drop);
-        else if (!ctx.debug?.paused && !xemPhim) drawNames(cam, c.map, pl); // tạm dừng thì ẩn chữ và dấu cùng HUD
+        else if (!ctx.debug?.paused && !xemPhim && !chuNgam()) drawNames(cam, c.map, pl); // tạm dừng thì ẩn chữ và dấu cùng HUD
         const giu = ctx.gear?.beam?.targetId;
         const trongMan = (cr) => { const p = cam.toScreen(cr.x, cr.z, 0.3); return p.x > 60 && p.x < SCREEN_W - 60 && p.y > 60 && p.y < SCREEN_H - 60; };
         if (!ctx.debug?.paused && !xemPhim) captureHud(g, cam, ctx, pl, time);
         if (!ctx.debug?.paused && !xemPhim) veNgam(g, cam, ctx, pl, findImage);
         dungCu.ve(g, cam, pl, time); // dây Tether nằm trên vòng tiến độ, dưới tên con vật
-        if (!ctx.debug?.paused && !xemPhim) drawCreatureMarks(g, cam, ctx.creatures ?? [], giu, tenLoai.cua(ctx.creatures ?? [], { pl, input: ctx.input, giu, time, trongMan }), pl);
+        if (!ctx.debug?.paused && !xemPhim) drawCreatureMarks(g, cam, ctx.creatures ?? [], giu, chuNgam() ? new Set() : tenLoai.cua(ctx.creatures ?? [], { pl, input: ctx.input, giu, time, trongMan }), pl);
       }
 
       for (const h of hzGan) drawHazardOutline(g, cam, h, time, itNhay());

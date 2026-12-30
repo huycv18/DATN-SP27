@@ -2,6 +2,7 @@
 import { bienCss, PHONG, PHONG_HUD } from './mau.mjs';
 
 // Montserrat (Lead chọn 2026-12-24, OFL, giấy phép ở phong/). Một file cho mọi độ đậm, rút gọn bằng tools/rut-phong.py từ tools/phong-goc/.
+const NET_SO = 'anh/menu/menu-gach-cam.webp'; // gom.mjs chép cả anh/menu, không qua bảng hình
 const NAP_PHONG = '@font-face{font-family:Montserrat;font-weight:100 900;font-display:swap;src:url(phong/montserrat.woff) format("woff")}';
 
 const hinhUi = (ten) => `anh/ui/${ten}.webp`; // gom.mjs thay dòng này để nhúng hình vào bản đóng gói
@@ -261,7 +262,7 @@ html.cham .ui-dai-pha{font-size:calc(22px*var(--px))}
 .ui-hud-cot.muc10::before{background-image:url(anh/ui/oxy-vo-nguy.webp)}
 .ui-hud-cot.thieu-dash{outline:4px solid var(--ui-hud-mat);outline-offset:14px;border-radius:12px}
 .ui-hud-bao-oxy{position:absolute;left:96px;bottom:444px;display:flex;flex-direction:column-reverse;align-items:flex-start;gap:12px}
-.ui-hud-met{font-size:45px;line-height:1.1;font-weight:700}
+.ui-hud-met{position:relative;font-size:45px;line-height:1.1;font-weight:700}
 /* Một miếng nền cho cả số Oxy và Cargo, để không lẫn với vật phía sau. */
 .ui-hud-duoi-trai{position:absolute;left:184px;bottom:50px;width:276px;min-height:164px;padding:10px 14px 6px 22px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;${vien('nen-so', 28, 16)}}
 .ui-hud-so{display:flex;align-items:baseline;gap:8px}
@@ -349,7 +350,8 @@ html[data-goiy~="tut.t65"] [data-khoa="Sổ tay"]::after{top:calc(100% + 8px);--
 html[data-goiy~="tut.t65"] .dt .dt-tram button:nth-child(1)::after{bottom:calc(100% + 8px);--bay-tu:translate(-30vw,-35vh)}
 @keyframes ui-bay-hinh{0%{transform:var(--bay-tu) scale(2);opacity:0}10%{opacity:1}80%{transform:none;opacity:1}100%{transform:scale(.5);opacity:0}}
 html[data-goiy-tinh="1"]{--goiy-nhip:none;--goiy-bay:none}
-html[data-goiy~="tut.t68"] .ui-hud-met,html[data-goiy~="tut.t68"] .dt .met{outline:3px solid var(--ui-amber);outline-offset:2px;border-radius:12px}
+html[data-goiy~="tut.t68"] .ui-hud-met::after,html[data-goiy~="tut.t68"] .dt .met::after{content:attr(data-so);color:transparent;white-space:nowrap;position:absolute;left:50%;bottom:.15em;transform:translateX(-50%);padding:0 12px;line-height:.5em;pointer-events:none;background:url(${NET_SO}) center/100% 100% no-repeat;animation:quet-gach .25s ease-out}
+@keyframes quet-gach{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @media (prefers-reduced-motion:reduce){html[data-goiy]{--goiy-bay:none}html[data-goiy] button,html[data-goiy] .dt-can{animation:none!important}}
 /* Viền màn: chớp khi trúng đòn hay qua ngưỡng, bốn góc đứt ở 25%, khung sọc mảnh ở 10% */
 .ui-hud-vien{position:absolute;inset:0;border:12px solid var(--ui-hud-chu-y)}

@@ -113,6 +113,26 @@ export function tiaDien(id, nhip, n) {
   return Array.from({ length: n + 1 }, (_, i) => [i / n, i === 0 || i === n ? 0 : (rng() * 2 - 1) * (i % 2 ? 1 : 0.55)]);
 }
 
+/** Người bị choáng: ba cung điện ngắn chạy quanh thân (art/C/44-net-nhap, mục 3). */
+export function veChoang(g, cam, x, z, r, time, calm) {
+  const nhip = calm ? 0 : Math.floor(time * 14);
+  const k = 108 * cam.scale();
+  g.save();
+  g.lineCap = g.lineJoin = 'round';
+  for (let s = 0; s < 3; s++) {
+    const dau = (s * Math.PI * 2) / 3 + (calm ? 0 : time * 5);
+    const duong = tiaDien(`choang:${s}`, nhip, 6).map(([t, l]) => cam.toScreen(x + Math.cos(dau + t * 1.3) * (r + l * 0.14), z + Math.sin(dau + t * 1.3) * (r + l * 0.14), 0.7));
+    for (const [rong, mau] of [[0.13, 'rgba(255,214,60,0.35)'], [0.06, MAU.H02], [0.022, '#FFFFFF']]) { // vật cảnh
+      g.strokeStyle = mau;
+      g.lineWidth = Math.max(1, rong * k);
+      g.beginPath();
+      duong.forEach((p, i) => (i ? g.lineTo(p.x, p.y) : g.moveTo(p.x, p.y)));
+      g.stroke();
+    }
+  }
+  g.restore();
+}
+
 // Tia điện H02: quầng vàng, lõi trắng, vài nhánh cụt. Báo trước thì một sợi mảnh chập chờn.
 function veTia(g, cam, h, time, calm) {
   const day = h.phase === 'active';

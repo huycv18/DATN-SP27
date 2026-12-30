@@ -208,7 +208,7 @@ export function createChiDan(ctx) {
         g.flags.daBayHinh = 1;
         game.ghiLuu(ctx);
       }
-      const vongDich = (d) => (d ? { x: d.x, z: d.z, r: d.r ?? 1, ...(d.ngam && { ngam: true }) } : null);
+      const vongDich = (d) => (d ? { x: d.x, z: d.z, r: d.r ?? 1 } : null);
       const khongCau = (dau || hieu.length) && {
         ma: null, canh: false, bayHinh, phim: Object.assign({}, ...hieu.map((h) => h.b.phim?.(s))), hieu: hieu.map((h) => h.ma),
         dich: vongDich(dichHieu?.b.dich(s) ?? dau), nhay: !!dichHieu && !dichHieu.b.giay && luc[dichHieu.b.id] > GIAY_NHAY,

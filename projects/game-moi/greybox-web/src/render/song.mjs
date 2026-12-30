@@ -1,6 +1,7 @@
 // Vẽ chế độ Chơi: Driftlife, Scrapmaw, vùng báo đòn, vòng bắt, đồ rơi, độ bền node.
 // Chỉ đọc ctx. Màu và cỡ ở file này là PROPOSED, chỉ để nhìn ra loài và trạng thái trên khối.
 import { MAU, hexToRgb, shade } from './mau.mjs';
+import { SCREEN_W } from '../core/camera.mjs';
 import { MAU_CANVAS, phongCanvas } from '../ui/mau.mjs';
 import { path, screenPoly, cylinder, prism, ring } from './khoi.mjs';
 import { footprint } from './hinh.mjs';
@@ -60,26 +61,54 @@ export const trangLoi = (boss) => ({ telegraph: 'charge', active: 'fire' })[boss
 // Màu báo đòn (combat-driftlife.md, dòng Báo trước đòn), dùng chung cho thân và vùng: đòn hẹp vàng, đòn vùng và nón tầm trên 3 u đỏ.
 export const mauDon = (at) => (at.shape === 'circle' || (at.shape === 'cone' && at.range > 3) ? '#FF3B30' : '#FFB020'); // vật cảnh
 
+// Đòn đỏ đậm hơn bản Art 1,8 lần: để nguyên thì mờ hơn bản cũ trên sàn tối Cinder ở 750x260 (GD-210, chờ Art Lead).
+const dam = (at) => (mauDon(at) === '#FF3B30' ? 1.8 : 1);
 // Nền vùng báo: vẽ trước vật đứng. Báo trước thì nhạt, đang gây đòn thì đậm.
 export function drawAttackFill(g, cam, attacks, time) {
   for (const at of attacks) {
     const pulse = 0.5 + 0.5 * Math.sin(time * 14);
     path(g, screenPoly(cam, attackPoly(at), 0));
-    g.fillStyle = `rgba(${hexToRgb(mauDon(at))}, ${at.phase === 'active' ? (mauDon(at) === '#FF3B30' ? 0.33 : 0.5) : (0.18 + 0.14 * pulse).toFixed(3)})`;
+    g.fillStyle = `rgba(${hexToRgb(mauDon(at))}, ${dam(at) * (at.phase === 'active' ? 0.2 : 0.08 + 0.05 * pulse)})`;
     g.fill();
   }
 }
 
-// Viền vùng báo: vẽ đè lên cảnh để vật cản không giấu mất. Báo trước nét đứt, đang gây đòn nét liền và dày.
-export function drawAttackOutline(g, cam, attacks) {
+// Viền vùng báo (art/C/44-net-nhap, mục 2): quầng mép trong, sọc chéo trôi, nét cọ từng cạnh. Mọi thứ trong đa giác.
+export function drawAttackOutline(g, cam, attacks, time = 0) {
   for (const at of attacks) {
-    path(g, screenPoly(cam, attackPoly(at), 0));
-    g.setLineDash(at.phase === 'active' ? [] : [12, 8]);
-    g.strokeStyle = mauDon(at);
-    g.lineWidth = at.phase === 'active' ? 5 : 3;
+    const mau = mauDon(at), on = at.phase === 'active';
+    const P = screenPoly(cam, attackPoly(at), 0);
+    g.save();
+    g.lineJoin = 'round';
+    path(g, P);
+    g.save();
+    g.clip();
+    g.strokeStyle = mau;
+    for (const [w, al] of [[70, 0.05], [40, 0.08], [18, 0.17]]) { g.globalAlpha = al * dam(at) * (on ? 1.7 : 1); g.lineWidth = w; g.stroke(); }
+    g.globalAlpha = dam(at) * (on ? 0.2 : 0.1);
+    g.lineWidth = 8;
+    g.beginPath();
+    for (let u = -1200 + ((time * 25) % 40); u < 3200; u += 40) { g.moveTo(u, 0); g.lineTo(u - 540, 1080); }
     g.stroke();
+    g.restore();
+    P.forEach(([ax, ay], i) => {
+      const [bx, by] = P[(i + 1) % P.length], L = Math.hypot(bx - ax, by - ay);
+      if (L < 4) return;
+      const nx = -(by - ay) / L, ny = (bx - ax) / L;
+      for (const [c, w] of [['rgba(11,13,34,.7)', on ? 6.5 : 5], [mau, on ? 4.2 : 3], ['#FFF3D6', 0.9]]) { // vật cảnh
+        g.fillStyle = c;
+        g.beginPath();
+        // Dày ở giữa, mảnh ở hai đầu, mép hơi gợn như nét cọ.
+        for (const phia of [1, -1]) for (let j = 0; j <= 16; j++) {
+          const t = (phia > 0 ? j : 16 - j) / 16;
+          const h = phia * w * (0.35 + 0.65 * Math.sin(Math.PI * t)) * (0.82 + 0.3 * Math.sin(i * (phia > 0 ? 7 : 5) + (t * 16) * (phia > 0 ? 2.3 : 1.9)));
+          g.lineTo(ax + (bx - ax) * t + nx * h, ay + (by - ay) * t + ny * h);
+        }
+        g.fill();
+      }
+    });
+    g.restore();
   }
-  g.setLineDash([]);
 }
 
 export const creatureHeight = (c) => (c.part === 'body' ? BOSS_BODY.height : c.part === 'anchor' ? BOSS_ANCHOR.height : (SPECIES[c.speciesId] ?? UNKNOWN).height);
@@ -97,12 +126,6 @@ export function drawCreature(g, cam, c, time) {
   const y0 = c.part === 'anchor' ? 0 : FLY;
   cylinder(g, cam, c.x, c.z, c.radius, h, creatureColor(c), { y0, ink: c.attack ? mauDon(c.attack) : MAU.ink, width: c.attack ? 4 : 2 });
   if (c.part !== 'anchor') drawFacing(g, cam, c, y0 + h);
-}
-
-// Con vật vẽ bằng ảnh: thêm viền màu đòn lúc ra đòn. Hướng nhìn thấy qua hình lật trái phải.
-export function drawCreatureCue(g, cam, c) {
-  const y0 = c.part === 'anchor' ? 0 : FLY;
-  if (c.attack && c.attack.phase !== 'recover') ring(g, cam, c.x, c.z, c.radius, { stroke: mauDon(c.attack), width: 4, h: y0 });
 }
 
 function drawFacing(g, cam, c, top) {
@@ -241,15 +264,45 @@ export function drawDropLabel(g, cam, drop, text = dropLabel(drop)) {
   tag(g, text, p.x, p.y - 24, '#D8E070', coDoc(20));
 }
 
-// Độ bền node: chỉ hiện khi đã mẻ hoặc đang khoan. Tia và tia lửa ở dung-cu.mjs.
-export function drawNodeWear(g, cam, nodes, height, miningId) {
-  for (const n of nodes) {
-    if (n.done) continue;
-    const mining = n.id === miningId;
-    if (n.maxDurability > 0 && (mining || n.durability < n.maxDurability)) {
-      const top = cam.toScreen(n.x, n.z, height);
-      // Cao hơn mặt trên của khối node, màu cam để không lẫn với khối vàng.
-      bar(g, top.x, top.y - 58 * cam.scale() - 6, 54, n.durability / n.maxDurability, '#FF9F43');
+// Khe nứt khi khai thác (art/C/44-net-nhap, mục 5): đổi nấc ở 5%, 40%, 75%, chuyển mềm 0,2 giây, nhịp sáng 0,75 tới 1.
+// khung(n): tấm đá đang vẽ { img, x, y, w, h } trên màn, khe nứt cắt trong dáng của nó. Không có hình thì dùng thanh bền cũ.
+export function taoKheNut(makeCanvas, hinh, khung) {
+  const nho = new WeakMap(); // node -> { nac, cu, luc }
+  let to = null;
+  return (g, cam, n, height, miningId, time, yen) => {
+    if (n.done || !(n.maxDurability > 0)) return;
+    const mon = 1 - n.durability / n.maxDurability;
+    if (mon <= 0 && n.id !== miningId) return;
+    const nac = mon >= 0.75 ? 3 : mon >= 0.4 ? 2 : mon >= 0.05 ? 1 : 0;
+    let s = nho.get(n);
+    if (!s) nho.set(n, (s = { nac, cu: nac, luc: time }));
+    else if (s.nac !== nac) Object.assign(s, { cu: s.nac, nac, luc: time });
+    const da = nac ? khung(n) : null;
+    const anh = nac && hinh('khai-thac-' + nac);
+    if (!da || !anh) {
+      if (nac) {
+        const top = cam.toScreen(n.x, n.z, height);
+        bar(g, top.x, top.y - 58 * cam.scale() - 6, 54, 1 - mon, '#FF9F43'); // vật cảnh
+      }
+      return;
     }
-  }
+    const canh = 160 * cam.scale(), sk = g.canvas.width / SCREEN_W, px = Math.ceil(canh * sk);
+    if (!to || to.width !== px) to = makeCanvas(px, px);
+    const c = to.getContext('2d');
+    const k = cam.scale(), goc = cam.toScreen(n.x, n.z, 0);
+    const dx = goc.x + da.dx * k, dy = goc.y + da.dy * k; // góc trên tấm đá trên màn
+    const x = dx + (da.w * k) / 2 - canh / 2, y = dy + (da.h * k) / 2 - canh / 2;
+    const pha = yen ? 1 : Math.min(1, (time - s.luc) / 0.2);
+    c.globalCompositeOperation = 'source-over';
+    c.clearRect(0, 0, px, px);
+    if (pha < 1 && s.cu) { c.globalAlpha = 1 - pha; const truoc = hinh('khai-thac-' + s.cu); if (truoc) c.drawImage(truoc, 0, 0, px, px); }
+    c.globalAlpha = pha;
+    c.drawImage(anh, 0, 0, px, px);
+    c.globalAlpha = 1;
+    c.globalCompositeOperation = 'destination-in';
+    c.drawImage(da.img, (dx - x) * sk, (dy - y) * sk, da.w * k * sk, da.h * k * sk);
+    g.globalAlpha = yen ? 1 : 0.875 + 0.125 * Math.sin(time * 5);
+    g.drawImage(to, x, y, px / sk, px / sk);
+    g.globalAlpha = 1;
+  };
 }
