@@ -590,6 +590,7 @@ html.cham .ui-goc.dt-may .nut-menu{--giua:calc(var(--u)*19.5);min-height:calc(va
 html.cham .ui-goc.dt-may .nut-menu small{font-size:calc(var(--u)*14)}
 html.cham .ui-goc.dt-may .nut-menu.muc-dau{--giua:calc(var(--u)*14);min-height:calc(var(--u)*44)!important;font-size:calc(var(--u)*22)}
 html.cham .ui-goc.dt-may .nut-menu.muc-dau b{line-height:calc(var(--u)*30)}
+html.cham .ui-goc.dt-may .nut-menu.muc-dau .gach{top:calc(50% + .2em);height:calc(var(--u)*12)}
 html.cham .ui-goc.dt-may .nut-menu.muc-dau small{margin:0;line-height:calc(var(--u)*14)}
 }
 /* GD-196: Thế giới mới và Cách chơi trên điện thoại, cỡ theo px thật. Neo đỉnh và đáy nên đủ chỗ ở mọi chiều cao. */
