@@ -1,7 +1,7 @@
 // UI-10 HUD khi đi trong trạm: đầu trang và thẻ mục tiêu (ban-giao/ui-concept/ux-tung-man.md U1.3).
 import { el, nut, hang } from '../ui/bo.mjs';
 import { urlHinh, hinhVat, hinhKhoang } from '../ui/hinh-vat.mjs';
-import { giamChuyenDong } from '../data/cai-dat.mjs';
+import { giamChuyenDong, mayManCham } from '../data/cai-dat.mjs';
 import { lopChung } from '../ui/lop.mjs';
 
 export const id = 'tram';
@@ -100,6 +100,15 @@ export function capNhatTram(ctx, mo, lam) {
     if (moi) {
       ctx.events?.emit('tram:viecMoi', {});
       if (!giamChuyenDong()) the.animate?.([{ transform: 'none' }, { transform: 'scale(1.12)' }, { transform: 'none' }], { duration: 450, easing: 'ease-out' });
+    }
+  }
+  // Điện thoại: ô mở ra che cả người lẫn vệt sáng, nên bước đi là tự thu lại.
+  if (!s.dangMo) s.tu = null;
+  else if (mayManCham()) {
+    s.tu ??= { x: ctx.tram.x, z: ctx.tram.z };
+    if (Math.hypot(ctx.tram.x - s.tu.x, ctx.tram.z - s.tu.z) > 0.8) {
+      s.dangMo = false;
+      s.e.querySelector('.ui-the-muc-tieu')?.classList.remove('mo');
     }
   }
   return true;
