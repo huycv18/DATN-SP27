@@ -28,7 +28,9 @@ def poster(k):
 if __name__ == "__main__":
     def F(c, d): f = ImageFont.truetype(str(PHONG), c); f.set_variation_by_axes([d]); return f
     (D / "xuat").mkdir(exist_ok=True)
-    for k in NG: poster(k).resize((560, 840), Image.LANCZOS).save(D / f"xuat/menu-poster-{k}.webp", quality=90, method=6, use_sharp_yuv=True)
+    for k in NG:
+        i = poster(k)
+        for ten, co, q in (("", (560, 840), 90), ("-nhe", (300, 450), 88)): i.resize(co, Image.LANCZOS).save(D / f"xuat/menu-poster-{k}{ten}.webp", quality=q, method=6, use_sharp_yuv=True)
     A = {k: Image.open(D / f"xuat/menu-poster-{k}.webp").convert("RGB") for k in NG}; print({k: (D / f"xuat/menu-poster-{k}.webp").stat().st_size // 1024 for k in NG}, "KB")
     o = Image.new("RGB", (2360, 1190), "#0A0C22"); d = ImageDraw.Draw(o); x = 20
     for k, i in A.items(): o.paste(i, (x, 20)); d.text((x + 280, 780), NG[k]["ten"], "#F3EFE6", F(44, 700), anchor="mm"); x += 580
