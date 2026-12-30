@@ -352,7 +352,7 @@ Cỡ và vị trí không phụ thuộc món (hình và tên món sẽ đổi �
 
 - Sao chỉ có ở hàng làm từ Driftlife: vẽ 1 đến 3 sao đặc màu hổ phách, không vẽ sao rỗng, không viết số "3★". Hàng vật liệu không có sao. Mẫu chết giữ dấu "✕ Chết".
 - Sao luôn vẽ trên cùng, ô bên cạnh không che được.
-- Menu còn lại: tối đa 4 dòng (G7), mỗi dòng có hình, tên món và số còn (mục 2.13). Hết suất thì hình mờ, chữ "Hết suất" thay số, giữ tên món ở cả hai cỡ (máy tính đặt chữ dưới tên).
+- Menu còn lại: tối đa 4 dòng (G7), mỗi dòng có hình, tên món và số còn (mục 2.13). Hết suất thì hình mờ, chữ "Hết suất" thay số, giữ tên món ở cả hai cỡ (máy tính đặt chữ dưới tên). Từ bản 152 điện thoại đổi sang hàng ngang chỉ có hình và số (GD-190).
 - Thanh kiên nhẫn trên thẻ giữ luật HCH-06 (đổi hình ở 50% và 25%), ảnh chỉ phác.
 - Tàu vội: máy tính giữ dòng "Dock {n}: Tàu vội" trên thẻ đơn. Điện thoại không thêm chữ, đặt dấu đồng hồ bấm giờ 16 px ở góc phải trên của thẻ.
 - Ảnh trước và sau: `ux/wireframe-png/kien-hang/`, dựng bằng `ux/ve-kien-hang.py`.
@@ -376,7 +376,12 @@ Chỉ màn chạm, máy tính và luật bán giữ nguyên. Thay thẻ đơn v�
 | Dịch vụ | Một đĩa 22 ở góc trên phải nhãn, hình riêng từng dịch vụ. Đã nhận thì đĩa tô đặc cam. Không chữ |
 | Tàu vội | Đồng hồ bấm giờ 16 ở góc trên trái, như đang chạy |
 | Thẻ đủ | Chỉ một, của tàu người chơi đang trong tầm thao tác (cùng ngưỡng `isNear` đang dùng cho nhãn sàn). Không ở gần tàu nào thì không mở thẻ nào. Hai tàu cùng trong tầm: tàu gần hơn, chỉ đổi khi tàu kia gần hơn ít nhất 1 u |
-| Nội dung thẻ đủ | 196 x 92, thay nhãn của tàu đó: hình 40, tên món, vạch kiên nhẫn, rồi dịch vụ: hình, tên, điều kiện ("2 điểm hở" hoặc "Được mời"), "+20 Tally". Chữ 14 trở lên. Không che người chơi |
+| Nội dung thẻ đủ | 200 x 64, thay nhãn của tàu đó: hình món 32 và hình dịch vụ ở cột trái. Cột phải ba dòng: tên món cùng "+20 Tally", vạch kiên nhẫn, tên dịch vụ và điều kiện ("Vá vỏ, 2 điểm hở", "Chẩn đoán, được mời"). Chữ 14 |
+| Chỗ đặt nhãn và thẻ | Nằm trọn trong vùng an toàn (tai thỏ bên trái hay bên phải), không đè nút bên phải, cần, HUD, hàng Menu, dòng hướng dẫn, người chơi, quầy, máy. Nhãn ngay dưới tàu. Thẻ lấy chỗ trống đầu tiên quanh tàu: dưới, trên, trái, phải (dùng `neKhung` đang có) |
+| Menu còn lại | Một hàng ngang cao 28 sát đáy, ngay bên phải vùng cần trái, mỗi món một hình 24 và "còn/chọn", tối đa 4 món, cả hàng rộng không quá 216. Hết suất thì hình mờ, chữ "Hết" thay số. Máy tính giữ cột cũ |
+| Dòng hướng dẫn ở đáy | Đứng bên phải hàng Menu, hẹp thì xuống hai dòng |
+| Nút bên phải, màn cao dưới 300 | Nút việc đáy cách mép dưới lề + 68, Từ chối lề + 128 (chỗ cũ lề + 143 và + 203 đẩy Từ chối ra ngoài mép trên, đè Tạm dừng) |
+| Kiểu nhãn và thẻ | Nền xanh đậm, bo 12, đuôi tam giác liền thân như bong bóng Tikko |
 | Kiên nhẫn | Vạch đổi ở 50% (cam) và 25% (đỏ). Từ 25%: viền đỏ, dấu "!", rung ngang 2 px 2 lần mỗi giây. "Giảm chuyển động" thì không rung |
 | Sau khi giao, dịch vụ còn chạy | Nhãn chỉ còn hình dịch vụ 34 và thanh riêng của dịch vụ (D-TRADE-18) |
 | Tàu đang có bong bóng Tikko | Bong bóng thay nhãn, một tàu một popup (GD-186) |
@@ -385,7 +390,7 @@ Tiêu chí kiểm (750 x 260 và 667 x 375, ba tàu, ba dịch vụ):
 
 | # | Đạt khi |
 |---|---|
-| 1 | Nhãn không đè nhau, không đè HUD, người chơi, quầy, máy, Menu còn lại |
+| 1 | Nhãn, thẻ, nút không đè nhau, không đè HUD, người chơi, quầy, máy, hàng Menu, dòng hướng dẫn. Tất cả nằm trong vùng an toàn, thử tai thỏ 47 px ở cả hai bên |
 | 2 | Người chơi đứng xa cả ba tàu: không thẻ đủ nào mở. Đứng cạnh một tàu: đúng một thẻ, nằm trọn trong màn |
 | 3 | Tổng diện tích nhãn và thẻ không quá 15% màn |
 | 4 | Trước khi bấm Nhận đã thấy tên dịch vụ, điều kiện và số Tally |
