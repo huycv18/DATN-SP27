@@ -1234,3 +1234,4 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - 2026-12-30, Lead: "Niamh cũ". Giữ Niamh 3D đang có trong game, không dùng hai mẫu Meshy, chưa nâng hình (GD-197). Gỡ đoạn thử 4d78aace, lịch sử git còn giữ.
 - 2026-12-30, Lead: "bỏ ghế đi", sau khi hỏi vì sao tàu có ghế trên nóc trong khi đã có khoang lái. Bỏ ghế và xô trên tàu Elonko, bỏ ngai và mái che trên tàu Trumbo. Không thêm lại câu thoại về ghế (GD-195).
 - 2026-12-30, Lead xem hình hai khách VIP trong game rồi nhắn: "bật đi". Elonko và Trumbo bật mặc định từ bản 155, chưa có giọng đọc (GD-195).
+- 2026-12-30, Lead: "lồng tiếng cho Elonko và Trumbo luôn đi, lấy giọng giống người thật ấy cho nó hài". Làm lồng tiếng (GD-198). GDM không cho nhân bản hay chỉnh giọng cho giống người thật: dùng giọng nam có sẵn của VieNeu, cái nhại nằm ở nhịp nói và cách nhấn. Có giọng riêng cho hai khách, khác luật một giọng Ngọc Huyền của các vai kia. Lead nghe mẫu rồi mới thu hết. Không giữ bản 155 lại chờ.
