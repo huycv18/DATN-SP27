@@ -257,7 +257,7 @@ export function dongShop(d, tally) {
 export function dongXuong(d) {
   if (d.trangThai === 'Tối đa') return { chu: 'Tối đa', thieu: false };
   const thieu = d.muc === 'thieu' || !!d.khoa;
-  return { chu: thieu ? 'Thiếu' : 'Đủ', thieu };
+  return { chu: thieu ? 'Thiếu' : d.muc === 'canh' ? 'Đủ nếu tinh chế' : 'Đủ', thieu };
 }
 // Shop, Xưởng: thẻ ngang có tên, đọc được mà không phải chạm.
 const theNgang = (d, dong2, mo, hinh, lam) => nutM(`ng${d.chon ? ' chon' : ''}${mo ? ' mo' : ''}`, d.id, [

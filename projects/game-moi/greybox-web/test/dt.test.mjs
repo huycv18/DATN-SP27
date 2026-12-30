@@ -108,6 +108,7 @@ test('thẻ ngang: Shop ghi giá, đỏ khi thiếu Tally, hết hàng ghi Hết
   assert.deepEqual(dongXuong({ trangThai: '930 Tally', muc: 'thieu' }), { chu: 'Thiếu', thieu: true });
   assert.deepEqual(dongXuong({ trangThai: '300 Tally', khoa: true }), { chu: 'Thiếu', thieu: true });
   assert.deepEqual(dongXuong({ trangThai: 'Đủ', muc: 'dat' }), { chu: 'Đủ', thieu: false });
+  assert.deepEqual(dongXuong({ trangThai: '930 Tally', muc: 'canh' }), { chu: 'Đủ nếu tinh chế', thieu: false }, 'còn thiếu đồ thì không ghi trơn chữ Đủ');
 });
 
 test('Cài đặt: nút bước của thanh kẹp hai đầu, danh sách quay vòng, chỗ chạm trên thanh tròn theo bước', () => {
