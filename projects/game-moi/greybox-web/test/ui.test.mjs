@@ -444,11 +444,11 @@ test('GD-185: điện thoại chạm nhanh hai lần không nhảy mất câu, m
   } finally { globalThis.document = cu; performance.now = dongHo; }
 });
 
-test('GD-194: menu bản 6 có bốn mục, chưa có ván thì ba, Bay thử đứng ngoài', async () => {
+test('GD-194, GD-200: menu bản 6 có năm mục, chưa có ván thì bốn, Bay thử đứng ngoài', async () => {
   const man = await import('../src/ui/man/mo-dau.mjs');
   const src = (await import('node:fs')).readFileSync(new URL('../src/ui/man/mo-dau.mjs', import.meta.url), 'utf8');
-  for (const chu of ['Chơi tiếp', 'Thế giới mới', 'Cách chơi', 'Cài đặt', 'Bắt đầu']) assert.match(src, new RegExp(`dongMenu\\('\\w+', '${chu}'`), chu);
-  assert.doesNotMatch(src, /Tham gia|'Thoát'|nenTranh/);
+  for (const chu of ['Chơi tiếp', 'Thế giới mới', 'Cách chơi', 'Cài đặt', 'Thoát', 'Bắt đầu']) assert.match(src, new RegExp(`dongMenu\\('\\w+', '${chu}'`), chu);
+  assert.doesNotMatch(src, /Tham gia|nenTranh/);
   assert.match(src, /nutGoc\('nut-bay', 'Bay thử'/);
   assert.match((await import('node:fs')).readFileSync(new URL('../src/ui/man/cai-dat.mjs', import.meta.url), 'utf8'), /import \{[^}]*nenMenu/);
   assert.equal(typeof man.dung, 'function');

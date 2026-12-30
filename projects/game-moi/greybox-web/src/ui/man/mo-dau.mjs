@@ -6,12 +6,14 @@ import { NHAN_VAT, nhanVat, datCaiDat, giamChuyenDong, mayCham, mayManCham } fro
 import { hinhMan, hinhMenu, nenMenu } from '../hinh-vat.mjs';
 import { laFocus, bangPhim, veLai } from './chung.mjs';
 import { moCaiDat } from './cai-dat.mjs';
+import { menuDong } from '../menu-dong.mjs';
 
 export const id = 'mo-dau';
 
 let xem = null; // null: Home, 'moi': chọn nhân vật, 'cach': Cách chơi
 let chon = null; // nhân vật đang chọn ở UI-02
 let nho = null; // mục đã mở màn khác, về thì focus lại đúng mục
+let thoat = null; // null, 'hoi': đang hỏi lại, 'xong': trình duyệt không cho đóng tab
 
 // Logo Lead chốt, gốc 1292 px. Không tải được hình thì trình duyệt hiện chữ alt.
 function logo() {
@@ -70,7 +72,7 @@ function dongMenu(khoa, ten, phu, lam) {
   return nutGoc('nut-menu', [hinhMenu('vet-chon', 'vet'), hinhMenu('mui-ten', 'mui'), chu], khoa, lam);
 }
 
-function home(mo, lam, sang) {
+function home(mo, lam, sang, datThoat) {
   const t = tomTat(mo.ghiChu, mo.canhBao);
   const moi = () => sang('moi');
   const dong = [];
@@ -83,6 +85,7 @@ function home(mo, lam, sang) {
   dong.push(
     dongMenu('cach', 'Cách chơi', null, () => sang('cach')),
     dongMenu('caidat', 'Cài đặt', null, () => { nho = 'caidat'; moCaiDat(true); lam.caiDat?.(); }),
+    dongMenu('thoat', 'Thoát', null, () => datThoat('hoi')),
   );
   const bay = mo.dev && nutGoc('nut-bay', 'Bay thử', 'bay', lam.bayThu); // bản dev, đứng ngoài menu
   const dau = [...dong, bay].filter((b) => b && !b.disabled);
@@ -92,6 +95,7 @@ function home(mo, lam, sang) {
   nho = null;
   return [
     nenMenu(),
+    menuDong(),
     el('h1', 'menu-logo', logo()),
     hinhMenu('net-phan', 'menu-net'),
     el('div', 'cot-menu', [...dong, bay]),
@@ -164,8 +168,20 @@ export function dung(mo, lam = {}) {
     nho = ve ?? null;
     veLai(goc, dung(mo, lam));
   };
-  const con = v === 'moi' ? theGioiMoi(mo, lam, sang) : v === 'cach' ? cachChoi(sang) : home(mo, lam, sang);
+  // Hỏi lại rồi mới đóng. Tiến trình đã lưu từ trước, thoát ở đây không mất gì.
+  const datThoat = (toi) => { thoat = toi; if (!toi) nho = 'thoat'; veLai(goc, dung(mo, lam)); };
+  const dongTrang = () => { window.close(); setTimeout(() => datThoat('xong'), 300); }; // web thường không cho trang tự đóng
+  if (thoat === 'xong') {
+    const ve = nut({ chu: 'Quay lại menu', chinh: true, lam: () => datThoat(null), lui: true, khoa: 've-menu' });
+    ve.dataset.focus = '1';
+    goc = el('div', 'ui-k4 ui-mo-dau', el('div', 'da-thoat', [el('p', null, 'Bạn đóng tab này được rồi'), ve]));
+    return goc;
+  }
+  const con = v === 'moi' ? theGioiMoi(mo, lam, sang) : v === 'cach' ? cachChoi(sang) : home(mo, lam, sang, datThoat);
   goc = el('div', `ui-k4 ui-mo-dau${giamChuyenDong() ? ' tinh' : ''}`, con);
+  if (thoat === 'hoi' && !v) {
+    goc.append(xacNhan({ ten: 'Thoát game?', heQua: ['Tiến trình đã lưu vẫn còn'], dongY: { chu: 'Thoát', lam: dongTrang }, quayLai: { lam: () => datThoat(null) } }));
+  }
   if (mo.hoi) {
     goc.append(xacNhan({
       ten: mo.giu ? 'Xóa cả ván thật đang giữ?' : 'Ghi đè bản lưu cũ?',
