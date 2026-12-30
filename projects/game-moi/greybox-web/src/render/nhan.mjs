@@ -12,7 +12,7 @@ export const pxMay = (cua = globalThis) => Math.max(SCREEN_H / (cua.innerHeight 
 export const coDoc = (co) => (mayManCham() ? Math.max(co, 14 * pxMay()) : co);
 
 /** Các ô HUD đang che cảnh, px khung. Đo từ phần tử thật nên theo đúng máy, chỉ gọi khi có thứ cần tránh. */
-const O_HUD = '.dt-o,.dt button,.dt-can,.dt .oxy,.dt .met,.dt-muc,.dt-bao div,.ui-chi-dan,.ui-hud-the,.ui-hud-cot,.ui-hud-cargo,.ui-hud-met,.ui-hud-so,.ui-hud-map,.ui-hud-slot';
+const O_HUD = '.dt-o,.dt button,.dt-can,.ui-cang .ui-tam,.ui-cang-gio .ui-tam,.dt .oxy,.dt .met,.dt-muc,.dt-bao div,.ui-chi-dan,.ui-hud-the,.ui-hud-cot,.ui-hud-cargo,.ui-hud-met,.ui-hud-so,.ui-hud-map,.ui-hud-slot';
 let hudCu = { luc: -Infinity, o: [] };
 export function oHud(canvas) {
   if (typeof document === 'undefined' || !canvas?.getBoundingClientRect) return [];
@@ -25,6 +25,33 @@ export function oHud(canvas) {
   hudCu = { luc, o };
   return o;
 }
+/** Vùng an toàn cho popup trên màn chạm, px khung: chừa tai thỏ, góc bo, không sát mép hơn 32 px ngang và 8 px đứng. */
+export function vungAn(cua = globalThis) {
+  const dt = cua.document?.querySelector?.('.dt'); // .dt đệm đúng bằng env(safe-area-inset-*)
+  const s = dt && cua.getComputedStyle(dt);
+  const px = pxMay(cua);
+  const le = (canh, san) => Math.max(san, parseFloat(s?.[`padding${canh}`]) || 0) * px;
+  return { l: le('Left', 32), t: le('Top', 8), r: SCREEN_W - le('Right', 32), b: SCREEN_H - le('Bottom', 8) };
+}
+const de = (o, c) => o.x < c.r && o.x + o.w > c.l && o.y < c.b && o.y + o.h > c.t;
+/** Chỗ đặt popup o {x,y,w,h}: trong vung, không dính ô nào trong chan. Phải dời thì lấy chỗ gần nhất, ưu tiên chỗ không che tranh (tàu). */
+export function neKhung(o, vung, chan = [], tranh = [], khe = 8) {
+  const kx = (x) => Math.max(vung.l, Math.min(vung.r - o.w, x));
+  const ky = (y) => Math.max(vung.t, Math.min(vung.b - o.h, y));
+  const goc = { ...o, x: kx(o.x), y: ky(o.y) };
+  if (!chan.some((c) => de(goc, c))) return goc;
+  const canh = [...chan, ...tranh];
+  const xs = [goc.x, ...canh.flatMap((c) => [kx(c.l - o.w - khe), kx(c.r + khe)])];
+  const ys = [goc.y, ...canh.flatMap((c) => [ky(c.t - o.h - khe), ky(c.b + khe)])];
+  let tot = goc, diem = Infinity; // không còn chỗ trống thì giữ chỗ cũ
+  for (const x of xs) for (const y of ys) {
+    const p = { ...o, x, y };
+    const d = (x - goc.x) ** 2 + (y - goc.y) ** 2 + (tranh.some((c) => de(p, c)) ? 1e9 : 0);
+    if (d < diem && !chan.some((c) => de(p, c))) [tot, diem] = [p, d];
+  }
+  return tot;
+}
+
 /** Điểm p (px khung) có thấy trên màn không: trong khung và không nằm dưới ô HUD nào. */
 export const thayTrenMan = (p, rong, cao, hud = []) => p.x >= 0 && p.x <= rong && p.y >= 0 && p.y <= cao
   && !hud.some((o) => p.x > o.l && p.x < o.r && p.y > o.t && p.y < o.b);

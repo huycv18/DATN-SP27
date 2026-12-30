@@ -9,7 +9,7 @@ import { viTriDiem, vungSang } from '../trade/dich-vu.mjs';
 import * as thoai from '../data/thoai.mjs';
 import { CO, MAU, phongCanvas } from '../ui/mau.mjs';
 import { anhVat, anhMan, urlHinh } from '../ui/hinh-vat.mjs';
-import { isNear, pxMay, coDoc } from './nhan.mjs';
+import { isNear, pxMay, coDoc, oHud, vungAn, neKhung } from './nhan.mjs';
 
 const NGUY = MAU.nguy;
 const CANH = MAU.canhBao; // sắp kẹt mà chưa kẹt
@@ -643,8 +643,22 @@ export function veChuCang(g, cam, ctx, tauO, tayO = null, duoiNguoi = (ve) => ve
   // Điện thoại lệch phải. Riêng dock 2 có thẻ bên phải tàu: chỉ lệch khi không thẻ, hoặc cảng một dock thì thẻ né xuống dưới bóng.
   // Máy tính lệch trái vì thẻ đơn nằm bên phải.
   const lechPhai = (i) => dt && (i !== 1 || t.stage === 'tutorial' || t.stage === 'tam' || !(m.tau[i].don || m.tau[i].dichVu));
-  const boc = (i) => oBong(at(tauO[i], 1), dt, px, lechPhai(i));
-  const duoiBong = (i) => boc(i).y + boc(i).h;
+  // Điện thoại (GD-186): popup nằm trong vùng an toàn, né ô HUD, bảng máy và popup đã xếp trước, cố không che tàu.
+  const vung = dt && vungAn();
+  const chan = dt ? [...oHud(g.canvas), { l: choBang.x, t: choBang.y + 14, r: choBang.x + 6 + BANG_DT.rong * f, b: choBang.y + 14 + ((m.nhiet ? BANG_DT.cao : 83) + (m.may.dang ? 58 : 0)) * f }] : [];
+  const quanh = (p, rong, tren, duoi) => { const s = at(p); return { l: s.x - rong * k, t: s.y - tren * k, r: s.x + rong * k, b: s.y + duoi * k }; };
+  const than = dt ? m.tau.map((tau, i) => tau && quanh(tauO[i], 1.1, 0.9, 0.2)).filter(Boolean) : [];
+  const tranh = dt ? [...than, ...layout.docks.map((d) => quanh(d, 0.6, 0.4, 0.4))] : []; // thân tàu và vòng đậu
+  const xep = (x, y, w, h, ne = tranh) => {
+    const p = neKhung({ x, y, w, h }, vung, chan, ne, 4 * px);
+    chan.push({ l: p.x, t: p.y, r: p.x + w, b: p.y + h });
+    return p;
+  };
+  const bongO = m.tau.map((tau, i) => {
+    if (!tau?.bong) return null;
+    const o = oBong(at(tauO[i], 1), dt, px, lechPhai(i));
+    return dt ? xep(o.x, o.y, o.w, o.h) : o;
+  });
   // Trạng thái dock nằm trên sàn, dưới vòng đậu. Dock 3 có tàu ở ngay dưới nên chữ nằm trên vòng.
   duoiNguoi(() => m.dock.forEach((d, i) => {
     if (!d.chu || !hien(layout.docks[i])) return;
@@ -720,9 +734,12 @@ export function veChuCang(g, cam, ctx, tauO, tayO = null, duoiNguoi = (ve) => ve
       const w = THE_DT * f;
       const caoDon = tau.don ? CAO_DON_DT * f + 8 : 0;
       // Dock 1 bên trái tàu. Dock 2 dưới ô Tally, lùi sang trái chừa nút việc và nút Từ chối (cham.mjs) mà không che tàu và điểm hở. Dock 3 dưới nút việc.
-      const [x, y] = [[s.x - 221 - w, s.y - 128], [kep(SCREEN_W - 172 * px - w, s.x + (tau.dichVu?.diem ? 150 : 60), s.x + 177), tau.bong && lechPhai(i) ? Math.max(50 * px, duoiBong(i) + 8) : 50 * px], [s.x + 165, SCREEN_H - 143 * px + 8]][i];
-      if (tau.don) phong(g, x, y, f, (a, b) => theDonDt(g, a, b, tau, f));
-      if (tau.dichVu) phong(g, i ? x : Math.max(x - 209, choBang.x + BANG_DT.rong * f + 20), trongDt(y + caoDon, caoDvDt(tau.dichVu) * f), f, (a, b) => theDichVuDt(g, a, b, tau.dichVu));
+      const [x, y] = [[s.x - 221 - w, s.y - 128], [kep(SCREEN_W - 172 * px - w, s.x + (tau.dichVu?.diem ? 150 : 60), s.x + 177), 50 * px], [s.x + 165, SCREEN_H - 143 * px + 8]][i];
+      const don = tau.don && xep(x, y, w, CAO_DON_DT * f);
+      if (don) phong(g, don.x, don.y, f, (a, b) => theDonDt(g, a, b, tau, f));
+      if (!tau.dichVu) return;
+      const dv = xep(i ? (don?.x ?? x) : Math.max(x - 209, choBang.x + BANG_DT.rong * f + 20), (don?.y ?? y) + caoDon, w, caoDvDt(tau.dichVu) * f);
+      phong(g, dv.x, dv.y, f, (a, b) => theDichVuDt(g, a, b, tau.dichVu));
       return;
     }
     const { don, viec } = CHO_THE[i];
@@ -745,8 +762,11 @@ export function veChuCang(g, cam, ctx, tauO, tayO = null, duoiNguoi = (ve) => ve
   if (m.loi) {
     const s = at(tauO[m.loi.i]);
     const [dx, dy] = CHO_THE[m.loi.i].don;
-    if (dt) phong(g, trongMan(m.loi.i ? s.x + dx : s.x - 221 - THE_DON * f, THE_DON * f), 50 * px, f, (x, y) => bongBong(g, x, y, m.loi));
-    else bongBong(g, trongMan(s.x + dx, THE_DON), trongCao(s.y + dy, 132), m.loi);
+    if (dt) {
+      const cao = (48 + ngatDong(g, m.loi.cau, THE_DON - 32, 20).length * CAO_CHU) * f;
+      const p = xep(m.loi.i ? s.x + dx : s.x - 221 - THE_DON * f, 50 * px, THE_DON * f, cao, than); // giao xong rồi, che vòng đậu được, đừng che người đứng dưới
+      phong(g, p.x, p.y, f, (x, y) => bongBong(g, x, y, m.loi));
+    } else bongBong(g, trongMan(s.x + dx, THE_DON), trongCao(s.y + dy, 132), m.loi);
   }
 
   const anh = m.tau.some((tau) => tau?.bong) && anhBong();
@@ -756,7 +776,7 @@ export function veChuCang(g, cam, ctx, tauO, tayO = null, duoiNguoi = (ve) => ve
     m.tau.forEach((tau, i) => {
       if (!tau?.bong) return;
       const { o, rong, cao, net } = BONG_HINH;
-      const v = boc(i);
+      const v = bongO[i];
       g.drawImage(anh, 0, o.indexOf(tau.bong) * cao * net, rong * net, cao * net, v.x, v.y, v.w, v.h);
     });
     g.restore();
