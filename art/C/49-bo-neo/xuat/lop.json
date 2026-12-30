@@ -1,0 +1,204 @@
+{
+ "KH04-da-sua": {
+  "bo": [],
+  "thay": {
+   "KH04-da-sua|san|007|KH04 nền": {
+    "file": "lop-KH04-da-sua-007.webp",
+    "anchor": [
+     306,
+     -260.2
+    ],
+    "co": [
+     626,
+     623
+    ],
+    "ten": "KH04 nền"
+   },
+   "KH04-da-sua|L1|006|Tời [1,7x1,5 cao 1,7]": {
+    "file": "lop-KH04-da-sua-006.webp",
+    "anchor": [
+     113,
+     -473.2
+    ],
+    "co": [
+     261,
+     273
+    ],
+    "ten": "Bộ vòi hãm [1,7x1,5 cao 1,7]"
+   },
+   "KH04-da-sua|L1|005|Ròng rọc [0,8x0,8 cao 1,2]": {
+    "file": "lop-KH04-da-sua-005.webp",
+    "anchor": [
+     -46,
+     -659.2
+    ],
+    "co": [
+     142,
+     125
+    ],
+    "ten": "Vòi xả [0,8x0,8 cao 1,2]"
+   },
+   "KH04-da-sua|sang|001|Đèn sàn và vách": {
+    "file": "lop-KH04-da-sua-001.webp",
+    "anchor": [
+     257,
+     -351.2
+    ],
+    "co": [
+     556,
+     469
+    ],
+    "ten": "Đèn sàn và vách"
+   },
+   "KH04-da-sua|sang|002|Đèn tời": {
+    "file": "lop-KH04-da-sua-002.webp",
+    "anchor": [
+     113,
+     -473.2
+    ],
+    "co": [
+     233,
+     240
+    ],
+    "ten": "Đèn bộ vòi hãm"
+   },
+   "KH04-da-sua|sang|003|Đèn ròng rọc": {
+    "file": "lop-KH04-da-sua-003.webp",
+    "anchor": [
+     -55,
+     -668.2
+    ],
+    "co": [
+     89,
+     60
+    ],
+    "ten": "Đèn vòi xả"
+   }
+  }
+ },
+ "KH04-hong": {
+  "bo": [
+   "KH04-hong|sang|006|Đèn ròng rọc"
+  ],
+  "thay": {
+   "KH04-hong|san|011|KH04 nền": {
+    "file": "lop-KH04-hong-011.webp",
+    "anchor": [
+     306,
+     -260.2
+    ],
+    "co": [
+     626,
+     623
+    ],
+    "ten": "KH04 nền"
+   },
+   "KH04-hong|L1|010|Tời [1,7x1,5 cao 1,7]": {
+    "file": "lop-KH04-hong-010.webp",
+    "anchor": [
+     113,
+     -473.2
+    ],
+    "co": [
+     261,
+     273
+    ],
+    "ten": "Bộ vòi hãm [1,7x1,5 cao 1,7]"
+   },
+   "KH04-hong|L1|009|Ròng rọc [0,8x0,8 cao 1,2]": {
+    "file": "lop-KH04-hong-009.webp",
+    "anchor": [
+     -31,
+     -682.2
+    ],
+    "co": [
+     161,
+     103
+    ],
+    "ten": "Vòi xả [0,8x0,8 cao 1,2]"
+   },
+   "KH04-hong|sang|004|Đèn sàn và vách": {
+    "file": "lop-KH04-hong-004.webp",
+    "anchor": [
+     280,
+     -262.2
+    ],
+    "co": [
+     587,
+     557
+    ],
+    "ten": "Đèn sàn và vách"
+   },
+   "KH04-hong|sang|005|Đèn tời": {
+    "file": "lop-KH04-hong-005.webp",
+    "anchor": [
+     74,
+     -522.2
+    ],
+    "co": [
+     171,
+     148
+    ],
+    "ten": "Đèn bộ vòi hãm"
+   }
+  }
+ },
+ "BEN-EMBER": {
+  "bo": [
+   "BEN-EMBER|L1|061|Cọc neo bắc [2,2x0,9 cao 1]",
+   "BEN-EMBER|san|084|Cụm H Tời và cáp neo",
+   "BEN-EMBER|san|088|Tay đỡ cọc neo bắc",
+   "BEN-EMBER|L1|062|Cọc neo nam [2,2x0,9 cao 1]"
+  ],
+  "thay": {
+   "BEN-EMBER|san|083|Cụm H Tời và cáp neo": {
+    "file": "lop-BEN-EMBER-083.webp",
+    "anchor": [
+     2527.23,
+     2978
+    ],
+    "co": [
+     459,
+     631
+    ],
+    "ten": "Cụm H Bình khí và vòi hãm"
+   },
+   "BEN-EMBER|sang|022|Đèn Cụm H Tời và cáp neo": {
+    "file": "lop-BEN-EMBER-022.webp",
+    "anchor": [
+     2523.23,
+     2659
+    ],
+    "co": [
+     443,
+     291
+    ],
+    "ten": "Đèn cụm h bình khí và vòi hãm"
+   },
+   "BEN-EMBER|san|068|Tay đỡ cọc neo nam": {
+    "file": "lop-BEN-EMBER-068.webp",
+    "anchor": [
+     1664.23,
+     2382
+    ],
+    "co": [
+     310,
+     369
+    ],
+    "ten": "Mép bến nam"
+   },
+   "BEN-EMBER|sang|040|Đèn cọc neo": {
+    "file": "lop-BEN-EMBER-040.webp",
+    "anchor": [
+     1654.23,
+     2264
+    ],
+    "co": [
+     184,
+     205
+    ],
+    "ten": "Đèn mép bến nam"
+   }
+  }
+ }
+}
