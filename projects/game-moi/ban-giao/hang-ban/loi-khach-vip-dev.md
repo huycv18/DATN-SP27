@@ -75,8 +75,8 @@ Cảnh lần đầu:
 | Linh | Ai đâu? Tối nay bến trống mà. |
 | {ten_vip_2} | Trống kỷ lục! Trạm nhỏ quá, sơn chữ {ten_vip_2} lên là to liền. |
 | {ten_vip_2} | {ten_vip_2} cần thứ to nhất. To hơn cái to nhất hôm qua, cũng của {ten_vip_2}. |
-| Ingrid | Hai trăm Tally. |
-| {ten_vip_2} | Hai trăm? Xúc phạm! Bốn trăm! Ha, {ten_vip_2} lại thắng. Thắng đậm! |
+| Ingrid | Một trăm tám mươi Tally. |
+| {ten_vip_2} | Một trăm tám mươi? Xúc phạm! Ba trăm sáu mươi! {ten_vip_2} thắng đậm! |
 
 Cảnh nhận hàng:
 

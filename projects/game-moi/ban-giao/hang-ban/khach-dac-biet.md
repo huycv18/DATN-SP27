@@ -14,7 +14,7 @@ Cả hai là Oru mới giàu, nhân vật gốc. Chỉ nhại tính cách và đ
 | Nói muốn | Lõi đẩy mạnh nhất bãi vỡ | Một thứ to nhất |
 | Thật ra cần | Một người dám nói thật | Một người thích mình không vì tiền |
 | Vì sao chỉ Ember | Người trạm đèn chưa biết nể ông | Người trạm đèn không biết ông giàu |
-| Món | Lõi đẩy đặt riêng: 1 Arc Eel, 3 đồ Trái Đất, 1 bo mạch | Đề xuất: bảng tên khổng lồ chịu nhiệt (Skitter Ray 3 sao, mảnh vỏ), gd-quan quyết |
+| Món | Lõi đẩy đặt riêng: 1 Arc Eel, 3 đồ Trái Đất, 1 bo mạch | Bảng tên khổng lồ chịu nhiệt: 2 Skitter Ray 3 sao, 4 mảnh vỏ |
 | Nhận xong | Bớt bán vé, mỗi lần nổ lại mang bản vẽ tới hỏi Ingrid | Ghé chỉ để ngồi, vẫn cãi là mình ghé vì làm ăn |
 
 ### A. Elonko
@@ -87,8 +87,8 @@ Cảnh lần đầu:
 | Linh | Ai đâu? Tối nay bến trống mà. |
 | Trumbo | Trống kỷ lục! Trạm nhỏ quá, sơn chữ TRUMBO lên là to liền. |
 | Trumbo | Trumbo cần thứ to nhất. To hơn cái to nhất hôm qua, cũng của Trumbo. |
-| Ingrid | Hai trăm Tally. |
-| Trumbo | Hai trăm? Xúc phạm! Bốn trăm! Ha, Trumbo lại thắng. Thắng đậm! |
+| Ingrid | Một trăm tám mươi Tally. |
+| Trumbo | Một trăm tám mươi? Xúc phạm! Ba trăm sáu mươi! Trumbo thắng đậm! |
 
 Cảnh nhận hàng:
 
