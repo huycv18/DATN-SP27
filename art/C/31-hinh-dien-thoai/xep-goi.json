@@ -1,5 +1,5 @@
 {
-  "home": ["tam-concept/nen/*", "ui/tranh/the-tram.webp", "ui/tranh/dung-*"],
+  "home": ["ui/tranh/the-tram.webp", "ui/tranh/dung-*"],
   "viet": ["nhan-vat/viet-*"],
   "niamh": ["nhan-vat/niamh-*"],
   "jonas": ["nhan-vat/jonas-*"],
