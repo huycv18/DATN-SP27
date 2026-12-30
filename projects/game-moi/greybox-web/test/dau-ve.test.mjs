@@ -32,9 +32,17 @@ test('chỗ đặt: cách 70 px, đè HUD thì trượt vào, không gần hơn 
   const vung = { l: 0, t: 0, r: 1920, b: 1080 }, tam = { x: 500, y: 500 };
   assert.equal(choDau(tam, 0, 1, 44, vung, []).x, 570);
   assert.ok(choDau(tam, 0, 1, 44, vung, [{ l: 580, t: 400, r: 700, b: 600 }]).x <= 558);
-  assert.equal(choDau(tam, 0, 1, 44, vung, [{ l: 500, t: 400, r: 700, b: 600 }]).x, 544);
+  assert.equal(choDau(tam, 0, 1, 44, vung, [{ l: 300, t: 300, r: 700, b: 700 }]).x, 544); // kín hết thì chịu nằm dưới lời nhắc
   const duoi = choDau(tam, Math.PI / 2, 1, 44, vung, [{ l: 200, t: 528, r: 800, b: 590 }]); // câu chỉ dẫn ngay dưới người
   assert.ok(duoi.y + 22 <= 528 && Math.abs(duoi.x - 500) > 40, JSON.stringify(duoi));
+  // Đúng các ô đo trên điện thoại 750x260: câu chỉ dẫn, ô nhiệm vụ, cần trái, Dash. Trạm ở quanh phía dưới, thẻ và mũi không bị ô nào đè.
+  const o = [[280, 145, 470, 170], [43, 50, 434, 90], [35, 115, 148, 228], [531, 125, 593, 178], [225, 190, 525, 242]].map(([l, t, r, b2]) => ({ l, t, r, b: b2 }));
+  for (let do_ = 40; do_ <= 140; do_ += 5) {
+    const g = (do_ * Math.PI) / 180;
+    const c = choDau({ x: 375, y: 108 }, g, 1, 44, { l: 32, t: 8, r: 718, b: 252 }, o);
+    const [mx, my] = [c.x + Math.cos(g) * 44, c.y + Math.sin(g) * 44];
+    assert.ok(!o.some((h) => (c.x - 22 < h.r && c.x + 22 > h.l && c.y - 22 < h.b && c.y + 22 > h.t) || (mx > h.l && mx < h.r && my > h.t && my < h.b)), `${do_} độ: ${JSON.stringify(c)}`);
+  }
 });
 
 // Người lái chỉ biết hướng của dấu và thấy vật cản trong 8 u quanh mình, như người đang nhìn màn hình, không nhìn bản đồ.

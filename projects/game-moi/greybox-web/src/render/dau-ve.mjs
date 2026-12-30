@@ -23,10 +23,11 @@ export function dauVe(ctx) {
  * Câu chỉ dẫn rộng ngay dưới người thì trượt vào vẫn đè: dời thẻ sang bên, tối đa 120 độ, mũi vẫn chỉ đúng hướng. */
 export function choDau(tam, goc, s, canh, vung, hud) {
   const o = (g, r) => ({ x: tam.x + Math.cos(g) * r * s, y: tam.y + Math.sin(g) * r * s });
-  for (const lech of [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6, 7, -7, 8, -8]) {
-    for (let r = 70; r >= 44; r -= 2) {
-      const c = o(goc + lech * Math.PI / 12, r), l = c.x - canh / 2, t = c.y - canh / 2;
-      const mx = c.x + Math.cos(goc) * canh * 0.8, my = c.y + Math.sin(goc) * canh * 0.8; // đầu mũi thò ra khỏi thẻ, cũng không được chui xuống dưới lời nhắc
+  // Gần người trước. Trạm ở thẳng phía dưới thì hai bên gần đều vướng câu chỉ dẫn, lúc đó mới dời xa tới 130 px.
+  for (const [xa, gan] of [[70, 44], [130, 72]]) for (const lech of [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6, 7, -7, 8, -8]) {
+    for (let r = xa; r >= gan; r -= 2) {
+      const c = o(goc + lech * Math.PI / 12, gan === 72 ? xa + gan - r : r), l = c.x - canh / 2, t = c.y - canh / 2;
+      const mx = c.x + Math.cos(goc) * canh, my = c.y + Math.sin(goc) * canh; // đầu mũi thò ra khỏi thẻ, cũng không được chui xuống dưới lời nhắc
       if (l >= vung.l && t >= vung.t && l + canh <= vung.r && t + canh <= vung.b && !hud.some((h) => (l < h.r && l + canh > h.l && t < h.b && t + canh > h.t) || (mx > h.l && mx < h.r && my > h.t && my < h.b))) return c;
     }
   }
