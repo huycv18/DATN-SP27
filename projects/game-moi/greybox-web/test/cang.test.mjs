@@ -99,6 +99,24 @@ test('GD-195: ghé giữa phiên, chừa hai phiên, đổi khách và câu qua 
   assert.equal(ctx.game.flags.dobu.soGhe, 1);
 });
 
+test('GD-195: đang đứng nhận dịch vụ thì khách ghé chờ tới khi rời tàu', () => {
+  const ctx = tao();
+  ctx.vip = true;
+  ctx.game.milestones['C1.6'] = 1;
+  ctx.game.flags = { fizzo: { buoc: 'che' }, dobu: { buoc: 'xong' } };
+  const t = mo(ctx, THUONG);
+  t.time = t.duration * 0.6;
+  t.docks[0].ship = { id: 90, dock: 0, type: 'TA02', state: 'waiting', orderId: 90, timer: 0, service: { ...DV.hull(), when: 'pre', state: 'offered', wait: 0, patience: 99 } };
+  t.orders = [{ id: 90, dock: 0, shipId: 90, key: 'CGO-101', patience: 40, patienceMax: 40 }];
+  dungO(ctx, t.layout.docks[0]);
+  chay(ctx, 100);
+  assert.equal(t.prompt?.type, 'accept');
+  assert.equal(t.gheVip, undefined);
+  dungO(ctx, { x: 0, z: 0 });
+  chay(ctx, 2);
+  assert.ok(t.gheVip, 'rời tàu là khách ghé');
+});
+
 test('GD-195: tắt VIP, bán tạm, tối gặp hoặc nhận đều không ghé', () => {
   for (const lyDo of ['tat', 'tam', 'gap', 'nhan']) {
     const ctx = tao();
