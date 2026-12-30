@@ -44,12 +44,12 @@ for t in ("KH04-da-sua", "KH04-hong"):
     o = np.hstack([cu, G, c.ghep()]); u8(o).save(RA / f"rap-{t}.png"); print(t, "lệch trong vùng vẽ lại:", round(float(np.abs(c.ghep() - G)[M[..., 0] > .99].mean()), 2))
 
 # Bến: mảnh vá thế chỗ một lớp cũ, nên cụm khác vẫn đè lên như trước
-def ben(H, t, bo, the, den, ten, P):      # P: vùng vẽ lại, phủ hết chỗ các lớp bỏ đi để lại vết
-    c = Canh("BEN-EMBER", H); bo = [c.ma(q)[0] if isinstance(q, str) else c.ma(q[0])[q[1]] for q in bo]; the = c.ma(the)[0]; den = c.ma(den)[0]; cu = c.ghep(); G = tranh(t, (c.w, c.h)); ds = [the, *bo]; a = np.max([f(c.lop(n))[..., 3] for n in ds if c.J[n]["lop"] != "sang"], 0) > 6
+def ben(H, t, bo, the, den, ten, P, tat=()):      # P: vùng vẽ lại, phủ hết chỗ các lớp bỏ đi để lại vết. tat: đèn sẽ mất, xử ở lượt khác
+    c = Canh("BEN-EMBER", H); bo = [c.ma(q)[0] if isinstance(q, str) else c.ma(q[0])[q[1]] for q in bo]; the = c.ma(the)[0]; den = c.ma(den)[0]; TAT = [c.ma(q)[0] for q in tat]; cu = c.ghep(); G = tranh(t, (c.w, c.h)); ds = [the, *bo]; a = np.max([f(c.lop(n))[..., 3] for n in ds if c.J[n]["lop"] != "sang"], 0) > 6
     M = binary_dilation(a, iterations=7) | (da((c.w, c.h), P) > .5); M = np.clip(gaussian_filter(M.astype(float), 2.5) * 2 - 1, 0, 1)[..., None]; xa = (M[..., 0] == 0) & ~binary_dilation(a, iterations=30)
     for k in range(3): p = np.polyfit(gaussian_filter(G[..., k], 4)[xa], gaussian_filter(cu[..., k], 4)[xa], 1); G[..., k] = p[0] * G[..., k] + p[1]      # kéo màu tranh về màu bến
-    kh = [n for n in c.J if c.J[n]["lop"] == "sang" and n not in (den, *bo)]; T, s = tach(G, c.den(kh)); c.ghi(the, np.dstack([T, M * 255]), ten); L = c.den([den]); c.ghi(den, cong(L * (1 - M) + s * M), "Đèn " + ten.lower() if ten.startswith("Cụm") else "Đèn mép bến nam")
-    r = kq["BEN-EMBER"]; r["bo"] += bo; u8(np.hstack([cu, G, c.ghep(bo)])).save(RA / f"rap-{t}.png"); return c
-ben((-2560, -2980, -1860, -2280), "ben-bac", ["Cọc neo bắc", ("Cụm H Tời và cáp neo", 1), "Tay đỡ cọc neo bắc"], "Cụm H Tời và cáp neo", "Đèn Cụm H", "Cụm H Bình khí và vòi hãm", [(64, 316), (106, 250), (106, 140), (165, 60), (238, 2), (302, 2), (366, 80), (366, 230), (428, 284), (486, 372), (486, 404), (128, 628), (104, 606), (112, 520), (74, 494)])
+    kh = [n for n in c.J if c.J[n]["lop"] == "sang" and n not in (den, *bo, *TAT)]; T, s = tach(G, c.den(kh)); c.ghi(the, np.dstack([T, M * 255]), ten); L = c.den([den]); c.ghi(den, cong(L * (1 - M) + s * M), "Đèn " + ten)
+    r = kq["BEN-EMBER"]; r["bo"] += bo; u8(np.hstack([cu, G, c.ghep([*bo, *TAT])])).save(RA / f"rap-{t}.png"); return c
+ben((-2560, -2980, -1860, -2280), "ben-bac", ["Cọc neo bắc", ("Cụm H Tời và cáp neo", 1), "Tay đỡ cọc neo bắc"], "Cụm H Tời và cáp neo", "Đèn Cụm H", "Cụm H Bình khí và vòi hãm", [(64, 316), (106, 250), (106, 140), (165, 60), (238, 2), (302, 2), (366, 80), (366, 230), (428, 284), (486, 372), (486, 404), (128, 628), (104, 606), (112, 520), (74, 494)], tat=["Đèn cọc neo"])
 ben((-1860, -2440, -1300, -1880), "ben-nam", ["Cọc neo nam"], "Tay đỡ cọc neo nam", "Đèn cọc neo", "Mép bến nam", [(206, 190), (212, 122), (292, 110), (380, 58), (460, 58), (506, 130), (506, 205), (440, 262), (420, 330), (300, 425), (240, 425), (240, 330), (196, 250)])
 (D / "xuat/lop.json").write_text(json.dumps(kq, ensure_ascii=False, indent=1) + "\n", "utf8", newline="\n"); print({k: (v["bo"], list(v["thay"])) for k, v in kq.items()})

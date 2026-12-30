@@ -46,7 +46,12 @@ const CHAN_CANG = {
   'Trụ góc nam': [[-6.9, -4.4], [-6.3, -4.4], [-6.3, -3.8], [-6.9, -3.8]],
 };
 /** Chân đế đã đo sẵn: vách chéo ở Trung tâm, mọi món ở Cảng giờ giao thương. null là không có. */
-export const chanCheo = (ma, ten) => (ma.startsWith('HUB-') ? CHAN_CHEO : ma === 'KH07-giao-thuong' ? CHAN_CANG : {})[ten.split(' [')[0]] ?? null;
+// Khoang hãm xoay: hình mới thấp và lệch hơn tời cũ, giữ chân cũ để vật cản và lối đi không đổi (GD-212).
+const CHAN_KH04 = {
+  'Bộ vòi hãm': [[-7.08, -6.98], [-5.38, -6.98], [-5.38, -5.48], [-7.08, -5.48]],
+  'Vòi xả': [[-6.43, -8.22], [-5.63, -8.22], [-5.63, -7.42], [-6.43, -7.42]],
+};
+export const chanCheo = (ma, ten) => (ma.startsWith('HUB-') ? CHAN_CHEO : ma.startsWith('KH04-') ? CHAN_KH04 : ma === 'KH07-giao-thuong' ? CHAN_CANG : {})[ten.split(' [')[0]] ?? null;
 
 /** Chân đế của món mới, đoán từ khung hình [trái, trên, rộng, cao] tính từ gốc map: góc gần camera chạm mép dưới. */
 export function chanTuKhung(ten, [x, y, w, h]) {
