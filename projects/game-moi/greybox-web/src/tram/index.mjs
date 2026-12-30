@@ -40,7 +40,7 @@ export const NPC = {
 };
 const MA = Object.keys(PHONG);
 /** Chỗ bơm Oxy trong Cửa khí, cạnh cửa ngoài (GD-211). PROPOSED, chờ hình của Art. */
-export const BOM = diem(1095, 290);
+export const BOM = diem(955, 325);
 
 /** Phòng đang chạy. Buồng ngủ đông chỉ đổi tranh khi đã cứu cả hai người, như khoangDaSua ở tools/tram.mjs. */
 export const chay = (g, id) => (id === 'ngu' || id === 'kho' || id === 'cuakhi' ? true : !!g.rooms[id]);

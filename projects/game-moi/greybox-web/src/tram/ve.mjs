@@ -239,7 +239,8 @@ function dau(g, ten, x, y, co, thay) {
 
 // shortcut: cột kính vẽ tay, mức dâng là số Oxy đang có. Thay bằng hình trạm bơm khi Art giao.
 function veBom(g, [x, y], s, phan) {
-  const [w, h] = [28 * s, 64 * s];
+  x -= 55 * s; // đứng bên trái chỗ giữ E, người không che cột
+  const [w, h] = [34 * s, 58 * s];
   g.save();
   g.lineWidth = 3 * s;
   g.fillStyle = MAU.panel;
