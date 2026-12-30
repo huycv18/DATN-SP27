@@ -4,7 +4,7 @@ import { el, thanhDay, phimDay, phim, dongChinh } from '../bo.mjs';
 import { bienCss, CO } from '../mau.mjs';
 import { nenTranh } from '../hinh-vat.mjs';
 import { CO_GIAO_DIEN, DO_SANG, MAC_DINH, datCaiDat, doSang, heSoSang, chatLuong, tuChonMuc, coGiaoDien, giuHayBam, dieuKhienCham, goiY, giamChuyenDong, giamNhapNhay, mucAm, tocDo, tiLe, TI_LE, bangCheat } from '../../data/cai-dat.mjs';
-import { toanManHinhBiChan, xinToanManHinh } from '../khung.mjs';
+import { coToanManHinh, chiGiaiThichToanManHinh, giaiThichToanManHinh, toanManHinhBiChan, xinToanManHinh } from '../khung.mjs';
 import { phimTach, veLai, laFocus } from './chung.mjs';
 import { laDtMay, dungCaiDat } from '../man-dt.mjs';
 
@@ -37,12 +37,12 @@ const TI_LE_CHON = TI_LE.map((v) => [v, v === 'tu' ? 'Tự động' : v]);
 // co: mục chỉ hiện khi trình duyệt làm được. md: giá trị của phím R.
 const TRANG = [
   { ten: 'Hình ảnh', muc: [
+    { id: 'toan', co: coToanManHinh, chiGiaiThich: chiGiaiThichToanManHinh, ten: 'Chế độ màn hình', gia: toanManHinh, md: false, ds: [[true, 'Toàn màn hình'], [false, 'Cửa sổ']], mo: () => toanManHinhBiChan(),
+      dat: (bat) => xinToanManHinh(bat),
+      get ta() { return giaiThichToanManHinh(); } },
     { id: 'ti-le', ten: 'Tỉ lệ khung hình', gia: tiLe, md: MAC_DINH.tiLe, ds: TI_LE_CHON,
       dat: (v) => { datCaiDat({ tiLe: v }); window.dispatchEvent(new Event('resize')); }, // main.mjs và lớp giao diện cùng nghe
       ta: 'Tự động thì cảnh phủ kín màn hình. Chọn tỉ lệ cố định thì có thể có dải đen.' },
-    { id: 'toan', ten: 'Chế độ màn hình', gia: toanManHinh, md: false, ds: [[true, 'Toàn màn hình'], [false, 'Cửa sổ']], mo: () => toanManHinhBiChan(),
-      dat: (bat) => xinToanManHinh(bat),
-      get ta() { return this.mo() ? 'Ứng dụng đang mở game không cho phủ kín màn hình.' : 'Toàn màn hình thì ẩn thanh của trình duyệt.'; } },
     { id: 'sang', ten: 'Độ sáng', gia: doSang, md: MAC_DINH.doSang, keo: { ...DO_SANG, chu: (v) => `${v}%` }, dat: dat('doSang'),
       ta: 'Kéo tới khi vừa đủ nhìn thấy cảnh phía sau.' },
     { id: 'chat', ten: 'Chất lượng hình', gia: () => (tuChonMuc() ? chatLuong() : 'tu'), md: 'tu', ds: [['tu', 'Tự động'], ['nhe', 'Nhẹ máy'], ['vua', 'Cân bằng'], ['dep', 'Đẹp nhất']], dat: (v) => datCaiDat(v === 'tu' ? { chatLuong: MAC_DINH.chatLuong, chatTay: false } : { chatLuong: v }),
@@ -100,20 +100,29 @@ export function dung(mo, lam = {}) {
   const giai = el('p', 'giai');
   let dang = null;
   const hang = muc.map((m) => {
+    if (m.chiGiaiThich?.()) {
+      const ten = el('span', null, m.ten);
+      ten.style.flex = 'none';
+      return el('div', 'ui-dong-chinh', [ten, el('span', null, m.ta)]);
+    }
     const b = dongChinh({ ...m, khoa: m.id, dat: (v) => { m.dat(v); sangNen(); } });
     const chon = () => {
       dang = { m, b };
       for (const h of hang) h.classList.toggle('dang-chon', h === b);
       giai.textContent = m.ta;
     };
+    if (m.id === 'toan') b.addEventListener('click', (e) => {
+      if (e.detail && !e.target.closest?.('.lui,.toi')) b.doiSo(1);
+    });
     b.chon = chon;
     if (m.mo) b.classList.toggle('mo', m.mo());
     b.addEventListener('focus', chon);
     b.addEventListener('mouseenter', () => { b.focus({ preventScroll: true }); chon(); }); // cửa sổ mất focus thì sự kiện focus không tới
     return b;
   });
-  hang[0].chon();
-  laFocus(hang[0]);
+  const dau = hang.find((h) => h.chon);
+  dau.chon();
+  laFocus(dau);
   const goc = el('div', 'ui-k4 ui-cai-dat', [
     nen,
     el('div', 'cot', [
@@ -144,7 +153,7 @@ export function dung(mo, lam = {}) {
   const theoManHinh = () => {
     if (!goc.isConnected) { document.removeEventListener('fullscreenchange', theoManHinh); return; }
     const i = muc.findIndex((m) => m.id === 'toan');
-    if (i < 0) return;
+    if (i < 0 || !hang[i].chon) return;
     hang[i].capNhat();
     hang[i].classList.toggle('mo', muc[i].mo());
     if (dang.m === muc[i]) giai.textContent = muc[i].ta;

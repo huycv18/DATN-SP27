@@ -15,16 +15,39 @@ export function apKhung(cua = window) {
   cua.document.documentElement.style.setProperty('--ti', String(SCREEN_W / SCREEN_H));
 }
 
-// Trình duyệt hay app nhúng game có thể từ chối dù fullscreenEnabled là true: chỉ biết sau một lần xin thật.
-let biChan = false;
-export const toanManHinhBiChan = (doc = document) => biChan || !doc.fullscreenEnabled;
-export function xinToanManHinh(bat, doc = document) {
-  // Xin lúc không có cú bấm (tay cầm) thì bị từ chối vì lý do khác, không tính là nơi này không cho.
-  const coCuBam = doc.defaultView?.navigator.userActivation?.isActive ?? true;
-  const p = bat ? doc.documentElement.requestFullscreen?.() : doc.fullscreenElement && doc.exitFullscreen();
-  return Promise.resolve(p).catch(() => {
-    if (!bat || !coCuBam) return;
-    biChan = true;
-    doc.dispatchEvent(new doc.defaultView.Event('fullscreenchange')); // màn Cài đặt đang mở vẽ lại dòng này
-  });
+const biTuChoi = new WeakSet();
+export const toanManHinhBiChan = (doc = document) => !doc.fullscreenEnabled || typeof doc.documentElement?.requestFullscreen !== 'function';
+const laIPhone = (doc) => /iPhone|iPod/.test(doc.defaultView?.navigator?.userAgent);
+export const chiGiaiThichToanManHinh = (doc = document) => laIPhone(doc) && toanManHinhBiChan(doc);
+export function coToanManHinh(doc = document) {
+  const cua = doc.defaultView;
+  return cua?.navigator?.standalone !== true && !cua?.matchMedia?.('(display-mode: standalone)')?.matches
+    && !cua?.matchMedia?.('(display-mode: fullscreen)')?.matches;
+}
+
+export function giaiThichToanManHinh(doc = document) {
+  if (toanManHinhBiChan(doc)) {
+    if (laIPhone(doc)) {
+      if (doc.querySelector?.('link[rel="manifest"]')) return 'Bấm Chia sẻ, chọn Thêm vào Màn hình chính, rồi mở game từ đó.';
+      return 'iPhone không cho trang web mở toàn màn hình.';
+    }
+    return 'Chỗ đang mở game không cho toàn màn hình. Mở link bằng Chrome hoặc Edge.';
+  }
+  if (!laIPhone(doc) && biTuChoi.has(doc)) return 'Chỗ đang mở game chưa cho toàn màn hình. Mở link bằng Chrome hoặc Edge rồi bấm lại.';
+  return 'Toàn màn hình thì ẩn thanh của trình duyệt.';
+}
+
+export async function xinToanManHinh(bat, doc = document, tuXin = false) {
+  if (bat && toanManHinhBiChan(doc)) return;
+  const coCuBam = doc.defaultView?.navigator?.userActivation?.isActive ?? true;
+  try {
+    if (bat) {
+      await doc.documentElement.requestFullscreen();
+      biTuChoi.delete(doc);
+    } else if (doc.fullscreenElement) await doc.exitFullscreen();
+  } catch {
+    if (!bat || tuXin || !coCuBam) return;
+    biTuChoi.add(doc);
+  }
+  doc.dispatchEvent(new doc.defaultView.Event('fullscreenchange'));
 }

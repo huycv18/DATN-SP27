@@ -7,6 +7,7 @@ import { CHU, CHU_CHAM, PHIM_CHAM, PHIM_TAY } from '../src/data/chi-dan.mjs';
 import { createInput, docCanBay, theoMan, moveVector } from '../src/core/input.mjs';
 import { createCamera } from '../src/core/camera.mjs';
 import { napC1 } from '../src/data/chuong-1.mjs';
+import { dung as dungCaiDat } from '../src/ui/man/cai-dat.mjs';
 import { taoCham, laManCham, vungCham, keoCan, diTu, phaiTu, nutNguCanh } from '../src/ui/cham.mjs';
 import { hutHuong, chonDich, hutCua, HUT_TAY } from '../src/gear/hut.mjs';
 
@@ -228,7 +229,7 @@ function domGia() {
     const nghe = {};
     const lop = new Set();
     const e = {
-      nodeType: 1, the, con: [], style: {}, hidden: false, textContent: '',
+      nodeType: 1, the, con: [], dataset: {}, isConnected: true, style: { setProperty() {} }, hidden: false, textContent: '',
       classList: { add: (c) => lop.add(c), remove: (c) => lop.delete(c), toggle: (c, v) => ((v ?? !lop.has(c)) ? lop.add(c) : lop.delete(c)), contains: (c) => lop.has(c) },
       set className(v) { lop.clear(); for (const c of String(v).split(' ').filter(Boolean)) lop.add(c); },
       append: (...c) => e.con.push(...c),
@@ -505,4 +506,111 @@ test('màn chạm 962 x 325: tên vật trên cảnh đủ 14 px thật, thanh c
   assert.match(KIEU, /html\.cham \.ui-chi-dan\{font-size:calc\(14px\*var\(--px\)\)\}/);
   // Ô 48 px cách đáy 4 px cộng lề, tam giác nhô thêm 17 px: thanh phải cao hơn 69 px cộng lề.
   assert.ok(Number(/html\.cham \.ui-chi-dan\[data-o=bay\]\{bottom:calc\(\((\d+)px/.exec(KIEU)[1]) > 48 + 4 + 17);
+});
+
+test('GD-187: cú chạm đầu chỉ xin một lần, Cài đặt thử lại được trên cả hai giao diện', async () => {
+  const t = dungCham();
+  try {
+    const { doc, cua } = t;
+    doc.addEventListener = cua.addEventListener;
+    doc.dispatchEvent = cua.dispatchEvent;
+    doc.getElementById = () => null;
+    cua.navigator = { userAgent: '' };
+    doc.fullscreenEnabled = true;
+    let lan = 0;
+    let xong;
+    doc.documentElement.requestFullscreen = () => {
+      lan++;
+      if (lan < 3) return Promise.reject();
+      return new Promise((giai) => { xong = giai; });
+    };
+    cua.phat('pointerup');
+    cua.phat('click', { pointerType: 'mouse' });
+    assert.equal(lan, 0);
+    cua.phat('click');
+    cua.phat('click');
+    await Promise.resolve();
+    assert.equal(lan, 1);
+
+    const may = dungCaiDat({});
+    doc.querySelector = () => true;
+    const cham = dungCaiDat({});
+    const dong = tim(may, 'ui-dong-chinh');
+    const hang = tim(cham, 'hang');
+    const nut = tim(hang, 'gia');
+    const kiem = (gia, ta, mo = false) => {
+      assert.equal(dong.dataset.khoa, 'toan');
+      assert.equal(nut.dataset.khoa, 'toan');
+      assert.equal(dong.con[1].con[1].textContent, gia);
+      assert.equal(nut.textContent, gia);
+      assert.equal(tim(may, 'giai').textContent, ta);
+      assert.equal(tim(cham, 'giai').con[1].textContent, ta);
+      assert.equal(dong.classList.contains('mo'), mo);
+      assert.equal(hang.classList.contains('mo'), mo);
+    };
+    const thuong = 'Toàn màn hình thì ẩn thanh của trình duyệt.';
+    kiem('Cửa sổ', thuong);
+    dong.phat('click', { detail: 1, target: dong });
+    assert.equal(lan, 2);
+    await Promise.resolve();
+    kiem('Cửa sổ', 'Chỗ đang mở game chưa cho toàn màn hình. Mở link bằng Chrome hoặc Edge rồi bấm lại.');
+    nut.phat('click', { detail: 1 });
+    assert.equal(lan, 3);
+    kiem('Cửa sổ', 'Chỗ đang mở game chưa cho toàn màn hình. Mở link bằng Chrome hoặc Edge rồi bấm lại.');
+    doc.fullscreenElement = doc.documentElement;
+    xong();
+    await Promise.resolve();
+    kiem('Toàn màn hình', thuong);
+    doc.fullscreenElement = null;
+    cua.phat('fullscreenchange');
+    kiem('Cửa sổ', thuong);
+    delete doc.documentElement.requestFullscreen;
+    cua.phat('fullscreenchange');
+    kiem('Cửa sổ', 'Chỗ đang mở game không cho toàn màn hình. Mở link bằng Chrome hoặc Edge.', true);
+  } finally { t.xong(); }
+});
+
+test('GD-187: iPhone chỉ hiện lời giải thích, mở từ màn hình chính thì ẩn mục', async () => {
+  const t = dungCham();
+  try {
+    const { doc, cua } = t;
+    doc.addEventListener = cua.addEventListener;
+    doc.getElementById = () => null;
+    cua.navigator = { userAgent: 'Mozilla/5.0 (iPhone) CriOS/125' };
+    let goi = false;
+    let cham = false;
+    doc.querySelector = (q) => q === 'link[rel="manifest"]' ? goi : q === '.ui-goc.dt-may' && cham;
+    const dong = () => tim(dungCaiDat({}), cham ? 'hang' : 'ui-dong-chinh');
+    for (cham of [false, true]) {
+      goi = false;
+      const kiem = (ta) => {
+        const h = dong();
+        assert.equal(h.the, 'div');
+        assert.deepEqual(h.con.map((e) => e.con[0]), ['Chế độ màn hình', ta]);
+        assert.equal(h.chon, undefined);
+        assert.equal(tim(h, 'gia'), null);
+      };
+      kiem('iPhone không cho trang web mở toàn màn hình.');
+      goi = true;
+      kiem('Bấm Chia sẻ, chọn Thêm vào Màn hình chính, rồi mở game từ đó.');
+      cua.navigator.standalone = true;
+      assert.equal(dong().con[0].con[0], 'Tỉ lệ khung hình');
+      cua.navigator.standalone = false;
+      for (const cheDo of ['standalone', 'fullscreen']) {
+        cua.matchMedia = (q) => ({ matches: q === `(display-mode: ${cheDo})` });
+        assert.equal(dong().con[0].con[0], 'Tỉ lệ khung hình');
+      }
+      cua.matchMedia = () => ({ matches: false });
+    }
+    doc.dispatchEvent = cua.dispatchEvent;
+    doc.fullscreenEnabled = true;
+    doc.documentElement.requestFullscreen = () => Promise.reject();
+    const man = dungCaiDat({});
+    tim(man, 'gia').phat('click', { detail: 1 });
+    await Promise.resolve();
+    assert.equal(tim(man, 'giai').con[1].textContent, 'Toàn màn hình thì ẩn thanh của trình duyệt.');
+    doc.fullscreenEnabled = false;
+    cua.navigator.userAgent = 'iPod';
+    assert.equal(dong().con[1].con[0], 'Bấm Chia sẻ, chọn Thêm vào Màn hình chính, rồi mở game từ đó.');
+  } finally { t.xong(); }
 });

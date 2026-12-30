@@ -278,6 +278,11 @@ export function dungCaiDat({ muc, trang, cacTrang, nen, he }, lam = {}) {
   let dang; let goiCaiDat;
   const hang = muc.map((m) => {
     const ten = el('span', 'ten-hang', m.ten);
+    if (m.chiGiaiThich?.()) {
+      ten.style.flex = 'none';
+      const h = el('div', 'hang', [ten, el('span', null, m.ta)]);
+      return { h };
+    }
     let h; let chu; let ray;
     const chon = () => {
       dang = { m, h };
@@ -295,7 +300,8 @@ export function dungCaiDat({ muc, trang, cacTrang, nen, he }, lam = {}) {
     const dat = (v) => { chon(); if (v !== m.gia()) { m.dat(v); lam.doi?.(); } capNhat(); };
     const buoc = (n) => dat(giaKe(m, m.gia(), n));
     const nutB = (lop, duoi, con, n, tenDoc) => {
-      const b = nutM(lop, `${m.id}${duoi}`, con, () => buoc(n));
+      const b = m.id === 'toan' ? nutDt(lop, `${m.id}${duoi}`, con, () => buoc(n))
+        : nutM(lop, `${m.id}${duoi}`, con, () => buoc(n));
       b.doiSo = buoc; // phím trái phải, tay cầm
       if (tenDoc) b.setAttribute('aria-label', `${tenDoc} ${m.ten}`);
       return b;
@@ -330,18 +336,18 @@ export function dungCaiDat({ muc, trang, cacTrang, nen, he }, lam = {}) {
   });
   const cuon = el('div', 'cuon', hang.map((x) => x.h));
   cuon.dataset.cuon = `cai-dat:${trang}`;
-  const md = nutM('vai md', 've-md', 'Về mặc định', () => { dang.m.dat(dang.m.md); lam.doi?.(); for (const x of hang) x.capNhat(); });
+  const md = nutM('vai md', 've-md', 'Về mặc định', () => { dang.m.dat(dang.m.md); lam.doi?.(); for (const x of hang) x.capNhat?.(); });
   goiCaiDat = goc([
     nen, el('i', 'bat'), dau('Cài đặt'), el('div', 'tam', cuon), el('i', 'hong'), el('div', 'cot giai', [tenMuc, ta]), md,
     chip(cacTrang.map((t, i) => ({ ten: t, khoa: `trang:${i}`, chon: i === trang, lam: () => lam.trang?.(i) }))), dong(lam.dong),
   ]);
   goiCaiDat.classList.add('cai-dat');
-  for (const x of hang) x.capNhat();
-  hang[0]?.chon();
+  for (const x of hang) x.capNhat?.();
+  hang.find((x) => x.chon)?.chon();
   // Toàn màn hình đổi xong mới có sự kiện.
   const theoManHinh = () => {
     if (!goiCaiDat.isConnected) { document.removeEventListener('fullscreenchange', theoManHinh); return; }
-    for (const x of hang) x.capNhat();
+    for (const x of hang) x.capNhat?.();
     ta.textContent = dang.m.ta;
   };
   globalThis.document?.addEventListener?.('fullscreenchange', theoManHinh);

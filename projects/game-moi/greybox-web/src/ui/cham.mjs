@@ -274,10 +274,10 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
   doc.head.append(el('style', null, KIEU));
   // Toàn màn hình thử một lần ở cú chạm đầu. iPhone và trang nhúng không cho thì thôi.
   let daXin = false;
-  cua.addEventListener('pointerup', (e) => {
+  cua.addEventListener('click', (e) => {
     if (daXin || e.pointerType !== 'touch') return;
     daXin = true;
-    if (!toanManHinhBiChan(doc)) xinToanManHinh(true, doc);
+    if (!doc.fullscreenElement && !e.target.closest?.('[data-khoa="toan"],[data-khoa^="toan:"]') && !toanManHinhBiChan(doc)) xinToanManHinh(true, doc, true);
   }, true);
   cua.addEventListener('click', (e) => e.target.closest?.('.ui-the-muc-tieu,.dt-muc')?.classList.toggle('mo'));
   const [trai, phai, nutE] = [input.nguon(), input.nguon(), input.nguon()];
