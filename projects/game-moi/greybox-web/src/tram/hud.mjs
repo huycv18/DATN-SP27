@@ -29,9 +29,9 @@ function veDongHo(mo, cu, lop) {
   return e;
 }
 
-// GD-205: câu cách làm, PROPOSED chờ GDM duyệt.
+// GD-205: câu cách làm, GDM duyệt.
 const CACH = { cuakhi: 'Theo vệt sáng ra Cửa khí, bay ra nhặt đồ.', ngu: 'Theo vệt sáng tới giường rồi ngủ.' };
-export const cachLam = (dich) => (dich ? CACH[dich] ?? 'Theo vệt sáng tới khoang này.' : 'Chưa phải đi đâu trong trạm.');
+export const cachLam = (dich) => (dich ? CACH[dich] ?? 'Theo vệt sáng tới khoang này.' : 'Giờ chưa cần đi đâu.');
 
 /** Ô nhiệm vụ: hình của việc (đồ còn thiếu, không thiếu thì khoang cần tới), chạm thì mở cách làm bằng hình. */
 function theViec(mo, moRa) {

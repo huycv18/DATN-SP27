@@ -1,6 +1,6 @@
 // UI-33 World Map: bản đồ vẽ trên canvas (src/tools/ve.mjs), đây là tên màn và chú giải.
-// Không nút, không focus: đang bay thì phím vẫn lái người.
-import { el, panel, phim } from '../bo.mjs';
+// Chỉ có nút X, không nhận focus: đang bay thì phím vẫn lái người. X đóng bằng đúng đường phím Esc.
+import { el, panel, phim, nutX } from '../bo.mjs';
 import { le } from '../../core/camera.mjs';
 import { hinhMan } from '../hinh-vat.mjs';
 import { mayManCham } from '../../data/cai-dat.mjs';
@@ -38,9 +38,17 @@ export function dung(mo) {
     cham ? nutCham(giai) : [
       el('h1', null, 'Bản đồ'),
       el('div', 'ui-phu dong', [phim('M', 'Esc'), ' Đóng', mo.dangBay && '. Thời gian vẫn chạy']),
+      nutDongPc(),
     ],
     giai,
   ]);
+}
+
+function nutDongPc() {
+  const b = nutX(() => { for (const loai of ['keydown', 'keyup']) document.body.dispatchEvent(new KeyboardEvent(loai, { code: 'Escape', key: 'Escape', bubbles: true })); });
+  b.tabIndex = -1;
+  b.addEventListener('pointerdown', (p) => p.preventDefault());
+  return b;
 }
 
 // Màn chạm (GD-158): nút + và - ở mép phải cho người cầm một tay, chú giải thu thành một nút. Đóng bằng "Đóng bản đồ" (ui/cham.mjs).

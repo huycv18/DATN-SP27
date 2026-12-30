@@ -105,7 +105,7 @@ ${M} .the{position:relative;width:108px;height:114px;color:var(--ui-muc);border:
 ${M} .the img{left:6px;top:9px;width:96px;height:64px}
 ${M} .the .hinh-chung{left:22px;top:10px;width:64px;height:64px}
 /* Tên tối đa hai dòng, căn giữa trong ô cao cố định để số lượng không nhảy. */
-${M} .the .ten-mon{left:4px;right:4px;top:71px;height:27px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;line-height:13px;font-weight:700;overflow:hidden}
+${M} .the .ten-mon{left:4px;right:4px;top:71px;height:27px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;line-height:13px;font-weight:700;overflow:hidden}
 ${M} .the .sl{left:0;right:0;top:96px;line-height:17px;text-align:center;font-weight:800;white-space:nowrap}
 ${M} .the .sao-dac{top:14px}
 ${M} .the .chet{left:4px;top:14px}

@@ -11,6 +11,7 @@ import { bienCss, PHONG } from './mau.mjs';
 import { KHUNG_NUT_PHU } from './kieu.mjs';
 import { moHinhHudUi } from './hud.mjs';
 import { khungBanDo } from '../tools/logic.mjs';
+import { mucTieu as mucTieuGame } from '../game/muc-tieu.mjs';
 import { toolReason } from '../gear/nguon.mjs';
 import { TOOL_NAMES } from '../gear/so-tam.mjs';
 import { hutCua, dangCam, nodeGan, tamMo } from '../gear/hut.mjs';
@@ -169,6 +170,8 @@ ${khung('.dt .tu-choi', 'dt-nut-vai-thuong', 44, '22px')}
 .dt .tu-choi.bam::before{border-image-source:var(--dt-nut-vai-bam)}
 .dt .viec.khoa::before{border-image-source:var(--dt-nut-khoa)}
 .dt .viec.bam>*{transform:translateY(2px)}
+.dt button.viec.phu{width:96px;height:48px;font-size:14px;color:var(--ui-chu);background:var(--ui-nen-hud);border:2px solid var(--ui-vien-nut);border-radius:12px}
+.dt button.viec.phu::before{display:none}
 .dt .viec span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:0 11px}
 .dt .viec.co-hinh span{left:42px;padding:0 6px 0 0} /* hình hết ở 42: chữ dài tới đâu cũng không đè */
 .dt .viec.dai span{font-size:14px}
@@ -541,6 +544,8 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
       an_(nutViec, !viec);
       if (viec) {
         nutViec.classList.toggle('khoa', viec.viec === 'khoa');
+        // GD-205: còn việc trong ngày thì Ngủ là nút phụ, người mới khỏi bấm nhầm. Sáng cam khi tới lúc ngủ.
+        nutViec.classList.toggle('phu', viec.chu === 'Ngủ' && (ctx.game.phase === 'morning' || ctx.game.phase === 'afternoon') && mucTieuGame(ctx).dich !== 'ngu');
         const hinh = hinhViec(ctx, viec);
         const khoaViec = `${viec.chu}|${hinh?.ma ?? hinh?.manh ?? ''}`;
         if (khoaViec !== viecCu) { // chỉ vẽ lại khi việc đổi

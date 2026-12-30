@@ -3,7 +3,7 @@
 export const CHU = {
   'tut.t67': 'Hôm nay bay được 2 chuyến trước khi tối',
   'tut.t68': 'Càng xa trạm, Oxy hao càng nhanh.',
-  'tut.t01': '{move} tới vòng sáng',
+  'tut.t01': '{move} đi theo vệt sáng',
   'tut.t08': 'Giữ {tool} tới khi vỡ',
   'tut.t09': 'Bay về hành lang sáng',
   'tut.t16': 'Giữ {interact} để kéo buồng ngủ',

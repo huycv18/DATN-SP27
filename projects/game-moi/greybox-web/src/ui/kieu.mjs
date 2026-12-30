@@ -381,9 +381,9 @@ html[data-goiy~="tut.t68"] .ui-hud-met,html[data-goiy~="tut.t68"] .dt .met{outli
 .ui-ban-do .ui-panel{position:absolute;left:1546px;top:184px;width:316px}
 .ui-ban-do .nut-map{position:absolute;pointer-events:auto;touch-action:manipulation;width:var(--nut-cham);height:var(--nut-cham);font:700 calc(var(--nut-cham)*.5)/1 ${PHONG};
   color:var(--ui-muc);background:var(--ui-trang);background-clip:padding-box;border-radius:24px;${PHU}}
-.ui-ban-do .nut-map.chu{font-size:calc(var(--nut-cham)*.25)}
+.ui-ban-do .nut-map.chu{font-size:calc(var(--nut-cham)*.28)}
 .ui-ban-do .nut-map:active{background-color:var(--ui-amber)}
-.ui-goc.dt-may .ui-ban-do :is(.chan,.ui-panel,.ui-panel *){font-size:calc(var(--nut-cham)*.25)}
+.ui-goc.dt-may .ui-ban-do :is(.chan,.ui-panel,.ui-panel *){font-size:calc(var(--nut-cham)*.28)}
 .ui-goc.dt-may .ui-ban-do .ui-panel{width:420px;gap:8px}
 
 /* UI-10 HUD khi đi trong trạm */
@@ -776,7 +776,7 @@ html .ui-goc .ui-man-lop .ui-cb.gon .ui-cb-the{min-height:0;height:calc(61px*var
 html .ui-goc .ui-man-lop .ui-cb.gon .ui-cb-mon{width:calc(40px*var(--px))}
 html .ui-goc .ui-man-lop .ui-cb.gon .ui-cb-mon .ui-icon-to{width:calc(38px*var(--px));height:calc(38px*var(--px))}
 html .ui-goc .ui-man-lop .ui-cb.gon .ui-cb-mon b{line-height:1;font-size:calc(14px*var(--px))}
-html .ui-goc .ui-man-lop .ui-cb.gon .ui-cb-mon .ton{right:calc(-4px*var(--px));top:calc(-2px*var(--px));min-width:calc(16px*var(--px));line-height:calc(16px*var(--px));border-radius:calc(8px*var(--px));font-size:calc(12px*var(--px))}
+html .ui-goc .ui-man-lop .ui-cb.gon .ui-cb-mon .ton{right:calc(-4px*var(--px));top:calc(-2px*var(--px));min-width:calc(16px*var(--px));line-height:calc(16px*var(--px));border-radius:calc(8px*var(--px));font-size:calc(13px*var(--px))}
 html .ui-goc .ui-man-lop .ui-cb.gon .ui-cb-the .giua{gap:calc(2px*var(--px))}
 html .ui-goc .ui-man-lop .ui-cb.gon .ui-cb-the .ten{font-size:calc(14px*var(--px));white-space:nowrap}
 html .ui-goc .ui-man-lop .ui-cb.gon .ui-cb-the .ds-nl{gap:calc(4px*var(--px))}
@@ -795,13 +795,13 @@ html .ui-goc .ui-man-lop .ui-cb.gon .ui-cb-nap{flex:1;min-height:0;overflow:auto
 html .ui-goc .ui-man-lop .ui-cb.gon .ui-cb-o{min-height:0;gap:calc(5px*var(--px));padding:0 calc(5px*var(--px));font-size:calc(15px*var(--px));border-width:calc(1px*var(--px));border-radius:calc(7px*var(--px));border-color:var(--ui-vien-nut)}
 html .ui-goc .ui-man-lop .ui-cb.gon .ui-cb-o.thieu{border-color:var(--ui-thieu-trang)}
 html .ui-goc .ui-man-lop .ui-cb.gon .ui-cb-o.dong-co{grid-column:1/-1}
-html .ui-goc .ui-man-lop .ui-cb.gon .ui-cb-o small{font-size:calc(12px*var(--px))}
+html .ui-goc .ui-man-lop .ui-cb.gon .ui-cb-o small{font-size:calc(13px*var(--px))}
 html .ui-goc .ui-man-lop .ui-cb.gon .ui-cb-nl.thieu::after{right:calc(-4px*var(--px));bottom:calc(-4px*var(--px));width:calc(12px*var(--px));height:calc(12px*var(--px));border-radius:calc(6px*var(--px));font-size:calc(9px*var(--px));line-height:calc(12px*var(--px))}
 html .ui-goc .ui-man-lop .ui-cb.gon p{margin:0;font-size:calc(13px*var(--px));line-height:1.25;text-align:center}
 html .ui-goc .ui-man-lop .ui-cb.gon .ui-cb-phai>.ui-nut,html .ui-goc .ui-man-lop .ui-cb.gon .ui-cb-phai>.ui-nut-bao .ui-nut{flex:none;width:100%;min-height:calc(50px*var(--px));font-size:calc(16px*var(--px))}
 html .ui-goc .ui-man-lop .ui-cb.gon .ui-cb-phai .ui-nut-bao{flex-direction:column;align-items:center;gap:calc(2px*var(--px))}
-html .ui-goc .ui-man-lop .ui-cb.gon .ui-ly-do{font-size:calc(12px*var(--px))}
-html .ui-goc .ui-man-lop .ui-cb.gon .ui-cb-khoa{min-width:calc(92px*var(--px));gap:calc(2px*var(--px));font-size:calc(12px*var(--px));line-height:1.2}
+html .ui-goc .ui-man-lop .ui-cb.gon .ui-ly-do{font-size:calc(13px*var(--px))}
+html .ui-goc .ui-man-lop .ui-cb.gon .ui-cb-khoa{min-width:calc(92px*var(--px));gap:calc(2px*var(--px));font-size:calc(13px*var(--px));line-height:1.2}
 html .ui-goc .ui-man-lop .ui-cb.gon .ui-cb-khoa .dau{width:calc(20px*var(--px));height:calc(20px*var(--px))}
 /* Bong bóng hướng dẫn đứng bên trái, chừa nút Quay lại. */
 html .ui-goc.dt-may:has(.ui-cb.gon)>.ui-chi-dan{left:calc(max(32px,env(safe-area-inset-left))*var(--px));transform:none;bottom:calc(10px*var(--px));max-width:calc(100% - (max(32px,env(safe-area-inset-left)) + max(32px,env(safe-area-inset-right)) + 385px)*var(--px));white-space:normal;text-align:center} /* 385: cột Sẽ nạp và nút Quay lại */
@@ -809,6 +809,76 @@ html .ui-goc.dt-may:has(.ui-cb.gon)>.ui-chi-dan{left:calc(max(32px,env(safe-area
 html .ui-goc.dt-may:is(:has(.ui-cb.gon),:has(.ui-mo-dau)) .ui-hop{width:calc(360px*var(--px));gap:calc(8px*var(--px));padding:calc(14px*var(--px));font-size:calc(14px*var(--px))}
 html .ui-goc.dt-may:is(:has(.ui-cb.gon),:has(.ui-mo-dau)) .ui-hop h2{font-size:calc(17px*var(--px))}
 html .ui-goc.dt-may:is(:has(.ui-cb.gon),:has(.ui-mo-dau)) .ui-hop .ui-nut{min-width:calc(120px*var(--px));min-height:calc(48px*var(--px));font-size:calc(14px*var(--px))}
+/* GD-205: điện thoại, chữ tính theo px thật (soi bằng tools/soi-chu.mjs). */
+html .ui-goc.dt-may .ui-hop{width:calc(500px*var(--px));max-width:none;gap:calc(6px*var(--px));padding:calc(12px*var(--px)) calc(16px*var(--px));font-size:calc(14px*var(--px));line-height:1.25}
+html .ui-goc.dt-may .ui-hop.rong{width:calc(690px*var(--px))}
+html .ui-goc.dt-may .ui-hop h2{font-size:calc(18px*var(--px))}
+html .ui-goc.dt-may .ui-hop h3,html .ui-goc.dt-may .ui-hop .ui-to,html .ui-goc.dt-may .ui-hop .ui-so-chinh{font-size:calc(16px*var(--px));margin:0}
+html .ui-goc.dt-may .ui-hop .ui-phu,html .ui-goc.dt-may .ui-hop .ui-ly-do,html .ui-goc.dt-may .ui-hop .ui-hang,html .ui-goc.dt-may .ui-hop .ui-hang *{font-size:calc(14px*var(--px))}
+html .ui-goc.dt-may .ui-hop .ui-hang{min-height:calc(24px*var(--px));padding:0 calc(6px*var(--px))}
+html .ui-goc.dt-may .ui-hop .ui-hang img{width:calc(20px*var(--px));height:calc(20px*var(--px))}
+html .ui-goc.dt-may .ui-hop .ui-khoang-to{height:calc(44px*var(--px))}
+html .ui-goc.dt-may .ui-hop .ui-ba-o{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(12px*var(--px));align-items:start}
+html .ui-goc.dt-may .ui-hop .ui-nut{min-width:calc(120px*var(--px));min-height:calc(48px*var(--px));font-size:calc(15px*var(--px))}
+html .ui-goc.dt-may .ui-man-lop .ui-man:is(:has(.ui-the-lon),:has(.ui-nguoi-deo)){left:0!important;right:0!important;gap:calc(8px*var(--px));padding:calc(6px*var(--px)) max(calc(16px*var(--px)),calc(env(safe-area-inset-right)*var(--px)))}
+html .ui-goc.dt-may .ui-man-lop .ui-man:is(:has(.ui-the-lon),:has(.ui-nguoi-deo)) .ui-dau{min-height:calc(48px*var(--px));gap:calc(10px*var(--px));align-items:center}
+html .ui-goc.dt-may .ui-man-lop .ui-man:is(:has(.ui-the-lon),:has(.ui-nguoi-deo)) .ui-dau h1{font-size:calc(19px*var(--px))}
+html .ui-goc.dt-may .ui-man-lop .ui-man:is(:has(.ui-the-lon),:has(.ui-nguoi-deo)) .ui-dau .ui-phu,html .ui-goc.dt-may .ui-man-lop .ui-man:is(:has(.ui-the-lon),:has(.ui-nguoi-deo)) .ui-dau .ui-phu *{font-size:calc(13px*var(--px))}
+html .ui-goc.dt-may .ui-man-lop .ui-man:is(:has(.ui-the-lon),:has(.ui-nguoi-deo)) .ui-phai{gap:calc(8px*var(--px));margin-right:calc(62px*var(--px))}
+html .ui-goc.dt-may .ui-man-lop .ui-man:is(:has(.ui-the-lon),:has(.ui-nguoi-deo)) .ui-nut{min-height:calc(48px*var(--px));min-width:calc(96px*var(--px));font-size:calc(15px*var(--px));padding:0 calc(12px*var(--px))}
+html .ui-goc.dt-may .ui-man-lop .ui-man:is(:has(.ui-the-lon),:has(.ui-nguoi-deo)) .ui-nut kbd{display:none}
+html .ui-goc.dt-may .ui-man-lop .ui-man:is(:has(.ui-the-lon),:has(.ui-nguoi-deo)) .ui-ly-do{font-size:calc(13px*var(--px))}
+html .ui-goc.dt-may .ui-man .ui-than:has(>.ui-the-lon){gap:calc(12px*var(--px));align-items:center}
+html .ui-goc.dt-may .ui-man .ui-the-lon{flex:0 1 calc(210px*var(--px));height:calc(186px*var(--px));gap:calc(4px*var(--px));padding:calc(8px*var(--px))}
+html .ui-goc.dt-may .ui-man .ui-the-lon .tranh{height:calc(84px*var(--px));flex:none}
+html .ui-goc.dt-may .ui-man .ui-the-lon b{font-size:calc(15px*var(--px))}
+html .ui-goc.dt-may .ui-man .ui-the-lon .chu{font-size:calc(13px*var(--px));line-height:1.2}
+html .ui-goc.dt-may .ui-man:has(.ui-nguoi-deo) .ui-than{gap:calc(8px*var(--px));position:relative;min-height:0}
+html .ui-goc.dt-may .ui-man:has(.ui-nguoi-deo) .ui-panel{flex:0 0 calc(190px*var(--px))!important;gap:calc(4px*var(--px));padding:calc(8px*var(--px)) calc(10px*var(--px))}
+html .ui-goc.dt-may .ui-man:has(.ui-nguoi-deo) .ui-panel:last-child{margin-bottom:calc(56px*var(--px))}
+html .ui-goc.dt-may .ui-man:has(.ui-nguoi-deo) .ui-panel h2{font-size:calc(15px*var(--px))}
+html .ui-goc.dt-may .ui-man:has(.ui-nguoi-deo) .ui-panel-than{gap:calc(4px*var(--px));margin:0;padding:calc(2px*var(--px))}
+html .ui-goc.dt-may .ui-man:has(.ui-nguoi-deo) .ui-panel-than *{font-size:calc(13px*var(--px))}
+html .ui-goc.dt-may .ui-man:has(.ui-nguoi-deo) .ui-hang{min-height:calc(26px*var(--px));padding:0 calc(6px*var(--px))}
+html .ui-goc.dt-may .ui-man:has(.ui-nguoi-deo) .ui-luoi{grid-template-columns:1fr;gap:calc(6px*var(--px))}
+html .ui-goc.dt-may .ui-man:has(.ui-nguoi-deo) .ui-the-nut{gap:calc(2px*var(--px));padding:calc(6px*var(--px));min-height:calc(48px*var(--px))}
+html .ui-goc.dt-may .ui-man:has(.ui-nguoi-deo) .ui-the-nut .hinh{min-height:0;padding:0}
+html .ui-goc.dt-may .ui-man:has(.ui-nguoi-deo) .ui-the-nut .hinh img{height:calc(30px*var(--px));width:auto}
+html .ui-goc.dt-may .ui-man:has(.ui-nguoi-deo) .ui-nguoi-deo .nguoi{height:72%;bottom:calc(20px*var(--px))}
+html .ui-goc.dt-may .ui-man:has(.ui-nguoi-deo) .ui-o-deo{width:calc(52px*var(--px));height:calc(52px*var(--px));background-size:calc(64px*var(--px))}
+html .ui-goc.dt-may .ui-man:has(.ui-nguoi-deo) .ui-o-deo .ui-hud-icon{width:calc(32px*var(--px));height:calc(32px*var(--px))}
+html .ui-goc.dt-may .ui-man:has(.ui-nguoi-deo) .ui-o-deo kbd{display:none}
+html .ui-goc.dt-may .ui-man:has(.ui-nguoi-deo) .ui-o-deo .ten{top:calc(100% + calc(1px*var(--px)));width:calc(92px*var(--px));font-size:calc(13px*var(--px));line-height:1.1}
+html .ui-goc.dt-may .ui-man:has(.ui-nguoi-deo) .ui-o-deo .ten small{font-size:calc(13px*var(--px))}
+html .ui-goc.dt-may .ui-man:has(.ui-nguoi-deo) .ui-o-deo.so-1{top:calc(4px*var(--px));left:calc(20px*var(--px))}
+html .ui-goc.dt-may .ui-man:has(.ui-nguoi-deo) .ui-o-deo.so-2{top:calc(4px*var(--px));right:calc(20px*var(--px))}
+html .ui-goc.dt-may .ui-man:has(.ui-nguoi-deo) .ui-o-deo.so-3{top:calc(96px*var(--px));left:calc(20px*var(--px))}
+html .ui-goc.dt-may .ui-man:has(.ui-nguoi-deo) .ui-o-deo.so-4{top:calc(96px*var(--px));right:calc(20px*var(--px))}
+html .ui-goc.dt-may .ui-man:has(.ui-nguoi-deo) .ui-chan{position:absolute;right:max(calc(16px*var(--px)),calc(env(safe-area-inset-right)*var(--px)));bottom:calc(8px*var(--px));min-height:0;width:calc(190px*var(--px))}
+html .ui-goc.dt-may .ui-man:has(.ui-nguoi-deo) .ui-chan .ui-nut-bao{flex-direction:column;align-items:stretch;gap:calc(2px*var(--px));width:100%}
+html .ui-goc.dt-may .ui-man:has(.ui-nguoi-deo) .ui-chan .ui-nut{width:100%}
+html .ui-goc .ui-man-lop .ui-cb.gon :is(.ui-cb-chet,.ui-ly-do,.ton,small){font-size:calc(13px*var(--px))}
+html .ui-goc.dt-may .ui-loi-luu{font-size:calc(13px*var(--px));padding:calc(4px*var(--px)) calc(10px*var(--px))}
+html .ui-goc.dt-may .ui-ket-chuong section{left:calc(20px*var(--px));right:calc(20px*var(--px));top:calc(8px*var(--px));padding:calc(10px*var(--px)) calc(18px*var(--px));gap:calc(5px*var(--px));font-size:calc(14px*var(--px));line-height:1.25}
+html .ui-goc.dt-may .ui-ket-chuong h1{font-size:calc(20px*var(--px))}
+html .ui-goc.dt-may .ui-ket-chuong :is(p,.ui-phu){margin:0;font-size:calc(13px*var(--px))}
+html .ui-goc.dt-may .ui-ket-chuong .ba-so{gap:calc(8px*var(--px));padding:calc(2px*var(--px)) 0}
+html .ui-goc.dt-may .ui-ket-chuong .ba-so b{font-size:calc(20px*var(--px))}
+html .ui-goc.dt-may .ui-ket-chuong .ba-so *{font-size:calc(13px*var(--px))}
+html .ui-goc.dt-may .ui-ket-chuong .ba-so b{font-size:calc(20px*var(--px))}
+html .ui-goc.dt-may .ui-ket-chuong .nut-hop{gap:calc(10px*var(--px));margin-top:0}
+html .ui-goc.dt-may .ui-ket-chuong .ui-nut{min-height:calc(48px*var(--px));min-width:calc(140px*var(--px));font-size:calc(15px*var(--px))}
+html .ui-goc.dt-may .ui-ket-chuong .dong-co{display:none}
+html .ui-goc.dt-may .ui-man:has(.ui-nguoi-deo) .ui-o-deo .ten{width:calc(120px*var(--px))}
+html .ui-goc.dt-may .ui-man:has(.ui-nguoi-deo) .ui-o-deo .ten small{display:none}
+html .ui-goc.dt-may .ui-man:has(.ui-nguoi-deo) .ui-o-deo.so-1,html .ui-goc.dt-may .ui-man:has(.ui-nguoi-deo) .ui-o-deo.so-3{left:calc(34px*var(--px))}
+html .ui-goc.dt-may .ui-man:has(.ui-nguoi-deo) .ui-o-deo.so-2,html .ui-goc.dt-may .ui-man:has(.ui-nguoi-deo) .ui-o-deo.so-4{right:calc(34px*var(--px))}
+html .ui-goc.dt-may .ui-man:has(.ui-nguoi-deo):has(.ui-chan .ui-ly-do) .ui-panel:last-child{margin-bottom:calc(90px*var(--px))}
+/* Thế giới mới: hàng bốn thẻ chừa chỗ cho nút X. */
+html.cham .ui-goc.dt-may .ui-mo-dau:has(.ui-x) .cac-the{left:calc(calc(68px*var(--px)) - var(--ria,0px));right:calc(calc(68px*var(--px)) - var(--ria,0px))}
+html .ui-goc.dt-may .ui-man-lop .ui-man:is(:has(.ui-the-lon),:has(.ui-nguoi-deo)) .ui-x{right:calc(max(4px,env(safe-area-inset-right))*var(--px))}
+html .ui-goc.dt-may .ui-ket-chuong{left:0!important;right:0!important}
+html .ui-goc.dt-may .ui-the-muc-tieu .cach small{font-size:calc(13px*var(--px))}
 
 /* HUD cảng */
 .ui-cang-menu{position:absolute;left:96px;bottom:54px;padding:14px 16px}
