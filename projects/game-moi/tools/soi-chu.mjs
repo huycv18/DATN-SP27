@@ -1,7 +1,8 @@
 // GD-205: ở ba cỡ điện thoại, không chữ nào trên bất kỳ màn mẫu nào nhỏ hơn 13 px thật. Mở Edge (tự tắt, tối đa 90 giây).
 //   cd projects/game-moi && node tools/soi-chu.mjs [rộng cao] [--anh <thư mục>] [--chi ngu,khoang,tram]
 // Cả bộ mẫu lâu hơn 90 giây thì chạy theo nhóm bằng --chi.
-// Thoát 1 nếu có chữ nhỏ hơn mức. Chữ vẽ trên canvas và trong hình thì không đo được.
+// GD-212: hộp giữa màn (tên, nút X, nút bấm, dòng lý do) phải nằm trọn trong màn.
+// Thoát 1 nếu có chữ nhỏ hơn mức hoặc hộp bị cắt. Chữ vẽ trên canvas và trong hình thì không đo được.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join } from 'node:path';
@@ -46,6 +47,10 @@ const DO = `(() => {
   return ra;
 })()`;
 
+const DO_HOP = `[...document.querySelectorAll('.ui-hop, .ui-hop :is(h2, .ui-x, .ui-nut, .ui-ly-do)')].filter((e) => e.getClientRects().length)
+  .filter((e) => { const r = e.getBoundingClientRect(); return r.top < -0.5 || r.left < -0.5 || r.bottom > innerHeight + 0.5 || r.right > innerWidth + 0.5; })
+  .map((e) => { const r = e.getBoundingClientRect(); return [e.className || e.tagName, Math.round(r.top), Math.round(r.bottom)]; })`;
+
 let hong = 0;
 try {
   await e.lenh('Page.enable');
@@ -69,6 +74,8 @@ try {
       await e.ngu(120);
       if (loi) { console.log(`${w}x${h} ${ten} / ${mau}: LỖI ${loi.slice(0, 120)}`); hong++; continue; }
       soMau++;
+      const cat = await e.chay(DO_HOP);
+      if (cat.length) { hong++; console.log(`${w}x${h} ${ten} / ${mau}: hộp bị cắt ${JSON.stringify(cat.slice(0, 4))}`); }
       const nho = await e.chay(DO);
       if (nho.length) { hong++; console.log(`${w}x${h} ${ten} / ${mau}: ${nho.length} chữ, nhỏ nhất ${Math.min(...nho.map((x) => x[0]))} px: ${JSON.stringify(nho.slice(0, 3))}`); }
       if (anh) { await e.ngu(600); writeFileSync(join(anh, `${w}-${ten}-${mau.replace(/[^\p{L}\p{N}]+/gu, '-')}.png`), await e.chup()); }
