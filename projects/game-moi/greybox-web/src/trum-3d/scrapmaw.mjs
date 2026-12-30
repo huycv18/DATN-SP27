@@ -235,6 +235,8 @@ export function taoScrapmaw({ T, gl, k }, makeCanvas, hv = {}) {
   return {
     khoi, gio, dongTac,
     get dang() { return cu; },
+    /** Dựng shader trước lúc gặp trùm, không thì khung đầu trong Cinder khựng hơn nửa giây. */
+    dungSan: () => gl.compileAsync(canh, ong),
     /** Xác có đang che người không: điểm dò (px màn) nào nằm trong hình một vòng thân hay một cánh giáp gần camera hơn người. */
     cheNguoi(cam, b, pl, probes) {
       if (!cu?.dang?.cang) return false;

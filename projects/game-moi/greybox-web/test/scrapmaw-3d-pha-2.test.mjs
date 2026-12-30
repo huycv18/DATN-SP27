@@ -234,6 +234,19 @@ test('Chết ở đâu trong pha 2 thì lõi cũng nằm ngoài cột, không n�
   assert.equal(khuatXac.length, 0, `lõi khuất sau lưng xác khi chết ở ${khuatXac.join(' | ')}`);
 });
 
+test('Người đứng đâu lúc trùm chết thì cánh giáp cũng không rơi ngay trước mặt che mất người', async () => {
+  const { ctx, giet, tru } = await phongXac();
+  for (const [x, z] of choChet(2, tru)) for (let px = 41; px <= 55; px += 2) for (let pz = 1; pz <= 11; pz += 2) {
+    if (Math.hypot(px - x, pz - z) < 1.6 || Math.hypot(px - 48, pz - 6) < tru + 0.5) continue;
+    Object.assign(ctx.player, { x: px, z: pz });
+    giet(x, z);
+    for (const q of ctx.boss.xac.giap) { // giáp gần camera hơn người thì ba điểm chân, thân, đỉnh đầu đều phải nằm ngoài tấm giáp trên màn (camera 45 độ)
+      const [ngang, sau] = [(px - pz - q.x + q.z) / Math.SQRT2, (px + pz - q.x - q.z) / Math.SQRT2];
+      if (sau > 0) for (const h of [0.1, 0.5, 1]) assert.ok(Math.hypot(ngang, (sau + h - 0.4) * Math.SQRT1_2) >= 1.1, `chết ở ${x}, ${z}, người ở ${px}, ${pz}: giáp ở ${q.x.toFixed(1)}, ${q.z.toFixed(1)} che người`);
+    }
+  }
+});
+
 test('Cú đổ chờ camera P3 tới nơi, không quá 1 giây. Giảm chuyển động hay bỏ qua cảnh thì đổ ngay', () => {
   const nga = (cho, giam = false) => { // giây từ lúc chết tới lúc ngực chạm thấp
     const d = createDongTac2(); const b = { x: 44, z: 6, cracks: 3, core: { x: 48, z: 6 } };

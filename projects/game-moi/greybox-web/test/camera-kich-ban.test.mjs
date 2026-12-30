@@ -113,7 +113,7 @@ test('P3: đẩy vào thân, giữ, về; mô phỏng đứng; không quá trầ
 test('P3 có Scrapmaw 3D thì nhắm chỗ xác trượt tới, bản 2D vẫn nhắm chỗ chết', async () => {
   for (const [ba3, xac, dich] of [[true, { x: 6, z: 5 }, { x: 6, z: 5 }], [false, { x: 6, z: 5 }, { x: 9, z: 7 }], [true, null, { x: 9, z: 7 }]]) {
     const { w, c, boss } = await haBoss(true);
-    if (ba3) w.ctx.render.trum3D = {};
+    w.ctx.render.trum3D = { dangVe: ba3 }; // đã nạp mà máy mất WebGL thì trùm vẽ 2D, camera cũng phải nhắm chỗ chết
     Object.assign(boss, { state: 'dead', xac });
     w.step({});
     assert.equal(w.ctx.phim.toiNoi(), false, 'đang lia thì chưa tới');

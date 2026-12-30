@@ -213,7 +213,7 @@ export function createBoss(ctx, shared) {
     };
     const quanh = (goc, xa) => xa.flatMap((d) => goc.map((g) => [g, d]));
     const loi = tim(1, 1.3, quanh([0, 15, -15, 30, -30, 50, -50, 75, -75, 110, -110, 145, -145, 180], [3.4, 3.8, 4.3, 5, 6, 7]), thay) ?? { x: v.x, z: v.z };
-    const giap = [1, -1].map((ben) => tim(0.75, 0.8, [80, 95, 65, 50, 35, 110, -35, -50, -65, 130, 150].flatMap((g) => [2.8, 3.1, 3.4, 3.8, 4.3, 5].map((d) => [g * ben, d])), (q) => !khuat(q, c, BOSS.che.giap)) ?? { x: nam.x, z: nam.z });
+    const giap = [1, -1].map((ben) => tim(0.75, 0.8, [80, 95, 65, 50, 35, 110, -35, -50, -65, 130, 150].flatMap((g) => [2.8, 3.1, 3.4, 3.8, 4.3, 5, 6, 7].map((d) => [g * ben, d])), (q) => !khuat(q, c, BOSS.che.giap) && !(p && khuat(p, q, BOSS.che.nguoi))) ?? { x: nam.x, z: nam.z });
     return { x: nam.x, z: nam.z, guong: nam.guong, loi, giap: giap.sort((p, q) => p.x - p.z - q.x + q.z) }; // cánh bên trái màn trước
   }
 

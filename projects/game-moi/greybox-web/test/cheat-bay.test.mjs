@@ -187,12 +187,13 @@ test('Scrapmaw: hình 3D bật tắt ngay lúc đang bay, bản không có phầ
   const v = await moVan('C1.5');
   diBay(v);
   assert.ok(v.nut('boss:3d').lyDo);
-  v.ctx.render = { datTrum3D: (bat) => { v.ctx.render.muonTrum3D = bat; } };
-  v.bam('boss:3d');
+  v.ctx.render = { muonTrum3D: true, datTrum3D: (bat = true) => { v.ctx.render.muonTrum3D = bat; } };
   assert.match(v.nut('boss:3d').chu, /Bật$/);
   v.bam('boss:3d');
   assert.match(v.nut('boss:3d').chu, /Tắt$/);
   v.bam('boss:3d');
+  assert.match(v.nut('boss:3d').chu, /Bật$/);
+  v.bam('boss:3d');
   assert.equal(traVanThat(v.ctx, v.luu).ok, true);
-  assert.match(v.nut('boss:3d').chu, /Tắt$/, 'về ván thật mà hình 3D còn bật');
+  assert.match(v.nut('boss:3d').chu, /Bật$/, 'về ván thật mà hình 3D chưa về mặc định');
 });
