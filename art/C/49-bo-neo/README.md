@@ -9,6 +9,7 @@ Lead duyệt cách gọi thay neo 2026-12-31. Hình dưới đây **GDM duyệt 
 | `goc/` | Tranh GPT sửa từ chính ảnh ghép lớp của game, `voi.png` là vòi và khí cho C1.2 |
 | `canh_vong.py` | Dựng `xuat/neo-canh.webp`, `xuat/neo-canh.json` thế chỗ file cùng tên trong game. `neo.mjs` đọc được, không phải sửa mã vẽ. Test đang kiểm lớp `mong` thì phải sửa |
 
+| `to-sua.png` | Hai chỗ GDM yêu cầu sửa: máy lúc hỏng và đã sửa trong tranh trạm trùng cỡ, trùng chỗ, và nền sao C1.2 kín suốt cảnh |
 | `to-rap.png` | Ráp lại từ lớp đã tách, đúng như game sẽ vẽ: khoang hỏng, đã sửa, bến bắc, bến nam, tranh trạm nhìn từ trên |
 | `tach_neo.py`, `sua_canh.py` | Cắt lớp từ tranh, dán vào ba file cảnh `.pcraft`. Lớp cắt rời chỉ là bước giữa, không giữ trong git |
 | `tranh_nho.py` | Tranh cửa sổ sửa, tranh trạm nhìn từ trên và mảnh che -> `xuat/nho/`, tên và cỡ như file cũ |
