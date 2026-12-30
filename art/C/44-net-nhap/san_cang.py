@@ -4,8 +4,8 @@ import pathlib
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy.ndimage import gaussian_filter, distance_transform_edt as xa, binary_dilation, binary_fill_holes, label
-D = pathlib.Path(__file__).resolve().parent; C = D.parents[2] / "projects/game-moi/greybox-web/anh/canh/KH07-giao-thuong"; X0, Y0, W, H, DX, DY = 560, 180, 840, 560, 201, 46
-san = Image.open(C / "fede79b0edd6.webp").convert("RGBA"); sang = Image.open(C / "85efb856f8de.webp").convert("RGBA"); a = np.asarray(san).astype(float).copy(); l = np.asarray(sang).astype(float).copy()
+D = pathlib.Path(__file__).resolve().parent; C = D / "goc"; X0, Y0, W, H, DX, DY = 560, 180, 840, 560, 201, 46
+san = Image.open(C / "cang-san-cu.webp").convert("RGBA"); sang = Image.open(C / "cang-sang-cu.webp").convert("RGBA"); a = np.asarray(san).astype(float).copy(); l = np.asarray(sang).astype(float).copy()
 m = np.asarray(Image.open(D / "goc-san-cang.png").convert("RGB").resize((W, H), Image.LANCZOS)).astype(float); cu = a[Y0:Y0 + H, X0:X0 + W, :3].copy(); al = a[Y0:Y0 + H, X0:X0 + W, 3]; lo = l[Y0 + DY:Y0 + DY + H, X0 + DX:X0 + DX + W].copy()
 # vùng thay: quanh nét cũ, chừa quầy, trụ và mép sàn
 co = lo[..., 3] > 40; v, n = label(binary_dilation(co, iterations=2)); yy, xx = np.mgrid[:H, :W]; giu = np.zeros_like(co)

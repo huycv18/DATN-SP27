@@ -51,7 +51,7 @@ Mục 5 (vòng quanh thân con đang ra đòn): bỏ dòng `ring()` trong `song.
 | File | Thay cho | Cách đặt |
 |---|---|---|
 | `cang-san` | `canh/KH07-giao-thuong/fede79b0edd6.webp` (Sàn Cảng) | Cùng cỡ 1608 x 1140, cùng neo. Ba bệ và ba rãnh nằm đúng chỗ cũ |
-| `cang-sang` | `canh/KH07-giao-thuong/85efb856f8de.webp` (Đèn và màn trong phòng) | Cùng cỡ, cùng neo. Phải đổi cùng lúc với sàn, đổi một mình thì vòng cũ sáng lệch lên bệ mới |
+| `cang-sang` | `canh/KH07-giao-thuong/85efb856f8de.webp` (Đèn và màn trong phòng) | Cùng cỡ, cùng neo. Phải đổi cùng lúc với sàn, đổi một mình thì vòng cũ sáng lệch lên bệ mới. Cả hai đã nằm trong file cảnh `KH07-giao-thuong.pcraft` từ 2026-12-30, nên `xuat.mjs` không trả lại sàn cũ |
 | `may-dong-ho` | Vòng nền tiến độ ở máy (`cang-hud.mjs`, khu máy) | 220 x 225, vẽ 88 x 90 px ở 1080p, tâm vòng ở (44; 44). Hình món vẫn đặt giữa mặt |
 | `may-day-tot`, `may-day-xau` | Cung xanh, cung đỏ | Cùng chỗ, cắt hình quạt từ đỉnh theo tiến độ |
 | `doc-vo`, `doc-nhiet`, `doc-chat-thai` | File cùng tên ở `anh/ui/` | Cùng cỡ, cùng mép cắt, chép đè là xong. `doc-qua`, `doc-nguong` giữ |
