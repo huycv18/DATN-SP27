@@ -6,7 +6,7 @@ hub-hong-dong,HUB-hong,2.1,1.2,0.9,2.7,#FF9E4A,0.6,0,0,Flicker,,,PROPOSED,Cửa 
 hub-hong-bang,HUB-hong,-0.1,4.8,1.4,3,#5C8EFF,0.55,0,0,Screen,,,PROPOSED,Nhóm lam nhạt: vách trạng thái
 hub-hong-khoa,HUB-hong,0.5,1.7,0.8,2.8,#7FB4FF,0.5,0,0,Static,,,PROPOSED,Nhóm lam nhạt: bảng khóa cửa đông
 hub-hong-ban,HUB-hong,-3.8,-2.2,0.8,2.8,#7FB4FF,0.5,0,0,Static,,,PROPOSED,Nhóm lam nhạt: bàn điều phối
-hub-sua-am,HUB-da-sua,-2.9,2.4,2.2,7.6,#FFC48A,0.72,0.75,0,Static,,,PROPOSED,Nguồn chính: vùng ấm quanh bàn
+hub-sua-am,HUB-da-sua,-2.9,2.4,2.2,7.6,#FFC48A,0.72,0.28,0,Static,,,PROPOSED,Nguồn chính: vùng ấm quanh bàn
 hub-sua-holo,HUB-da-sua,-2.9,2.4,0.9,3.1,#60B0FF,0.42,0,0,Breathe,,,PROPOSED,Bàn holo
 hub-sua-bang,HUB-da-sua,-0.1,4.8,1.4,2.8,#78A8FF,0.3,0,0,Static,,,PROPOSED,Sơ đồ trạm
 hub-sua-kh01,HUB-da-sua,-4.9,7.4,0.9,2.7,#FFAA5C,0.4,0,0,Static,,,PROPOSED,Cửa Buồng ngủ đông

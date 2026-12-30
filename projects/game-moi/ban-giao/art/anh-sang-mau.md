@@ -56,7 +56,7 @@ Vai: C là nguồn chính, P là nguồn phụ.
 | hub-hong-bang | HUB-hong | P, nhóm lam | -0,1 | 4,8 | 1,4 | 3,0 | #5C8EFF | 0,55 | 0 | Không | Chưa sửa |
 | hub-hong-khoa | HUB-hong | P, nhóm lam | 0,5 | 1,7 | 0,8 | 2,8 | #7FB4FF | 0,50 | 0 | Không | Chưa sửa |
 | hub-hong-ban | HUB-hong | P, nhóm lam | -3,8 | -2,2 | 0,8 | 2,8 | #7FB4FF | 0,50 | 0 | Không | Chưa sửa |
-| hub-sua-am | HUB-da-sua | C | -2,9 | 2,4 | 2,2 | 7,6 | #FFC48A | 0,72 | 0,75 | Không | Đã sửa |
+| hub-sua-am | HUB-da-sua | C | -2,9 | 2,4 | 2,2 | 7,6 | #FFC48A | 0,72 | 0,28 | Không | Đã sửa |
 | hub-sua-holo | HUB-da-sua | P | -2,9 | 2,4 | 0,9 | 3,1 | #60B0FF | 0,42 | 0 | Thở chậm, lệch 6%, chu kỳ 6 giây | Đã sửa |
 | hub-sua-bang | HUB-da-sua | P | -0,1 | 4,8 | 1,4 | 2,8 | #78A8FF | 0,30 | 0 | Không | Đã sửa |
 | hub-sua-kh01 | HUB-da-sua | P | -4,9 | 7,4 | 0,9 | 2,7 | #FFAA5C | 0,40 | 0 | Không | Đã sửa |

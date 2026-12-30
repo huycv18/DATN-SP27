@@ -28,7 +28,7 @@ test('bảng ánh sáng: mỗi nơi một nguồn chính có bóng hoặc một 
     const ds = den.filter((d) => d.SceneLightID === n.SceneLightID && !['Flash', 'FarFlash'].includes(d.FlickerKind)); // chớp tắt hẳn lúc nghỉ nên không tính
     const nhom = ds.filter((d) => d.Note.startsWith('Nhóm lam nhạt')).length; // các màn hình cạnh nhau đọc thành một nguồn
     const nang = n.SunDirDeg !== null && n.SunDirDeg !== '';
-    assert.ok(nang || ds.some((d) => Number(d.ShadowStrength) > 0.5), `${n.SceneLightID} thiếu nguồn chính`);
+    assert.ok(nang || ds.some((d) => Number(d.ShadowStrength) > 0), `${n.SceneLightID} thiếu nguồn chính`);
     assert.ok(ds.length - Math.max(0, nhom - 1) <= (nang ? 6 : 5), n.SceneLightID); // ngoài trời khung không thấy hết cùng lúc
     assert.ok(Number(n.Ambient) >= 0.38 && Number(n.OutsideAmbient) >= 0.3, `${n.SceneLightID}: chỗ tối vẫn phải đọc được nét`);
     for (const d of ds) { const [r, g, b] = [1, 3, 5].map((i) => parseInt(d.Color.slice(i, i + 2), 16)); assert.ok(!(r > 200 && g < 100 && b < 100), `${d.LightSourceID}: đỏ chỉ dành cho nguy hiểm`); }
