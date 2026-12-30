@@ -2,7 +2,7 @@
 import pathlib, sys, textwrap
 import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance, ImageFont
-D = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(D.parent / "47-phim-mo-dau")); from lop import vat
+D = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(D.parent / "47-phim-mo-dau")); from lop import lay, vat
 from scipy.ndimage import binary_dilation
 def F(c, d=500): f = ImageFont.truetype(str(D.parents[2] / "projects/game-moi/greybox-web/phong/montserrat.woff"), c); f.set_variation_by_axes([d]); return f
 def rong(i, w): return i.resize((round(w), round(i.height * w / i.width)), Image.LANCZOS)
