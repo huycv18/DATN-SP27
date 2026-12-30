@@ -679,6 +679,7 @@ Hành vi ở cảng của từng loại tàu do gd-quan giữ.
 ### 2.6b Phân cảnh mở đầu `MVP`
 
 - LOCKED, Lead duyệt 2026-12-30 (GD-207). Năm khung chiếu trước cảnh tỉnh dậy, khoảng 25 giây, chạm để qua, có nút Bỏ qua, chỉ chiếu khi bản lưu mới. Hình, tiếng và luật xem ở `ban-giao/playtest-161/mo-dau.md`.
+- Lead sửa mạch 2026-12-30: trạm nằm trong lòng Cradle, phóng ra trước khi nổ (khớp khung B7). intro.k2 và intro.k3 ở bảng dưới sai mạch, câu thay trong mo-dau.md chờ Lead duyệt.
 
 | Khung | Key | Câu | Tiếng Anh | Giây |
 |---|---|---|---|---|

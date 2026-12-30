@@ -41,7 +41,18 @@ Chụp thử bản hiện tại ở 750 x 260: đứng cách cổng 3 m mà ch�
 | 1,3 tới 1,9 | Đèn từ cam sang trắng, người chùng gối rồi đứng thẳng | Đứng yên | Tiếng trạm trở lại |
 | 1,9 tới 2,4 | Cửa trong mở, trả điều khiển | Về khung trong trạm | Cửa trượt |
 
-GD-211 được duyệt thì bình cạn và nút bơm hiện ngay ở giây 1,9.
+GD-211 đã được Lead cho làm: về tới nơi thì bình cạn, nút bơm hiện ngay ở giây 1,9.
+
+## Chỗ bơm Oxy (GD-211)
+
+Ảnh phác: `art/C/45-cong-tram/to-bom.png`, thử chuyển động: `bom-thu.webp`.
+
+- **Chỗ đặt:** góc phải dưới của Cửa khí, thay hai bình khí, hộp máy và cuộn dây đang có, nối vào ống trên vách. Trạm bơm to hơn đồ cũ, gd-world và Dev kiểm lại lối đi và vật cản.
+- **Cột kính cao gần bằng người**, năm vạch chia. Mức trong cột là Oxy trong bình của người chơi, dâng từ cạn tới đầy trong 2 giây. Màu xanh Oxy, giống thanh Oxy lúc bay.
+- **Giữ nút:** ống nối từ trạm vào bộ đồ, rung nhẹ, cần bơm gạt xuống, bọt khí nổi lên. Thả tay thì mức đứng yên, bấm lại đi tiếp từ đó.
+- **Đầy:** đèn nhỏ đổi sang xanh, một tiếng "tách", ống tự rút về móc trong 0,3 giây.
+- **Điện thoại:** ở khung trong trạm hiện nay cột kính chỉ cao khoảng 40 px màn. Đang bơm thì máy quay lại gần khoảng 1,6 lần, ô nhiệm vụ gập lại, và nút "Giữ để bơm" có thanh dâng cùng cột kính.
+- **Lớp cần khi vẽ kỹ:** trạm bơm với cột rỗng, nước trong cột vẽ bằng code, mặt kính phía trước, cần bơm hai tư thế, ống trên móc và ống đang nối.
 
 ## Luật chung
 
