@@ -590,6 +590,17 @@ html.cham .ui-goc.dt-may .nut-menu.muc-dau{--giua:calc(var(--u)*15);min-height:c
 html.cham .ui-goc.dt-may .nut-menu.muc-dau b{line-height:calc(var(--u)*30)}
 html.cham .ui-goc.dt-may .nut-menu.muc-dau small{margin:calc(var(--u)*3) 0 0;line-height:calc(var(--u)*16)}
 }
+/* GD-196: Thế giới mới và Cách chơi trên điện thoại, cỡ theo px thật. Neo đỉnh và đáy nên đủ chỗ ở mọi chiều cao. */
+html.cham .ui-goc.dt-may .ui-mo-dau>h1:not(.menu-logo){top:calc(var(--u)*4);left:0;width:100%;text-align:center;line-height:1.5;font-size:calc(var(--u)*18)}
+html.cham .ui-goc.dt-may .ui-mo-dau .cac-the{top:calc(var(--u)*36);height:auto;bottom:calc(env(safe-area-inset-bottom)*var(--px) + var(--u)*78);gap:calc(var(--u)*8)}
+html.cham .ui-goc.dt-may .the-nguoi{gap:calc(var(--u)*2);padding:calc(var(--u)*6)}
+html.cham .ui-goc.dt-may .the-nguoi b{font-size:calc(var(--u)*14)}
+html.cham .ui-goc.dt-may .ui-mo-dau .giong{left:0;width:100%;top:auto;margin:0;bottom:calc(env(safe-area-inset-bottom)*var(--px) + var(--u)*56);line-height:1.4;font-size:calc(var(--u)*13)}
+html.cham .ui-goc.dt-may .ui-mo-dau .di{top:auto;bottom:calc(env(safe-area-inset-bottom)*var(--px) + var(--u)*3)}
+html.cham .ui-goc.dt-may .ui-mo-dau .di .ui-nut{min-height:calc(var(--u)*48)!important;flex:none;width:max(400px,calc(var(--u)*126));padding-block:0;font-size:calc(var(--u)*20)}
+html.cham .ui-goc.dt-may .ui-mo-dau .giua-phim.dt-cach{top:calc(var(--u)*36);max-height:none;bottom:calc(env(safe-area-inset-bottom)*var(--px) + var(--u)*3)}
+html.cham .ui-goc.dt-may .ui-mo-dau .ui-thanh-day{bottom:calc(env(safe-area-inset-bottom)*var(--px) + var(--u)*3);height:auto;padding-inline:calc(env(safe-area-inset-right)*var(--px) + var(--u)*8)}
+html.cham .ui-goc.dt-may .ui-mo-dau .ui-thanh-day button{min-height:calc(var(--u)*48)!important;min-width:calc(var(--u)*64);justify-content:center;font-size:calc(var(--u)*14)}
 @keyframes ui-dap-denh{from{transform:translateY(-8px)}to{transform:translateY(8px)}}
 .the-tiep{position:relative;display:flex;align-items:center;gap:22px;width:100%;min-height:128px;padding:16px 20px;font:inherit;text-align:left;color:var(--ui-chu);background:var(--ui-panel);border:4px solid var(--ui-amber);border-radius:16px}
 button.the-tiep{cursor:pointer}
