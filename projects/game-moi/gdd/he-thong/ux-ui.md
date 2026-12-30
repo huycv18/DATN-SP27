@@ -556,7 +556,7 @@ flowchart LR
 | Bản đồ lớn | Cũng là X, trên điện thoại ở góc phải trên, máy tính đóng cùng đường Esc |
 | Nút Chạy (trạm, màn chạm) | Giữ để chạy, thả là đi bộ. Không còn bật tắt |
 | Ô nhiệm vụ | Hình của món còn thiếu (đủ rồi thì hình khoang cần tới) và câu việc, dòng đếm "có/cần" tối đa 3 món. Chạm (hoặc Enter) thì mở cách làm: hình món thiếu, mũi tên, hình khoang, một câu. Chạm lần nữa thì gập |
-| Câu cách làm (PROPOSED, GDM duyệt) | Cửa khí: "Theo vệt sáng ra Cửa khí, bay ra nhặt đồ." Ngủ: "Theo vệt sáng tới giường rồi ngủ." Khoang khác: "Theo vệt sáng tới khoang này." Không có đích: "Giờ chưa cần đi đâu." |
+| Câu cách làm (GDM duyệt) | Cửa khí: "Theo vệt sáng ra Cửa khí, bay ra nhặt đồ." Ngủ: "Theo vệt sáng tới giường rồi ngủ." Khoang khác: "Theo vệt sáng tới khoang này." Không có đích: "Giờ chưa cần đi đâu." |
 | Việc mới | Ô nảy một lần kèm tiếng và gập lại. Giảm chuyển động thì không nảy. Tải lại trang không nảy |
 | Nút Ngủ | Buổi sáng, chiều còn việc khác thì là nút phụ (nhỏ, không cam). Tới lúc ngủ mới cam |
 | Chữ điện thoại | Sàn 13 px |
