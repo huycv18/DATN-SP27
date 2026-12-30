@@ -51,7 +51,7 @@ export function veDauVe(g, ctx, view) {
   const chan = cam.toScreen(pl.x, pl.z, 0), tam = cam.toScreen(pl.x, pl.z, 0.6);
   const goc = Math.atan2(dich.y - chan.y, dich.x - chan.x);
   const c = choDau(tam, goc, mayManCham() ? pxMay() : 1.6, 44 * s, vungAn(), oHud(g.canvas));
-  g.globalAlpha = giam ? 1 : 0.65 + 0.35 * Math.cos(view.time * Math.PI * 2 * (d.bac + 1));
+  g.globalAlpha = giam ? 1 : 0.8 + 0.2 * Math.cos(view.time * Math.PI * 2 * (d.bac + 1)); // đáy 0,6 để dấu không chìm vào cảnh (HUD-23)
   g.translate(c.x, c.y);
   g.save();
   g.rotate(goc);
