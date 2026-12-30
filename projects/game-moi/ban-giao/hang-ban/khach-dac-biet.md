@@ -2,19 +2,19 @@
 
 PROPOSED, gd-story soạn, chờ Lead đọc. Chưa sửa cot-truyen.md. Món và độ khó chờ gd-quan.
 
-## Khách VIP đầu tiên: Fizzo (Lead chốt 2026-12-29: "Lấy ông trùm tên lửa nhé")
+## Khách VIP: Fizzo và Dobu (Lead chốt 2026-12-30: "nhại rõ hơn, làm cả hai")
 
-PROPOSED, gd-story soạn. Lead muốn người đầu tiên vui. Moa, Nuri, Hoku cất lại nguyên ở phần sau.
+PROPOSED, gd-story soạn lại theo GD-195, chờ Lead đọc. Chưa vào game, chưa lồng tiếng. Moa, Nuri, Hoku cất nguyên ở phần sau.
 
-Cả hai là Oru mới giàu, nhân vật gốc, chỉ mượn kiểu tính cách. **Đề xuất làm Fizzo trước:** trò cười nằm ngay ở hình (tàu cháy đen mà vẫn bán vé) và Ingrid có việc để làm.
+Cả hai là Oru mới giàu, nhân vật gốc. Chỉ nhại tính cách và đồ vật: không tên, mặt, câu cửa miệng, logo, công ty hay chính trị thật.
 
 | | A. Fizzo | B. Dobu |
 |---|---|---|
-| Kiểu người | Ông trùm tên lửa, thất bại nào cũng gọi là thắng | Vua chốt kèo, cái gì của mình cũng nhất |
+| Kiểu người | Trùm tên lửa: hẹn "năm sau" mãi, nổ vẫn là thành công, cái gì cũng đòi mua | Vua chốt kèo: cái gì cũng to nhất, kèo nào cũng thắng, gắn tên lên mọi thứ |
 | Nói muốn | Lõi đẩy mạnh nhất bãi vỡ | Một thứ to nhất |
 | Thật ra cần | Một người dám nói thật | Một người thích mình không vì tiền |
 | Vì sao chỉ Ember | Người trạm đèn chưa biết nể ông | Người trạm đèn không biết ông giàu |
-| Món (gd-quan quyết) | Lõi đẩy đặt riêng: 1 Arc Eel, 3 đồ Trái Đất, 1 bo mạch | Tấm chắn nhiệt cỡ lớn: Skitter Ray 3 sao, mảnh vỏ |
+| Món | Lõi đẩy đặt riêng: 1 Arc Eel, 3 đồ Trái Đất, 1 bo mạch | Đề xuất: bảng tên khổng lồ chịu nhiệt (Skitter Ray 3 sao, mảnh vỏ), gd-quan quyết |
 | Nhận xong | Bớt bán vé, mỗi lần nổ lại mang bản vẽ tới hỏi Ingrid | Ghé chỉ để ngồi, vẫn cãi là mình ghé vì làm ăn |
 
 ### A. Fizzo
@@ -25,12 +25,12 @@ Cảnh lần đầu:
 
 | Ai | Lời |
 |---|---|
-| Fizzo | Năm sau tới Solace! Vé còn hai chỗ, một chỗ có ghế! |
-| Linh | Đuôi tàu ông đang cháy kìa. |
-| Fizzo | Đó là đèn ăn mừng. Fizzo vừa thành công ngoài dự kiến. |
-| Linh | Ông nói câu đó mấy lần rồi? |
-| Fizzo | Mười bảy. Năm nay thành công dữ lắm! |
-| Fizzo | Fizzo cần cái lõi đẩy mạnh nhất bãi. Mạnh tới mức Fizzo cũng sợ. |
+| Fizzo | Năm sau tới Solace! Năm ngoái cũng hẹn năm sau, vé vẫn xài được! |
+| Linh | Tàu ông vừa húc vô bến kìa. |
+| Fizzo | Tàu tự lái đó! Nó tự tìm ra bến. Tìm hơi mạnh. |
+| Fizzo | Đuôi cháy hả? Thành công ngoài dự kiến, lần thứ mười bảy! |
+| Fizzo | Trạm này được. Fizzo mua. Mua luôn đèn, luôn cái ghế cô đang ngồi. |
+| Fizzo | Chưa bán hả? Vậy bán Fizzo cái lõi đẩy mạnh nhất bãi. |
 | Ingrid | Ống xả lắp ngược. Đừng lắp thêm gì mạnh vào đó. |
 
 Cảnh nhận hàng:
@@ -42,29 +42,29 @@ Cảnh nhận hàng:
 | Fizzo | ...Chưa ai nói với Fizzo chữ "ngược". |
 | Ingrid | Lật lại. Siết bốn con ốc. Đừng dùng vé làm gioăng. |
 | Fizzo | Nó chạy! Nó không nổ! Fizzo hơi thất vọng. |
-| Fizzo | Năm sau tới... cái mỏ quặng gần đây. Mai Fizzo hỏi nữa được không? |
+| Fizzo | Năm sau tới mỏ quặng gần đây. Năm sau thiệt. Cô nhắc Fizzo nha. |
 
-Khi cảnh chạy qua loa trạm (tối không bán), đổi hai câu cần nhìn thấy: Linh "Trạm báo đuôi tàu ông có khói kìa.", Ingrid "Nghe tiếng là biết. Ống xả lắp ngược. Đừng lắp thêm gì mạnh."
+Khi cảnh chạy qua loa trạm (tối không bán), đổi hai câu cần nhìn thấy: Linh "Trạm báo có tàu vừa húc vô bến.", Ingrid "Nghe tiếng là biết. Ống xả lắp ngược. Đừng lắp thêm gì mạnh."
 
 Ghé khi trạm chưa có món (mỗi lần một câu):
 
 | Ai | Lời |
 |---|---|
-| Fizzo | Chưa có? Tốt! Fizzo cũng chưa sửa xong vụ nổ hôm qua. |
+| Fizzo | Chưa có? Tốt! Fizzo cũng chưa sửa xong vụ nổ hôm qua. Năm sau sửa. |
 | Fizzo | Fizzo không giục. Fizzo chỉ bán trước vé ngày giao hàng. |
-| Fizzo | Làm nhanh lên, tàu Fizzo sắp hết chỗ để cháy rồi! |
+| Fizzo | Bán trạm cho Fizzo đi, Fizzo tự làm. Hai tuần xong. Chắc vậy. |
 
 Ghé sau khi đã xong:
 
 | Ai | Lời |
 |---|---|
 | Fizzo | Ba ngày không nổ! Khách tưởng Fizzo nghỉ làm. |
+| Fizzo | Fizzo bật tự lái, nó đậu đúng bến luôn! ...Bến của người ta. |
 | Fizzo | Fizzo hỏi ống này lắp chiều nào. Fizzo biết hỏi rồi đó! |
-| Fizzo | Vé tới Solace đổi thành vé tới mỏ quặng. Vẫn bán hết! |
 
 Một dòng trong Sổ tay:
 
-> Fizzo. Chủ hãng tên lửa. Số lần phóng: 18. Số lần gọi là thành công: 18.
+> Fizzo. Phóng 18 lần, thành công 18 lần. Tới nơi: năm sau.
 
 Nhịp trong cảnh nhận, trước câu "Nó chạy!" (món có đồ Trái Đất):
 
@@ -75,31 +75,51 @@ Nhịp trong cảnh nhận, trước câu "Nó chạy!" (món có đồ Trái Đ
 | Linh | ...Có người bán. |
 | Fizzo | Thầy! |
 
-### B. Dobu (cất cho chương sau)
+### B. Dobu
 
-Ngoại hình cho họa sĩ: Oru to bè, áo khoác vai rộng gấp đôi người, tàu mạ vàng tróc từng mảng, ngón nào cũng đeo đai ốc mạ vàng như nhẫn.
+Ngoại hình cho họa sĩ: Oru to bè, tóc vàng vuốt dựng như ngọn sóng, cà vạt dài chấm đất, áo vai rộng gấp đôi người, tàu mạ vàng tróc sơn đề tên DOBU thật to.
 
 Cảnh lần đầu:
 
 | Ai | Lời |
 |---|---|
-| Dobu | Trạm nhỏ quá. Nhỏ nhất Dobu từng thấy. Dobu thích, nó kỷ lục! |
-| Dobu | Dobu cần một thứ to nhất. Thứ gì cũng được, miễn to. |
-| Linh | Ngân sách bao nhiêu ạ? |
-| Dobu | Một trăm! Không, thấp quá. Hai trăm! Dobu không nhận dưới hai trăm. |
-| Ingrid | ...Được. Hai trăm. |
-| Dobu | Ha! Lại thắng. Không ai ép giá nổi Dobu. |
+| Dobu | Dobu tới rồi! Cuộc cập bến lớn nhất lịch sử. Ai cũng nói vậy. |
+| Linh | Ai đâu? Tối nay bến trống mà. |
+| Dobu | Trống kỷ lục! Trạm nhỏ quá, sơn chữ DOBU lên là to liền. |
+| Dobu | Dobu cần thứ to nhất. To hơn cái to nhất hôm qua, cũng của Dobu. |
+| Ingrid | Hai trăm Tally. |
+| Dobu | Hai trăm? Xúc phạm! Bốn trăm! Ha, Dobu lại thắng. Thắng đậm! |
 
 Cảnh nhận hàng:
 
 | Ai | Lời |
 |---|---|
-| Dobu | To thật. To hơn cửa tàu Dobu. Dobu không đem về được. Tuyệt! |
+| Dobu | To thật! Không lọt cửa tàu Dobu luôn. Tuyệt! Tên nó là Dobu. |
 | Dobu | Trả gấp đôi. Giờ thì mấy người phải thích Dobu gấp đôi. |
 | Ingrid | Tiền thừa cầm về. Tôi không bán cái đó. |
 | Dobu | Vậy... mấy người ghét Dobu hả? |
 | Linh | Ghét thì ai nấu cho ông ăn? Ngồi xuống đi, canh nguội bây giờ. |
 | Dobu | Canh này nhỏ quá. ...Cho Dobu chén nữa. |
+
+Ghé khi trạm chưa có món (mỗi lần một câu):
+
+| Ai | Lời |
+|---|---|
+| Dobu | Chưa có? Dobu chờ được. Dobu chờ giỏi nhất, chưa ai chờ vậy. |
+| Dobu | Dobu sơn tên sẵn lên chỗ sẽ để nó rồi. Sơn lớn. Đừng chùi. |
+| Dobu | Làm lâu cũng được. Dobu tuyên bố trước: vụ này Dobu thắng rồi. |
+
+Ghé sau khi đã xong:
+
+| Ai | Lời |
+|---|---|
+| Dobu | Dobu khoe khắp bãi. Họ hỏi to cỡ nào. Dobu nói: to hơn. |
+| Dobu | Dobu ghé vì làm ăn. Canh chín chưa? Làm ăn là phải có canh. |
+| Dobu | Cái chén này Dobu không đề tên đâu. ...Đề nhỏ thôi. |
+
+Một dòng trong Sổ tay:
+
+> Dobu. Nhiều thứ to nhất. Thích một chén canh cỡ thường.
 
 Dấu hiệu để tự hiểu: Fizzo nhìn quanh chờ người khen trước khi tự cười. Dobu hạ giọng khi không nói về tiền, và lần sau tới sớm hơn giờ hẹn.
 
