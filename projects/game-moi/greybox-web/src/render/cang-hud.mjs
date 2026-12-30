@@ -781,7 +781,10 @@ export function veChuCang(g, cam, ctx, tauO, tayO = null, duoiNguoi = (ve) => ve
     return { x, y, yDt, w };
   })();
   const giuCho = dt && choViec && xep(trongMan(choViec.x, choViec.w), choViec.yDt, choViec.w, 92 * fThe);
-  const chon = dt ? tauTrongTam(m, t) : null;
+  // Điện thoại đang hiện bảng mở khóa: đơn của dock đó thu về nhãn nhỏ, bỏ dòng chữ đỏ, khỏi chồng ba thứ lên nhau (GD-210).
+  const moKhoa = dt && m.the?.cho === 'dock' ? m.the.i : null;
+  const gan = dt ? tauTrongTam(m, t) : null;
+  const chon = gan === moKhoa ? null : gan;
   const bongO = m.tau.map((tau, i) => {
     if (!tau?.bong || (i === chon && tau.dichVu)) return null;
     const o = oBong(at(tauO[i], 1), dt, px);
@@ -815,7 +818,7 @@ export function veChuCang(g, cam, ctx, tauO, tayO = null, duoiNguoi = (ve) => ve
 
   // Trạng thái dock nằm trên sàn, dưới vòng đậu. Dock 3 có tàu ở ngay dưới nên chữ nằm trên vòng.
   duoiNguoi(() => m.dock.forEach((d, i) => {
-    if (!d.chu || !hien(layout.docks[i])) return;
+    if (!d.chu || i === moKhoa || !hien(layout.docks[i])) return;
     const s = at(layout.docks[i]);
     chu(g, d.ket ? `▲ ${d.chu}` : d.chu, s.x, s.y + (i === 2 ? -1 : 1) * (0.57 * k + 18 * f), { co, canh: 'center', mau: d.ket ? NGUY : MAU.chu });
   }));

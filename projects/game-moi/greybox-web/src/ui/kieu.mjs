@@ -489,12 +489,12 @@ html.cham .ui-goc.dt-may :is(.ui-neo,.ui-thoai,.ui-tinh-day) .ui-nut{z-index:0;b
 html.cham .ui-goc.dt-may :is(.ui-neo,.ui-thoai,.ui-tinh-day) .ui-nut::before{content:'';position:absolute;z-index:-1;inset:0;border:0 solid transparent;border-image:var(--dt-nut-thuong) 44 fill / calc(22px*var(--px)) / calc(5px*var(--px)) round}
 html.cham .ui-goc.dt-may :is(.ui-neo,.ui-thoai,.ui-tinh-day) .ui-nut:active::before{border-image-source:var(--dt-nut-bam)}
 html.cham .ui-goc.dt-may .ui-nut.khung-dt{z-index:0;background:none;border:0;border-image:none;box-shadow:none;color:var(--ui-muc)}
-html.cham .ui-goc.dt-may .ui-nut.khung-dt::before{content:'';position:absolute;z-index:-1;inset:0;border:0 solid transparent;border-image:var(--dt-nut-thuong) 44 fill / calc(22px*var(--px)) / calc(5px*var(--px)) round}
-html.cham .ui-goc.dt-may .ui-nut.khung-dt:active::before{border-image-source:var(--dt-nut-bam)}
+html.cham .ui-goc.dt-may .ui-nut.khung-dt::before{content:'';position:absolute;z-index:-1;inset:0;border:0 solid transparent;border-image:var(--dt-nut-thuong) 44 fill / calc(22px*var(--px)) / calc(5px*var(--px)) round;border-radius:calc(12px*var(--px));background:var(--ui-lot-cam)} /* màu lót: mảnh khung rơi vào px lẻ thì không hở nền */
+html.cham .ui-goc.dt-may .ui-nut.khung-dt:active::before{border-image-source:var(--dt-nut-bam);background:var(--ui-lot-cam-bam)}
 html.cham .ui-goc.dt-may .ui-nut.khung-dt:disabled::before{width:auto;height:auto;background:none;border-image-source:var(--dt-nut-khoa)}
 html.cham .ui-goc.dt-may .ui-nut.khung-dt.phu{color:var(--ui-trang)}
-html.cham .ui-goc.dt-may .ui-nut.khung-dt.phu::before{border-image-source:var(--dt-nut-vai-thuong)}
-html.cham .ui-goc.dt-may .ui-nut.khung-dt.phu:active::before{border-image-source:var(--dt-nut-vai-bam)}
+html.cham .ui-goc.dt-may .ui-nut.khung-dt.phu::before{border-image-source:var(--dt-nut-vai-thuong);background:var(--ui-lot-phu)}
+html.cham .ui-goc.dt-may .ui-nut.khung-dt.phu:active::before{border-image-source:var(--dt-nut-vai-bam);background:var(--ui-lot-phu-bam)}
 /* Bỏ qua, Tắt gợi ý là nút phụ: khung như nút Đóng của màn điện thoại, không tranh chú ý với lời. */
 html.cham .ui-goc.dt-may :is(.ui-thoai,.ui-tinh-day) .ui-nut{color:var(--ui-trang)}
 html.cham .ui-goc.dt-may :is(.ui-thoai,.ui-tinh-day) .ui-nut::before{border-image-source:var(--dt-nut-vai-thuong)}
