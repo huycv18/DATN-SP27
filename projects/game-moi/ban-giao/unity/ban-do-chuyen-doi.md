@@ -1258,7 +1258,7 @@ Phòng (mã): "Buồng ngủ đông", "Kho", "Trung tâm kết nối", "Cửa kh
 
 Câu mục tiêu chính (mã, `mucTieuLuc`):
 - "Về buồng ngủ đông để qua ngày", "Đủ đồ rồi. Đi sửa X", "Tối: bán hàng, đi đêm hoặc đi ngủ"
-- "Ra cảng, giao đơn đầu cho Tikko", "Ngủ một giấc ngắn chờ cảng mở", "Ra Cửa khí kiếm đồ sửa Khoang neo"
+- "Ra cảng, giao đơn đầu cho Tikko", "Ngủ một giấc ngắn chờ cảng mở", "Ra cửa khí nhặt đồ về sửa neo"
 - "Vào Cinder, kéo buồng Ingrid về", "Ra ngoài kiếm đồ sửa Xưởng", "Vào Cinder, kéo buồng Linh về"
 - "Chế Bộ kích nguồn ở Xưởng", "Ra ngoài kiếm đồ chế Bộ kích nguồn", "Ra ngoài kiếm đồ sửa X"
 - "Mua Van tiết lưu ở Shop", "Kiếm Tally để mua Van tiết lưu", "Kiếm vật liệu lắp Động cơ"

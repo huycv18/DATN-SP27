@@ -92,7 +92,7 @@ Ví dụ: "Con Arc Eel lao tới, tôi Dash ngang, trượt qua đúng lúc răn
 3. Hao môi trường: vùng môi trường xấu nhân hao nền. Hệ số tham chiếu: thường 1, xuống cấp 2,5, khắc nghiệt 4 (REFERENCE, `EnvironmentProfile`). Suit giảm hệ số này bao nhiêu là TBD (`SuitStats.EnvironmentResistanceProfileID`, TBD-19). Vùng đã mở luôn vào được, trang bị thấp chỉ làm đắt (LOCKED D-EXP-46). Một sự kiện không bị tính hai lần.
 4. Cộng thêm theo hành động: Dash trừ 4 Oxy. Kéo vật nhân hao (mục 2.5). Trúng đòn hoặc chạm hazard trừ thẳng số Oxy của đòn đó sau khi Suit giảm. Số sát thương do `combat-driftlife.md` và `map.md` đặt. Phản ứng trúng đòn khác nhau theo loại đòn (LOCKED D-EXP-24, chi tiết TBD-14).
 5. Oxy không âm và không vượt dung lượng.
-6. Không tự hồi khi đứng yên (LOCKED D-EXP-04). Ngoài chuyến, về trạm thì Oxy đầy (REFERENCE). Trong chuyến chỉ có ba nguồn, đều hữu hạn:
+6. Không tự hồi khi đứng yên (LOCKED D-EXP-04). Ngoài chuyến, về trạm thì bình giữ mức còn lại, người chơi tự bơm ở Cửa khí ([tram-va-cang.md](tram-va-cang.md) T39, LOCKED Lead 2026-12-30). Trong chuyến chỉ có ba nguồn, đều hữu hạn:
 
 | Nguồn | Cách dùng | Số | Nhãn |
 |---|---|---|---|
@@ -102,7 +102,7 @@ Ví dụ: "Con Arc Eel lao tới, tôi Dash ngang, trượt qua đúng lúc răn
 
 7. Bình Oxy nhỏ: chỉ tự dùng. Hủy khi trúng đòn, thả phím hoặc Dash (bình chưa tiêu). Không dùng khi Ngạt (LOCKED D-EXP-06) hoặc khi Oxy đã đầy. Lần dùng chạm trần 25% hay dung lượng thì chỉ hồi phần còn lại và bình vẫn tiêu.
 8. Cache: mỗi người giữ riêng, số lần hữu hạn. Cache dùng chung hay mỗi người một phần khi co-op là TBD-05. Cache do `map.md` đặt.
-9. Cảnh báo theo ngưỡng dung lượng (LOCKED D-EXP-05, ngưỡng PROTOTYPE `OxyWarningProfile`). Game không vẽ đường về, không ước lượng Oxy cần để về, không ép rút (LOCKED D-EXP-05, D-EXP-49). Người chơi tự đọc bản đồ và tự quyết.
+9. Cảnh báo theo ngưỡng dung lượng (LOCKED D-EXP-05, ngưỡng PROTOTYPE `OxyWarningProfile`). Game không vẽ đường về, không ước lượng Oxy cần để về, không ép rút (LOCKED D-EXP-05, D-EXP-49). Từ 50% Oxy có dấu chỉ hướng thẳng về (HUD-23 ở ux-ui.md, LOCKED Lead 2026-12-30). Người chơi tự chọn đường và tự quyết.
 
 | Ngưỡng | Hiển thị | Âm |
 |---|---|---|
@@ -121,7 +121,7 @@ Ví dụ: "Còn đỏ nhấp nháy. Tôi nhìn bản đồ, hành lang về còn
 1. Oxy về 0 là thất bại ngay, không có Ngạt (LOCKED D-EXP-06).
 2. Màn chọn giữ đúng 1 đơn vị vật phẩm trong Cargo (một đơn vị, không phải cả chồng). Phần loot thường còn lại mất hẳn (LOCKED D-EXP-07). Cách chọn và thời gian chọn là TBD-06.
 3. Không mất: trang bị đã sở hữu, nâng cấp, kho chung, Tally, ghi chép truyện. Không phí, không nợ. Vật nhiệm vụ không mất vĩnh viễn, lấy lại được (LOCKED D-EXP-07, `RespawnLostQuestItem`).
-4. Đơn vị đã giữ vào kho khi nhóm kết thúc chuyến (Solo là ngay lúc đó). Nhân vật về trạm, Oxy đầy. Pha trong ngày đã dùng (K22).
+4. Đơn vị đã giữ vào kho khi nhóm kết thúc chuyến (Solo là ngay lúc đó). Nhân vật về trạm với bình 0, bơm ở Cửa khí trước chuyến sau (T39). Pha trong ngày đã dùng (K22).
 
 ```mermaid
 stateDiagram-v2
@@ -473,7 +473,7 @@ Thứ tự xử lý mỗi khung vật lý (REFERENCE): nhận input, cập nhậ
 | Bay | Bộ đẩy phụt ngược hướng, thân nghiêng 10 độ | Xì nhẹ theo tốc độ | "Bay" | Cao |
 | Tự hãm khi thả tay | Chân văng tới, thân ngả ngược, phụt ngược một nhịp, mạnh theo tốc độ | Xì ngắn | Không có bài gợi ý | Cao |
 | Dash | Vệt mờ, phụt lớn | Vút ngắn | "Dash tốn Oxy" | Cao |
-| Oxy thấp | Thanh đổi màu theo ngưỡng 50, 25, 10 (không có vạch gợi đường về) | Bíp theo ngưỡng | Gợi ý lần đầu ở 25%: xem bản đồ để tìm lối về | Cao |
+| Oxy thấp | Thanh đổi màu theo ngưỡng 50, 25, 10 (không có vạch đủ để về), từ 50% có dấu chỉ về HUD-23 | Bíp theo ngưỡng | Gợi ý lần đầu ở 50%: câu T62 và dấu HUD-23 | Cao |
 | Trúng đòn | Phản ứng khác nhau theo loại đòn, Oxy tụt thấy được | Theo đòn | Không | Cao |
 | Ngạt | Viền tối, đồng hồ vòng, co người. Đồng đội thấy chỉ báo vị trí | Thở yếu, tim đập | "Chờ chia Oxy hoặc tới hành lang" | Cao |
 | Chia Oxy | Dây sáng nối hai bộ đồ, hạt chạy theo chiều Oxy, đồng hồ đổi màu khi đang dừng | Tiếng nạp ấm | "Đang chia Oxy" | Cao |
@@ -596,3 +596,4 @@ Số người đổi mật độ, HP, Capture Resistance, boss và số tàu b�
 | 2026-12-25 | GD-116: cầm hai tay, Plasma Rifle mỗi lần nhấn một phát (2.4.2). Tốc độ bay và Dash không đổi | Lead chốt dáng bảy vũ khí | gd-combat |
 | 2026-12-29 | GD-172: bỏ phanh (nút, Space, LT, trạng thái). Thả tay tự hãm 16 u/s2 (từ 12), có động tác hãm. Tiêu chí dừng đúng chỗ đổi thành thả tay, cách đích 0,7 u | Lead 2026-12-29, đợt 74 | gd-character |
 | 2026-12-29 | GD-179, từ bản 148: Oxy hao theo quãng cách trạm (2.2 ý 2b), bình 360 và 480, Suit cấp 1 bớt một nửa phần hao thêm, ngưỡng dấu báo trên HUD | Lead đồng ý, `production/reports/2026-12-29-gd179-oxy-va-do-toi.md` | gd-world |
+| 2026-12-30 | GD-211: về trạm không tự đầy Oxy, bơm tay ở Cửa khí | Lead "Cho bơm tay" | gd-character |

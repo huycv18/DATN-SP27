@@ -15,7 +15,7 @@ Giao diện gồm màn trong trạm, HUD ngoài không gian, bốn màn của Gi
 | Khung hình | 16:9, khung chuẩn 1920x1080 (2026-12-26). Màn rộng hơn thì cảnh phủ ra hai bên tới 3:1, chiều cao nhìn thấy giữ nguyên, HUD bám mép thật (GD-152, 2026-12-29). Số px trong tài liệu này ghi theo khung 1280x720, nhân 1,5 ra khung chuẩn. Lề an toàn 5% (64 x 36 px) cho HUD, màn đầy 3% (mục 2.14) | REFERENCE |
 | Cỡ chữ | Thân chữ tối thiểu 12 px ở 720p, chọn 90%, 100%, 110%, 125% | PROPOSED, theo bản web |
 | Chỉ số sống ngoài không gian | Chỉ Oxy. Không HP, stamina, thanh nhiệt của người chơi, không thanh HP boss | LOCKED D-EXP-30, khung K1 |
-| Cảnh báo Oxy | Theo ngưỡng, không tính đường hay Oxy cần để về | LOCKED D-EXP-05 (nguyên văn còn đối chiếu ở TBD-04) |
+| Cảnh báo Oxy | Theo ngưỡng, không tính đường hay Oxy cần để về. Từ 50% có dấu chỉ hướng về (HUD-23) | LOCKED D-EXP-05 (nguyên văn còn đối chiếu ở TBD-04) |
 | Ngưỡng cảnh báo | 50%, 25%, 10% dung lượng | PROTOTYPE (config OxyWarningProfile) |
 | Cargo | Danh sách có cuộn (2026-12-26, thay lưới 6 x 4), 4 ô Equipment riêng phía trên, giới hạn duy nhất là kg | Danh sách PROPOSED, còn lại LOCKED D-EXP-41A |
 | Toolbelt | 4 ô cố định: ô 1 Plasma Tether, 3 ô tự chọn | LOCKED D-EXP-38, D-EXP-40 |
@@ -215,14 +215,15 @@ Luật chơi của Oxy, ngạt, Cargo và Toolbelt nằm ở [nguoi-choi.md](ngu
 | HUD-15 | Bình Oxy mang theo | Cạnh HUD-01 | Khi có bình hoặc đã dùng bình | Số bình còn (tối đa 2 mỗi chuyến) và "Còn hồi được {n} Oxy" theo trần tổng 25% (REFERENCE). Đạt trần hiện chữ riêng. Đang giữ phím dùng có vòng 1,5 giây (REFERENCE) | Số, vòng |
 | HUD-19 | Minimap | Trên phải | Luôn | Vùng đã khám phá quanh người chơi, Recovery Corridor khi trong khung, đồng đội, Beacon và POI đã phát hiện, Landmark đã biết. Không đánh dấu tài nguyên hay sinh vật thường, không chỉ đường (LOCKED D-EXP-49). Bán kính và tỷ lệ TBD-10 | Hình riêng từng loại dấu |
 | HUD-07 | Đồng đội | Mép trái | Từ 2 người | Mỗi người một hàng: hình slot (▽ ○ □ ◇), tên, thanh Oxy nhỏ, tất cả theo màu slot, trạng thái: Ngạt kèm đồng hồ vòng, Đang được chia Oxy, Đã thoát, Đã chết, Giữ chỗ | Hình slot, chữ trạng thái |
-| HUD-06 | Chỉ báo ngoài màn | Mép màn | Khi nguồn ở ngoài khung hình | Đồng đội (hình slot, đang ngạt thêm biểu tượng ngạt), ping, đòn sắp đánh và hazard đang tới. Không có mũi tên tài nguyên, lối thoát, Ember hay Beacon, hướng về chỉ xem ở Minimap (LOCKED, Lead duyệt 2026-12-23) | Hình riêng từng loại |
+| HUD-06 | Chỉ báo ngoài màn | Mép màn | Khi nguồn ở ngoài khung hình | Đồng đội (hình slot, đang ngạt thêm biểu tượng ngạt), ping, đòn sắp đánh và hazard đang tới. Không có mũi tên mép màn về tài nguyên, lối thoát, Ember hay Beacon (LOCKED, Lead duyệt 2026-12-23). Hướng về khi Oxy từ 50% là HUD-23, ở cạnh người | Hình riêng từng loại |
+| HUD-23 | Dấu chỉ về | Cạnh người | Oxy từ 50%, ngoài không gian | Một mũi chỉ về cửa Ember hoặc Beacon gần hơn, đổi màu ở 25% và 10% (mục "Dấu chỉ về") | Nhịp nháy hoặc cỡ, hình đích |
 | HUD-20 | Phản hồi đang bắt | Quanh con vật đang giữ | Khi Plasma Tether đang bắt | Xem bảng trạng thái bên dưới. Không minigame tách rời, không thanh năng lượng (LOCKED D-EXP-15, D-EXP-20) | Nét liền, nét đứt, rung, chữ, âm |
 | HUD-09 | Thông báo nhặt | Phải | Khi nhặt | Tối đa 3 dòng, gộp loại, kèm kg cộng thêm. Không đủ kg thì hiện "Đầy kg" ngay trên vật | Chữ |
 | HUD-10 | Lời nhắc thao tác | Cạnh nhân vật | Khi có đích tương tác | Phím theo thiết bị và động từ ngắn. Node quá cứng so với dụng cụ hiện "Cần dụng cụ tốt hơn" (LOCKED D-EXP-12). Cửa khóa chìa hiện "Cần {tool} để mở" | Chữ, glyph phím |
 | HUD-14 | Vòng thao tác giữ | Quanh nhân vật | Khi giữ mở container, kéo, chia Oxy, trao đồ, lấy Oxy, bắt tay, kích Recall, dùng bình | Vòng đầy dần, chữ nêu cách hủy | Vòng, chữ |
 | HUD-11 | Tên khu và môi trường | Trên giữa | Qua ranh khu | Tên khu hiện 2 giây | Chữ |
 | HUD-13 | Mục tiêu | Dưới Minimap | Chương 1 | Một dòng mục tiêu hiện tại của Sổ tay | Chữ |
-| HUD-22 | Quãng cách tới trạm | Cạnh HUD-01 | Ngoài không gian, ẩn trong Cinder | Hình cửa khí và "{n} m". 1 u là 1 m, làm tròn 5 m, đo đường thẳng tới cửa khí. Không mũi tên, không ước lượng Oxy để về (LOCKED D-EXP-05, D-EXP-49). Co-op: mỗi người thấy số của mình | Hình, số |
+| HUD-22 | Quãng cách tới trạm | Cạnh HUD-01 | Ngoài không gian, ẩn trong Cinder | Hình cửa khí và "{n} m". 1 u là 1 m, làm tròn 5 m, đo đường thẳng tới cửa khí. Không ước lượng Oxy để về (LOCKED D-EXP-05, D-EXP-49). Hướng về xem HUD-23. Co-op: mỗi người thấy số của mình | Hình, số |
 | HUD-08 | Số ping còn | Dưới phải | Khi có ping đang hiện | "Ping {n}" | Chữ |
 | HUD-16 | Bánh ping | Quanh nhân vật | Khi giữ phím ping | Bốn ô có biểu tượng và chữ. Thả mà chưa chọn là hủy. Không dừng thời gian | Biểu tượng, chữ |
 
@@ -265,6 +266,22 @@ Trạng thái ngạt và Chia Oxy (chỉ co-op, LOCKED D-EXP-06, D-EXP-60, khung
 - Hết đồng hồ: người đó chết, sang UI-35 rồi UI-37, camera theo đồng đội còn sống, không tương tác (LOCKED D-EXP-57).
 
 Boss: không thanh HP, không bộ đếm, không bảng phase hay số neo đã phá trên HUD (LOCKED D-EXP-30, Lead duyệt 2026-12-23). Tiến độ đọc bằng điểm neo vỡ, vết thương, animation, âm và đổi hành vi. Yêu cầu art ở [combat-driftlife.md](combat-driftlife.md).
+
+#### Dấu chỉ về (HUD-23, GD-208, LOCKED Lead 2026-12-30, bản 161)
+
+Lead nới luật "không chỉ đường về". Vẫn LOCKED: không hiện Oxy cần để về, không vẽ đường đi.
+
+| Việc | Luật |
+|---|---|
+| Hiện | Ngoài không gian, Oxy từ 50% trở xuống. Oxy hồi lên trên 50% thì tắt |
+| Chỉ tới | Đường thẳng tới cửa Ember (cửa tròn dưới sàn bến, hình đang phác), trong dấu là hình cửa. Có Beacon đã phát hiện và gần hơn cửa (đo thẳng) thì chỉ Beacon, trong dấu là hình Beacon |
+| Chỗ đặt | Một thẻ nhỏ có một mũi nhọn (tờ art-gd208-cong.png, Lead duyệt), quay quanh người mình theo hướng tính trên màn hình. Cách tâm người 70 px ở 750 x 260, đè HUD thì trượt vào gần người, không gần hơn 44 px. Không nằm ở mép màn |
+| Màu và nhịp | 50%: cam, nháy 1 lần mỗi giây. 25%: vàng, 2 lần. 10%: đỏ hồng, 3 lần. Hình giữ một, nhịp nhanh dần để đọc được không cần màu |
+| Tắt khi | Đích đang chỉ đã nằm trong khung hình, trong xác Cinder (đường thẳng xuyên tường, gồm trận Scrapmaw), đang ngạt hoặc hết Oxy, đang giữ bám (HUD-20) |
+| Co-op | Mỗi người chỉ thấy dấu theo Oxy của mình. Đồng đội vẫn theo HUD-06 |
+| Giảm chuyển động | Không nháy, dấu to dần theo mức: 100%, 115%, 130% |
+| Màn 750 x 260 | Dấu cỡ 44 px, không đè thanh Oxy, ô nhiệm vụ, Minimap, Toolbelt hay hai cần. Trùng lời nhắc HUD-10 thì lời nhắc nằm trên |
+| Bài dạy | Mũi tên bài dạy đang chỉ về cửa (T09) thì chỉ giữ một dấu. T62 nói luôn về dấu này |
 
 ### 2.6b Đọc hình khi có lớp sâu (LOCKED D-MAP-01)
 
@@ -590,11 +607,11 @@ Ngày 1 còn 5 câu dạy và 3 câu cảnh báo, mỗi câu tối đa 6 từ, m
 | T08 | Giữ {tool} tới khi vỡ | Giữ Khoan tới khi vỡ | Vỡ 1 node |
 | T09 | Bay về hành lang sáng | Bay về hành lang sáng | Về tới trạm |
 | T23 | Lấy hàng, giao cho tàu | Lấy hàng, giao cho tàu | Giao xong |
-| T62 | Oxy còn nửa. Tính đường về. | như máy tính | 8 giây |
+| T62 | Oxy còn nửa. Về lối này. | như máy tính | 8 giây |
 | T63 | Oxy sắp hết. Về ngay! | như máy tính | 8 giây hoặc đã về |
 | T60 | Xa quá bị đẩy vào | như máy tính | 8 giây |
 
-Ô mục tiêu khi cần sửa neo ghi "Sửa Khoang neo cho tàu ghé". Đây là mục tiêu, không tính là câu hướng dẫn.
+Ô mục tiêu khi cần sửa neo ghi "Sửa neo để trạm hết trôi". Đây là mục tiêu, không tính là câu hướng dẫn.
 
 Bản 149: ba câu trả tạm của bản 148 đã gỡ. Trên máy tính ô kg và ô khoan nháy, demo.run hiện đúng một ô phím Shift (RB nếu cầm tay cầm) nháy ở thanh chỉ dẫn vì không có nút Chạy.
 
@@ -692,11 +709,12 @@ Bảy hoạt động mở theo tình huống và mốc, không theo ngày hay H�
 | T12 | Mang vật liệu về làm trạm sống lại | Đứng ở Khoang neo đủ vật liệu | Vật liệu đủ hoặc thiếu từng loại | Xác nhận sửa, xem cảnh sửa | Sửa xong | K11 |
 | T60 | Ra khỏi rìa thì bị đẩy vào | Bị dòng cuốn đẩy lần đầu | Không dựng riêng | Chỉ nhìn dòng "Xa quá bị dòng cuốn đẩy vào đấy." | Sau 8 giây | map.md 2.14, PROPOSED chờ người chơi thử |
 | T61 | Hốc có dấu hiệu là vào được | Thấy miệng ngách đang mở lần đầu | Không dựng riêng | Chỉ nhìn dòng "Hốc có đèn là bên trong có đồ." | Vào ngách hoặc sau 8 giây | map.md 2.14, PROPOSED chờ người chơi thử |
-| T62 | Nửa Oxy thì tính đường về | Oxy 50% lần đầu | Không dựng riêng | Chỉ nhìn dòng "Oxy còn nửa. Tính đường về đi." | Sau 8 giây | D-EXP-05, PROPOSED chờ người chơi thử |
+| T62 | Nửa Oxy thì tính đường về | Oxy 50% lần đầu | Không dựng riêng | Chỉ nhìn dòng "Oxy còn nửa. Về lối này." và dấu HUD-23 | Sau 8 giây | D-EXP-05, PROPOSED chờ người chơi thử |
 | T63 | Còn một phần tư thì về | Oxy 25%, lần nào cũng hiện | Không dựng riêng | Chỉ nhìn dòng "Oxy sắp hết. Về ngay!" | Sau 8 giây hoặc đã về | D-EXP-05, PROPOSED chờ người chơi thử |
 | T32 | Bản đồ chỉ hiện thứ đã thấy | Chuyến sau khi sửa neo | Lối tới Cinder mở | Mở World Map | Mở 1 lần | D-EXP-49 |
 | T67 | Ban ngày có hai chuyến | Ngày 2, buổi sáng, trong trạm, lần đầu có đủ hai chuyến ban ngày | Mũi tên chỉ vào đồng hồ buổi HTR-02 | Chỉ nhìn | Sau 8 giây hoặc khi rời trạm | R02-DAY, PROPOSED |
 | T68 | Càng xa trạm, Oxy hao càng nhanh | Lần đầu cách cửa khí quá 80 m, ngoài Cinder, từ bản 148 | Số mét (HUD-22) sáng viền | Chỉ nhìn | Sau 8 giây. Một lần mỗi bản lưu | nguoi-choi.md 2.2 ý 2b |
+| T69 | Bơm Oxy trước khi ra | Lần đầu về trạm mà bình chưa đầy | Chỗ bơm ở Cửa khí sáng viền | Giữ để bơm | Bơm đầy một lần. Một lần mỗi bản lưu | tram-va-cang T39 |
 | T13 | Tether gây sát thương và giữ con vật | Driftlife đầu tiên trong tầm, sau khi đã sửa neo | Một Driftmoth, hiền | Ngắm, giữ nút dùng | Bám trúng 1 lần | D-EXP-15, D-EXP-16 |
 | T19 | Bắt sống hơn bắn chết | Vòng bắt đầu đầy lần đầu | Cùng con hoặc con kế | Giữ tới khi đầy vòng | Bắt được 1 con, hoặc sau lần chết đầu | D-C1-14 |
 | T39 | Lệch thì còn kịp kéo lại | Lần lệch đầu tiên | Không dựng riêng | Bẻ ngắm theo con vật | Kéo lại được, hoặc thoát | D-EXP-20 |
@@ -860,6 +878,8 @@ Mỗi key một dòng. Giới hạn là số ký tự tối đa của chuỗi g�
 | prompt.recall | Giữ {key} về trạm | 24 | HUD-10 |
 | prompt.extract | {key} về trạm | 18 | HUD-10 |
 | prompt.oxy_cache | Giữ {key} lấy Oxy | 24 | HUD-10 |
+| prompt.oxy_pump | Giữ {key} bơm Oxy | 24 | HUD-10 |
+| prompt.oxy_pump_go | Giữ để bơm rồi ra | 24 | UI-11 |
 | prompt.bottle | Giữ {key} dùng bình | 24 | HUD-10 |
 | prompt.need_key | Cần {tool} để mở | 28 | HUD-10 |
 | prompt.weak_tool | Cần dụng cụ tốt hơn | 24 | HUD-10 |
@@ -872,7 +892,7 @@ Mỗi key một dòng. Giới hạn là số ký tự tối đa của chuỗi g�
 | toast.goal_new | Mục tiêu mới | 16 | UI-10 |
 | toast.joined | {name} đã vào | 28 | UI-10 |
 | toast.left | {name} đã rời phiên | 32 | UI-10 |
-| toast.tally | +{n} Tally | 16 | HCH-02, hiện số và đồng Tally (GD-199) |
+| toast.tally | +{n} Tally | 16 | HCH-02 |
 | toast.ship_left | Tàu đã rời | 16 | UI-40 |
 | toast.wrong_item | Sai loại | 12 | UI-40 |
 | toast.miss | Trượt, thử lại | 16 | UI-46 |
@@ -988,12 +1008,12 @@ Mỗi key một dòng. Giới hạn là số ký tự tối đa của chuỗi g�
 | lbl.loss_warning | Nguyên liệu nạp mà không dùng sẽ mất | 40 | UI-14 |
 | lbl.confirm_load | Nạp {n} suất vào máy. Phần thừa mất | 44 | UI-54 |
 | lbl.no_undo | Không hoàn tác được | 24 | UI-54 |
-| lbl.max_value | Doanh thu tối đa {n} Tally | 32 | UI-14, chữ Tally thành đồng (GD-199) |
+| lbl.max_value | Doanh thu tối đa {n} Tally | 32 | UI-14 |
 | lbl.dock | Dock {n} | 10 | UI-40 |
 | lbl.sold_out | Hết suất | 10 | HCH-04 |
 | lbl.shift_left | Còn {m}:{s} | 16 | HCH-01 |
 | lbl.last_orders | Ngừng nhận tàu | 16 | HCH-01 |
-| lbl.tally | Tally {n} | 14 | HCH-02, hiện đồng Tally và số (GD-199) |
+| lbl.tally | Tally {n} | 14 | HCH-02 |
 | lbl.waste_near | Gần đầy | 10 | HCH-15 |
 | lbl.waste_full | Khay đầy | 20 | HCH-15 |
 | lbl.heat_hot | Máy nóng | 10 | HCH-16 |
@@ -1150,6 +1170,7 @@ Mỗi key một dòng. Giới hạn là số ký tự tối đa của chuỗi g�
 | tut.t32 | {map} mở bản đồ | 40 | T32 |
 | tut.t67 | Hôm nay bay được 2 chuyến trước khi tối | 40 | T67 |
 | tut.t68 | Càng xa trạm, Oxy hao càng nhanh. | 40 | T68 |
+| tut.t69 | Giữ {use} bơm Oxy trước khi ra | 40 | T69 |
 | toast.phase.noon | Buổi chiều | 12 | HTR-02 |
 | toast.phase.eve | Buổi tối | 12 | HTR-02 |
 | lbl.gate.morning | Chuyến sáng | 16 | UI-11 |
@@ -1194,7 +1215,7 @@ Mỗi key một dòng. Giới hạn là số ký tự tối đa của chuỗi g�
 | tut.t59 | Giữ {interact} bắt con đang tê liệt | 40 | T59 |
 | tut.t60 | Xa quá bị đẩy vào | 40 | T60 |
 | tut.t61 | Hốc có đèn là bên trong có đồ. | 40 | T61 |
-| tut.t62 | Oxy còn nửa. Tính đường về. | 40 | T62 |
+| tut.t62 | Oxy còn nửa. Về lối này. | 40 | T62 |
 | tut.t63 | Oxy sắp hết. Về ngay! | 40 | T63 |
 | tut.t35 | Giữ {interact} để trao đồ cho bạn | 40 | T35 |
 | tut.t50 | Đạn đầy lại mỗi chuyến | 40 | T50 |
@@ -1499,3 +1520,4 @@ Việc còn chờ nơi khác: TBD-04 (đối chiếu nguyên văn D-EXP-05), TBD
 | 2026-12-28 | GD-144: màn tạo thế giới chọn một trong bốn nhân vật | Lead 2026-12-28, DECISIONS | gd-character |
 | 2026-12-29 | GD-146: mục 2.7 thêm thẻ tên phòng, dấu mục tiêu dẫn qua từng cửa, bấm bảng tên để tự đi | `ux/tram-di-lai.md`, commit 4aa19a08, GDM duyệt | gd-ux |
 | 2026-12-30 | GD-199: ô tiền dùng đồng Tally thay chữ, đồng bay lên khi tàu trả tiền | Lead 2026-12-30 | gd-ux |
+| 2026-12-30 | GD-208: thêm dấu chỉ về HUD-23 từ 50% Oxy, sửa HUD-06, HUD-22, T62 | Lead nới luật không chỉ đường về | gd-ux |
