@@ -174,6 +174,7 @@ export function createAmThanh(ctx, {
     may?.phat('SFX_Craft_Done', { thay: CLICK });
     may?.phat('SFX_Craft_Machine');
   });
+  ctx.events.on('tram:viecMoi', () => may?.phat('SFX_UI_Click', { ban: NUT.dongY, muc: 0.6 })); // ô nhiệm vụ đổi việc (GD-205)
   ctx.events.on('game:mua', () => may?.phat('UI_Purchase_Done', { thay: CLICK }));
   ctx.events.on('ui:thoai', () => may?.phat('UI_Dialog_Advance', { thay: CLICK }));
   ctx.events.on('ui:goiy', () => may?.phat('UI_Tutorial_Pop'));

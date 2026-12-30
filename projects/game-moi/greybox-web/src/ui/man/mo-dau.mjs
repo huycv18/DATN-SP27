@@ -1,6 +1,6 @@
 // UI-01 Home, UI-02 Thế giới mới (chọn nhân vật), UI-55 Cách chơi. Ba màn K4 dùng chung một mô hình,
 // đổi qua lại ngay tại đây vì không đụng gì tới game.
-import { el, nut, xacNhan, thanhDay, phimDay } from '../bo.mjs';
+import { el, nut, xacNhan, thanhDay, phimDay, nutX } from '../bo.mjs';
 import { MO_DAU, CACH_CHAM } from '../../data/chi-dan.mjs';
 import { NHAN_VAT, nhanVat, datCaiDat, giamChuyenDong, mayCham, mayManCham } from '../../data/cai-dat.mjs';
 import { hinhMenu, nenMenu } from '../hinh-vat.mjs';
@@ -145,7 +145,8 @@ function theGioiMoi(mo, lam, sang) {
     el('p', 'giong', 'Bốn người bay và làm việc như nhau.'),
     el('div', 'di', di),
     thanhDay([phimDay({ phim: '← →', chu: 'Chọn' }), phimDay({ phim: 'Enter', chu: 'Bắt đầu' })],
-      phimDay({ phim: 'Esc', chu: 'Quay lại', lui: true, lam: () => sang(null, 'moi') })),
+      null),
+    nutX(() => sang(null, 'moi')),
   ];
 }
 
@@ -157,7 +158,7 @@ const cachChoi = (sang) => [
     ? el('div', 'giua-phim dt-cach', el('section', 'ui-panel trang', [el('p', null, CACH_CHAM.dau),
       ...[...CACH_CHAM.muc, ['Đường về và Oxy', CACH_CHAM.ve.join(' ')]].map(([ten, viec]) => el('div', 'ui-bang-phim', [el('b', null, ten), el('span', null, viec)]))]))
     : el('div', 'giua-phim', [el('section', 'ui-panel trang', bangPhim()), el('p', 'ui-phu', MO_DAU.chan)]),
-  thanhDay(null, phimDay({ phim: 'Esc', chu: 'Quay lại', lui: true, lam: () => sang(null, 'cach') })),
+  nutX(() => sang(null, 'cach')),
 ];
 
 export function dung(mo, lam = {}) {

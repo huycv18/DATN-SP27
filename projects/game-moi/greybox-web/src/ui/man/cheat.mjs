@@ -1,6 +1,6 @@
 // Nút Cheat, chữ "Ván cheat", phím F7 và bảng cheat (GD-159). Chỉ được nạp khi Cài đặt bật Bảng cheat.
 // Bảng vẽ trên lớp giao diện chung (tools/index.mjs hỏi man() mỗi lần vẽ). Luật giữ ván ở tools/cheat.mjs.
-import { el, man as manPc, panel, nut, tab, xacNhan } from '../bo.mjs';
+import { el, man as manPc, panel, nut, tab, xacNhan, nutX } from '../bo.mjs';
 import { laDtMay, dungCheat } from '../man-dt.mjs';
 import { bienCss, PHONG } from '../mau.mjs';
 import { bangCheat } from '../../data/cai-dat.mjs';
@@ -92,7 +92,7 @@ export function moCheat({ ctx, trang, viec, luu, khung, duoc, dung }) {
     const goc = manPc({
       ten: 'Cheat',
       phu: m.loi ?? (m.giu ? 'Ván thật đang giữ' : 'Cheat đầu tiên sẽ giữ lại ván thật trước khi sửa'),
-      phai: [...giu, nut({ chu: 'Đóng', phim: 'Esc', lui: true, lam: dong })],
+      phai: [...giu, nutX(dong)],
       than: panel({
         khoa: `cheat:${m.the}`,
         con: [tab(m.cacThe.map((t) => ({ ten: t.ten, chon: m.the === t.id, lam: () => lam.the(t.id) }))),

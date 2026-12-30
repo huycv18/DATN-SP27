@@ -9,7 +9,7 @@ const NOI = { 'Van tiết lưu': 'Mua ở Shop', 'Lõi của Scrapmaw': 'Hạ Sc
 
 export function dung(mo, lam = {}) {
   const sua = nut({ chu: mo.viec, chinh: true, tat: !mo.ok, lyDo: mo.lyDo, lam: lam.sua, khoa: 'sua' });
-  const chan = [nutDong(lam.dong, 'Quay lại'), mo.ok ? laFocus(sua) : sua];
+  const chan = [nutDong(lam.dong), mo.ok ? laFocus(sua) : sua];
   const ds = (g) => g.ds.map((v) => hang({ nhan: v.ten, giaTri: `${v.co}/${v.can}`, muc: v.co >= v.can ? 'dat' : 'thieu' }));
   if (mo.nhom.length < 2) {
     return hop({ ten: mo.ten, than: [hinhKhoang(mo.id, false, 'ui-khoang-to'), el('b', 'ui-to', `Mở: ${mo.moKhiXong}`), ds(mo.nhom[0])], chan });

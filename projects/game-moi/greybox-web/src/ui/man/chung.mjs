@@ -1,5 +1,5 @@
 // Phần ghép chung của các màn do Dev 4 giữ. Chỉ dùng phần tử của bộ khung, không đặt màu.
-import { el, nut, phim } from '../bo.mjs';
+import { el, nutX, phim } from '../bo.mjs';
 import { MO_DAU } from '../../data/chi-dan.mjs';
 
 export const so = (v) => String(Math.round(v * 100) / 100).replace('.', ',');
@@ -20,7 +20,7 @@ export function cot(con, rong) {
   return e;
 }
 
-export const nutDong = (lam, chu = 'Đóng') => nut({ chu, phim: 'Esc', lui: true, lam });
+export const nutDong = (lam) => nutX(lam);
 
 /** Bảng phím của Cách chơi (UI-55). Chỉ xem. */
 export const bangPhim = () => el('div', 'ui-ds-phim', MO_DAU.phim.map(([p, viec]) => el('div', 'ui-bang-phim', [el('span', null, p.split(', ').map((k) => phim(k))), el('span', null, viec)])));

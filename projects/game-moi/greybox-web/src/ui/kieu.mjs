@@ -26,6 +26,13 @@ export const KIEU = `${NAP_PHONG}
 .ui-hud,.ui-man-lop{position:absolute;inset:0}
 .ui-hud{pointer-events:none}
 .ui-man-lop{pointer-events:auto}
+/* Nút X (GD-205): hình tạm chờ Art Lead. 48 px màn thật; .ui-man được kéo vào giữa trên màn rộng nên trừ --ria để bám mép. */
+.ui-x{${PHU};padding:0;background:none;cursor:pointer;pointer-events:auto;touch-action:manipulation}
+.ui-x>i{position:absolute;left:18%;top:18%;width:64%;height:64%;background:url(anh/ui/huy-hieu-thieu.webp) center/contain no-repeat;pointer-events:none}
+.ui-goc .ui-x{position:absolute;z-index:6;width:calc(48px*var(--px,1));height:calc(48px*var(--px,1));top:calc(max(4px,env(safe-area-inset-top))*var(--px,1));right:calc(max(6px,env(safe-area-inset-right))*var(--px,1) - var(--ria,0px))}
+/* Hộp nhỏ: X chìa ra ngoài góc hộp để không đè số liệu bên phải. */
+.ui-goc .ui-hop .ui-x{top:calc(-36px*var(--px,1));right:calc(-36px*var(--px,1))}
+.ui-man:has(>.ui-dau .ui-x) .ui-phai{margin-right:max(0px,calc(60px*var(--px,1) - var(--ria,0px)))}
 .ui-man-lop:empty{display:none}
 
 .ui-man{position:absolute;inset:0;display:flex;flex-direction:column;gap:var(--ui-co-giua-panel);padding:var(--ui-co-le-doc) var(--ui-co-le-ngang);background:var(--ui-nen-mo)}
@@ -396,7 +403,17 @@ html[data-goiy~="tut.t68"] .ui-hud-met,html[data-goiy~="tut.t68"] .dt .met{outli
 .ui-goc:has(.chi-dong-ho:not([hidden])) .dong-ho::after{content:'↑';position:absolute;top:calc(84*var(--co));width:100%;text-align:center;color:var(--ui-amber);font-size:calc(24*var(--co));line-height:1}
 .ui-loi-luu{position:absolute;left:58px;top:104px;padding:8px 16px;font-weight:600;background:var(--ui-panel);background-clip:padding-box;border-radius:14px;${vien('dai-canh-bao', 20, 6)}}
 .ui-the-muc-tieu{position:absolute;right:58px;top:116px;width:518px;gap:8px;padding:20px 24px;${vien('khung-phu-nho', 28, 6)}}
-.ui-the-muc-tieu h2{font-size:26px;line-height:1.25}
+.ui-the-muc-tieu h2{font-size:26px;line-height:1.25;display:flex;align-items:center;gap:12px}
+.ui-the-muc-tieu{pointer-events:auto;cursor:pointer}
+.ui-the-muc-tieu h2 img{width:56px;height:56px;flex:none;object-fit:contain}
+.ui-the-muc-tieu:not(.mo) .cach{display:none}
+/* Mở ra thì hình kèm số thay cho các dòng chữ, để thẻ không đè hàng nút đáy. */
+.ui-the-muc-tieu.mo:has(.cach figure)>.ui-hang{display:none}
+.ui-the-muc-tieu .cach .hinh{display:flex;align-items:center;gap:10px}
+.ui-the-muc-tieu .cach figure{margin:0;display:flex;flex-direction:column;align-items:center;line-height:1.1}
+.ui-the-muc-tieu .cach img{width:72px;height:72px;object-fit:contain}
+.ui-the-muc-tieu .cach img.phong{width:110px;height:80px}
+.ui-the-muc-tieu .cach p{margin:4px 0 0}
 .ui-the-muc-tieu .ui-hang{min-height:46px;padding:2px 6px;background:none;border:0;border-image:none;border-top:2px dashed var(--ui-vien);border-radius:0}
 
 /* UI-53 Hộp thoại ở đáy màn */
@@ -747,6 +764,9 @@ html .ui-goc .ui-man-lop .ui-cb.gon .ui-dau{min-height:calc(38px*var(--px));alig
 html .ui-goc .ui-man-lop .ui-cb.gon h1{font-size:calc(18px*var(--px));line-height:1.2}
 html .ui-goc .ui-man-lop .ui-cb.gon .ui-dau .ui-phu{flex:1;display:flex;justify-content:space-between;margin-left:calc(80px*var(--px));color:inherit;font-size:calc(14px*var(--px))}
 html .ui-goc .ui-man-lop .ui-cb.gon .ui-than{gap:calc(8px*var(--px))}
+/* Màn này phủ từ mép thật (không kéo vào giữa) nên X không trừ --ria, đầu màn chừa chỗ cho X. */
+html .ui-goc .ui-man-lop .ui-cb.gon>.ui-x{right:calc(max(6px,env(safe-area-inset-right))*var(--px))}
+html .ui-goc .ui-man-lop .ui-cb.gon>.ui-dau{margin-right:calc(30px*var(--px))}
 html .ui-goc .ui-man-lop .ui-cb.gon .ui-cb-trai{flex:1;min-width:0;display:flex;flex-direction:column;gap:calc(5px*var(--px))}
 html .ui-goc .ui-man-lop .ui-cb.gon .ui-cb-luoi{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(284px*var(--px)),1fr));grid-auto-rows:calc(61px*var(--px));gap:calc(5px*var(--px)) calc(8px*var(--px));align-content:start;touch-action:pan-y}
 html .ui-goc .ui-man-lop .ui-cb.gon .ui-cb-trai>.ui-nut{align-self:flex-end;min-width:calc(113px*var(--px));min-height:calc(48px*var(--px));font-size:calc(14px*var(--px))}

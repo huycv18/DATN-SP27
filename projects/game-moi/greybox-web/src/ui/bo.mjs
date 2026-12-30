@@ -67,6 +67,25 @@ export function panel({ ten, phu, con, rong, khoa, trang }) {
   return e;
 }
 
+// Nút mới hiện đúng chỗ ngón vừa chạm (nút túi, Tạm dừng): click sinh ra từ cú chạm đó rơi vào đây và đóng ngay.
+// Nên chỉ nhận cú chạm đặt xuống từ chính nút này, click chỉ dành cho bàn phím (detail 0).
+export function chiChamTrenNut(b, lam) {
+  let xuong = false;
+  b.addEventListener('pointerdown', () => { xuong = true; });
+  b.addEventListener('pointercancel', () => { xuong = false; });
+  b.addEventListener('pointerup', () => { if (xuong) lam(); xuong = false; });
+  b.addEventListener('click', (e) => { if (!e.detail) lam(); });
+}
+
+/** Nút X góc phải trên, chỗ đóng duy nhất của mọi bảng (GD-205). Esc và nút B bấm nó qua data-lui. */
+export function nutX(lam, khoa = 'dong') {
+  const b = nutBam('ui-x', [el('i')], khoa);
+  b.dataset.lui = '1';
+  b.setAttribute('aria-label', 'Đóng');
+  if (lam) chiChamTrenNut(b, lam);
+  return b;
+}
+
 /** chinh: nút Amber, mỗi màn một nút. lui: Esc bấm nút này. Nút tắt phải có lyDo. */
 export function nut({ chu, phim: p, phimTat, chinh, nguy, chon, tat, lyDo, lam, khoa, lui }) {
   const b = nutBam(`ui-nut${chinh ? ' chinh' : ''}${nguy ? ' nguy' : ''}${chon ? ' dang-chon' : ''}`, [p && phim(p), el('span', null, chu)], khoa ?? chu);

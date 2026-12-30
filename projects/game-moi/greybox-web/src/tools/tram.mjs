@@ -98,7 +98,7 @@ function moTram(ctx) {
   });
   // Vật liệu còn thiếu của phòng đang là mục tiêu.
   const thieu = phong ? dongVatLieu(ctx, game.kiemSua(ctx, phong).inputs) : [];
-  return { tieuDe: `Station Ember - Ngày ${g.day}, pha ${TEN_PHA[g.phase]}`, ngay: g.day, pha: g.phase, tally: g.tally, daSua: khoangDaSua(ctx), nhiemVu: cau, baoMoc: g.flags.notice ?? null, loiLuu: game.loiLuu(ctx) ?? null, thieu, o };
+  return { tieuDe: `Station Ember - Ngày ${g.day}, pha ${TEN_PHA[g.phase]}`, ngay: g.day, pha: g.phase, tally: g.tally, daSua: khoangDaSua(ctx), nhiemVu: cau, dich: toi, baoMoc: g.flags.notice ?? null, loiLuu: game.loiLuu(ctx) ?? null, thieu, o };
 }
 
 // ---- UI-11 ----

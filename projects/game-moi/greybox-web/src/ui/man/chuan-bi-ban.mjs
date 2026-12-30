@@ -1,7 +1,7 @@
 // UI-14 Chuẩn bị phiên bán (ux-ui.md 2.7 và 2.14). Luật menu ở src/trade/menu.mjs, ở đây chỉ đọc planMenu.
 //   moHinh(ctx, ui) -> mô hình | dung(mo, lam) | thaoTac({ ctx, ui, doi, lam }) -> lam cho dung
 //   ui = { menu: { key: số suất }, hoiMo, loi } do chỗ gọi giữ. menuDau(ctx) là menu lúc mới vào màn.
-import { el, man, panel, nut, chinhSo, xacNhan } from '../bo.mjs';
+import { el, man, panel, nut, chinhSo, xacNhan, nutX } from '../bo.mjs';
 import { hinhVat } from '../hinh-vat.mjs';
 import { laDtMay } from '../man-dt.mjs';
 import { giamChuyenDong } from '../../data/cai-dat.mjs';
@@ -199,7 +199,6 @@ function theMon(m, lam, { dt, co, bam }) {
 
 export function dung(mo, lam = {}) {
   const dt = laDtMay();
-  const lui = nut({ chu: 'Quay lại', phim: 'Esc', lui: true, lam: lam.dongMenu });
   const moBan = nut({ chu: 'Mở bán', khoa: 'hoi-mo', chinh: true, tat: !!mo.lyDo, lyDo: mo.lyDo, lam: lam.hoiMoBan });
   const tatCa = mo.ho.flatMap((h) => h.hang);
   const nap = el('div', 'ui-cb-nap', mo.nap.map(oNap));
@@ -211,14 +210,12 @@ export function dung(mo, lam = {}) {
       el('div', 'ui-cb-trai', [
         ghi([mo.huongDan, mo.rong, mo.tam]),
         el('div', 'ui-cb-luoi', (mo.huongDan ? mo.menu : tatCa).map((m) => theMon(m, lam, { dt, co: true }))),
-        lui,
       ]),
       el('aside', 'ui-cb-phai', [el('h2', null, 'Sẽ nạp'), nap, ghi([mo.coSan, mo.lan, mo.loi]), moBan]),
     ],
   }) : man({
     ten: 'Chuẩn bị bán',
     phu: mo.phienDai,
-    phai: lui,
     than: [
       panel({ ten: 'Làm được', khoa: 'san-pham', rong: 620, phu: mo.tam, con: [ghi([mo.huongDan, mo.rong]), tatCa.map((m) => theMon(m, lam, { bam: true }))] }),
       panel({
@@ -232,6 +229,7 @@ export function dung(mo, lam = {}) {
     ],
     chan: moBan,
   });
+  khung.append(nutX(lam.dongMenu)); // con trực tiếp của màn thì mới bám được góc
   khung.className += ` ui-cb${dt ? ' gon' : ''}${mo.tinh ? ' tinh' : ''}`;
   if (!mo.hoi) return khung;
   return el('div', null, [khung, xacNhan({ ten: 'Mở bán?', heQua: mo.hoi, dongY: { chu: 'Mở bán', lam: lam.moBan }, quayLai: { lam: lam.thoiMoBan } })]);

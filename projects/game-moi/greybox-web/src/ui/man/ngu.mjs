@@ -10,7 +10,7 @@ export function dung(mo, lam = {}) {
     ten: 'Đi ngủ',
     than: [el('div', 'ui-so-chinh', `Ngày ${mo.ngay} → ${mo.ngay + 1}`), el('div', 'ui-phu', `Đang là pha ${mo.pha}`), mo.nhac && el('div', null, mo.nhac)],
     chan: [
-      nutDong(lam.dong, 'Quay lại'),
+      nutDong(lam.dong),
       mo.boQua && nut({ chu: 'Bỏ qua pha', lam: lam.boQua }),
       mo.ok ? laFocus(ngu) : ngu,
     ],

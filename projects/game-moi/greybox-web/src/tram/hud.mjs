@@ -1,6 +1,6 @@
 // UI-10 HUD khi đi trong trạm: đầu trang và thẻ mục tiêu (ban-giao/ui-concept/ux-tung-man.md U1.3).
 import { el, nut, hang } from '../ui/bo.mjs';
-import { urlHinh } from '../ui/hinh-vat.mjs';
+import { urlHinh, hinhVat, hinhKhoang } from '../ui/hinh-vat.mjs';
 import { giamChuyenDong } from '../data/cai-dat.mjs';
 import { lopChung } from '../ui/lop.mjs';
 
@@ -29,7 +29,29 @@ function veDongHo(mo, cu, lop) {
   return e;
 }
 
-function con(mo, lam, ho = veDongHo(mo)) {
+// GD-205: câu cách làm, PROPOSED chờ GDM duyệt.
+const CACH = { cuakhi: 'Theo vệt sáng ra Cửa khí, bay ra nhặt đồ.', ngu: 'Theo vệt sáng tới giường rồi ngủ.' };
+export const cachLam = (dich) => (dich ? CACH[dich] ?? 'Theo vệt sáng tới khoang này.' : 'Chưa phải đi đâu trong trạm.');
+
+/** Ô nhiệm vụ: hình của việc (đồ còn thiếu, không thiếu thì khoang cần tới), chạm thì mở cách làm bằng hình. */
+function theViec(mo, moRa) {
+  const thieu = mo.thieu.filter((t) => t.co < t.can).slice(0, 3);
+  const phong = () => (mo.dich ? hinhKhoang(mo.dich, false, 'phong') : null);
+  const e = el('section', 'ui-panel ui-the-muc-tieu', [
+    el('h2', null, [(thieu[0] && hinhVat(thieu[0].ten, 'viec')) || phong(), el('span', null, mo.nhiemVu)]),
+    mo.thieu.slice(0, 3).map((t) => hang({ nhan: t.ten, giaTri: `${t.co}/${t.can}`, muc: t.co >= t.can ? 'dat' : 'thieu' })),
+    mo.baoMoc && el('div', 'ui-phu', mo.baoMoc),
+    el('div', 'cach', [el('div', 'hinh', [thieu.map((t) => el('figure', null, [hinhVat(t.ten, 'viec'), el('small', null, `${t.co}/${t.can}`)])), thieu.length > 0 && mo.dich && el('b', null, '→'), phong()]), el('p', null, cachLam(mo.dich))]),
+  ]);
+  e.tabIndex = 0;
+  e.setAttribute('role', 'button');
+  const bam = () => { e.classList.toggle('mo'); moRa?.(e.classList.contains('mo')); };
+  e.addEventListener('click', () => { bam(); e.blur(); });
+  e.addEventListener('keydown', (p) => { if (p.code === 'Enter') { p.stopPropagation(); bam(); } });
+  return e;
+}
+
+function con(mo, lam, ho = veDongHo(mo), moRa = null) {
   // Bấm xong thì nhả focus, để Space hay Enter lúc đang đi không bấm lại nút.
   const nutDau = (chu, phim, viec) => { const b = nut({ chu, phim, lam: viec }); b.addEventListener('click', () => b.blur()); return b; };
   return [
@@ -41,11 +63,7 @@ function con(mo, lam, ho = veDongHo(mo)) {
       ]),
     ]),
     mo.loiLuu && el('div', 'ui-loi-luu', `▲ ${mo.loiLuu}`),
-    el('section', 'ui-panel ui-the-muc-tieu', [
-      el('h2', null, mo.nhiemVu),
-      mo.thieu.slice(0, 3).map((t) => hang({ nhan: t.ten, giaTri: `${t.co}/${t.can}`, muc: t.co >= t.can ? 'dat' : 'thieu' })),
-      mo.baoMoc && el('div', 'ui-phu', mo.baoMoc),
-    ]),
+    theViec(mo, moRa),
   ].filter(Boolean);
 }
 export const dung = (mo, lam = {}) => el('div', 'ui-hud-man ui-tram', con(mo, lam));
@@ -65,24 +83,35 @@ export function capNhatTram(ctx, mo, lam) {
   }
   s.goi = true;
   s.e.hidden = false;
-  const khoa = JSON.stringify([mo.ngay, mo.pha, mo.tally, mo.loiLuu, mo.nhiemVu, mo.thieu, mo.baoMoc]);
+  const khoa = JSON.stringify([mo.ngay, mo.pha, mo.tally, mo.loiLuu, mo.nhiemVu, mo.dich, mo.thieu, mo.baoMoc]);
   if (khoa !== s.cu) {
     if (s.ngay !== mo.ngay || s.pha !== mo.pha) s.ho = veDongHo(mo, s, s.lop);
     s.ngay = mo.ngay;
     s.pha = mo.pha;
     s.cu = khoa;
-    s.e.replaceChildren(...con(mo, lam, s.ho));
+    // Việc mới thì nảy một lần và kêu. s.viec chỉ sống trong lần chạy này nên tải lại trang không nảy.
+    const moi = s.viec !== undefined && s.viec !== mo.nhiemVu && !!mo.nhiemVu;
+    if (s.viec !== mo.nhiemVu) s.dangMo = false;
+    s.viec = mo.nhiemVu;
+    const ds = con(mo, lam, s.ho, (dangMo) => { s.dangMo = dangMo; if (dangMo && mo.dich) ctx.events?.emit('tram:chiDuong', { dich: mo.dich }); });
+    const the = ds.at(-1);
+    if (s.dangMo) the.classList.add('mo');
+    s.e.replaceChildren(...ds);
+    if (moi) {
+      ctx.events?.emit('tram:viecMoi', {});
+      if (!giamChuyenDong()) the.animate?.([{ transform: 'none' }, { transform: 'scale(1.12)' }, { transform: 'none' }], { duration: 450, easing: 'ease-out' });
+    }
   }
   return true;
 }
 
 export const mau = {
   'Ngày đầu': {
-    ngay: 1, pha: 'morning', tally: 0, baoMoc: null, loiLuu: null, nhiemVu: 'Lấy Mảnh vỏ Cradle, Dây cáp, Bo mạch về sửa Khoang neo',
+    ngay: 1, pha: 'morning', dich: 'cuakhi', tally: 0, baoMoc: null, loiLuu: null, nhiemVu: 'Lấy Mảnh vỏ Cradle, Dây cáp, Bo mạch về sửa Khoang neo',
     thieu: [{ ten: 'Mảnh vỏ Cradle', co: 0, can: 14 }, { ten: 'Dây cáp đứt', co: 6, can: 6 }],
   },
   'Đã sửa hết, lỗi lưu': {
-    ngay: 9, pha: 'evening', tally: 12500, baoMoc: 'Đạt mốc: Đơn đầu tiên', loiLuu: 'Chưa lưu được', thieu: [],
+    ngay: 9, pha: 'evening', dich: 'ngu', tally: 12500, baoMoc: 'Đạt mốc: Đơn đầu tiên', loiLuu: 'Chưa lưu được', thieu: [],
     nhiemVu: 'Lắp động cơ, còn thiếu: Van tiết lưu (mua ở Shop bằng Tally), lõi của Scrapmaw (khu sâu Cinder)',
   },
 };

@@ -12,7 +12,7 @@ export function dung(mo, lam = {}) {
   return man({
     ten: 'Cửa khí',
     phu: mo.phu,
-    phai: [nut({ chu: 'Bản đồ', phim: 'M', lam: lam.banDo }), nutDong(lam.dong, 'Quay lại')],
+    phai: [nut({ chu: 'Bản đồ', phim: 'M', lam: lam.banDo }), nutDong(lam.dong)],
     than: [
       panel({
         ten: 'Trang bị', rong: 542, khoa: 'trang-bi',
