@@ -490,14 +490,14 @@ test('nút giao diện: bấm, xác nhận, quay lại, rê chuột. Nút tắt 
 });
 
 // ---- Giọng đọc (GD-128) ----
-test('gói giọng: mỗi mã trong thoai.mjs và mỗi câu ngắn đều có tiếng đủ 91 câu, dưới 3 MB', () => {
+test('gói giọng: mỗi mã trong thoai.mjs và mỗi câu ngắn đều có tiếng đủ 92 câu, dưới 3 MB', () => {
   const goi = docJson('am-thanh/bo-giong.json');
-  assert.equal(MA_CANH.length, 28);
+  assert.equal(MA_CANH.length, 29);
   assert.equal(MA_VIP.length, 43);
   assert.deepEqual(goi.am.map((a) => a.ten).sort(), [...MA_GIONG].sort());
   assert.ok(JSON.stringify(goi).length < 3e6); // GD-198: nâng từ 1,5 MB để giữ nguyên giọng cũ, gói tải sau khi vào game
-  const cu = goi.am.filter((a) => !MA_VIP.includes(a.ten)).map((a) => a.file[0].am).join('');
-  assert.equal(createHash('sha256').update(cu).digest('hex').slice(0, 16), 'c06e856cc92fc61e', 'giọng cũ Lead đã chọn, không nén lại');
+  const cu = goi.am.filter((a) => ![...MA_VIP, 'VO_EMB_15', 'VO_EMB_16'].includes(a.ten)).map((a) => a.file[0].am).join('');
+  assert.equal(createHash('sha256').update(cu).digest('hex').slice(0, 16), '680343b2201e1ad1', 'giọng cũ Lead đã chọn, không nén lại (GD-212 bỏ VO_EMB_11)');
   for (const a of goi.am) assert.ok(a.file[0].dai > 0.3 && a.file[0].am.startsWith('T2dnU'), `${a.ten} phải là Ogg`);
 });
 

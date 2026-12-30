@@ -1048,7 +1048,7 @@ test('UI-51: cỡ 125% chỉ phóng cỡ chữ và nút, cỡ 100% không ghi đ
 
 test('cảnh thoại của gd-story: xếp đúng lúc, đúng thứ tự mã', async () => {
   assert.deepEqual(Object.fromEntries(Object.entries(CANH).map(([k, v]) => [k, v.map((c) => c.ma.slice(3)).join(' ')])), {
-    'UI-05': 'EMB_08 EMB_09 EMB_10 EMB_11', 'C1.4': 'ING_01 ING_13', 'sua-KH05': 'ING_07', 'C1.2': '', 'C1.6': 'LIN_04 LIN_23',
+    'UI-05': 'EMB_08 EMB_09 EMB_10 EMB_15 EMB_16', 'C1.4': 'ING_01 ING_13', 'sua-KH05': 'ING_07', 'C1.2': '', 'C1.6': 'LIN_04 LIN_23',
     'C1.7': 'LIN_06 LIN_15', 'C1.10': 'LIN_20 LIN_21 EMB_12 TIK_C18_2 TIK_C18_6 LIN_22 ING_14', 'khen-mau': 'ING_04', 'C1.8': 'TIK_C18_1 TIK_C18_2 TIK_C18_6 ING_14',
     'C1.9': 'EMB_13 BRA_05 LIN_25 BRA_06 LIN_26 BRA_04 LIN_09',
   });
