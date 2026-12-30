@@ -2,12 +2,14 @@
 import { el, man, panel, nut, hang, luoi, theVat, chinhSo, trong, oDeo } from '../bo.mjs';
 import { hinhMan } from '../hinh-vat.mjs';
 import { nhanVat } from '../../data/cai-dat.mjs';
+import { giuBom } from '../giu-bom.mjs';
 import { laFocus, nutDong, so } from './chung.mjs';
 
 export const id = 'cua-khi';
 
 export function dung(mo, lam = {}) {
-  const di = nut({ chu: mo.xuatPhat.chu, chinh: true, tat: !mo.xuatPhat.ok, lyDo: mo.xuatPhat.lyDo, lam: lam.xuatPhat, khoa: 'di' });
+  const di = nut({ chu: mo.bom ? 'Giữ để bơm rồi ra' : mo.xuatPhat.chu, chinh: true, tat: !mo.xuatPhat.ok, lyDo: mo.xuatPhat.lyDo, lam: mo.bom ? null : lam.xuatPhat, khoa: 'di' });
+  if (mo.bom && mo.xuatPhat.ok) giuBom(di, mo.bom, lam.xuatPhat);
   const o = mo.o.map((s) => oDeo({ so: s.so, ten: s.ten === 'Trống' ? null : s.ten, coDinh: s.khoa, chon: s.chon, lam: s.khoa ? null : () => lam.chonO?.(s.so - 1) }));
   return man({
     ten: 'Cửa khí',

@@ -3,7 +3,7 @@
 import { createCamera, createFollow, SCREEN_W, SCREEN_H, RONG_CHUAN, le, soCham } from '../core/camera.mjs';
 import { param } from '../core/params.mjs';
 import { so } from '../trade/menu.mjs';
-import { KHOANG, khoaMoc, vaoCangTam } from '../game/index.mjs';
+import { KHOANG, bomOxy, ghiLuu, khoaMoc, vaoCangTam } from '../game/index.mjs';
 import { giamChuyenDong, mayManCham } from '../data/cai-dat.mjs';
 import { O, NX, NY, CO, GOC, SAN_HONG, SAN_DA_SUA, VONG, VAT } from './du-lieu.mjs';
 import { mucTieu } from '../game/muc-tieu.mjs';
@@ -39,6 +39,8 @@ export const NPC = {
   'NPC-LINH': { moc: 'C1.6', kh: 'KH06', buong: diem(462, 456), cho: oDat(-0.7, -6.35) },
 };
 const MA = Object.keys(PHONG);
+/** Chỗ bơm Oxy trong Cửa khí, cạnh cửa ngoài (GD-211). PROPOSED, chờ hình của Art. */
+export const BOM = diem(1095, 290);
 
 /** Phòng đang chạy. Buồng ngủ đông chỉ đổi tranh khi đã cứu cả hai người, như khoangDaSua ở tools/tram.mjs. */
 export const chay = (g, id) => (id === 'ngu' || id === 'kho' || id === 'cuakhi' ? true : !!g.rooms[id]);
@@ -458,6 +460,10 @@ function loiNhac(ctx, p, san) {
     const v = xa(p.x, p.y, ...PHONG[id].e);
     if (chu && v <= d) { d = v; tot = { id, chu }; }
   }
+  if (g.oxy != null) {
+    const v = xa(p.x, p.y, ...BOM);
+    if (v <= d) { d = v; tot = { id: 'bom', chu: 'bơm Oxy', giu: true }; }
+  }
   for (const id of Object.keys(NPC)) {
     const cho = viTriNPC(ctx, id);
     const v = cho && xa(p.x, p.y, ...cho);
@@ -543,7 +549,12 @@ export function step(ctx, dt) {
   vetDan(ctx, st, p, dt);
   buocNPC(ctx, st, t, dt);
   t.prompt = loiNhac(ctx, p, st.san);
-  if (input.interact && t.prompt) { noiChuyen(ctx, t.prompt.id); ctx.events.emit('tram:mo', { id: t.prompt.id }); }
+  // Giữ E ở chỗ bơm, thả hay bước ra thì giữ phần đã bơm.
+  const bom = t.prompt?.id === 'bom' && !!input.interactHeld;
+  if (bom) bomOxy(ctx, dt);
+  else if (t.bom) ghiLuu(ctx);
+  t.bom = bom;
+  if (input.interact && t.prompt && t.prompt.id !== 'bom') { noiChuyen(ctx, t.prompt.id); ctx.events.emit('tram:mo', { id: t.prompt.id }); }
 
   st.keo.update(t.x, t.z, dt);
   keoKhung(t, ctx, dt);

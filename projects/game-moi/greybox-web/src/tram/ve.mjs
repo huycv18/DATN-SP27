@@ -15,7 +15,8 @@ import { dan } from '../render/ghep-hinh.mjs';
 import { nong } from '../render/nong.mjs';
 import { vatCua, vatTron } from '../render/anh-sang.mjs';
 import { CO, GOC, VONG, HUY_HIEU } from './du-lieu.mjs';
-import { CO_TRANH, PX_U_TRANH, PHONG, NPC, sangTranh, tuTranh, tranhDaSua, choNPC, khoaTranh, maCanh, phongTai, VACH_CUA } from './index.mjs';
+import { CO_TRANH, PX_U_TRANH, PHONG, NPC, sangTranh, tuTranh, tranhDaSua, choNPC, khoaTranh, maCanh, phongTai, VACH_CUA, BOM } from './index.mjs';
+import { oxyPhan } from '../game/index.mjs';
 import { dangDong, viTriNPC, veNPC3D, gheDangNgoi } from './npc.mjs';
 
 const CAO = PX_U_TRANH; // px tranh từ chân tới đỉnh đầu
@@ -236,6 +237,20 @@ function dau(g, ten, x, y, co, thay) {
   g.fillText(thay, x, y + co * 0.25);
 }
 
+// shortcut: cột kính vẽ tay, mức dâng là số Oxy đang có. Thay bằng hình trạm bơm khi Art giao.
+function veBom(g, [x, y], s, phan) {
+  const [w, h] = [28 * s, 64 * s];
+  g.save();
+  g.lineWidth = 3 * s;
+  g.fillStyle = MAU.panel;
+  g.fillRect(x - w / 2, y - h, w, h);
+  g.fillStyle = MAU.oxy;
+  g.fillRect(x - w / 2, y - h * phan, w, h * phan);
+  g.strokeStyle = phan < 1 ? MAU.amber : MAU.chu; // chưa đầy thì viền sáng (T69)
+  g.strokeRect(x - w / 2, y - h, w, h);
+  g.restore();
+}
+
 // Chỉ đường trên sàn (GD-206), hình và nhịp ở art/C/43-chi-duong/README.md. Vẽ ngay sau sàn để đồ đạc và người che lên.
 function veVet(g, t, tren, s, time) {
   const [vet, goc] = [anhMan('dau:chi-vet'), anhMan('dau:chi-dich')];
@@ -291,19 +306,23 @@ function rongNhac(g, chu) {
 }
 
 /** Lời nhắc ngay trên đầu người: ô phím E (tay cầm: A) rồi tới việc. */
-function nhacE(g, x, day, chu) {
-  const w = rongNhac(g, chu);
+function nhacE(g, x, day, chu, giu) {
+  g.font = phongCanvas(24, 'rat');
+  const truoc = giu ? 'Giữ ' : '';
+  const lui = g.measureText(truoc).width;
+  const w = rongNhac(g, chu) + lui;
   const x0 = Math.max(8, Math.min(SCREEN_W - 8 - w, x - w / 2));
   const y0 = Math.max(8, day - 48);
   tam(g, x0, y0, w, 48, { ray: MAU_HUD.chu });
   const nut = nhanPhim('E');
-  const le = nut === null ? 18 : 62;
+  const le = (nut === null ? 18 : 62) + lui;
+  if (giu) { g.textAlign = 'left'; g.fillStyle = MAU_HUD.chu; g.fillText(truoc, x0 + 18, y0 + 33); }
   if (nut !== null) {
     g.fillStyle = MAU_HUD.chu;
-    g.fillRect(x0 + 18, y0 + 8, 32, 32);
+    g.fillRect(x0 + 18 + lui, y0 + 8, 32, 32);
     g.textAlign = 'center';
     g.fillStyle = MAU_HUD.lot;
-    g.fillText(nut, x0 + 34, y0 + 33);
+    g.fillText(nut, x0 + 34 + lui, y0 + 33);
   }
   g.textAlign = 'left';
   g.fillStyle = MAU_HUD.chu;
@@ -475,6 +494,7 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
   }
   const dich = cap ? mo?.o.find((o) => o.mucTieu && PHONG[o.id]) : null;
   if (dich && t.vet?.id === dich.id && t.prompt?.id !== dich.id) veVet(g, t, tren, s, time);
+  if (mo) veBom(g, tren(...BOM), s, oxyPhan(ctx));
 
   // Người đứng xa vẽ trước. Sau mỗi người vẽ lại các mảnh nằm trước người đó.
   const nguoi = [{ toi: true, p: sangTranh(me), ve: () => veNguoi(ctx, g, cam, me, time, { bo: 'tram', dung: true }) || cylinder(g, cam, me.x, me.z, 0.3, 1, MAU.chu) }];
@@ -659,7 +679,7 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
     bang.at(-1).id = dich.id;
   }
 
-  if (nhac) nhacE(g, ...nhac, t.prompt.chu);
+  if (nhac) nhacE(g, ...nhac, t.prompt.chu, t.prompt.giu);
   if (ctx.render) ctx.render.tramBang = bang.filter((b) => b.id); // index.mjs đọc để bấm
   g.restore();
 }

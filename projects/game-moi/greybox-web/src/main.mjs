@@ -301,7 +301,7 @@ async function main() {
     prev = snapshot();
     noiSuy.nho();
     const nhan = docInput();
-    const dangLam = !!(ctx.player?.hold?.type || ctx.trade?.hold || ctx.gear?.mining?.nodeId || (ctx.gear?.beam && ctx.gear.beam.state !== 'idle'));
+    const dangLam = !!(ctx.tram?.bom || ctx.player?.hold?.type || ctx.trade?.hold || ctx.gear?.mining?.nodeId || (ctx.gear?.beam && ctx.gear.beam.state !== 'idle'));
     world.step(giuHayBam() === 'bam' ? bamGiu(nhan, { dangLam, suaNay: (k) => k !== 'fireHeld' || GIU_CHUOT.includes(ctx.gear?.slots?.[ctx.gear.active]) }) : nhan);
   });
 

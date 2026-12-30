@@ -33,6 +33,7 @@ export const trangThaiMoi = (saveSeed = 1) => ({
   milestones: { 'C1.1': 1 },
   blueprints: [], equipment: { 'TOL-601': 1, 'TOL-604': 1 },
   suit: { oxygen: 0, cargo: 0, thruster: 0, suit: 0 },
+  oxy: null, // Oxy đang có trong bình, null là đầy (GD-211, T39)
   loadout: ['TOL-601', 'TOL-604', null, null], bottles: 0, shopStock: {}, flags: {}, lastResult: null, pendingKeep: null,
 });
 
@@ -87,6 +88,7 @@ export function docBanLuu(chu) {
     }
     if (v !== null && loai(g[k]) !== loai(v)) throw new Error(`trường ${k} sai dạng`);
   }
+  if (!(g.oxy >= 0)) g.oxy = null; // số hỏng thì coi là đầy
   if (loai(g.storage.items) !== 'object' || loai(g.storage.specimens) !== 'array') throw new Error('kho sai dạng');
   doiHangCu(g);
   if (g.mapNgay.day !== g.day || g.mapNgay.seed !== seedChuyen(g.saveSeed, g.day, g.rooms.KH04) || g.mapNgay.ban !== BAN_GAME) g.mapNgay = {};
@@ -158,6 +160,21 @@ function traSo(ctx) {
 }
 
 // ---- Vào, ra ----
+
+// ---- Bơm Oxy (GD-211, T39) ----
+
+const PUMP_FULL_SECONDS = 2; // PROPOSED T39a: từ cạn tới đầy
+const oxyTran = (ctx) => Number(ctx.c1.so.OxygenProfile[`oxy_lv${ctx.game.suit.oxygen}`].OxygenCapacity);
+export const oxyPhan = (ctx) => (ctx.game.oxy == null ? 1 : Math.min(1, ctx.game.oxy / oxyTran(ctx)));
+/** Gọi mỗi bước khi đang giữ. Trả phần đã đầy, 0 tới 1. Đầy thì lưu luôn. */
+export function bomOxy(ctx, dt) {
+  const g = ctx.game;
+  if (g.oxy == null) return 1;
+  const tran = oxyTran(ctx);
+  g.oxy += (tran * dt) / PUMP_FULL_SECONDS;
+  if (g.oxy >= tran - 1e-6) { g.oxy = null; luu(ctx); }
+  return oxyPhan(ctx);
+}
 
 export function choiMoi(ctx, { seed = 1, kho = null } = {}) {
   if (!ctx.c1) return tu('Chưa đọc được bộ số chương 1');
@@ -363,6 +380,7 @@ export function nangCap(ctx, id, chon = {}) {
   if (!k.ok) return k;
   const u = ctx.c1.UpgradeLevel.find((x) => x.UpgradeLevelID === id);
   const g = ctx.game;
+  if (u.TargetID === 'Oxygen') g.oxy ??= oxyTran(ctx); // nâng bình giữ nguyên số đang có (T39h)
   g.storage.items = k.kho;
   g.tally -= u.PriceAmount;
   if (u.TargetID.startsWith('TOL-')) g.equipment[u.TargetID] = u.ToLevel;
@@ -475,6 +493,7 @@ export function xuatPhat(ctx) {
   if (!g.storage.items['CON-101']) delete g.storage.items['CON-101'];
   g.tripIndex += 1;
   g.where = 'trip';
+  g.oxy = null; // ra ngoài là bình đầy, việc bắt bơm nằm ở màn Cửa khí
   g.flags.night = k.night;
   g.lastResult = null;
   delete g.flags.notice;
@@ -509,6 +528,9 @@ function ketThuc(ctx, outcome, exitKind, cargo) {
   const g = ctx.game;
   const stacks = (cargo?.stacks ?? []).filter((s) => s.qty > 0).map(({ itemId, qty }) => ({ itemId, qty }));
   const specimens = (cargo?.specimens ?? []).map((m) => ({ ...m }));
+  // Về được thì giữ số còn lại, thua hay bỏ chuyến thì 0 (T39e).
+  const con = ctx.player?.oxygen;
+  g.oxy = outcome !== 'extracted' ? 0 : con < oxyTran(ctx) ? con : null;
   const kq = { outcome, exitKind, stacks, specimens, rescued: [], tripIndex: g.tripIndex, day: g.day, phase: g.phase };
 
   if (outcome === 'extracted') {
