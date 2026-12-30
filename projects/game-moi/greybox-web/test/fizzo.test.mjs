@@ -357,7 +357,7 @@ test('Giao bảng sau tổng kết hoặc lúc ngủ, lưu cờ treo và thưở
   }
 });
 
-test('Hai đường bật VIP, mặc định tắt, bản lưu fizzo cũ không phát lại', async () => {
+test('VIP mặc định bật, ?vip=0 hoặc ?fizzo=0 thì tắt, bản lưu fizzo cũ không phát lại', async () => {
   const cu = await moi();
   cu.g.flags.fizzo = { buoc: 'xong', toi: 1, baSao: true };
   cu.g.rp = 15;
@@ -365,12 +365,12 @@ test('Hai đường bật VIP, mặc định tắt, bản lưu fizzo cũ không 
   game.ghiLuu(cu.ctx);
   const truoc = globalThis.location;
   try {
-    for (const search of ['', '?vip=0', '?vip=1', '?fizzo=1']) {
+    for (const search of ['', '?vip=1', '?vip=0', '?fizzo=0']) {
       globalThis.location = { search };
       const v = await moi(true, game.khoBoNho(cu.kho.doc()));
       delete v.ctx.fizzo;
       ban(v.ctx);
-      const bat = search.endsWith('=1');
+      const bat = !search.endsWith('=0');
       assert.equal(batVip(v.ctx), bat);
       assert.equal(game.canhDau(v.ctx), bat ? 'dobu-gap' : undefined);
       assert.equal(v.g.rp, 15);

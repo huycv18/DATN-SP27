@@ -1,4 +1,4 @@
-// GD-195 phần hình: tắt ?vip=1 thì không có cảnh ở cảng, vòng bay đi từ chỗ đậu quanh cảng rồi về.
+// GD-195 phần hình: tắt bằng ?vip=0 thì không có cảnh ở cảng, vòng bay đi từ chỗ đậu quanh cảng rồi về.
 import { test } from './khung.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';

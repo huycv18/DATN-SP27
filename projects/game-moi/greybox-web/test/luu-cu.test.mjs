@@ -62,7 +62,13 @@ for (const f of FILE) {
       banHang(w);
       assert.deepEqual([g.where, g.phase], ['station', 'sleep']);
       assert.ok(g.tally >= cu.tally, `Tally ${cu.tally} thành ${g.tally}`);
-      ok(game.ngu(ctx));
+      if (game.canhDau(ctx)) ok(game.xongCanh(ctx));
+      const dem = game.ngu(ctx);
+      ok(dem);
+      if (dem.canh) { // khách VIP gọi lúc đi ngủ: xem cảnh rồi mới ngủ (GD-195)
+        ok(game.xongCanh(ctx));
+        ok(game.ngu(ctx));
+      }
       assert.deepEqual([g.day, g.phase], [cu.day + 1, 'morning']);
     } else {
       const truoc = { ...g.storage.items };

@@ -23,7 +23,7 @@ export const VIP = [
   },
 ];
 
-export const batVip = (ctx) => ctx.vip ?? ctx.fizzo ?? /[?&](?:vip|fizzo)=1(?:&|$)/.test(globalThis.location?.search ?? '');
+export const batVip = (ctx) => ctx.vip ?? ctx.fizzo ?? !/[?&](?:vip|fizzo)=0(?:&|$)/.test(globalThis.location?.search ?? '');
 export const congThucVip = (ctx, v) => batVip(ctx) && ctx.game?.flags[v.id]?.buoc === 'che' ? v.mon : null;
 export const canhVip = (ctx) => batVip(ctx) && VIP.find((v) => ctx.game?.flags[v.id]?.canh);
 const xoaCanh = (g) => {
