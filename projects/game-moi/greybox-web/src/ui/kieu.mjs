@@ -581,9 +581,10 @@ html.cham .ui-goc.dt-may .nut-bay{right:calc(env(safe-area-inset-right) + 12px);
 /* Màn thấp (750x260): bốn dòng 48 px vẫn đứng trên vạch Home. */
 @media (max-height:360px){
 html.cham .ui-goc.dt-may :is(.ui-mo-dau,.ui-cai-dat){--k:.55}
-html.cham .ui-goc.dt-may .ui-mo-dau>h1.menu-logo{top:calc(var(--u)*4);width:calc(var(--u)*220)}
-html.cham .ui-goc.dt-may .menu-net{left:calc(var(--u)*33 + env(safe-area-inset-left)*var(--px) - var(--ria,0px));top:calc(var(--u)*24);width:calc(var(--u)*242);height:calc(var(--u)*27)}
-html.cham .ui-goc.dt-may .cot-menu{top:calc(var(--u)*44)}
+html.cham .ui-goc.dt-may .ui-mo-dau>h1.menu-logo{top:calc(var(--u)*9);width:calc(var(--u)*210)}
+html.cham .ui-goc.dt-may .menu-net{left:calc(var(--u)*33 + env(safe-area-inset-left)*var(--px) - var(--ria,0px));top:calc(var(--u)*28);width:calc(var(--u)*231);height:calc(var(--u)*27)}
+html.cham .ui-goc.dt-may .cot-menu{top:calc(var(--u)*46)}
+html.cham .ui-goc.dt-may .nut-menu .vet{top:calc(var(--giua) - var(--kk)*32);height:calc(var(--kk)*66)} /* vệt không chạm nét phấn */
 html.cham .ui-goc.dt-may .nut-menu{font-size:calc(var(--u)*18)}
 html.cham .ui-goc.dt-may .nut-menu small{font-size:calc(var(--u)*14)}
 html.cham .ui-goc.dt-may .nut-menu.muc-dau{--giua:calc(var(--u)*15);min-height:calc(var(--u)*48)!important;font-size:calc(var(--u)*23)}
