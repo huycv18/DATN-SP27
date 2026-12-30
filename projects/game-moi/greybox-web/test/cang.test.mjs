@@ -249,10 +249,13 @@ test('điện thoại 962 x 325: mọi chữ trong cảnh đủ 14 px thật, th
         xem(ai, null);
         const ds = popup();
         t.gheVip = { id: 'dobu', ten: thoai.KHACH_VIP.dobu.ten, cau: thoai.cauGheVip('dobu', false, 2) };
-        const loi = xem(ai, null).ra.find((r) => r.s === t.gheVip.ten);
+        const { ra } = xem(ai, null);
+        const loi = ra.find((r) => r.s === t.gheVip.ten);
         assert.ok(loi, `GD-195: ${w} đứng ${tam ?? 'xa'}`);
-        const bong = { x: loi.x * u - 22 * loi.k, y: loi.y - 28 * loi.k, w: 312 * loi.k, h: 144 * loi.k };
+        const bong = { x: loi.x * u - 22 * loi.k, y: loi.y - 28 * loi.k, w: 252 * loi.k, h: (60 + 28 * ra.filter((r) => t.gheVip.cau.includes(r.s) && r.x === loi.x).length) * loi.k };
         assert.ok(ds.every((q) => !de(bong, q)), 'bong bóng VIP đè thẻ tàu');
+        const nguoi = portCamera(createCamera()).toScreen(ai.x, ai.z, 0.5);
+        assert.ok(!de(bong, { x: nguoi.x - 1, y: nguoi.y - 1, w: 2, h: 2 }), `${w} đứng ${tam ?? 'xa'}: bong bóng VIP che người chơi`);
         delete t.gheVip;
         assert.deepEqual(ds.map((q) => q.i).sort(), [0, 1, 2], `${w}: mỗi tàu một popup`);
         assert.deepEqual(ds.filter((q) => q.loai === 'the').map((q) => q.i), tam === null ? [] : [tam], `${w}: đứng ${tam ?? 'xa'}`);

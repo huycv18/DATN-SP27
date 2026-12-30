@@ -1210,7 +1210,8 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     cuonSan.ve(g, manh, P.X(cam.x, cam.z), P.Y(cam.x, cam.z), cam.scale(), `${cuonSo}|${images.version}|${painter.night}`, (img) => img.width <= 1, tungDai);
     for (const m of ds) if (dong(m)) canh.mon(cam, m, P, time);
   }
-  function chePhim(time) {
+  function chePhim() {
+    const time = performance.now() / 1000; // giờ thật: rời cảng mở ngay hội thoại thì game đứng, đếm giờ game là kẹt đen cả cảnh
     const noi = ctx.game.where;
     if (doi.noi && noi !== doi.noi && [noi, doi.noi].includes('port')) doi.luc = time;
     doi.noi = noi;
@@ -1423,7 +1424,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
           nong.tha(bo, started - 1000);
         }
         drawTram(g, ctx, view, { mo: ctx.render.tramMo, dat, sauCanh: () => { dungCu.veCanh(g, ctx.tram.cam, time); nhanSang(); }, canh: (ma) => (images && imageMode() !== 'khoi' ? images.all(`tram:${ma}`) : []), anhSang });
-        chePhim(time);
+        chePhim();
         drawOverlays(view);
         ctx.render.stats.drawMs = performance.now() - started;
         return;
@@ -1444,7 +1445,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
           dat,
           sauCanh: () => { dungCu.veCanh(g, portCamera(cam, truyen), time); nhanSang(); },
         });
-        chePhim(time);
+        chePhim();
         if (!truyen) drawOverlays(view);
         ctx.render.stats.drawMs = performance.now() - started;
         return;

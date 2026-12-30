@@ -663,9 +663,9 @@ function ngatDong(g, s, rong, co) {
   return dong;
 }
 
-function bongBong(g, x, y, m) {
-  const dong = ngatDong(g, m.cau, THE_DON - 32, 20);
-  nen(g, x, y, THE_DON, 48 + dong.length * CAO_CHU);
+function bongBong(g, x, y, m, rong = THE_DON) {
+  const dong = ngatDong(g, m.cau, rong - 32, 20);
+  nen(g, x, y, rong, 48 + dong.length * CAO_CHU);
   chu(g, m.ten, x + 16, y + 22, { mau: MAU.amber, dam: 700 });
   dong.forEach((s, i) => chu(g, s, x + 16, y + 52 + i * CAO_CHU));
 }
@@ -767,8 +767,8 @@ export function veChuCang(g, cam, ctx, tauO, tayO = null, duoiNguoi = (ve) => ve
   });
   // GD-190: mỗi tàu một nhãn ngay dưới tàu, tàu trong tầm thay nhãn bằng thẻ đủ. Chừa người chơi, quầy, ô cất, máy.
   const popup = [];
+  const vat = !dt ? [] : [...[...layout.counter, layout.stash, layout.fab].map((d) => quanh(d, 0.4, 0.6, 0.3)), quanh(t.player, 0.35, 0.9, 0.2)];
   if (dt) {
-    const vat = [...[...layout.counter, layout.stash, layout.fab].map((d) => quanh(d, 0.4, 0.6, 0.3)), quanh(t.player, 0.35, 0.9, 0.2)];
     const dat = (i, loai) => {
       const c = loai === 'the' ? (gon ? THE_THAP : THE_DU) : NHAN;
       const [w, h] = [(c.w + 2 * LE_NHAN) * px, (c.h + 2 * LE_NHAN) * px];
@@ -888,12 +888,20 @@ export function veChuCang(g, cam, ctx, tauO, tayO = null, duoiNguoi = (ve) => ve
   if (t.gheVip) {
     const s = at(toWorld(CHO_DAU.u, CHO_DAU.v));
     const le = 6 * f;
-    const w = THE_DON * f + 2 * le;
-    const h = (48 + ngatDong(g, t.gheVip.cau, THE_DON - 32, 20).length * CAO_CHU) * f + 2 * le;
+    const rong = dt ? 240 : THE_DON; // điện thoại: hẹp lại cho lọt khoảng trống bên phải ba tàu
+    const w = rong * f + 2 * le;
+    const h = (48 + ngatDong(g, t.gheVip.cau, rong - 32, 20).length * CAO_CHU) * f + 2 * le;
     const o = { x: s.x - w, y: s.y - h, w, h };
-    const p = dt ? neKhung(o, vung, chan, than, 4 * px) : { x: trongMan(o.x, w), y: trongCao(o.y, h) };
-    if (!chan.some((c) => p.x < c.r && p.x + w > c.l && p.y < c.b && p.y + h > c.t)) {
-      phong(g, p.x + le, p.y + le, f, (x, y) => bongBong(g, x, y, t.gheVip));
+    const dinh = (p, ds) => ds.some((c) => p.x < c.r && p.x + w > c.l && p.y < c.b && p.y + h > c.t);
+    const ne = [...than, quanh(toWorld(CHO_DAU.u, CHO_DAU.v), 1.1, 0.9, 0.2)];
+    let p = { x: trongMan(o.x, w), y: trongCao(o.y, h) };
+    // Không che người và quầy. Màn quá chật thì chừa người (ô cuối của vat), rồi mới tới chỗ nào cũng được.
+    if (dt) for (const chua of [vat, vat.slice(-1), []]) {
+      p = neKhung(o, vung, [...chan, ...chua], [...ne, ...vat], 4 * px);
+      if (!dinh(p, [...chan, ...chua])) break;
+    }
+    if (!dinh(p, chan)) {
+      phong(g, p.x + le, p.y + le, f, (x, y) => bongBong(g, x, y, t.gheVip, rong));
     }
   }
 
