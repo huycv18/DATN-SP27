@@ -138,7 +138,7 @@ function failOrder(ctx, st, order) {
 function serviceDone(ctx, ship) {
   const t = ctx.trade;
   t.stats.services += so(ctx, 'RewardProfile', 'ServiceBaseReward');
-  ctx.events.emit('trade:service', {});
+  ctx.events.emit('trade:service', { dock: ship.dock });
   t.stats.rp += so(ctx, 'Reputation', 'ServiceSuccessRP');
   ctx.game.flags.dichVu = { ...ctx.game.flags.dichVu, [ship.service.kind]: 'xong' };
   t.board = null;

@@ -754,7 +754,8 @@ test('âm GD-141: mỗi việc kêu đúng một tiếng chính, một lần', a
   assert.deepEqual(ra('creature:died', { speciesId: 'BS-1' }), [], 'thủ lĩnh đã có SFX_Core_Break');
   // tiếng bấm nút nhường tiếng chính
   assert.deepEqual(bam('game:che'), ['SFX_Craft_Done', 'SFX_Craft_Machine']);
-  assert.deepEqual(bam('trade:service'), ['SFX_Service_Complete', 'SFX_Tally_Coin']);
+  assert.deepEqual(bam('trade:service'), ['SFX_Service_Complete']);
+  assert.deepEqual(ra('ui:dongTien', { i: 0 }), ['SFX_Tally_Coin'], 'đồng tiền bay tới ô Tally mới kêu');
   assert.deepEqual(bam('game:mua'), ['UI_Purchase_Done']);
   assert.deepEqual(bam('ui:thoai'), ['UI_Dialog_Advance']);
   assert.deepEqual(bam('ui:man', { tu: 'tram', den: 'kho' }), ['UI_Panel_Open']);

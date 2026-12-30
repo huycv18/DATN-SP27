@@ -533,7 +533,7 @@ function theDichVu(g, x, y, d) {
   nen(g, x, y, THE_DV, caoTheDichVu(d), d.canh ? MAU.amber : null);
   netDichVu(g, x + 28, y + 23, 11, d.loai, MAU.amber);
   chu(g, d.ten, x + 50, y + 22, { dam: 700 });
-  chu(g, d.tien, x + THE_DV - 16, y + 22, { canh: 'right' });
+  chuTien(g, d.tien, x + THE_DV - 16, y + 22);
   chu(g, d.trangThai, x + 16, y + 50, { mau: d.sai ? NGUY : MAU.chuPhu });
   let yy = y + 70;
   if (d.rieng) { thanhKienNhan(g, x + 16, yy, THE_DV - 52, d.rieng.ti); yy += 24; }
@@ -629,7 +629,7 @@ function theDu(g, tau, c) {
     if (don.sao) veSao(g, 22 - rongSao(don.sao, 8) / 2, 36, don.sao, 8);
     if (d) diaDv(g, thap ? 37 : 22, thap ? 7 : 52, thap ? 9 : 10, d);
   } else diaDv(g, 22, thap ? 22 : 30, 16, d);
-  const tien = d && !d.sai ? chu(g, d.tien, THE_DU.w - 8, 14, { co: 14, dam: 700, mau: MAU.amber, canh: 'right', vien: false }) + 6 : 0;
+  const tien = d && !d.sai ? chuTien(g, d.tien, THE_DU.w - 8, 14, { co: 14, dam: 700, mau: MAU.amber, vien: false }) + 6 : 0;
   chu(g, don ? tenGon(don.ten) : d.ten, 44, 14, { co: 14, dam: 700, vien: false, rong: THE_DU.w - 52 - tien });
   if (choCua(tau) !== null) vachCho(g, 44, 27, 148, choCua(tau), 8);
   else if (d.tienDo !== null) thanhNgang(g, 44, 27, 148, d.tienDo, MAU.chu, 8);
@@ -675,6 +675,15 @@ function anhBong() {
   if (typeof Image === 'undefined') return null;
   if (!hinhBong) { const i = (hinhBong = new Image()); urlHinh(BONG_HINH.file).then((u) => { i.src = u; }); }
   return hinhBong.complete && hinhBong.naturalWidth ? hinhBong : null;
+}
+
+// Số tiền canh phải ở x, đồng Tally đứng sau số. Trả bề ngang như chu. Chưa có hình thì viết chữ.
+function chuTien(g, s, x, y, o = {}) {
+  const i = anhVat('TALLY');
+  if (!i) return chu(g, s, x, y, { ...o, canh: 'right' });
+  const w = (o.co ?? 20) * 1.2, h = (w * i.naturalHeight) / i.naturalWidth;
+  g.drawImage(i, x - w, y - h / 2, w, h);
+  return chu(g, s.replace(' Tally', ''), x - w - 4, y, { ...o, canh: 'right' }) + w + 4;
 }
 
 const trongMan = (x, w) => kep(x, LE_X, SCREEN_W - LE_X - w);

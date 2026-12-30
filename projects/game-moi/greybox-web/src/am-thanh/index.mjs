@@ -200,7 +200,8 @@ export function createAmThanh(ctx, {
     giao('SFX_Ship_Served', { cao: 1 + 0.06 * Math.min(chuoi - 1, 5) });
   });
   ctx.events.on('trade:start', () => { chuoi = 0; vui.clear(); });
-  ctx.events.on('trade:service', () => { giao('SFX_Service_Complete', { thay: CLICK }); giao('SFX_Tally_Coin'); }); // giao hàng đã có SFX_Delivery_Accepted, không kêu thêm xu
+  ctx.events.on('trade:service', () => giao('SFX_Service_Complete', { thay: CLICK }));
+  ctx.events.on('ui:dongTien', ({ i }) => may?.phat('SFX_Tally_Coin', { cao: 1 + 0.06 * i })); // từng đồng chạm ô tiền, mỗi đồng cao hơn một chút thêm xu
   // GD-145, cảng
   for (const [su, ten, them] of [['trade:take', 'SFX_Product_Take'], ['trade:wrong', 'SFX_Delivery_Wrong', { thay: CLICK }],
     ['trade:stuck', 'SFX_Dock_Stuck'], ['trade:reset', 'SFX_Dock_Reset'], ['trade:request', 'SFX_Service_Request'],

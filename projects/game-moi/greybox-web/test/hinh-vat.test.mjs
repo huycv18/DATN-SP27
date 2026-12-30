@@ -146,3 +146,19 @@ test('bộ hình nhẹ: tranh màn lấy từ gói, ngoài gói hay gói hỏng 
     assert.deepEqual(ra.map((e) => e.src), ['data:A', 'anh/ui/b.webp', 'anh/ui/c.webp']);
   } finally { globalThis.document = cu; napHinhMan(); }
 });
+
+test('chữ Tally cạnh con số thành đồng tiền, câu thường và lúc chưa có hình thì giữ chữ', async () => {
+  const { tachTien, napHinhVat } = await import('../src/ui/hinh-vat.mjs');
+  const cu = globalThis.document;
+  globalThis.document = { createElement: () => ({ style: {}, append(t) { this.textContent = t; } }) };
+  const xem = (s) => tachTien(s).map((p) => (typeof p === 'string' ? p : `[${p.textContent}]`)).join('|');
+  try {
+    napHinhVat({});
+    assert.equal(xem('35 Tally'), '35 Tally');
+    napHinhVat({ TALLY: 'x.webp' });
+    assert.equal(xem('Cần 35 Tally, còn 8'), 'Cần 35 |[Tally]|, còn 8');
+    assert.equal(xem('Tally 0'), '[Tally]| 0');
+    assert.equal(xem('Không đủ Tally'), 'Không đủ |[Tally]');
+    assert.equal(xem('Kiếm Tally và nâng cấp'), 'Kiếm |Tally| và nâng cấp');
+  } finally { globalThis.document = cu; napHinhVat({}); }
+});

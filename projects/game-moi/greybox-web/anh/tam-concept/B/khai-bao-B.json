@@ -652,6 +652,11 @@
    "type": "icon",
    "file": "tam-concept/B/QST-FIZZO.webp",
    "nguon": "C/41-khach-vip/xuat.py"
+  },
+  "TALLY": {
+   "type": "icon",
+   "file": "tam-concept/B/TALLY.webp",
+   "nguon": "C/34-mo-dau/mau-tally.png"
   }
  }
 }

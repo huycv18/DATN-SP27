@@ -122,6 +122,19 @@ export function hinhMa(ma, lop = 'ui-icon', bac = bacCua(ma)) {
   return e;
 }
 
+/** Tách chuỗi có "35 Tally" hay "Tally 35" để chữ Tally thành đồng tiền. Chữ vẫn nằm trong phần tử cho máy đọc màn hình. Chưa có hình thì giữ chữ. */
+export function tachTien(s) {
+  if (!file.TALLY || !s.includes('Tally')) return [s];
+  return s.split(/(Tally)/).map((p, i, ds) => {
+    if (i % 2 === 0 || !(/(\d|đủ) $/.test(ds[i - 1]) || /^ \d/.test(ds[i + 1]))) return p;
+    const e = document.createElement('span');
+    e.className = 'ui-tien';
+    e.style.backgroundImage = `url("${file.TALLY}")`;
+    e.append(p);
+    return e;
+  }).filter(Boolean);
+}
+
 /** Hai icon bậc 1 và bậc 2 của một dụng cụ, null khi chưa vẽ bậc 2. */
 export const hinhHaiBac = (ma, lop) => (file[`${ma}_b2`] ? [1, 2].map((bac) => hinhMa(ma, lop, bac)) : null);
 

@@ -3,13 +3,14 @@
 //   moHinh(ctx, giay, nho) -> mô hình | null   (null: không trong phiên)
 //   capNhatCang(ctx, giay)   gọi mỗi khung hình lúc ở cảng
 import { el, phim } from '../bo.mjs';
-import { hinhVat, hinhMa } from '../hinh-vat.mjs';
+import { hinhVat, hinhMa, tachTien } from '../hinh-vat.mjs';
 import { lopChung } from '../lop.mjs';
 import { so, productName, parseKey } from '../../trade/menu.mjs';
 import { SO_TAM } from '../../trade/so-tam.mjs';
 import { giamChuyenDong, giamNhapNhay, mayManCham } from '../../data/cai-dat.mjs';
 import { nhanPhim } from '../../data/nhan-phim.mjs';
-import { le } from '../../core/camera.mjs';
+import { le, SCREEN_W } from '../../core/camera.mjs';
+import { portCamera } from '../../render/cang.mjs';
 import { datBangDt, tenGon as tenNgan } from '../../render/cang-hud.mjs';
 
 export const id = 'cang';
@@ -123,7 +124,7 @@ export function moHinh(ctx, giay = 0, nho = {}) {
 
 const chu = (e, v) => {
   const s = v ?? '';
-  if (e.textContent !== s) e.textContent = s;
+  if (e.textContent !== s) e.replaceChildren(...tachTien(s));
   e.hidden = !s;
 };
 
@@ -203,6 +204,34 @@ export function taoHudCang(chon = () => {}) {
       return h;
     }));
   };
+  // Tiền bay từ tàu vừa trả lên ô Tally, tu là điểm trên trang.
+  goc.bayTien = (tu, so, cham) => {
+    const nua = mayManCham() ? 42 : 22; // nửa bề ngang đồng tiền, theo .dong-tien
+    const n = Math.min(6, 2 + Math.ceil(so / 40));
+    const khung = goc.getBoundingClientRect();
+    const o = tally.getBoundingClientRect();
+    const ti = khung.width / goc.offsetWidth || 1; // giao diện đang phóng thu
+    const p = (x, y) => [(x - khung.left) / ti - nua, (y - khung.top) / ti - nua];
+    const [x0, y0] = p(tu.x, tu.y);
+    const [x1, y1] = p(o.left + o.height / 2, o.top + o.height / 2);
+    for (let i = 0; i < n; i++) {
+      const e = hinhMa('TALLY', 'dong-tien');
+      if (!e || !e.animate || giamChuyenDong()) { if (i < 2) cham(i); continue; }
+      const [xg, yg] = [x0 + (i - (n - 1) / 2) * 30, y0 - 70 - 18 * (i % 2)]; // bung lên khỏi tàu trước, rồi mới bay về ô tiền
+      const d = (x, y, k) => `translate(${x}px,${y}px) scale(${k})`;
+      goc.append(e);
+      const a = e.animate([
+        { transform: d(x0, y0, 0.4), opacity: 0, easing: 'ease-out' },
+        { transform: d(xg, yg, 1.15), opacity: 1, offset: 0.35, easing: 'ease-in' },
+        { transform: d(x1, y1, 0.75), opacity: 1 },
+      ], { duration: 750, delay: i * 90, fill: 'both' });
+      a.onfinish = () => {
+        e.remove();
+        tally.animate([{ transform: 'scale(1.18)' }, { transform: 'none' }], 140);
+        cham(i);
+      };
+    }
+  };
   goc.choBang = () => datBangDt(le() + giua.offsetLeft, giua.offsetTop + giua.offsetHeight); // điện thoại: bảng máy trên canvas nằm dưới ô giờ
   return goc;
 }
@@ -216,12 +245,13 @@ export function dung(mo) {
 const noi = new WeakMap();
 
 /** Trả false khi không có DOM (test) thì không làm gì. */
-export function capNhatCang(ctx, giay) {
+export function capNhatCang(ctx, giay, cam) {
   if (typeof document === 'undefined' || !ctx.render?.canvas) return false;
   let s = noi.get(ctx);
   if (!s) {
-    s = { e: taoHudCang((pick) => ctx.events.emit('trade:board', { pick })), nho: {}, goi: false };
+    s = { e: taoHudCang((pick) => ctx.events.emit('trade:board', { pick })), nho: {}, goi: false, dock: 0, daBay: -99 };
     noi.set(ctx, s);
+    for (const su of ['trade:served', 'trade:service']) ctx.events.on(su, ({ dock }) => { s.dock = dock; }); // tiền bay ra từ tàu trả sau cùng
     // Bảng chẩn đoán đang mở thì Esc đóng bảng, không mở Tạm dừng.
     window.addEventListener('keydown', (e) => {
       if (e.code !== 'Escape' || s.e.hidden || ctx.game?.where !== 'port' || (ctx.trade?.board ?? null) === null || ctx.debug?.paused) return;
@@ -238,6 +268,14 @@ export function capNhatCang(ctx, giay) {
   }
   s.goi = true;
   s.e.capNhat(moHinh(ctx, giay, s.nho));
+  const { nho } = s;
+  if (cam && nho.phien === ctx.trade && nho.cong > 0 && nho.luc !== s.daBay && giay >= nho.luc) {
+    s.daBay = nho.luc;
+    const d = ctx.trade.layout.docks[s.dock];
+    const p = portCamera(cam).toScreen(d.x, d.z, 1);
+    const k = ctx.render.canvas.getBoundingClientRect();
+    s.e.bayTien({ x: k.left + (p.x * k.width) / SCREEN_W, y: k.top + (p.y * k.width) / SCREEN_W }, nho.cong, (i) => ctx.events.emit('ui:dongTien', { i }));
+  }
   if (mayManCham()) s.e.choBang();
   return true;
 }

@@ -2,7 +2,7 @@
 // thiếu gì thì thêm ở đây, không chép riêng.
 import { nhanPhim, nhapDang } from '../data/nhan-phim.mjs';
 import { MAU } from './mau.mjs';
-import { hinhVat, hinhMa } from './hinh-vat.mjs';
+import { hinhVat, hinhMa, tachTien } from './hinh-vat.mjs';
 
 /** el('div', 'lop', 'chữ' | phần tử | mảng). Con null hay false thì bỏ. */
 export function el(the, lop, con) {
@@ -10,7 +10,7 @@ export function el(the, lop, con) {
   if (lop) e.className = lop;
   for (const c of [con].flat(Infinity)) {
     if (c === null || c === undefined || c === false || c === '') continue;
-    e.append(c.nodeType ? c : String(c));
+    if (c.nodeType) e.append(c); else e.append(...tachTien(String(c)));
   }
   return e;
 }
