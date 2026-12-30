@@ -37,7 +37,7 @@ def khung(i, rong=232, le=(5, 4)): j = co(i, rong); o = Image.new("RGBA", ((j.wi
 def mat_(i, ti): h = round(i.height * ti); j = i.crop((0, 0, i.width, h)); k = min(500 / j.width, 500 / j.height); j = co(j, j.width * k); o = Image.new("RGBA", (512, 512)); o.alpha_composite(j, ((512 - j.width) // 2, 512 - j.height)); return o      # nửa người, chân ảnh chạm đáy khung
 if __name__ == "__main__":
     ten = next((a for a in sys.argv[1:] if a != "game"), "TRUMBO"); X.mkdir(exist_ok=True); H = {}; te = lay("tau-fizzo"); g = lay("tau-trumbo-bien-trong", False); hop = g.getchannel("A").getbbox(); lat_hop = (g.width - hop[2], hop[1], g.width - hop[0], hop[3])
-    H["PORT-VIP1"] = khung(te); H["PORT-VIP1_doc"] = khung(te.transpose(Image.FLIP_LEFT_RIGHT)); a, l = dan_bien(g, ten, False); b, l2 = dan_bien(g, ten, True); H["PORT-VIP2"] = khung(a.crop(hop)); H["PORT-VIP2_doc"] = khung(b.crop(lat_hop)); T = khung(g.crop(hop))
+    H["PORT-VIP1"] = khung(te); H["PORT-VIP1_doc"] = khung(te.transpose(Image.FLIP_LEFT_RIGHT)); td = lay("tau-elonko-duoi"); H["PORT-VIP1_sau"] = khung(td); H["PORT-VIP1_sau_doc"] = khung(td.transpose(Image.FLIP_LEFT_RIGHT)); a, l = dan_bien(g, ten, False); b, l2 = dan_bien(g, ten, True); H["PORT-VIP2"] = khung(a.crop(hop)); H["PORT-VIP2_doc"] = khung(b.crop(lat_hop)); T = khung(g.crop(hop))
     H |= {"elonko_vui": mat_(lay("elonko-vui"), .655), "elonko_hut_hang": mat_(lay("elonko-hut-hang"), .66), "trumbo_vui": mat_(lay("dobu"), .74), "trumbo_hut_hang": mat_(lay("trumbo-hut-hang"), .74)}
     H["ENV-BANG-VIP2"], H["QST-DOBU"], lb = bang(ten); H["QST-FIZZO"] = icon(lay("loi-day-icon")); lb.save(X / "bang-chu.webp", quality=90, method=6)
     for k, i in H.items(): i.save(X / f"{k}.webp", quality=90, alpha_quality=95, method=6)
@@ -48,7 +48,7 @@ if __name__ == "__main__":
     o = Image.new("RGB", (1900, 1330), "#3A3350"); d = ImageDraw.Draw(o); dat = lambda i, x, y: o.paste(i, (round(x), round(y)), i)
     for n, (k, t) in enumerate((("elonko_vui", "Elonko, cười"), ("elonko_hut_hang", "Elonko, hụt hẫng"), ("trumbo_vui", "Trumbo, cười"), ("trumbo_hut_hang", "Trumbo, hụt hẫng"))): chu(d, 20 + n * 470, 28, t, 22, neo="lm"); q = H[k].resize((455, 455), Image.LANCZOS); dat(q, 15 + n * 470, 45)
     oru = [Image.open(GAME / f"E/45/PORT-{t}.webp").convert("RGBA") for t in ("TA02", "TA01")]; chu(d, 20, 540, "Tàu ở dock, đúng cỡ máy tính, hai chiều đậu, cạnh hai tàu Oru", 22, neo="lm"); x = 20; day = 780
-    for i in (H["PORT-VIP1"], H["PORT-VIP1_doc"], H["PORT-VIP2"], H["PORT-VIP2_doc"], T, *oru): dat(i, x, day - i.height); x += i.width + 14
+    for i in (H["PORT-VIP1"], H["PORT-VIP1_doc"], H["PORT-VIP1_sau"], H["PORT-VIP1_sau_doc"], H["PORT-VIP2"], H["PORT-VIP2_doc"], *oru[:1]): dat(i, x, day - i.height); x += i.width + 14
     chu(d, 20, 830, "Phóng hai lần", 22, neo="lm"); x = 20
     for i in (H["PORT-VIP1"], H["PORT-VIP2"], H["PORT-VIP2_doc"]): q = i.resize((i.width * 2, i.height * 2), Image.LANCZOS); dat(q, x, 1310 - q.height); x += q.width + 10
     chu(d, 1480, 830, "Cỡ điện thoại", 22, neo="lm"); x = 1480
@@ -62,6 +62,6 @@ if __name__ == "__main__":
         [shutil.copy2(X / f"{k}.webp", GAME / pathlib.Path(im[k]["file"]).parent.name if im[k]["file"].count("/") == 2 else GAME / "E/45") for k in H]; 
         for f, loai in (("E/45/khai-bao-E.json", "sprite"), ("chan-dung/khai-bao-chan-dung.json", "portrait"), ("B/khai-bao-B.json", "icon")):
             j = json.loads((GAME / f).read_text("utf8")); j["images"] |= {k: v for k, v in im.items() if v["type"] == loai}
-            if loai == "sprite": j["use"] |= {f"PORT-VIP{n}": [f"PORT-VIP{n}", f"PORT-VIP{n}_doc"] for n in (1, 2)} | {"ENV-BANG-VIP2": ["ENV-BANG-VIP2"]}
+            if loai == "sprite": j["use"] |= {f"PORT-VIP{n}": [f"PORT-VIP{n}", f"PORT-VIP{n}_doc"] for n in (1, 2)} | {"PORT-VIP1_sau": ["PORT-VIP1_sau", "PORT-VIP1_sau_doc"], "ENV-BANG-VIP2": ["ENV-BANG-VIP2"]}
             (GAME / f).write_text(json.dumps(j, ensure_ascii=False, indent=1) + "\n", "utf8", newline="\n")
         print("đã chép và khai báo, chạy tiếp: cd projects/game-moi && node tools/gop-anh.mjs")

@@ -12,6 +12,7 @@ Lead đặt tên ngày 2026-12-30: Fizzo thành **Elonko**, Dobu thành **Trumbo
 | Hình | Khóa trong game | Ghi chú |
 |---|---|---|
 | Tàu Elonko | `PORT-VIP1`, `PORT-VIP1_doc` | 108 px mỗi u, `anchorUp` 45, cùng cỡ tàu Oru |
+| Tàu Elonko, nhìn từ đuôi | `PORT-VIP1_sau`, `PORT-VIP1_sau_doc` | Dùng khi bay ra xa: `_sau` mũi hướng lên phải (+x), `_sau_doc` mũi hướng lên trái (+z). Hai bản thường mũi hướng xuống trái (-x) và xuống phải (-z) |
 | Tàu Trumbo | `PORT-VIP2`, `PORT-VIP2_doc` | Bản `_doc` lật thân nhưng chữ trên biển vẫn đọc xuôi, đừng lật hình bằng mã |
 | Chân dung | `elonko:vui`, `elonko:hut_hang`, `trumbo:vui`, `trumbo:hut_hang` | 512 x 512, chạm đáy khung |
 | Biển rời | `xuat/bien-ten.webp`, `xuat/tau-bien-trong.webp` | Không vào game, để ghép lại khi cần |
