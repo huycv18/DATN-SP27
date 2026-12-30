@@ -1714,6 +1714,16 @@
    },
    "state": "doc"
   },
+  "ENV-BANG-VIP2": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/ENV-BANG-VIP2.webp",
+   "pxPerU": 108,
+   "anchorUp": 117,
+   "base": {
+    "w": 3.9,
+    "d": 0.3
+   }
+  },
   "NPC-INGRID_tho": {
    "type": "sprite",
    "file": "tam-concept/E/NPC-INGRID_tho.webp",
@@ -34600,6 +34610,9 @@
    "PORT-VIP2",
    "PORT-VIP2_doc"
   ],
+  "ENV-BANG-VIP2": [
+   "ENV-BANG-VIP2"
+  ],
   "NPC-INGRID": [
    "NPC-INGRID_tho",
    "NPC-INGRID_noi"
@@ -35809,7 +35822,9 @@
   "UPG-THC-2": "tam-concept/B/UPG-THC-2.webp",
   "UPG-SVC-2": "tam-concept/B/UPG-SVC-2.webp",
   "UPG-STA-2": "tam-concept/B/UPG-STA-2.webp",
-  "UPG-RIF-2": "tam-concept/B/UPG-RIF-2.webp"
+  "UPG-RIF-2": "tam-concept/B/UPG-RIF-2.webp",
+  "QST-DOBU": "tam-concept/B/QST-DOBU.webp",
+  "QST-FIZZO": "tam-concept/B/QST-FIZZO.webp"
  },
  "pictures": {
   "KH01:broken": "tam-concept/D/KH01_broken.webp",
@@ -35836,6 +35851,10 @@
   "linh:boi_roi": "tam-concept/chan-dung/linh_boi_roi.webp",
   "linh:lo": "tam-concept/chan-dung/linh_lo.webp",
   "linh:cuoi_nguong": "tam-concept/chan-dung/linh_cuoi_nguong.webp",
+  "elonko:vui": "tam-concept/chan-dung/elonko_vui.webp",
+  "elonko:hut_hang": "tam-concept/chan-dung/elonko_hut_hang.webp",
+  "trumbo:vui": "tam-concept/chan-dung/trumbo_vui.webp",
+  "trumbo:hut_hang": "tam-concept/chan-dung/trumbo_hut_hang.webp",
   "tikko:binh_thuong": "tam-concept/E/tikko_tau.webp",
   "tram:hong": "ui/tranh/tram-hong.webp",
   "tram:da-sua": "ui/tranh/tram-da-sua.webp",

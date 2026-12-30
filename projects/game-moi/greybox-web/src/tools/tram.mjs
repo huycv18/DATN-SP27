@@ -12,6 +12,7 @@ import { KHACH_VIP, GHI_CHU_TIKKO, CANH, CANH_FIZZO, NOI, cauNoi, canhCua, THE_C
 import * as manNeo from '../ui/man/neo.mjs';
 import { KET, THUA, CACH_CHAM, BAT_YEU } from '../data/chi-dan.mjs';
 import { VIP, batVip, congThucVip } from '../game/fizzo.mjs';
+import { GIAY_VONG } from '../render/canh-vip.mjs';
 import * as game from '../game/index.mjs';
 import { xongHinhTikko } from './chi-dan.mjs';
 import { mucTieu, khoangCanSua } from '../game/muc-tieu.mjs';
@@ -50,8 +51,13 @@ const kgMon = (ctx, id) => Number(ctx.c1.ItemDefinition.find((v) => v.ItemDefini
 function moThoai(ctx, ui) {
   const ds = canhCua(ctx.game, game.canhDau(ctx));
   const i = Math.min(ui.cau ?? 0, ds.length - 1);
-  const { ten, cau, mat, im } = ds[i];
-  return { ten, cau, mat, im, cuoi: i === ds.length - 1 };
+  const { ma, ten, cau, mat, im } = ds[i];
+  const ra = { ten, cau, mat, im, cuoi: i === ds.length - 1 };
+  if (ma !== 'VO_FIZ_09' || !ctx.render) return ra;
+  // Trước câu "Nó chạy!" cất hộp thoại, tên lửa bay một vòng quanh cảng (ba sao thì hai). Chạm để bỏ qua đoạn bay.
+  const vong = ctx.game.flags.fizzo?.baSao ? 2 : 1;
+  ctx.render.bayVip ??= { tu: performance.now(), giay: GIAY_VONG * vong, vong };
+  return { ...ra, im: GIAY_VONG * vong, boQua: () => { ctx.render.bayVip = { ...ctx.render.bayVip, tu: -1e9 }; } };
 }
 
 // ---- UI-01 ----
@@ -423,9 +429,10 @@ export function hanhDong(ctx, ui, viec) {
       if (!ds) return;
       if ((ui.cau ?? 0) + 1 < ds.length) return doi({ cau: (ui.cau ?? 0) + 1 });
       ui.cau = 0;
+      if (ctx.render) ctx.render.bayVip = null;
       lam(() => game.xongCanh(ctx));
     },
-    boThoai() { if (ui.noi) return doi({ noi: null }); ui.cau = 0; lam(() => game.xongCanh(ctx)); },
+    boThoai() { if (ui.noi) return doi({ noi: null }); ui.cau = 0; if (ctx.render) ctx.render.bayVip = null; lam(() => game.xongCanh(ctx)); },
     choiTiep: () => (ctx.game ? lam(() => game.xemHetChuong(ctx)) : lam(() => viec.choiTiep())),
     hoiGhiDe: () => { ui.hoiGhiDe = true; ve(); },
     thoiGhiDe: () => { ui.hoiGhiDe = false; ve(); },

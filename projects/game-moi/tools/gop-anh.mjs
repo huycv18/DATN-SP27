@@ -8,7 +8,7 @@ const ANH = 'greybox-web/anh';
 const TRAN_MB = 48; // GDM nâng 2026-12-25 khi đủ phòng Cinder. Chạm mức này thì nạp hình theo vùng ở gần, không nâng nữa: bộ nhớ card đã nhiều
 const doc = (p) => JSON.parse(readFileSync(join(ANH, p), 'utf8').replace(/^\uFEFF/, ''));
 const LOAI_VE = new Set(['sprite', 'block', 'floor', 'trim', 'room']);
-const NOI = new Set(['ingrid', 'linh', 'tikko']); // người có lời ở chương 1, chân dung người khác chưa đưa vào gói
+const NOI = new Set(['ingrid', 'linh', 'tikko', 'elonko', 'trumbo']); // người có lời ở chương 1, chân dung người khác chưa đưa vào gói
 const pictures = {}; // hình cho màn giao diện: 'KH05:broken', 'ingrid:vui'
 // Giữ từ bảng cũ: trời sao và hai khối Ember không gắn mảnh rách.
 const images = { 'ENV-01_b': { type: 'sprite', file: 'ENV-01_b.png' } };

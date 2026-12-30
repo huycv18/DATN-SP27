@@ -6,6 +6,7 @@ export const THE_CHUONG_1 = 'Chương 1: Tỉnh dậy'; // hud.chapter.1, hiện
 const MAT = {
   VO_ING_01: 'met', VO_ING_13: 'tap_trung', VO_ING_07: 'buc', VO_ING_04: 'vui',
   VO_LIN_04: 'boi_roi', VO_LIN_23: 'lo', VO_LIN_06: 'lich_su', VO_LIN_15: 'lich_su', VO_LIN_25: 'lich_su',
+  VO_FIZ_06: 'hut_hang', VO_FIZ_09: 'hut_hang', VO_DOB_07: 'hut_hang', // khách VIP: câu còn lại mặt vui
 };
 const c = (ma, ten, cau) => ({ ma, ten, cau, mat: MAT[ma] });
 // Khóa là mã mốc. Ngoài ra: 'UI-05' cảnh tỉnh dậy, 'sua-KH05' lúc nộp đủ vật liệu Xưởng, 'khen-mau' mẫu sống ba sao đầu tiên.

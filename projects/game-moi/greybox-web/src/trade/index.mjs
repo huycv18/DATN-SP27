@@ -13,7 +13,7 @@ const bump = (map, key, n = 1) => {
 };
 const between = (rng, ratio) => 1 + (rng() * 2 - 1) * ratio;
 
-function makeLayout() {
+export function makeLayout() {
   const at = ([u, v]) => toWorld(u, v);
   return {
     half: BO_CUC.half, fab: at(BO_CUC.fab), counter: BO_CUC.counter.map(at), stash: at(BO_CUC.stash),

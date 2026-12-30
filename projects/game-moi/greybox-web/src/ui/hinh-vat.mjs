@@ -1,5 +1,6 @@
 // Icon vật phẩm cho mọi màn và cho đồ rơi trong cảnh. Bảng file lấy từ anh/bang-anh.json (icons), nạp một lần lúc mở trang.
 // shortcut: màn chỉ có tên hiển thị nên tra icon theo tên. Hai món trùng tên thì lẫn icon, lúc đó cho mô hình mang mã vật.
+import { ten_vip_1, ten_vip_2 } from '../data/thoai.mjs';
 import { mayManCham } from '../data/cai-dat.mjs';
 const MAU_SONG = { 'DL-G01': 'LIV-111', 'DL-G02': 'LIV-112', 'DL-G04': 'LIV-113', 'DL-G05': 'LIV-114' };
 const MAU_CHET = { 'DL-G01': 'SMP-111', 'DL-G02': 'SMP-112', 'DL-G04': 'SMP-113', 'DL-G05': 'SMP-114' };
@@ -90,9 +91,9 @@ export function anhMan(khoa) {
   return e.complete && e.naturalWidth ? e : null;
 }
 export const hinhKhoang = (id, hong, lop) => { const k = KHOANG[id] ?? id; return hinhMan([`${k}:${hong ? 'broken' : 'repaired'}`, k], lop); };
-const NGUOI = { Ingrid: 'ingrid', Linh: 'linh', Việt: 'viet', Niamh: 'niamh', Tikko: 'tikko' };
+const NGUOI = { Ingrid: 'ingrid', Linh: 'linh', Việt: 'viet', Niamh: 'niamh', Tikko: 'tikko', [ten_vip_1]: 'elonko', [ten_vip_2]: 'trumbo' };
 /** Chân dung người nói. Bram chỉ là giọng qua sóng nên hiện bộ đàm. Người chưa có hình thì null. */
-export const chanDung = (ten, mat = 'binh_thuong') => (ten === 'Bram' ? hinhMa('STY-111', 'ui-chan-dung vat') : hinhMan([`${NGUOI[ten]}:${mat}`, `${NGUOI[ten]}:binh_thuong`], 'ui-chan-dung'));
+export const chanDung = (ten, mat = 'binh_thuong') => (ten === 'Bram' ? hinhMa('STY-111', 'ui-chan-dung vat') : hinhMan([`${NGUOI[ten]}:${mat}`, `${NGUOI[ten]}:binh_thuong`, `${NGUOI[ten]}:vui`], 'ui-chan-dung')); // khách VIP không có mặt thường
 
 /** Mã của món theo tên trên màn: bỏ số lượng, sao, ghi chú trong ngoặc. Không có thì null. */
 export function maTheoTen(ten, chet = false) {

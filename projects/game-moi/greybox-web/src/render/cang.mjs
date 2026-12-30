@@ -16,6 +16,7 @@ import { khungHinh } from './canh.mjs';
 import { dan } from './ghep-hinh.mjs';
 import { vatCua, vatTron } from './anh-sang.mjs';
 import { dangTau } from './tau-hang.mjs';
+import { makeLayout } from '../trade/index.mjs';
 import { giamChuyenDong, mucDen, mayManCham } from '../data/cai-dat.mjs';
 
 export const CANH_CANG = 'KH07-giao-thuong'; // cảnh của Art (GD-123)
@@ -111,14 +112,19 @@ function toiDen(g, cam, p, r) {
 }
 
 const wide = createCamera();
-export const portCamera = (cam) => Object.assign(wide, { x: cam.x, z: cam.z, size: mayManCham() ? cam.size : PORT_SIZE, yawDeg: cam.yawDeg, pitchDeg: cam.pitchDeg });
+// truyen: cảnh khách VIP, khung đứng giữa cảng, cùng một cỡ trên mọi máy.
+export const portCamera = (cam, truyen = null) => Object.assign(wide, truyen ? { x: truyen.rung, z: 0, size: PORT_SIZE, yawDeg: 45, pitchDeg: 45 }
+  : { x: cam.x, z: cam.z, size: mayManCham() ? cam.size : PORT_SIZE, yawDeg: cam.yawDeg, pitchDeg: cam.pitchDeg });
+
+// Cảnh khách VIP vẽ cảng trống: mở lại game rồi đi ngủ thì chưa có phiên nào, có phiên thì cũng không để sót hàng.
+const cangTrong = () => ({ layout: makeLayout(), docks: [0, 1, 2].map((index) => ({ index, ship: null, closed: false })), counter: [null, null, null], player: { x: 0, z: 0 }, hand: null, hold: null, prompt: null, waste: 0, time: 0 });
 
 // hinh: { lot(cam, poly) lát sàn, vach(cam, hộp) vẽ vách, dat(cam, khóa, chỗ, trạng thái) đặt hình }. Thiếu cái nào thì vẽ khối cái đó.
 // canh: các tấm của cảnh CANH_CANG. Có thì thay sàn, vách, máy, quầy, kệ, khay và khung dock. Hàng, tàu, người giữ nguyên.
-export function drawPort(g, baseCam, ctx, time, { lot = null, vach = null, dat = () => false, sauCanh = null, canh = [], anhSang = null } = {}) {
-  const t = ctx.trade;
+export function drawPort(g, baseCam, ctx, time, { lot = null, vach = null, dat = () => false, sauCanh = null, canh = [], anhSang = null, truyen = null } = {}) {
+  const t = truyen ? cangTrong() : ctx.trade;
   const { layout } = t;
-  const cam = portCamera(baseCam);
+  const cam = portCamera(baseCam, truyen);
   const P = cam.proj();
   const tam = canh.map((entry) => ({ entry, box: khungHinh(entry, P), ten: entry.name.split('|').pop() }));
   const lop = (l) => tam.filter((d) => d.entry.room.lop === l);
@@ -200,7 +206,7 @@ export function drawPort(g, baseCam, ctx, time, { lot = null, vach = null, dat =
     items.push({ depth: P.depth(cho.x, cho.z) - 1.3, draw: () => dat(cam, 'PORT-DOCK', cho, `${ten}_truoc`) });
   });
   t.docks.forEach((dock, i) => {
-    if (!dock.ship) return;
+    if (!dock.ship || truyen) return;
     const p = toWorld(...shipSpot(ctx, uvOf(layout.docks[i]), i, dock.ship));
     const color = SHIPS[dock.ship.type] ?? SHIPS.TA02;
     const along = i === 1 ? 90 : 0; // thân tàu nằm song song mép sàn
@@ -218,7 +224,7 @@ export function drawPort(g, baseCam, ctx, time, { lot = null, vach = null, dat =
 
   const me = t.player;
   let tayO = null;
-  add(me, () => {
+  if (!truyen) add(me, () => {
     const model = coModel(ctx);
     const truoc = (d) => ({ x: me.x + me.faceX * d, z: me.z + me.faceZ * d });
     // Có model thì ôm hàng trước ngực, quay lưng lại camera thì thân che hàng. Vẽ trụ thì hàng nằm trên đầu.
@@ -252,6 +258,10 @@ export function drawPort(g, baseCam, ctx, time, { lot = null, vach = null, dat =
   g.restore();
   if (noiSang) anhSang.phu(cam, noiSang, { phong: () => [[-U, -V], [U, -V], [U, V], [-U, V]], phat: den }, time);
   sauCanh?.();
+  if (truyen) { // tàu khách VIP lơ lửng trên mọi thứ, không cập, không chiếm dock. Không HUD, không người, không thẻ
+    giuSang(() => dat(cam, truyen.key, toWorld(truyen.u, truyen.v), null, 'ship'));
+    return;
+  }
   // G80: dock chưa sửa, van làm mát và máy nén tối đèn.
   if (t.docks.some((d) => d.closed)) for (const [p, r] of [...t.docks.filter((d) => d.closed).map((d) => [layout.docks[d.index], 2.4]), [layout.cooling, 1.4], [layout.waste, 1.4]]) toiDen(g, cam, p, r);
   if (t.hold && t.prompt?.kind !== 'recharge') { // nạp năng lượng có thanh riêng trên đầu người, kèm vùng sáng

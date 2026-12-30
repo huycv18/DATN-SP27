@@ -48,6 +48,7 @@ import { MAU_CANVAS, phongCanvas } from '../ui/mau.mjs';
 import { createNhac } from './nhac.mjs';
 import { GIAY_CHET, GIAY_LOI_VO, createTrumTrung, dangAnh, veBongBung } from './trum-trung.mjs';
 import { drawPort, portCamera, CANH_CANG } from './cang.mjs';
+import { canhCangVip, tauVip, treoBang, CHO_BANG } from './canh-vip.mjs';
 import { drawTram } from '../tram/ve.mjs';
 import { maCanh, PHONG } from '../tram/index.mjs';
 import { veNguoi, giuNguoi, coModel, co3d, mauNguoi, hinhNguoi } from './nguoi.mjs';
@@ -1401,7 +1402,9 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       };
       if (ctx.game?.where === 'station') amNoc();
       // Trong trạm: tranh luôn ở góc 45, không theo góc người chơi chỉnh.
-      if (ctx.game?.where === 'station' && ctx.tram) {
+      const vip = canhCangVip(ctx);
+      const truyen = vip && tauVip(ctx, vip, performance.now(), giamChuyenDong());
+      if (ctx.game?.where === 'station' && ctx.tram && !truyen) {
         P = ctx.tram.cam.proj();
         if (images && imageMode() !== 'khoi' && phuTram(ctx.tram, started, () => [...images.all(`tram:${maCanh(ctx.game, ctx.tram.phong)}`), ...images.all(`tram:${maCanh(ctx.game, null)}`).filter((e) => e.room.lop === 'ngoai')].map((e) => e.img).some(nong.laTrong))) {
           veCho(g, started, giamChuyenDong());
@@ -1424,22 +1427,23 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         return;
       }
       // Giờ giao thương: cảnh cảng thay cảnh ngoài trạm, chữ HUD vẫn là các lớp đè.
-      if (ctx.game?.where === 'port' && ctx.trade?.layout) {
+      if (truyen || (ctx.game?.where === 'port' && ctx.trade?.layout)) {
         sky(cam, time);
         painter.formula = null;
         const san = findImage(['PORT-FLOOR', 'keel:floor'], { types: ['floor'] });
         const vach = findImage(['PORT-WALL'], { box: true, types: ['block'] });
-        P = portCamera(cam).proj();
+        P = portCamera(cam, truyen).proj();
         drawPort(g, cam, ctx, time, {
+          truyen,
           canh: images && imageMode() !== 'khoi' && P.yawDeg === 45 && P.pitchDeg === 45 ? images.all(`tram:${CANH_CANG}`) : [],
           anhSang, // tranh vẽ ở góc 45, người chơi xoay góc nhìn thì về khối
           lot: san && ((c2, poly) => painter.floor(c2, san.img, san.pxPerU, poly, 0, poly[3], [1, 0])),
           vach: vach && ((c2, o) => painter.block(c2, vach, o, footprint({ shape: 'box', ...o }), o.h)),
           dat,
-          sauCanh: () => { dungCu.veCanh(g, portCamera(cam), time); nhanSang(); },
+          sauCanh: () => { dungCu.veCanh(g, portCamera(cam, truyen), time); nhanSang(); },
         });
         chePhim(time);
-        drawOverlays(view);
+        if (!truyen) drawOverlays(view);
         ctx.render.stats.drawMs = performance.now() - started;
         return;
       }
@@ -1561,6 +1565,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       if (!phongNay && canhNay) {
         painter.night = night;
         anhSang.ghi(noiSang, 'L1', () => veSan(cam, c.map, canhNay.nen.filter((m) => visible(m.box)), noiSang, time));
+        if (treoBang(ctx)) dat(cam, 'ENV-BANG-VIP2', CHO_BANG); // sau tháp giàn, không chặn đường, không đổ bóng
         painter.night = 0;
       }
       // Bến đã có anhSang.bong đổ bóng theo nắng: bóng sàn của vật khác mờ đi theo để không thành hai bóng. Bóng dưới chân người thì luôn giữ.
