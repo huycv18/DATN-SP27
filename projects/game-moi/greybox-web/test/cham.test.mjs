@@ -1,5 +1,6 @@
 // GD-151: cửa vào chung cho chuột phím, tay cầm, màn chạm (core/input.mjs) và phần chạm (ui/cham.mjs).
 import { datNhap, nhanPhim } from '../src/data/nhan-phim.mjs';
+import { datCaiDat, kieuCan, napCaiDat } from '../src/data/cai-dat.mjs';
 import { readFileSync } from 'node:fs';
 import { test, assert, gan, GOC } from './khung.mjs';
 import { tachChu, phimTheo } from '../src/ui/chi-dan.mjs';
@@ -146,6 +147,12 @@ test('tay cầm qua read: lái được, đang mở màn thì thôi', () => {
   assert.ok(r.moveX > 0 && r.moveZ < 0);
   assert.equal(r.dash, false, 'giữ từ trong màn ra thì không Dash');
   assert.equal(vao.kieu(), 'tay');
+});
+
+test('GD-192: tên trang và mô tả bản đóng gói', () => {
+  const doc = (f) => readFileSync(new URL(f, GOC), 'utf8');
+  assert.equal(doc('index.html').match(/<title>.*<\/title>/)?.[0], '<title>The Novent</title>');
+  assert.doesNotMatch(doc('artifact/gom.mjs').match(/<meta name="claude:search".*/)[0], /greybox/i);
 });
 
 // ---- Lớp màn chạm (ui/cham.mjs) ----
@@ -347,6 +354,64 @@ test('nút Back của Android: trong ván đi đúng đường Esc và giữ m�
     back();
     assert.deepEqual(goi.splice(0), ['lui'], 'Home không có gì để đóng');
   } finally { t.xong(); }
+});
+
+test('GD-193: hai cần giữ kiểu lúc chạm, đổi kiểu ở lần chạm sau', () => {
+  const t = dungCham();
+  try {
+    t.cham.capNhat(0);
+    for (const [i, x] of [107, 737].entries()) {
+      const can = t.lop.con[i];
+      const cham = (loai, dx) => t.cua.phat(loai, { pointerId: 1, clientX: x + dx, clientY: 297 });
+      const kiem = (de, num, co) => {
+        assert.deepEqual([can.style.left, can.style.top, can.num.style.transform],
+          [`${de}px`, '297px', `translate(${num}px, 0px)`]);
+        const r = t.doc_();
+        if (i) assert.deepEqual([r.aimActive, r.fireHeld], [co, co]);
+        else assert.equal(Math.hypot(r.moveX, r.moveZ) > 0, co);
+      };
+      cham('pointerdown', 30);
+      kiem(x + 30, 0, false);
+      datCaiDat({ kieuCan: 'coDinh' });
+      cham('pointermove', 90);
+      kiem(x + 42, 48, true);
+      cham('pointerup', 90);
+      cham('pointerdown', 30);
+      kiem(x, 30, true);
+      datCaiDat({ kieuCan: 'theo' });
+      cham('pointermove', 90);
+      kiem(x, 48, true);
+      cham('pointerup', 90);
+      kiem(x, 0, false);
+    }
+  } finally { napCaiDat(null); t.xong(); }
+});
+
+test('GD-193: cài đặt cũ, lưu kiểu cần và chỉ hiện trên màn chạm', () => {
+  const t = dungCham();
+  try {
+    t.doc.addEventListener = t.cua.addEventListener;
+    t.doc.getElementById = () => null;
+    let duLieu = '{}';
+    const kho = { getItem: () => duLieu, setItem: (k, v) => { duLieu = v; } };
+    napCaiDat(kho);
+    assert.equal(kieuCan(), 'theo');
+    const timCan = (e) => e.con[0]?.con?.[0] === 'Cần điều khiển' ? e
+      : e.con.reduce((ra, c) => ra ?? (c.nodeType ? timCan(c) : null), null);
+    assert.equal(timCan(dungCaiDat({ trang: 2 })), null);
+
+    t.doc.querySelector = () => true;
+    const man = dungCaiDat({ trang: 2 });
+    const h = timCan(man);
+    const nut = tim(h, 'gia');
+    const ta = tim(man, 'giai').con[1];
+    h.phat('pointerdown');
+    assert.deepEqual([nut.textContent, ta.textContent], ['Theo tay', 'Cần chạy theo ngón tay.']);
+    nut.doiSo(1);
+    assert.deepEqual([nut.textContent, ta.textContent], ['Cố định', 'Cần đứng yên một chỗ.']);
+    napCaiDat(kho);
+    assert.equal(kieuCan(), 'coDinh');
+  } finally { napCaiDat(null); t.xong(); }
 });
 
 test('đa chạm: cần trái, cần phải và Dash cùng lúc, nhả ngón nào mất ngón đó', () => {

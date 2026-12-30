@@ -175,7 +175,7 @@ ghi('vo/vo.mjs', doc(WEB, 'artifact/vo.mjs'));
 ghi('vo/ban-tin.json', JSON.stringify({ gio, ...JSON.parse(doc(WEB, 'artifact/ban-tin.json')) }));
 let html = vo;
 html = thay(html, '<script type="module" src="src/main.mjs"></script>', '<script type="module" src="vo/vo.mjs"></script>\n<script type="module" src="src/main.mjs"></script>');
-html = html.replace(/(<title>[^<]*<\/title>)/, '$1\n<meta name="claude:search" content="Bản thử (greybox) trên trình duyệt của The Novent, game phiêu lưu ngoài không gian nhìn chéo từ trên xuống. Người chơi bay quanh xác tàu, nhặt vật liệu, bắt sinh vật và về trạm trước khi hết Oxy. Có chế độ chơi chương 1 và chế độ bay thử, điều khiển bằng bàn phím và chuột.">');
+html = html.replace(/(<title>[^<]*<\/title>)/, '$1\n<meta name="claude:search" content="Bản thử trên trình duyệt của The Novent, game phiêu lưu ngoài không gian nhìn chéo từ trên xuống. Người chơi bay quanh xác tàu, nhặt vật liệu, bắt sinh vật và về trạm trước khi hết Oxy. Có chế độ chơi chương 1 và chế độ bay thử, điều khiển bằng bàn phím và chuột.">');
 // Nhường đường cho tranh splash (fetchpriority low). Thư viện 3D nạp sau Home nên không báo trước. Báo trước mọi file code để trình duyệt tải cùng lúc, không phải mở file này mới biết file kia. Phần trăm đếm theo chính các file đó.
 const canTai = file.filter((p) => p.startsWith('src/')).filter((p) => !p.includes('do-toc-do'));
 const tranhSplash = ['anh/the-novent-logo.png']; // tranh do index.html chọn rồi tự xin

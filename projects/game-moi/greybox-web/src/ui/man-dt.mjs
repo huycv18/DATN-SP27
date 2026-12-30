@@ -335,6 +335,7 @@ export function dungCaiDat({ muc, trang, cacTrang, nen, he }, lam = {}) {
     const capNhat = () => {
       const v = m.gia();
       chu.textContent = m.keo ? m.keo.chu(v) : m.ds.find(([k]) => k === v)?.[1] ?? '';
+      if (dang?.m === m) ta.textContent = m.ta;
       ray?.style.setProperty('--ti', (v - m.keo.min) / (m.keo.max - m.keo.min));
       h.classList.toggle('mo', !!m.mo?.());
       goiCaiDat.style.setProperty('--co', he());

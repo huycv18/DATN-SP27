@@ -12,7 +12,7 @@ export const TOC_DO = ['tu', '60', 'man']; // Tự động, khoảng 60, Theo m�
 export const TI_LE = ['tu', '16:9', '18:9', '21:9']; // tỉ lệ khung hình (ui/khung.mjs)
 // giamChuyenDong null: theo thiết lập giảm chuyển động của máy. Toàn màn hình không lưu: trình duyệt chỉ cho bật khi người chơi bấm.
 export const MAC_DINH = Object.freeze({ coGiaoDien: 1, giamChuyenDong: null, nhanVat: 'viet', goiY: true, daNeo: false, doSang: 60,
-  chatLuong: 'vua', chatTay: false, tocDo: 'tu', nhapNhay: false, giuBam: 'giu', dieuKhienCham: 'tu', tiLe: 'tu', bangCheat: false, amTong: 80, amNhac: 70, amHieuUng: 80, amCanhBao: 90, amGiong: 100 });
+  chatLuong: 'vua', chatTay: false, tocDo: 'tu', nhapNhay: false, giuBam: 'giu', dieuKhienCham: 'tu', kieuCan: 'theo', tiLe: 'tu', bangCheat: false, amTong: 80, amNhac: 70, amHieuUng: 80, amCanhBao: 90, amGiong: 100 });
 const AM = ['amTong', 'amNhac', 'amHieuUng', 'amCanhBao', 'amGiong'];
 let hien = { ...MAC_DINH };
 let noiLuu = null;
@@ -39,6 +39,7 @@ export function napCaiDat(storage) {
     if (TOC_DO.includes(d.tocDo)) hien.tocDo = d.tocDo;
     if (TI_LE.includes(d.tiLe)) hien.tiLe = d.tiLe;
     if (DIEU_KHIEN_CHAM.includes(d.dieuKhienCham)) hien.dieuKhienCham = d.dieuKhienCham;
+    if (d.kieuCan === 'coDinh') hien.kieuCan = d.kieuCan;
     for (const k of AM) if (Number.isFinite(d[k]) && d[k] >= 0 && d[k] <= 100) hien[k] = d[k];
   } catch { /* hỏng hay bị chặn thì dùng mặc định */ }
 }
@@ -71,6 +72,7 @@ export const giamNhapNhay = () => hien.nhapNhay;
 export const mucAm = () => ({ tong: hien.amTong, nhac: hien.amNhac, hieuUng: hien.amHieuUng, canhBao: hien.amCanhBao, giong: hien.amGiong });
 export const giuHayBam = () => hien.giuBam; // 'giu' | 'bam'
 export const dieuKhienCham = () => hien.dieuKhienCham;
+export const kieuCan = () => hien.kieuCan;
 // Hỏi máy một lần rồi giữ lại câu hỏi: .matches tự đổi theo thiết lập của máy, còn tạo câu hỏi mới mỗi lần thì tốn (hàng nghìn lần một khung).
 let hoiMay = null;
 export const giamChuyenDong = () => hien.giamChuyenDong

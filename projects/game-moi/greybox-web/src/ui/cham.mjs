@@ -1,6 +1,7 @@
 // GD-151: điều khiển và HUD cho màn chạm (ux/dien-thoai.md mục 1, 2). Tính bằng px thật của máy, không phóng theo khung 1920.
 // Chỉ main.mjs nạp file này khi là màn chạm. Cần và nút ghi vào nguồn ảo của core/input.mjs, luật chơi không đổi.
 import { el } from './bo.mjs';
+import { kieuCan } from '../data/cai-dat.mjs';
 import { napManhDt, DONG_HO_DT } from './manh-dt.mjs';
 import { SCREEN_W } from '../core/camera.mjs';
 import { toanManHinhBiChan, xinToanManHinh } from './khung.mjs';
@@ -35,14 +36,17 @@ const HINH_TRAM = {
 };
 
 /** Kéo núm từ gốc. Quá hành trình thì đế trôi theo ngón (sửa thẳng vào goc). */
-export function keoCan(goc, tay) {
+export function keoCan(goc, tay, coDinh = false) {
   let dx = tay.x - goc.x;
   let dy = tay.y - goc.y;
   const d = Math.hypot(dx, dy);
   if (d > CAN.hanhTrinh) {
     const k = CAN.hanhTrinh / d;
-    goc.x += dx * (1 - k);
-    goc.y += dy * (1 - k);
+    if (!coDinh) {
+      goc.x += dx * (1 - k);
+      goc.y += dy * (1 - k);
+    }
+
     dx *= k;
     dy *= k;
   }
@@ -431,10 +435,17 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
     Object.assign(e.style, { left: `${x}px`, top: `${y}px` });
     e.num.style.transform = `translate(${k.dx}px, ${k.dy}px)`;
   };
-  const veNghi = () => {
+  const tamDe = (ben) => {
     const a = le();
     const [ml, mr, mb] = [Math.max(32, a.l), Math.max(32, a.r), Math.max(16, a.b)];
-    for (const ben of ['trai', 'phai']) if (!ngon[ben]) { veKeo(ben, ben === 'trai' ? ml + 60 : cua.innerWidth - mr - 60, cua.innerHeight - mb - 72, { dx: 0, dy: 0 }); can[ben].classList.remove('keo'); }
+    return { x: ben === 'trai' ? ml + 60 : cua.innerWidth - mr - 60, y: cua.innerHeight - mb - 72 };
+  };
+  const veNghi = () => {
+    for (const ben of ['trai', 'phai']) if (!ngon[ben]) {
+      const { x, y } = tamDe(ben);
+      veKeo(ben, x, y, { dx: 0, dy: 0 });
+      can[ben].classList.remove('keo');
+    }
   };
   const nhaCan = (ben) => {
     delete ngon[ben];
@@ -448,7 +459,7 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
   const keo = (ben, e) => {
     const n = ngon[ben];
     n.cuoi = { clientX: e.clientX, clientY: e.clientY };
-    const k = keoCan(n.goc, { x: e.clientX, y: e.clientY });
+    const k = keoCan(n.goc, { x: e.clientX, y: e.clientY }, n.coDinh);
     veKeo(ben, n.goc.x, n.goc.y, k);
     can[ben].classList.add('keo');
     if (ben === 'trai') { trai.di = diTu(k, noi() === 'trip'); return; }
@@ -464,7 +475,9 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
     const ben = vungCham(e.clientX, e.clientY, cua.innerWidth, le());
     if (menu() === 'cargo' && ben !== 'trai') { phim('Escape'); return; } // chạm ra ngoài là đóng túi, vùng cần trái thì vẫn bay
     if (ben && !ngon[ben] && (ben === 'trai' || noi() === 'trip')) {
-      ngon[ben] = { id: e.pointerId, goc: { x: e.clientX, y: e.clientY }, ban: false };
+      const coDinh = kieuCan() === 'coDinh';
+      const goc = coDinh ? tamDe(ben) : { x: e.clientX, y: e.clientY };
+      ngon[ben] = { id: e.pointerId, goc, coDinh, ban: false };
       keo(ben, e);
     } else if (noi() === 'station' && e.target === canvas) input.bamCanvas(ctx.render.toCanvas(e)); // chạm vào phòng để đi tới
   });
