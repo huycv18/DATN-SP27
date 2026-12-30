@@ -1,8 +1,8 @@
 STT	Item name	Type	Nguồn nhận	Nguồn tiêu	Note	Phiên bản
-1	Mảnh vỏ Cradle	Phế liệu	Mảnh vỡ trôi, Hòm kỹ thuật vỡ, Tấm vỏ lớn, Hòm kỹ thuật Seed	Ép tấm thép, Chế Bộ kích nguồn, Sửa: Khoang neo, Sửa: Xưởng, Sửa: Cảng, Chế Bộ vá vỏ, Chế Bình đẩy, Chế Tấm chắn nhiệt	Hull Shard. Thường, 0,5 kg, Vành đai ngoài, MVP	MVP
-2	Dây cáp đứt	Phế liệu	Mảnh vỡ trôi, Hòm kỹ thuật vỡ, Hòm kỹ thuật Seed	Bện dây dẫn, Phục hồi mạch, Chế Bộ kích nguồn, Sửa: Khoang neo, Sửa: Xưởng, Sửa: Khoang liên lạc, Sửa: Cảng, Chế Cáp kéo tàu	Frayed Cable. Thường, 0,4 kg, Vành đai ngoài, MVP	MVP
+1	Mảnh vỏ Cradle	Phế liệu	Mảnh vỡ trôi, Hòm kỹ thuật vỡ, Tấm vỏ lớn, Hòm kỹ thuật Seed	Ép tấm thép, Chế Bộ kích nguồn, Sửa: Khoang hãm xoay, Sửa: Xưởng, Sửa: Cảng, Chế Bộ vá vỏ, Chế Bình đẩy, Chế Tấm chắn nhiệt	Hull Shard. Thường, 0,5 kg, Vành đai ngoài, MVP	MVP
+2	Dây cáp đứt	Phế liệu	Mảnh vỡ trôi, Hòm kỹ thuật vỡ, Hòm kỹ thuật Seed	Bện dây dẫn, Phục hồi mạch, Chế Bộ kích nguồn, Sửa: Khoang hãm xoay, Sửa: Xưởng, Sửa: Khoang liên lạc, Sửa: Cảng, Chế Cáp kéo tàu	Frayed Cable. Thường, 0,4 kg, Vành đai ngoài, MVP	MVP
 3	Quặng sắt thiên thạch	Khoáng	Mạch quặng sắt, Kho hàng Seed gia cố	Luyện thỏi sắt, Sửa: Xưởng, Sửa: Khoang liên lạc, Sửa: Cảng, Chế Cáp kéo tàu, Chế Lõi lọc khí	Meteoric Iron Ore. Thường, 1,2 kg, Vành đai ngoài, MVP	MVP
-4	Bo mạch cháy	Linh kiện	Hòm kỹ thuật vỡ, Hòm kỹ thuật Seed, Kho hàng Seed gia cố, Hòm Cradle	Phục hồi mạch, Chế Bộ kích nguồn, Sửa: Khoang neo, Sửa: Xưởng, Sửa: Khoang liên lạc, Sửa: Cảng, Chế Pin khởi động	Scorched Circuit. Ít gặp, 0,3 kg, Vành đai ngoài, MVP	MVP
+4	Bo mạch cháy	Linh kiện	Hòm kỹ thuật vỡ, Hòm kỹ thuật Seed, Kho hàng Seed gia cố, Hòm Cradle	Phục hồi mạch, Chế Bộ kích nguồn, Sửa: Khoang hãm xoay, Sửa: Xưởng, Sửa: Khoang liên lạc, Sửa: Cảng, Chế Pin khởi động	Scorched Circuit. Ít gặp, 0,3 kg, Vành đai ngoài, MVP	MVP
 5	Băng nước đục	Băng	Tảng băng trôi	Lọc băng, Chế Bình đẩy, Chế Thuốc tê	Murky Ice. Thường, 1 kg, Vành đai ngoài, MVP	MVP
 6	Đồ Trái Đất vụn	Phế liệu	Hòm kỹ thuật vỡ, Hòm kỹ thuật Seed, Kho hàng Seed gia cố	Món đặt riêng cho khách VIP (chưa cấp mã)	Earth Trinkets. Ít gặp, 0,5 kg, Vành đai ngoài, MVP	MVP
 7	Hợp kim nóng chảy	Phế liệu	Hòm Cradle, Tấm hợp kim trôi	Ép tấm hợp kim chịu nhiệt	Fused Alloy. Ít gặp, kg chưa chốt, Vành đai trong, Sau MVP	Sau MVP
