@@ -1,0 +1,78 @@
+{
+ "images": {
+  "PORT-VIP1": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/PORT-VIP1.webp",
+   "pxPerU": 108,
+   "anchorUp": 45,
+   "base": {
+    "w": 2.4,
+    "d": 1.2
+   },
+   "nguon": "C/41-khach-vip/xuat.py"
+  },
+  "PORT-VIP1_doc": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/PORT-VIP1_doc.webp",
+   "pxPerU": 108,
+   "anchorUp": 45,
+   "base": {
+    "w": 1.2,
+    "d": 2.4
+   },
+   "state": "doc",
+   "nguon": "C/41-khach-vip/xuat.py"
+  },
+  "PORT-VIP2": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/PORT-VIP2.webp",
+   "pxPerU": 108,
+   "anchorUp": 45,
+   "base": {
+    "w": 2.4,
+    "d": 1.2
+   },
+   "nguon": "C/41-khach-vip/xuat.py"
+  },
+  "PORT-VIP2_doc": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/PORT-VIP2_doc.webp",
+   "pxPerU": 108,
+   "anchorUp": 45,
+   "base": {
+    "w": 1.2,
+    "d": 2.4
+   },
+   "state": "doc",
+   "nguon": "C/41-khach-vip/xuat.py"
+  },
+  "elonko_vui": {
+   "type": "portrait",
+   "file": "tam-concept/chan-dung/elonko_vui.webp",
+   "nguoi": "elonko",
+   "state": "vui",
+   "nguon": "C/41-khach-vip/xuat.py"
+  },
+  "elonko_hut_hang": {
+   "type": "portrait",
+   "file": "tam-concept/chan-dung/elonko_hut_hang.webp",
+   "nguoi": "elonko",
+   "state": "hut_hang",
+   "nguon": "C/41-khach-vip/xuat.py"
+  },
+  "trumbo_vui": {
+   "type": "portrait",
+   "file": "tam-concept/chan-dung/trumbo_vui.webp",
+   "nguoi": "trumbo",
+   "state": "vui",
+   "nguon": "C/41-khach-vip/xuat.py"
+  },
+  "trumbo_hut_hang": {
+   "type": "portrait",
+   "file": "tam-concept/chan-dung/trumbo_hut_hang.webp",
+   "nguoi": "trumbo",
+   "state": "hut_hang",
+   "nguon": "C/41-khach-vip/xuat.py"
+  }
+ }
+}

@@ -215,6 +215,52 @@
    "nguoi": "tikko",
    "state": "binh_thuong",
    "nguon": "vẽ bằng code, art/C/17-demo-web/cang_roi.py"
+  },
+  "PORT-VIP1": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/PORT-VIP1.webp",
+   "pxPerU": 108,
+   "anchorUp": 45,
+   "base": {
+    "w": 2.4,
+    "d": 1.2
+   },
+   "nguon": "C/41-khach-vip/xuat.py"
+  },
+  "PORT-VIP1_doc": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/PORT-VIP1_doc.webp",
+   "pxPerU": 108,
+   "anchorUp": 45,
+   "base": {
+    "w": 1.2,
+    "d": 2.4
+   },
+   "state": "doc",
+   "nguon": "C/41-khach-vip/xuat.py"
+  },
+  "PORT-VIP2": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/PORT-VIP2.webp",
+   "pxPerU": 108,
+   "anchorUp": 45,
+   "base": {
+    "w": 2.4,
+    "d": 1.2
+   },
+   "nguon": "C/41-khach-vip/xuat.py"
+  },
+  "PORT-VIP2_doc": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/PORT-VIP2_doc.webp",
+   "pxPerU": 108,
+   "anchorUp": 45,
+   "base": {
+    "w": 1.2,
+    "d": 2.4
+   },
+   "state": "doc",
+   "nguon": "C/41-khach-vip/xuat.py"
   }
  },
  "use": {
@@ -259,6 +305,14 @@
   ],
   "tikko:binh_thuong": [
    "tikko_tau"
+  ],
+  "PORT-VIP1": [
+   "PORT-VIP1",
+   "PORT-VIP1_doc"
+  ],
+  "PORT-VIP2": [
+   "PORT-VIP2",
+   "PORT-VIP2_doc"
   ]
  }
 }

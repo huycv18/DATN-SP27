@@ -195,6 +195,34 @@
    "nguoi": "jonas",
    "state": "binh_thuong",
    "nguon": "nhan-vat/chinh/jonas-hai-bo-v6.png"
+  },
+  "elonko_vui": {
+   "type": "portrait",
+   "file": "tam-concept/chan-dung/elonko_vui.webp",
+   "nguoi": "elonko",
+   "state": "vui",
+   "nguon": "C/41-khach-vip/xuat.py"
+  },
+  "elonko_hut_hang": {
+   "type": "portrait",
+   "file": "tam-concept/chan-dung/elonko_hut_hang.webp",
+   "nguoi": "elonko",
+   "state": "hut_hang",
+   "nguon": "C/41-khach-vip/xuat.py"
+  },
+  "trumbo_vui": {
+   "type": "portrait",
+   "file": "tam-concept/chan-dung/trumbo_vui.webp",
+   "nguoi": "trumbo",
+   "state": "vui",
+   "nguon": "C/41-khach-vip/xuat.py"
+  },
+  "trumbo_hut_hang": {
+   "type": "portrait",
+   "file": "tam-concept/chan-dung/trumbo_hut_hang.webp",
+   "nguoi": "trumbo",
+   "state": "hut_hang",
+   "nguon": "C/41-khach-vip/xuat.py"
   }
  }
 }
