@@ -681,6 +681,7 @@ export async function init(ctx) {
     xong(ctx);
   });
   ctx.events.on('trade:end', (data) => { if (ctx.game?.where === 'port') ketPhien(ctx, data); });
+  ctx.events.on('trade:gheVip', () => luu(ctx));
   ctx.events.on('scene:changed', ({ to } = {}) => {
     const g = ctx.game;
     if (g?.where !== 'trip' || to !== 'cinder') return;

@@ -38,7 +38,7 @@ export function viTriBay(p, vong = 1) {
 
 /** Tàu cần vẽ lúc này: khóa hình, chỗ u v, độ rung khung. */
 export function tauVip(ctx, v, now, giam) {
-  const bay = ctx.render?.bayVip;
+  const bay = ctx.trade?.gheVip === v ? null : ctx.render?.bayVip;
   const t = bay ? (now - bay.tu) / 1000 : 0;
   const p = bay ? t / (GIAY_VONG * bay.vong) : 0;
   const o = viTriBay(p, bay?.vong);

@@ -5,6 +5,7 @@ import { el, man, panel, nut, hang, luoi, theVat } from '../bo.mjs';
 import { hinhMan } from '../hinh-vat.mjs';
 import { laDtMay, dungKho } from '../man-dt.mjs';
 import { tenVat, LOAI, TRANG_BI, KHOANG } from '../../game/index.mjs';
+import { VIP, batVip } from '../../game/fizzo.mjs';
 
 export const id = 'kho';
 
@@ -50,7 +51,13 @@ function dungCho(ctx, itemId) {
     if (k) return `Sửa ${k.ten}`;
     return ctx.c1.UpgradeLevel?.some((u) => u.CostRecipeID === r.RecipeID) ? 'Nâng cấp' : null;
   });
-  return [...new Set(ds.filter(Boolean))];
+  const dung = [...new Set(ds.filter(Boolean))];
+  if (!dung.length && batVip(ctx)) {
+    const [, loai, sao] = itemId.split(':');
+    if (VIP.some((v) => v.mon.inputs.some((i) => i.itemId === itemId)
+      || (v.mon.inputs[0].itemId === loai && v.sao.includes(Number(sao))))) dung.push('Dùng cho đơn đặt riêng');
+  }
+  return dung;
 }
 
 export function moHinh(ctx, ui = {}) {

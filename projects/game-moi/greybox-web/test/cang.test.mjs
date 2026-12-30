@@ -7,6 +7,7 @@ import { datNhap } from '../src/data/nhan-phim.mjs';
 import * as trade from '../src/trade/index.mjs';
 import { planMenu, stageOf, productName, toWorld, toScreen } from '../src/trade/menu.mjs';
 import { SO_TAM } from '../src/trade/so-tam.mjs';
+import { CHO_DAU } from '../src/render/canh-vip.mjs';
 import { napC1 } from '../src/data/chuong-1.mjs';
 import { createCamera, datRong, RONG_CHUAN } from '../src/core/camera.mjs';
 import { createInput } from '../src/core/input.mjs';
@@ -50,15 +51,74 @@ const DV = { recharge: () => ({ kind: 'recharge', muc: 0, tam: 0.75 }), hull: ()
 const THUONG = [{ key: 'CGO-101', qty: 6 }, { key: 'CGO-115', qty: 4 }];
 
 // Canvas giả: ghi lại chữ đã vẽ, mọi lệnh khác bỏ qua.
-function chuTrenCanh(ctx, the = []) {
+function chuTrenCanh(ctx, the = [], dat) {
   const ra = [];
   const g = new Proxy({}, {
     get: (o, k) => (k in o ? o[k] : k === 'fillText' ? (s, x, y) => ra.push({ s, x, y }) : k === 'rect' ? (x, y, w, h) => { if (h > 60) the.push({ x, y, w, h }); } : k === 'measureText' ? (s) => ({ width: s.length * 11 }) : () => ({ addColorStop() {} })),
     set: (o, k, v) => { o[k] = v; return true; },
   });
-  drawPort(g, createCamera(), ctx, 1);
+  drawPort(g, createCamera(), ctx, 1, { dat });
   return ra;
 }
+
+test('GD-195: ghé giữa phiên, chừa hai phiên, đổi khách và câu qua lần tải lại', () => {
+  const ctx = tao();
+  ctx.vip = true;
+  ctx.game.milestones['C1.6'] = 1;
+  ctx.game.flags = { fizzo: { buoc: 'che' }, dobu: { buoc: 'xong' } };
+  for (let phien = 1; phien <= 7; phien++) {
+    ctx.game.storage = tao().game.storage;
+    const t = mo(ctx, THUONG);
+    t.time = t.duration * 0.4 - 4;
+    cho(ctx, () => t.gheVip || t.time > t.duration * 0.6);
+    if (![1, 4, 7].includes(phien)) assert.equal(t.gheVip, undefined);
+    else {
+      const id = phien === 4 ? 'dobu' : 'fizzo';
+      const { ten, cau } = t.gheVip;
+      assert.equal(t.gheVip.id, id);
+      assert.equal(ten, thoai.KHACH_VIP[id].ten);
+      assert.equal(cau, thoai.cauGheVip(id, id === 'dobu', phien === 7 ? 1 : 0));
+      assert.ok(t.time + 3 >= t.duration * 0.4 && t.time + 3 <= t.duration * 0.6 + DT);
+      const tau = [];
+      const chu = chuTrenCanh(ctx, [], (cam, ma, p) => {
+        if (ma.startsWith('PORT-VIP')) tau.push([ma, p]);
+        return true;
+      });
+      assert.deepEqual(tau, [[id === 'dobu' ? 'PORT-VIP2' : 'PORT-VIP1', toWorld(CHO_DAU.u, CHO_DAU.v)]]);
+      assert.ok(chu.some((c) => c.s === ten));
+      assert.ok(chu.map((c) => c.s).join(' ').includes(cau));
+      chay(ctx, 299);
+      assert.ok(t.gheVip);
+      chay(ctx, 2);
+      assert.equal(t.gheVip, undefined);
+    }
+    ctx.game.flags.soPhien = phien;
+    ctx.game.flags = JSON.parse(JSON.stringify(ctx.game.flags));
+  }
+  assert.equal(ctx.game.flags.fizzo.soGhe, 2);
+  assert.equal(ctx.game.flags.dobu.soGhe, 1);
+});
+
+test('GD-195: tắt VIP, bán tạm, tối gặp hoặc nhận đều không ghé', () => {
+  for (const lyDo of ['tat', 'tam', 'gap', 'nhan']) {
+    const ctx = tao();
+    ctx.vip = lyDo !== 'tat';
+    ctx.game.milestones['C1.6'] = 1;
+    ctx.game.flags = { fizzo: { buoc: 'che' }, dobu: { buoc: 'xong' } };
+    if (lyDo === 'tam') ctx.game.rooms.KH07 = false;
+    if (lyDo === 'gap') delete ctx.game.flags.dobu;
+    if (lyDo === 'nhan') {
+      ctx.game.flags.dobu.buoc = 'giao';
+      ctx.game.storage.items['QST-DOBU'] = 1;
+    }
+    const t = mo(ctx, [{ key: 'CGO-101', qty: 1 }]);
+    const truoc = JSON.stringify(ctx.game.flags);
+    t.time = t.duration * 0.6;
+    chay(ctx);
+    assert.equal(t.gheVip, undefined, lyDo);
+    assert.equal(JSON.stringify(ctx.game.flags), truoc);
+  }
+});
 
 test('cảnh cảng của Art: vẽ đủ tấm đúng thứ tự, thay hết khối cũ, đèn cửa neo chỉ sáng ở dock có tàu, món nằm đúng BO_CUC (GD-123)', () => {
   const bang = JSON.parse(readFileSync(new URL('../anh/bang-anh.json', import.meta.url), 'utf8'));
@@ -188,6 +248,12 @@ test('điện thoại 962 x 325: mọi chữ trong cảnh đủ 14 px thật, th
       for (const [ai, tam] of [[xaTau, null], [t.layout.docks[0], 0], [t.layout.docks[1], 1], [t.layout.docks[2], 2]]) {
         xem(ai, null);
         const ds = popup();
+        t.gheVip = { id: 'dobu', ten: thoai.KHACH_VIP.dobu.ten, cau: thoai.cauGheVip('dobu', false, 2) };
+        const loi = xem(ai, null).ra.find((r) => r.s === t.gheVip.ten);
+        assert.ok(loi, `GD-195: ${w} đứng ${tam ?? 'xa'}`);
+        const bong = { x: loi.x * u - 22 * loi.k, y: loi.y - 28 * loi.k, w: 312 * loi.k, h: 144 * loi.k };
+        assert.ok(ds.every((q) => !de(bong, q)), 'bong bóng VIP đè thẻ tàu');
+        delete t.gheVip;
         assert.deepEqual(ds.map((q) => q.i).sort(), [0, 1, 2], `${w}: mỗi tàu một popup`);
         assert.deepEqual(ds.filter((q) => q.loai === 'the').map((q) => q.i), tam === null ? [] : [tam], `${w}: đứng ${tam ?? 'xa'}`);
         ds.forEach((a, k) => ds.slice(k + 1).forEach((b) => assert.ok(!de(a, b), `${w} đứng ${tam ?? 'xa'}: ${JSON.stringify([a, b])}`)));

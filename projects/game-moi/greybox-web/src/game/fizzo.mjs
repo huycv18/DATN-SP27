@@ -1,4 +1,6 @@
 import { matches } from '../trade/menu.mjs';
+import { hashSeed } from '../core/rng.mjs';
+import { KHACH_VIP, cauGheVip } from '../data/thoai.mjs';
 
 // PROPOSED, chốt thì dời vào config
 const RP = 15;
@@ -62,6 +64,38 @@ export function cheMonVip(g, v, mau) {
   const f = g.flags[v.id];
   f.buoc = 'giao';
   if (v.mon === LOI_DAY) f.baSao = mau[0].live && mau[0].star === 3;
+}
+
+export function lucGheVip(ctx) {
+  if (!batVip(ctx)) return;
+  const { game: g, trade: t } = ctx;
+  const phien = (g.flags.soPhien ?? 0) + 1;
+  const ti = hashSeed(g.saveSeed, `vip:${phien}`) / 0x100000000;
+  return t.duration * (0.4 + ti * 0.2) - 3;
+}
+
+export function gheVip(ctx) {
+  if (!batVip(ctx)) return;
+  const { game: g, trade: t } = ctx;
+  const { flags } = g;
+  if (daXem(g) || flags.canh?.length || canhVip(ctx) || !g.milestones['C1.6']) return;
+  const phien = (flags.soPhien ?? 0) + 1;
+  let khach;
+  for (const v of VIP) {
+    const f = flags[v.id];
+    if (!f?.buoc && v.duDieuKien(g)) return;
+    if (f?.buoc === 'gap' || (f?.buoc === 'giao' && g.storage.items[v.mon.OutputID])) return;
+    if (f?.ghePhien && phien - f.ghePhien < 3) return;
+    if (['che', 'xong'].includes(f?.buoc) && (!khach || (f.ghePhien ?? 0) < (flags[khach.id].ghePhien ?? 0))) khach = v;
+  }
+  if (!khach) return;
+  const { id } = khach;
+  const f = flags[id];
+  const lan = f.soGhe ?? 0;
+  f.soGhe = lan + 1;
+  f.ghePhien = phien;
+  t.gheVip = { id, ten: KHACH_VIP[id].ten, cau: cauGheVip(id, f.buoc === 'xong', lan), den: t.time + 6 };
+  ctx.events.emit('trade:gheVip', {});
 }
 
 export function xepVip(ctx, sauPhien) {

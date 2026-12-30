@@ -5,6 +5,7 @@ import { SO_TAM, BO_CUC } from './so-tam.mjs';
 import { so, parseKey, price, toWorld, toScreen, cangHong } from './menu.mjs';
 import { LOAI, taoViec, viTriDiem, thaNap, chonModule } from './dich-vu.mjs';
 import { daBo, xoayBo } from '../tram/index.mjs';
+import { gheVip, lucGheVip } from '../game/fizzo.mjs';
 
 const states = new WeakMap();
 const bump = (map, key, n = 1) => {
@@ -60,6 +61,7 @@ function start(ctx, st, { menu = [], stage = 1, fromStock = {} }) {
     hold: null, prompt: null, board: null, report: null, // board: dock đang mở bảng chẩn đoán
     stats: { goods: 0, tips: 0, services: 0, rp: 0, done: 0, taken: 0, queueLeft: 0, disposed: false, cooled: false, delivered: false, heatStop: 0, wasteStop: 0, counterStop: 0 },
   };
+  st.lucGhe = st.hong ? undefined : lucGheVip(ctx);
 }
 
 const unlocked = (st, what) => (what === 'machine' ? !st.hong : st.stage === 2);
@@ -550,4 +552,10 @@ export function step(ctx, dt) {
   stepShips(ctx, st, dt);
   stepFab(ctx, st, dt);
   if (over(ctx, st)) close(ctx, st);
+  else if (t.gheVip) {
+    if (t.time >= t.gheVip.den) delete t.gheVip;
+  } else if (t.time >= st.lucGhe) {
+    st.lucGhe = undefined;
+    gheVip(ctx);
+  }
 }

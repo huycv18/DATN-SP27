@@ -6,6 +6,7 @@ import { CANH_FIZZO, canhCua, KHACH_VIP, cauGheVip } from '../src/data/thoai.mjs
 import * as game from '../src/game/index.mjs';
 import { hanhDong, moHinhTram } from '../src/tools/tram.mjs';
 import { products } from '../src/trade/menu.mjs';
+import * as trade from '../src/trade/index.mjs';
 
 const c1 = await napC1();
 const ma = 'QST-FIZZO';
@@ -32,6 +33,23 @@ function ban(ctx, report = {}) {
   assert.ok(game.moPhien(ctx, [{ key: 'CGO-101', qty: 1 }]).ok);
   ctx.events.emit('trade:end', { report });
 }
+
+test('GD-195: tải lại ngay lúc khách nói vẫn nhớ lượt ghé', async () => {
+  const { ctx, kho, g } = await daGap();
+  game.ngu(ctx);
+  g.flags.dobu = { buoc: 'xong' };
+  g.phase = 'evening';
+  g.storage.items['CGO-101'] = 1;
+  ctx.input = {};
+  trade.init(ctx);
+  assert.ok(game.moPhien(ctx, [{ key: 'CGO-101', qty: 1 }]).ok);
+  ctx.trade.time = ctx.trade.duration * 0.6;
+  trade.step(ctx, 0.02);
+  assert.equal(ctx.trade.gheVip.id, 'fizzo');
+  const lai = await moi(true, kho);
+  assert.equal(lai.g.flags.fizzo.soGhe, 1);
+  assert.equal(lai.g.flags.fizzo.ghePhien, g.flags.soPhien + 1);
+});
 
 async function daGap() {
   const v = await moi();

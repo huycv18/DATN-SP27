@@ -3,7 +3,8 @@
 import { nhanPhim } from '../data/nhan-phim.mjs';
 import { mayManCham, giamChuyenDong } from '../data/cai-dat.mjs';
 import { SCREEN_W, SCREEN_H, le } from '../core/camera.mjs';
-import { so, price, productName, parseKey, cangHong } from '../trade/menu.mjs';
+import { so, price, productName, parseKey, cangHong, toWorld } from '../trade/menu.mjs';
+import { CHO_DAU } from './canh-vip.mjs';
 import { SO_TAM } from '../trade/so-tam.mjs';
 import { viTriDiem, vungSang } from '../trade/dich-vu.mjs';
 import * as thoai from '../data/thoai.mjs';
@@ -882,6 +883,18 @@ export function veChuCang(g, cam, ctx, tauO, tayO = null, duoiNguoi = (ve) => ve
       const p = xep(m.loi.i ? s.x + dx : s.x - 221 - THE_DON * f, 50 * px, THE_DON * f, cao, than); // giao xong rồi, che vòng đậu được, đừng che người đứng dưới
       phong(g, p.x, p.y, f, (x, y) => bongBong(g, x, y, m.loi));
     } else bongBong(g, trongMan(s.x + dx, THE_DON), trongCao(s.y + dy, 132), m.loi);
+  }
+
+  if (t.gheVip) {
+    const s = at(toWorld(CHO_DAU.u, CHO_DAU.v));
+    const le = 6 * f;
+    const w = THE_DON * f + 2 * le;
+    const h = (48 + ngatDong(g, t.gheVip.cau, THE_DON - 32, 20).length * CAO_CHU) * f + 2 * le;
+    const o = { x: s.x - w, y: s.y - h, w, h };
+    const p = dt ? neKhung(o, vung, chan, than, 4 * px) : { x: trongMan(o.x, w), y: trongCao(o.y, h) };
+    if (!chan.some((c) => p.x < c.r && p.x + w > c.l && p.y < c.b && p.y + h > c.t)) {
+      phong(g, p.x + le, p.y + le, f, (x, y) => bongBong(g, x, y, t.gheVip));
+    }
   }
 
   const anh = m.tau.some((tau) => tau?.bong) && anhBong();

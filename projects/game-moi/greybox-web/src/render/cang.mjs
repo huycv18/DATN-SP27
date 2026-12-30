@@ -10,6 +10,7 @@ import { path, screenPoly, prism, cylinder, ring } from './khoi.mjs';
 import { shade, MAU } from './mau.mjs';
 import { holdRing, AMBER, BAD } from './bat.mjs';
 import { hinhMon, veChuCang, coOMon } from './cang-hud.mjs';
+import { tauVip } from './canh-vip.mjs';
 import { anhVat } from '../ui/hinh-vat.mjs';
 import { veNguoi, giuNguoi, coModel, mauNguoi } from './nguoi.mjs';
 import { khungHinh } from './canh.mjs';
@@ -257,7 +258,8 @@ export function drawPort(g, baseCam, ctx, time, { lot = null, vach = null, dat =
   giuNguoi(ctx, g, () => { g.globalCompositeOperation = 'lighter'; den.forEach(veTam); g.globalCompositeOperation = 'source-over'; }, false, [], khuat);
   g.restore();
   // Vẽ trước phu() như tàu khách thường, vẽ sau thì không ăn đèn bến nên xỉn hơn.
-  if (truyen) giuSang(() => dat(cam, truyen.key, toWorld(truyen.u, truyen.v), truyen.state, 'ship'));
+  const vip = truyen || (t.gheVip && tauVip(ctx, t.gheVip, 0, true));
+  if (vip) giuSang(() => dat(cam, vip.key, toWorld(vip.u, vip.v), vip.state, 'ship'));
   if (noiSang) anhSang.phu(cam, noiSang, { phong: () => [[-U, -V], [U, -V], [U, V], [-U, V]], phat: den }, time);
   sauCanh?.();
   if (truyen) return; // tàu khách VIP lơ lửng trên mọi thứ, không cập, không chiếm dock. Không HUD, không người, không thẻ

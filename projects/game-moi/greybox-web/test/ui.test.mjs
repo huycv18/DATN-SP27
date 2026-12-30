@@ -5,6 +5,27 @@ import { MAN } from '../src/ui/danh-sach.mjs';
 import * as kho from '../src/ui/man/kho.mjs';
 import { napC1 } from '../src/data/chuong-1.mjs';
 
+test('GD-195: Kho chỉ ghi đơn đặt riêng cho nguyên liệu chỉ VIP dùng', async () => {
+  const c1 = await napC1();
+  const storage = { items: { 'RES-101': 1 }, specimens: [
+    { speciesId: 'DL-G02', live: true, star: 3, kg: 1 },
+    { speciesId: 'DL-G02', live: true, star: 2, kg: 1 },
+    { speciesId: 'DL-G05', live: false, star: 0, kg: 1 },
+  ] };
+  const ctx = { c1, game: { storage }, vip: false };
+  const dung = (chon) => kho.moHinh(ctx, { chon }).chiTiet.dung;
+  const thuong = dung('RES-101');
+  assert.ok(thuong.length);
+  for (const chon of ['mau:DL-G02:3', 'mau:DL-G05:0']) {
+    ctx.vip = false;
+    assert.deepEqual(dung(chon), []);
+    ctx.vip = true;
+    assert.deepEqual(dung(chon), ['Dùng cho đơn đặt riêng']);
+  }
+  assert.deepEqual(dung('mau:DL-G02:2'), []);
+  assert.deepEqual(dung('RES-101'), thuong);
+});
+
 test('GD-178: góc kim và câu đổi buổi chỉ theo lần đổi trong ngày', async () => {
   const { dongHo, capNhatTram } = await import('../src/tram/hud.mjs');
   const sang = { ngay: 2, pha: 'morning' };
