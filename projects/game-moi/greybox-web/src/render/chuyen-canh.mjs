@@ -71,6 +71,7 @@ export function createChuyenCanh(ctx, { giam = () => false } = {}) {
     /** Đã vào trạm nhưng cảnh chưa hết: không nhận lệnh. */
     khoa: () => !!s && s.loai === 've' && s.t < s.tra,
     /** Còn đang chiếu bến dù ctx.game.where đã là station. */
+    vuaRa: () => khep, // vừa ra bến, chưa đi xa cửa
     conNgoai: () => !!s && s.loai === 've' && !s.daDoi,
     ra(di) {
       if (s) return null;
@@ -116,17 +117,16 @@ export function createChuyenCanh(ctx, { giam = () => false } = {}) {
     khi() {
       if (!s || s.kieu === 'giam') return null;
       const t = s.t;
-      if (s.loai === 'ra') return s.daDoi ? null : { t, cao: CAO * doan(t, 0.55, 1.1) ** 2, den: doan(t, 0, 0.5), hoi: doan(t, 0.5, 1.1), mo: doan(t, 0, 0.3), nap: 1 };
+      if (s.loai === 'ra') return s.daDoi ? null : { bo: 'ngoai', t, cao: CAO * doan(t, 0.55, 1.1) ** 2, den: doan(t, 0, 0.5), hoi: doan(t, 0.5, 1.1), mo: doan(t, 0, 0.3), nap: 1 };
       if (!s.daDoi) return null;
-      return { t, cao: CAO * (1 - em(doan(t, 1.15, 1.85))), den: 1 - doan(t, 1.9, 2.4), hoi: doan(t, 1.7, 2.2) % 1, mo: 1 - doan(t, 1.9, 2.2), nap: 1 - doan(t, 2.2, 2.4) };
+      return { bo: t < 1.9 ? 'ngoai' : 'tram', t, cao: CAO * (1 - em(doan(t, 1.15, 1.85))), den: 1 - doan(t, 1.9, 2.4), hoi: doan(t, 1.7, 2.2) % 1, mo: 1 - doan(t, 1.9, 2.2), nap: 1 - doan(t, 2.2, 2.4) };
     },
   };
   return cc;
 }
 
-/** Nắp trần, hơi từ sàn, người lọt giữa hai nửa vành. veNguoi vẽ người ở chỗ đứng bình thường, hàm này nhấc lên và cắt phần đã chui qua nắp. */
+/** Nắp trần, hơi từ sàn, người lọt giữa hai nửa vành. veNguoi vẽ người ở chỗ đứng bình thường, hàm này nhấc lên. */
 export function veTrongNap(g, cam, v, hinh, veNguoi) {
-  const day = cam.toScreen(SAN_KHI.x, SAN_KHI.z, 2.47).y;
   g.save();
   g.globalAlpha *= v.nap;
   veLop(g, cam, hinh, 'sau');
@@ -134,7 +134,6 @@ export function veTrongNap(g, cam, v, hinh, veNguoi) {
   g.restore();
   veHoi(g, cam, hinh, SAN_KHI, 0.57, v, false);
   g.save();
-  g.beginPath(); g.rect(0, day, g.canvas.width * 8, g.canvas.height * 8); g.clip();
   g.translate(0, -v.cao * PX_H * cam.scale());
   g.filter = `sepia(${(0.15 * v.den).toFixed(2)}) saturate(${(1 + 0.15 * v.den).toFixed(2)})`; // người chỉ ngả cam nhẹ
   veNguoi();

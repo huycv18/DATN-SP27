@@ -617,9 +617,9 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     const quayLung = P.depth(pl.faceX, pl.faceZ) > 0.3;
     const khi = () => dungCu.phut(g, cam, pl, time);
     if (quayLung) cam_(); else khi(); // quay lưng thì vòi ở phía mình nên khí đè lên người
-    // GD-208: lúc chìm và trồi ở cửa thì đứng thẳng, trả điều khiển mới ngả theo hướng bay.
-    const dungThang = ctx.chuyenCanh?.dung() || ctx.chuyenCanh?.conNgoai();
-    if (veNguoi(ctx, g, cam, pl, time, { alpha: blink ? 0.45 : 1, tay: tay ? 1 : 0, haiTay: dungCuCam(ctx) === 'TOL-604', sung, ...(dungThang && { bo: 'tram', dung: true }) })) { if (quayLung) khi(); else cam_(); return; }
+    // GD-208: chìm, trồi và vừa ra khỏi cửa mà chưa bay đi thì đứng thẳng, có vận tốc mới ngả theo hướng bay.
+    const dungThang = (ctx.chuyenCanh?.dang() || ctx.chuyenCanh?.vuaRa()) && Math.hypot(pl.vx, pl.vz) < 0.3;
+    if (veNguoi(ctx, g, cam, pl, time, { alpha: blink ? 0.45 : 1, tay: tay ? 1 : 0, haiTay: dungCuCam(ctx) === 'TOL-604', sung, ...(dungThang && { dung: true }) })) { if (quayLung) khi(); else cam_(); return; }
     if (quayLung) khi();
     if (blink) g.globalAlpha = 0.45;
     const shape = shapeOf(ctx, 'Player');

@@ -537,8 +537,8 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
   // GD-208: đang chạy cảnh ra vào thì người đứng ở vạch tròn dưới nắp trần, bay lên hay hạ xuống.
   const khi = ctx.chuyenCanh?.khi();
   const khiHinh = (ten) => canhKhi(ten);
-  const ai = khi ? { ...me, ...SAN_KHI } : me;
-  const veMe = () => veNguoi(ctx, g, cam, ai, time, { bo: 'tram', dung: true }) || cylinder(g, cam, ai.x, ai.z, 0.3, 1, MAU.chu);
+  const ai = khi ? { ...me, ...SAN_KHI, vx: 0, vz: 0, faceX: -Math.SQRT1_2, faceZ: -Math.SQRT1_2 } : me; // đứng thẳng, hướng cố định cho thấy đầu
+  const veMe = () => veNguoi(ctx, g, cam, ai, time, { bo: khi?.bo ?? 'tram', dung: true }) || cylinder(g, cam, ai.x, ai.z, 0.3, 1, MAU.chu);
   const nguoi = [{ toi: true, p: sangTranh(ai), ve: () => (khi ? veTrongNap(g, cam, khi, khiHinh, veMe) : veMe()) }];
   const dong = dangDong(ctx);
   const coMat = Object.keys(NPC).map((ma) => ({ ma, cho: viTriNPC(ctx, ma, dong) }))

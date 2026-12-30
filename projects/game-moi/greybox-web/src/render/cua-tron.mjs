@@ -2,6 +2,7 @@
 import { PX_U, PX_H } from '../core/camera.mjs';
 import { glow } from './dem.mjs';
 import { veHinh } from './ngam.mjs';
+import { veHoi } from './chuyen-canh.mjs';
 
 const LONG = 1.75; // bán kính lòng giếng, u, khớp hình cua-long
 const SAN_BEN = { z0: 31.6, z1: 41 }; // đoạn mép trong của hành lang nằm trên sàn bến, theo tranh BEN-EMBER
@@ -93,15 +94,10 @@ export function veCua(g, cam, cua, c, { time, giam, tim, veNguoi }) {
   g.globalAlpha = 1; // canvas giả của test không trả alpha theo restore
   g.restore();
   g.save();
-  // Hơi xì ở mép lúc cánh đang chạy.
+  // Hơi xì ở mép lúc cánh đang chạy: tia của Art quanh mép ngoài vành.
   if (!giam && c.phan > 0 && c.phan < 1) {
-    g.globalAlpha = Math.sin(Math.PI * c.phan);
-    const xa = LONG * (1 + 0.25 * c.phan);
-    for (let i = 0; i < 8; i++) {
-      const goc = (i * Math.PI) / 4 + 0.4;
-      glow(g, cam, cua.x + xa * Math.cos(goc), cua.z + xa * Math.sin(goc), 0.35 + 0.35 * c.phan, '#F3EFE6');
-    }
-    g.globalAlpha = 1;
+    const tia = (ten) => tim([`khi:${ten}`])?.img;
+    for (const truoc of [false, true]) veHoi(g, cam, tia, cua, 2.2, { t: time, hoi: c.phan }, truoc);
   }
   // Cột sáng một lớp: mềm từ giữa ra, về 0 trước mép giếng, bắt đầu từ 0 ở mặt cửa, sáng nhất ở cao 1 u.
   g.globalCompositeOperation = 'screen';
