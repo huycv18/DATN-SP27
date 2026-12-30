@@ -563,7 +563,7 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
         const [dx, dz] = [viec.node.x - ctx.player.x, viec.node.z - ctx.player.z];
         nutE.ngam = { x: dx * Math.cos(yaw) - dz * Math.sin(yaw), y: dx * Math.sin(yaw) + dz * Math.cos(yaw) };
       }
-      an_(nutViec, !viec);
+      an_(nutViec, !viec || ctx.cua?.chim > 0); // GD-208: đang chìm thì không còn gì để bấm
       if (viec) {
         nutViec.classList.toggle('khoa', viec.viec === 'khoa');
         // GD-205: còn việc trong ngày thì Ngủ là nút phụ, người mới khỏi bấm nhầm. Sáng cam khi tới lúc ngủ.

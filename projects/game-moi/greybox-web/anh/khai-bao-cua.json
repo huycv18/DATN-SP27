@@ -38,7 +38,7 @@
    ],
    "anchor": [
     245.6,
-    179.2
+    178.2
    ],
    "room": "CUA-TRON"
   },
@@ -256,6 +256,9 @@
   "BEN-EMBER|san|Vòng đáp"
  ],
  "thay": {
+  "BEN-EMBER|sang|Đèn Cụm B Cẩu dỡ hàng": [
+   "cua/ben-037.webp"
+  ],
   "BEN-EMBER|sang|Đèn cửa khí": [
    "cua/ben-041.webp"
   ],

@@ -782,12 +782,12 @@
    ],
    "anchor": [
     245.6,
-    179.2
+    178.2
    ],
    "room": "CUA-TRON",
    "px": [
     488,
-    352
+    351
    ]
   },
   "cua:den-1": {
@@ -931,7 +931,7 @@
    "room": "CUA-TRON",
    "px": [
     711,
-    532
+    533
    ]
   },
   "cua:canh": {
@@ -2970,7 +2970,7 @@
   },
   "BEN-EMBER|sang|037|Đèn Cụm B Cẩu dỡ hàng": {
    "type": "room",
-   "file": "canh/BEN-EMBER/03a03463341c.webp",
+   "file": "cua/ben-037.webp",
    "pxPerU": 108,
    "at": [
     0,

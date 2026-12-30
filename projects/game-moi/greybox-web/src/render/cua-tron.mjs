@@ -12,8 +12,10 @@ export function denDan(map, cach, cua) {
   if (!c || !(cach > 0)) return ra;
   for (let z = c.minZ + 3; z < c.maxZ; z += cach) {
     for (const x of [c.minX + 0.4, c.maxX - 0.4]) {
-      if (cua && Math.hypot(x - cua.x, z - cua.z) < 2.6) continue; // không đè lên vành cửa
-      ra.push({ id: `den:${x}:${z}`, x, z, san: x > c.maxX - 1 && z > SAN_BEN.z0 && z < SAN_BEN.z1 });
+      const san = x > c.maxX - 1 && z > SAN_BEN.z0 && z < SAN_BEN.z1;
+      const zd = san && z > 37 ? z - 2 : z; // sàn bến: lùi ra lối đi, chỗ lưới là hai bình Oxy (GD-208, Art)
+      if (cua && Math.hypot(x - cua.x, zd - cua.z) < 2.6) continue; // không đè lên vành cửa
+      ra.push({ id: `den:${x}:${zd}`, x, z: zd, san });
     }
   }
   return ra;
@@ -67,7 +69,7 @@ function manh(g, cam, q, e, khung = 0) {
   g.drawImage(img, (khung % cot) * sw, Math.floor(khung / cot) * sh, sw, sh, q.x - ax * k, q.y - ay * k, (e.px[0] / cot) * k, (e.px[1] / hang) * k);
 }
 
-/** Từ dưới lên: miếng vá sàn, lòng giếng, người đang chìm, cánh, vành, đèn vành, quầng, cột sáng. Người đứng hay bay ngang vẽ sau, ở lớp vật.
+/** Từ dưới lên: miếng vá sàn, lòng giếng, cánh, vành, đèn vành, quầng, cột sáng, người đang chìm. Người đứng hay bay ngang vẽ sau, ở lớp vật.
  *  cua: tâm; c: { phan, chim }; veNguoi: vẽ người ở chỗ đứng bình thường, hàm này dìm xuống và cắt theo mép gần của miệng giếng. */
 export function veCua(g, cam, cua, c, { time, giam, tim, veNguoi }) {
   const q = cam.toScreen(cua.x, cua.z), k = PX_U * cam.scale(), dep = cam.proj().squash, r = LONG * k, cao = 6.5 * PX_H * cam.scale();
@@ -76,13 +78,6 @@ export function veCua(g, cam, cua, c, { time, giam, tim, veNguoi }) {
   const hinh = (ten) => tim([`cua:${ten}`], ['room']);
   manh(g, cam, q, hinh('va'));
   manh(g, cam, q, hinh('gieng'));
-  if (c.chim > 0 && veNguoi) {
-    g.save();
-    g.beginPath(); g.moveTo(q.x - r, q.y - 10 * k); g.lineTo(q.x + r, q.y - 10 * k); g.lineTo(q.x + r, q.y); g.ellipse(q.x, q.y, r, r * dep, 0, 0, Math.PI); g.closePath(); g.clip();
-    g.translate(0, c.chim * 2 * PX_H * cam.scale());
-    veNguoi();
-    g.restore();
-  }
   const canh = hinh('canh');
   if (canh && c.phan < 1) manh(g, cam, q, canh, Math.round(c.phan * (canh.dai[1] - 1)));
   manh(g, cam, q, hinh('vanh'));
@@ -93,7 +88,7 @@ export function veCua(g, cam, cua, c, { time, giam, tim, veNguoi }) {
     g.globalAlpha = giam ? 1 : 0.2 + 0.8 * Math.max(0, Math.cos(2 * Math.PI * (time / 1.7 - i / 7)));
     manh(g, cam, q, hinh(`den-${i + 1}`));
   }
-  g.globalAlpha = 0.45 + 0.55 * c.phan;
+  g.globalAlpha = 0.3 + 0.7 * c.phan;
   manh(g, cam, q, hinh('quang'));
   g.globalAlpha = 1; // canvas giả của test không trả alpha theo restore
   g.restore();
@@ -108,15 +103,27 @@ export function veCua(g, cam, cua, c, { time, giam, tim, veNguoi }) {
     }
     g.globalAlpha = 1;
   }
-  // Cột sáng cộng sáng, hai lớp cho mép mềm.
+  // Cột sáng một lớp: mềm từ giữa ra, về 0 trước mép giếng, bắt đầu từ 0 ở mặt cửa, sáng nhất ở cao 1 u.
   g.globalCompositeOperation = 'screen';
-  const dam = c.phan > 0.02 ? 0.1 * Math.max(0.35, c.phan) + 0.06 : 0.16;
-  const sang = g.createLinearGradient(q.x, q.y, q.x, q.y - cao);
-  sang.addColorStop(0, `rgba(255, 190, 90, ${dam})`);
-  sang.addColorStop(1, 'rgba(255, 190, 90, 0)');
-  g.fillStyle = sang;
-  for (const w of [r, r * 0.6]) {
-    g.beginPath(); g.moveTo(q.x - w, q.y - cao); g.lineTo(q.x + w, q.y - cao); g.lineTo(q.x + w, q.y); g.ellipse(q.x, q.y, w, w * dep, 0, 0, Math.PI); g.closePath(); g.fill();
+  const u = PX_H * cam.scale(), dam = 0.2 + 0.08 * c.phan;
+  for (const [dai, tu, den] of [[5.5 * u, Math.PI, 2 * Math.PI], [u, 0, Math.PI]]) {
+    g.save();
+    g.translate(q.x, q.y - u);
+    g.scale(r * 0.9, dai);
+    const sang = g.createRadialGradient(0, 0, 0, 0, 0, 1);
+    sang.addColorStop(0, `rgba(255, 190, 90, ${dam})`);
+    sang.addColorStop(1, 'rgba(255, 190, 90, 0)');
+    g.fillStyle = sang;
+    g.beginPath(); g.arc(0, 0, 1, tu, den); g.fill();
+    g.restore();
   }
   g.restore();
+  if (c.chim > 0 && veNguoi) {
+    g.save();
+    g.beginPath(); g.moveTo(q.x - r, q.y - 10 * k); g.lineTo(q.x + r, q.y - 10 * k); g.lineTo(q.x + r, q.y); g.ellipse(q.x, q.y, r, r * dep, 0, 0, Math.PI); g.closePath(); g.clip();
+    g.translate(0, c.chim * 2 * PX_H * cam.scale());
+    g.filter = `sepia(${(0.7 * c.chim).toFixed(2)}) saturate(${(1 + c.chim).toFixed(2)})`; // ngả vàng theo độ sâu, máy không có ctx.filter thì người vẫn đặc
+    veNguoi();
+    g.restore();
+  }
 }
