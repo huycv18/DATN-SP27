@@ -36,6 +36,11 @@ test('ra ngoài: chuyến mở lúc màn phủ sáng, người ở lòng giếng
   assert.ok(ctx.trip.steps <= STEPS_PER_SECOND / 4, `Oxy tính trước giây 2,1: ${ctx.trip.steps} bước`);
   buoc(0.5);
   assert.deepEqual([cc.dang(), ctx.cua.chim], [null, 0]);
+  buoc(0.5);
+  assert.equal(ctx.cua.phan, 0, 'người còn đứng sát cửa thì cửa đóng, không mở lại');
+  ctx.events.emit('player:teleport', { x: 1.62, z: 40 });
+  buoc(1);
+  assert.equal(ctx.cua.phan, 1, 'đi xa quá 3 u thì cửa theo luật cũ');
 });
 
 test('bỏ qua: bấm lúc đầu cảnh là nhảy tới lúc lái được, chuyến mở đúng một lần', async () => {

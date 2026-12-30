@@ -232,7 +232,7 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
     for (const name of MODULE_ORDER) {
       if (runs(name) && mods[name]?.step) mods[name].step(ctx, DT);
     }
-    if (cc?.dang()) cc.buoc(DT); // sau các module: cánh cửa dưới chân theo cảnh, không theo luật cửa
+    cc?.buoc(DT); // sau các module: cánh cửa dưới chân theo cảnh, không theo luật cửa
     const trum = ctx.map?.scene === 'cinder' ? ctx.boss?.state ?? null : null;
     const vuaHa = trum === 'dead' && ['p1', 'transition', 'p2'].includes(trumTruoc);
     trumTruoc = trum;

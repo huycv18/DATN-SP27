@@ -617,7 +617,9 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     const quayLung = P.depth(pl.faceX, pl.faceZ) > 0.3;
     const khi = () => dungCu.phut(g, cam, pl, time);
     if (quayLung) cam_(); else khi(); // quay lưng thì vòi ở phía mình nên khí đè lên người
-    if (veNguoi(ctx, g, cam, pl, time, { alpha: blink ? 0.45 : 1, tay: tay ? 1 : 0, haiTay: dungCuCam(ctx) === 'TOL-604', sung })) { if (quayLung) khi(); else cam_(); return; }
+    // GD-208: lúc chìm và trồi ở cửa thì đứng thẳng, trả điều khiển mới ngả theo hướng bay.
+    const dungThang = ctx.chuyenCanh?.dung() || ctx.chuyenCanh?.conNgoai();
+    if (veNguoi(ctx, g, cam, pl, time, { alpha: blink ? 0.45 : 1, tay: tay ? 1 : 0, haiTay: dungCuCam(ctx) === 'TOL-604', sung, ...(dungThang && { bo: 'tram', dung: true }) })) { if (quayLung) khi(); else cam_(); return; }
     if (quayLung) khi();
     if (blink) g.globalAlpha = 0.45;
     const shape = shapeOf(ctx, 'Player');
@@ -1654,7 +1656,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         }
         drawHazardFloor(g, cam, h, time, itNhay());
       }
-      if (pl && !view.trinhChieu && !(ctx.cua?.chim > 0)) {
+      if (pl && !view.trinhChieu && !(ctx.cua?.chim > 0) && !ctx.chuyenCanh?.dang()) { // cảnh ra vào: ẩn vòng chân
         const chan = findImage(['vong-chan-' + nhanVat()], {});
         if (chan) {
           const p = cam.toScreen(pl.x, pl.z, 0), k = (108 / 216) * cam.scale();

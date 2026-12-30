@@ -7,7 +7,9 @@ const doan = (t, a, b) => kep((t - a) / (b - a));
 const em = (k) => k * k * (3 - 2 * k);
 export const SAN_KHI = { x: 3.9, z: 3.8 }; // chỗ đứng giữa nắp trần và sàn Cửa khí, theo art/C/45-cong-tram/xuat/khi.json
 const CAO = 3.6; // u, bay lên khỏi nắp
-const LOP = { sau: [[166, 738], [346, 123]], truoc: [[116, 615], [244, 86]], den: [[104, 697], [222, 159]], cam: [[244, 816], [562, 617]] }; // neo theo điểm (0; 0), 108 px bằng 1 u
+const LOP = { sau: [[166, 738], [346, 123]], truoc: [[116, 615], [244, 86]], den: [[104, 697], [222, 159]], cam: [[244, 816], [562, 617]],
+  'hoi-1': [[9.5, 112], [18, 113]], 'hoi-2': [[22, 123], [40, 124]], 'hoi-3': [[25.5, 134], [49, 135]] };
+const NAP = [376, 266]; // một khung của dải cánh, 4 cột 12 khung, khung 0 khép kín. Nắp trần vẽ bằng nửa cỡ // neo theo điểm (0; 0), 108 px bằng 1 u
 
 // bat: giây bắt đầu trên dòng thời gian đầy đủ. doi: đổi chỗ (sau lớp sáng). tra: trả điều khiển. het: hết cảnh.
 const MOC = {
@@ -16,7 +18,7 @@ const MOC = {
 };
 
 export function createChuyenCanh(ctx, { giam = () => false } = {}) {
-  let s = null, van = null, dem = { ra: 0, ve: 0 };
+  let s = null, van = null, dem = { ra: 0, ve: 0 }, khep = false; // khep: vừa ra, cửa bến đóng tới khi người đi xa
   const tieng = (id) => ctx.events.emit('canh:tieng', { id });
   const mo = (loai, di) => {
     if (van !== ctx.game) { van = ctx.game; dem = { ra: 0, ve: 0 }; }
@@ -47,6 +49,7 @@ export function createChuyenCanh(ctx, { giam = () => false } = {}) {
     }
   };
   const xong = () => {
+    if (s.loai === 'ra' && ctx.cua) { khep = true; ctx.cua.phan = 0; }
     if (ctx.cua) ctx.cua.chim = 0;
     s = null;
     ctx.events.emit('canh:xong', {});
@@ -76,6 +79,8 @@ export function createChuyenCanh(ctx, { giam = () => false } = {}) {
       return null;
     },
     buoc(dt) {
+      // Art: cửa đã khép dưới chân thì đừng mở lại khi người còn sát đó. Chờ cửa nhận lại (đi xa quá 3 u).
+      if (!s && khep) { if (!ctx.cua || ctx.cua.nhan || ctx.game?.where !== 'trip') khep = false; else ctx.cua.phan = 0; }
       if (!s) return;
       const truoc = s.t;
       s.t += dt;
@@ -106,46 +111,77 @@ export function createChuyenCanh(ctx, { giam = () => false } = {}) {
       const [a, b, c, d] = s.loai === 'ra' ? [1.1, 1.24, 1.4, 1.6] : [0.9, 1.04, 1.2, 1.4];
       return Math.min(doan(s.t, a, b), 1 - doan(s.t, c, d));
     },
-    /** Hình trong Cửa khí lúc này: cao (u người bay lên), den (ánh cam), hoi (hơi trắng 0..1, 0 là không). null là trạm vẽ như thường. */
+    /** Hình trong Cửa khí lúc này: cao (u người bay lên), den (ánh cam), hoi (hơi trắng 0..1, 0 là không), mo (nắp 0 khép 1 mở),
+     *  nap (độ đậm cả nắp), t (giây). null là trạm vẽ như thường. */
     khi() {
       if (!s || s.kieu === 'giam') return null;
       const t = s.t;
-      if (s.loai === 'ra') return s.daDoi ? null : { cao: CAO * doan(t, 0.55, 1.1) ** 2, den: doan(t, 0, 0.5), hoi: doan(t, 0.5, 1.1) };
+      if (s.loai === 'ra') return s.daDoi ? null : { t, cao: CAO * doan(t, 0.55, 1.1) ** 2, den: doan(t, 0, 0.5), hoi: doan(t, 0.5, 1.1), mo: doan(t, 0, 0.3), nap: 1 };
       if (!s.daDoi) return null;
-      return { cao: CAO * (1 - em(doan(t, 1.15, 1.85))), den: 1 - doan(t, 1.9, 2.4), hoi: doan(t, 1.7, 2.2) % 1 };
+      return { t, cao: CAO * (1 - em(doan(t, 1.15, 1.85))), den: 1 - doan(t, 1.9, 2.4), hoi: doan(t, 1.7, 2.2) % 1, mo: 1 - doan(t, 1.9, 2.2), nap: 1 - doan(t, 2.2, 2.4) };
     },
   };
   return cc;
 }
 
-/** Nắp trần, người lọt giữa hai nửa vành. veNguoi vẽ người ở chỗ đứng bình thường, hàm này nhấc lên và cắt phần đã chui qua nắp. */
+/** Nắp trần, hơi từ sàn, người lọt giữa hai nửa vành. veNguoi vẽ người ở chỗ đứng bình thường, hàm này nhấc lên và cắt phần đã chui qua nắp. */
 export function veTrongNap(g, cam, v, hinh, veNguoi) {
   const day = cam.toScreen(SAN_KHI.x, SAN_KHI.z, 2.47).y;
+  g.save();
+  g.globalAlpha *= v.nap;
   veLop(g, cam, hinh, 'sau');
+  veCanhNap(g, cam, v.mo, hinh);
+  g.restore();
+  veHoi(g, cam, hinh, SAN_KHI, 0.57, v, false);
   g.save();
   g.beginPath(); g.rect(0, day, g.canvas.width * 8, g.canvas.height * 8); g.clip();
   g.translate(0, -v.cao * PX_H * cam.scale());
+  g.filter = `sepia(${(0.15 * v.den).toFixed(2)}) saturate(${(1 + 0.15 * v.den).toFixed(2)})`; // người chỉ ngả cam nhẹ
   veNguoi();
   g.restore();
+  veHoi(g, cam, hinh, SAN_KHI, 0.57, v, true);
+  g.save();
+  g.globalAlpha *= v.nap;
   veLop(g, cam, hinh, 'truoc');
+  g.restore();
 }
 
-/** Sau mọi người và vật trong trạm: ánh cam, bóng sáng ở nắp, hơi trắng từ sàn. */
-export function veAnhKhi(g, cam, v, hinh) {
+/** Ánh cam phủ phòng: vẽ trước người để người không cháy sáng. */
+export function veAnhCam(g, cam, v, hinh) {
+  congSang(g, v.den, () => veLop(g, cam, hinh, 'cam'));
+}
+
+/** Bóng sáng ở nắp, sau mọi người và vật. */
+export function veSangNap(g, cam, v, hinh) {
+  congSang(g, v.den * v.nap, () => veLop(g, cam, hinh, 'den'));
+}
+
+function congSang(g, dam, ve) {
   g.save();
   g.globalCompositeOperation = 'lighter';
-  g.globalAlpha = v.den;
-  veLop(g, cam, hinh, 'cam');
-  veLop(g, cam, hinh, 'den');
+  g.globalAlpha = dam;
+  ve();
   g.restore();
+}
+
+function veCanhNap(g, cam, mo, hinh) {
+  const img = hinh('nap');
+  if (!img) return;
+  const k = (PX_U * cam.scale()) / 108, q = cam.toScreen(0, 0), i = Math.round(11 * mo), [w, h] = NAP, to = k / 2;
+  g.drawImage(img, (i % 4) * w, Math.floor(i / 4) * h, w, h, q.x + 7 * k - (w * to) / 2, q.y - 615 * k - (h * to) / 2, w * to, h * to);
+}
+
+/** Sáu tia hơi quanh vòng tròn bán kính r, neo ở chân tia, đổi hình mỗi 0,1 giây, nở 0,4 tới 1 lần rồi tan. truoc: nửa vòng phía người xem. */
+export function veHoi(g, cam, hinh, tam, r, v, truoc) {
   if (!v.hoi) return;
-  const k = PX_U * cam.scale(), dep = cam.proj().squash, q = cam.toScreen(SAN_KHI.x, SAN_KHI.z);
+  const ten = `hoi-${1 + (Math.floor(v.t / 0.1) % 3)}`, img = hinh(ten);
+  if (!img) return;
+  const k = ((PX_U * cam.scale()) / 108) * (0.4 + 0.6 * v.hoi), [[ax, ay], [w, h]] = LOP[ten], giua = cam.toScreen(tam.x, tam.z).y;
   g.save();
-  g.fillStyle = '#F3EFE6'; // vật cảnh
-  g.globalAlpha = 0.55 * Math.sin(Math.PI * v.hoi);
-  for (let i = 0; i < 9; i++) {
-    const goc = (i * Math.PI * 2) / 9 + 0.4, xa = k * (0.25 + 0.7 * v.hoi);
-    g.beginPath(); g.arc(q.x + xa * Math.cos(goc), q.y + xa * dep * Math.sin(goc) - k * 0.3 * v.hoi, k * (0.14 + 0.2 * v.hoi), 0, Math.PI * 2); g.fill();
+  g.globalAlpha *= Math.min(1, (1 - v.hoi) * 3);
+  for (let i = 0; i < 6; i++) {
+    const goc = (i * Math.PI) / 3 + 0.4, q = cam.toScreen(tam.x + r * Math.cos(goc), tam.z + r * Math.sin(goc));
+    if (q.y > giua === truoc) g.drawImage(img, q.x - ax * k, q.y - ay * k, w * k, h * k);
   }
   g.restore();
 }

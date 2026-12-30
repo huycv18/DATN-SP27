@@ -1088,6 +1088,30 @@
    "pxPerU": 108,
    "anchorUp": 0
   },
+  "khi-hoi-1": {
+   "type": "sprite",
+   "file": "khi/khi-hoi-1.webp",
+   "pxPerU": 108,
+   "anchorUp": 0
+  },
+  "khi-hoi-2": {
+   "type": "sprite",
+   "file": "khi/khi-hoi-2.webp",
+   "pxPerU": 108,
+   "anchorUp": 0
+  },
+  "khi-hoi-3": {
+   "type": "sprite",
+   "file": "khi/khi-hoi-3.webp",
+   "pxPerU": 108,
+   "anchorUp": 0
+  },
+  "khi-nap": {
+   "type": "sprite",
+   "file": "khi/khi-nap.webp",
+   "pxPerU": 108,
+   "anchorUp": 0
+  },
   "ENV-12_a": {
    "type": "sprite",
    "file": "tam-concept/A/ENV-12_a.webp",
@@ -34422,6 +34446,18 @@
   ],
   "khi:cam": [
    "khi-cam"
+  ],
+  "khi:hoi-1": [
+   "khi-hoi-1"
+  ],
+  "khi:hoi-2": [
+   "khi-hoi-2"
+  ],
+  "khi:hoi-3": [
+   "khi-hoi-3"
+  ],
+  "khi:nap": [
+   "khi-nap"
   ],
   "station-hull": [
    "ENV-12_a"

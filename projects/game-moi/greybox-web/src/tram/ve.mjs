@@ -2,7 +2,7 @@
 import { SCREEN_W, SCREEN_H, PX_U, createCamera } from '../core/camera.mjs';
 import { DT } from '../core/loop.mjs';
 import { giuNguoi, veNguoi, hinhNguoi } from '../render/nguoi.mjs';
-import { SAN_KHI, veTrongNap, veAnhKhi } from '../render/chuyen-canh.mjs';
+import { SAN_KHI, veTrongNap, veAnhCam, veSangNap } from '../render/chuyen-canh.mjs';
 import { veSangPhong } from '../render/sang-phong.mjs';
 import { bongNguoi } from '../render/bong-hinh.mjs';
 import { cylinder } from '../render/khoi.mjs';
@@ -571,6 +571,7 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
     } });
   }
   nguoi.sort((a, b) => a.p.y - b.p.y);
+  if (khi) veAnhCam(g, cam, khi, khiHinh);
   const mon = lop('L1');
   let daVe = new Set();
   const duoi = (foot, [x, z]) => Math.min(...foot.map((q) => q[0])) < x && x < Math.max(...foot.map((q) => q[0])) && Math.min(...foot.map((q) => q[1])) < z && z < Math.max(...foot.map((q) => q[1])); // ghế người đang ngồi không che họ
@@ -733,5 +734,5 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
   if (nhac && !khi) nhacE(g, ...nhac, t.prompt.chu, t.prompt.giu);
   if (ctx.render) ctx.render.tramBang = bang.filter((b) => b.id); // index.mjs đọc để bấm
   g.restore();
-  if (khi) veAnhKhi(g, cam, khi, khiHinh);
+  if (khi) veSangNap(g, cam, khi, khiHinh);
 }
