@@ -115,7 +115,7 @@ function theGioiMoi(mo, lam, sang) {
     lam.choiMoi?.();
   };
   const the = NHAN_VAT.map(([ma, ten]) => {
-    const b = el('button', 'the-nguoi', [hinhMenu(`poster-${ma}${mayManCham() ? '-nhe' : ''}`, 'nguoi'), el('b', null, `${ten} ${DAU_NGUOI[ma]}`)]); // rê chuột không đổi lựa chọn
+    const b = el('button', 'the-nguoi', [hinhMenu(`poster-${ma}${mayManCham() ? '-nhe' : ''}`, 'nguoi'), el('b', null, [`${ten} `, el('i', null, DAU_NGUOI[ma])])]); // rê chuột không đổi lựa chọn
     b.type = 'button';
     b.dataset.khoa = ma;
     b.style?.setProperty('--mau', MAU_THE[ma]);
