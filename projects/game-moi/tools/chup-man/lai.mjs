@@ -55,6 +55,7 @@ export function nghi(phia) {
     mt: document.body.innerText.match(/Xúc tu còn[^\n]*|Bắn lõi[^\n]*/)?.[0],
     huong: Math.hypot(dich.x - p.x, dich.z - p.z) > 0.3 ? [den[0] - tu[0], den[1] - tu[1]] : [0, 0],
     ngam: man(ngam.x, ngam.z, ngam.h),
+    huongNgam: (([x, y]) => [x - tu[0], y - tu[1]])(man(ngam.x, ngam.z)), // cho cần phải: hướng trên sàn, không phải chỗ con trỏ
     ban: !!than && (neo ? Math.hypot(ngam.x - p.x, ngam.z - p.z) < 6.8 : b.exposed && Math.hypot(b.x - p.x, b.z - p.z) < 6.8),
     b: b && { s: b.state, ex: b.exposed, hp: than?.hp, don: than?.attack?.name ?? null },
     neo: c.creatures.filter((o) => o.part === 'anchor').map((o) => o.id.slice(-1) + o.hp).join(' '),
