@@ -5,6 +5,8 @@ import * as creature from '../src/creature/index.mjs';
 import { createWorld } from '../src/core/world.mjs';
 import { napC1 } from '../src/data/chuong-1.mjs';
 import { createDongTac2 } from '../src/trum-3d/dong-tac-2.mjs';
+import { CHET } from '../src/trum-3d/bang-dong-tac-2.mjs';
+import { GIAY_LOI_VO } from '../src/render/khop.mjs';
 import { HUONG_CAM } from '../src/trum-3d/dong-tac.mjs';
 import { RAD, goc, CHO_THAN } from '../src/trum-3d/so.mjs';
 import { isFree } from '../src/creature/geometry.mjs';
@@ -281,7 +283,7 @@ test('Xác phải nằm xa thì trùm bước hai bước trước khi đổ: l�
   assert.ok(Math.hypot(cuoi[0] - truoc[0], cuoi[2] - truoc[2]) < 2.6, `lúc đổ còn trượt ${Math.hypot(cuoi[0] - truoc[0], cuoi[2] - truoc[2]).toFixed(1)}`);
 });
 
-test('Lõi còn trong ngực lúc vừa chết và biến mất trước khi trùm khựng chờ camera, để viên dưới sàn hiện đúng lúc', () => {
+test('Lõi rời ngực trước khi trùm khựng chờ camera, viên dưới sàn chờ mảnh vỡ tản ra rồi mới hiện', () => {
   const d = createDongTac2();
   const nac = [];
   for (let t = 0; t < 2.5; t += DT) { const r = d.capNhat({ boss: { x: 44, z: 6, cracks: t < 1 ? 3 : 4, core: { x: 48, z: 6 }, state: t < 1 ? 'p2' : 'dead' }, faceDeg: 0, mauThan: 10, player: { x: 46, z: 4 }, D: () => 6, time: t, dt: DT, giuDo: true, dangQuay: true }); if (t >= 1) nac.push([t - 1, r.nac]); }
@@ -289,4 +291,5 @@ test('Lõi còn trong ngực lúc vừa chết và biến mất trước khi tr�
   const van = nac.find(([, n]) => n === 4)[0];
   assert.ok(van < 0.42, `lõi văng ở giây ${van.toFixed(2)}`);
   assert.ok(nac.filter(([t]) => t > van).every(([, n]) => n === 4));
+  assert.ok(CHET.loiSan >= GIAY_LOI_VO + 0.8 && CHET.loiSan < 3, 'viên dưới sàn hiện lúc mảnh vỡ còn chụm, hoặc sau khi camera đã đi khỏi');
 });

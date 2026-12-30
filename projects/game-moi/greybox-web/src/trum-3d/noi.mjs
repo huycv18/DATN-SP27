@@ -2,7 +2,7 @@
 import { giamChuyenDong, mucDen } from '../data/cai-dat.mjs';
 import { daiTrongPhong } from '../render/tay.mjs';
 import { NO } from './so.mjs';
-import { ROI } from './bang-dong-tac-2.mjs';
+import { CHET, ROI } from './bang-dong-tac-2.mjs';
 import { taoScrapmaw } from './scrapmaw.mjs';
 
 const VACH = ['N', 'E', 'S']; // ba tấm neo
@@ -33,7 +33,9 @@ export async function noiTrum3D({ ctx, makeCanvas, khiHong }) {
   let [trum, cua, cu, serial, donCu] = [null, null, null, 0, null];
   let dangDanh = false; // đã vẽ con vật còn sống trong trận này: chết thì vẽ tiếp thành xác. Vào phòng lúc nó đã chết sẵn thì dùng tranh xác
   let roiLuc = null; // giây neo cuối vỡ
+  let chetLuc = null; // giây trùm chết, theo đồng hồ của hiệu ứng (trễ thêm lúc chậm thời gian)
   const giay = () => ctx.tick * 0.02;
+  const giayVe = () => giay() - (ctx.phim?.tre?.() ?? 0);
   const quanTru = () => ['idle', 'p1'].includes(ctx.boss?.state) || (ctx.boss?.state === 'transition' && (roiLuc === null || giay() - roiLuc < ROI.roiTru));
   // Shader hỏng thì three.js im lặng vẽ ra khoảng trống. Có chương trình mới thì nửa giây sau hỏi lại card, hỏi ngay sẽ khựng khung.
   let [soCT, hoiSau] = [0, 0];
@@ -55,6 +57,7 @@ export async function noiTrum3D({ ctx, makeCanvas, khiHong }) {
       const nv = ctx.render.nhanVat;
       if (!nv || nv.mat || !ctx.boss || (ctx.boss.state === 'dead' && !dangDanh)) { cu = null; dangDanh = false; return false; }
       dangDanh = true;
+      chetLuc = ctx.boss.state === 'dead' ? chetLuc ?? giayVe() : null;
       if (cua !== nv) { // WebGL vừa dựng lại thì dựng lại con vật
         try { dungTrum(nv); } catch (err) { dangDanh = false; khiHong(err); return false; }
       }
@@ -65,8 +68,8 @@ export async function noiTrum3D({ ctx, makeCanvas, khiHong }) {
     truoc: (c) => truoc(c.z),
     /** Thân còn quấn trụ: con vật tự vẽ trụ để hai bên che nhau đúng, cảnh đừng vẽ. */
     get giuTru() { return quanTru(); },
-    /** Vừa chết mà lõi còn nằm trong ngực: đồ rơi đã có dưới sàn nhưng chưa được vẽ, kẻo thấy hai viên. */
-    get conLoi() { return ctx.boss?.state === 'dead' && (trum?.dang?.nac ?? 4) < 4; },
+    /** Vừa chết, lõi còn trong ngực hoặc mảnh vỡ còn đang bung: đồ rơi đã có dưới sàn nhưng chưa được vẽ, kẻo thấy hai viên. */
+    get conLoi() { return chetLuc !== null && giayVe() - chetLuc < CHET.loiSan; },
     cheNguoi: (cam, pl, probes) => !!trum?.cheNguoi(cam, ctx.boss, pl, probes),
     /** Tâm pha lê đang lộ { x, z, h }, null là vỏ khép. */
     get loi() { const c = trum?.khoi.choLoi; return c && ctx.boss ? { x: ctx.boss.x + c[0], z: ctx.boss.z + c[2], h: c[1] } : null; },
