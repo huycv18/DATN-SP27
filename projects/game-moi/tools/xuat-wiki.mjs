@@ -196,7 +196,7 @@ export function dungDuLieu(c1, map = docMap()) {
       if (!ds.length) throw new Error(`UpgradeLevel.csv thiếu ${dich}`);
       if (dich === 'Suit') {
         const bot = (truong) => Math.round(P('SuitStats', 'suit_lv1', truong) * 100);
-        moTa = `Trúng đòn mất ít Oxy hơn ${100 - bot('CombatOxyDamageMultiplier')}%. Bay xa hao thêm ít hơn ${bot('DistanceOxyReduction')}%`;
+        moTa = `Trúng đòn và hazard mất ít Oxy hơn ${100 - bot('CombatOxyDamageMultiplier')}%. Phần Oxy hao thêm do bay xa giảm ${bot('DistanceOxyReduction')}%`;
       }
       return muc(ds[0].UpgradeLevelID, ten, icon(ds[0].UpgradeLevelID), ds.map((u) => dong(u, moTa)), 'Nâng cấp');
     }),
@@ -264,7 +264,7 @@ export function dungDuLieu(c1, map = docMap()) {
 
   // Cách chơi
   const [gan, ...xa] = [...c1.OxygenDistance].sort((a, b) => a.Distance - b.Distance);
-  const xaTram = `Càng xa trạm thì trời càng tối và Oxy hao càng nhanh: từ ${gan.Distance} m tăng dần, ${xa.map((r) => `${r.Distance} m là gấp ${so(r.ConsumptionMultiplier)}`).join(', ')}. Trong Station Cinder không tăng`;
+  const xaTram = `Càng xa trạm thì trời càng tối. Quá ${gan.Distance} m, Oxy hao nhanh ${xa.map((r) => `gấp ${so(r.ConsumptionMultiplier)} lần ở ${r.Distance} m`).join(' và ')}. Trong Station Cinder thì hao như thường`;
   const veNgay = `Giữ nút về ${so(map.ExtractionProfile[0].RecallHoldDuration)} giây, trúng đòn thì phải giữ lại`;
   const bang = (ten, khoa) => muc(ten, ten, '', khoa);
   const choi = [
