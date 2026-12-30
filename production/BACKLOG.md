@@ -196,3 +196,5 @@ Mã lớn nhất đã cấp: GD-129
 | GD-189 | game-moi | Tờ hình Tikko vẽ bay lặp liên tục khi nhận (Lead gặp ở bản 150). Bay một lần rồi chỉ còn viền nút Sổ tay | Tech Lead giao Dev | Bay đúng một lần kể cả khi dựng lại nút, có test, Lead chơi | chờ Lead chơi, đã lên ở bản 151 |  |
 | GD-190 | game-moi | Thẻ ở cảng trên điện thoại gọn lại: mỗi tàu một nhãn hình, chỉ tàu gần nhất mở đủ chữ | gd-ux, rồi Dev 2 | Đủ ba tàu có ba dịch vụ vẫn thấy quầy, máy và người chơi ở 750x260 | chờ Lead chơi, đã lên ở bản 152 |  |
 | GD-191 | game-moi | Icon cho bản web (Lead: "Gen icon cho web đi"). Icon tạm chỉ là logo chữ ngang, thu 32 px không đọc được | Art Lead, rồi Dev gắn | Ba phương án, Lead chọn một, rõ ở 32 và 60 px, xuất 512, 180, 32 | doing |  |
+| GD-192 | game-moi | Tên web là "The Novent", bỏ đuôi "greybox web" (Lead) | Tech Lead giao Dev | Tab trình duyệt và tên khi thêm vào màn hình chính đều là The Novent | doing, vào bản 153 |  |
+| GD-193 | game-moi | Cài đặt, Điều khiển: thêm mục Cần điều khiển, chọn Theo tay hoặc Cố định (Lead) | Tech Lead giao Dev | Hai cần đúng kiểu đã chọn, đổi là ăn ngay, có test, Lead chơi | doing, vào bản 153 |  |
