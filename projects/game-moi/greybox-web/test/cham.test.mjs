@@ -633,6 +633,19 @@ test('GD-187: màn 750 x 260 (iPhone ngang trong Safari), thẻ mục tiêu né 
   const trai = w - le - so(cham, /\.dt \.viec,\.dt \.tu-choi\{right:calc\(var\(--mr\) \+ (\d+)px\)/) - so(cham, /\.dt \.viec,\.dt \.tu-choi\{[^}]*width:(\d+)px/);
   assert.ok(phaiThe <= trai, `thẻ tới ${phaiThe}, nút từ ${trai}`);
   assert.doesNotMatch(cham, /(dt-muc span|ui-the-muc-tieu[^{]*h2)\{[^}]*(nowrap|ellipsis)/, 'mục tiêu không được cắt chữ');
+  // Lúc bay: mục tiêu tối đa hai dòng, chạm để bung đủ câu.
+  assert.match(cham, /\.dt-muc span\{[^}]*-webkit-line-clamp:2/);
+  assert.match(cham, /\.dt-muc\.mo span\{display:block\}/);
+  assert.match(cham, /closest\?\.\('\.ui-the-muc-tieu,\.dt-muc'\)\?\.classList\.toggle\('mo'\)/);
+  // Màn mở đầu có bản lưu: ba hàng nút, mỗi hàng 48 px thật, đứng trên vạch Home. Thẻ nằm trong khung cao 1080.
+  const px = 1080 / h;
+  assert.ok(so(thap, /\.ui-mo-dau \.cot-giua\{top:(\d+)px/) + 3 * 48 * px + 2 * 13 <= 1080 - 21 * px);
+  // World Map: ba nút phóng to, thu nhỏ, chú giải không chồng nhau, nằm trên nút "Đóng bản đồ" và dưới mép trên.
+  const banDo = doc('man/ban-do.mjs');
+  const chua = so(banDo, /safe-area-inset-bottom\) \+ (\d+)px/);
+  const cach = so(banDo, /var\(--nut-cham\) \+ (\d+)px \* var/);
+  assert.ok(chua >= so(cham, /\.dt \.dong-ban-do\{right:[^}]*bottom:calc\(var\(--b\) \+ (\d+)px/) + 48, 'trên nút Đóng bản đồ');
+  assert.ok(h - 21 - chua - 3 * (48 + cach) >= 0, 'nút trên cùng không lọt khỏi màn');
   // Tạm dừng: khung và chữ tên màn nằm trong 260 px.
   const dung = doc('man-dt.mjs').split('@media (max-height:300px){')[1];
   const tren = (lop) => h / 2 - so(dung, new RegExp(`\\.${lop}\\{[^}]*top:calc\\(50% - (\\d+)px`));

@@ -52,7 +52,11 @@ function nutCham(giai) {
     const b = el('button', lan ? 'nut-map' : 'nut-map chu', chu);
     b.type = 'button';
     b.setAttribute('aria-label', ten);
-    Object.assign(b.style, { left: `${phai}px`, top: `${360 + i * 180}px` });
+    // Ba nút xếp từ dưới lên, trên nút "Đóng bản đồ" (cách đáy 64 px thật), lùi khỏi tai thỏ.
+    Object.assign(b.style, {
+      left: `calc(${phai}px - env(safe-area-inset-right) * var(--px, 1))`,
+      top: `calc(1080px - (env(safe-area-inset-bottom) + 64px) * var(--px, 1) - ${3 - i} * (var(--nut-cham) + 6px * var(--px, 1)))`,
+    });
     if (lan) b.dataset.phong = lan; // src/tools/index.mjs nghe
     else b.addEventListener('click', () => { giai.style.display = giai.style.display ? '' : 'none'; });
     return b;

@@ -227,10 +227,11 @@ ${khung('.dt .dung', 'dt-tam', 38, '19px')}
 .dt-tram button::before{content:'';width:26px;height:26px;background:currentColor;-webkit-mask:var(--hinh) center/contain no-repeat;mask:var(--hinh) center/contain no-repeat}
 ${Object.entries(HINH_TRAM).map(([ten, d], i) => `.dt-tram button:nth-child(${i + 1}){--hinh:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='${d}'/%3E%3C/svg%3E")}`).join('\n')}
 .dt .dong-ban-do{right:calc(var(--r) + 8px);bottom:calc(var(--b) + 8px);padding:0 12px}
-.dt-muc{position:absolute;left:calc(var(--ml) + 12px);top:calc(var(--t) + 48px);max-width:min(340px,40vw);padding:9px 11px 9px 29px;line-height:17px;z-index:0;pointer-events:none}
+.dt-muc{position:absolute;left:calc(var(--ml) + 12px);top:calc(var(--t) + 48px);max-width:min(340px,40vw);padding:9px 11px 9px 29px;line-height:17px;z-index:0;pointer-events:auto}
 .dt-muc::before{content:'';position:absolute;z-index:-1;left:0;right:0;top:5px;bottom:4px;border:0 solid transparent;border-image:var(--dt-tam-tron) 34 fill / 13px / 5px round;pointer-events:none}
 .dt-muc::after{content:'';position:absolute;left:6px;top:9px;width:18px;height:18px;background:var(--huy-hieu-can-sua) center/contain no-repeat}
-.dt-muc span{display:block}
+.dt-muc span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.dt-muc.mo span{display:block} /* chạm thì bung đủ câu */
 .dt-bao{position:absolute;left:54%;top:calc(var(--t) + 8px);transform:translateX(-50%);width:max-content;max-width:min(24vw,360px);display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
 .dt-bao div{position:relative;z-index:0;padding:3px 10px}
 .dt-bao div::before{content:'';position:absolute;z-index:-1;inset:0;border:0 solid transparent;border-image:var(--dt-tam-tron) 34 fill / 13px / 5px round}
@@ -259,16 +260,19 @@ ${DONG_HO_DT}
 .ui-goc.dt-may .ui-cai-dat nav .dang-chon::before{bottom:calc(50% - 30px)} /* nút cao 48 px thật tràn khỏi hàng, vạch chọn giữ sát chữ */
 .ui-goc.dt-may .ui-cai-dat .khung{min-height:0;overflow-y:auto;touch-action:pan-y}
 .ui-goc.dt-may .ui-cai-dat .khung>*{flex:none}
+/* Nút Tiếp tục của báo cáo đứng trên vạch Home. */
+html.cham .ui-goc.dt-may .ui-man-lop .ui-bao-cao{padding-bottom:calc(max(6px,env(safe-area-inset-bottom))*var(--px))}
 /* Mục tiêu ở trạm chỉ hiện câu, chạm mới bung phần còn lại. Thẻ nằm trong khung 1920 nên cỡ chữ tính theo --nut-cham (48 px màn thật). */
 .ui-goc.dt-may .ui-the-muc-tieu{pointer-events:auto;width:900px;min-height:var(--nut-cham);justify-content:center}
 .ui-goc.dt-may .ui-the-muc-tieu h2,.ui-goc.dt-may .ui-the-muc-tieu .ui-hang,.ui-goc.dt-may .ui-the-muc-tieu .ui-phu{font-size:calc(var(--nut-cham)*.28)}
 .ui-goc.dt-may .ui-the-muc-tieu:not(.mo)>:not(h2){display:none}
-/* Màn rất thấp (GD-187, iPhone ngang trong Safari còn 750 x 260): nút việc dâng tới sát đỉnh, thẻ mục tiêu ở trạm đứng bên trái ô Tally và nút đó. */
+/* Màn rất thấp (GD-187, iPhone ngang trong Safari còn 750 x 260): màn mở đầu đủ ba hàng nút, nút việc dâng tới sát đỉnh, thẻ mục tiêu ở trạm đứng bên trái ô Tally và nút đó. */
 @media (max-height:300px){
 .ui-goc.dt-may .ui-the-muc-tieu{top:calc(6px*var(--px));right:calc((max(32px,env(safe-area-inset-right)) + 140px)*var(--px));width:calc(290px*var(--px))}
+.ui-mo-dau .cot-giua{top:340px}
 /* Báo cáo phiên: câu chỉ dẫn lùi sang trái nút Tiếp tục. */
-html.cham .ui-goc:has(.ui-bao-cao) .ui-chi-dan{left:calc(50% + 90px*var(--px));transform:translateX(-100%)}
-/* Dải mục tiêu lúc bay: câu dài nhất gói trong ba dòng, đáy dải ở trên cần lái. */
+html.cham .ui-goc:has(.ui-bao-cao) .ui-chi-dan{left:calc(50% + 90px*var(--px));transform:translateX(-100%);bottom:calc((env(safe-area-inset-bottom) + 6px)*var(--px))}
+/* Dải mục tiêu lúc bay: bung ra thì câu dài nhất gói trong ba dòng, đáy dải ở trên cần lái. */
 .dt-muc{max-width:min(420px,52vw);padding-top:6px;padding-bottom:6px;line-height:16px}
 .dt-muc::before{top:2px;bottom:2px}
 .dt-muc::after{top:6px}
@@ -286,7 +290,7 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
     daXin = true;
     if (!doc.fullscreenElement && !e.target.closest?.('[data-khoa="toan"],[data-khoa^="toan:"]') && !toanManHinhBiChan(doc)) xinToanManHinh(true, doc, true);
   }, true);
-  cua.addEventListener('click', (e) => e.target.closest?.('.ui-the-muc-tieu')?.classList.toggle('mo'));
+  cua.addEventListener('click', (e) => e.target.closest?.('.ui-the-muc-tieu,.dt-muc')?.classList.toggle('mo'));
   const [trai, phai, nutE] = [input.nguon(), input.nguon(), input.nguon()];
   phai.hut = hutCua(ctx);
 
