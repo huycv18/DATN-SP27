@@ -415,7 +415,7 @@ Phòng boss. Cơ chế trận do [combat-driftlife.md](combat-driftlife.md) gi�
 Luật lớp, bóng, che khuất và số theo khu vực ở [do-sau-thi-giac.md](do-sau-thi-giac.md). Độ phủ L2 và L3 đang dùng: Gần 12 và 30%, Giữa 16 và 35%, Xa 16 và 30%, Ember Doorstep 28 và 30% (PROPOSED). Nội dung bối cảnh từng nơi ở `ban-giao/art/boi-canh-tung-noi.md`. Map chỉ giữ năm yêu cầu nội dung:
 
 1. Mọi luật trong file này áp cho L1, lớp chơi duy nhất (LOCKED D-MAP-01). Đổi trang trí L0, L2, L3, L4 không được làm đổi kết quả sinh map.
-2. Trang trí của các lớp là một phần của prefab chunk, sinh cùng chunk. Mốc cố định giữ nguyên trang trí qua mọi chuyến. Ember Doorstep có sàn ở L2 ngay dưới cửa khí để người chơi thấy bóng mình từ những giây đầu (PROTOTYPE). Cửa khí là hai trụ thấp ở L1, lòng 4 u, không có vòm để không che người vừa ra. Hai trụ là vật cản 0,8 x 0,7 u, tâm (0,4, 33,65) và (0,4, 38,35), mặt tây nằm đúng mép Recovery Corridor để Corridor vẫn rộng đủ 6 u (PROPOSED).
+2. Trang trí của các lớp là một phần của prefab chunk, sinh cùng chunk. Mốc cố định giữ nguyên trang trí qua mọi chuyến. Ember Doorstep có sàn ở L2 ngay dưới cửa khí để người chơi thấy bóng mình từ những giây đầu (PROTOTYPE). Cửa khí là một cửa tròn nằm phẳng trên sàn bến, tâm (1,62, 34,56), vành ngoài bán kính 2,2 u, lòng giếng 1,75 u, không thêm vật cản (LOCKED, Lead 2026-12-31, số PROTOTYPE, `ban-giao/art/cong-va-chuyen-canh.md`). Cạnh cửa còn một trụ thấp ở L1, là vật cản 0,8 x 0,7 u, tâm (0,4, 38,35), mặt tây nằm đúng mép Recovery Corridor để Corridor vẫn rộng đủ 6 u. Trụ phía nam và hai cọc neo ở bến bỏ hẳn, kèm vật cản. Cửa mở khi người chơi vào trong 7 u, khép khi ra khỏi 9 u. Bay vào trong 1,2 u quanh tâm và ở đó quá 0,4 giây thì chìm xuống, về trạm. Người bay nhanh hơn 3 u/s thì cửa không nhận. Vừa ra khỏi trạm thì phải đi xa quá 3 u cửa mới nhận lại (PROTOTYPE).
 3. Từ Ember Doorstep thấy một bóng Station Cinder ở L4, đúng hướng Cinder (lên phải trên màn), đèn nháy tối đa 1 lần mỗi giây và không bị sương phủ. Bóng này mờ hẳn khi người chơi ra khỏi Ember Doorstep, để không bao giờ thấy hai Cinder cùng lúc (PROPOSED).
 4. Trong Cinder, L2 là sàn khoang. L3 và L4 chỉ thấy qua lỗ thủng vẽ sẵn trên sàn và vỏ. L0 là dầm trần và cáp (PROTOTYPE).
 5. Chỗ trống ở khu Gần và Giữa có mốc nhìn, để người chơi bay qua luôn có thứ đáng ngó dù không có gì để nhặt (PROPOSED). Mốc nhìn không cho vật phẩm, không va chạm, không có điểm sinh, không hiện trên bản đồ và không tính vào số node hay Driftlife. Có hai loại, dùng hình đã có:
@@ -1154,7 +1154,7 @@ Năm cụm mốc lớn ghép từ nhiều chunk dựng tay, dùng hình xác tà
 
 | Sự kiện | Hình | Âm | Text, tutorial | Phạm vi |
 |---|---|---|---|---|
-| Vào Recovery Corridor | Hai hàng đèn dẫn của trạm chạy dọc rìa, đèn trắng sáng đều, cách nhau 4 u. Đèn xác tàu màu hổ phách, thưa, có cái tắt (PROPOSED) | Tiếng sóng trạm rõ dần | Lệnh Return to Station. Lần đầu: một dòng giải thích | MVP |
+| Vào Recovery Corridor | Hai hàng đèn dẫn của trạm, kính vàng, cách nhau 3 u: đèn chìm trên sàn bến, đèn kẹp trên hai sợi cáp ở ngoài sàn, sóng sáng chạy về phía cửa. Sợi cáp là ranh vùng bấm Về trạm. Đèn xác tàu màu hổ phách, thưa, có cái tắt (PROPOSED) | Tiếng sóng trạm rõ dần | Lệnh Return to Station. Lần đầu: một dòng giải thích | MVP |
 | Đổi khu Gần, Giữa, Xa | Mật độ xác và màu nền đổi dần | Lớp nhạc nền dày thêm | Tên khu hiện 2 giây | MVP |
 | Qua ranh dải | Bảng màu và bụi đổi hẳn | Nhạc đổi | Tên dải hiện 2 giây | Sau MVP |
 | Thấy Beacon | Cột sáng, biểu tượng hiện trên bản đồ của cả nhóm | Tiếng bíp phát hiện | Lần đầu: giữ phím để về trạm | MVP |
@@ -1511,3 +1511,4 @@ Nguồn: D-EXP-49, 51, 56, 58, 59, 62, 65. Không cửa, công tắc hay boss n�
 | 2026-12-30 | Từ bản 149 thêm 25% node SLV-102 ở khu Gần và Giữa (3.6) | GDM chốt theo sim của gd-economy (GD-183) | gd-world |
 | 2026-12-30 | Thay số sim 8.1 bằng số trên map thật của game, đo lại 8.2, chuyển bảng nội dung map và vật liệu vào 8.1 | gd-economy cho sim đọc map thật (`d1667c8a`, GD-183) | gd-world |
 | 2026-12-30 | Tắt phần thêm Quặng ở 3.6, mục 8.1 và 8.2 dùng số không thêm Quặng | GDM bỏ +25% khỏi bản 149 (GD-183) | gd-world |
+| 2026-12-31 | Cửa khí đổi thành cửa tròn dưới sàn bến (2.11), bỏ trụ phía nam và hai cọc neo. Đèn dẫn vàng cách 3 u thay phao trắng ENV-16 (mục 7) | Lead duyệt cửa tròn (GD-208) | gd-world |

@@ -141,7 +141,7 @@ Một hàm chung cho mọi vật, mỗi loại một hồ sơ ở `config/chuong
 - Con đang Tê liệt: lên xuống nhân 1,5, chu kỳ nhân 2, xoay 10 độ mỗi giây.
 - Bật Giảm chuyển động: còn 0,3.
 - Ngoại lệ có đổi mô phỏng: đồ vừa rơi ra văng 1,2 u/s rồi chậm dần, dừng hẳn sau 1 giây.
-- Đứng yên hẳn: xác tàu, vách, cọc neo, trụ cửa khí, miệng ống và dấu hiệu của Recovery Corridor, Recall Beacon, Oxygen Cache, mọi thứ trong trạm. Phải có thứ đứng yên thì mới thấy vật khác đang trôi.
+- Đứng yên hẳn: xác tàu, vách, cửa tròn và trụ cửa khí, miệng ống và dấu hiệu của Recovery Corridor, Recall Beacon, Oxygen Cache, mọi thứ trong trạm. Phải có thứ đứng yên thì mới thấy vật khác đang trôi.
 - Lớp L2 và L3 có bóng đàn sinh vật bơi ngang, dùng lại hình Driftlife, chỉ sáng hơn nền một chút, mờ hẳn khi ở gần con thật.
 
 ### 4.5 Phạm vi áp dụng
