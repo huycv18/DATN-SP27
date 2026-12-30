@@ -136,6 +136,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   // Ảnh thử. F9 đổi ctx.render.imageMode, mặc định dùng ảnh nếu có khai.
   const imageMode = () => ctx.render.imageMode ?? 'anh';
   const findImage = (keys, opts) => (imageMode() === 'khoi' ? null : images?.find(keys, opts) ?? null);
+  ctx.render.tim = findImage; // lớp vẽ đè (ui/chi-dan.mjs) cũng cần hình
   const painter = createPainter(g, makeCanvas);
   let P = DEFAULT_PROJECTION; // phép chiếu của khung đang vẽ, theo góc camera
   const boxOf = (poly, h) => screenBox(poly, h, P);

@@ -1,5 +1,11 @@
 {
  "images": {
+  "ngam-cam": {
+   "type": "sprite",
+   "file": "ngam-cam.webp",
+   "pxPerU": 216,
+   "anchorUp": 184
+  },
   "phao-thuong": {
    "type": "sprite",
    "file": "phao-thuong.webp",
@@ -33958,6 +33964,9 @@
   }
  },
  "use": {
+  "ngam-cam": [
+   "ngam-cam"
+  ],
   "phao-thuong": [
    "phao-thuong"
   ],

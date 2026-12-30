@@ -71,7 +71,7 @@ export function taoThanh() {
 const GIU_MUI = 0.25; // giây giữ mũi tên sau khi đích lọt vào màn, để đích thập thò ở mép không làm nháy
 let khuatLuc = -Infinity;
 /** Vòng sáng ở đích. Đích ở ngoài khung hay nằm dưới ô HUD thì thêm mũi tên cạnh người. hud: các ô ở render/nhan.mjs oHud. */
-export function veDich(g, cam, pl, dich, nhay, time, yen, hud = [], netPx = 0) {
+export function veDich(g, cam, pl, dich, nhay, time, yen, hud = [], netPx = 0, hinh = null) {
   const nhip = yen ? 0.5 : 0.5 + 0.5 * Math.sin(time * (nhay ? 9 : 3));
   const p = cam.toScreen(dich.x, dich.z, 0);
   const r = dich.r * 108 * cam.scale() * (1 + 0.06 * nhip);
@@ -79,9 +79,19 @@ export function veDich(g, cam, pl, dich, nhay, time, yen, hud = [], netPx = 0) {
   const ti = netPx ? (g.canvas?.getBoundingClientRect?.().width ?? 0) / SCREEN_W : 0; // px màn trên một đơn vị vẽ
   g.lineWidth = Math.max(nhay ? 7 : 5, ti ? netPx / ti : 0);
   g.globalAlpha = nhay ? 0.35 + 0.65 * nhip : 0.6 + 0.3 * nhip;
-  g.beginPath();
-  g.ellipse(p.x, p.y, r, r * cam.proj().squash, 0, 0, Math.PI * 2);
-  g.stroke();
+  if (dich.ngam && hinh) { // bốn góc ngàm của Art, nằm trên sàn (art/C/43-chi-duong/README.md, hướng (1, 0))
+    const k = cam.scale() * (1 + 0.04 * nhip);
+    const [c, d] = [(108 * Math.SQRT1_2 * k) / 216, (54 * k) / 216];
+    g.save();
+    g.globalAlpha = 0.7 + 0.3 * nhip;
+    g.transform(c, -d, -c, -d, p.x, p.y);
+    g.drawImage(hinh.img, -hinh.img.width / 2, -hinh.img.height / 2);
+    g.restore();
+  } else {
+    g.beginPath();
+    g.ellipse(p.x, p.y, r, r * cam.proj().squash, 0, 0, Math.PI * 2);
+    g.stroke();
+  }
   const a = cam.toScreen(pl.x, pl.z, 0.3);
   const [dx, dy] = [p.x - a.x, p.y - a.y];
   const L = Math.hypot(dx, dy);
