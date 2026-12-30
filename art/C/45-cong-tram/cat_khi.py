@@ -19,4 +19,10 @@ def cong(s): m = s.max(2); return Image.fromarray(np.dstack([np.where(m[..., Non
 s = sum(f(q)[..., :3] * f(q)[..., 3:] / 255 for q in (lay(f"den-{k + 1}") for k in range(7))); ghi("den", cong(s), cong=True)
 B = json.loads((A / "canh/KH02-da-sua.json").read_text("utf8"))["images"]; n = next(v for k, v in B.items() if k.endswith("KH02 nền")); i = Image.open(A / n["file"]).convert("RGBA"); q = Image.new("RGBA", (W, H)); q.paste(i, (round(OX - n["anchor"][0]), round(OY - n["anchor"][1]))); a = f(q)
 y, x = np.mgrid[:H, :W] + .5; lum = a[..., :3].mean(2) / 255; lum = .65 * lum + .35 * gaussian_filter(lum, 14); e = np.hypot((x - OX - TX) / 250, (y - OY + 415) / 215); g = np.exp(-e ** 2 * 1.1) * .95 + .3; ghi("cam", cong((np.array([255, 138, 36.]) * (lum * g * 1.5)[..., None] * a[..., 3:] / 255).clip(0, 255)), cong=True)
+# Hơi xì: ba hình thay nhau, tia nhọn ở dưới, phụt thẳng lên. Cùng họ với khí của vòi hãm (49-bo-neo). Nở từ 0,4 tới 1 lần cỡ rồi tan
+import sys; sys.path.insert(0, str(D.parent / "47-phim-mo-dau")); from lop import lay as tach
+g = tach(Image.open(D.parent / "49-bo-neo/goc/voi.png"))
+for n, b in enumerate(((60, 800, 484, 866), (550, 764, 956, 894), (1036, 750, 1486, 912)), 1):
+    i = g.crop(b).rotate(90, expand=True); k = (.95 + .1 * n) * 108 / i.height; i = i.convert("RGBa").resize((round(i.width * k), round(i.height * k)), Image.LANCZOS).convert("RGBA"); a = f(i); y = np.arange(i.height)[:, None] / i.height; a[..., 3] = gaussian_filter(a[..., 3], 1.2) * np.clip(y * 3.2, 0, 1) * .85; u = Image.fromarray(a.clip(0, 255).astype("u1")); u.save(X / f"khi-hoi-{n}.webp", quality=92, method=6)
+    dam_ = np.flatnonzero(a[-6:, :, 3].max(0) > 40); kq["lop"][f"hoi-{n}"] = dict(file=f"khi-hoi-{n}.webp", anchor=[round(float(dam_.mean()) if len(dam_) else i.width / 2, 1), i.height - 1], co=list(i.size))
 (X / "khi.json").write_text(json.dumps(kq, ensure_ascii=False, indent=1), "utf8"); print(kq["lop"])

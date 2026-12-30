@@ -58,6 +58,39 @@
     617
    ],
    "cong": true
+  },
+  "hoi-1": {
+   "file": "khi-hoi-1.webp",
+   "anchor": [
+    9.5,
+    112
+   ],
+   "co": [
+    18,
+    113
+   ]
+  },
+  "hoi-2": {
+   "file": "khi-hoi-2.webp",
+   "anchor": [
+    22.0,
+    123
+   ],
+   "co": [
+    40,
+    124
+   ]
+  },
+  "hoi-3": {
+   "file": "khi-hoi-3.webp",
+   "anchor": [
+    25.5,
+    134
+   ],
+   "co": [
+    49,
+    135
+   ]
   }
  }
 }
