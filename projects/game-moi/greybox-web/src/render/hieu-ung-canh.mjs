@@ -33,9 +33,9 @@ export function createHieuUngCanh(ctx, vfx) {
     return cu !== undefined && cu !== n;
   };
 
-  // Tia lửa, hơi nước ở máy và khoang sáng đèn lại từ cửa vào (GD-210). tram/ve.mjs vẽ theo ctx.render.sangPhong.
+  // Tia lửa ở máy và khoang sáng đèn lại từ cửa vào (GD-210). tram/ve.mjs vẽ theo ctx.render.sangPhong.
   function phongVuaSua(id, time) {
-    vfx.phat('machine:on', null, null, { ...tuTranh(...PHONG[id].e), h: 0.6 });
+    if (id !== 'KH07') vfx.phat('machine:on', null, null, { ...tuTranh(...PHONG[id].e), h: 0.6 }); // e của Cảng là lối vào, không phải máy
     const { dinh } = nocPhong(PHONG[id].kh, PHONG[id].kh);
     if (ctx.render) ctx.render.sangPhong = { dinh, cua: cuaPhong(dinh, nocPhong('HUB', 'HUB').dinh), luc: time };
   }

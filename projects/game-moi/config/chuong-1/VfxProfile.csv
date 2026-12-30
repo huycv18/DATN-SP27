@@ -147,7 +147,6 @@ recall_cancel,recall:cancel,,,Fade,Target,Shard,7,0,0.45,3.2,4,0,360,0,0.16,0.07
 airlock_jet,airlock:vent,,,Peak,Muzzle,Puff,6,0,0.7,3.4,2.4,0,60,0,0.09,0.32,#FFFFFF|#E4F6FF|#B8D0EC|#7E98C4,Normal,0,Over,PROPOSED,Cửa khí xì hơi hai bên lúc bước ra hay qua cửa
 airlock_mist,airlock:vent,,,Fade,Muzzle,Puff,4,0.12,1.3,1,1.6,0,120,0,0.2,0.5,#FFFFFF|#E4F6FF|#B8D0EC|#7E98C4,Normal,0,Under,PROPOSED,
 machine_spark,machine:on,,,Windup,Target,Spark,10,0,0.4,5,5,0,360,0,0.45,,#FFFFFF|#FFE9B0|#FFB43C,Normal,1.6,Over,PROPOSED,Máy bật nguồn
-machine_steam,machine:on,,,Fade,Target,Puff,6,0.1,0.9,1.2,2,0,360,0,0.14,0.45,#FFFFFF|#E4F6FF|#B8D0EC|#7E98C4,Normal,0,Over,PROPOSED,
 ship_retro,ship:retro,,,Windup,Muzzle,Puff,2,0,0.5,2.6,3,0,40,0,0.1,0.34,#FFFFFF|#E4F6FF|#B8D0EC|#7E98C4,Normal,0,Over,PROPOSED,Tàu hãm trước khi cập: phụt về phía dock
 ship_clamp,ship:docked,,Clamp,Peak,Target,Spark,8,0,0.35,5,5,0,200,0,0.42,,#FFFFFF|#FFE9B0|#FFB43C,Normal,1.2,Over,PROPOSED,Kẹp neo đóng
 ship_settle_puff,ship:docked,,Settle,Fade,Muzzle,Puff,7,0.05,0.9,1.6,2.4,0,360,0,0.1,0.3,#D8C8B0|#A8947C|#6A5C50,Normal,0,Under,PROPOSED,Bụi bật ra lúc tàu dừng hẳn
