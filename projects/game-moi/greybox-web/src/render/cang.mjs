@@ -11,7 +11,7 @@ import { shade, MAU } from './mau.mjs';
 import { holdRing, AMBER, BAD } from './bat.mjs';
 import { hinhMon, veChuCang, coOMon } from './cang-hud.mjs';
 import { tauVip } from './canh-vip.mjs';
-import { anhVat } from '../ui/hinh-vat.mjs';
+import { anhVat, anhMan } from '../ui/hinh-vat.mjs';
 import { veNguoi, giuNguoi, coModel, mauNguoi } from './nguoi.mjs';
 import { khungHinh } from './canh.mjs';
 import { dan } from './ghep-hinh.mjs';
@@ -27,6 +27,20 @@ const FLOOR = '#2A3454';
 const GRID = '#3A466B';
 const SHIPS = { TA01: '#C8873C', TA02: '#7A8FC0' };
 const FAR = 5; // tàu vào và ra đi quãng này
+
+// GD-210: bốn góc ngàm vẽ sẵn, đặt nằm trên sàn: 216 px của hình bằng 1 u, trục ngang hình theo x, trục dọc theo z.
+const nhip = (time) => (giamChuyenDong() ? 1 : 1.02 + 0.02 * Math.sin(time * 8));
+function ngam(g, cam, khoa, x, z, co) {
+  const img = anhMan(khoa);
+  if (!img) return false;
+  const o = cam.toScreen(x, z), a = cam.toScreen(x + 1, z), b = cam.toScreen(x, z + 1);
+  const k = co / 216;
+  g.save();
+  g.transform((a.x - o.x) * k, (a.y - o.y) * k, (b.x - o.x) * k, (b.y - o.y) * k, o.x, o.y);
+  g.drawImage(img, -184, -184, 368, 368);
+  g.restore();
+  return true;
+}
 
 const box = (x, z, w, d, rotDeg = 0) => footprint({ shape: 'box', x, z, w, d, rotDeg }); // cạnh w song song trục X
 
@@ -155,6 +169,7 @@ export function drawPort(g, baseCam, ctx, time, { lot = null, vach = null, dat =
   // Ô đậu trên sàn trước mỗi tàu. Kẹt khóa neo thì gạch chéo đỏ.
   layout.docks.forEach((d, i) => {
     const stuck = t.docks[i].needsReset;
+    if (stuck && ngam(g, cam, 'ngam-ket', d.x, d.z, nhip(time))) return;
     if (!co || stuck) ring(g, cam, d.x, d.z, 0.8, { stroke: stuck ? BAD : GRID, width: stuck ? 5 : 3 });
     if (!stuck) return;
     const a = cam.toScreen(d.x - 0.5, d.z - 0.5, 0);
@@ -170,7 +185,8 @@ export function drawPort(g, baseCam, ctx, time, { lot = null, vach = null, dat =
   }
 
   const spot = promptSpot(layout, t.prompt);
-  if (spot) ring(g, cam, spot.x, spot.z, 0.75 + 0.05 * Math.sin(time * 8), { stroke: AMBER, width: 4 });
+  const ket = t.prompt?.kind === 'dock' && t.docks[t.prompt.i].needsReset; // dock kẹt đã có dấu riêng
+  if (spot && !ket && !ngam(g, cam, 'ngam-cam', spot.x, spot.z, nhip(time))) ring(g, cam, spot.x, spot.z, 0.75 + 0.05 * Math.sin(time * 8), { stroke: AMBER, width: 4 });
 
   const items = [];
   const add = (p, draw) => items.push({ depth: P.depth(p.x, p.z), draw });

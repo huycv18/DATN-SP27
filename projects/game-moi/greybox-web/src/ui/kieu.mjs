@@ -488,6 +488,10 @@ html.cham .ui-goc.dt-may .ui-neo .ui-nut{font-size:calc(16px*var(--px))}
 html.cham .ui-goc.dt-may :is(.ui-neo,.ui-thoai,.ui-tinh-day) .ui-nut{z-index:0;background:none;border:0;border-image:none}
 html.cham .ui-goc.dt-may :is(.ui-neo,.ui-thoai,.ui-tinh-day) .ui-nut::before{content:'';position:absolute;z-index:-1;inset:0;border:0 solid transparent;border-image:var(--dt-nut-thuong) 44 fill / calc(22px*var(--px)) / calc(5px*var(--px)) round}
 html.cham .ui-goc.dt-may :is(.ui-neo,.ui-thoai,.ui-tinh-day) .ui-nut:active::before{border-image-source:var(--dt-nut-bam)}
+html.cham .ui-goc.dt-may .ui-nut.khung-dt{z-index:0;background:none;border:0;border-image:none;box-shadow:none;color:var(--ui-muc)}
+html.cham .ui-goc.dt-may .ui-nut.khung-dt::before{content:'';position:absolute;z-index:-1;inset:0;border:0 solid transparent;border-image:var(--dt-nut-thuong) 44 fill / calc(22px*var(--px)) / calc(5px*var(--px)) round}
+html.cham .ui-goc.dt-may .ui-nut.khung-dt:active::before{border-image-source:var(--dt-nut-bam)}
+html.cham .ui-goc.dt-may .ui-nut.khung-dt:disabled::before{width:auto;height:auto;background:none;border-image-source:var(--dt-nut-khoa)}
 /* Bỏ qua, Tắt gợi ý là nút phụ: khung như nút Đóng của màn điện thoại, không tranh chú ý với lời. */
 html.cham .ui-goc.dt-may :is(.ui-thoai,.ui-tinh-day) .ui-nut{color:var(--ui-trang)}
 html.cham .ui-goc.dt-may :is(.ui-thoai,.ui-tinh-day) .ui-nut::before{border-image-source:var(--dt-nut-vai-thuong)}

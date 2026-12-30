@@ -828,6 +828,31 @@
    "khi": "25% trở xuống, thêm huy-hieu-canh-bao (mốc do gd-quan quyết)",
    "kem": "huy-hieu-canh-bao"
   },
+  "may-dong-ho": {
+   "file": "ui/may-dong-ho.webp",
+   "w": 220,
+   "h": 225
+  },
+  "may-day-tot": {
+   "file": "ui/may-day-tot.webp",
+   "w": 220,
+   "h": 225
+  },
+  "may-day-xau": {
+   "file": "ui/may-day-xau.webp",
+   "w": 220,
+   "h": 225
+  },
+  "ngam-cam": {
+   "file": "ui/ngam-cam.webp",
+   "w": 368,
+   "h": 368
+  },
+  "ngam-ket": {
+   "file": "ui/ngam-ket.webp",
+   "w": 368,
+   "h": 368
+  },
   "doc-vo": {
    "file": "ui/doc-vo.webp",
    "w": 48,
