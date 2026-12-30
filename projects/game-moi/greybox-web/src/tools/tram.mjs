@@ -380,7 +380,7 @@ function moTamDung(ctx, ui) {
 }
 
 const CHU_GIAI = [['▲', 'Bạn', 'Player', () => `map-minh-${nhanVat()}`], ['▬', 'Recovery Corridor', 'RecoveryCorridor'], ['◉', 'Recall Beacon', 'RecallBeacon', () => 'map-beacon-bat'],
-  ['■', 'Lối vào Cinder', 'CinderEntrance', () => 'map-cua'], ['⚓', 'Station Ember', 'EmberMooring', () => 'map-nha'],
+  ['■', 'Lối vào Cinder', 'CinderEntrance', () => 'map-cua'], ['⌂', 'Station Ember', 'EmberMooring', () => 'map-nha'],
   ['●', 'Ngách mở', 'PocketOpen', () => 'map-ngach-1'], ['✕', 'Ngách đóng', 'PocketClosed', () => 'map-ngach-1-dong'], ['●', 'Hẻm', 'Passage'], ['●', 'Mốc lớn', 'Landmark']];
 export const moBanDo = (ctx, thay) => ({ khung: (({ x, y, w, h }) => ({ x, y, w, h }))(khungBanDo(ctx, 'world_map')), dangBay: !ctx.game || ctx.game.where === 'trip', chuGiai: CHU_GIAI.filter(([, , id]) => vatTrenBanDo(ctx, thay).some((v) => v.loai === id)).map(([ky, ten, id, hinh]) => ({ ky, ten, mau: mauBanDo(ctx, id), hinh: hinh?.() ?? null })) });
 

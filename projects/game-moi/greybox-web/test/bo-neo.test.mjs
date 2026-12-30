@@ -12,6 +12,8 @@ const chuoi = (s) => s.split('\n').filter((l) => !/^\s*(\/\/|\/?\*)/.test(l) && 
   .filter((c) => c.includes(' '));
 
 test('GD-212: chữ trong mã, strings.tsv và tên trên bản đồ không còn neo của trạm', () => {
+  const ma = readdirSync(new URL('../src/', import.meta.url), { recursive: true }).filter((f) => f.endsWith('.mjs'));
+  assert.deepEqual(ma.filter((f) => doc(`../src/${f.replaceAll('\\', '/')}`).includes('⚓')), [], 'còn ký hiệu mỏ neo');
   const sot = readdirSync(new URL('../src/', import.meta.url), { recursive: true }).filter((f) => f.endsWith('.mjs'))
     .flatMap((f) => chuoi(doc(`../src/${f.replaceAll('\\', '/')}`)).filter((c) => NEO.test(c)).map((c) => `${f}: ${c.slice(0, 80)}`));
   sot.push(...doc('../../strings/strings.tsv').split(/\r?\n/).filter((l) => !BOSS.some((m) => l.startsWith(`${m}\t`)) && NEO.test(l.split('\t')[1] ?? '')));
