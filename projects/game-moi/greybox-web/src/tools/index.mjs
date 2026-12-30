@@ -1,6 +1,7 @@
 // HUD, bản đồ, công cụ trên màn. Trang gọi init() sau createWorld. Test và phát lại không nạp file này.
 //   init(ctx, { document, canvas, toCanvas })   toCanvas(event) trả tọa độ màn 1920 x 1080
 // Mọi lần vẽ đi qua ctx.render.addOverlay. Phím công cụ tự nghe ở đây, không vào mô phỏng.
+import { veDauVe } from '../render/dau-ve.mjs';
 import { napCaiDat, coGiaoDien, giamChuyenDong, goiY, mayManCham, bangCheat, KHOA_THAT } from '../data/cai-dat.mjs';
 import { apCoGiaoDien } from '../ui/man/cai-dat.mjs';
 import { trongVien } from '../map/vien.mjs';
@@ -572,6 +573,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
   const chiDan = createChiDan(ctx);
   thanh = typeof document === 'undefined' ? null : taoThanh(); // test chạy DOM giả thì không dựng thanh
   if (thanh) lopChung(man).goc.append(thanh);
+  ctx.render.addOverlay(veDauVe); // GD-208, dấu chỉ về
   ctx.render.addOverlay((g, _, view) => {
     const mo = goiY() && !trang.che && !trang.cheat ? chiDan.goi(trang.man?.loai ?? (trang.banDoMo ? 'bando' : null), performance.now() / 1000, laMayTinh(nhapDang()), trang.banDoMo) : null;
     thanh?.capNhat(mo, trang.man ? (trang.man.loai === 'tram' ? 'tram' : 'man') : ctx.game?.where === 'port' ? 'cang' : dangDanhBoss(ctx) ? 'tran' : 'bay', nhapDang());

@@ -50,7 +50,8 @@ function vongCang(s) {
 function dauChuyenDau(s) {
   const ds = cacCho(s);
   const con = ds.filter((n) => !n.done);
-  if (s.map.corridor && (oxy(s) <= 0.5 || duVe(s) || !con.length)) return hanhLang(s);
+  if (oxy(s) <= 0.5 && s.map.corridor) return null; // từ nửa Oxy chỉ còn dấu chỉ về (GD-208)
+  if (s.map.corridor && (duVe(s) || !con.length)) return hanhLang(s);
   const xaNhat = ds.findLastIndex((n) => n.done);
   const n = con.find((v) => ds.indexOf(v) > xaNhat) ?? ganNhat(s.p, con, Infinity);
   return n ? { x: n.x, z: n.z, r: 1.2 } : null;
@@ -81,7 +82,7 @@ export const BUOC = [
   { id: 'tut.t07', khi: (s) => bay(s) && !!node('Loose', 4)(s), dich: node('Loose', 4), xong: (s) => s.dem.nhat > 0 },
   { id: 'tut.t11', giay: GIAY_DOC, khi: (s) => bay(s) && s.dem.nhat >= 3, xong: (s) => s.man === 'cargo' },
   { id: 'tut.t13', khi: (s) => bay(s) && !!s.moi, dich: (s) => s.moi, xong: (s) => !!s.g.flags.moiBat }, // con Driftmoth dạy bắt (combat-driftlife.md 45a)
-  { id: 'tut.t09', khi: (s) => ngoai(s) && !!s.map.corridor && (duVe(s) || oxy(s) <= 0.5), dich: hanhLang, xong: (s) => s.dem.ve > 0 },
+  { id: 'tut.t09', khi: (s) => ngoai(s) && !!s.map.corridor && (duVe(s) || oxy(s) <= 0.5), dich: (s) => (oxy(s) <= 0.5 ? null : hanhLang(s)), xong: (s) => s.dem.ve > 0 },
   // Lần đầu quá 80 m ngoài Cinder (HUD-22). Đã hiện thì đọc đủ 8 giây dù quay lại gần.
   { id: 'tut.t68', giay: GIAY_DOC, khi: (s) => ngoai(s) && (xa(s.p, s.map.spawn) > 80 || s.lucBuoc['tut.t68'] > 0) },
   // phim ở đây là hai số cho thanh Oxy: mức hiện tại (làm tròn 20 vạch như HUD) và phần một lần Dash lấy đi.

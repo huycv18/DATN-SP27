@@ -828,6 +828,51 @@
    "khi": "25% trở xuống, thêm huy-hieu-canh-bao (mốc do gd-quan quyết)",
    "kem": "huy-hieu-canh-bao"
   },
+  "dau-ve-cam": {
+   "file": "ui/dau-ve-cam.webp",
+   "w": 216,
+   "h": 216
+  },
+  "dau-ve-do": {
+   "file": "ui/dau-ve-do.webp",
+   "w": 216,
+   "h": 216
+  },
+  "dau-ve-moc-cam": {
+   "file": "ui/dau-ve-moc-cam.webp",
+   "w": 216,
+   "h": 216
+  },
+  "dau-ve-moc-do": {
+   "file": "ui/dau-ve-moc-do.webp",
+   "w": 216,
+   "h": 216
+  },
+  "dau-ve-moc-vang": {
+   "file": "ui/dau-ve-moc-vang.webp",
+   "w": 216,
+   "h": 216
+  },
+  "dau-ve-mui-cam": {
+   "file": "ui/dau-ve-mui-cam.webp",
+   "w": 360,
+   "h": 360
+  },
+  "dau-ve-mui-do": {
+   "file": "ui/dau-ve-mui-do.webp",
+   "w": 360,
+   "h": 360
+  },
+  "dau-ve-mui-vang": {
+   "file": "ui/dau-ve-mui-vang.webp",
+   "w": 360,
+   "h": 360
+  },
+  "dau-ve-vang": {
+   "file": "ui/dau-ve-vang.webp",
+   "w": 216,
+   "h": 216
+  },
   "doc-vo": {
    "file": "ui/doc-vo.webp",
    "w": 48,
