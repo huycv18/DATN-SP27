@@ -11,7 +11,9 @@ export const SINH_HOAT = {
     lam: [25, 45], // s một lượt làm
     diSau: [60, 90], // s làm việc thì đi một vòng
     dung: [6, 12], // s đứng ở chỗ hay tới
+    ngoi: [9, 18], // s ngồi ghế
     cho: [[724, 648], [764, 413], [1094, 678]], // px tranh: bàn bản đồ, bảng phía bắc, Khoang liên lạc
+    ghe: [[-3.01, 0.87], [-1.77, 1.83]], // u: tâm ghế xếp phía bắc và đông bàn bản đồ (chân đế món Ghế 2, 4)
     nhin: { gan: 2, xa: 2.5, goc: 70 }, // u, u, độ: quay đầu theo người chơi
     sauNoi: 1, // s đứng thêm sau khi đóng thoại
   },
@@ -21,13 +23,16 @@ export const SINH_HOAT = {
     lam: [25, 45],
     diSau: [60, 90],
     dung: [6, 12],
+    ngoi: [9, 18], // s ngồi ghế
     cho: [[600, 620], [840, 420], [610, 300]], // px tranh: bàn bản đồ, bảng phía bắc, Xưởng
+    ghe: [[-5.01, 2.65], [-3.84, 3.46]], // u: ghế phía tây và nam (Ghế 1, 3)
     nhin: { gan: 2, xa: 2.5, goc: 70 },
     sauNoi: 1,
     toiOBan: true, // tối có phiên bán: ở bàn liên lạc, không đi vòng
     ngoai: 4, // s: đang đi thì cứ chừng này ngoái nhìn một bên 0,6 s
   },
 };
+const [BAN_DO, TRUOC_GHE] = [[-4.45, 1.62, -2.35, 2.97], 0.17]; // u: mặt bàn bản đồ (VAT.HUB), bàn chân đặt trước ghế chừng này (khớp hz của ngoiNPC)
 // Hai người gặp nhau: dừng nhìn nhau. u, s, s.
 const GAP = { gan: 1.2, nhin: 3, nghi: 60 };
 
@@ -110,8 +115,21 @@ const veNha = (st, n, toc) => {
 /** Hai người tới gần nhau thì cùng dừng, quay mặt nhìn nhau. */
 function gapNhau(a, b) {
   const d = Math.hypot(b.x - a.x, b.z - a.z);
-  if (d >= GAP.gan || d < 0.05 || (!a.duong.length && !b.duong.length) || a.noi || b.noi || a.gio - a.hetGap < GAP.nghi || b.gio - b.hetGap < GAP.nghi) return;
+  if (d >= GAP.gan || d < 0.05 || (!a.duong.length && !b.duong.length) || a.noi || b.noi || a.viec === 'ngoi' || b.viec === 'ngoi' || a.gio - a.hetGap < GAP.nghi || b.gio - b.hetGap < GAP.nghi) return;
   for (const [n, k] of [[a, b], [b, a]]) Object.assign(n, { gap: GAP.nhin, hetGap: n.gio + GAP.nhin, nhinX: (k.x - n.x) / d, nhinZ: (k.z - n.z) / d });
+}
+
+/** Chỗ đặt chân để ngồi một ghế: lùi từ ghế về phía bàn, mặt quay vào bàn. */
+export function truocGhe(ghe) {
+  const [x, z] = ghe, [x0, z0, x1, z1] = BAN_DO;
+  const [dx, dz] = [Math.max(x0, Math.min(x1, x)) - x, Math.max(z0, Math.min(z1, z)) - z], l = Math.hypot(dx, dz); // hướng vuông góc tới cạnh bàn
+  return { x: x + (dx / l) * TRUOC_GHE, z: z + (dz / l) * TRUOC_GHE, hx: dx / l, hz: dz / l, ghe };
+}
+
+/** Ghế NPC đang ngồi, [x, z] u, để vẽ ghế đó dưới người. */
+export function gheDangNgoi(ctx, ma) {
+  const n = cua(ctx, ma);
+  return n?.viec === 'ngoi' ? n.ghe.ghe : null;
 }
 
 /** Một bước sinh hoạt. me: người chơi ở trạm. */
@@ -151,7 +169,7 @@ export function buocNPC(ctx, st, me, dt) {
       const oBuong = !ctx.game.rooms[NPC[ma].kh];
       if (!oBuong && n.gio >= n.xem) { const m = mucTieu(ctx); Object.assign(n, { xem: n.gio + 0.5, hoi: m.phong === NPC[ma].kh || m.dich === NPC[ma].kh }); } // hỏi công thức mỗi nửa giây là đủ
       const cho = !oBuong && ctx.game.phase !== 'sleep' && !(S.toiOBan && ctx.game.phase === 'evening') && !n.hoi;
-      if (!cho && (n.viec === 'di' || n.viec === 'dung')) veNha(st, n, S.toc);
+      if (!cho && ['di', 'dung', 'ngoi'].includes(n.viec)) veNha(st, n, S.toc);
       if (n.duong.length && vuong(n, me) && !(n.doi % 0.5 < dt && vongQua(st, n, me))) {
         n.v = 0;
         n.doi += dt;
@@ -166,20 +184,23 @@ export function buocNPC(ctx, st, me, dt) {
         diTheoDuong(n, n.v * dt);
         if (n.han < 0 && n.viec === 'di') veNha(st, n, S.toc);
         if (!n.duong.length) {
-          if (n.viec === 'di') Object.assign(n, { viec: 'dung', con: giua(S.dung) });
+          if (n.viec === 'di' && n.ghe) Object.assign(n, { viec: 'ngoi', con: giua(S.ngoi) });
+          else if (n.viec === 'di') Object.assign(n, { viec: 'dung', con: giua(S.dung) });
           else Object.assign(n, { viec: 'lam', con: giua(S.lam), daLam: 0, nguong: giua(S.diSau) });
         }
       } else {
         n.v = 0;
         n.con -= dt;
-        if (n.viec === 'dung' && n.con <= 0) veNha(st, n, S.toc);
+        if (n.viec === 'ngoi') Object.assign(n, { nhinX: n.ghe.hx, nhinZ: n.ghe.hz }); // nói chuyện xong thì quay lại đúng hướng ghế
+        if ((n.viec === 'dung' || n.viec === 'ngoi') && n.con <= 0) veNha(st, n, S.toc);
         else if (n.viec === 'lam') {
           if (cho) n.daLam += dt;
           if (n.con <= 0) {
             n.con = giua(S.lam);
             if (cho && n.daLam >= n.nguong) {
-              const q = S.cho[Math.floor(Math.random() * S.cho.length)];
-              diToi(st, n, tuTranh(...q), 'di', S.toc);
+              const i = Math.floor(Math.random() * (S.cho.length + S.ghe.length)); // chỗ đứng hay một ghế
+              n.ghe = i < S.cho.length ? null : truocGhe(S.ghe[i - S.cho.length]);
+              diToi(st, n, n.ghe ?? tuTranh(...S.cho[i]), 'di', S.toc);
             }
           }
           const h = (NPC[ma].lat ? 1 : -1) * Math.SQRT1_2;
@@ -195,7 +216,7 @@ export function buocNPC(ctx, st, me, dt) {
 }
 
 /** Việc đang diễn, [tên khung, giây] cho bộ vẽ. */
-export const dienNPC = (ctx, n) => (n.duong.length || n.noi || n.gap ? null : n.viec === 'dung' ? [`nghiNPC-${SINH_HOAT[n.ma].id}`, n.gio] : n.viec === 'lam' && ctx.game.rooms[NPC[n.ma].kh] && ctx.game.phase !== 'sleep' ? [`lamNPC-${SINH_HOAT[n.ma].id}`, n.gio] : null);
+export const dienNPC = (ctx, n) => (n.duong.length || n.noi || n.gap ? null : n.viec === 'ngoi' ? [`ngoiNPC-${SINH_HOAT[n.ma].id}`, n.gio] : n.viec === 'dung' ? [`nghiNPC-${SINH_HOAT[n.ma].id}`, n.gio] : n.viec === 'lam' && ctx.game.rooms[NPC[n.ma].kh] && ctx.game.phase !== 'sleep' ? [`lamNPC-${SINH_HOAT[n.ma].id}`, n.gio] : null);
 
 /** Vẽ một NPC đang đi lại. time: giờ thật, để lúc thoại (game đứng) người vẫn thở. Trả tấm cho giuNguoi, null nếu không vẽ được. */
 export function veNPC3D(ctx, g, cam, ma, me, time) {

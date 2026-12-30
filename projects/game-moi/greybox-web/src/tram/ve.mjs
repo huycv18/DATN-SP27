@@ -16,7 +16,7 @@ import { nong } from '../render/nong.mjs';
 import { vatCua, vatTron } from '../render/anh-sang.mjs';
 import { CO, GOC, VONG, HUY_HIEU } from './du-lieu.mjs';
 import { CO_TRANH, PX_U_TRANH, PHONG, NPC, sangTranh, tuTranh, tranhDaSua, choNPC, khoaTranh, maCanh, phongTai, VACH_CUA } from './index.mjs';
-import { dangDong, viTriNPC, veNPC3D } from './npc.mjs';
+import { dangDong, viTriNPC, veNPC3D, gheDangNgoi } from './npc.mjs';
 
 const CAO = PX_U_TRANH; // px tranh từ chân tới đỉnh đầu
 // Vùng HUD trạm, px màn: dải nút ở trên cùng, thẻ mục tiêu ở góc trên phải.
@@ -433,7 +433,7 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
     .filter(({ cho }) => cho && !(tachLop && !hienO(phongTai(...cho)))); // phòng đóng chỉ thấy nóc
   for (const { ma, cho } of coMat) {
     const a = tachLop ? hienO(phongTai(...cho)) : 1;
-    nguoi.push({ p: { x: cho[0], y: cho[1] }, bong: dong.has(ma), ve() { g.save(); g.globalAlpha *= a; this.hinh = dong.has(ma) ? veNPC3D(ctx, g, cam, ma, me, performance.now() / 1000) : veNPC(g, ctx, ma, cho, { me, time, tren, s }); g.restore(); } });
+    nguoi.push({ p: { x: cho[0], y: cho[1] }, bong: dong.has(ma), ghe: dong.has(ma) ? gheDangNgoi(ctx, ma) : null, ve() { g.save(); g.globalAlpha *= a; this.hinh = dong.has(ma) ? veNPC3D(ctx, g, cam, ma, me, performance.now() / 1000) : veNPC(g, ctx, ma, cho, { me, time, tren, s }); g.restore(); } });
   }
   // Ingrid rời Xưởng đi tay không, cờ lê tựa lại cạnh chỗ làm (GD-182).
   const coLe = dong.has('NPC-INGRID') && ctx.game.rooms.KH05 && choNPC(ctx.game, 'NPC-INGRID') && (!tachLop || hienO(phongTai(...NPC['NPC-INGRID'].cho))) && ctx.render.nhanVat?.doNPC?.('ingrid');
@@ -454,7 +454,8 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
   nguoi.sort((a, b) => a.p.y - b.p.y);
   const mon = lop('L1');
   let daVe = new Set();
-  const che = (d, m) => { const q = tuTranh(m.p.x, m.p.y), p = chieu(q.x, q.z); return !!d.entry.room.foot && cheNguoi(chanMon(d, chieu, p), chieu, p); };
+  const duoi = (foot, [x, z]) => Math.min(...foot.map((q) => q[0])) < x && x < Math.max(...foot.map((q) => q[0])) && Math.min(...foot.map((q) => q[1])) < z && z < Math.max(...foot.map((q) => q[1])); // ghế người đang ngồi không che họ
+  const che = (d, m) => { const q = tuTranh(m.p.x, m.p.y), p = chieu(q.x, q.z); return !!d.entry.room.foot && !(m.ghe && duoi(d.entry.room.foot, m.ghe)) && cheNguoi(chanMon(d, chieu, p), chieu, p); };
   for (const [i, n] of nguoi.entries()) {
     // Món nằm sau người thì vẽ trước người, món nằm trước thì để lại cho lượt sau.
     const [a, b] = [n.p.x, n.p.y];

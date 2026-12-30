@@ -164,7 +164,7 @@ test('gặp nhau: cả hai đứng 3 giây rồi đi tiếp; tối có phiên b�
   const ctx = tao(DU());
   const LINH = 'NPC-LINH';
   let gap = false;
-  for (let i = 0; i < 900 / DT && !gap; i++) {
+  for (let i = 0; i < 7200 / DT && !gap; i++) { // gặp nhau là chuyện hiếm, chuỗi ngẫu nhiên của test đổi theo các test trước
     buoc(ctx);
     const p = viTriNPC(ctx, LINH), q = viTriNPC(ctx, MA);
     if (u(p, q) < 1.2 && u(p, tram.NPC[LINH].cho) > 0.3) {
@@ -175,7 +175,7 @@ test('gặp nhau: cả hai đứng 3 giây rồi đi tiếp; tối có phiên b�
       if (gap) { buoc(ctx, {}, 100 / DT); }
     }
   }
-  assert.ok(gap, '15 phút không lần nào gặp mà dừng');
+  assert.ok(gap, '2 giờ không lần nào gặp mà dừng');
   const toi = tao(DU({ phase: 'evening' }));
   for (let i = 0; i < 300 / DT; i++) { buoc(toi); assert.ok(u(viTriNPC(toi, LINH), tram.NPC[LINH].cho) < 0.05, 'Linh rời bàn lúc có phiên bán'); }
 });
@@ -186,4 +186,29 @@ test('bật mặc định cả hai, không dựng được 3D thì không ai đi
   assert.deepEqual([...dangDong(nv(true))].sort(), ['NPC-INGRID', 'NPC-LINH']);
   assert.equal(dangDong(nv(false)).size, 0);
   assert.equal(dangDong({ render: {} }).size, 0);
+});
+
+test('ngồi ghế: cả hai đều tới ghế của mình, ngồi yên, mặt quay vào bàn rồi đứng dậy', async () => {
+  const { SINH_HOAT, truocGhe, dienNPC } = await import('../src/tram/npc.mjs');
+  for (const [ma, S] of Object.entries(SINH_HOAT)) {
+    const cho = S.cho;
+    S.cho = []; // chỉ còn ghế
+    const ctx = tao(DU());
+    const ghe = S.ghe.map((g) => { const p = tram.sangTranh(truocGhe(g)); return [p.x, p.y]; });
+    const oGhe = () => ghe.some((g) => u(viTriNPC(ctx, ma), g) < 0.05);
+    let toi = false, roi = false;
+    for (let i = 0; i < 600 / DT && !roi; i++) {
+      buoc(ctx);
+      if (!toi && oGhe()) {
+        buoc(ctx, {}, 1 / DT);
+        const a = viTriNPC(ctx, ma);
+        buoc(ctx, {}, 5 / DT);
+        toi = oGhe() && u(a, viTriNPC(ctx, ma)) < 1e-6;
+      } else if (toi && !oGhe()) roi = true;
+    }
+    S.cho = cho;
+    assert.ok(toi, `${ma} không ngồi được`);
+    assert.ok(roi, `${ma} ngồi mãi không đứng dậy`);
+    assert.equal(dienNPC(ctx, { ma, duong: [], noi: 0, gap: 0, viec: 'ngoi', gio: 2 })[0], `ngoiNPC-${S.id}`);
+  }
 });
