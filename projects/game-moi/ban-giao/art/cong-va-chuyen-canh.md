@@ -67,7 +67,7 @@ Nằm ở `art/C/45-cong-tram/xuat/`, xem nhanh ở `to-ky.png`. Số đặt tro
 | `tron.json` | `va`, `gieng`, `canh`, `vanh` | Vẽ trên sàn bến theo đúng thứ tự này, neo ở (1,62; 34,56). `canh` là dải 12 khung từ khép tới mở hết, thay cho vẽ cánh bằng code. Khung 11 trống, bỏ qua cũng được |
 | | `den-1` tới `den-7`, `quang` | Cộng sáng. Bảy quãng đèn nối vòng, bật lệch nhau để sáng chạy vòng, bật hết là sáng đều |
 | | `bo` | Chín lớp của BEN-EMBER phải tắt: vòng đáp, đèn vòng đáp, trụ cửa khí nam |
-| | `thay` | Bảy lớp sáng của BEN-EMBER phải đổi sang hình mới cùng cỡ, cùng neo. Không đổi thì vạch sáng của sàn đè qua miệng giếng |
+| | `thay` | Tám lớp sáng của BEN-EMBER phải đổi sang hình mới cùng cỡ, cùng neo. Không đổi thì vạch sáng của sàn và ánh đèn cẩu đè lên cửa |
 | `den.json` | `chim-sang`, `chim-tat` | Đèn chìm trên sàn, neo ở giữa. Bóng tiếp đất và quầng vẽ bằng code |
 | | `kep-sang`, `kep-tat` | Đèn kẹp cáp, đã xoay theo cáp chạy dọc trục z. Vẽ cáp trước, đèn đè lên |
 | `khi.json` | `sau`, `truoc` | Nắp trần trong Cửa khí, chỉ hiện lúc ra vào. Người bay lọt giữa hai lớp. Cánh dùng lại `tron-canh`, thu còn một nửa, vẽ giữa hai lớp, tâm ở `tran` |
