@@ -237,47 +237,38 @@ function dau(g, ten, x, y, co, thay) {
   g.fillText(thay, x, y + co * 0.25);
 }
 
-// shortcut: khối xám thay trạm bơm, tới khi Art giao hình. Phần nước giữ bằng code cả ở bản cuối.
-// q: điểm sàn (x, z) ra điểm màn. u: px màn cho 1 u chiều cao.
-function veBom(g, q, u, phan, time) {
-  const [x0, z0, x1, z1] = CHAN_BOM;
-  const hop = (day, cao) => {
-    const goc = [[x0, z0], [x1, z0], [x1, z1], [x0, z1]].map(([x, z]) => q(x, z));
-    const mat = (ds, mau) => { g.beginPath(); ds.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.fillStyle = mau; g.fill(); g.stroke(); };
-    const len = ([x, y], h) => [x, y - h * u];
-    const thap = [...goc].sort((a, b) => b[1] - a[1])[0]; // góc gần người xem nhất, hai mặt thấy được chạm vào nó
-    goc.forEach((a, i) => { const b = goc[(i + 1) % 4]; if (a === thap || b === thap) mat([len(a, day), len(b, day), len(b, day + cao), len(a, day + cao)], MAU_BOM.hong); });
-    mat(goc.map((p) => len(p, day + cao)), MAU_BOM.noc);
-  };
+// Trạm bơm (GD-211): hình rỗng cột, nước bằng code, rồi lớp kính. Số đặt theo art/C/45-cong-tram/xuat/bom.json, px của hình.
+const BOM_HINH = { co: [382, 381], neo: [95.7, 380.5], tam: 134.4, rx: 42.6, ry: 11.7, day: 192.7, tren: 72.7 };
+// neo: điểm màn của góc x0, z0 chân trạm. k: px màn cho 1 px hình.
+function veBom(g, [x, y], k, phan, time) {
+  const [tram, kinh] = [anhMan('dau:bom-tram'), anhMan('dau:bom-kinh')];
+  if (!tram || !kinh) return;
+  const { co, neo, tam, rx, ry, day, tren } = BOM_HINH;
   g.save();
-  g.lineJoin = 'round';
-  g.lineWidth = 0.03 * u;
-  g.strokeStyle = VIEN;
-  hop(0, 0.45);
-  const [cx, cy] = q((x0 + x1) / 2, (z0 + z1) / 2);
-  const [r, ry, day, cao] = [0.32 * u, 0.16 * u, cy - 0.45 * u, 0.95 * u];
-  const tru = (h) => { g.beginPath(); g.ellipse(cx, day, r, ry, 0, 0, Math.PI); g.lineTo(cx - r, day - h); g.ellipse(cx, day - h, r, ry, 0, Math.PI, Math.PI * 2); g.closePath(); };
-  g.fillStyle = MAU_BOM.kinh;
-  tru(cao);
-  g.fill();
+  g.translate(x - neo[0] * k, y - neo[1] * k);
+  g.scale(k, k);
+  g.drawImage(tram, 0, 0, ...co);
   if (phan > 0) {
+    const mat = day - (day - tren) * phan;
     g.fillStyle = MAU_BOM.nuoc;
-    tru(cao * phan);
+    g.beginPath();
+    g.ellipse(tam, day, rx, ry, 0, 0, Math.PI);
+    g.lineTo(tam - rx, mat);
+    g.ellipse(tam, mat, rx, ry, 0, Math.PI, Math.PI * 2);
+    g.closePath();
     g.fill();
     g.fillStyle = MAU_BOM.mat;
     g.beginPath();
-    g.ellipse(cx, day - cao * phan, r, ry, 0, 0, Math.PI * 2);
+    g.ellipse(tam, mat, rx, ry, 0, 0, Math.PI * 2);
     g.fill();
-    if (!giamChuyenDong()) for (let i = 0; i < 4; i++) {
-      const k = (time * 0.6 + i / 4) % 1;
+    if (!giamChuyenDong()) for (let i = 0; i < 5; i++) {
+      const c = (time * 0.6 + i / 5) % 1;
       g.beginPath();
-      g.arc(cx + Math.sin(i * 2.4) * r * 0.6, day - cao * phan * k, 0.03 * u, 0, Math.PI * 2);
+      g.arc(tam + Math.sin(i * 2.4) * rx * 0.65, day - (day - mat) * c, 3.5, 0, Math.PI * 2);
       g.fill();
     }
   }
-  tru(cao);
-  g.stroke();
-  hop(0.45 + 0.95, 0.1);
+  g.drawImage(kinh, 0, 0, ...co);
   g.restore();
 }
 
@@ -552,9 +543,9 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
     } });
   }
   if (!tachLop || hienO('cuakhi')) {
-    const q = (x, z) => { const p = sangTranh({ x, z }); return tren(p.x, p.y); };
+    const p = sangTranh({ x: CHAN_BOM[0], z: CHAN_BOM[1] });
     nguoi.push({ vat: true, p: sangTranh({ x: (CHAN_BOM[0] + CHAN_BOM[2]) / 2, z: (CHAN_BOM[1] + CHAN_BOM[3]) / 2 }), ve() {
-      veBom(g, q, 0.75 * PX_U * cam.scale(), oxyPhan(ctx), time);
+      veBom(g, tren(p.x, p.y), (PX_U_TRANH * s) / 216, oxyPhan(ctx), time);
     } });
   }
   nguoi.sort((a, b) => a.p.y - b.p.y);

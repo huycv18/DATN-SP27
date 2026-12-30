@@ -550,6 +550,7 @@ export function step(ctx, dt) {
   vetDan(ctx, st, p, dt);
   buocNPC(ctx, st, t, dt);
   t.prompt = loiNhac(ctx, p, st.san);
+  t.oBom = xa(p.x, p.y, ...BOM) <= TAM;
   // Giữ E ở chỗ bơm, thả hay bước ra thì giữ phần đã bơm.
   const bom = t.prompt?.id === 'bom' && !!input.interactHeld;
   if (bom) {

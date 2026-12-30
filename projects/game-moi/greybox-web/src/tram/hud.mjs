@@ -97,11 +97,14 @@ export function capNhatTram(ctx, mo, lam) {
     const the = ds.at(-1);
     if (s.dangMo) the.classList.add('mo');
     s.e.replaceChildren(...ds);
+    s.the = the;
     if (moi) {
       ctx.events?.emit('tram:viecMoi', {});
       if (!giamChuyenDong()) the.animate?.([{ transform: 'none' }, { transform: 'scale(1.12)' }, { transform: 'none' }], { duration: 450, easing: 'ease-out' });
     }
   }
+  // Đứng ở chỗ bơm thì cất ô nhiệm vụ, nó che cột kính (Art, GD-211).
+  if (s.the?.style) s.the.style.visibility = ctx.tram?.oBom ? 'hidden' : '';
   return true;
 }
 

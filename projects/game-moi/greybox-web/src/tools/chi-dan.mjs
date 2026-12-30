@@ -98,7 +98,7 @@ export const BUOC = [
   { id: 'tut.t01', khi: (s) => s.man === 'tram' && s.g.tripIndex === 0 && !s.g.rooms.KH04, xong: (s) => s.man === 'cuakhi' || s.g.tripIndex > 0 },
   { id: 'tut.t69', khi: (s) => s.man === 'tram' && s.g.oxy != null, xong: (s) => s.g.oxy == null }, // GD-211
   { id: 'tut.t32', giay: GIAY_DOC, khi: (s) => s.man === 'tram' && s.g.rooms.KH04 && (s.g.phase === 'morning' || s.g.phase === 'afternoon'), xong: (s) => s.man === 'bando' },
-  { id: 'demo.run', giay: GIAY_DOC, khi: (s) => s.g.where === 'station' && s.man === 'tram', xong: (s) => !!s.ctx.input?.runHeld }, // GD-161. 'tram' là màn lúc đang đi trong trạm
+  { id: 'demo.run', giay: GIAY_DOC, khi: (s) => s.g.where === 'station' && s.man === 'tram' && !s.ctx.tram?.oBom, xong: (s) => !!s.ctx.input?.runHeld }, // GD-161. 'tram' là màn lúc đang đi trong trạm
   { id: 'tut.t03', khi: (s) => man('tram', 'cuakhi')(s) && s.g.tripIndex === 0 && !duSua(s), xong: (s) => s.g.tripIndex > 0 },
   { id: 'tut.t21', khi: (s) => man('menu')(s) && !duDock(s), xong: (s) => s.g.where === 'port' },
   { id: 'tut.t66', khi: (s) => man('menu')(s) && duDock(s), xong: (s) => s.g.where === 'port' },
