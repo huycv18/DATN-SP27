@@ -599,6 +599,7 @@ html.cham .ui-goc.dt-may .ui-mo-dau>h1:not(.menu-logo){top:calc(var(--u)*4);left
 html.cham .ui-goc.dt-may .ui-mo-dau .cac-the{top:calc(var(--u)*36);height:auto;bottom:calc(env(safe-area-inset-bottom)*var(--px) + var(--u)*78);gap:calc(var(--u)*8)}
 html.cham .ui-goc.dt-may .ui-mo-dau .cac-the{left:calc(var(--u)*24 + env(safe-area-inset-left)*var(--px) - var(--ria,0px));right:calc(var(--u)*24 + env(safe-area-inset-right)*var(--px) - var(--ria,0px));width:auto}
 html.cham .ui-goc.dt-may .the-nguoi{border-width:calc(var(--u)*2)}
+html.cham .ui-goc.dt-may .the-nguoi.dang-chon{border-width:calc(var(--u)*4);box-shadow:0 0 calc(var(--u)*4) var(--mau),0 0 calc(var(--u)*12) calc(var(--u)*2) var(--mau)}
 html.cham .ui-goc.dt-may .the-nguoi b{bottom:0;padding:calc(var(--u)*16) 0 calc(var(--u)*3);background:linear-gradient(transparent,var(--ui-nen) 70%);border-radius:0 0 calc(var(--u)*8) calc(var(--u)*8)}
 @media (max-height:360px){html.cham .ui-goc.dt-may .the-nguoi .nguoi{object-position:50% 18%}}
 html.cham .ui-goc.dt-may .the-nguoi.dang-chon{transform:translateY(calc(var(--u)*-3))}
@@ -630,9 +631,11 @@ button.the-tiep{cursor:pointer}
 .the-nguoi .nguoi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;border-radius:16px;filter:brightness(.75);transition:filter .2s}
 .the-nguoi b{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:var(--ui-co-panel)}
 .the-nguoi::after{content:'';position:absolute;inset:-4px;z-index:-1;border-radius:20px;opacity:0}
-.the-nguoi.dang-chon{border-color:var(--ui-amber);transform:translateY(-14px)}
+.the-nguoi.dang-chon{border:8px solid var(--mau);transform:translateY(-14px);box-shadow:0 0 8px 2px var(--mau),0 0 30px 6px var(--mau)}
+.ui-goc .the-nguoi:focus{outline:0}
+.ui-goc .the-nguoi.dang-chon:focus::after{content:'';inset:-4px;border:0;border-image:none}
 .the-nguoi.dang-chon .nguoi{filter:none}
-.the-nguoi.dang-chon::after{box-shadow:0 0 36px 14px var(--ui-amber);animation:khe-tho 4s ease-in-out infinite;opacity:.55}
+.the-nguoi.dang-chon::after{box-shadow:0 0 48px 18px var(--mau);animation:khe-tho 4s ease-in-out infinite;opacity:.55}
 @keyframes khe-tho{0%,100%{opacity:.3}50%{opacity:.8}}
 .ui-mo-dau.tinh .the-nguoi,.ui-mo-dau.tinh .the-nguoi .nguoi{transition:none}
 .ui-mo-dau.tinh .the-nguoi.dang-chon::after{animation:none}

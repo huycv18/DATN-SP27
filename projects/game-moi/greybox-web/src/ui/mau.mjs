@@ -78,3 +78,6 @@ export const bienCss = () => [
 // Ánh sáng chuyển động trên menu (GD-200), dạng 'r,g,b' để pha độ trong.
 export const SANG_MENU = { hat: '127,245,224', tiaQuang: '150,220,255', tia: '191,233,255' };
 export const pha = (mau, a) => `rgba(${mau},${a})`;
+
+// Viền neon thẻ chọn nhân vật (GD-201), lấy đúng màu người trên poster (art/C/42-poster-nguoi/ghep.py).
+export const MAU_THE = { viet: '#F26B1D', niamh: '#D6309B', jonas: '#1FB5D6', mei: '#D8E21F' };

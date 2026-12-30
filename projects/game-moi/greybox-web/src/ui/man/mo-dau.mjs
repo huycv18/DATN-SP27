@@ -7,6 +7,7 @@ import { hinhMenu, nenMenu } from '../hinh-vat.mjs';
 import { laFocus, bangPhim, veLai } from './chung.mjs';
 import { moCaiDat } from './cai-dat.mjs';
 import { menuDong } from '../menu-dong.mjs';
+import { MAU_THE } from '../mau.mjs';
 
 export const id = 'mo-dau';
 
@@ -117,6 +118,7 @@ function theGioiMoi(mo, lam, sang) {
     const b = el('button', 'the-nguoi', [hinhMenu(`poster-${ma}${mayManCham() ? '-nhe' : ''}`, 'nguoi'), el('b', null, `${ten} ${DAU_NGUOI[ma]}`)]); // rê chuột không đổi lựa chọn
     b.type = 'button';
     b.dataset.khoa = ma;
+    b.style?.setProperty('--mau', MAU_THE[ma]);
     const danh = () => {
       chon = ma;
       for (const k of b.parentElement?.children ?? []) { k.classList.toggle('dang-chon', k === b); k.setAttribute('aria-pressed', String(k === b)); }
