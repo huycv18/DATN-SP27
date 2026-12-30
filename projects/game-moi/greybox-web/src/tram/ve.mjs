@@ -236,6 +236,45 @@ function dau(g, ten, x, y, co, thay) {
   g.fillText(thay, x, y + co * 0.25);
 }
 
+// Đốm sáng chồng mép nhau trôi về phía đích, không phải nét kẻ. Hình tạm vẽ bằng gradient, có file dau:tram-vet-sang thì dùng file.
+// shortcut: vẽ đè lên tranh nên không bị đồ đạc che, khi nào cần che thì vẽ vào lớp sàn.
+function veVet(g, t, tren, s, time) {
+  const BUOC = 0.4; // u giữa hai đốm
+  const h = anhMan('dau:tram-vet-sang');
+  const ro = t.sang > 0;
+  const troi = giamChuyenDong() ? 0 : time;
+  g.save();
+  g.globalCompositeOperation = 'lighter';
+  let di = 0;
+  let ke = 0.7 + (troi * 0.9) % BUOC; // chừa chân người
+  let [ax, ay] = [sangTranh(t).x, sangTranh(t).y];
+  for (const [bx, by] of t.vet.duong.slice(1)) {
+    const dai = Math.hypot(bx - ax, (by - ay) * Math.SQRT2) / (SCREEN_H / 2 / CO_TRANH);
+    for (; ke <= di + dai; ke += BUOC) {
+      const k = (ke - di) / dai;
+      const [x, y] = tren(ax + (bx - ax) * k, ay + (by - ay) * k);
+      const song = 0.5 + 0.5 * Math.sin((ke - troi * 2.5) * 2.4);
+      const r = (ro ? 34 : 24) * s * (0.8 + 0.3 * song);
+      g.globalAlpha = (ro ? 0.7 : 0.28) + (ro ? 0.3 : 0.17) * song;
+      if (h) g.drawImage(h, x - r, y - r * 0.707, 2 * r, 1.414 * r);
+      else {
+        g.save();
+        g.translate(x, y);
+        g.scale(1, 0.707);
+        const mau = g.createRadialGradient(0, 0, 0, 0, 0, r);
+        mau.addColorStop(0, MAU.amber);
+        mau.addColorStop(1, `${MAU.amber}00`);
+        g.fillStyle = mau;
+        g.fillRect(-r, -r, 2 * r, 2 * r);
+        g.restore();
+      }
+    }
+    di += dai;
+    [ax, ay] = [bx, by];
+  }
+  g.restore();
+}
+
 /** Bề rộng ô lời nhắc. Không có ô phím (màn chạm, GD-151) thì ô chỉ còn chữ. */
 function rongNhac(g, chu) {
   g.font = phongCanvas(24, 'rat');
@@ -553,11 +592,11 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
     Object.assign(than, { x0: Math.min(than.x0, nhac[0] - nua), x1: Math.max(than.x1, nhac[0] + nua), y0: Math.min(than.y0, nhac[1] - 56) });
   }
   const giuaThe = () => (bang.at(-1).x0 + bang.at(-1).x1) / 2;
-  // Dấu mục tiêu dẫn từng cửa (tram-di-lai.md mục 5): đang ở phòng khác thì chỉ cửa ra, ở Trung tâm thì chỉ cửa phòng đích, tới nơi thì chỉ chỗ E.
+  // Chỉ đường (GD-206): vệt sáng trên sàn tới chỗ E của đích, một dấu duy nhất ở đúng chỗ đó.
   const dich = cap ? mo?.o.find((o) => o.mucTieu && PHONG[o.id]) : null;
-  const cuaDan = dich && t.phong !== dich.id ? t.phong ?? dich.id : null;
-  // Bảng tên phòng bên kia ngay trên cửa. Đang có lời nhắc E, hay cửa đó đang có dấu mục tiêu, thì ẩn cho khỏi chồng chữ.
-  const benKia = !cap?.ten || t.prompt || cap.ten === cuaDan ? null : t.phong === cap.ten ? 'HUB' : t.phong ? null : cap.ten;
+  if (dich && t.vet?.id === dich.id && t.prompt?.id !== dich.id) veVet(g, t, tren, s, time);
+  // Bảng tên phòng bên kia ngay trên cửa. Đang có lời nhắc E thì ẩn cho khỏi chồng chữ.
+  const benKia = !cap?.ten || t.prompt ? null : t.phong === cap.ten ? 'HUB' : t.phong ? null : cap.ten;
   // Thẻ ở cửa nằm trên đầu người đang đứng ở cửa, không đè lên họ.
   const oCua = (id) => { const p = sangTranh(t.diemCua[id]); const [x, y] = tren(p.x, p.y); return [x, y - (CAO + 14) * s - 24]; };
   const DAU_PHONG = { hong: ['tram-hong', '✕'], duoc: ['tram-sua-duoc', '✓'], khoa: ['tram-khoa', '■'] };
@@ -595,20 +634,15 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
       // Phòng hỏng: thêm dấu hỏng đang dùng trên bảng tên ở cửa.
       if (quaCua && o.dau) dau(g, DAU_PHONG[o.dau][0], giuaThe(), by - 46, 40, DAU_PHONG[o.dau][1]);
     }
-    if (!o.mucTieu || (cap && !trong) || t.prompt?.id === o.id) continue;
+    if (!o.mucTieu || cap || t.prompt?.id === o.id) continue; // cửa liền mạch thì dấu vẽ một lần ở chỗ E, sau vòng này
     const [mx, my] = trong ? tren(...P.e) : [bx, by];
     dau(g, 'tram-muc-tieu', mx, my - (trong ? 40 : 56) + nhun, 56, '▼');
   }
 
   if (benKia === 'HUB') theChu(g, ...oCua(t.phong), ['Trung tâm'], 0, than);
-  if (cuaDan && t.prompt?.id !== dich.id) {
-    // Ngoài khung thì ghim mép màn về phía cửa đó.
-    let [bx, by] = oCua(cuaDan);
-    bx = Math.max(200, Math.min(SCREEN_W - 200, bx));
-    by = Math.max(HUD.duoiNut + 20 + MUI, Math.min(SCREEN_H - 140, by));
-    by = theChu(g, bx, by, [t.phong ? `Tới: ${dich.ten}` : dich.ten], MUI, than);
-    bang.at(-1).id = dich.id;
-    dau(g, 'tram-muc-tieu', giuaThe(), by - 56 + nhun, 56, '▼');
+  if (dich && t.prompt?.id !== dich.id) {
+    const [mx, my] = tren(...PHONG[dich.id].e);
+    dau(g, 'tram-muc-tieu', mx, my - 40 + nhun, 56, '▼');
   }
 
   if (nhac) nhacE(g, ...nhac, t.prompt.chu);

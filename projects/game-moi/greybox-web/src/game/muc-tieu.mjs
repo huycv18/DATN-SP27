@@ -25,16 +25,27 @@ function lapDongCo(ctx) {
   return veTram ? `${veTram} để lắp động cơ` : 'Sửa Động cơ giai đoạn 1';
 }
 
+// Một lúc một đích (GD-206): bán, chế hay mua giữa chừng không kéo người sang phòng khác, chỉ đổi khi việc đang chỉ hết làm được hoặc sang pha mới.
+const dangChi = new WeakMap(); // game → { luc, id }
+
 // Việc ở trạm khi đã đủ phòng: nâng cấp, mua van, rồi lõi.
 function sauCung(ctx) {
   const g = ctx.game;
   if (g.rooms.ENG1) return { cau: 'Hết chương 1', dich: null };
-  // Có tiền rồi thì nhắc dụng cụ mới trước, bậc cao hơn để người chơi tự chọn.
-  if (ctx.c1.UpgradeLevel.some((u) => !u.FromLevel && u.TargetID.startsWith('TOL-') && kiemNangCap(ctx, u.UpgradeLevelID, { cheThieu: true }).ok)) return { cau: 'Dùng Tally và đồ tinh chế nâng cấp ở Xưởng', dich: 'KH05' };
-  if (!coTrongKho(ctx, 'ENG-101')) {
-    return g.tally >= Number(ctx.c1.ShopEntry.find((e) => e.ShopEntryID === 'SHP-01').PriceAmount) ? { cau: 'Mua Van tiết lưu ở Shop', dich: 'KH06' } : ra('Khai thác, tinh chế, bán hàng lấy Tally mua Van tiết lưu');
-  }
-  return ra(coTrongKho(ctx, 'SMP-191') ? 'Kiếm vật liệu lắp Động cơ' : 'Hạ Scrapmaw, lấy lõi cho Động cơ');
+  const van = coTrongKho(ctx, 'ENG-101');
+  const duTien = () => g.tally >= Number(ctx.c1.ShopEntry.find((e) => e.ShopEntryID === 'SHP-01').PriceAmount);
+  // Xếp theo ưu tiên. Có tiền rồi thì nhắc dụng cụ mới trước, bậc cao hơn để người chơi tự chọn.
+  const viec = [
+    ['nang', () => ctx.c1.UpgradeLevel.some((u) => !u.FromLevel && u.TargetID.startsWith('TOL-') && kiemNangCap(ctx, u.UpgradeLevelID, { cheThieu: true }).ok), { cau: 'Dùng Tally và đồ tinh chế nâng cấp ở Xưởng', dich: 'KH05' }],
+    ['mua', () => !van && duTien(), { cau: 'Mua Van tiết lưu ở Shop', dich: 'KH06' }],
+    ['gom', () => !van && !duTien(), ra('Khai thác, tinh chế, bán hàng lấy Tally mua Van tiết lưu')],
+    ['loi', () => van, ra(coTrongKho(ctx, 'SMP-191') ? 'Kiếm vật liệu lắp Động cơ' : 'Hạ Scrapmaw, lấy lõi cho Động cơ')],
+  ];
+  const luc = `${g.day}|${g.phase}`;
+  const cu = dangChi.get(g);
+  const [id, , muc] = viec.find(([id, con]) => cu?.luc === luc && cu.id === id && con()) ?? viec.find(([, con]) => con());
+  dangChi.set(g, { luc, id });
+  return muc;
 }
 
 // Mạch chương theo tiến độ. Đơn đầu cho Tikko đứng ngay sau Khoang neo, trước khoang liên lạc và cảng.

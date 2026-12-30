@@ -2,6 +2,7 @@
 import { test, assert, gan, busGia } from './khung.mjs';
 import { readFile } from 'node:fs/promises';
 import * as tram from '../src/tram/index.mjs';
+import { mucTieu } from '../src/game/muc-tieu.mjs';
 import { KHOANG, khoaMoc } from '../src/game/index.mjs';
 import { nutNguCanh } from '../src/ui/cham.mjs';
 import { cotNPC, dichThoai, cheNguoi, yChan, tranhHud, tranhBang, neNguoi, nocPhong, KHOET } from '../src/tram/ve.mjs';
@@ -19,7 +20,7 @@ const { sangTranh } = tram;
 const [LX, LY] = [GOC[0] - 960, GOC[1] - 540];
 const tuTranh = (x, y) => tram.tuTranh(x + LX, y + LY);
 
-const game = (sua = [], moc = {}) => ({ where: 'station', rooms: Object.fromEntries(['KH04', 'KH05', 'KH06', 'KH07', 'ENG1'].map((r) => [r, sua.includes(r)])), milestones: moc });
+const game = (sua = [], moc = {}) => ({ where: 'station', storage: { items: {} }, rooms: Object.fromEntries(['KH04', 'KH05', 'KH06', 'KH07', 'ENG1'].map((r) => [r, sua.includes(r)])), milestones: moc });
 const DU = () => game(['KH04', 'KH05', 'KH06', 'KH07', 'ENG1'], { 'C1.4': 1, 'C1.6': 2 });
 // Bảng số với công tắc cửa tại chỗ (GD-146) đã tắt: trạm như bản 131.
 const TAT = { ...C1, so: { ...C1.so, StationMovement: { ...C1.so.StationMovement, c1: { ...C1.so.StationMovement.c1, DoorInPlace: 0 } } } };
@@ -538,27 +539,33 @@ test('GD-146: vẽ cả trạm không lỗi, phòng bên có mặt khi tới g�
   }
 });
 
-test('GD-146: dấu mục tiêu chỉ từng cửa, phòng khác thì kèm "Tới: <tên phòng>"', async () => {
+test('GD-206: vệt sáng trên sàn tới đúng chỗ E của đích, một dấu, không còn bảng "Tới:"', async () => {
   const { drawTram } = await import('../src/tram/ve.mjs');
   const ctx = tao(DU());
   ctx.render = { anhSang: false };
   veTram(ctx);
-  const o = PHONG.map((id) => ({ id, ten: `T-${id}`, mucTieu: id === 'cuakhi' }));
-  const ve = manGia(drawTram, ctx, o);
-  diToi(ctx, 'ngu');
   diToi(ctx, 'KH05');
-  assert.ok(ve().chu.includes('Tới: T-cuakhi'), 'đang ở Xưởng');
-  diToi(ctx, 'kho');
-  diToi(ctx, 'ngu');
-  Object.assign(ctx.tram, { phong: null, cua: { ...ctx.tram.cua, phong: null } });
-  const chu = ve().chu;
-  assert.ok(chu.includes('T-cuakhi') && !chu.some((t) => String(t).startsWith('Tới:')), 'ở Trung tâm: tên phòng đích ở cửa của nó');
+  buoc(ctx, {}, 30);
+  const { dich } = mucTieu(ctx);
+  const { id, duong } = ctx.tram.vet;
+  assert.equal(id, dich);
+  const cuoi = duong.at(-1), e = tram.PHONG[dich].e;
+  assert.ok(Math.hypot(cuoi[0] - e[0], cuoi[1] - e[1]) < 30, `cuối vệt ${cuoi} lệch chỗ E ${e}`);
+  const san = tram.taoSan(ctx.game);
+  for (let i = 1; i < duong.length; i++) for (let k = 0; k <= 1; k += 0.05) assert.ok(tram.diDuoc(san, duong[i - 1][0] + (duong[i][0] - duong[i - 1][0]) * k, duong[i - 1][1] + (duong[i][1] - duong[i - 1][1]) * k), `vệt xuyên vách ở đoạn ${i}`);
+  const chu = manGia(drawTram, ctx, PHONG.map((p) => ({ id: p, ten: `T-${p}`, mucTieu: p === dich })))().chu;
+  assert.equal(chu.filter((t) => t === '▼').length, 1);
+  assert.ok(!chu.some((t) => String(t).startsWith('Tới:')));
+  ctx.events.emit('tram:chiDuong', {});
+  assert.ok(ctx.tram.sang > 0, 'chạm ô nhiệm vụ thì vệt rõ lên');
+  buoc(ctx, {}, 300);
+  assert.equal(ctx.tram.sang, 0);
 });
 
-test('GD-146: bấm bảng tên ghim ở mép màn thì đi tới phòng đó, cả khi công tắc tắt', async () => {
+test('GD-146: công tắc tắt thì bấm bảng tên ghim ở mép màn đi tới phòng đó (cửa liền mạch không còn bảng này, GD-206)', async () => {
   const { drawTram } = await import('../src/tram/ve.mjs');
   const o = PHONG.map((id) => ({ id, ten: `T-${id}`, mucTieu: id === 'KH04' }));
-  for (const c1 of [C1, TAT]) {
+  for (const c1 of [TAT]) {
     const ctx = tao(DU(), 5.7, c1);
     ctx.render = { anhSang: false };
     veTram(ctx); // đứng ở Cửa khí, Khoang neo ở ngoài khung

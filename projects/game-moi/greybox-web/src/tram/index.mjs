@@ -6,6 +6,7 @@ import { so } from '../trade/menu.mjs';
 import { KHOANG, khoaMoc, vaoCangTam } from '../game/index.mjs';
 import { giamChuyenDong, mayManCham } from '../data/cai-dat.mjs';
 import { O, NX, NY, CO, GOC, SAN_HONG, SAN_DA_SUA, VONG, VAT } from './du-lieu.mjs';
+import { mucTieu } from '../game/muc-tieu.mjs';
 import { dangDong, viTriNPC, buocNPC, noiChuyen } from './npc.mjs';
 
 export const PX_U_TRANH = 55;
@@ -312,6 +313,8 @@ function capNhatSan(ctx, st) {
   else Object.assign(ctx.tram, { duong: [], dich: null });
 }
 
+const LECH_GOC = 0.04; // u, mỗi nấc dò ngang khi vướng góc, tối đa 8 nấc
+
 function diTay(ctx, st, mx, mz, quang) {
   const t = ctx.tram;
   const thu = (dx, dz) => {
@@ -331,12 +334,23 @@ function diTay(ctx, st, mx, mz, quang) {
     if (diDuoc(st.san, p.x, p.y)) { nx += c; nz += s; }
   }
   const dai = Math.hypot(nx, nz);
-  if (dai < 1e-6) return;
+  const lach = () => {
+    // Vướng góc đồ, khung cửa hay bậc răng cưa của mép sàn (GD-206): lệch ngang một chút mà phía trước thoáng thì nhích ngang qua. Vách phẳng thì lệch đâu cũng vướng, người đứng yên.
+    const trong = (x, z) => { const p = sangTranh({ x, z }); return diDuoc(st.san, p.x, p.y); };
+    for (let k = 1; k <= 8; k++) {
+      for (const ben of [1, -1]) {
+        const [nx, nz] = [-mz * ben, mx * ben];
+        const [x, z] = [t.x + nx * k * LECH_GOC, t.z + nz * k * LECH_GOC];
+        if (trong(x, z) && trong(x + mx * 0.1, z + mz * 0.1) && thu(nx * quang, nz * quang)) return;
+      }
+    }
+  };
+  if (dai < 1e-6) return lach();
   nx /= dai;
   nz /= dai;
   const vao = Math.min(0, dx * nx + dz * nz);
   const [tx, tz] = [dx - vao * nx, dz - vao * nz];
-  if (Math.hypot(tx, tz) < quang * 0.15) return; // đâm thẳng vào vách thì đứng lại, không rung
+  if (Math.hypot(tx, tz) < quang * 0.15) return lach(); // đâm thẳng vào vách thì đứng lại, không rung
   if (thu(tx, tz)) return;
   // Sàn chia ô vuông nên mép chéo là bậc thang: bước chéo bị chặn thì đi theo từng trục của ô. Thiếu bước này thì đi chậm bị kẹt ở bậc.
   const [p, q] = [sangTranh(t), sangTranh({ x: t.x + tx, z: t.z + tz })];
@@ -345,6 +359,7 @@ function diTay(ctx, st, mx, mz, quang) {
     if (Math.hypot(ax - p.x, ay - p.y) > 0.05 && thu(o.x - t.x, o.z - t.z)) return;
   }
   for (const day of [0.02, 0.05]) if (thu(tx + nx * day, tz + nz * day)) return;
+  lach();
 }
 
 export function diTheoDuong(t, quang) {
@@ -373,6 +388,38 @@ export function toiPhong(ctx, id) {
   return true;
 }
 
+// Vệt sáng dẫn tới chỗ E của đích (GD-206). t.vet = { id, san, duong: các điểm px tranh, điểm đầu là chỗ người lúc tìm đường }.
+const LECH_VET = 0.6; // u, lệch quá thì tìm lại đường
+const NHIP_VET = 0.3; // giây giữa hai lần xét đích và tìm đường
+const GIAY_SANG = 4; // vệt rõ lên bấy lâu khi chạm ô nhiệm vụ
+
+// Cách đoạn a-b bao xa (u), đo trên sàn: chiều dọc của tranh bị ép còn 0,707.
+function cachDoan(p, [ax, ay], [bx, by]) {
+  const [dx, dy] = [bx - ax, (by - ay) * Math.SQRT2];
+  const k = Math.max(0, Math.min(1, ((p.x - ax) * dx + (p.y - ay) * Math.SQRT2 * dy) / (dx * dx + dy * dy || 1)));
+  return xa(p.x, p.y, ax + (bx - ax) * k, ay + (by - ay) * k);
+}
+
+function vetDan(ctx, st, p, dt) {
+  const t = ctx.tram;
+  t.sang = Math.max(0, (t.sang ?? 0) - dt);
+  let lech = Infinity;
+  const d = t.vet?.duong;
+  if (d) {
+    let gan = 0;
+    for (let i = 0; i < d.length - 1; i++) { const v = cachDoan(p, d[i], d[i + 1]); if (v <= lech) { lech = v; gan = i; } }
+    d.splice(0, gan); // đoạn đã qua thì bỏ
+  }
+  st.cho -= dt;
+  if (st.cho > 0) return;
+  st.cho = NHIP_VET;
+  const id = mucTieu(ctx).dich;
+  if (!PHONG[id]) { t.vet = null; return; }
+  if (t.vet?.id === id && t.vet.san === st.san && lech <= LECH_VET) return;
+  const duong = timDuong(st.san, [p.x, p.y], ganNhat(st.san, ...PHONG[id].e));
+  t.vet = duong && { id, san: st.san, duong: [[p.x, p.y], ...duong] };
+}
+
 /** Chỗ đứng lúc này, px tranh. Chưa cứu thì null. */
 export const choNPC = (g, ma) => (g.milestones[NPC[ma].moc] ? NPC[ma][g.rooms[NPC[ma].kh] ? 'cho' : 'buong'] : null);
 
@@ -399,10 +446,11 @@ function loiNhac(ctx, p, san) {
 const states = new WeakMap();
 
 export function init(ctx) {
-  const st = { game: null, khoa: null, san: null, tu: null };
+  const st = { game: null, khoa: null, san: null, tu: null, cho: 0 };
   states.set(ctx, st);
   ctx.tram = null;
   ctx.events.on('trip:end', () => { st.tu = 'cuakhi'; });
+  ctx.events.on('tram:chiDuong', () => { if (ctx.tram) ctx.tram.sang = GIAY_SANG; });
   ctx.events.on('trade:start', () => { st.tu = 'KH07'; });
   // Tạm dừng hay mở màn trước bước đầu tiên thì phía sau vẫn phải là cảnh trạm.
   ctx.events.on('game:changed', () => { if (ctx.game?.where === 'station') vaoTramNeuCan(ctx, st); });
@@ -468,6 +516,7 @@ export function step(ctx, dt) {
   const p = sangTranh(t);
   t.phong = phongTai(p.x, p.y);
   cua(t, ctx, st, dt);
+  vetDan(ctx, st, p, dt);
   buocNPC(ctx, st, t, dt);
   t.prompt = loiNhac(ctx, p, st.san);
   if (input.interact && t.prompt) { noiChuyen(ctx, t.prompt.id); ctx.events.emit('tram:mo', { id: t.prompt.id }); }

@@ -363,6 +363,15 @@ test('mục tiêu ở trạm theo giờ trong ngày: tối chưa có việc thì
   la('Khai thác, tinh chế, bán hàng lấy Tally mua Van tiết lưu', 'cuakhi');
   g.tally = 99999;
   la('Mua Van tiết lưu ở Shop', 'KH06');
+  // GD-206: đang chỉ việc nào thì giữ tới khi xong, nâng cấp làm được giữa chừng không kéo sang Xưởng.
+  const truoc = { ...g.storage.items };
+  const dungCu = ctx.c1.UpgradeLevel.filter((u) => !u.FromLevel && u.TargetID.startsWith('TOL-'));
+  for (const u of dungCu) for (const i of game.kiemNangCap(ctx, u.UpgradeLevelID, { cheThieu: true }).inputs ?? []) g.storage.items[i.itemId] = 99;
+  assert.ok(dungCu.some((u) => game.kiemNangCap(ctx, u.UpgradeLevelID, { cheThieu: true }).ok), 'đã đủ đồ nâng cấp');
+  la('Mua Van tiết lưu ở Shop', 'KH06');
+  g.day++; // sang ngày thì xét lại
+  la('Dùng Tally và đồ tinh chế nâng cấp ở Xưởng', 'KH05');
+  g.storage.items = truoc;
   g.storage.items['ENG-101'] = 1;
   la('Hạ Scrapmaw, lấy lõi cho Động cơ', 'cuakhi');
   g.storage.items['SMP-191'] = 1;
