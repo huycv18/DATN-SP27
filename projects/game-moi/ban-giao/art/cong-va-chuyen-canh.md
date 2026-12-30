@@ -58,6 +58,21 @@ Art Lead soạn 2026-12-30. Lượt 2: Lead bỏ cổng đứng, "Làm cổng �
 - **Điện thoại:** ở khung trong trạm hiện nay cột kính chỉ cao khoảng 40 px màn. Đang bơm thì máy quay lại gần khoảng 1,6 lần, ô nhiệm vụ gập lại, và nút "Giữ để bơm" có thanh dâng cùng cột kính.
 - **Lớp cần khi vẽ kỹ:** trạm bơm với cột rỗng, nước trong cột vẽ bằng code, mặt kính phía trước, cần bơm hai tư thế, ống trên móc và ống đang nối.
 
+## Hình đã giao (2026-12-31)
+
+Nằm ở `art/C/45-cong-tram/xuat/`, xem nhanh ở `to-ky.png`. Số đặt trong ba tệp json, `anchor` hiểu như `anh/canh/*.json`. Chưa ráp vào game.
+
+| Tệp số | Hình | Cách dùng |
+|---|---|---|
+| `tron.json` | `va`, `gieng`, `canh`, `vanh` | Vẽ trên sàn bến theo đúng thứ tự này, neo ở (1,62; 34,56). `canh` là dải 12 khung từ khép tới mở hết, thay cho vẽ cánh bằng code. Khung 11 trống, bỏ qua cũng được |
+| | `den-1` tới `den-7`, `quang` | Cộng sáng. Bảy quãng đèn nối vòng, bật lệch nhau để sáng chạy vòng, bật hết là sáng đều |
+| | `bo` | Chín lớp của BEN-EMBER phải tắt: vòng đáp, đèn vòng đáp, trụ cửa khí nam |
+| | `thay` | Bảy lớp sáng của BEN-EMBER phải đổi sang hình mới cùng cỡ, cùng neo. Không đổi thì vạch sáng của sàn đè qua miệng giếng |
+| `den.json` | `chim-sang`, `chim-tat` | Đèn chìm trên sàn, neo ở giữa. Bóng tiếp đất và quầng vẽ bằng code |
+| | `kep-sang`, `kep-tat` | Đèn kẹp cáp, đã xoay theo cáp chạy dọc trục z. Vẽ cáp trước, đèn đè lên |
+| `khi.json` | `sau`, `truoc` | Nắp trần trong Cửa khí, chỉ hiện lúc ra vào. Người bay lọt giữa hai lớp. Cánh dùng lại `tron-canh`, thu còn một nửa, vẽ giữa hai lớp, tâm ở `tran` |
+| | `den`, `cam` | Cộng sáng. `cam` phủ dưới người, đèn trắng của phòng hạ còn khoảng 65% |
+
 ## Luật chung
 
 - Chạm hay bấm bất kỳ là bỏ qua, nhảy tới lúc trả điều khiển. Từ lần thứ tư trong một ván thì rút còn khoảng 1 giây: chỉ giữ khung sáng và cánh cửa.
