@@ -4,7 +4,8 @@ Lead 2026-12-30: "tàu mẹ tôi muốn nó kiểu như đĩa bay nó giống m�
 
 | File | Là gì |
 |---|---|
-| `to-v.png` | **Tờ mới nhất.** Lead: "Gen tiếp theo hướng đó ra 10 dáng tàu me". V1 tới V10, đều là vành mỏng quanh tháp giữa có cầu nối. `to_v.py` ghép tờ, tranh ở `goc/v*.webp` |
+| `9a-tron-bay.png`, `9a-tron-phong.png` | **Mới nhất, chờ Lead xem.** Lead 2026-12-31: "Không cần hiện các khoang thoát hiểm đâu" (GDM chuyển). 9A vành trơn và mỏng hơn, không cửa, không ô khoang: lúc bay thường và lúc phóng trạm con, chỉ thấy vệt sáng tách khỏi vành. Tranh ở `goc/9a-tron.png`, `to_9a_tron.py` dựng hai ảnh |
+| `to-v.png` | Lead: "Gen tiếp theo hướng đó ra 10 dáng tàu me". V1 tới V10, đều là vành mỏng quanh tháp giữa có cầu nối. `to_v.py` ghép tờ, tranh ở `goc/v*.webp` |
 | `to-9.png` | Bản đầu theo hướng Lead chọn: "Hướng 9 đi nhưng đĩa vành mỏng thôi có các cây cầu nối vào tháp giữa". 9A nghiêng 15 độ, sáu cầu (đề xuất), 9B nghiêng 27 độ, năm cầu, và phác lúc đang gãy. `khung_thap.py` dựng khối 3D đúng tỉ lệ cho GPT tô, `to_9.py` ghép tờ |
 | `to-muoi.png` | Mười dáng tròn khác nhau để Lead chọn, có bóng đặc: năm dáng khuyết (1, 2, 4, 5, 10) và năm dáng trạm tròn khác (9, 11 tới 14). Số 3, 6, 7, 8 đã bỏ vì trùng kiểu vành C hoặc không ra khuyết, tranh vẫn ở `goc/`. `to_muoi.py` ghép tờ |
 | `to-khuyet.png` | K4 vành khuyết (đề xuất, vẽ sau khi Lead bảo tham khảo cách làm tàu trong Star Wars), K1 trăng khuyết, K2 khuyết sâu, K3 vành chữ C, rộng khoảng 18 Ember, có bóng đặc. `khung_khuyet.py` dựng khung đúng tỉ lệ cho GPT tô, `to_khuyet.py` ghép tờ |
