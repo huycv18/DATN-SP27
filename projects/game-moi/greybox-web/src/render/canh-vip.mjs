@@ -3,7 +3,7 @@ import { batVip, canhVip } from '../game/fizzo.mjs';
 
 export const GIAY_VONG = 4;
 const TAU = { fizzo: 'PORT-VIP1', dobu: 'PORT-VIP2' };
-export const CHO_DAU = { u: 5, v: -5.5 }; // ngoài mép sàn phía dock 3, ô u v của cảng
+export const CHO_DAU = { u: 7, v: -5 }; // ngoài mép sàn phía dock 3; thấp hơn thì khung thoại điện thoại che nửa tàu
 const VONG = { u: 8.5, v: 6 }; // sàn 13 x 8 u, cách mép khoảng 2 u
 
 /** Khách đang có cảnh vẽ ở cảng, null là vẽ trạm như thường. Cảnh qua loa chỉ có thoại. */
@@ -41,7 +41,7 @@ export function tauVip(ctx, v, now, giam) {
   const p = bay ? t / (GIAY_VONG * bay.vong) : 0;
   const o = viTriBay(p, bay?.vong);
   const sau = viTriBay(p + 0.01, bay?.vong);
-  const doc = p > 0 && p < 1 && Math.abs(sau.v - o.v) > Math.abs(sau.u - o.u); // bay dọc vách thì dùng hình _doc, không lật bằng mã
+  const doc = p > 0 && p < 1 && Math.abs(sau.v - o.v) > Math.abs(sau.u - o.u); // bay dọc vách thì dùng hình trạng thái doc, không lật bằng mã
   const rung = bay && !giam && t < 0.8 ? Math.sin(t * 60) * 0.06 * (1 - t / 0.8) : 0;
-  return { key: TAU[v.id] + (doc ? '_doc' : ''), ...o, rung };
+  return { key: TAU[v.id], state: doc ? 'doc' : null, ...o, rung };
 }

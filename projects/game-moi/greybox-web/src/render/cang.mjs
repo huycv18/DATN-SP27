@@ -165,7 +165,7 @@ export function drawPort(g, baseCam, ctx, time, { lot = null, vach = null, dat =
 
   if (noiSang) {
     const tau = layout.docks.flatMap((d, i) => { if (!t.docks[i].ship) return []; const p = toWorld(...shipSpot(ctx, uvOf(d), i, t.docks[i].ship)); return [vatTron(p.x, p.z, 0.8, 0.8)]; });
-    anhSang.bong(cam, noiSang, [...lop('L1').filter((d) => !/^(Vách|Trụ)/.test(d.ten)).map((d) => vatCua(d.entry.room.foot, d.entry.room.h)), ...tau, { ...vatTron(t.player.x, t.player.z, 0.2, 1), nguoi: true }], time);
+    anhSang.bong(cam, noiSang, [...lop('L1').filter((d) => !/^(Vách|Trụ)/.test(d.ten)).map((d) => vatCua(d.entry.room.foot, d.entry.room.h)), ...tau, ...(truyen ? [] : [{ ...vatTron(t.player.x, t.player.z, 0.2, 1), nguoi: true }])], time);
   }
 
   const spot = promptSpot(layout, t.prompt);
@@ -259,7 +259,7 @@ export function drawPort(g, baseCam, ctx, time, { lot = null, vach = null, dat =
   if (noiSang) anhSang.phu(cam, noiSang, { phong: () => [[-U, -V], [U, -V], [U, V], [-U, V]], phat: den }, time);
   sauCanh?.();
   if (truyen) { // tàu khách VIP lơ lửng trên mọi thứ, không cập, không chiếm dock. Không HUD, không người, không thẻ
-    giuSang(() => dat(cam, truyen.key, toWorld(truyen.u, truyen.v), null, 'ship'));
+    giuSang(() => dat(cam, truyen.key, toWorld(truyen.u, truyen.v), truyen.state, 'ship'));
     return;
   }
   // G80: dock chưa sửa, van làm mát và máy nén tối đèn.

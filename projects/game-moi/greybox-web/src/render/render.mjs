@@ -1404,6 +1404,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       // Trong trạm: tranh luôn ở góc 45, không theo góc người chơi chỉnh.
       const vip = canhCangVip(ctx);
       const truyen = vip && tauVip(ctx, vip, performance.now(), giamChuyenDong());
+      if (truyen) findImage([truyen.key], { state: 'doc' }); // hình nạp lúc hỏi: không hỏi trước thì tàu biến mất đúng lúc vừa quay sang hướng dọc
       if (ctx.game?.where === 'station' && ctx.tram && !truyen) {
         P = ctx.tram.cam.proj();
         if (images && imageMode() !== 'khoi' && phuTram(ctx.tram, started, () => [...images.all(`tram:${maCanh(ctx.game, ctx.tram.phong)}`), ...images.all(`tram:${maCanh(ctx.game, null)}`).filter((e) => e.room.lop === 'ngoai')].map((e) => e.img).some(nong.laTrong))) {

@@ -1,6 +1,7 @@
 // GD-195 phần hình: tắt ?vip=1 thì không có cảnh ở cảng, vòng bay đi từ chỗ đậu quanh cảng rồi về.
 import { test } from './khung.mjs';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { canhCangVip, tauVip, treoBang, viTriBay, CHO_DAU, GIAY_VONG } from '../src/render/canh-vip.mjs';
 
 const tao = (vip, canh) => ({ vip, render: { thoaiTen: 'Elonko' }, game: { where: 'station', flags: { fizzo: { canh } } } });
@@ -39,4 +40,15 @@ test('chuyến bay: đầu và cuối ở chỗ đậu, giữa chừng đi quanh
   const nghi = tauVip(ctx, { id: 'fizzo' }, 2 * GIAY_VONG * 1000, false);
   assert.deepEqual([nghi.key, nghi.u, nghi.v, nghi.rung], ['PORT-VIP1', CHO_DAU.u, CHO_DAU.v, 0]);
   assert.equal(tauVip(ctx, { id: 'fizzo' }, 100, true).rung, 0, 'giảm chuyển động thì không rung');
+});
+
+// Hỏi sai khóa thì không có gì được vẽ: tàu biến mất giữa vòng bay.
+test('mọi hình tàu trong vòng bay đều có trong bảng hình', () => {
+  const bang = JSON.parse(readFileSync(new URL('../anh/bang-anh.json', import.meta.url), 'utf8'));
+  for (const id of ['fizzo', 'dobu']) for (let i = 0; i <= 100; i++) {
+    const ctx = { render: { bayVip: { tu: 0, giay: GIAY_VONG, vong: 1 } } };
+    const { key, state } = tauVip(ctx, { id }, i * GIAY_VONG * 10, false);
+    const co = (bang.use[key] ?? []).some((ten) => (bang.images[ten].state ?? null) === state);
+    assert.ok(co, `không có hình ${key} trạng thái ${state} ở ${i}%`);
+  }
 });
