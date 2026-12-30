@@ -411,28 +411,20 @@ VO_EMB_08	Buồng ngủ đông đã mở. Chào mừng trở lại.	60	UI-05
 VO_EMB_09	Đang kết nối với tàu mẹ Cradle.	60	UI-05
 VO_EMB_10	Không có tín hiệu.	60	UI-05
 VO_EMB_11	Neo đã hỏng. Trạm đang trôi.	60	UI-05
-VO_ING_12	Chuyện cảm ơn để sau. Cho tôi mượn cái cờ lê.	80	UI-53
 VO_ING_13	Vỏ thủng. Dây đứt. Máy nằm im cả. Được, vẫn cứu được.	80	UI-53
-VO_LIN_19	Cảm ơn nha! Tôi nằm trong đó bao lâu rồi? Còn ai nữa không?	80	UI-53
 VO_LIN_20	Khoan, đang nói gì vậy ta? Chữ Oru này tôi học hồi ở phái bộ.	80	UI-53
 VO_LIN_21	Để tôi coi hết đã. Đọc sót một nét là sai cả đường đi.	80	UI-53
 VO_EMB_12	Đang phát lại bản ghi tối đầu.	60	UI-53
 VO_TIK_C18_2	Này, trong xác Cinder ấy, có con to lắm, nó ôm khư khư cái lõi, tàu Oru né hết.	80	UI-53
 VO_TIK_C18_6	Muốn lấy lõi thì đi cửa này. Tikko vẽ rồi, vẽ đẹp nữa.	80	UI-53
-VO_TIK_C18_4	Trong cái trạm vỡ kia có Con Ôm Sáng ngủ. Tàu Oru đi vòng hết.	80	UI-53
-VO_TIK_C18_5	Người trạm đèn muốn cái sáng thì đi cửa này. Tikko vẽ rồi.	80	UI-53
 VO_LIN_22	Chữ này là tên con đó. Tôi tạm dịch là Scrapmaw.	80	UI-53
 VO_ING_14	Lõi ở khoang máy hả? Đúng thứ động cơ mình đang thiếu.	80	UI-53
 VO_LIN_23	Sửa bộ đàm với cảng đi. Ngoài kia có khách mà mình gọi không được.	80	UI-53
-VO_LIN_24	Bến mở đủ ba cửa. Ai nghe được thì ghé.	60	UI-53
 VO_EMB_13	Lõi đã cấp nguồn. Máy thu tầm xa đang chạy.	60	UI-53
 VO_BRA_05	Lantern gọi đây. Có ai nghe hông? Làm ơn... trả lời giùm cái.	80	UI-53
 VO_LIN_25	Có! Ember đây! Tụi tôi nghe được!	80	UI-53
 VO_BRA_06	Nói lại lần nữa được hông?	80	UI-53
 VO_LIN_26	Ember đây. Tụi tôi nghe ông.	80	UI-53
-VO_BRA_07	Ờ. Nghe rồi.	80	UI-53
-VO_BRA_08	Rạn vụn tôi chạy đò hoài. Ghi lẹ đi, tôi đọc đường cho mà qua.	80	UI-53
-VO_LIN_27	Có đường qua Rạn vụn rồi.	80	UI-53
 NOI_ING_05	Tôi xem sơ đồ rồi. Nó bám bằng mấy cái neo. Bứt neo trước đã.	80	UI-53
 NOI_LIN_05	Trong tiếng rè có một đoạn cứ lặp lại. Chưa rõ là gì.	80	UI-53
 NOI_LIN_06	Tối nay mình bán gì ta? Thấy gì ngon thì tha về giùm.	80	UI-53
