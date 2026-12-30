@@ -41,7 +41,7 @@ Cột Giây là độ dài đích, lệch một chút không sao. Cột Lọc: "
 
 | # | Mã | Giọng | Lời | Tình huống | Cảm xúc | Nhấn | Giây | Lọc | Thẻ máy |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | VO_EMB_01 | Trạm Ember | Trạm Ember đây, trạm đang trôi, vẫn chưa neo lại được. | Mở đầu game, người chơi vừa tỉnh | Phẳng, thông báo | trôi | 3,5 | Có |  |
+| 1 | VO_EMB_01 | Trạm Ember | (BỎ 2026-12-31, không còn dùng) Trạm Ember đây, trạm đang trôi, vẫn chưa neo lại được. | Mở đầu game, người chơi vừa tỉnh | Phẳng, thông báo | trôi | 3,5 | Có |  |
 | 2 | VO_EMB_02 | Trạm Ember | Buồng ngủ đông vừa mở. Liên lạc hỏng, cảng cũng hỏng. | Nối tiếp câu 1 | Phẳng, ba ý tách rời | hỏng | 4,0 | Có |  |
 | 3 | VO_ING_01 | Ingrid | Thôi, cảm ơn để sau đi, đưa tôi cái cờ lê cái đã. | Vừa được đánh thức, thấy người cứu mình | Cộc, tỉnh, vào việc ngay | cờ lê | 2,5 | Không |  |
 | 4 | VO_ING_06 | Ingrid | Xưởng hỏng bét rồi, kiếm mảnh vỏ, quặng, cáp với bo mạch về đây. | Giao việc sửa xưởng | Ra lệnh, gọn | về đây | 4,0 | Không |  |
