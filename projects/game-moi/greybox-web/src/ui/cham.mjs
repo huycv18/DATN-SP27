@@ -236,13 +236,14 @@ ${Object.entries(HINH_TRAM).map(([ten, d], i) => `.dt-tram button:nth-child(${i 
 .dt-muc::after{content:'';position:absolute;left:6px;top:9px;width:18px;height:18px;background:var(--huy-hieu-can-sua) center/contain no-repeat}
 .dt-muc span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .dt-muc.mo span{display:block} /* chạm thì bung đủ câu */
-.dt-bao{position:absolute;left:54%;top:calc(var(--t) + 8px);transform:translateX(-50%);width:max-content;max-width:min(24vw,360px);display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+/* Hàng thứ hai dưới HUD đỉnh (hàng đầu đã kín Oxy, số mét, bình, nút dừng), giữa màn ở 54% và không lấn thẻ mục tiêu bên trái. */
+.dt-bao{position:absolute;left:max(calc(var(--ml) + 20px + min(340px,40vw)),calc(54% - min(12vw,180px)));top:calc(var(--t) + 64px);width:min(24vw,360px);display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
 .dt-bao div{position:relative;z-index:0;padding:3px 10px}
 .dt-bao div::before{content:'';position:absolute;z-index:-1;inset:0;border:0 solid transparent;border-image:var(--dt-tam-tron) 34 fill / 13px / 5px round}
 .dt-bao .canh{color:var(--ui-hud-chu-y);font-size:16px}
 /* Túi đồ mở (GD-154): còn cần trái, Oxy, mục tiêu, cảnh báo. Phần còn lại nhường cho bảng. */
 .dt.tui :is(.dt-can.phai,.dash,.chay,.viec,.tu-choi,.dt-o,.map,.dung,.kg,.binh){display:none!important}
-.dt.tui .dt-bao{left:var(--ml);top:calc(var(--t) + 100px);transform:none;align-items:flex-start;text-align:left;max-width:min(360px,calc(100% - 520px - var(--ml)))}
+.dt.tui .dt-bao{left:var(--ml);top:calc(var(--t) + 100px);width:max-content;align-items:flex-start;text-align:left;max-width:min(360px,calc(100% - 520px - var(--ml)))}
 .dt-xoay{display:none;position:fixed;inset:0;place-items:center;pointer-events:auto;background:var(--ui-nen);font-size:18px}
 @media (orientation:portrait){.dt-xoay{display:grid}}
 /* HUD bay và hàng nút đầu trạm của PC nhường chỗ cho bản px thật. */

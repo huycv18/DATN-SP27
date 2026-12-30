@@ -196,7 +196,8 @@ test('điện thoại 962 x 325: mọi chữ trong cảnh đủ 14 px thật, th
         assert.ok(than <= 0.15 * w * h * u * u, `${w}: popup chiếm ${((than * 100) / (w * h * u * u)).toFixed(0)}%`);
       }
       const chu = xem(t.layout.docks[2], { type: 'accept', i: 2 }).ra.map((r) => r.s);
-      for (const s of ['Vá vỏ, đã vá 0/2', '+20 Tally']) assert.ok(chu.includes(s), `${w} ${s}: ${chu.join(' | ')}`);
+      assert.ok(chu.includes('+20 Tally'), `${w}: ${chu.join(' | ')}`);
+      assert.equal(chu.includes('Vá vỏ, đã vá 0/2'), h >= 300, `${w}: dòng phụ`); // màn thấp bỏ dòng phụ
       assert.ok(!chu.some((s) => / giây$/.test(s)), 'còn số giây');
     }
     Object.assign(globalThis, { innerWidth: 962, innerHeight: 325 });

@@ -567,6 +567,7 @@ function theViec(g, x, y, v) {
 // GD-190, thẻ gọn trên điện thoại. Mọi số trong khối này là px màn thật, vẽ dưới phép phóng pxMay().
 const NHAN = { w: 52, h: 50 };
 const THE_DU = { w: 200, h: 64 };
+const THE_THAP = { w: 200, h: 44 }; // màn dưới 300 px: bỏ dòng phụ, không thì ba tàu không đủ chỗ (GDM, bản 154)
 const LE_NHAN = 6; // chừa cho dấu tàu vội, dấu "!" và đĩa dịch vụ lòi khỏi thân
 const mauCho = (ti) => [NGUY, MAU.amber, MAU.chu][nac(ti) - 1];
 function vachCho(g, x, y, w, ti, cao) {
@@ -619,22 +620,23 @@ function nhanDt(g, tau) {
   if (don && d) diaDv(g, 47, 5, 11, d);
   dauCanh(g, tau, 40);
 }
-function theDu(g, tau) {
+function theDu(g, tau, c) {
   const { don, dichVu: d } = tau;
+  const thap = c === THE_THAP;
   if (don) {
     veMon(g, 22, 20, 32 / 2.7, don.key);
     if (don.sao) veSao(g, 22 - rongSao(don.sao, 8) / 2, 36, don.sao, 8);
-    if (d) diaDv(g, 22, 52, 10, d);
-  } else diaDv(g, 22, 30, 16, d);
+    if (d) diaDv(g, thap ? 37 : 22, thap ? 7 : 52, thap ? 9 : 10, d);
+  } else diaDv(g, 22, thap ? 22 : 30, 16, d);
   const tien = d && !d.sai ? chu(g, d.tien, THE_DU.w - 8, 14, { co: 14, dam: 700, mau: MAU.amber, canh: 'right', vien: false }) + 6 : 0;
   chu(g, don ? tenGon(don.ten) : d.ten, 44, 14, { co: 14, dam: 700, vien: false, rong: THE_DU.w - 52 - tien });
   if (choCua(tau) !== null) vachCho(g, 44, 27, 148, choCua(tau), 8);
   else if (d.tienDo !== null) thanhNgang(g, 44, 27, 148, d.tienDo, MAU.chu, 8);
-  if (d) {
+  if (d && !thap) {
     const viec = don ? `${d.ten}, ${d.trangThai[0].toLowerCase()}${d.trangThai.slice(1)}` : d.trangThai;
     chu(g, viec, 44, 49, { co: 14, mau: d.sai ? NGUY : MAU.chu, vien: false, rong: 148 });
   }
-  dauCanh(g, tau, 56);
+  dauCanh(g, tau, c.h - 8);
 }
 // Tàu được mở thẻ đủ: tàu mà nút đang tác động, không thì tàu gần nhất trong tầm. Đang mở tàu nào thì tàu kia phải gần hơn 1 u mới đổi.
 let dockThe = null;
@@ -767,7 +769,7 @@ export function veChuCang(g, cam, ctx, tauO, tayO = null, duoiNguoi = (ve) => ve
   if (dt) {
     const vat = [...[...layout.counter, layout.stash, layout.fab].map((d) => quanh(d, 0.4, 0.6, 0.3)), quanh(t.player, 0.35, 0.9, 0.2)];
     const dat = (i, loai) => {
-      const c = loai === 'the' ? THE_DU : NHAN;
+      const c = loai === 'the' ? (gon ? THE_THAP : THE_DU) : NHAN;
       const [w, h] = [(c.w + 2 * LE_NHAN) * px, (c.h + 2 * LE_NHAN) * px];
       const hop = quanh(tauO[i], 1.1, 0.9, 0.2);
       // Không có chỗ sát tàu thì cho đè thân tàu khác, còn hơn trôi ra xa: HUD, nút, người, quầy, máy thì không bao giờ.
@@ -898,7 +900,7 @@ export function veChuCang(g, cam, ctx, tauO, tayO = null, duoiNguoi = (ve) => ve
 
   for (const q of popup) {
     const tau = m.tau[q.i];
-    const c = q.loai === 'the' ? THE_DU : NHAN;
+    const c = q.loai === 'the' ? (gon ? THE_THAP : THE_DU) : NHAN;
     const gap = choCua(tau) !== null && nac(choCua(tau)) === 1;
     const rung = gap && !giamChuyenDong() ? Math.sin(t.time * 4 * Math.PI) * 2 : 0; // 2 lần mỗi giây
     const goc = { x: q.x + (LE_NHAN + rung) * px, y: q.y + LE_NHAN * px };
@@ -907,7 +909,7 @@ export function veChuCang(g, cam, ctx, tauO, tayO = null, duoiNguoi = (ve) => ve
       g.save();
       g.translate(x, y);
       bongThe(g, c.w, c.h, { x: (a.x - goc.x) / px, y: (a.y - goc.y) / px }, gap ? NGUY : tau.dichVu?.canh ? MAU.amber : MAU.chu);
-      (q.loai === 'the' ? theDu : nhanDt)(g, tau);
+      (q.loai === 'the' ? theDu : nhanDt)(g, tau, c);
       g.restore();
     });
   }
