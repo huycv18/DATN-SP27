@@ -21,3 +21,27 @@ Tờ trình Lead: `to-net-nhap.png`, mười chỗ, mỗi chỗ có ảnh trong 
 | `dau-ve-mui-cam`, `-vang`, `-do` | 360 x 360 | Mũi, chỉ sang phải. Vẽ trước, dưới miếng vải, cùng tâm, rộng 94 px. Chỉ xoay mũi, miếng vải đứng yên |
 
 Mục 5 (vòng quanh thân con đang ra đòn): bỏ dòng `ring()` trong `song.mjs`, không có hình.
+
+### Nhóm 2, tờ soi `to-nhom-2.png`, thử trong game `to-nhom-2-game.png`
+
+**Mục 2, vùng báo đòn: vẽ bằng code, không có hình.** Đa giác giữ nguyên, mọi thứ cắt trong đa giác nên vùng trúng không đổi. Cách vẽ đủ ở `thu-net-moi.mjs`, biến `don`.
+
+- Nền: 0,08 tới 0,13 lúc báo, 0,2 lúc đang gây đòn (trước là 0,18 tới 0,32, và 0,33 tới 0,5).
+- Mép trong: ba nét chồng rộng 70, 40, 18 px, độ đậm 0,05, 0,08, 0,17, nhân 1,7 lúc đang gây đòn. Cảm giác sáng dồn ra mép.
+- Sọc chéo rộng 8 px, cách 40 px, độ đậm 0,1, chạy 25 px mỗi giây. Giảm chuyển động thì đứng yên.
+- Viền: mỗi cạnh là một nét cọ dày ở giữa, mảnh ở hai đầu: mực 5 px, màu đòn 3 px, lõi sáng 0,9 px. Không nét đứt.
+- Bỏ mũi chữ V trong vùng của đòn hẹp. Hai màu vàng và đỏ giữ như cũ.
+
+**Mục 7, khi bắt:** thay `track`, `arc`, `ngam` trong `RING` ở `bat.mjs`. r là bán kính vòng đang dùng.
+
+| File | Cỡ | Cách đặt |
+|---|---|---|
+| `bat-vong-nen` | 312 x 312 | Rãnh có răng khía, vẽ rộng r x 2,6, tâm ở con vật |
+| `bat-vong-thuong`, `-lech`, `-thoat` | 312 x 312 | Phần đã đầy: cùng chỗ, cắt hình quạt từ đỉnh theo tiến độ. Trắng khi giữ, vàng khi lệch, đỏ khi sắp thoát |
+| `bat-ngam-thuong`, `-lech`, `-thoat` | 144 x 144 | Một ngàm góc trên trái, vẽ 72 x 72, tâm góc ở (30; 30). Xoay 90 độ bốn lần |
+
+- Giữ: ngàm cách vòng 34 px, khép dần còn 20 px khi tiến độ đầy. Lệch: nới ra 40 px, rung như cũ. Sắp thoát: vòng co 80% và nháy như cũ, ngàm quay ngược 180 độ.
+- Thoát: hiệu ứng vỡ tám mảnh giữ như cũ, đổi nét mảnh bằng tám mẩu cắt từ `bat-vong-thuong`.
+
+**Mục 6, bóng người khi bị che:** thay `playerOutline` ở `render.mjs`, không có hình. Vẽ lại đúng người của khung đó lên canvas phụ, đổ màu người kiểu source-in ở độ đậm 0,5, thêm viền 2 px cùng màu bằng cách vẽ lệch bốn hướng, rồi đắp lên trên vật che. Mỗi người một màu.
+**Vòng choáng nét đứt** (`render.mjs`, `stunTime`): bỏ, thay bằng ba tia điện nhỏ chạy quanh thân, dùng `veTia` đang có ở `hazard.mjs`.
