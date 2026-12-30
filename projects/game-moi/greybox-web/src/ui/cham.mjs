@@ -1,5 +1,6 @@
 // GD-151: điều khiển và HUD cho màn chạm (ux/dien-thoai.md mục 1, 2). Tính bằng px thật của máy, không phóng theo khung 1920.
 // Chỉ main.mjs nạp file này khi là màn chạm. Cần và nút ghi vào nguồn ảo của core/input.mjs, luật chơi không đổi.
+import { dauVe } from '../render/dau-ve.mjs';
 import { el } from './bo.mjs';
 import { kieuCan } from '../data/cai-dat.mjs';
 import { napManhDt, DONG_HO_DT } from './manh-dt.mjs';
@@ -283,6 +284,9 @@ html.cham .ui-goc.dt-may .ui-man-lop .ui-bao-cao{padding-bottom:calc(max(6px,env
 .ui-goc.dt-may .ui-the-muc-tieu .cach .hinh{gap:calc(6px*var(--px))}
 /* Màn rất thấp (GD-187, iPhone ngang trong Safari còn 750 x 260): nút việc dâng tới sát đỉnh, thẻ mục tiêu ở trạm đứng bên trái ô Tally và nút đó. */
 @media (max-height:300px){
+/* Lúc bay trên máy thấp: chỗ cũ của nút việc che bản đồ nhỏ và nút Tạm dừng, nút sang trái nút Tạm dừng, trên Dash 16 px. Thẻ báo nhường chỗ (GD-162). */
+.dt.o-bay button.viec{right:calc(var(--mr) + 160px);bottom:calc(var(--mb) + 136px)}
+.dt.o-bay .dt-bao{left:calc(100% - var(--mr) - 424px);width:128px}
 .ui-goc.dt-may .ui-the-muc-tieu{top:calc(6px*var(--px));right:calc((max(32px,env(safe-area-inset-right)) + 140px)*var(--px));width:calc(290px*var(--px))}
 /* Báo cáo phiên: câu chỉ dẫn lùi sang trái nút Tiếp tục. */
 html.cham .ui-goc:has(.ui-bao-cao) .ui-chi-dan{left:calc(50% + 90px*var(--px));transform:translateX(-100%);bottom:calc((env(safe-area-inset-bottom) + 6px)*var(--px))}
@@ -576,6 +580,7 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
       const dock = o === 'port' && ctx.trade?.prompt && ['accept', 'service'].includes(ctx.trade.prompt.type);
       an_(tuChoi, !dock);
       lop.classList.toggle('o-cang', o === 'port');
+      lop.classList.toggle('o-bay', o === 'trip');
       for (const e of [can.phai, dash]) an_(e, !bay);
 
       const mo = bay ? moHinhHudUi(ctx, {}, giay, nho) : null;
@@ -624,7 +629,8 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
       }
       an_(mucTieu, !mo.mucTieu);
       chu(mucChu, mo.mucTieu);
-      const dong = [['canh', mo.canhBao], ['', mo.thieuDash ? '✕ Không đủ Oxy để Dash' : null],
+      // Ngoài Cinder đã có dấu chỉ về và câu T63 nên bỏ thẻ "Oxy thấp" (GD-162). Chỗ không có dấu thì giữ thẻ.
+      const dong = [['canh', dauVe(ctx) ? null : mo.canhBao], ['', mo.thieuDash ? '✕ Không đủ Oxy để Dash' : null],
         ['', mo.baoLoi], ['', mo.ria?.canhBao], ['', mo.ria?.cuon], ...mo.dong.map((s) => ['', s]), ...mo.nhat.map((s) => ['', s]), ['', mo.khu], ['', mo.ketThuc]].filter(([, s]) => s);
       const chuoi = JSON.stringify(dong);
       if (chuoi !== baoCu) { baoCu = chuoi; bao.replaceChildren(...dong.map(([c, s]) => el('div', c, s))); }

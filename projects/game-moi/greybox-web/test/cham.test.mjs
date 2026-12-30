@@ -752,3 +752,31 @@ test('GD-187: thanh dụng cụ bốn ô không đè ô túi trên màn hẹp', 
   }
 });
 
+
+test('GD-162: nút việc không đè ô nào khi bay, ở 750 x 260, 962 x 325 và 667 x 375', () => {
+  const css = readFileSync(new URL('../src/ui/cham.mjs', import.meta.url), 'utf8');
+  const so = (chon, tu = 0) => {
+    const dong = css.slice(tu).split(`${chon}{`)[1].split('}')[0];
+    return (k) => Number(dong.match(new RegExp(`(?:^|;)${k}:(?:calc\\(var\\(--m.\\) \\+ )?(\\d+)px`))[1]);
+  };
+  const thuong = so('.dt button.viec'), thap = so('.dt.o-bay button.viec');
+  const MR = 32, MB = 16;
+  for (const [w, h] of [[750, 260], [962, 325], [667, 375]]) {
+    const phai = h <= 300 ? thap('right') : 4, day = h <= 300 ? thap('bottom') : thuong('bottom');
+    const nut = [w - MR - phai - 128, h - MB - day - 52, w - MR - phai, h - MB - day];
+    const ti = h / 1080, map = w - (96 + 300) * ti - 11;
+    // Số của các ô còn lại là số đo trên bản gom ở ba cỡ này.
+    const o = {
+      tamDung: [map - 56, 8, map - 8, 56], banDo: [map, 54 * ti - 8, map + 300 * ti + 22, 266 * ti + 8],
+      oxy: [32, 7, 238, 48], met: [242, 5, 346, 45], mucTieu: [44, 48, 293, 83],
+      dash: [w - MR - 188, h - MB - 120, w - MR - 124, h - MB - 64], tui: [w - MR - 252, h - MB - 68, w - MR - 192, h - MB - 8],
+      canPhai: [w - 148, h - 144, w - 36, h - 32],
+    };
+    o.binh = [354, 4, 402, 52];
+    assert.ok(nut[0] >= 0 && nut[1] >= 0 && nut[3] - nut[1] >= 48, `${w}x${h}`);
+    for (const [ten, [u, v, p, q]] of Object.entries(o)) {
+      const khe = ten === 'dash' || ten === 'canPhai' ? 12 : 0; // không sát ngón đang lái
+      assert.ok(nut[2] + khe <= u || p + khe <= nut[0] || nut[3] + khe <= v || q + khe <= nut[1], `${w}x${h}: nút việc đè ${ten}`);
+    }
+  }
+});
