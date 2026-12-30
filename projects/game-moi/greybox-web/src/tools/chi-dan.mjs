@@ -76,6 +76,8 @@ export const BUOC = [
     chu: (s) => (s.ctx.gear.slots[s.ctx.gear.active] === KHOAN ? 'tut.t08' : 'demo.drill'), phim: (s) => ({ slot: String(s.ctx.gear.slots.indexOf(KHOAN) + 1) }) },
   { id: 'tut.t38', khi: (s) => bay(s) && !!node('Container', 3.2)(s), dich: node('Container', 3.2), xong: (s) => s.dem.thung > 0 },
   { id: 'tut.t16', khi: (s) => bay(s) && !!s.buong, dich: (s) => s.buong, xong: (s) => !!s.ctx.tow?.attachedId },
+  // GD-209: cờ do gear đặt lúc bắn trúng lần đầu (phao hay con vật).
+  { id: 'tut.ban', khi: (s) => bay(s) && !!s.ctx.gear?.phao && xa(s.p, s.ctx.gear.phao) < 6, dich: (s) => ({ ...s.ctx.gear.phao, r: 1 }) },
   { id: 'tut.t07', khi: (s) => bay(s) && !!node('Loose', 4)(s), dich: node('Loose', 4), xong: (s) => s.dem.nhat > 0 },
   { id: 'tut.t11', giay: GIAY_DOC, khi: (s) => bay(s) && s.dem.nhat >= 3, xong: (s) => s.man === 'cargo' },
   { id: 'tut.t13', khi: (s) => bay(s) && !!s.moi, dich: (s) => s.moi, xong: (s) => !!s.g.flags.moiBat }, // con Driftmoth dạy bắt (combat-driftlife.md 45a)
@@ -113,7 +115,7 @@ export const BUOC = [
 export const dangDanhBoss = (ctx) => ctx.map?.scene === 'cinder' && ['p1', 'transition', 'p2'].includes(ctx.boss?.state);
 const CUA_TRAN = new Set(['tut.t63', 'tut.t14', 'tut.t39', 'tut.t19']); // hết Oxy, né đòn, giữ Tether
 // Bài của ngày đầu: ai đã giao đơn đầu (C1.8) thì đã làm qua, không nhắc lại.
-const NHAP_MON = new Set(['01', '02', '03', '04', '06', '07', '08', '09', '11', '12', '21', '23', '31', '38'].map((n) => `tut.t${n}`).concat('demo.run'));
+const NHAP_MON = new Set(['01', '02', '03', '04', '06', '07', '08', '09', '11', '12', '21', '23', '31', '38'].map((n) => `tut.t${n}`).concat('demo.run', 'tut.ban'));
 
 export function xongHinhTikko(ctx) {
   const g = ctx.game;

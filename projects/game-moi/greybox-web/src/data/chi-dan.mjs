@@ -6,6 +6,7 @@ export const CHU = {
   'tut.t01': '{move} tới vòng sáng',
   'tut.t08': 'Giữ {tool} tới khi vỡ',
   'tut.t09': 'Bay về hành lang sáng',
+  'tut.ban': 'Chỉ vào phao, {tool} để bắn', // PROPOSED, chờ gd-ux
   'tut.t16': 'Giữ {interact} để kéo buồng ngủ',
   'tut.t13': 'Giữ {tool} tới đầy vòng',
   'tut.t19': 'Giữ bám tới khi đầy vòng để bắt',
@@ -27,6 +28,7 @@ export const CHU_CHAM = {
   'tut.t01': 'Đi tới vòng sáng',
   'tut.t16': 'Tới sát buồng ngủ rồi giữ Kéo',
   'tut.t08': 'Giữ Khoan tới khi vỡ',
+  'tut.ban': 'Kéo cần phải về phía phao', // PROPOSED, chờ gd-ux
   'tut.t13': 'Giữ cần phải tới đầy vòng',
   'tut.t14': 'Thấy báo đòn thì bấm Dash để né',
   'tut.t15': 'Tới Beacon rồi giữ nút Về trạm',
