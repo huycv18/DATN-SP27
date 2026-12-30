@@ -1,0 +1,4 @@
+export const NAC=[{net:1,nhe:false},{net:0.75,nhe:false},{net:0.5,nhe:false},{net:0.5,nhe:true}];export const NAC_CPU=[{net:1,nhe:true},{net:0.75,nhe:true},{net:0.5,nhe:true}];const CUA_SO=3000;const CHAM=20;const NAP=1500;const YEN=10;export function createTuHa(dat,{cac=NAC,dau=0,san=0}={}){let nac=dau;let ds=[];let tong=0;let em=0;let vuaNang=false;let cham=false;let nghi=0;dat(cac[nac]);return(ms,nap=false)=>{nghi=nap?NAP:nghi - ms;if(nap||nghi>0){ds=[];tong=0;return;}
+if(ms>250)return;ds.push(ms);tong +=ms;if(tong<CUA_SO)return;const p95=ds.sort((a,b)=>a - b)[Math.floor(ds.length*0.95)];ds=[];tong=0;if(p95>CHAM){em=0;if(!cham){cham=true;return;}
+cham=false;if(nac===cac.length - 1)return;nac +=1;if(vuaNang)san=nac;vuaNang=false;dat(cac[nac]);}else{cham=false;if(++em<YEN)return;em=0;vuaNang=nac>san;if(vuaNang)dat(cac[--nac]);}
+};}

@@ -1,0 +1,1 @@
+export function taoGoiNho(muc,layGoi){const cua=new Map(Object.entries(muc??{}).flatMap(([g,ds])=>ds.map((t)=>[t,g])));return{co:cua.size>0,lay:(ten)=>(cua.has(ten)?layGoi(`nho/${cua.get(ten)}`).then((g)=>g[ten]):null),};}

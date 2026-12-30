@@ -1,0 +1,5 @@
+export const HAN=4;const LAT_SAN=4;export function createHang({han=HAN,gio=()=>performance.now(),khung=()=>globalThis.requestAnimationFrame}={}){const cho=[[],[],[]];let daLam=0;let hen=false;const chay=()=>{hen=false;const dau=gio();const con=han - daLam;daLam=0;try{for(let lat=0;gio()- dau<con||(lat<LAT_SAN&&cho[0].length);lat++){const h=cho.find((v)=>v.length);if(!h)return;const viec=h.shift();if(viec())h.unshift(viec);}
+}finally{if(cho.some((v)=>v.length))henKhung();}
+};function henKhung(){if(!hen){hen=true;khung()(chay);}}
+return{lam(fn){if(!khung())return fn();henKhung();if(daLam>=han)return undefined;const dau=gio();const kq=fn();daLam +=gio()- dau;return kq;},xep(tiep,{gap=false,san=false}={}){if(!khung())return;cho[san?0:gap?1:2].push(tiep);henKhung();},};}
+export const hang=createHang();
