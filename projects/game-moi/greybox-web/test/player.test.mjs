@@ -1,12 +1,14 @@
 // Test phần người chơi (Dev 2). Ca tính tay dùng ctx giả và số đóng băng ở SO.
 // Phần cuối chạy trên vật rắn của map thật.
+import { readFileSync } from 'node:fs';
 import { test, assert, gan, docJson, busGia, khoaNgauNhien } from './khung.mjs';
 import { init, step } from '../src/player/index.mjs';
 import { contactWith } from '../src/player/collision.mjs';
 import { dungBang } from '../src/params/index.mjs';
 import { loadMapData } from '../src/map/load.mjs';
 import { buildMap, fallbackLayout } from '../src/map/build.mjs';
-import { createWorld } from '../src/core/index.mjs';
+import { createWorld, createStepper, advanceSim } from '../src/core/index.mjs';
+import { createPhuNap } from '../src/render/phu-nap.mjs';
 
 const DT = 1 / 50;
 const SO = {
@@ -51,6 +53,24 @@ const phat = (ctx, hit) => ctx.events.emit('hazard:hit', { id: 'h', pushMode: 'h
 const sang = { moveX: 1 };
 const ngam = { aimActive: true, aimX: 200, aimZ: 100 };
 const hop = (id, x, z, w, d, rotDeg = 0) => ({ id, shape: 'box', x, z, w, d, rotDeg });
+
+test('chờ hình giữ nguyên Oxy và giờ bay, mở màn thì chạy tiếp một bước', () => {
+  const main = readFileSync(new URL('../src/main.mjs', import.meta.url), 'utf8');
+  assert.ok(main.includes('advanceSim(stepper, seconds, ctx.debug?.paused || ctx.render.stats.cho, docInput)'));
+  const ctx = tao();
+  const phu = createPhuNap();
+  let buoc = 0;
+  const stepper = createStepper(() => { chay(ctx); buoc++; });
+  const oxy = ctx.player.oxygen;
+  for (let nay = 0; nay < 2000; nay += 250) {
+    advanceSim(stepper, 0.25, phu(ctx.map, nay, () => true));
+  }
+  assert.equal(buoc, 0);
+  assert.equal(ctx.player.oxygen, oxy);
+  advanceSim(stepper, DT, phu(ctx.map, 2000, () => false));
+  assert.equal(buoc, 1);
+  gan(ctx.player.oxygen, oxy - DT);
+});
 
 test('ca 1: choáng giữa lúc bay thì trôi theo Deceleration, không theo số tự hãm', () => {
   const ctx = tao();

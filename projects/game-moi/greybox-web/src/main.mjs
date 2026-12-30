@@ -342,7 +342,7 @@ async function main() {
     last = now;
     try {
       // Đứng thì vẫn đọc input để bỏ cú Dash hay E bấm trong lúc che màn.
-      advanceSim(stepper, seconds, ctx.debug?.paused, docInput);
+      advanceSim(stepper, seconds, ctx.debug?.paused || ctx.render.stats.cho, docInput);
       const t = stepper.alpha();
       const { size, yawDeg, pitchDeg, dragging } = ctx.camera;
       const cho = lerp(prev?.cam, ctx.camera, t);
