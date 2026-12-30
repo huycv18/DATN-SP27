@@ -62,14 +62,16 @@ export function nenTranh(khoa, viTri) {
 }
 // Hình màn menu (GD-194) gọi thẳng theo đường dẫn như logo, không qua bảng hình nên gói nhẹ không phải khai thêm.
 const tepMenu = (ten) => `menu/menu-${ten}.webp`;
-export const tepNenMenu = () => tepMenu(mayManCham() ? 'nen-nhe' : 'nen');
+// Điện thoại mật độ từ 2x dùng nền 1920, bản 1280 kéo lên là vỡ (GD-203).
+const tenNen = () => (mayManCham() && !(globalThis.devicePixelRatio >= 2) ? 'nen-nhe' : 'nen');
+export const tepNenMenu = () => tepMenu(tenNen());
 export function hinhMenu(ten, lop) {
   const e = document.createElement('img');
   Object.assign(e, { alt: '', className: lop, draggable: false, src: `anh/${tepMenu(ten)}` });
   return e;
 }
 /** Nền menu phủ cả màn: Home, Thế giới mới, Cách chơi, Cài đặt mở từ Home. */
-export const nenMenu = () => hinhMenu(mayManCham() ? 'nen-nhe' : 'nen', 'ui-nen-menu');
+export const nenMenu = () => hinhMenu(tenNen(), 'ui-nen-menu');
 /** Cùng tranh đó để vẽ lên canvas (trình chiếu). Chưa tải xong thì null. */
 export function anhNenMenu() {
   if (typeof Image === 'undefined') return null;

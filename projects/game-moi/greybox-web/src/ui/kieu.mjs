@@ -546,6 +546,7 @@ button.ui-phim-day{cursor:pointer;min-height:48px}
 .ui-nen-menu{position:absolute;top:0;left:calc(-1 * var(--ria,0px));width:calc(100% + 2 * var(--ria,0px));height:100%;object-fit:cover;object-position:100% 60%;z-index:-1;pointer-events:none}
 .ui-mo-dau>h1.menu-logo{left:var(--x);top:calc(var(--u)*305);width:calc(var(--u)*560);margin:0}
 .menu-logo .logo{display:block;width:100%;height:auto}
+.ui-nen-dong{position:absolute;z-index:-1;pointer-events:none}
 .menu-net{position:absolute;left:calc(var(--x) - var(--u)*27);top:calc(var(--u)*364);width:calc(var(--u)*617);height:calc(var(--u)*50);pointer-events:none}
 .cot-menu{position:absolute;left:var(--x);top:calc(var(--u)*462);display:flex;flex-direction:column;align-items:flex-start;--kk:calc(var(--u)*var(--k))}
 .nut-menu{--giua:calc(var(--u)*29);position:relative;display:flex;align-items:center;width:calc(var(--u)*520);min-height:calc(var(--u)*58);padding:0;font:inherit;font-size:calc(var(--u)*31);font-weight:500;line-height:1.25;text-align:left;color:var(--ui-trang);background:none;border:0;cursor:pointer}
