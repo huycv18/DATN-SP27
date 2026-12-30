@@ -276,7 +276,7 @@ Lead nới luật "không chỉ đường về". Vẫn LOCKED: không hiện Oxy
 | Hiện | Ngoài không gian, Oxy từ 50% trở xuống. Oxy hồi lên trên 50% thì tắt |
 | Chỉ tới | Đường thẳng tới cửa Ember (cửa tròn dưới sàn bến, hình đang phác), trong dấu là hình cửa. Có Beacon đã phát hiện và gần hơn cửa (đo thẳng) thì chỉ Beacon, trong dấu là hình Beacon |
 | Chỗ đặt | Một thẻ nhỏ có một mũi nhọn (tờ art-gd208-cong.png, Lead duyệt), quay quanh người mình theo hướng tính trên màn hình. Cách tâm người 70 px ở 750 x 260, đè HUD thì trượt vào gần người, không gần hơn 44 px. Không nằm ở mép màn |
-| Màu và nhịp | 50%: cam, nháy 1 lần mỗi giây. 25%: vàng, 2 lần. 10%: đỏ hồng, 3 lần. Hình giữ một, nhịp nhanh dần để đọc được không cần màu |
+| Màu và nhịp | 50%: cam, nháy 1 lần mỗi giây. 25%: vàng, 2 lần. 10%: đỏ hồng, 3 lần. Nháy giữa 60 và 100% độ đậm, không mờ hơn. Hình giữ một, nhịp nhanh dần để đọc được không cần màu |
 | Tắt khi | Đích đang chỉ đã nằm trong khung hình, trong xác Cinder (đường thẳng xuyên tường, gồm trận Scrapmaw), đang ngạt hoặc hết Oxy, đang giữ bám (HUD-20) |
 | Co-op | Mỗi người chỉ thấy dấu theo Oxy của mình. Đồng đội vẫn theo HUD-06 |
 | Giảm chuyển động | Không nháy, dấu to dần theo mức: 100%, 115%, 130% |
