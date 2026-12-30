@@ -22,7 +22,8 @@ def nan(c, Q, co_):      # đặt hình phẳng c vào bốn góc Q trên khung 
     return c.transform(co_, Image.PERSPECTIVE, np.linalg.solve(np.array(A, float), np.array(B, float)), Image.BICUBIC)
 P = lambda t, h: (177 + 900 * t, 1010 - 636 * t - 229 * h)      # điểm trên bảng ngoài trạm: t dọc bảng 0..1 (3,93 u), h cao (u). goc/bang-trong.webp vẽ ở 229 px mỗi u cao
 def bang(ten):      # bảng ngoài trạm (hình, chỗ đặt) và icon của món
-    b = lay("bang-trong", False); l = nan(chu_den(ten, 1000, 290), [P(.115, .99), P(.9, .99), P(.9, .4), P(.115, .4)], b.size); b.alpha_composite(l); h = b.getchannel("A").getbbox(); k = 108 * .5 ** .5 / 229; r = b.crop(h); r = co(r, r.width * k); o = Image.new("RGBA", ((r.width + 11) // 4 * 4, (r.height + 11) // 4 * 4)); o.alpha_composite(r, ((o.width - r.width) // 2, o.height - 4 - r.height))
+    # mặt vảy tối đi một nửa: để nguyên thì trùng màu nền sau trạm, trông như trong suốt
+    b = np.asarray(lay("bang-trong", False)).copy(); c = b[..., :3].astype("i4"); tim = (c[..., 2] > c[..., 0] + 30) & (c[..., 2] > c[..., 1] + 30); b[tim, :3] = b[tim, :3] * .5; b = Image.fromarray(b); l = nan(chu_den(ten, 1000, 290), [P(.115, .99), P(.9, .99), P(.9, .4), P(.115, .4)], b.size); b.alpha_composite(l); h = b.getchannel("A").getbbox(); k = 108 * .5 ** .5 / 229; r = b.crop(h); r = co(r, r.width * k); o = Image.new("RGBA", ((r.width + 11) // 4 * 4, (r.height + 11) // 4 * 4)); o.alpha_composite(r, ((o.width - r.width) // 2, o.height - 4 - r.height))
     i = lay("bang-icon"); f = co(chu_den(ten[0], 330, 400), i.width * .46); i.alpha_composite(f, ((i.width - f.width) // 2, round(i.height * .54 - f.height / 2)))
     return o, icon(i), l.crop(h)
 def icon(i): i = co(i, i.width * 122 / max(i.size)); q = Image.new("RGBA", (128, 128)); q.alpha_composite(i, ((128 - i.width) // 2, (128 - i.height) // 2)); return q
