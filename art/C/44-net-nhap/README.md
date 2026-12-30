@@ -62,3 +62,18 @@ Mục 5 (vòng quanh thân con đang ra đòn): bỏ dòng `ring()` trong `song.
 ## Đề xuất thêm, chưa trình Lead
 
 - **Vòng sóng khi sửa xong khoang** (`render/vfx.mjs`, hàm `Wave`, dùng cho `room_wave`, `room_wave_echo`, `machine_ring`): chín cung đứt viền mực, chỉ phát một lần. Cùng kiểu nét nháp. Hướng thay: mảng sáng nét cọ quét ra, như sóng nổ trong phim mở đầu (hàm `quet_co` ở `47-phim-mo-dau/canh5.py`). Sửa hàm này là đổi mọi hiệu ứng dùng Shape Wave, nên phải soi từng cái.
+
+## Thêm hai món cho bản 161 (GDM giao 2026-12-30), tờ soi `to-161.png`
+
+### Sửa xong khoang (`room:repaired`)
+
+Code vẽ ở `sang-phong.mjs`, chép vào `src/render/`, không có hình. Đã chạy thử trong game ở KH04, KH05, PC và 750 x 260.
+
+1. `phongVuaSua` ở `hieu-ung-canh.mjs`: bỏ ba lượt phát `room:repaired`, `room:wall` và dòng `machine_ring` của `machine:on` (vòng đứt và các thanh xanh ở vách, cùng họ nét nháp). Giữ tia lửa và hơi nước ở máy. Thay bằng ghi `{ dinh, cua, luc }`: `dinh` lấy từ `nocPhong(kh, kh)`, `cua` từ `cuaPhong(dinh, nocPhong('HUB', 'HUB').dinh)`.
+2. `tram/ve.mjs`: gọi `veSangPhong(g, cam, s, giây từ lúc sửa, giamChuyenDong())` ngay sau `anhSang.phu` và `giuNguoi`, trước `sauCanh`.
+3. `anh-sang.mjs`, hàm `chon`, dòng `bat`: thay `(i / s.den.length) * 1.2` bằng `lucToi(dinh, cua, d.x, d.z)`. Đèn gần cửa bật trước, đúng lúc vũng sáng đi tới. Đèn cuối bật xong ở 1,15 giây.
+4. Giảm chuyển động: cả phòng sáng dần rồi dịu lại, không vệt chạy, không hạt bụi.
+
+### Đồ nhặt và phao tập
+
+`xuat/ngam-nho-cam.webp`, 256 x 256, 216 px bằng 1 u. Cùng cách đặt với `ngam-cam`, chỉ đổi mã hình trong lời gọi `veDich` ở `src/tools/index.mjs` khi đích là đồ nhặt (tut.t04) hoặc phao (tut.ban). Chỉ món đang được chỉ có ngàm, món bên cạnh không có, nên nhiều món gần nhau vẫn gọn. Chỗ đứng trên sàn vẫn dùng `ngam-cam`.
