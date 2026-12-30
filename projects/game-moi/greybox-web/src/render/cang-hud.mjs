@@ -489,18 +489,18 @@ export const tenGon = (ten) => ten.replace(/^Hàng (.)/, (_, c) => c.toUpperCase
 function hangCho(g, x, y, v, rong) {
   thanhKienNhan(g, x + 16, y - 5, rong - (nac(v.ti) === 1 ? 68 : 32), v.ti);
 }
-function duoiNutViec(canvas, w, h, khe) {
+function duoiNutViec(canvas, h, khe) {
   const nut = canvas?.getBoundingClientRect && globalThis.document?.querySelector('.dt button.viec')?.getBoundingClientRect();
   if (!nut?.width) return null;
   const c = canvas.getBoundingClientRect(), k = SCREEN_W / c.width;
-  return { x: (nut.right - c.left) * k - w, y: Math.min((nut.bottom - c.top) * k + khe, SCREEN_H - h) };
+  return { x: (nut.left - c.left) * k, w: nut.width * k, y: Math.min((nut.bottom - c.top) * k + khe, SCREEN_H - h) };
 }
 
-function theViecDt(g, x, y, v) {
-  nen(g, x, y, THE_DT, 92);
-  chu(g, v.ten, x + 14, y + 22, { dam: 700 });
-  thanhNgang(g, x + 14, y + 40, THE_DT - 28, v.ti);
-  chu(g, v.ghi, x + 14, y + 72, { mau: MAU.chuPhu });
+function theViecDt(g, x, y, v, w = THE_DT) {
+  nen(g, x, y, w, 92);
+  chu(g, v.ten, x + 14, y + 22, { dam: 700, rong: w - 28 });
+  thanhNgang(g, x + 14, y + 40, w - 28, v.ti);
+  chu(g, v.ghi, x + 14, y + 72, { mau: MAU.chuPhu, rong: w - 28 });
 }
 
 // Hình riêng từng dịch vụ, nét vẽ trong ô -1..1: tia điện, tấm vỏ nứt, nhịp tín hiệu.
@@ -788,8 +788,8 @@ export function veChuCang(g, cam, ctx, tauO, tayO = null, duoiNguoi = (ve) => ve
     return { x, y, yDt, w };
   })();
   // Bảng mở khóa trên điện thoại nằm ở cạnh phải ngay dưới nút đang giữ, không đè sàn (Art Lead, GD-210). Không đo được nút thì đứng cạnh dock.
-  const duoi = dt && m.the?.cho === 'dock' ? duoiNutViec(g.canvas, choViec.w, 92 * fThe, 4 * px) : null;
-  if (duoi) chan.push({ l: duoi.x, t: duoi.y, r: duoi.x + choViec.w, b: duoi.y + 92 * fThe });
+  const duoi = dt && m.the?.cho === 'dock' ? duoiNutViec(g.canvas, 92 * fThe, 4 * px) : null;
+  if (duoi) chan.push({ l: duoi.x, t: duoi.y, r: duoi.x + duoi.w, b: duoi.y + 92 * fThe });
   const giuCho = duoi ?? (dt && choViec && xep(trongMan(choViec.x, choViec.w), choViec.yDt, choViec.w, 92 * fThe));
   // Điện thoại đang hiện bảng mở khóa: đơn của dock đó thu về nhãn nhỏ, bỏ dòng chữ đỏ, khỏi chồng ba thứ lên nhau (GD-210).
   const moKhoa = dt && m.the?.cho === 'dock' ? m.the.i : null;
@@ -972,7 +972,7 @@ export function veChuCang(g, cam, ctx, tauO, tayO = null, duoiNguoi = (ve) => ve
   m.popup = popup;
 
   if (m.the) {
-    if (dt) phong(g, giuCho.x, giuCho.y, fThe, (a, b) => theViecDt(g, a, b, m.the));
+    if (dt) phong(g, giuCho.x, giuCho.y, fThe, (a, b) => theViecDt(g, a, b, m.the, duoi ? duoi.w / fThe : THE_DT));
     else theViec(g, trongMan(choViec.x, THE_VIEC), trongCao(choViec.y, 120), m.the);
   }
 
