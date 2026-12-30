@@ -23,7 +23,7 @@ export const MAU = {
   nenTram: '#21204A',       // nền trời của tranh trạm, lót chỗ tranh dịch xuống
   kgTui: '#6C78C8', kgTuiSang: '#CFD6F2', kgCamSang: '#FFD9B0', // ruột nút túi trên điện thoại, mép sáng khi thường và khi cam
   nenHud: 'rgba(18,18,54,0.76)', // nền thẻ HUD trên cảnh
-  menuNen: '#07091E', menuPhu: '#B0B0CC', menuChon: '#FBA526', // màn menu (art/C/40-menu-chinh), chữ thường dùng trang
+  menuNen: '#07091E', menuPhu: '#C9C9DE', menuChon: '#FBA526', // màn menu (art/C/40-menu-chinh), chữ thường dùng trang
 };
 
 // Cỡ ở khung thiết kế 1920 x 1080. Lề màn đầy và hộp 3%, HUD 5% (đặt trong kieu.mjs).
@@ -78,3 +78,6 @@ export const bienCss = () => [
 // Ánh sáng chuyển động trên menu (GD-200), dạng 'r,g,b' để pha độ trong.
 export const SANG_MENU = { hat: '127,245,224', tiaQuang: '150,220,255', tia: '191,233,255' };
 export const pha = (mau, a) => `rgba(${mau},${a})`;
+
+// Viền neon thẻ chọn nhân vật (GD-201), lấy đúng màu người trên poster (art/C/42-poster-nguoi/ghep.py).
+export const MAU_THE = { viet: '#F26B1D', niamh: '#D6309B', jonas: '#1FB5D6', mei: '#D8E21F' };

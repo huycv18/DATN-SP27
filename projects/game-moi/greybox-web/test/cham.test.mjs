@@ -702,11 +702,11 @@ test('GD-187: màn 750 x 260 (iPhone ngang trong Safari), thẻ mục tiêu né 
   assert.match(cham, /\.dt-muc span\{[^}]*-webkit-line-clamp:2/);
   assert.match(cham, /\.dt-muc\.mo span\{display:block\}/);
   assert.match(cham, /closest\?\.\('\.ui-the-muc-tieu,\.dt-muc'\)\?\.classList\.toggle\('mo'\)/);
-  // Màn mở đầu 750x260 (GD-194, GD-200): năm dòng menu đứng trên vạch Home, dòng đầu 44 px, còn lại 39 px.
+  // Màn mở đầu 750x260 (GD-202, bố cục A): năm dòng menu, mọi dòng 40 px, lấn vạch Home không quá 3 px.
   const thap194 = doc('kieu.mjs').split('@media (max-height:360px){')[1].split('\n}')[0];
   const dinh = so(thap194, /\.cot-menu\{top:calc\(var\(--u\)\*(\d+)\)/);
-  assert.equal(so(thap194, /\.nut-menu\.muc-dau\{[^}]*min-height:calc\(var\(--u\)\*(\d+)\)/), 44);
-  assert.ok(dinh + 44 + 4 * so(thap194, /\.nut-menu\{[^}]*min-height:calc\(var\(--u\)\*(\d+)\)/) <= h - 21, 'năm dòng menu vừa trên vạch Home');
+  assert.equal(so(thap194, /\.nut-menu\.muc-dau\{[^}]*min-height:calc\(var\(--u\)\*(\d+)\)/), 40);
+  assert.ok(dinh + 40 + 4 * so(thap194, /\.nut-menu\{[^}]*min-height:calc\(var\(--u\)\*(\d+)\)/) <= h - 18, 'năm dòng menu vừa màn');
   // World Map: ba nút phóng to, thu nhỏ, chú giải không chồng nhau, nằm trên nút "Đóng bản đồ" và dưới mép trên.
   const banDo = doc('man/ban-do.mjs');
   const chua = so(banDo, /safe-area-inset-bottom\) \+ (\d+)px/);

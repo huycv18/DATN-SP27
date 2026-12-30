@@ -3,10 +3,11 @@
 import { el, nut, xacNhan, thanhDay, phimDay } from '../bo.mjs';
 import { MO_DAU, CACH_CHAM } from '../../data/chi-dan.mjs';
 import { NHAN_VAT, nhanVat, datCaiDat, giamChuyenDong, mayCham, mayManCham } from '../../data/cai-dat.mjs';
-import { hinhMan, hinhMenu, nenMenu } from '../hinh-vat.mjs';
+import { hinhMenu, nenMenu } from '../hinh-vat.mjs';
 import { laFocus, bangPhim, veLai } from './chung.mjs';
 import { moCaiDat } from './cai-dat.mjs';
 import { menuDong } from '../menu-dong.mjs';
+import { MAU_THE } from '../mau.mjs';
 
 export const id = 'mo-dau';
 
@@ -114,9 +115,10 @@ function theGioiMoi(mo, lam, sang) {
     lam.choiMoi?.();
   };
   const the = NHAN_VAT.map(([ma, ten]) => {
-    const b = el('button', 'the-nguoi', [hinhMan(`dung-${ma}`, 'nguoi'), el('b', null, `${ten} ${DAU_NGUOI[ma]}`)]); // rê chuột không đổi lựa chọn
+    const b = el('button', 'the-nguoi', [hinhMenu(`poster-${ma}${mayManCham() ? '-nhe' : ''}`, 'nguoi'), el('b', null, [`${ten} `, el('i', null, DAU_NGUOI[ma])])]); // rê chuột không đổi lựa chọn
     b.type = 'button';
     b.dataset.khoa = ma;
+    b.style?.setProperty('--mau', MAU_THE[ma]);
     const danh = () => {
       chon = ma;
       for (const k of b.parentElement?.children ?? []) { k.classList.toggle('dang-chon', k === b); k.setAttribute('aria-pressed', String(k === b)); }
