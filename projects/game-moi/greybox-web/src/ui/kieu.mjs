@@ -706,7 +706,13 @@ html .ui-goc .ui-man-lop .ui-cb.gon .ui-ly-do{font-size:calc(12px*var(--px))}
 html .ui-goc .ui-man-lop .ui-cb.gon .ui-cb-khoa{min-width:calc(92px*var(--px));gap:calc(2px*var(--px));font-size:calc(12px*var(--px));line-height:1.2}
 html .ui-goc .ui-man-lop .ui-cb.gon .ui-cb-khoa .dau{width:calc(20px*var(--px));height:calc(20px*var(--px))}
 /* Bong bóng hướng dẫn đứng bên trái, chừa nút Quay lại. */
-html .ui-goc.dt-may:has(.ui-cb.gon)>.ui-chi-dan{left:calc(max(32px,env(safe-area-inset-left))*var(--px));transform:none;bottom:calc(10px*var(--px))}
+html .ui-goc.dt-may:has(.ui-cb.gon)>.ui-chi-dan{left:calc(max(32px,env(safe-area-inset-left))*var(--px));transform:none;bottom:calc(10px*var(--px));max-width:calc(100% - (max(32px,env(safe-area-inset-left)) + max(32px,env(safe-area-inset-right)) + 385px)*var(--px));white-space:normal;text-align:center} /* 385: cột Sẽ nạp và nút Quay lại */
+/* Hộp "Mở bán?" trên điện thoại: chữ theo px thật, không theo khung 1920. */
+html .ui-goc.dt-may:has(.ui-cb.gon) .ui-hop{width:calc(360px*var(--px));gap:calc(8px*var(--px));padding:calc(14px*var(--px));font-size:calc(14px*var(--px))}
+html .ui-goc.dt-may:has(.ui-cb.gon) .ui-hop h2{font-size:calc(17px*var(--px))}
+html .ui-goc.dt-may:has(.ui-cb.gon) .ui-hop .ui-nut{min-width:calc(120px*var(--px));min-height:calc(48px*var(--px));font-size:calc(14px*var(--px))}
+/* Màn rất thấp (GD-187, 750 x 260): câu hướng dẫn ở cảng một dòng, không che thẻ và nhãn Ô cất. */
+@media (max-height:300px){html.cham .ui-goc.dt-may .ui-cang-goi,html.cham .ui-goc.dt-may>.ui-chi-dan[data-o=cang]{width:max-content;max-width:calc(340px*var(--px))}} /* 340: còn lại bên phải thực đơn ở 750 px */
 
 /* HUD cảng */
 .ui-cang-menu{position:absolute;left:96px;bottom:54px;padding:14px 16px}

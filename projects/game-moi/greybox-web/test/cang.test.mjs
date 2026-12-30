@@ -178,6 +178,17 @@ test('điện thoại 962 x 325: mọi chữ trong cảnh đủ 14 px thật, th
     assert.equal(dock.the.length, 7); // sáu thẻ và bảng máy
     dock.the.forEach((a, i) => dock.the.slice(i + 1).forEach((b) => assert.ok(!(Math.min(a.x + a.w, b.x + b.w) > Math.max(a.x, b.x) && Math.min(a.y + a.h, b.y + b.h) > Math.max(a.y, b.y)), JSON.stringify([a, b]))));
     for (const r of dock.the) assert.ok(r.y >= 0 && r.y + r.h <= 1080, JSON.stringify(r));
+    // GD-187: iPhone trong Safari còn 750 x 260. Thẻ thu 82%, kể cả thẻ giữ nút làm mát, vẫn không đè nhau.
+    Object.assign(globalThis, { innerWidth: 750, innerHeight: 260 });
+    datRong(2 * Math.round((750 * 1080) / 260 / 2));
+    t.prompt = { type: 'cool' };
+    const thap = ve().the;
+    assert.equal(thap.length, 8); // sáu thẻ, bảng máy, thẻ làm mát
+    assert.ok(thap.some((r) => Math.abs(r.w - 240 * 0.7 * (1080 / 260) * 0.82) < 1), JSON.stringify(thap));
+    thap.forEach((a, i) => thap.slice(i + 1).forEach((b) => assert.ok(!(Math.min(a.x + a.w, b.x + b.w) > Math.max(a.x, b.x) && Math.min(a.y + a.h, b.y + b.h) > Math.max(a.y, b.y)), JSON.stringify([a, b]))));
+    Object.assign(globalThis, { innerWidth: 962, innerHeight: 325 });
+    datRong(2 * Math.round((962 * px) / 2));
+    t.prompt = null;
     // GD-186: chưa có Linh thì tàu chỉ có bong bóng, một tàu một popup: không thẻ đơn, không số giây (còn mỗi bảng máy).
     const dichVu = t.docks.map((d) => d.ship.service);
     t.docks.forEach((d) => { d.ship.service = null; });
