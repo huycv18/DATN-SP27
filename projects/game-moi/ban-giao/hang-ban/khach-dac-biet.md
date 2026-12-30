@@ -2,13 +2,13 @@
 
 PROPOSED, gd-story soạn, chờ Lead đọc. Chưa sửa cot-truyen.md. Món và độ khó chờ gd-quan.
 
-## Khách VIP: Fizzo và Dobu (Lead chốt 2026-12-30: "nhại rõ hơn, làm cả hai")
+## Khách VIP: Elonko và Trumbo (Lead chốt 2026-12-30: "nhại rõ hơn, làm cả hai", tên Elonko và Trumbo)
 
-PROPOSED, gd-story soạn lại theo GD-195, chờ Lead đọc. Chưa vào game, chưa lồng tiếng. Moa, Nuri, Hoku cất nguyên ở phần sau.
+PROPOSED, gd-story soạn lại theo GD-195, chờ Lead đọc. Bản giao Dev có chỗ giữ chỗ tên: [loi-khach-vip-dev.md](loi-khach-vip-dev.md). Chưa vào game, chưa lồng tiếng. Moa, Nuri, Hoku cất nguyên ở phần sau.
 
 Cả hai là Oru mới giàu, nhân vật gốc. Chỉ nhại tính cách và đồ vật: không tên, mặt, câu cửa miệng, logo, công ty hay chính trị thật.
 
-| | A. Fizzo | B. Dobu |
+| | A. Elonko | B. Trumbo |
 |---|---|---|
 | Kiểu người | Trùm tên lửa: hẹn "năm sau" mãi, nổ vẫn là thành công, cái gì cũng đòi mua | Vua chốt kèo: cái gì cũng to nhất, kèo nào cũng thắng, gắn tên lên mọi thứ |
 | Nói muốn | Lõi đẩy mạnh nhất bãi vỡ | Một thứ to nhất |
@@ -17,32 +17,32 @@ Cả hai là Oru mới giàu, nhân vật gốc. Chỉ nhại tính cách và đ
 | Món | Lõi đẩy đặt riêng: 1 Arc Eel, 3 đồ Trái Đất, 1 bo mạch | Đề xuất: bảng tên khổng lồ chịu nhiệt (Skitter Ray 3 sao, mảnh vỏ), gd-quan quyết |
 | Nhận xong | Bớt bán vé, mỗi lần nổ lại mang bản vẽ tới hỏi Ingrid | Ghé chỉ để ngồi, vẫn cãi là mình ghé vì làm ăn |
 
-### A. Fizzo
+### A. Elonko
 
-Ngoại hình cho họa sĩ: Oru lùn tròn, đội mũ bay quá khổ, mặt và râu cháy đen một bên, đeo xấp vé quanh cổ, sau lưng là đuôi tên lửa còn bốc khói.
+Ngoại hình cho họa sĩ: Oru lùn tròn, đội mũ bay quá khổ, mặt và râu cháy đen một bên, vé nhét trong túi áo, thòi cả ra mép, sau lưng là đuôi tên lửa còn bốc khói.
 
 Cảnh lần đầu:
 
 | Ai | Lời |
 |---|---|
-| Fizzo | Năm sau tới Solace! Năm ngoái cũng hẹn năm sau, vé vẫn xài được! |
+| Elonko | Năm sau tới Solace! Năm ngoái cũng hẹn năm sau, vé vẫn xài được! |
 | Linh | Tàu ông vừa húc vô bến kìa. |
-| Fizzo | Tàu tự lái đó! Nó tự tìm ra bến. Tìm hơi mạnh. |
-| Fizzo | Đuôi cháy hả? Thành công ngoài dự kiến, lần thứ mười bảy! |
-| Fizzo | Trạm này được. Fizzo mua. Mua luôn đèn, luôn cái ghế cô đang ngồi. |
-| Fizzo | Chưa bán hả? Vậy bán Fizzo cái lõi đẩy mạnh nhất bãi. |
+| Elonko | Tàu tự lái đó! Nó tự tìm ra bến. Tìm hơi mạnh. |
+| Elonko | Đuôi cháy hả? Thành công ngoài dự kiến, lần thứ mười bảy! |
+| Elonko | Trạm này được. Elonko mua. Mua luôn đèn, luôn cái ghế cô đang ngồi. |
+| Elonko | Chưa bán hả? Vậy bán Elonko cái lõi đẩy mạnh nhất bãi. |
 | Ingrid | Ống xả lắp ngược. Đừng lắp thêm gì mạnh vào đó. |
 
 Cảnh nhận hàng:
 
 | Ai | Lời |
 |---|---|
-| Fizzo | Mạnh chưa? Nói mạnh đi. Ở nhà ai cũng nói mạnh. |
+| Elonko | Mạnh chưa? Nói mạnh đi. Ở nhà ai cũng nói mạnh. |
 | Ingrid | Mạnh. Lắp vào ống ngược thì ông bay tới Solace thành từng miếng. |
-| Fizzo | ...Chưa ai nói với Fizzo chữ "ngược". |
+| Elonko | ...Chưa ai nói với Elonko chữ "ngược". |
 | Ingrid | Lật lại. Siết bốn con ốc. Đừng dùng vé làm gioăng. |
-| Fizzo | Nó chạy! Nó không nổ! Fizzo hơi thất vọng. |
-| Fizzo | Năm sau tới mỏ quặng gần đây. Năm sau thiệt. Cô nhắc Fizzo nha. |
+| Elonko | Nó chạy! Nó không nổ! Elonko hơi thất vọng. |
+| Elonko | Năm sau tới mỏ quặng gần đây. Năm sau thiệt. Cô nhắc Elonko nha. |
 
 Khi cảnh chạy qua loa trạm (tối không bán), đổi hai câu cần nhìn thấy: Linh "Trạm báo có tàu vừa húc vô bến.", Ingrid "Nghe tiếng là biết. Ống xả lắp ngược. Đừng lắp thêm gì mạnh."
 
@@ -50,78 +50,78 @@ Ghé khi trạm chưa có món (mỗi lần một câu):
 
 | Ai | Lời |
 |---|---|
-| Fizzo | Chưa có? Tốt! Fizzo cũng chưa sửa xong vụ nổ hôm qua. Năm sau sửa. |
-| Fizzo | Fizzo không giục. Fizzo chỉ bán trước vé ngày giao hàng. |
-| Fizzo | Bán trạm cho Fizzo đi, Fizzo tự làm. Hai tuần xong. Chắc vậy. |
+| Elonko | Chưa có? Tốt! Elonko cũng chưa sửa xong vụ nổ hôm qua. Năm sau sửa. |
+| Elonko | Elonko không giục. Elonko chỉ bán trước vé ngày giao hàng. |
+| Elonko | Bán trạm cho Elonko đi. Hai tuần là xong món. Chắc vậy. |
 
 Ghé sau khi đã xong:
 
 | Ai | Lời |
 |---|---|
-| Fizzo | Ba ngày không nổ! Khách tưởng Fizzo nghỉ làm. |
-| Fizzo | Fizzo bật tự lái, nó đậu đúng bến luôn! ...Bến của người ta. |
-| Fizzo | Fizzo hỏi ống này lắp chiều nào. Fizzo biết hỏi rồi đó! |
+| Elonko | Ba ngày không nổ! Khách tưởng Elonko nghỉ làm. |
+| Elonko | Elonko bật tự lái, nó đậu đúng bến luôn! ...Bến của người ta. |
+| Elonko | Elonko hỏi ống này lắp chiều nào. Elonko biết hỏi rồi đó! |
 
 Một dòng trong Sổ tay:
 
-> Fizzo. Phóng 18 lần, thành công 18 lần. Tới nơi: năm sau.
+> Elonko. Phóng 18 lần, thành công 18 lần. Tới nơi: năm sau.
 
 Nhịp trong cảnh nhận, trước câu "Nó chạy!" (món có đồ Trái Đất):
 
 | Ai | Lời |
 |---|---|
 | Linh | Người Trái Đất cũng từng nổ rất nhiều tên lửa rồi mới bay được. |
-| Fizzo | Họ bán vé trước không? |
+| Elonko | Họ bán vé trước không? |
 | Linh | ...Có người bán. |
-| Fizzo | Thầy! |
+| Elonko | Thầy! |
 
-### B. Dobu
+### B. Trumbo
 
-Ngoại hình cho họa sĩ: Oru to bè, tóc vàng vuốt dựng như ngọn sóng, cà vạt dài chấm đất, áo vai rộng gấp đôi người, tàu mạ vàng tróc sơn đề tên DOBU thật to.
+Ngoại hình cho họa sĩ: Oru to bè, tóc vàng vuốt dựng như ngọn sóng, cà vạt dài chấm đất, áo vai rộng gấp đôi người, tàu mạ vàng tróc sơn đề tên TRUMBO thật to.
 
 Cảnh lần đầu:
 
 | Ai | Lời |
 |---|---|
-| Dobu | Dobu tới rồi! Cuộc cập bến lớn nhất lịch sử. Ai cũng nói vậy. |
+| Trumbo | Trumbo tới rồi! Cuộc cập bến lớn nhất lịch sử. Ai cũng nói vậy. |
 | Linh | Ai đâu? Tối nay bến trống mà. |
-| Dobu | Trống kỷ lục! Trạm nhỏ quá, sơn chữ DOBU lên là to liền. |
-| Dobu | Dobu cần thứ to nhất. To hơn cái to nhất hôm qua, cũng của Dobu. |
+| Trumbo | Trống kỷ lục! Trạm nhỏ quá, sơn chữ TRUMBO lên là to liền. |
+| Trumbo | Trumbo cần thứ to nhất. To hơn cái to nhất hôm qua, cũng của Trumbo. |
 | Ingrid | Hai trăm Tally. |
-| Dobu | Hai trăm? Xúc phạm! Bốn trăm! Ha, Dobu lại thắng. Thắng đậm! |
+| Trumbo | Hai trăm? Xúc phạm! Bốn trăm! Ha, Trumbo lại thắng. Thắng đậm! |
 
 Cảnh nhận hàng:
 
 | Ai | Lời |
 |---|---|
-| Dobu | To thật! Không lọt cửa tàu Dobu luôn. Tuyệt! Tên nó là Dobu. |
-| Dobu | Trả gấp đôi. Giờ thì mấy người phải thích Dobu gấp đôi. |
+| Trumbo | To thật! Không lọt cửa tàu luôn. Tuyệt! Tên nó là Trumbo. |
+| Trumbo | Trả gấp đôi. Giờ thì mấy người phải thích Trumbo gấp đôi. |
 | Ingrid | Tiền thừa cầm về. Tôi không bán cái đó. |
-| Dobu | Vậy... mấy người ghét Dobu hả? |
+| Trumbo | Vậy... mấy người ghét Trumbo hả? |
 | Linh | Ghét thì ai nấu cho ông ăn? Ngồi xuống đi, canh nguội bây giờ. |
-| Dobu | Canh này nhỏ quá. ...Cho Dobu chén nữa. |
+| Trumbo | Canh này nhỏ quá. ...Cho Trumbo chén nữa. |
 
 Ghé khi trạm chưa có món (mỗi lần một câu):
 
 | Ai | Lời |
 |---|---|
-| Dobu | Chưa có? Dobu chờ được. Dobu chờ giỏi nhất, chưa ai chờ vậy. |
-| Dobu | Dobu sơn tên sẵn lên chỗ sẽ để nó rồi. Sơn lớn. Đừng chùi. |
-| Dobu | Làm lâu cũng được. Dobu tuyên bố trước: vụ này Dobu thắng rồi. |
+| Trumbo | Chưa có? Trumbo chờ giỏi nhất, chưa ai chờ giỏi vậy. |
+| Trumbo | Trumbo sơn tên sẵn lên chỗ sẽ để nó rồi. Sơn lớn. Đừng chùi. |
+| Trumbo | Làm lâu cũng được. Trumbo tuyên bố trước: vụ này Trumbo thắng rồi. |
 
 Ghé sau khi đã xong:
 
 | Ai | Lời |
 |---|---|
-| Dobu | Dobu khoe khắp bãi. Họ hỏi to cỡ nào. Dobu nói: to hơn. |
-| Dobu | Dobu ghé vì làm ăn. Canh chín chưa? Làm ăn là phải có canh. |
-| Dobu | Cái chén này Dobu không đề tên đâu. ...Đề nhỏ thôi. |
+| Trumbo | Trumbo khoe khắp bãi. Họ hỏi to cỡ nào. Trumbo nói: to hơn. |
+| Trumbo | Trumbo ghé vì làm ăn. Canh chín chưa? Làm ăn là phải có canh. |
+| Trumbo | Cái chén này Trumbo không đề tên đâu. ...Đề nhỏ thôi. |
 
 Một dòng trong Sổ tay:
 
-> Dobu. Nhiều thứ to nhất. Thích một chén canh cỡ thường.
+> Trumbo. Nhiều thứ to nhất. Thích một chén canh cỡ thường.
 
-Dấu hiệu để tự hiểu: Fizzo nhìn quanh chờ người khen trước khi tự cười. Dobu hạ giọng khi không nói về tiền, và lần sau tới sớm hơn giờ hẹn.
+Dấu hiệu để tự hiểu: Elonko nhìn quanh chờ người khen trước khi tự cười. Trumbo hạ giọng khi không nói về tiền, và lần sau tới sớm hơn giờ hẹn.
 
 ## Cất lại: Moa, Nuri, Hoku
 
