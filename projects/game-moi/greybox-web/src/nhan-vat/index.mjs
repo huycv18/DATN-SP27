@@ -3,7 +3,7 @@
 import { taoDoNghe } from './khoi.mjs';
 import { VIEN } from './mau.mjs';
 import { dangCua, tronDang, congXung, datDang, gocMat, DANG_THANG } from './dang.mjs';
-import { NGUOI, NPC_3D, HINH, dungModel } from './dung.mjs';
+import { NGUOI, NPC_3D, HINH, dungModel, coModelCua } from './dung.mjs';
 import { createBuoc } from './buoc.mjs';
 import { dungNguoiDa, coDa } from './dung-da.mjs';
 import { createDongTac } from './dong-tac.mjs';
@@ -65,6 +65,10 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
   const doNPCs = {}; // món NPC để lại: cờ lê của Ingrid
   try { doNPCs.ingrid = await napAnh('ingrid-colle'); } catch { /* thiếu thì thôi món đó */ }
   const npc = new Map(); // id -> { dang, luc, dien, dongTac, tam }
+  let meshy = null; // GD-197: mẫu Niamh thử, tắt mặc định
+  if (new URLSearchParams(globalThis.location?.search ?? '').get('niamh3d') === '1') {
+    try { meshy = await (await import('./meshy.mjs')).taoNiamhMeshy(T, coModelCua('niamh')); } catch (err) { console.warn(`Không dựng được Niamh Meshy: ${err.message}`); }
+  }
   gl.outputColorSpace = T.LinearSRGBColorSpace; // màu trong shader đã là màu hiện ra, không đổi thêm
   gl.setClearColor(0, 0);
   gl.setSize(512, 512, false); // cỡ hay dùng nhất
@@ -72,6 +76,7 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
   if (gl.debug) gl.debug.checkShaderErrors = false; // hỏi lỗi shader bắt trình duyệt dừng chờ card, khựng 0,2 giây lần đầu ra ngoài
   const k = taoDoNghe(T);
   const canh = new T.Scene();
+  if (meshy) for (const m of Object.values(meshy.mau)) { m.goc.visible = false; canh.add(m.goc); }
   const ong = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 20);
   let NUA = NUA_TRON;
   const kho = new Map();
@@ -128,13 +133,17 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
   const khongCam = (m) => { ['P', 'T'].forEach((s, i) => m.khop[`hong${s}`].position.copy(m.hongCho[i])); };
 
   // Chụp model ở góc camera của game, thêm viền ngoài. Trả canvas vuông cạnh px, tâm là điểm cao 0,5 u trên đầu trục.
-  function chup(id, bo, dang, { yawDeg, pitchDeg, px, vien, ngat = 0, sung = null, da = false }) {
+  function chup(id, bo, dang, { yawDeg, pitchDeg, px, vien, ngat = 0, sung = null, da = false, thay = null }) {
     const m = lay(id, bo, da);
+    for (const l of m.luoi ?? []) l.visible = !thay; // mẫu thử thế thân, súng và chỗ đặt súng vẫn của bộ xương đang có
+    if (meshy) for (const x of Object.values(meshy.mau)) x.goc.visible = x === thay;
     if (!da) datDang(m, dang); // bản có xương đã đặt dáng ở dong-tac.mjs
     if (m.sung) { if (sung && camSung) m.dangCam = camSung.sau(m, dang, sung); else { for (const g of Object.values(m.sung)) g.visible = false; m.dangCam = null; if (!da) khongCam(m); } if (da) datPhu(m); }
     if (ong.right !== NUA) { Object.assign(ong, { left: -NUA, right: NUA, top: NUA, bottom: -NUA }); ong.updateProjectionMatrix(); }
     k.datNgat(ngat);
     k.datNet(Math.max(0.0028, (NUA * 2 * 1.5) / px) / m.cao);
+    thay?.datNet(Math.max(0.0028, (NUA * 2 * 1.5) / px));
+    thay?.datNgat(ngat);
     const [a, b] = [yawDeg * RAD, pitchDeg * RAD];
     // Trục Z của game ngược với three.js.
     ong.position.set(-Math.sin(a) * Math.cos(b) * 8, 0.5 + Math.sin(b) * 8, Math.cos(a) * Math.cos(b) * 8);
@@ -263,7 +272,7 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
       NUA = cam3d ? NUA_SUNG : NUA_TRON;
       const canhMan = NUA * 2 * PX_U * cam.scale();
       const px = Math.min(1024, Math.max(64, Math.ceil((canhMan * NET) / 32) * 32));
-      const hinh = chup(id, bo, dang, { yawDeg: cam.yawDeg, pitchDeg: cam.pitchDeg, px, vien: (2.2 * px) / canhMan, ngat: pl.mode === 'suffocating' ? 0.45 : 0, sung: cam3d, da });
+      const hinh = chup(id, bo, dang, { yawDeg: cam.yawDeg, pitchDeg: cam.pitchDeg, px, vien: (2.2 * px) / canhMan, ngat: pl.mode === 'suffocating' ? 0.45 : 0, sung: cam3d, da, thay: id === 'niamh' ? meshy?.dat(bo, pl, dt) : null });
       const p = cam.toScreen(pl.x, pl.z, 0.5);
       const cu = g.globalAlpha;
       g.globalAlpha = cu * alpha;
