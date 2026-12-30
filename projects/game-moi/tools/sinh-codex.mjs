@@ -14,6 +14,8 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 export const TABS = ['Vật phẩm', 'Điểm khai thác', 'Driftlife', 'Thương nhân', 'Trạm và nâng cấp', 'Nhân vật và trạng thái'];
 export const COT = ['STT', 'Loại', 'Tên', 'Tên tiếng Anh', 'Lời trong game', 'Nguồn nhận', 'Công thức', 'Dùng cho', 'Ảnh'];
 const LOI_TOI_DA = 200;
+// Mã hoặc ghi chú nội bộ không được lọt vào cột người chơi đọc.
+const MA_THO = /\b[A-Z]{2,4}(?:-[A-Z0-9]+)+|\bTBD|chưa cấp mã|\.md\b|\bgd-|\bK\d{1,2}\b|\bMM\d/;
 
 // ---------- Đọc và làm sạch ----------
 const nhanMvp = (s) => /\bMVP\b/.test(s) && !/Sau MVP/.test(s);
@@ -48,7 +50,7 @@ function nap(goc) {
 }
 
 // Bảng ID sang tên (ID chỉ để tra, không in ra).
-const UPG = { OXY: 'Bình Oxy bậc', BAG: 'Túi đồ bậc', THR: 'Bộ đẩy bậc', MIN: 'Dụng cụ khai thác bậc', HAR: 'Lao từ bậc', NET: 'Súng lưới bậc', ENV: 'Vỏ bộ đồ cấp', RACK: 'Đai dụng cụ bậc' };
+const UPG = { OXY: 'Bình Oxy cấp', BAG: 'Cargo cấp', THR: 'Thruster cấp', ENV: 'Suit cấp', TET: 'Plasma Tether cấp', DRL: 'Mining Drill cấp', THC: 'Thermal Cutter cấp', SVC: 'Salvage Cutter cấp', STA: 'Stasis Gun cấp', RIF: 'Plasma Rifle cấp' };
 function dungMap(d) {
   const ten = {}, rcp = {}, canh = [];
   const itemRows = d.item.slice(1);
@@ -89,11 +91,9 @@ export function dungSau(d, M) {
   for (const k of gomKhoi(d.upg)) {
     const a = Object.keys(UPG).find((x) => UPG[x].replace(/ (bậc|cấp)$/, '') === k.ten);
     if (!a) continue;
-    for (const s of k.subs.filter((x) => /^(Bậc|Cấp) \d/.test(x.ten))) {
-      if (bacMvp(s)) continue;
-      const n = /\d/.exec(s.ten)[0];
-      them(`UPG-${a}-${n}`, `${UPG[a]} ${n}`);
-    }
+    // Cấp nào không có hàng MVP riêng (kể cả hàng gộp "Cấp sau") đều là Sau MVP.
+    const mvp = new Set(k.subs.filter((s) => /^(Bậc|Cấp) \d/.test(s.ten) && bacMvp(s)).map((s) => /\d/.exec(s.ten)[0]));
+    for (let n = 1; n <= 9; n++) if (!mvp.has(String(n))) them(`UPG-${a}-${n}`, `${UPG[a]} ${n}`);
   }
   const code = (ten) => Object.keys(M.quai).find((c) => M.quai[c] === ten);
   for (const k of gomKhoi(d.enemy)) if (sau(dongNhan(sub(k, 'Type')))) them(code(k.ten), k.ten);
@@ -112,7 +112,8 @@ function sach(s, M) {
   s = s.replace(/\b(DL-[A-Z]\d{2}|BS-\d) ([A-Z][a-z]+(?: [A-Z][a-z]+)?)/g, '$2').replace(/\b(DL-[A-Z]\d{2}|BS-\d)\b/g, (m) => M.quai[m] || m);
   s = s.replace(/\bUPG-([A-Z]+)-(\d)\b/g, (m, a, n) => (UPG[a] ? `nâng cấp ${UPG[a]} ${n}` : m));
   s = s.replace(/\bRCP-\d{3}\b/g, (m) => (M.ten[m] ? `công thức ${M.ten[m]}` : m));
-  s = s.replace(/\b(?:SLV|RES|SMP|LIV|COM|CON|CGO|ENG|STY|BNG|TOL)-\d{3}\b/g, (m) => M.ten[m] || m);
+  s = s.replace(/\b[A-Z]{3}-\d{3}\b/g, (m) => M.ten[m] || m);
+  s = s.replace(/\s*\(chưa cấp mã\)/g, '').replace(/\bTBD\b/g, 'chưa rõ');
   s = s.replace(/\s*\((?:[^()]*\.md[^()]*|gd-[^()]*|K\d+[^()]*)\)/g, '').replace(/, K\d+\)/g, ')').replace(/ theo K\d+/g, '').replace(/\s*\(MVP\)/g, '').replace(/, MVP\)/g, ')').replace(/Mã truyện MM[\d.]+, /g, '');
   return s.replace(/ {2,}/g, ' ').trim();
 }
@@ -265,6 +266,7 @@ export function kiem(muc, loi) {
   if (!loi) return [`Không có codex/loi.tsv: thiếu lời cả ${muc.length} mục`];
   const co = new Set(muc.map((m) => m.khoa));
   for (const m of muc) {
+    for (const c of ['ten', 'nguon', 'congthuc', 'dungcho']) { const x = MA_THO.exec(m[c]); if (x) e.push(`Còn mã thô "${x[0]}": ${m.tab} / ${m.ten} / ${c}`); }
     const l = loi.get(m.khoa);
     if (!l) { e.push(`Thiếu lời: ${m.tab} / ${m.khoa}`); continue; }
     if ([...l].length > LOI_TOI_DA) e.push(`Lời quá ${LOI_TOI_DA} ký tự (${[...l].length}): ${m.khoa}`);
