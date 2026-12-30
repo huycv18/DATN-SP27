@@ -146,6 +146,7 @@ test('thực đơn ở cảng: cùng một hình CGO của món ở mọi máy, 
 test('điện thoại 962 x 325: mọi chữ trong cảnh đủ 14 px thật, thẻ không đè nhau, nhãn sàn chỉ hiện khi đứng gần (138)', () => {
   const ctx = tao();
   ctx.game.flags = { disposed: true, cooled: true };
+  ctx.game.milestones['C1.6'] = 3; // ba dock và dịch vụ thì đã có Linh, tàu nói bằng thẻ chứ không bong bóng
   const t = mo(ctx, THUONG);
   const px = 1080 / 325;
   const ve = () => {
@@ -177,6 +178,15 @@ test('điện thoại 962 x 325: mọi chữ trong cảnh đủ 14 px thật, th
     assert.equal(dock.the.length, 7); // sáu thẻ và bảng máy
     dock.the.forEach((a, i) => dock.the.slice(i + 1).forEach((b) => assert.ok(!(Math.min(a.x + a.w, b.x + b.w) > Math.max(a.x, b.x) && Math.min(a.y + a.h, b.y + b.h) > Math.max(a.y, b.y)), JSON.stringify([a, b]))));
     for (const r of dock.the) assert.ok(r.y >= 0 && r.y + r.h <= 1080, JSON.stringify(r));
+    // GD-186: chưa có Linh thì tàu chỉ có bong bóng, một tàu một popup: không thẻ đơn, không số giây (còn mỗi bảng máy).
+    const dichVu = t.docks.map((d) => d.ship.service);
+    t.docks.forEach((d) => { d.ship.service = null; });
+    delete ctx.game.milestones['C1.6'];
+    const chiBong = ve();
+    assert.equal(chiBong.the.length, 1);
+    assert.ok(!chiBong.ra.some((r) => /^\d+ giây$/.test(r.s)), 'tàu có bong bóng mà còn thẻ đơn');
+    ctx.game.milestones['C1.6'] = 3;
+    t.docks.forEach((d, i) => { d.ship.service = dichVu[i]; });
     // GD-180: ô sao của hàng đang cầm không đè đầu chữ ở quầy.
     const don = t.orders; // bỏ thẻ đơn để chữ "Bộ vá vỏ" còn lại là nhãn quầy
     Object.assign(t, { orders: [], counter: [null, 'CGO-101', null], prompt: null });
@@ -200,14 +210,6 @@ test('điện thoại 962 x 325: mọi chữ trong cảnh đủ 14 px thật, th
       }
     }
     t.orders = don;
-    // GD-166: cảng một dock thì thẻ đơn dock 2 né xuống dưới bóng đã dời sang phải (thẻ cao nhất là thẻ đơn).
-    const yThe = () => Math.min(...ve().the.filter((r) => r.x > 2000).map((r) => r.y));
-    const [chang, cu] = [t.stage, ctx.game.milestones];
-    t.stage = 'tam';
-    const coBong = yThe();
-    ctx.game.milestones = { ...cu, 'C1.6': 1 };
-    assert.ok(coBong > yThe(), `${coBong} ${yThe()}`);
-    [t.stage, ctx.game.milestones] = [chang, cu];
     assert.ok(!chu(dock).some((s) => /Làm mát|Ô cất|Dock \d: |\d\/100|Loose Bolt/.test(s)), chu(dock).join(' | '));
     const { cooling, waste } = t.layout;
     assert.ok(chu(xem({ x: cooling.x + 2, z: cooling.z }, null)).includes('Làm mát'));

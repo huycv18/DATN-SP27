@@ -1,6 +1,6 @@
 import { test } from './khung.mjs';
 import assert from 'node:assert/strict';
-import { neKhung, vungAn } from '../src/render/nhan.mjs';
+import { neKhung, neSat, duoiChi, vungAn } from '../src/render/nhan.mjs';
 import { SCREEN_W, SCREEN_H } from '../src/core/camera.mjs';
 
 // Máy giả 960 x 540 (1 px thật = 2 px khung), tai thỏ 47 px cả hai bên.
@@ -22,4 +22,20 @@ test('popup dính ô HUD thì né sang chỗ gần nhất, không che tàu, khô
   assert.ok(trong(p, v) && !de(p, hud[0]) && !de(p, tau), JSON.stringify(p));
   const tuDo = neKhung({ x: 400, y: 400, w: 300, h: 180 }, v, hud, [tau]);
   assert.deepEqual([tuDo.x, tuDo.y], [400, 400]);
+});
+
+test('bong bóng bám quanh tàu, né ô HUD mà không rời tàu, đuôi chỉ về tàu', () => {
+  const v = vungAn(may);
+  const tau = { l: SCREEN_W - 420, t: 40, r: SCREEN_W - 180, b: 200 };
+  const hud = [{ l: SCREEN_W - 500, t: 20, r: SCREEN_W - 94, b: 40 }]; // đè lên chỗ phía trên tàu
+  const p = neSat(300, 165, tau, v, hud, 8);
+  assert.ok(trong(p, v) && !de(p, hud[0]) && !de(p, tau), JSON.stringify(p));
+  assert.equal(Math.max(tau.l - p.x - p.w, p.x - tau.r, tau.t - p.y - p.h, p.y - tau.b), 8, JSON.stringify(p));
+  assert.equal(neSat(300, 165, tau, v, [{ l: 0, t: 0, r: SCREEN_W, b: SCREEN_H }]), null);
+  const than = { l: 4, t: 3, r: 236, b: 108 };
+  for (const [a, ngoai] of [[{ x: 320, y: 60 }, (c) => c.x > than.r], [{ x: -80, y: 60 }, (c) => c.x < than.l], [{ x: 120, y: 200 }, (c) => c.y > than.b], [{ x: 120, y: -80 }, (c) => c.y < than.t]]) {
+    const d = duoiChi(than, a);
+    assert.ok(ngoai(d.chot), JSON.stringify([a, d]));
+    assert.ok(Math.hypot(a.x - d.chot.x, a.y - d.chot.y) < Math.hypot(a.x - d.chan[0].x, a.y - d.chan[0].y));
+  }
 });
