@@ -255,7 +255,8 @@ function veVet(g, t, tren, s, time) {
   };
   // Vẽ hình nằm trên mặt sàn: trục x của hình theo hướng (dx, dz) của thế giới, tâm ở (x, y) px tranh.
   const dat = (h, x, y, dx, dz, dam) => {
-    const [c, d] = [108 * Math.SQRT1_2 * k / 216, 54 * k / 216];
+    const to = k * (h === vet && mayManCham() ? 1.3 : 1); // màn chạm vệt hơi mảnh (Art), khoảng cách giữ nguyên
+    const [c, d] = [108 * Math.SQRT1_2 * to / 216, 54 * to / 216];
     g.save();
     g.globalAlpha = dam;
     g.translate(...tren(x, y));
