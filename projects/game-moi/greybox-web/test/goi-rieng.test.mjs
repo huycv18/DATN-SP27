@@ -24,7 +24,7 @@ test('gói riêng chạy dưới thư mục con, giữ gói gốc và từ chố
     writeFileSync(join(vao, '.gom'), '');
     writeFileSync(join(vao, 'vo/vo.mjs'), 'vo');
     writeFileSync(join(vao, 'src/main.mjs'), 'main');
-    for (const n of [180, 512]) writeFileSync(join(thu, 'rieng', `icon-${n}.png`), String(n));
+    for (const n of [32, 180, 512]) writeFileSync(join(thu, 'rieng', `icon-${n}.png`), String(n));
 
     const chay = () => spawnSync(process.execPath, [ma, vao, ra], {
       encoding: 'utf8', env: { ...process.env, ELECTRON_RUN_AS_NODE: '1' },
@@ -58,6 +58,8 @@ test('gói riêng chạy dưới thư mục con, giữ gói gốc và từ chố
     for (const p of [manifest.start_url, manifest.scope, ...manifest.icons.map((i) => i.src)]) {
       assert.equal(new URL(p, gocWeb).href, gocWeb + p.replace(/^\.\//, ''));
     }
+    assert.ok(html.includes('sizes="32x32" href="icon-32.png"'));
+    assert.equal(doc('icon-32.png'), '32');
     assert.equal(doc('icon-180.png'), '180');
     assert.equal(doc('icon-512.png'), '512');
     assert.equal(doc('src/main.mjs'), 'main');
@@ -66,8 +68,8 @@ test('gói riêng chạy dưới thư mục con, giữ gói gốc và từ chố
     assert.equal(readFileSync(join(vao, 'index.html'), 'utf8'), goc);
     assert.ok(existsSync(join(vao, '.gom')));
     assert.ok(!existsSync(join(vao, 'manifest.webmanifest')));
-    const dai = Buffer.byteLength(html + doc('manifest.webmanifest') + '180512mainvo');
-    assert.ok(kq.stdout.includes(`6 file, ${dai} byte`));
+    const dai = Buffer.byteLength(html + doc('manifest.webmanifest') + '32180512mainvo');
+    assert.ok(kq.stdout.includes(`7 file, ${dai} byte`));
     writeFileSync(join(ra, 'index.html'), 'cũ');
     const lai = chay();
     assert.notEqual(lai.status, 0);

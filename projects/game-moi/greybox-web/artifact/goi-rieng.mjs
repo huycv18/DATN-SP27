@@ -29,10 +29,12 @@ const html = readFileSync(join(vao, 'index.html'), 'utf8')
 <meta name="theme-color" content="#000">
 <meta name="robots" content="noindex,nofollow">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png">`);
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">`);
 
 const file = readdirSync(vao, { recursive: true }).filter((p) => p !== '.gom' && p !== 'index.html' && statSync(join(vao, p)).isFile());
-const hinh = icon.map(({ src }) => readFileSync(new URL(`rieng/${src}`, import.meta.url)));
+const TEP = ['icon-32.png', ...icon.map(({ src }) => src)]; // 32 cho tab trình duyệt, không vào manifest
+const hinh = TEP.map((src) => readFileSync(new URL(`rieng/${src}`, import.meta.url)));
 mkdirSync(ra, { recursive: true });
 for (const p of file) {
   mkdirSync(dirname(join(ra, p)), { recursive: true });
@@ -40,7 +42,7 @@ for (const p of file) {
 }
 writeFileSync(join(ra, 'index.html'), html);
 writeFileSync(join(ra, 'manifest.webmanifest'), JSON.stringify(manifest, null, 2));
-icon.forEach(({ src }, i) => writeFileSync(join(ra, src), hinh[i]));
-file.push('index.html', 'manifest.webmanifest', ...icon.map(({ src }) => src));
+TEP.forEach((src, i) => writeFileSync(join(ra, src), hinh[i]));
+file.push('index.html', 'manifest.webmanifest', ...TEP);
 const dai = file.reduce((tong, p) => tong + statSync(join(ra, p)).size, 0);
 console.log(`${resolve(ra)}: ${file.length} file, ${dai} byte`);
