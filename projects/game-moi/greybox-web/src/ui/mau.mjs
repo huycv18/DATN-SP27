@@ -23,6 +23,7 @@ export const MAU = {
   nenTram: '#21204A',       // nền trời của tranh trạm, lót chỗ tranh dịch xuống
   kgTui: '#6C78C8', kgTuiSang: '#CFD6F2', kgCamSang: '#FFD9B0', // ruột nút túi trên điện thoại, mép sáng khi thường và khi cam
   nenHud: 'rgba(18,18,54,0.76)', // nền thẻ HUD trên cảnh
+  menuNen: '#07091E', menuPhu: '#B0B0CC', menuChon: '#FBA526', // màn menu (art/C/40-menu-chinh), chữ thường dùng trang
 };
 
 // Cỡ ở khung thiết kế 1920 x 1080. Lề màn đầy và hộp 3%, HUD 5% (đặt trong kieu.mjs).

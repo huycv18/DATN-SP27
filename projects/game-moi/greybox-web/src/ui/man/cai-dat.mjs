@@ -2,7 +2,7 @@
 // Mọi mục đổi thẳng ở đây và tự lưu theo máy. Bản web chưa đổi phím được. Nhạc chưa có nên chưa hiện thanh kéo.
 import { el, thanhDay, phimDay, phim, dongChinh } from '../bo.mjs';
 import { bienCss, CO } from '../mau.mjs';
-import { nenTranh } from '../hinh-vat.mjs';
+import { nenMenu } from '../hinh-vat.mjs';
 import { CO_GIAO_DIEN, DO_SANG, MAC_DINH, datCaiDat, doSang, heSoSang, chatLuong, tuChonMuc, coGiaoDien, giuHayBam, dieuKhienCham, kieuCan, goiY, giamChuyenDong, giamNhapNhay, mucAm, tocDo, tiLe, TI_LE, bangCheat } from '../../data/cai-dat.mjs';
 import { coToanManHinh, chiGiaiThichToanManHinh, giaiThichToanManHinh, toanManHinhBiChan, xinToanManHinh } from '../khung.mjs';
 import { phimTach, veLai, laFocus } from './chung.mjs';
@@ -88,7 +88,7 @@ export function moCaiDat(home) { tuHome = home; trang = 0; }
 export function dung(mo, lam = {}) {
   const n = mo.trang ?? trang;
   // Mở từ Home thì độ sáng nhân lên tranh Home. Mở từ Tạm dừng thì cảnh phía sau tự đổi (render.mjs).
-  const nen = tuHome && nenTranh('nen-mo-dau', '50% 50%');
+  const nen = tuHome && nenMenu();
   const sangNen = () => { if (nen) nen.style.filter = `brightness(${heSoSang()})`; };
   sangNen();
   const muc = TRANG[n].muc.filter((m) => m.co?.() ?? true);

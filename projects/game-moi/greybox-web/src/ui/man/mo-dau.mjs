@@ -3,7 +3,7 @@
 import { el, nut, xacNhan, thanhDay, phimDay } from '../bo.mjs';
 import { MO_DAU, CACH_CHAM } from '../../data/chi-dan.mjs';
 import { NHAN_VAT, nhanVat, datCaiDat, giamChuyenDong, mayCham, mayManCham } from '../../data/cai-dat.mjs';
-import { nenTranh, hinhMan } from '../hinh-vat.mjs';
+import { hinhMan, hinhMenu, nenMenu } from '../hinh-vat.mjs';
 import { laFocus, bangPhim, veLai } from './chung.mjs';
 import { moCaiDat } from './cai-dat.mjs';
 
@@ -24,12 +24,12 @@ function logo() {
 export function tomTat(ghiChu, canhBao) {
   const g = /Ngày (\d+), (.+)$/.exec(ghiChu ?? '');
   const pha = /pha (\S+)$/.exec(canhBao ?? '');
-  return { luu: g ? `Ngày ${g[1]}, buổi ${g[2]}. Chương 1` : ghiChu, canh: pha ? `Chuyến dở sẽ mất đồ và mất pha ${pha[1]}` : canhBao };
+  return { luu: g ? `Ember, ngày ${g[1]}, buổi ${g[2]}` : ghiChu, canh: pha ? `Chuyến dở sẽ mất đồ và mất pha ${pha[1]}` : canhBao };
 }
 
 /** Chọn một nút trong cột, mỗi lúc chỉ một nút tô cam. Không dựa vào :focus vì trang nhúng lúc mới mở chưa có focus. */
 export function chonNut(b) {
-  for (const k of b.closest('.cot-giua')?.querySelectorAll('.dang-chon') ?? []) k.classList.remove('dang-chon');
+  for (const k of b.closest('.cot-giua,.cot-menu')?.querySelectorAll('.dang-chon') ?? []) k.classList.remove('dang-chon');
   b.classList.add('dang-chon');
 }
 
@@ -54,9 +54,6 @@ function baoCham() {
 
 const tamGiac = (chu) => el('span', 'canh', [el('i'), chu]);
 
-// Tranh nền Home. Mỗi người là một lớp riêng để dập dềnh.
-const tranhHome = () => nenTranh('nen-mo-dau', '50% 50%');
-
 /** Đích mũi tên của từng nút theo hàng (ux-tung-man.md U2.16). Trái phải chỉ đổi trong một hàng. */
 export function benHome(hang) {
   const ds = hang.filter((h) => h.length);
@@ -67,40 +64,37 @@ export function benHome(hang) {
   return ra;
 }
 
+/** Một dòng menu bản 6 (GD-194): vệt, mũi tên, gạch cam chỉ hiện ở dòng đang chọn. */
+function dongMenu(khoa, ten, phu, lam) {
+  const chu = el('span', 'chu', [el('b', null, [ten, hinhMenu('gach-cam', 'gach')]), phu && el('small', null, phu)]);
+  return nutGoc('nut-menu', [hinhMenu('vet-chon', 'vet'), hinhMenu('mui-ten', 'mui'), chu], khoa, lam);
+}
+
 function home(mo, lam, sang) {
   const t = tomTat(mo.ghiChu, mo.canhBao);
-  const moi = mo.luu === 'co' || mo.luu === 'hong';
-  let the;
-  if (mo.luu === 'co') {
-    the = nutGoc('the-tiep', [hinhMan(['the-tram', 'tram:da-sua', 'nen-mo-dau'], 'anh-tram'), el('span', 'chu', [el('b', null, 'Chơi tiếp'), el('span', null, t.luu), t.canh && tamGiac(t.canh)])], 'tiep', lam.choiTiep);
-  } else if (mo.luu === 'hong') {
-    the = el('div', 'the-tiep hong', el('span', 'chu', [tamGiac('Không đọc được bản lưu'), el('span', null, 'Tạo thế giới mới sẽ ghi đè bản này')]));
-    the.setAttribute('role', 'status');
-  } else {
-    the = nutGoc('the-tiep trong', el('span', 'chu', [el('b', null, 'Bắt đầu'), el('span', null, mo.lyDoMoi ?? MO_DAU.gioiThieu)]), 'tiep', () => sang('moi'));
-    the.disabled = !!mo.lyDoMoi;
-  }
-  const theGioi = moi && nutGoc('nut-home', ['Thế giới mới', mo.lyDoMoi && el('small', null, mo.lyDoMoi)], 'moi', () => sang('moi'));
-  if (theGioi) theGioi.disabled = !!mo.lyDoMoi;
-  const duoi = [
-    nutGoc('nut-home', 'Cách chơi', 'cach', () => sang('cach')),
-    mo.dev && nutGoc('nut-home', 'Bay thử', 'bay', lam.bayThu),
-    nutGoc('nut-home', 'Cài đặt', 'caidat', () => { nho = 'caidat'; moCaiDat(true); lam.caiDat?.(); }),
-  ].filter(Boolean);
-  const hang = [[the], [theGioi], duoi].map((h) => h.filter((b) => b && b.tagName === 'BUTTON' && !b.disabled));
-  const ben = benHome(hang.map((h) => h.map((b) => b.dataset.khoa)));
-  const dau = hang.flat();
+  const moi = () => sang('moi');
+  const dong = [];
+  if (mo.luu === 'co') dong.push(dongMenu('tiep', 'Chơi tiếp', t.canh ? tamGiac(t.canh) : t.luu, lam.choiTiep));
+  if (mo.luu === 'co' || mo.luu === 'hong') {
+    dong.push(dongMenu('moi', 'Thế giới mới', mo.lyDoMoi ?? (mo.luu === 'hong' && tamGiac('Bản lưu hỏng, tạo mới sẽ ghi đè')), moi));
+  } else dong.push(dongMenu('tiep', 'Bắt đầu', mo.lyDoMoi ?? MO_DAU.gioiThieu, moi));
+  if (mo.lyDoMoi) for (const b of dong) if (b.dataset.khoa === 'moi' || mo.luu === 'khong') b.disabled = true;
+  dong[0].classList.add('muc-dau');
+  dong.push(
+    dongMenu('cach', 'Cách chơi', null, () => sang('cach')),
+    dongMenu('caidat', 'Cài đặt', null, () => { nho = 'caidat'; moCaiDat(true); lam.caiDat?.(); }),
+  );
+  const bay = mo.dev && nutGoc('nut-bay', 'Bay thử', 'bay', lam.bayThu); // bản dev, đứng ngoài menu
+  const dau = [...dong, bay].filter((b) => b && !b.disabled);
+  const ben = benHome(dau.map((b) => [b.dataset.khoa]));
   for (const b of dau) b.dataset.ben = JSON.stringify(ben[b.dataset.khoa]);
   chonNut(laFocus(dau.find((b) => b.dataset.khoa === nho) ?? dau[0]));
   nho = null;
   return [
-    tranhHome(),
-    hinhMan('nen-home-viet', 'nguoi-home viet'),
-    hinhMan('nen-home-niamh', 'nguoi-home niamh'),
-    hinhMan('nen-home-jonas', 'nguoi-home jonas'),
-    hinhMan('nen-home-mei', 'nguoi-home mei'),
-    el('h1', null, logo()),
-    el('div', 'cot-giua', [the, theGioi, el('div', 'hang-duoi', duoi)]),
+    nenMenu(),
+    el('h1', 'menu-logo', logo()),
+    hinhMenu('net-phan', 'menu-net'),
+    el('div', 'cot-menu', [...dong, bay]),
     mayCham() && baoCham(),
     thanhDay([phimDay({ phim: '↑ ↓', chu: 'Chọn' }), phimDay({ phim: 'Enter', chu: 'Vào' })], el('span', 'ui-phu', 'Demo chương 1')),
   ];
@@ -139,7 +133,7 @@ function theGioiMoi(mo, lam, sang) {
   const di = nut({ chu: 'Bắt đầu', chinh: true, lam: batDau, khoa: 'batdau', tat: !!mo.lyDoMoi, lyDo: mo.lyDoMoi });
   di.dataset.ngoai = '1';
   return [
-    tranhHome(),
+    nenMenu(),
     el('div', 'phu-toi'),
     el('h1', null, 'Thế giới mới'),
     el('div', 'cac-the', the),
@@ -151,7 +145,7 @@ function theGioiMoi(mo, lam, sang) {
 }
 
 const cachChoi = (sang) => [
-  tranhHome(),
+  nenMenu(),
   el('div', 'phu-toi'),
   el('h1', null, 'Cách chơi'),
   mayManCham()

@@ -1,27 +1,5 @@
 {
  "images": {
-  "nen-mo-dau": {
-   "type": "background",
-   "file": "tam-concept/nen/nen-home.webp",
-   "objectPosition": "50% 50%",
-   "vungChu": [
-    550,
-    58,
-    1370,
-    900
-   ],
-   "nguon": "art/C/18-ui/nen-home/nen-home.png (ảnh AI, concept)"
-  },
-  "nen-home-trai": {
-   "type": "background",
-   "file": "tam-concept/nen/nen-home-trai.webp",
-   "nguon": "art/C/18-ui/nen-home (GD-155, ART-89)"
-  },
-  "nen-home-phai": {
-   "type": "background",
-   "file": "tam-concept/nen/nen-home-noi-phai.webp",
-   "nguon": "art/C/18-ui/nen-home (GD-155, ART-89)"
-  },
   "nen-ket-chuong": {
    "type": "background",
    "file": "tam-concept/nen/nen-ket-chuong.webp",
@@ -33,38 +11,6 @@
     780
    ],
    "nguon": "ember-canh/ghep_v2.py (sf3 bản 2), nhan-vat/chinh/turnaround-*-v2.png"
-  },
-  "nen-home-viet": {
-   "type": "background",
-   "file": "tam-concept/nen/nen-home-viet.webp",
-   "vungChu": [
-    340,
-    480,
-    592,
-    820
-   ],
-   "nguon": "nhan-vat/chinh/gen/viet-ngoai-v5.png"
-  },
-  "nen-home-niamh": {
-   "type": "background",
-   "file": "tam-concept/nen/nen-home-niamh.webp",
-   "vungChu": [
-    1376,
-    520,
-    1521,
-    841
-   ],
-   "nguon": "nhan-vat/chinh/gen/niamh-ngoai-bay-2.png"
-  },
-  "nen-home-mei": {
-   "type": "background",
-   "file": "tam-concept/nen/nen-home-mei.webp",
-   "nguon": "nhan-vat/chinh/bay-mei-v4.png"
-  },
-  "nen-home-jonas": {
-   "type": "background",
-   "file": "tam-concept/nen/nen-home-jonas.webp",
-   "nguon": "nhan-vat/chinh/bay-jonas-v2.png"
   }
  }
 }

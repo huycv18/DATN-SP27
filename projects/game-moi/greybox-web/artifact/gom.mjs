@@ -110,7 +110,8 @@ ghi('anh/bang-anh.json', bangAnh);
 ghi('anh/icon.json', JSON.stringify(icons));
 const LOGO = 'the-novent-logo.png'; // màn mở đầu dùng thẳng, không qua bảng
 const goiCanh = {}; // cảnh -> { tên hình: data URI }, main.mjs đọc khi GOI_CANH bật
-for (const ten of new Set([LOGO, ...(bangAnh.match(/[^"\\]+\.(?:png|webp|jpg)/g) ?? [])])) {
+const MENU = readdirSync(join(WEB, 'anh/menu')).map((t) => `menu/${t}`); // nền và nét phấn menu, gọi thẳng như logo
+for (const ten of new Set([LOGO, ...MENU, ...(bangAnh.match(/[^"\\]+\.(?:png|webp|jpg)/g) ?? [])])) {
   if (ten.includes('..') || ten.includes(':') || ten.startsWith('/')) throw new Error(`Đường dẫn hình lạ: ${ten}`);
   const goc = nguon.get(ten) ?? ten;
   if (!existsSync(join(WEB, 'anh', goc))) { console.warn(`Bảng hình có ${ten} nhưng chưa có file, trang sẽ vẽ khối`); continue; }
@@ -179,7 +180,7 @@ html = html.replace(/(<title>[^<]*<\/title>)/, '$1\n<meta name="claude:search" c
 // Nhường đường cho tranh splash (fetchpriority low). Thư viện 3D nạp sau Home nên không báo trước. Báo trước mọi file code để trình duyệt tải cùng lúc, không phải mở file này mới biết file kia. Phần trăm đếm theo chính các file đó.
 const canTai = file.filter((p) => p.startsWith('src/')).filter((p) => !p.includes('do-toc-do'));
 const tranhSplash = ['anh/the-novent-logo.png']; // tranh do index.html chọn rồi tự xin
-const tranhHome = [...['nen-home', 'nen-home-viet', 'nen-home-niamh', 'nen-home-jonas', 'nen-home-mei'].map((t) => `anh/tam-concept/nen/${t}.webp`)];
+const tranhHome = ['anh/menu/menu-nen.webp'];
 // Máy chạm lấy tranh Home từ gói hình nhẹ nên không xin trước file của bản PC.
 for (const p of [...tranhSplash, ...tranhHome]) if (!file.includes(p)) throw new Error(`Home thiếu hình ${p}`);
 html = thay(html, '</head>', `<link rel="preload" as="font" type="font/woff" href="phong/montserrat.woff" crossorigin>\n${tranhSplash.map((p) => `<link rel="preload" as="image" href="${p}" fetchpriority="high">`).join('\n')}\n${canTai.filter((p) => !/\/cheat(-mau)?\.mjs$|\/trum-3d\//.test(p)) /* bảng cheat và Scrapmaw 3D chỉ tải khi bật */.map((p) => `<link rel="modulepreload" href="${p}" fetchpriority="low">`).join('\n')}\n${tranhHome.map((p) => `<link rel="preload" as="image" href="${p}" media="not all and (hover: none) and (pointer: coarse)">`).join('\n')}\n</head>`);

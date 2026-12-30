@@ -358,7 +358,7 @@ test('Tay cầm: nút thành phím, giữ hướng thì lặp, không có màn t
 
 test('GD-115: chữ trên thẻ Chơi tiếp', async () => {
   const { tomTat } = await import('../src/ui/man/mo-dau.mjs');
-  assert.deepEqual(tomTat('Lần lưu: Ngày 3, Tối', 'Chuyến đang dở. ... đã dùng pha Tối'), { luu: 'Ngày 3, buổi Tối. Chương 1', canh: 'Chuyến dở sẽ mất đồ và mất pha Tối' });
+  assert.deepEqual(tomTat('Lần lưu: Ngày 3, Tối', 'Chuyến đang dở. ... đã dùng pha Tối'), { luu: 'Ember, ngày 3, buổi Tối', canh: 'Chuyến dở sẽ mất đồ và mất pha Tối' });
 });
 
 test('GD-115: mũi tên ở Home bước qua hàng trống', async () => {
@@ -421,4 +421,14 @@ test('GD-185: điện thoại chạm nhanh hai lần không nhảy mất câu, m
       assert.equal(bo, dt ? 1 : 3);
     }
   } finally { globalThis.document = cu; performance.now = dongHo; }
+});
+
+test('GD-194: menu bản 6 có bốn mục, chưa có ván thì ba, Bay thử đứng ngoài', async () => {
+  const man = await import('../src/ui/man/mo-dau.mjs');
+  const src = (await import('node:fs')).readFileSync(new URL('../src/ui/man/mo-dau.mjs', import.meta.url), 'utf8');
+  for (const chu of ['Chơi tiếp', 'Thế giới mới', 'Cách chơi', 'Cài đặt', 'Bắt đầu']) assert.match(src, new RegExp(`dongMenu\\('\\w+', '${chu}'`), chu);
+  assert.doesNotMatch(src, /Tham gia|'Thoát'|nenTranh/);
+  assert.match(src, /nutGoc\('nut-bay', 'Bay thử'/);
+  assert.match((await import('node:fs')).readFileSync(new URL('../src/ui/man/cai-dat.mjs', import.meta.url), 'utf8'), /import \{[^}]*nenMenu/);
+  assert.equal(typeof man.dung, 'function');
 });

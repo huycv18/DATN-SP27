@@ -15,7 +15,7 @@ import { nong } from './render/nong.mjs';
 import { taoHinh2D } from './nhan-vat/hinh-2d.mjs';
 import { NHAN_VAT, nhanVat, giamChuyenDong, datCaiDat, datMayCham, mayCham, datTuNhe, datManCham, datLeTai, napCaiDat, dieuKhienCham, tuChonMuc, chatLuong, tocDo, giuHayBam, mucAm } from './data/cai-dat.mjs';
 import { createAmThanh } from './am-thanh/index.mjs';
-import { napHinhVat, napHinhMan, srcMan } from './ui/hinh-vat.mjs';
+import { napHinhVat, napHinhMan, srcMan, tepNenMenu } from './ui/hinh-vat.mjs';
 import { lopChung } from './ui/lop.mjs';
 import { createLopPhim } from './ui/phim.mjs';
 import { apKhung } from './ui/khung.mjs';
@@ -177,7 +177,7 @@ async function main() {
   else {
     // shortcut: chỉ chờ phòng ngủ, nơi luôn dậy. Phòng khác nạp khi bước vào, có phủ tối che.
     const xong = new Set();
-    splash.theo('home', bangDoc.then(() => Promise.all(['nen-mo-dau', 'nen-home-viet', 'nen-home-niamh', 'nen-home-jonas', 'nen-home-mei', 'the-tram', ...NHAN_VAT.map(([id]) => `dung-${id}`)].map((k) => srcMan(k).then((s) => s && taiHinh(s))))));
+    splash.theo('home', bangDoc.then(() => Promise.all([taiHinh(`anh/${tepNenMenu()}`), ...NHAN_VAT.map(([id]) => srcMan(`dung-${id}`).then((s) => s && taiHinh(s)))])));
     splash.hoi('tram', () => {
       if (hongBang) return 1;
       const ds = images.all(`tram:${canhDau()[0]}`);

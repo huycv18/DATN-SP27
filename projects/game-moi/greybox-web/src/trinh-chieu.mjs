@@ -6,9 +6,9 @@ import { DT } from './core/loop.mjs';
 import { trangThaiMoi } from './game/index.mjs';
 import { step as sinhVat } from './creature/index.mjs';
 import { PHONG, tuTranh } from './tram/index.mjs';
-import { anhMan } from './ui/hinh-vat.mjs';
+import { anhNenMenu } from './ui/hinh-vat.mjs';
 import { datKieu } from './ui/lop.mjs';
-import { MAU_HUD, phongCanvas } from './ui/mau.mjs';
+import { MAU as MAU_UI, MAU_HUD, phongCanvas } from './ui/mau.mjs';
 import { MAU, rgbToHex } from './render/mau.mjs';
 
 export const MO_DAN = 0.8; // giây, mọi chỗ nối cảnh
@@ -183,20 +183,16 @@ export function chayTrinhChieu({ ctx, renderer, images, canvas, makeCanvas, cua 
     g.globalAlpha = 1;
   }
 
-  // Tranh Home: nền và hai người là ba lớp, phóng lệch nhau nên thấy chiều sâu. Đổi người thì thay hai hình nen-home-*.
-  // shortcut: nền là một tranh liền nên bụi trôi và đèn chưa có lớp riêng, tách lớp khi cần đèn nhấp nháy.
-  const NGUOI = [['nen-home-viet', 340, 480, 252, 5, 0], ['nen-home-niamh', 1376, 520, 145, 6, 2]];
+  // Nền menu (GD-194): phủ kín, neo mép phải và 60% chiều dọc như object-position trên Home.
   function home(t, giay) {
-    g.fillStyle = MAU.sky;
+    g.fillStyle = MAU_UI.menuNen;
     g.fillRect(0, 0, SCREEN_W, SCREEN_H);
     const phong = giua(1.07, 1.01, em(t / giay));
-    const dat = (img, x, y, w, k, dy = 0) => { if (img) g.drawImage(img, SCREEN_W / 2 + (x - SCREEN_W / 2) * k, SCREEN_H / 2 + (y - SCREEN_H / 2) * k + dy, w * k, (w * k * img.height) / img.width); };
-    dat(anhMan('nen-mo-dau'), le(), 0, RONG_CHUAN, phong); // tranh 16:9 giữ giữa, hai bên là nền trời
-    if (SCREEN_W / SCREEN_H > 1.78) { // GD-155: hai mảnh nối, cùng tâm và tỉ lệ phóng với tranh giữa
-      dat(anhMan('nen-home-trai'), le() - 677.5, 0, 677.5, phong);
-      dat(anhMan('nen-home-phai'), le() + RONG_CHUAN - 160.8, 0, 838.3, phong); // chờm lên tranh giữa, che vết cắt
+    const img = anhNenMenu();
+    if (img) {
+      const k = Math.max(SCREEN_W / img.width, SCREEN_H / img.height) * phong;
+      g.drawImage(img, SCREEN_W - img.width * k, (SCREEN_H - img.height * k) * 0.6, img.width * k, img.height * k);
     }
-    for (const [ma, x, y, w, nhip, pha] of NGUOI) dat(anhMan(ma), le() + x, y, w, 1 + (phong - 1) * 2, 9 * Math.sin((gio * Math.PI * 2) / nhip + pha));
     g.fillStyle = MAU.dust;
     for (let i = 0; i < 46; i++) { // bụi trôi, chỗ và cỡ cố định theo số thứ tự
       const [a, b, c] = [(i * 0.618) % 1, (i * 0.755) % 1, (i * 0.57) % 1];

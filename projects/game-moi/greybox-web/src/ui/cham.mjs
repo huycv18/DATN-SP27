@@ -193,7 +193,6 @@ ${hop('.dt .met', 'dt-tam-tron', '0')}
 .ui-thanh-day{height:var(--nut-cham);background:none;border:0;pointer-events:none}
 .ui-thanh-day button{pointer-events:auto}
 .ui-thanh-day:not(:has(button)){display:none}
-.ui-mo-dau .cot-giua{top:560px}
 /* Thanh dụng cụ đứng giữa, màn hẹp thì lùi sang trái cho khỏi đè ô túi (GD-187). */
 .dt-o{position:absolute;left:min(50%,calc(100% - var(--mr) - 376px));bottom:calc(var(--mb) + 4px);transform:translateX(-50%);display:flex;gap:4px;z-index:0}
 .dt-o::before{content:'';position:absolute;z-index:-1;left:-16px;top:8px;width:236px;height:32px;background:var(--dt-dai-lung) 0 0/100% 100%}
@@ -265,8 +264,6 @@ ${DONG_HO_DT}
 .ui-goc.dt-may .ui-cai-dat nav .dang-chon::before{bottom:calc(50% - 30px)} /* nút cao 48 px thật tràn khỏi hàng, vạch chọn giữ sát chữ */
 .ui-goc.dt-may .ui-cai-dat .khung{min-height:0;overflow-y:auto;touch-action:pan-y}
 .ui-goc.dt-may .ui-cai-dat .khung>*{flex:none}
-/* Màn mở đầu trên điện thoại: cột nút neo từ đáy lên, đủ ba hàng và đứng trên vạch Home ở mọi cỡ. */
-@media (max-height:500px){html.cham .ui-goc.dt-may .ui-mo-dau .cot-giua{top:auto;bottom:calc((env(safe-area-inset-bottom) + 6px)*var(--px))}}
 /* Nút Tiếp tục của báo cáo đứng trên vạch Home. */
 html.cham .ui-goc.dt-may .ui-man-lop .ui-bao-cao{padding-bottom:calc(max(6px,env(safe-area-inset-bottom))*var(--px))}
 /* Mục tiêu ở trạm chỉ hiện câu, chạm mới bung phần còn lại. Thẻ nằm trong khung 1920 nên cỡ chữ tính theo --nut-cham (48 px màn thật). */

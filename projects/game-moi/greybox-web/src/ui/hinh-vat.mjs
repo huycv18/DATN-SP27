@@ -1,5 +1,6 @@
 // Icon vật phẩm cho mọi màn và cho đồ rơi trong cảnh. Bảng file lấy từ anh/bang-anh.json (icons), nạp một lần lúc mở trang.
 // shortcut: màn chỉ có tên hiển thị nên tra icon theo tên. Hai món trùng tên thì lẫn icon, lúc đó cho mô hình mang mã vật.
+import { mayManCham } from '../data/cai-dat.mjs';
 const MAU_SONG = { 'DL-G01': 'LIV-111', 'DL-G02': 'LIV-112', 'DL-G04': 'LIV-113', 'DL-G05': 'LIV-114' };
 const MAU_CHET = { 'DL-G01': 'SMP-111', 'DL-G02': 'SMP-112', 'DL-G04': 'SMP-113', 'DL-G05': 'SMP-114' };
 let file = {}; // mã -> đường dẫn
@@ -56,14 +57,25 @@ export function nenTranh(khoa, viTri) {
   const e = hinhMan(khoa, 'ui-nen-tranh');
   if (!e) return e;
   e.style.objectPosition = viTri;
-  if (khoa !== 'nen-mo-dau' || !man['nen-home-trai']) return e;
-  // GD-155: hai mảnh nối Home cho khung rộng. CSS chỉ tải hình khi .rong nên 16:9 không nạp.
-  const boc = document.createElement('span');
-  const noi = document.createElement('i');
-  boc.style.display = 'contents';
-  noi.className = 'ui-nen-noi';
-  boc.append(noi, e);
-  return boc;
+  return e;
+}
+// Hình màn menu (GD-194) gọi thẳng theo đường dẫn như logo, không qua bảng hình nên gói nhẹ không phải khai thêm.
+const tepMenu = (ten) => `menu/menu-${ten}.webp`;
+export const tepNenMenu = () => tepMenu(mayManCham() ? 'nen-nhe' : 'nen');
+export function hinhMenu(ten, lop) {
+  const e = document.createElement('img');
+  Object.assign(e, { alt: '', className: lop, draggable: false, src: `anh/${tepMenu(ten)}` });
+  return e;
+}
+/** Nền menu phủ cả màn: Home, Thế giới mới, Cách chơi, Cài đặt mở từ Home. */
+export const nenMenu = () => hinhMenu(mayManCham() ? 'nen-nhe' : 'nen', 'ui-nen-menu');
+/** Cùng tranh đó để vẽ lên canvas (trình chiếu). Chưa tải xong thì null. */
+export function anhNenMenu() {
+  if (typeof Image === 'undefined') return null;
+  const f = tepNenMenu();
+  if (!anh.has(f)) anh.set(f, ganHinh(new Image(), f));
+  const e = anh.get(f);
+  return e.complete && e.naturalWidth ? e : null;
 }
 const KHOANG = { giua: 'nen-mo-dau', ngu: 'KH01', cuakhi: 'KH02', kho: 'KH03', ENG1: 'KH13' };
 /** Vùng của một khoang trên tranh trạm, null khi bảng hình chưa có. */
