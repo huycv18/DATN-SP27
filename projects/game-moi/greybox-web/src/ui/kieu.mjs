@@ -582,15 +582,15 @@ html.cham .ui-goc.dt-may .nut-bay{right:calc(env(safe-area-inset-right) + 12px);
 /* Màn thấp (750x260): năm dòng (44 và 39 px, GD-200) vẫn đứng trên vạch Home. */
 @media (max-height:360px){
 html.cham .ui-goc.dt-may :is(.ui-mo-dau,.ui-cai-dat){--k:.55}
-html.cham .ui-goc.dt-may .ui-mo-dau>h1.menu-logo{top:calc(var(--u)*9);width:calc(var(--u)*210)}
-html.cham .ui-goc.dt-may .menu-net{left:calc(var(--u)*33 + env(safe-area-inset-left)*var(--px) - var(--ria,0px));top:calc(var(--u)*28);width:calc(var(--u)*231);height:calc(var(--u)*27)}
+html.cham .ui-goc.dt-may .ui-mo-dau>h1.menu-logo{top:calc(var(--u)*5);width:calc(var(--u)*210)}
+html.cham .ui-goc.dt-may .menu-net{left:calc(var(--u)*33 + env(safe-area-inset-left)*var(--px) - var(--ria,0px));top:calc(var(--u)*22);width:calc(var(--u)*231);height:calc(var(--u)*21)}
 html.cham .ui-goc.dt-may .cot-menu{top:calc(var(--u)*39)}
 html.cham .ui-goc.dt-may .nut-menu .vet{top:calc(var(--giua) - var(--kk)*32);height:calc(var(--kk)*66)} /* vệt không chạm nét phấn */
 html.cham .ui-goc.dt-may .nut-menu{--giua:calc(var(--u)*19.5);min-height:calc(var(--u)*39)!important;font-size:calc(var(--u)*18)}
 html.cham .ui-goc.dt-may .nut-menu small{font-size:calc(var(--u)*14)}
 html.cham .ui-goc.dt-may .nut-menu.muc-dau{--giua:calc(var(--u)*14);min-height:calc(var(--u)*44)!important;font-size:calc(var(--u)*22)}
-html.cham .ui-goc.dt-may .nut-menu.muc-dau b{line-height:calc(var(--u)*27)}
-html.cham .ui-goc.dt-may .nut-menu.muc-dau small{margin:calc(var(--u)*1) 0 0;line-height:calc(var(--u)*15)}
+html.cham .ui-goc.dt-may .nut-menu.muc-dau b{line-height:calc(var(--u)*30)}
+html.cham .ui-goc.dt-may .nut-menu.muc-dau small{margin:0;line-height:calc(var(--u)*14)}
 }
 /* GD-196: Thế giới mới và Cách chơi trên điện thoại, cỡ theo px thật. Neo đỉnh và đáy nên đủ chỗ ở mọi chiều cao. */
 html.cham .ui-goc.dt-may .ui-mo-dau>h1:not(.menu-logo){top:calc(var(--u)*4);left:0;width:100%;text-align:center;line-height:1.5;font-size:calc(var(--u)*18)}
