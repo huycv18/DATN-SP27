@@ -13,6 +13,18 @@
    "h": 184,
    "dung": "Bốn góc ngàm ở chỗ đứng cuối đường"
   },
+  "bom-tram": {
+   "file": "ui/dau/bom-tram.webp",
+   "w": 191,
+   "h": 190.5,
+   "dung": "Trạm bơm Oxy, cột kính rỗng (GD-211), art/C/45-cong-tram/xuat"
+  },
+  "bom-kinh": {
+   "file": "ui/dau/bom-kinh.webp",
+   "w": 191,
+   "h": 190.5,
+   "dung": "Vệt sáng và vạch chia trên kính, vẽ đè lên nước"
+  },
   "tram-hong": {
    "file": "ui/dau/tram-hong.webp",
    "w": 48,

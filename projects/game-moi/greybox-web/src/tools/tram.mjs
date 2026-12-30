@@ -5,7 +5,7 @@
 //   viec = { ve(), bao(chu, muc), veMoDau(), tinhTrangLuu(), choiMoi(), choiTiep(), bayThu(), banDo(mo), dongCargo() }
 import { laDev } from '../data/dev.mjs';
 import * as manCaiDat from '../ui/man/cai-dat.mjs';
-import { nhanVat, mayManCham } from '../data/cai-dat.mjs';
+import { nhanVat, mayManCham, giuHayBam } from '../data/cai-dat.mjs';
 import * as manTinhDay from '../ui/man/tinh-day.mjs';
 import * as manThoai from '../ui/man/thoai.mjs';
 import { KHACH_VIP, GHI_CHU_TIKKO, CANH, CANH_FIZZO, NOI, cauNoi, canhCua, THE_CHUONG_1 } from '../data/thoai.mjs';
@@ -118,6 +118,7 @@ function moCuaKhi(ctx, ui) {
       tocDo: ctx.c1.so.PlayerMovement[`thruster_lv${g.suit.thruster}`].MaxMoveSpeed ?? ctx.params['PlayerMovement.MaxMoveSpeed'],
     },
     binh: { n: Math.min(g.bottles, toiDa), max: toiDa, kho: game.coTrongKho(ctx, 'CON-101') },
+    bom: g.oxy == null ? null : { phan: game.oxyPhan(ctx), buoc: (dt) => game.bomOxy(ctx, dt), nghi: () => game.ghiLuu(ctx), bamMot: giuHayBam() === 'bam' },
     o: [0, 1, 2, 3].map((i) => ({ so: i + 1, ten: g.loadout[i] ? TRANG_BI[g.loadout[i]].ten : 'Trống', khoa: i === 0, chon: i === chon })),
     kho: game.trangBiChonDuoc(ctx).map((id) => ({ id, ten: TRANG_BI[id].ten, daDeo: g.loadout.includes(id) })),
   };

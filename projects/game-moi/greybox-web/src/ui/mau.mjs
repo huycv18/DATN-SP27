@@ -61,6 +61,9 @@ export const MAU_HUD = {
 export const PHONG_HUD = PHONG;
 export const phongHud = (co = 'chu', dam = 'dam') => `${DAM[dam] ?? dam} ${CO_CANVAS[co] ?? co}px ${PHONG_HUD}`;
 
+// Nước trong trạm bơm Oxy (GD-211), màu của Art.
+export const MAU_BOM = { nuoc: '#46CDE2', mat: '#B0F6FA', bong: '#0B0A1E' };
+
 // Cỡ chữ và độ đậm cho canvas (px của canvas).
 export const CO_CANVAS = { nhanNho: 13, nhanMoc: 14, nhan: 15, phu: 20, chu: 22, vua: 24, to: 28, sao: 30, tieuDe: 40 };
 export const DAM = { thuong: 500, dam: 600, rat: 700 };

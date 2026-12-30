@@ -2,6 +2,7 @@
 import { el, man, panel, nut, hang, luoi, theVat, chinhSo, trong, oDeo } from '../bo.mjs';
 import { hinhMan } from '../hinh-vat.mjs';
 import { nhanVat } from '../../data/cai-dat.mjs';
+import { giuBom } from '../giu-bom.mjs';
 import { laFocus, nutDong, so } from './chung.mjs';
 import { laDtMay } from '../man-dt.mjs';
 import { napManhDt } from '../manh-dt.mjs';
@@ -9,7 +10,8 @@ import { napManhDt } from '../manh-dt.mjs';
 export const id = 'cua-khi';
 
 export function dung(mo, lam = {}) {
-  const di = nut({ chu: mo.xuatPhat.chu, chinh: true, tat: !mo.xuatPhat.ok, lyDo: mo.xuatPhat.lyDo, lam: lam.xuatPhat, khoa: 'di' });
+  const di = nut({ chu: mo.bom ? 'Giữ để bơm rồi ra' : mo.xuatPhat.chu, chinh: true, tat: !mo.xuatPhat.ok, lyDo: mo.xuatPhat.lyDo, lam: mo.bom ? null : lam.xuatPhat, khoa: 'di' });
+  if (mo.bom && mo.xuatPhat.ok) giuBom(di, mo.bom, lam.xuatPhat);
   const banDo = nut({ chu: 'Bản đồ', phim: 'M', lam: lam.banDo });
   const dt = laDtMay(); // điện thoại: khung như nút Mua ở Shop (GD-210)
   if (dt) { napManhDt(); for (const n of [di, banDo]) n.classList.add('khung-dt', 'dt-anh'); banDo.classList.add('phu'); } // chỉ Sẵn sàng được cam

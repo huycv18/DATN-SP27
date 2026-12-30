@@ -3,7 +3,7 @@
 import { createCamera, createFollow, SCREEN_W, SCREEN_H, RONG_CHUAN, le, soCham } from '../core/camera.mjs';
 import { param } from '../core/params.mjs';
 import { so } from '../trade/menu.mjs';
-import { KHOANG, khoaMoc, vaoCangTam } from '../game/index.mjs';
+import { KHOANG, bomOxy, ghiLuu, khoaMoc, vaoCangTam } from '../game/index.mjs';
 import { giamChuyenDong, mayManCham } from '../data/cai-dat.mjs';
 import { O, NX, NY, CO, GOC, SAN_HONG, SAN_DA_SUA, VONG, VAT } from './du-lieu.mjs';
 import { mucTieu } from '../game/muc-tieu.mjs';
@@ -34,6 +34,9 @@ export const PHONG = {
 // GD-136: mới cứu về thì đứng cạnh buồng của mình ở KH01, khoang kh sửa xong thì về khoang. Chỗ ở KH01 là PROPOSED, chỗ ở khoang theo ảnh duyệt ART-83.
 // lat: ở khoang thì mặc định quay về phía phải.
 const oDat = (x, z) => { const p = sangTranh({ x, z }); return [p.x, p.y]; };
+// Trạm bơm Oxy (GD-211), Art đề xuất: chân x0, z0, x1, z1 (u), thay Cuộn ống, Bình khí, Hộp máy của KH02. Người đứng bên trái.
+export const CHAN_BOM = [3.5, 2.1, 5.4, 2.7];
+export const BOM = oDat(3.6, 3.2); // Art đề xuất (3; 2,9) nhưng chỗ đó là vách, không đi tới được
 export const NPC = {
   'NPC-INGRID': { moc: 'C1.4', kh: 'KH05', lat: true, buong: diem(384, 486), cho: oDat(-1.21, 9.45) },
   'NPC-LINH': { moc: 'C1.6', kh: 'KH06', buong: diem(462, 456), cho: oDat(-0.7, -6.35) },
@@ -101,7 +104,7 @@ export function taoSan(g, dong = new Set()) { // dong: NPC đang đi lại (GD-1
     const id = phongTai(...tamO(i));
     if (id && tranhDaSua(g, id)) o[i] = DA_SUA[i];
   }
-  const vat = [VACH_CUA, ...(VAT.HUB ?? []), ...MA.filter((id) => tranhDaSua(g, id)).flatMap((id) => VAT[PHONG[id].kh] ?? [])];
+  const vat = [VACH_CUA, ...(VAT.HUB ?? []), ...MA.filter((id) => tranhDaSua(g, id)).flatMap((id) => (id === 'cuakhi' ? [CHAN_BOM] : VAT[PHONG[id].kh] ?? []))];
   const nguoi = Object.keys(NPC).filter((ma) => !dong.has(ma)).map((ma) => choNPC(g, ma)).filter(Boolean);
   if (vat.length || nguoi.length) {
     for (let i = 0; i < o.length; i++) {
@@ -458,6 +461,10 @@ function loiNhac(ctx, p, san) {
     const v = xa(p.x, p.y, ...PHONG[id].e);
     if (chu && v <= d) { d = v; tot = { id, chu }; }
   }
+  if (g.oxy != null) {
+    const v = xa(p.x, p.y, ...BOM);
+    if (v <= d) { d = v; tot = { id: 'bom', chu: 'bơm Oxy', giu: true }; }
+  }
   for (const id of Object.keys(NPC)) {
     const cho = viTriNPC(ctx, id);
     const v = cho && xa(p.x, p.y, ...cho);
@@ -543,7 +550,17 @@ export function step(ctx, dt) {
   vetDan(ctx, st, p, dt);
   buocNPC(ctx, st, t, dt);
   t.prompt = loiNhac(ctx, p, st.san);
-  if (input.interact && t.prompt) { noiChuyen(ctx, t.prompt.id); ctx.events.emit('tram:mo', { id: t.prompt.id }); }
+  t.oBom = xa(p.x, p.y, ...BOM) <= TAM;
+  // Giữ E ở chỗ bơm, thả hay bước ra thì giữ phần đã bơm.
+  const bom = t.prompt?.id === 'bom' && !!input.interactHeld;
+  if (bom) {
+    bomOxy(ctx, dt);
+    const may = tuTranh(...BOM); // quay mặt về trạm bơm
+    Object.assign(t, { nhinX: (CHAN_BOM[0] + CHAN_BOM[2]) / 2 - may.x, nhinZ: (CHAN_BOM[1] + CHAN_BOM[3]) / 2 - may.z });
+  }
+  else if (t.bom) ghiLuu(ctx);
+  t.bom = bom;
+  if (input.interact && t.prompt && t.prompt.id !== 'bom') { noiChuyen(ctx, t.prompt.id); ctx.events.emit('tram:mo', { id: t.prompt.id }); }
 
   st.keo.update(t.x, t.z, dt);
   keoKhung(t, ctx, dt);

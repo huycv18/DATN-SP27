@@ -79,6 +79,7 @@ const DICH_VU = { hull: 'Giữ: Vá', recharge: 'Giữ: Nạp', diag: 'Chẩn đ
 /** Nút ngữ cảnh: { chu, viec: 'e' | 'recall' | 'khoan' | 'doiO' | 'khoa', giu } hoặc null khi không có việc. */
 export function nutNguCanh(ctx) {
   const noi = ctx.game?.where ?? 'trip';
+  if (noi === 'station' && ctx.tram?.prompt?.giu) return { chu: 'Giữ: Bơm Oxy', viec: 'e', giu: true };
   if (noi === 'station') return ctx.tram?.prompt ? { chu: ctx.tram.prompt.chu, viec: 'e', giu: false } : null;
   if (noi === 'port') {
     const p = ctx.trade?.prompt;

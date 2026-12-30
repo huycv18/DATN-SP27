@@ -5,6 +5,7 @@ export const CHU = {
   'tut.t68': 'Càng xa trạm, Oxy hao càng nhanh.',
   'tut.t01': '{move} đi theo vệt sáng',
   'tut.t08': 'Giữ {tool} tới khi vỡ',
+  'tut.t69': 'Giữ {use} bơm Oxy trước khi ra',
   'tut.t09': 'Bay về hành lang sáng',
   'tut.ban': '{tool} để bắn phao',
   'tut.t16': 'Giữ {interact} để kéo buồng ngủ',
@@ -28,6 +29,7 @@ export const CHU_CHAM = {
   'tut.t01': 'Đi tới vòng sáng',
   'tut.t16': 'Tới sát buồng ngủ rồi giữ Kéo',
   'tut.t08': 'Giữ Khoan tới khi vỡ',
+  'tut.t69': 'Giữ nút để bơm Oxy trước khi ra', // PROPOSED (GD-211, Art đề xuất, chờ gd-ux)
   'tut.ban': 'Kéo về phía phao',
   'tut.t13': 'Giữ cần phải tới đầy vòng',
   'tut.t14': 'Thấy báo đòn thì bấm Dash để né',
@@ -38,11 +40,11 @@ export const CHU_CHAM = {
 export const CHU_MAY = {
   'demo.run': '{run}',
 };
-export const PHIM = { notebook: 'J', move: 'W A S D', interact: 'E', bag: 'Tab', tool: 'Chuột trái', dash: 'Shift', run: 'Shift', recall: 'F', map: 'M' };
+export const PHIM = { notebook: 'J', move: 'W A S D', interact: 'E', use: 'E', bag: 'Tab', tool: 'Chuột trái', dash: 'Shift', run: 'Shift', recall: 'F', map: 'M' };
 // Tay cầm, bố cục Xbox (core/input.mjs, ui/tay-cam.mjs). Sổ tay nằm trong menu Start.
-export const PHIM_TAY = { notebook: 'Start, rồi', move: 'Cần trái', interact: 'A', bag: 'Back', tool: 'RT', dash: 'RB', run: 'RB', recall: 'Y', map: 'LB', slot: 'D-pad' };
+export const PHIM_TAY = { notebook: 'Start, rồi', move: 'Cần trái', interact: 'A', use: 'A', bag: 'Back', tool: 'RT', dash: 'RB', run: 'RB', recall: 'Y', map: 'LB', slot: 'D-pad' };
 // Màn chạm: tên nút trên màn (ux/dien-thoai.md mục 4), cho câu nào không có trong CHU_CHAM.
-export const PHIM_CHAM = { notebook: 'Sổ tay', move: 'Cần trái', interact: 'Nút việc', bag: 'Cargo', tool: 'Cần phải', dash: 'Dash', run: 'Chạy', recall: 'Về trạm', map: 'Bản đồ nhỏ', slot: 'ô khoan' };
+export const PHIM_CHAM = { notebook: 'Sổ tay', move: 'Cần trái', interact: 'Nút việc', use: 'Nút việc', bag: 'Cargo', tool: 'Cần phải', dash: 'Dash', run: 'Chạy', recall: 'Về trạm', map: 'Bản đồ nhỏ', slot: 'ô khoan' };
 
 export const MO_DAU = {
   gioiThieu: 'Trạm hỏng rồi. Ra ngoài nhặt đồ về sửa.',

@@ -6,7 +6,7 @@ import { veSangPhong } from '../render/sang-phong.mjs';
 import { bongNguoi } from '../render/bong-hinh.mjs';
 import { cylinder } from '../render/khoi.mjs';
 import { tam } from '../render/bat.mjs';
-import { MAU, MAU_HUD, phongCanvas } from '../ui/mau.mjs';
+import { MAU, MAU_HUD, MAU_BOM, phongCanvas } from '../ui/mau.mjs';
 import { VIEN } from '../nhan-vat/mau.mjs';
 import { anhMan } from '../ui/hinh-vat.mjs';
 import { mayManCham, giamChuyenDong, giamNhapNhay, mucDen, nhanVat, NHAN_VAT } from '../data/cai-dat.mjs';
@@ -16,7 +16,8 @@ import { dan } from '../render/ghep-hinh.mjs';
 import { nong } from '../render/nong.mjs';
 import { vatCua, vatTron } from '../render/anh-sang.mjs';
 import { CO, GOC, VONG, HUY_HIEU } from './du-lieu.mjs';
-import { CO_TRANH, PX_U_TRANH, PHONG, NPC, sangTranh, tuTranh, tranhDaSua, choNPC, khoaTranh, maCanh, phongTai, VACH_CUA } from './index.mjs';
+import { CO_TRANH, PX_U_TRANH, PHONG, NPC, sangTranh, tuTranh, tranhDaSua, choNPC, khoaTranh, maCanh, phongTai, VACH_CUA, CHAN_BOM } from './index.mjs';
+import { oxyPhan } from '../game/index.mjs';
 import { dangDong, viTriNPC, veNPC3D, gheDangNgoi } from './npc.mjs';
 
 const CAO = PX_U_TRANH; // px tranh từ chân tới đỉnh đầu
@@ -237,6 +238,55 @@ function dau(g, ten, x, y, co, thay) {
   g.fillText(thay, x, y + co * 0.25);
 }
 
+// Trạm bơm (GD-211): hình rỗng cột, nước bằng code, rồi lớp kính. Số đặt theo art/C/45-cong-tram/xuat/bom.json, px của hình.
+const BOM_HINH = { co: [382, 381], neo: [95.7, 380.5], tam: 134.4, rx: 42.6, ry: 11.7, day: 192.7, tren: 72.7 };
+// Bóng mềm theo chân trạm, lệch 0,1 u vào phía trong phòng (Art). Ba lớp nở dần, chồng lại đậm khoảng 0,4.
+function bongBom(g, q) {
+  const [x0, z0, x1, z1] = CHAN_BOM;
+  g.save();
+  g.fillStyle = MAU_BOM.bong;
+  g.globalAlpha *= 0.16;
+  for (const n of [0.12, 0.04, -0.04]) {
+    g.beginPath();
+    [[x0 - n, z0 - n], [x1 + n, z0 - n], [x1 + n, z1 + n], [x0 - n, z1 + n]].forEach(([x, z], i) => g[i ? 'lineTo' : 'moveTo'](...q(x, z + 0.1)));
+    g.fill();
+  }
+  g.restore();
+}
+
+// neo: điểm màn của góc x0, z0 chân trạm. k: px màn cho 1 px hình.
+function veBom(g, [x, y], k, phan, time) {
+  const [tram, kinh] = [anhMan('dau:bom-tram'), anhMan('dau:bom-kinh')];
+  if (!tram || !kinh) return;
+  const { co, neo, tam, rx, ry, day, tren } = BOM_HINH;
+  g.save();
+  g.translate(x - neo[0] * k, y - neo[1] * k);
+  g.scale(k, k);
+  g.drawImage(tram, 0, 0, ...co);
+  if (phan > 0) {
+    const mat = day - (day - tren) * phan;
+    g.fillStyle = MAU_BOM.nuoc;
+    g.beginPath();
+    g.ellipse(tam, day, rx, ry, 0, 0, Math.PI);
+    g.lineTo(tam - rx, mat);
+    g.ellipse(tam, mat, rx, ry, 0, Math.PI, Math.PI * 2);
+    g.closePath();
+    g.fill();
+    g.fillStyle = MAU_BOM.mat;
+    g.beginPath();
+    g.ellipse(tam, mat, rx, ry, 0, 0, Math.PI * 2);
+    g.fill();
+    if (!giamChuyenDong()) for (let i = 0; i < 5; i++) {
+      const c = (time * 0.6 + i / 5) % 1;
+      g.beginPath();
+      g.arc(tam + Math.sin(i * 2.4) * rx * 0.65, day - (day - mat) * c, 3.5, 0, Math.PI * 2);
+      g.fill();
+    }
+  }
+  g.drawImage(kinh, 0, 0, ...co);
+  g.restore();
+}
+
 // Chỉ đường trên sàn (GD-206), hình và nhịp ở art/C/43-chi-duong/README.md. Vẽ ngay sau sàn để đồ đạc và người che lên.
 function veVet(g, t, tren, s, time) {
   const [vet, goc] = [anhMan('dau:chi-vet'), anhMan('dau:chi-dich')];
@@ -292,19 +342,23 @@ function rongNhac(g, chu) {
 }
 
 /** Lời nhắc ngay trên đầu người: ô phím E (tay cầm: A) rồi tới việc. */
-function nhacE(g, x, day, chu) {
-  const w = rongNhac(g, chu);
+function nhacE(g, x, day, chu, giu) {
+  g.font = phongCanvas(24, 'rat');
+  const truoc = giu ? 'Giữ ' : '';
+  const lui = g.measureText(truoc).width;
+  const w = rongNhac(g, chu) + lui;
   const x0 = Math.max(8, Math.min(SCREEN_W - 8 - w, x - w / 2));
   const y0 = Math.max(8, day - 48);
   tam(g, x0, y0, w, 48, { ray: MAU_HUD.chu });
   const nut = nhanPhim('E');
-  const le = nut === null ? 18 : 62;
+  const le = (nut === null ? 18 : 62) + lui;
+  if (giu) { g.textAlign = 'left'; g.fillStyle = MAU_HUD.chu; g.fillText(truoc, x0 + 18, y0 + 33); }
   if (nut !== null) {
     g.fillStyle = MAU_HUD.chu;
-    g.fillRect(x0 + 18, y0 + 8, 32, 32);
+    g.fillRect(x0 + 18 + lui, y0 + 8, 32, 32);
     g.textAlign = 'center';
     g.fillStyle = MAU_HUD.lot;
-    g.fillText(nut, x0 + 34, y0 + 33);
+    g.fillText(nut, x0 + 34 + lui, y0 + 33);
   }
   g.textAlign = 'left';
   g.fillStyle = MAU_HUD.chu;
@@ -431,6 +485,7 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
     }
     g.globalAlpha = g0;
   };
+  ds = ds.filter((d) => !/^KH02-.*\|(Cuộn ống|Bình khí|Hộp máy)/.test(d.entry.name)); // trạm bơm đứng đúng chỗ đó
   const lop = (...ten) => ds.filter((d) => ten.includes(d.entry.room.lop));
   // Vừa qua cửa: phòng cũ mờ dần đi trên phòng mới, đèn của nó cũng vậy.
   const conMo = doi.truoc && !dungYen ? Math.max(0, 1 - (time - doi.luc) / MO) : 0;
@@ -475,7 +530,7 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
     anhSang?.bong(cam, noiSang, [...lop('L1').filter((d) => (d.a ?? 1) > 0.5 && d.entry.room.foot && !/^(Vách|Trụ|Ống vòng|Holo)/.test(d.entry.name.split('|').pop())).map((d) => vatCua(d.entry.room.foot, d.entry.room.h)), { ...vatTron(me.x, me.z, 0.2, 1), nguoi: true, khoa: 'player', hinh: ctx.render.bongHinh ? bongNguoi(hinhNguoi(ctx), cam, me) : null }, ...Object.keys(NPC).map((ma) => choNPC(ctx.game, ma)).filter((c) => c && hienO(phongTai(...c)) > 0.5).map((c) => { const q = tuTranh(...c); return vatTron(q.x, q.z, 0.2, 1); })], time);
   }
   const dich = cap ? mo?.o.find((o) => o.mucTieu && PHONG[o.id]) : null;
-  if (dich && t.vet?.id === dich.id && t.prompt?.id !== dich.id) veVet(g, t, tren, s, time);
+  if (dich && t.vet?.id === dich.id && t.prompt?.id !== dich.id && !(t.oBom && ctx.game.oxy != null)) veVet(g, t, tren, s, time);
 
   // Người đứng xa vẽ trước. Sau mỗi người vẽ lại các mảnh nằm trước người đó.
   const nguoi = [{ toi: true, p: sangTranh(me), ve: () => veNguoi(ctx, g, cam, me, time, { bo: 'tram', dung: true }) || cylinder(g, cam, me.x, me.z, 0.3, 1, MAU.chu) }];
@@ -500,6 +555,13 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
       g.shadowBlur = 2;
       g.drawImage(coLe, -cao * coLe.width / coLe.height / 2, -cao, cao * coLe.width / coLe.height, cao);
       g.restore();
+    } });
+  }
+  if (!tachLop || hienO('cuakhi')) {
+    const p = sangTranh({ x: CHAN_BOM[0], z: CHAN_BOM[1] });
+    nguoi.push({ vat: true, p: sangTranh({ x: (CHAN_BOM[0] + CHAN_BOM[2]) / 2, z: (CHAN_BOM[1] + CHAN_BOM[3]) / 2 }), ve() {
+      bongBom(g, (x, z) => { const q = sangTranh({ x, z }); return tren(q.x, q.y); });
+      veBom(g, tren(p.x, p.y), (PX_U_TRANH * s) / 216, oxyPhan(ctx), time);
     } });
   }
   nguoi.sort((a, b) => a.p.y - b.p.y);
@@ -662,7 +724,7 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
     bang.at(-1).id = dich.id;
   }
 
-  if (nhac) nhacE(g, ...nhac, t.prompt.chu);
+  if (nhac) nhacE(g, ...nhac, t.prompt.chu, t.prompt.giu);
   if (ctx.render) ctx.render.tramBang = bang.filter((b) => b.id); // index.mjs đọc để bấm
   g.restore();
 }
