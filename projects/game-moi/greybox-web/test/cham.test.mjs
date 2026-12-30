@@ -278,7 +278,7 @@ function dungCham(menu = () => null) {
   return { ...d, ctx, vao, cham, lop, nut: (ten) => tim(lop, ten), doc_: () => vao.read(ctx.camera, ctx.player), xong: () => { globalThis.document = cu; } };
 }
 
-test('GD-178, GD-179: khung HUD 962 x 325', async () => {
+test('GD-178, GD-179: khung HUD 962 x 325 và 750 x 260', async () => {
   const { DONG_HO_DT } = await import('../src/ui/manh-dt.mjs');
   const { KIEU } = await import('../src/ui/kieu.mjs');
   const css = readFileSync(new URL('../src/ui/cham.mjs', import.meta.url), 'utf8');
@@ -293,12 +293,15 @@ test('GD-178, GD-179: khung HUD 962 x 325', async () => {
   const met = khung('.dt .met');
   assert.deepEqual(met, [242, 5, 346, 45]);
   for (const ten of ['.dt .oxy', '.dt .binh', '.dt-muc']) tach(met, khung(ten));
+  for (const [w, h] of [[962, 325], [750, 260]]) {
+    const ti = h / 1080;
+    const map = w - (96 + 300) * ti - 11;
+    const dung = map - 56;
+    tach(met, [map, 54 * ti - 8, map + 300 * ti + 22, 266 * ti + 8]);
+    tach(met, [dung - 66, 8, dung - 10, 56]);
+    for (const x of [92, w - 92]) tach(met, [x - 66, h - 88 - 66, x + 66, h - 88 + 66]);
+  }
   const px = 325 / 1080;
-  const map = 962 - (96 + 300) * px - 11;
-  const dung = map - 56;
-  tach(met, [map, 54 * px - 8, map + 300 * px + 22, 266 * px + 8]);
-  tach(met, [dung - 66, 8, dung - 10, 56]);
-  for (const x of [92, 870]) tach(met, [x - 66, 237 - 66, x + 66, 237 + 66]);
   assert.match(DONG_HO_DT, /32px.*\+ 2px/);
   assert.match(DONG_HO_DT, /top:calc\(\(env\(safe-area-inset-top\) - 4px/);
   assert.match(KIEU, /width:calc\(76\*var\(--co\)\)/);
@@ -617,4 +620,22 @@ test('GD-187: iPhone chỉ hiện lời giải thích, mở từ màn hình chí
     cua.navigator.userAgent = 'iPod';
     assert.equal(dong().con[1].con[0], 'Bấm Chia sẻ, chọn Thêm vào Màn hình chính, rồi mở game từ đó.');
   } finally { t.xong(); }
+});
+
+test('GD-187: màn 750 x 260 (iPhone ngang trong Safari), thẻ mục tiêu né ô Tally và nút việc, chữ đọc hết, Tạm dừng nằm trọn', () => {
+  const doc = (f) => readFileSync(new URL(`../src/ui/${f}`, import.meta.url), 'utf8');
+  const cham = doc('cham.mjs');
+  const thap = cham.split('@media (max-height:300px){')[1];
+  const so = (chuoi, re) => Number(re.exec(chuoi)[1]);
+  const [w, h, le] = [750, 260, 47]; // lề tai thỏ hai bên
+  // Thẻ ở trạm: mép phải của thẻ nằm bên trái cột nút việc, ô Tally đứng trên cột đó.
+  const phaiThe = w - le - so(thap, /ui-the-muc-tieu\{[^}]*safe-area-inset-right\)\) \+ (\d+)px/);
+  const trai = w - le - so(cham, /\.dt \.viec,\.dt \.tu-choi\{right:calc\(var\(--mr\) \+ (\d+)px\)/) - so(cham, /\.dt \.viec,\.dt \.tu-choi\{[^}]*width:(\d+)px/);
+  assert.ok(phaiThe <= trai, `thẻ tới ${phaiThe}, nút từ ${trai}`);
+  assert.doesNotMatch(cham, /(dt-muc span|ui-the-muc-tieu[^{]*h2)\{[^}]*(nowrap|ellipsis)/, 'mục tiêu không được cắt chữ');
+  // Tạm dừng: khung và chữ tên màn nằm trong 260 px.
+  const dung = doc('man-dt.mjs').split('@media (max-height:300px){')[1];
+  const tren = (lop) => h / 2 - so(dung, new RegExp(`\\.${lop}\\{[^}]*top:calc\\(50% - (\\d+)px`));
+  assert.ok(tren('nap-dung') >= 0);
+  assert.ok(tren('khung-dung') + so(dung, /\.khung-dung\{[^}]*height:(\d+)px/) <= h - 21);
 });

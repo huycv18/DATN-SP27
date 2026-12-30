@@ -12,8 +12,8 @@ const oRong = async (w, lam) => { datRong(w); try { return await lam(); } finall
 
 test('bề rộng khung: tự động phủ kín từ 16:9 tới 3:1, chọn cố định thì theo chọn', () => {
   const tu = (w, h) => rongKhung('tu', w, h);
-  assert.deepEqual([tu(1920, 1080), tu(1280, 800), tu(844, 390), tu(962, 325), tu(2560, 1080), tu(4000, 900), tu(0, 0)],
-    [1920, 1920, 2338, 3196, 2560, 3240, 1920]);
+  assert.deepEqual([tu(1920, 1080), tu(1280, 800), tu(844, 390), tu(962, 325), tu(750, 260), tu(2560, 1080), tu(4000, 900), tu(0, 0)],
+    [1920, 1920, 2338, 3196, 3116, 2560, 3240, 1920]);
   assert.deepEqual(['16:9', '18:9', '21:9'].map((c) => rongKhung(c, 962, 325)), [1920, 2160, 2520]);
 });
 

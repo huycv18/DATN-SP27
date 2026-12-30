@@ -166,6 +166,13 @@ ${M} .cot-dung{left:calc(50% - 130px);width:260px;top:calc(50% - 110px);display:
 ${M} .cot-dung button{position:relative;right:auto;bottom:auto;width:260px;height:54px;font-size:18px}
 /* Nút đồng ý của hộp hỏi không được nằm đè chỗ nút Về màn mở đầu. */
 ${M}.tam-dung .hoi{top:calc(50% - 14px)}
+/* Màn rất thấp (GD-187, 750 x 260): bốn nút xếp hai cột để khung và chữ Tạm dừng không lọt khỏi màn. */
+@media (max-height:300px){
+${M} .khung-dung{left:calc(50% - 220px);width:440px;top:calc(50% - 74px);height:164px}
+${M} .nap-dung{top:calc(50% - 92px)}
+${M} .cot-dung{left:calc(50% - 200px);width:400px;top:calc(50% - 46px);flex-direction:row;flex-wrap:wrap}
+${M} .cot-dung button{width:196px}
+}
 `;
 
 const nutM = (lop, khoa, con, lam, tat) => {
