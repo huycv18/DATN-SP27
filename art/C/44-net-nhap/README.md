@@ -58,3 +58,7 @@ Mục 5 (vòng quanh thân con đang ra đòn): bỏ dòng `ring()` trong `song.
 | `khai-thac-1`, `-2`, `-3` | Vạch vàng tiến độ đào | 400 x 400, vẽ 160 x 160 px, giữa mỏm đá, cắt trong hình đá. Đổi nấc ở 5%, 40%, 75%, chuyển mềm 0,2 giây, nhịp sáng 0,75 tới 1. Bỏ vạch vàng |
 
 **Mục 10, số mét được nhắc:** bỏ ô viền cam, dùng nét cọ sẵn có `menu/menu-gach-cam.webp` gạch dưới số, rộng bằng số cộng 24 px, quét từ trái sang trong 0,25 giây.
+
+## Đề xuất thêm, chưa trình Lead
+
+- **Vòng sóng khi sửa xong khoang** (`render/vfx.mjs`, hàm `Wave`, dùng cho `room_wave`, `room_wave_echo`, `machine_ring`): chín cung đứt viền mực, chỉ phát một lần. Cùng kiểu nét nháp. Hướng thay: mảng sáng nét cọ quét ra, như sóng nổ trong phim mở đầu (hàm `quet_co` ở `47-phim-mo-dau/canh5.py`). Sửa hàm này là đổi mọi hiệu ứng dùng Shape Wave, nên phải soi từng cái.
