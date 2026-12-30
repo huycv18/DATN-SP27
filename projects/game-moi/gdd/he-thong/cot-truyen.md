@@ -15,8 +15,8 @@ Hệ thống cốt truyện giữ bối cảnh, năm chương, nhân vật truy�
 - Phản diện là Daskel, tên độc tài của hành tinh Sennar. Hắn đảo chính lật đổ Steward Ilvane, người chủ trương chung sống hòa bình sau The Meeting War. Chế độ và quân đội của hắn là The Wardens. Cái nhìn loài người tham lam, xấu tính là cái nhìn phiến diện của riêng hắn, sinh từ hận thù vì cha hắn chết trong cuộc chiến đó (khung B3, B5).
 - Solace là thông tin mồi (khung B4). Lodestar Survey, hồ sơ tả một hành tinh sống được tên Solace và đường tới đó, do chế độ của Daskel dựng và phát qua The Lattice. Thương nhân trung lập chuyển nó đi mà không biết. Hồ sơ dẫn Cradle vào điểm phục kích: The Scattering.
 - Sevra Ilvane, con gái Ilvane và người thừa kế hợp pháp, giả làm thương nhân Ilsume. Tổ Ember cứu cô ở mốc đóng chương 3. Cô cùng mạng lưới The Kindling chuẩn bị lật đổ Daskel.
-- Chương 1 tới 3 người chơi sống sót và tìm đường tới Solace. Chương 4 lộ ra Solace là mồi và Sevra kể chuyện đảo chính. Chương 5 là hộ tống Sevra, nối tình báo qua giờ giao thương, đánh Warden Rig khi cách mạng nổ ra, rồi rời neo.
-- Kết: cách mạng thành công, Sevra lên nắm quyền và trao tọa độ một hành tinh có sự sống thật. Ember rời neo lên đường. Hành trình tới đó để cho phần sau.
+- Chương 1 tới 3 người chơi sống sót và tìm đường tới Solace. Chương 4 lộ ra Solace là mồi và Sevra kể chuyện đảo chính. Chương 5 là hộ tống Sevra, nối tình báo qua giờ giao thương, đánh Warden Rig khi cách mạng nổ ra, rồi rời bãi vỡ.
+- Kết: cách mạng thành công, Sevra lên nắm quyền và trao tọa độ một hành tinh có sự sống thật. Ember lên đường. Hành trình tới đó để cho phần sau.
 - Truyện có 5 chương, 40 mốc, đi một đường, không rẽ nhánh, một kết.
 - Chương 1: cứu Ingrid, rồi Linh, rồi giao đơn hướng dẫn, rồi mới tới Scrapmaw. Scrapmaw giữ khoang máy và lõi mà động cơ Ember cần, chỉ có một cách kết là hạ (LOCKED D-C1-01, 05, 10).
 - Qua chương 1 cần giờ giao thương hướng dẫn, van tiết lưu, loot Scrapmaw và vật liệu động cơ giai đoạn 1. Không có ngưỡng số ngày, số giờ giao thương hay Hạng cảng (LOCKED D-ECO-01, 02).
@@ -103,14 +103,14 @@ Hệ thống cốt truyện giữ bối cảnh, năm chương, nhân vật truy�
 | 2 | Không cô độc | N3 Station Lantern, N2 Station Wick | Amara, Rafa | Thấy vết phá từ ngoài vào, mở Vùng trung tâm |
 | 3 | Kẻ canh giữ | N4 Veyl Waypost, N5 The Raft, N6 Station Flint | Yusuf | Cứu Sevra khỏi toán bắt cóc của The Wardens, Sevra lộ danh tính |
 | 4 | Tâm vụ nổ | N7 Cradle Interior | Không | Hộp ghi hành trình: Solace là mồi do Daskel dựng. Gói tin mật đầu tiên tới The Kindling. Mục tiêu đổi thành giúp Sevra lật đổ Daskel để rời được bãi vỡ |
-| 5 | Rời neo | N8 Warden Rig | Không | Daskel thua ở Warden Rig, Sevra lên nắm quyền và trao tọa độ hành tinh thật. Ember rời neo |
+| 5 | Lên đường | N8 Warden Rig | Không | Daskel thua ở Warden Rig, Sevra lên nắm quyền và trao tọa độ hành tinh thật. Ember lên đường |
 
 ## 1. Mục đích với người chơi
 
 - Người chơi cảm thấy: mình đang lần ra vì sao mình ở đây. Mỗi map nhánh mới trả lời một câu và mở một câu.
 - Người chơi quyết định: đi tìm manh mối kế tiếp ngay, hay làm thêm vài ngày cho trạm khỏe rồi mới đi. Truyện không ép nhịp.
 - Phục vụ CP1 Exploration & Discovery (vũ trụ kể chuyện qua thứ người chơi vớt được) và CP5 Variety & Delight. Truyện cho CP3 có mặt người: mỗi khoang sửa xong có một người đứng trong đó. Một mình vẫn trọn, có bạn thì vui hơn (khung mục 6).
-- 30 giây đầu: màn hình tối, tiếng báo động yếu, một buồng ngủ đông mở. Người chơi bước ra, thấy những buồng bên cạnh (đã tắt, hoặc đang mở nếu chơi nhiều người), thấy qua cửa sổ bãi vỡ đang xoay chậm vì trạm trôi. Một dòng radio tự động của trạm báo việc đầu tiên: ra cửa khí.
+- 30 giây đầu: màn hình tối, tiếng báo động yếu, một buồng ngủ đông mở. Người chơi bước ra, thấy những buồng bên cạnh (đã tắt, hoặc đang mở nếu chơi nhiều người), thấy qua cửa sổ bãi vỡ đang xoay chậm vì trạm đang xoay. Một dòng radio tự động của trạm báo việc đầu tiên: ra cửa khí.
 
 ## 2. Luật kể chuyện
 
@@ -143,7 +143,7 @@ Số luật là khóa tham chiếu của các file khác, nên luật thêm sau 
 23. `MVP` Không mốc nào đòi số ngày, số phiên bán, Hạng cảng hay nâng cấp trang bị (LOCKED D-ECO-01, 02, D-C1-19). Điều kiện "ngày kế tiếp" chỉ còn ở hai mốc cần thời gian trong truyện: C3.7 và C4.6. Nghĩa là sau ít nhất một lần ngủ kể từ mốc trước (K23).
 24. `Sau MVP` Bốn thương nhân có tên còn lại cũng có lời theo trạng thái ở cảng như luật 15.
 25. `Sau MVP` Mỗi thương nhân có tên có một chuỗi chuyện riêng 3 đoạn. Đoạn thứ k mở khi đủ cả hai điều kiện: số lần giao xong đơn cho tàu của thương nhân đó đạt ngưỡng ở mục 3, và mốc ghi ở cột "Mở sau mốc" của bảng đề cương (mục 2.6) đã xong. Chưa đủ thì thương nhân chỉ nói lời theo trạng thái. Mỗi đoạn là tối đa 3 lời bong bóng lúc tàu cập bến, không phải cảnh, không vào hàng chờ cảnh.
-26. `Sau MVP` Sau cảnh kết game về menu chính (K24). Bản lưu nằm ở ngày cuối: động cơ chính giữ trạng thái đã xong giai đoạn 5, C5.7 và C5.8 đã xong và không phát lại, Ember không rời neo lần nữa. Người chơi vào chơi tiếp được, không có nội dung mới. Hai cảnh cuối xem lại được từ Sổ tay.
+26. `Sau MVP` Sau cảnh kết game về menu chính (K24). Bản lưu nằm ở ngày cuối: động cơ chính giữ trạng thái đã xong giai đoạn 5, C5.7 và C5.8 đã xong và không phát lại, Ember không rời bãi vỡ lần nữa. Người chơi vào chơi tiếp được, không có nội dung mới. Hai cảnh cuối xem lại được từ Sổ tay.
 
 Ví dụ bằng lời người chơi (luật 19 và 21): "Mình giao xong đơn cho Tikko giữa phiên, Tikko chỉ nói một câu trên đầu tàu. Hết phiên nó mới kể chuyện con vật giữ cái lõi."
 
@@ -218,7 +218,7 @@ Khi một người chơi tới một điểm nghỉ:
 | Sennar dưới Daskel | Hành tinh từng to đẹp và hòa bình thành hiếu chiến: ép lính, dung túng cướp bóc và tệ nạn, khơi mào chiến tranh với láng giềng. Người của Ilvane lui vào bóng tối, lập mạng lưới The Kindling: quân cách mạng và người nằm vùng | B5, B8 |
 | Sevra | Lớn lên trong thương hội dưới tên Ilsume. Cô đi các tuyến buôn The Veyl để nối người của The Kindling, và tới bãi vỡ vì đây là nơi lời nói dối lớn nhất của Daskel còn để lại bằng chứng | B8 |
 | Các trạm con | Trạm nào còn chạy thì tự đánh thức người theo chu kỳ. Lantern thức sớm và để đèn sáng. Một số trạm ghép lại thành The Raft và bỏ nhiệm vụ. Ember hỏng nặng nên chu kỳ đánh thức chạy muộn hơn nhiều năm | B7 |
-| Lúc game bắt đầu | Ember đang trôi, người chơi tỉnh dậy. Chơi N người thì N người tỉnh, buồng còn lại hỏng do hậu vụ nổ, là không may | B7 |
+| Lúc game bắt đầu | Ember đang xoay và trôi, người chơi tỉnh dậy. Chơi N người thì N người tỉnh, buồng còn lại hỏng do hậu vụ nổ, là không may | B7 |
 | Điều game này không trả lời | Hành tinh có sự sống thật mà Sevra trao tọa độ ra sao, đường tới đó thế nào: để cho phần sau | B11 |
 
 - Cái nhìn của Daskel (B5): hắn nói loài người là loài ăn hết thế giới của mình rồi đi tìm thế giới khác. Một nửa câu đó đúng: Trái Đất cạn kiệt là thật (B1). Nửa còn lại là hận thù của một người mất cha, được đem làm chính sách. Trong game không người Sennari nào ngoài chế độ nói câu đó. Hắn dùng hận thù đó để giữ quyền.
@@ -252,13 +252,13 @@ Lối vào map nhánh (luật 13):
 
 #### Chương 1 - Tỉnh dậy `MVP`
 
-Mục tiêu người chơi: hãm trôi và neo Ember, bán chuyến hàng đầu tiên ngay tối ngày 1, vớt hai người đầu tiên, dựng lại cả cảng, hạ Scrapmaw để lấy lõi cho động cơ, nghe được tiếng người khác. Thứ tự hệ thống và điều kiện không được kẹt ở [chuong-1.md](chuong-1.md).
+Mục tiêu người chơi: hãm cho Ember hết xoay, bán chuyến hàng đầu tiên ngay tối ngày 1, vớt hai người đầu tiên, dựng lại cả cảng, hạ Scrapmaw để lấy lõi cho động cơ, nghe được tiếng người khác. Thứ tự hệ thống và điều kiện không được kẹt ở [chuong-1.md](chuong-1.md).
 
 - Cảnh mở: cảnh của C1.1, theo số người (mục 2.7). Trạm tối, xoay chậm, một dòng radio tự động của trạm.
 
 ```mermaid
 flowchart TD
-  A["C1.1 Tỉnh dậy"] --> B["C1.2 Neo trạm, mở khu Ingrid"]
+  A["C1.1 Tỉnh dậy"] --> B["C1.2 Hãm xoay, mở khu Ingrid"]
   B --> T["C1.8 Tối ngày 1: đơn đầu cho Tikko, chưa ai dịch"]
   T --> C["C1.3 Tới Station Cinder"]
   C --> D["C1.4 Ingrid về, tỉnh cùng ngày"]
@@ -273,7 +273,7 @@ flowchart TD
 | Mốc | Tên | Điều kiện | Nơi | Mở gì |
 |---|---|---|---|---|
 | C1.1 | Tỉnh dậy | Bắt đầu thế giới | Ember, buồng ngủ đông KH01 | Cửa khí, Vành đai ngoài. Trang bị đầu: Plasma Tether và Mining Drill (LOCKED D-C1-16) |
-| C1.2 | Hãm trôi và neo | Khoang neo KH04 Hoạt động | Ember | Trạm ngừng xoay, tàu ghé được. Lối vào N1, khu Ingrid (LOCKED D-C1-05). Sửa neo tốn cả buổi chiều, xong là tối: Tikko cập một cửa neo và Giờ giao thương hướng dẫn mở (chưa cần Linh, chưa cần sửa Cảng) |
+| C1.2 | Hãm xoay | Khoang hãm xoay KH04 Hoạt động | Ember | Trạm ngừng xoay, tàu ghé được. Lối vào N1, khu Ingrid (LOCKED D-C1-05). Sửa vòi hãm tốn cả buổi chiều, xong là tối: Tikko cập một cửa cập và Giờ giao thương hướng dẫn mở (chưa cần Linh, chưa cần sửa Cảng) |
 | C1.8 | Đơn đầu tiên | Giao thành công đơn hướng dẫn cho Tikko | Ember, cảng chạy tạm một dock | Tally đầu tiên, hình vẽ của Tikko, tối nào cũng bán tạm được một dock. Night Expedition khi có thêm C1.5 (LOCKED D-C1-07). Van vào danh mục Shop, mua được khi có Shop (LOCKED D-C1-03) |
 | C1.3 | Một trạm khác | Tới lối vào N1 | N1 | Vật truyện của N1 hiện ra |
 | C1.4 | Người đầu tiên | Buồng của Ingrid về tới Ember | Ember | Ingrid tỉnh ngay trong ngày và giao quest sửa Xưởng KH05 (LOCKED D-ST-05) |
@@ -295,20 +295,20 @@ flowchart TD
 Nhân vật xuất hiện: tổ Ember, Ingrid Halvorsen, Linh Tran, Tikko, Bram Kowalski (chỉ giọng qua sóng).
 
 Kiểu chơi mới và cách truyện đưa vào:
-- Khai thác: khoang neo cần vật liệu, đó là lý do của chuyến ra ngoài đầu tiên (C1.2). Một chuyến là đủ đồ sửa.
+- Khai thác: Khoang hãm xoay cần vật liệu, đó là lý do của chuyến ra ngoài đầu tiên (C1.2). Một chuyến là đủ đồ sửa.
 - Bắt sống: Ingrid không chịu được việc phá hỏng thứ còn nguyên. Lần đầu một mẫu sống ba sao về trạm, cô khen cách bắt bằng Plasma Tether mà không làm nát con vật (lời theo trạng thái, VO_ING_04). Cách bắt và sao chất lượng do [combat-driftlife.md](combat-driftlife.md) giữ.
 - Giờ giao thương: Ember đứng yên thì đèn trạm lọt vào mắt một dân gom phế liệu Oru. Tikko cập bến ngay tối ngày 1, không ai gọi (C1.8). Tikko gom hộ một nhà sưu tầm chưa lộ mặt, chỉ nhắc bằng lời (VO_TIK_04, từ sau C1.6). Người đó là Vaeth, tới chương 2 mới tự đến.
 - Scrapmaw: giao đơn đầu xong, Tikko để lại một hình vẽ. Không ai hiểu cho tới khi Linh tỉnh (C1.10).
 
 ##### Tối ngày 1: Tikko ghé, chưa ai dịch `MVP`
 
-Sửa neo xong, cảnh chạy liền một mạch, không chữ: bãi vỡ ngoài cửa sổ chậm dần rồi đứng yên, trời tối, đèn dock bật sáng (một dock, hai dock còn tối), một con tàu nhỏ ở ngoài xa đổi hướng về phía đèn trạm, trờ tới và gọi bằng tiếng líu ríu kèm bong bóng hình. Trạm ghi âm lại tiếng Tikko. Không bắt bay thêm chuyến, không bắt ngủ. Chỉ áp cho ngày sửa neo.
+Sửa vòi hãm xong, cảnh chạy liền một mạch, không chữ: vòi phụt đều một loạt, bãi vỡ ngoài cửa sổ chậm dần rồi đứng yên, trời tối, đèn dock bật sáng (một dock, hai dock còn tối), một con tàu nhỏ ở ngoài xa đổi hướng về phía đèn trạm, trờ tới và gọi bằng tiếng líu ríu kèm bong bóng hình. Trạm ghi âm lại tiếng Tikko. Không bắt bay thêm chuyến, không bắt ngủ. Chỉ áp cho ngày sửa vòi hãm.
 
 Trước C1.6, Tikko không nói tiếng người: không phát câu có giọng (VO_TIK_C18_0, VO_TIK_04 đến VO_TIK_10), không hiện câu chữ, chỉ có bong bóng hình. Tiếng líu ríu không lời thì được. Tàu TA02 (dân Oru vãng lai) ở các tối bán tạm theo cùng luật. Người chơi một mình, không ai giải thích hộ.
 
 | Lúc | Bong bóng hình | Người chơi hiểu |
 |---|---|---|
-| Tàu cập cửa neo | Con tàu nhỏ, mũi tên tới ô cửa sáng đèn, mặt cười | Thấy đèn nên ghé |
+| Tàu cập cửa | Con tàu nhỏ, mũi tên tới ô cửa sáng đèn, mặt cười | Thấy đèn nên ghé |
 | Gọi món | Bộ vá vỏ, dấu hỏi (từ bản 148) | Muốn mua bộ vá cho vỏ tàu |
 | Chờ lâu | Đồng hồ cát, mặt sốt ruột | Đang đợi |
 | Nhận hàng | Bộ vá vỏ, đồng Tally, mặt cười (từ bản 148) | Trả tiền, hài lòng |
@@ -344,8 +344,8 @@ Cảnh đóng (cảnh của C1.9, pha Tối hoặc điểm nghỉ kế tiếp): 
 | 1 | UI-05, cảnh tỉnh dậy | VO_EMB_08 | Trạm Ember | Buồng ngủ đông đã mở. Chào mừng trở lại. | Cryopod open. Welcome back. | Radio |
 | 2 | UI-05, cảnh tỉnh dậy | VO_EMB_09 | Trạm Ember | Đang kết nối với tàu mẹ Cradle. | Connecting to the Cradle. | Radio |
 | 3 | UI-05, sau đó im một nhịp | VO_EMB_10 | Trạm Ember | Không có tín hiệu. | No signal. | Radio |
-| 4 | UI-05, cảnh tỉnh dậy | VO_EMB_11 | Trạm Ember | Neo đã hỏng. Trạm đang trôi. | Anchor failed. Station adrift. | Radio |
-| 4b | UI-05, cảnh tỉnh dậy | VO_EMB_14 | Trạm Ember | Việc cần làm ngay: sửa neo. Vật liệu ở ngoài cửa khí. | First job: repair the anchor. Materials are outside the airlock. | Radio |
+| 4 | UI-05, cảnh tỉnh dậy | VO_EMB_15 | Trạm Ember | Vòi hãm hỏng. Trạm đang xoay. | Braking jets failed. Station spinning. | Radio |
+| 4b | UI-05, cảnh tỉnh dậy | VO_EMB_16 | Trạm Ember | Việc cần làm ngay: sửa vòi hãm. Đồ ở ngoài cửa khí. | First job: repair the braking jets. Parts are outside the airlock. | Radio |
 | 5 | C1.4, Ingrid tỉnh | VO_ING_01 | Ingrid | Thôi, cảm ơn để sau đi, đưa tôi cái cờ lê cái đã. | Don't thank me. Hand me the wrench. | Hộp thoại |
 | 6 | C1.4, giao quest Xưởng | VO_ING_13 | Ingrid | Vỏ thủng. Dây đứt. Máy nằm im cả. Được, vẫn cứu được. | Hull holed. Cables cut. Every machine dead. Right, it can be saved. | Hộp thoại |
 | 7 | C1.4, nộp vật liệu KH05 | VO_ING_07 | Ingrid | Trời ạ, bo mạch gì mà cháy quá nửa rồi. Thôi thôi, đưa hết đây. | This board's more than half burnt. Fine. Give me all of it. | Hộp thoại |
@@ -381,9 +381,9 @@ Mã mốc cũ giữ nguyên nghĩa. C1.10 thêm vào nhưng không bắt buộc,
 | Bản lưu đang ở | Xử lý |
 |---|---|
 | Đã bán đơn (có C1.8) | Giữ nguyên. Đã có cả C1.6 thì ghi C1.10 xong, không phát cảnh |
-| Đã sửa neo, chưa bán, Linh chưa về | Tối kế tiếp Tikko ghé, theo mạch mới |
+| Đã sửa vòi hãm, chưa bán, Linh chưa về | Tối kế tiếp Tikko ghé, theo mạch mới |
 | Linh đã về, chưa bán | Tối kế tiếp mở phiên hướng dẫn, dùng cảnh cũ (nhánh ở mục Linh đọc hình vẽ) |
-| Chưa sửa neo | Theo mạch mới |
+| Chưa sửa vòi hãm | Theo mạch mới |
 
 #### Chương 2 - Không cô độc `Sau MVP`
 
@@ -542,9 +542,9 @@ Cảnh đóng (cảnh của C4.7, cảnh ngắn, phát sau giờ giao thương):
 - Người đưa tin của The Kindling nhận gói tin, chào Sevra bằng nghi thức cũ của nhà Ilvane. Tin về tới Sennar.
 - Cùng lúc Maro báo về: người thừa kế đang ở chỗ loài người. Daskel rời Sennar, tự tới Warden Rig.
 
-#### Chương 5 - Rời neo `Sau MVP`
+#### Chương 5 - Lên đường `Sau MVP`
 
-Mục tiêu người chơi: đưa Sevra về căn cứ của The Kindling, giữ đường dây tin thông suốt, đánh Warden Rig khi cách mạng nổ ra, lấy bản đồ sao thật, sửa xong động cơ chính và rời neo.
+Mục tiêu người chơi: đưa Sevra về căn cứ của The Kindling, giữ đường dây tin thông suốt, đánh Warden Rig khi cách mạng nổ ra, lấy bản đồ sao thật, sửa xong động cơ chính và rời bãi vỡ.
 
 - Cảnh mở (cảnh dài, không phải mốc): phát ở điểm nghỉ kế tiếp sau cảnh đóng của C4.7.
 - Warden Rig hiện rõ ở rìa Vùng trung tâm: Daskel đã tới và phong tỏa bãi vỡ. Giờ giao thương vắng hẳn, chỉ còn Tikko, Dromm và tàu đưa tin.
@@ -559,11 +559,11 @@ Mục tiêu người chơi: đưa Sevra về căn cứ của The Kindling, giữ
 | C5.4 | Mở lồng | Đã thả Driftlife ở Holding Pens | N8, Holding Pens | Driftlife quay sang đánh lính The Wardens. Đường vào Command Deck |
 | C5.5 | First Warden | BS-5 Daskel xong | N8, Command Deck | Trận đối đầu cuối (kiểu chơi mới). Daskel bị khuất phục, bị bắt và giao cho The Kindling. Data Core mở |
 | C5.6 | Tọa độ thật | Đã nộp bản đồ sao thật STY-501 ở khoang dẫn đường | Ember, khoang dẫn đường | Sevra, vừa được tôn làm Steward of Sennar, trao tọa độ một hành tinh có sự sống thật. Công thức RCP-207: chế ENG-105 (tức thời) từ STY-501 và STY-401 đang nằm trong kho |
-| C5.7 | Rời neo | Động cơ chính KH13 xong giai đoạn 5 và mọi người chơi đang có mặt xác nhận rời neo ở khoang dẫn đường | Ember | Cảnh rời neo |
+| C5.7 | Lên đường | Động cơ chính KH13 xong giai đoạn 5 và mọi người chơi đang có mặt xác nhận rời bãi vỡ ở khoang dẫn đường | Ember | Cảnh lên đường |
 | C5.8 | Ngoài bãi vỡ (kết) | C5.7 xong | Ember, ngoài Glass Nebula | Cảnh kết (mục 2.8), rồi về menu chính (luật 26) |
 
 - Hai cảnh cuối của C5.7 và C5.8 phát liền nhau cho mọi người đang có mặt, không chờ điểm nghỉ. Đây là ngoại lệ duy nhất của quy tắc một cảnh mỗi điểm nghỉ.
-- Xác nhận rời neo trong co-op theo cách xác nhận ngủ của K23: ai không trả lời trong thời hạn thì tính là đồng ý.
+- Xác nhận rời bãi vỡ trong co-op theo cách xác nhận ngủ của K23: ai không trả lời trong thời hạn thì tính là đồng ý.
 - Vì mốc đi theo thứ tự, C5.3 chỉ xét sau khi C5.2 xong. Đơn đã giao cho TA11 từ chương 4 vẫn được đếm vào ngưỡng chương 5.
 
 | Mã | Là gì | ID vật | Nơi | Hiện từ mốc | Nói điều gì |
@@ -678,16 +678,14 @@ Hành vi ở cảng của từng loại tàu do gd-quan giữ.
 
 ### 2.6b Phân cảnh mở đầu `MVP`
 
-- LOCKED, Lead duyệt 2026-12-30 (GD-207). Năm khung chiếu trước cảnh tỉnh dậy, khoảng 25 giây, chạm để qua, có nút Bỏ qua, chỉ chiếu khi bản lưu mới. Hình, tiếng và luật xem ở `ban-giao/playtest-161/mo-dau.md`.
-- Lead sửa mạch 2026-12-30: trạm nằm trong lòng Cradle, phóng ra trước khi nổ (khớp khung B7). intro.k2 và intro.k3 ở bảng dưới sai mạch, câu thay trong mo-dau.md chờ Lead duyệt.
+- LOCKED lời, Lead duyệt 2026-12-31 (GD-207): bốn câu kể trước cảnh tỉnh dậy, chạm để qua, có nút Bỏ qua, chỉ chiếu khi bản lưu mới. Phim khoảng 43 giây, hình và tiếng ở `ban-giao/playtest-161/phim-ban-2.md` (PROPOSED, chờ Lead).
 
-| Khung | Key | Câu | Tiếng Anh | Giây |
+| Cảnh | Key | Câu | Tiếng Anh | Giây |
 |---|---|---|---|---|
-| 1 | intro.k1 | Trái Đất đã cạn. Cả đoàn ngủ, bay tới nhà mới. | Earth is spent. Everyone sleeps, bound for a new home. | 5 |
-| 2 | intro.k2 | Bạn ngủ ở Ember, trạm nhỏ gắn trên tàu mẹ. | You sleep aboard Ember, a small station on the mothership. | 5 |
-| 3 | intro.k3 | Rồi tàu mẹ vỡ. Ember văng ra, không ai hay. | Then the mothership broke. Ember was flung out, unnoticed. | 4 |
-| 4 | intro.k4 | Neo đứt. Trạm trôi mãi, không tàu nào cập được. | The anchor snapped. Adrift, no ship can dock. | 5 |
-| 5 | intro.k5 | Muốn neo lại thì ra ngoài nhặt đồ về sửa. | To anchor again, go outside and bring back parts. | 6 |
+| 1, 2 | intro.k1 | Trái Đất đã cạn. Bạn ngủ, chờ một quê nhà mới. | Earth is spent. You sleep, waiting for a new home. | 5 |
+| 3 | intro.k2 | Rồi tàu mẹ gặp nạn. | Then the mothership met disaster. | 2 |
+| 5 | intro.k3 | Trạm Ember của bạn thoát được, nhưng mất lái. | Your station Ember got away, but with no helm. | 4 |
+| 8 | intro.k4 | Vòi hãm hỏng. Ra ngoài tìm đồ sửa, trạm mới hết xoay. | The braking jets are broken. Find parts to stop the spin. | 4,5 |
 
 ### 2.7 Cảnh tỉnh dậy, người vào sau, người rời phiên `MVP`
 
@@ -719,11 +717,11 @@ Người rời phiên (C2):
 
 ### 2.8 Kết game `Sau MVP`
 
-- Lead chốt (B9): cách mạng thành công, Sevra lên nắm quyền, lập lại hòa bình, giúp loài người tìm người sống sót và trao tọa độ một hành tinh có sự sống thật. Ember rời neo lên đường.
+- Lead chốt (B9): cách mạng thành công, Sevra lên nắm quyền, lập lại hòa bình, giúp loài người tìm người sống sót và trao tọa độ một hành tinh có sự sống thật. Ember lên đường.
 - Kết mở ở chỗ hành trình tới đó để cho phần sau (log GDM dòng 92).
 - Lời hứa "tới nơi thì dựng khác đi" nằm ở cảnh kết (log GDM dòng 91).
 
-Cảnh rời neo (C5.7): động cơ chính chạy. Mỗi người vớt đứng ở khoang của mình. Bộ neo nhả. Lantern rời theo. Một phần The Raft rời theo, Elias đứng lại ở cửa khí nhìn Wren lên xuồng. Vòng phong tỏa đã tan: tàu của thương nhân The Veyl quay lại, đứng thành hàng nhìn Ember đi. Tàu của The Kindling tỏa vào bãi vỡ, dò những buồng ngủ đông còn chạy.
+Cảnh lên đường (C5.7): động cơ chính chạy. Mỗi người vớt đứng ở khoang của mình. Vòi hãm tắt. Lantern rời theo. Một phần The Raft rời theo, Elias đứng lại ở cửa khí nhìn Wren lên xuồng. Vòng phong tỏa đã tan: tàu của thương nhân The Veyl quay lại, đứng thành hàng nhìn Ember đi. Tàu của The Kindling tỏa vào bãi vỡ, dò những buồng ngủ đông còn chạy.
 
 Cảnh ngoài bãi vỡ (C5.8), dài không quá số câu của một cảnh dài:
 1. Ember ra khỏi Glass Nebula. Lần đầu trong game màn hình có một bầu trời sao sạch, không mảnh vỡ.
@@ -739,11 +737,11 @@ Người chơi thắng ở kết: ra khỏi bãi vỡ còn sống, mang theo m�
 
 Vì sao tin tọa độ này sau khi đã bị một hồ sơ lừa: tọa độ nằm trên bản đồ sao thật do chính tổ Ember lấy từ tay Daskel (V5.1), và Odile, Rafa tự kiểm được trên đó. Lodestar Survey thì không ai kiểm được gì.
 
-Điều người chơi mang theo khi rời neo:
+Điều người chơi mang theo khi rời bãi vỡ:
 
 | Thứ | Từ đâu | Hiện trong cảnh kết thế nào |
 |---|---|---|
-| Những người vớt được | Chương 1 tới 3 | Đứng ở khoang của mình khi rời neo |
+| Những người vớt được | Chương 1 tới 3 | Đứng ở khoang của mình khi rời bãi vỡ |
 | Khoang sinh quyển và đàn Driftlife đã nuôi (Sau MVP) | K16 | Có nuôi thì khoang có đàn, không nuôi thì khoang trống vẫn đi. Không phạt (B10) |
 | Thẻ tên các buồng đã tắt | MM1.3 | Màn hình cuối |
 | Bản đồ sao thật | V5.1 | Rafa mở ra ở câu 2 |
@@ -830,12 +828,12 @@ Số suy ra từ tham số:
 | 19 | Host thoát khi một mốc vừa xong giữa ngày | Thế giới về điểm lưu gần nhất (C10, K23). Mốc xong sau lần lưu đó quay lại trạng thái Mở, vật manh mối nhặt sau lần lưu đó quay lại Tại chỗ | `MVP` |
 | 20 | Mọi người chơi đều ở ngoài khi một mốc ở trạm xong | Mốc xong ngay. Cảnh chờ từng người ở điểm nghỉ kế tiếp của họ | `MVP` |
 | 21 | Không giao đơn cho Maro lần nào | Maro vẫn rời bến và vẫn quay lại. Truyện đếm lần cập bến, không đếm lần giao | `Sau MVP` |
-| 22 | Không nuôi Driftlife sau C2.4 | Không sao. Mẫu sống đầu tiên là đủ cho mốc. Cảnh rời neo có khoang sinh quyển trống | `Sau MVP` |
+| 22 | Không nuôi Driftlife sau C2.4 | Không sao. Mẫu sống đầu tiên là đủ cho mốc. Cảnh lên đường có khoang sinh quyển trống | `Sau MVP` |
 | 23 | Đang kéo kén của Sevra thì người kéo thất bại | Đồng đội kéo tiếp. Cả nhóm về trạm thì kén nằm lại, chuyến sau kéo tiếp. Kén không bị nhắm, không nhận sát thương. Sevra không chết | `Sau MVP` |
 | 24 | Không giao xong đơn nào cho TA11 | Mốc C4.7 và C5.2 đứng ở trạng thái Mở. TA11 vẫn quay lại. Sổ tay ghi rõ việc cần làm | `Sau MVP` |
 | 25 | Giao xong nhiều đơn cho TA11 ngay trong chương 4 | Số đếm cộng dồn. C5.2 xong ngay sau C5.1 nếu đã đủ ngưỡng | `Sau MVP` |
 | 26 | Toán bắt cóc đã rút nhưng người chơi bỏ kén lại | Kén ở nguyên chỗ, toán bắt cóc không quay lại lấy. Mốc đóng chương 3 chờ tới khi kén về tới Ember | `Sau MVP` |
-| 27 | Đã xem cảnh kết rồi vào lại bản lưu | Theo luật 26: C5.7 và C5.8 không phát lại, không rời neo lần nữa. Hai cảnh cuối xem lại từ Sổ tay | `Sau MVP` |
+| 27 | Đã xem cảnh kết rồi vào lại bản lưu | Theo luật 26: C5.7 và C5.8 không phát lại, không rời bãi vỡ lần nữa. Hai cảnh cuối xem lại từ Sổ tay | `Sau MVP` |
 
 ## 5. Ràng buộc của luật
 
@@ -882,7 +880,7 @@ Nơi phải đổi cùng lúc khi đổi truyện: [chuong-1.md](chuong-1.md), [
 | Sự kiện | Hình | Âm | Text | Ưu tiên |
 |---|---|---|---|---|
 | Tỉnh dậy (C1.1) | Buồng mở, hơi lạnh, buồng bên cạnh tắt đèn, bãi vỡ xoay ngoài cửa sổ | Báo động yếu, tiếng buồng xả khí | Dòng radio tự động của trạm | `MVP` |
-| Neo trạm (C1.2) | Bãi vỡ ngoài cửa sổ ngừng xoay, đèn trạm sáng thêm | Tiếng bộ neo bắt vào khối xác | Không | `MVP` |
+| Hãm xoay (C1.2) | Bãi vỡ ngoài cửa sổ ngừng xoay, đèn trạm sáng thêm | Tiếng vòi hãm phụt đều một loạt rồi tắt | Không | `MVP` |
 | Buồng ngủ đông còn chạy trong map nhánh | Đèn buồng nhịp chậm, khác hẳn buồng tắt | Nhịp bíp đều | Không | `MVP` |
 | Buồng về tới trạm (C1.4, C1.6, C2.6) | Buồng đặt cạnh buồng ngủ đông của trạm, đèn đổi màu | Tiếng khóa buồng | Cảnh 3 câu | `MVP` |
 | Đánh thức người vớt | Cùng ngày, điểm nghỉ lúc vừa về trạm: buồng mở trong trạm, nhân vật bước ra | Như C1.1, ấm hơn | Cảnh 3 câu | `MVP` |
@@ -902,7 +900,7 @@ Nơi phải đổi cùng lúc khi đổi truyện: [chuong-1.md](chuong-1.md), [
 | Không có gì ở đó (C4.6) | Màn hình khoang dẫn đường: chỗ lẽ ra có Solace là một khoảng trống. Sevra kể chuyện đảo chính bằng lời, không có cảnh hồi tưởng | Tiếng hộp ghi rè rồi tắt | Cảnh 8 câu, dòng mục tiêu trong Sổ tay đổi | `Sau MVP` |
 | Hộ tống (C5.1) | Kén của Sevra có đèn tín hiệu riêng, khác buồng ngủ đông | Tiếng thở của cô qua sóng | Lời radio một dòng | `Sau MVP` |
 | Tọa độ thật (C5.6) | Màn hình khoang dẫn đường: một điểm sáng lên trên bản đồ thật | Nhạc chủ đề vào khẽ | Cảnh 3 câu | `Sau MVP` |
-| Rời neo (C5.7) | Bộ neo nhả, hàng tàu The Veyl đứng nhìn | Động cơ chính | Cảnh 8 câu | `Sau MVP` |
+| Lên đường (C5.7) | Vòi hãm tắt, hàng tàu The Veyl đứng nhìn | Động cơ chính | Cảnh 8 câu | `Sau MVP` |
 | Ngoài bãi vỡ (C5.8) | Bầu trời sao sạch, lần đầu trong game không có mảnh vỡ | Nhạc chủ đề đủ bài | Cảnh 8 câu, màn hình tên | `Sau MVP` |
 
 - Yêu cầu cho gd-ux: hộp thoại 2 dòng có tên và chân dung người nói, dòng radio ở mép màn hình, lời bong bóng trên đầu nhân vật, Sổ tay có ba phần (mục tiêu, mốc đã xong, vật manh mối), dấu báo có cảnh chờ ở nhân vật.
@@ -915,7 +913,7 @@ Nơi phải đổi cùng lúc khi đổi truyện: [chuong-1.md](chuong-1.md), [
 - Phản tham chiếu: không cắt cảnh dài không bỏ qua được. Không hộp thoại chân dung nối nhau quá 8 câu. Không nhân vật giảng giải lịch sử thế giới.
 - Phản hồi: nhặt vật manh mối có tiếng và thông báo trong vòng một nhịp. Cảnh hiện ngay khi vào điểm nghỉ, không chờ. Bỏ qua là hết ngay, không chuyển cảnh mờ dần dài.
 - Nhịp cảm xúc: mốc mất mát (C1.1, C3.6, C4.2, C4.6) không có hài và không có nhạc cảng. Hài chỉ ở trong trạm và ở giờ giao thương.
-- Kết là thắng lợi của tổ Ember trước, của Sevra sau: cảnh rời neo cho thấy thứ người chơi tự làm (thoát, mang được người, hạ được Daskel), rồi mới tới món quà của cô.
+- Kết là thắng lợi của tổ Ember trước, của Sevra sau: cảnh lên đường cho thấy thứ người chơi tự làm (thoát, mang được người, hạ được Daskel), rồi mới tới món quà của cô.
 
 ## 8. Cách đo thành công và tiêu chí nghiệm thu
 
@@ -948,7 +946,7 @@ Nơi phải đổi cùng lúc khi đổi truyện: [chuong-1.md](chuong-1.md), [
 | Chủ đề môi trường | Mức nhẹ, nói qua nhân vật, farm là đường bền vững [D8][D14][D18] | Cùng mức với luật chơi (không phạt), nặng hơn ở truyện qua cú lật Driftlife và lời hứa cuối. Phản diện không xoay quanh nó | Lead sửa 2026-11-20: gốc tai nạn là hận thù của Daskel, cái nhìn loài người tham lam là phiến diện |
 | Giọng | Hài là chính (`10-narrative.md` nguyên lý 8) | Nền nghiêm, hài nhẹ từ tính cách | Lead chốt (B9) |
 | Cảnh truyện | Cảnh cắt hài, có minigame riêng | Cảnh tối đa 8 câu, bỏ qua được, không minigame truyện | Co-op không tạm dừng toàn cục (C7), và sức nhóm |
-| Kết | Sau chương 7 có một chương cuối tên Epilogue: Friends, kể kết cục của những nhân vật Dave gặp trên đường [C4, chỉ qua tóm tắt tìm kiếm, nội dung chi tiết chưa đọc được] | Cách mạng thành công, nhận tọa độ thật, rời neo. Hành trình để ngỏ cho hậu bản | Lead sửa 2026-11-20 (B9) |
+| Kết | Sau chương 7 có một chương cuối tên Epilogue: Friends, kể kết cục của những nhân vật Dave gặp trên đường [C4, chỉ qua tóm tắt tìm kiếm, nội dung chi tiết chưa đọc được] | Cách mạng thành công, nhận tọa độ thật, lên đường. Hành trình để ngỏ cho hậu bản | Lead sửa 2026-11-20 (B9) |
 | Số người chơi | Một người | 1 đến 4 người, truyện là tiến trình chung | Lead chốt |
 | Điểm yếu của Dave được tránh | Bị chê kéo dài quest cho truyện dài ra (`10-narrative.md` [S5]) | Quest là một việc sửa khoang, truyện không khóa vòng ngày | Luật 11 và 12 |
 
@@ -973,7 +971,7 @@ Chưa có bằng chứng game này không tệ hơn ở phần truyện, chỉ �
 | Ai làm xong mốc | Người chơi | Mốc xong ngay khi điều kiện đúng, do bất kỳ ai làm, tính cho cả thế giới. Host quyết và đồng bộ (luật 19) | Như 2 hoặc 3 |
 | Hàng chờ cảnh | Một hàng | Mỗi người một hàng riêng. Mốc xong thì cảnh vào hàng của mọi người đang có mặt. Mỗi người xem mỗi cảnh nhiều nhất một lần | Như 2 hoặc 3 |
 | Cảnh trong trạm | Hộp thoại, tạm dừng được (C7) | Phát riêng trên màn hình từng người ở điểm nghỉ của người đó, mỗi điểm nghỉ một cảnh. Mỗi người tự bỏ qua, không ai chờ ai. Người đang ở ngoài thấy dấu báo và xem khi về | Như 2 hoặc 3 |
-| Hai cảnh cuối (C5.7, C5.8) | Phát liền nhau | Phát cùng lúc cho mọi người đang có mặt sau khi mọi người xác nhận rời neo | Như 2 hoặc 3 |
+| Hai cảnh cuối (C5.7, C5.8) | Phát liền nhau | Phát cùng lúc cho mọi người đang có mặt sau khi mọi người xác nhận rời bãi vỡ | Như 2 hoặc 3 |
 | Cảnh trong khu chân không của map nhánh và trong giờ giao thương | Lời bong bóng và radio, không chặn điều khiển | Như 1 người | Như 1 người |
 | Vật manh mối | Nhặt là ghi Sổ tay | Ai nhặt cũng ghi cho cả nhóm | Như 2 hoặc 3 |
 | Vật nhiệm vụ | Tự mang về | Ai mang cũng được, chuyền tay được | Như 2 hoặc 3 |
@@ -1061,7 +1059,7 @@ Nguồn tra:
 | Game | The Novent |
 | Thế giới | United Accord, Cradle, Seed Station, Solace, The Scattering, The Wake, The Lattice, Lodestar Survey, Tally, The Meeting War, Sennar (hành tinh, ngoài map) |
 | Trạm con | Station Ember, Station Lantern, Station Cinder, Station Wick, Station Flint, The Raft |
-| Nơi khác (tên vùng do gd-world giữ) | Ember Anchorage, Shepherd Belt, Glass Nebula, Veyl Waypost, Warden Rig, The Hearth, The Great Hollow, The Keel |
+| Nơi khác (tên vùng do gd-world giữ) | Ember Fringe, Shepherd Belt, Glass Nebula, Veyl Waypost, Warden Rig, The Hearth, The Great Hollow, The Keel |
 | Chủng tộc | The Veyl (tên chung), Oru, Sennari, Brakk, Aelith, Kesh |
 | Sinh vật | Driftlife. Tên loài và boss đã chốt ở combat-driftlife.md |
 | Tổ Ember | Nguyễn Việt, Jonas Weber, Mei Tanaka, Niamh Doyle |
@@ -1201,10 +1199,10 @@ Chữ hoa trong cột cách đọc chỉ phần nhấn. Cột này dùng nội b
 
 | Mã | Dòng | Loại |
 |---|---|---|
-| SO_C1_1_TT | Tỉnh dậy trên Ember. Trạm đang trôi giữa bãi vỡ. | Tóm tắt |
-| SO_C1_2_MT | Ra ngoài gom vật liệu, sửa khoang neo. | Mục tiêu |
-| SO_C1_2_TT | Ember đã neo vào một mảng xác tàu lớn. | Tóm tắt |
-| SO_C1_3_MT | Tới xác trạm gần điểm neo: Station Cinder. | Mục tiêu |
+| SO_C1_1_TT | Tỉnh dậy trên Ember. Trạm đang xoay giữa bãi vỡ. | Tóm tắt |
+| SO_C1_2_MT | Ra ngoài gom vật liệu, sửa vòi hãm. | Mục tiêu |
+| SO_C1_2_TT | Vòi hãm chạy lại. Ember đứng yên rồi. | Tóm tắt |
+| SO_C1_3_MT | Tới xác trạm gần đó: Station Cinder. | Mục tiêu |
 | SO_C1_3_TT | Tìm thấy Station Cinder, một trạm con đã vỡ. | Tóm tắt |
 | SO_C1_4_MT | Kéo buồng còn sáng đèn ở Cinder về Ember. | Mục tiêu |
 | SO_C1_4_TT | Một buồng ngủ đông đã về trạm. Người bên trong còn sống. | Tóm tắt |
@@ -1237,7 +1235,7 @@ Chữ hoa trong cột cách đọc chỉ phần nhấn. Cột này dùng nội b
 | hud.chapter.2 | Chương 2: Không cô độc |
 | hud.chapter.3 | Chương 3: Kẻ canh giữ |
 | hud.chapter.4 | Chương 4: Tâm vụ nổ |
-| hud.chapter.5 | Chương 5: Rời neo |
+| hud.chapter.5 | Chương 5: Lên đường |
 
 ### Dòng trên buồng đã tắt của Ember `MVP`
 
@@ -1245,14 +1243,14 @@ Hiện khi người chơi bấm vào hòm của một buồng tắt (mục 2.7).
 
 | Mã | Hồ sơ | Dòng |
 |---|---|---|
-| SO_BUONG_PC1 | Nguyễn Việt | Nguyễn Việt. Buồng tắt khi trạm còn trôi. |
+| SO_BUONG_PC1 | Nguyễn Việt | Nguyễn Việt. Buồng tắt khi trạm còn xoay. |
 | SO_BUONG_PC2 | Jonas Weber | Jonas Weber. Không tỉnh lại. |
 | SO_BUONG_PC3 | Mei Tanaka | Mei Tanaka. Buồng mất khí giữa giấc ngủ. |
 | SO_BUONG_PC4 | Niamh Doyle | Niamh Doyle. Đèn buồng tắt trước khi trạm gọi dậy. |
 
 ## 14. Khối GAME STORY (dán vào một ô Sheet)
 
-Khi tỉnh khỏi giấc ngủ đông, Nguyễn Việt phát hiện trạm Ember đang trôi giữa xác Cradle, con tàu mẹ từng đưa đoàn di cư rời Trái Đất để đến Solace. Cùng những người sống sót, Việt thu hồi vật liệu để sửa trạm và tìm cách tiếp tục hành trình. Khi lần theo tọa độ cũ, họ phát hiện The Wardens đang phong tỏa bãi vỡ. Trong một chuyến đi, cả nhóm cứu được Sevra Ilvane, người thừa kế của Sennar đang sống dưới vỏ bọc thương nhân. Cô tiết lộ rằng Daskel, kẻ đã lật đổ cha cô, dùng một hồ sơ khảo sát giả để dụ Cradle vào ổ phục kích. Mang mối hận từ cuộc chiến cũ, hắn biến đoàn di cư thành kẻ thù chung để củng cố quyền lực ở Sennar. Tổ Ember quay lại Cradle và tìm được bản ghi xác nhận con tàu đã phát hiện tọa độ giả ngay trước khi bị tấn công. Họ chuyển bằng chứng cho Sevra, rồi giữ chân Daskel tại Warden Rig để lực lượng của cô có thời gian giành quyền kiểm soát ở Sennar. Daskel bị bắt, vòng phong tỏa được dỡ bỏ và những con tàu cứu hộ bắt đầu tìm kiếm các buồng ngủ đông còn tín hiệu. Sevra trao cho Ember tọa độ của một hành tinh có sự sống. Sau khi tự kiểm tra tọa độ trên bản đồ sao thu được ở Warden Rig, cả kíp nhả neo, đưa trạm rời bãi vỡ để tiếp tục hành trình tìm một nơi định cư.
+Khi tỉnh khỏi giấc ngủ đông, Nguyễn Việt phát hiện trạm Ember đang xoay giữa xác Cradle, con tàu mẹ từng đưa đoàn di cư rời Trái Đất để đến Solace. Cùng những người sống sót, Việt thu hồi vật liệu để sửa trạm và tìm cách tiếp tục hành trình. Khi lần theo tọa độ cũ, họ phát hiện The Wardens đang phong tỏa bãi vỡ. Trong một chuyến đi, cả nhóm cứu được Sevra Ilvane, người thừa kế của Sennar đang sống dưới vỏ bọc thương nhân. Cô tiết lộ rằng Daskel, kẻ đã lật đổ cha cô, dùng một hồ sơ khảo sát giả để dụ Cradle vào ổ phục kích. Mang mối hận từ cuộc chiến cũ, hắn biến đoàn di cư thành kẻ thù chung để củng cố quyền lực ở Sennar. Tổ Ember quay lại Cradle và tìm được bản ghi xác nhận con tàu đã phát hiện tọa độ giả ngay trước khi bị tấn công. Họ chuyển bằng chứng cho Sevra, rồi giữ chân Daskel tại Warden Rig để lực lượng của cô có thời gian giành quyền kiểm soát ở Sennar. Daskel bị bắt, vòng phong tỏa được dỡ bỏ và những con tàu cứu hộ bắt đầu tìm kiếm các buồng ngủ đông còn tín hiệu. Sevra trao cho Ember tọa độ của một hành tinh có sự sống. Sau khi tự kiểm tra tọa độ trên bản đồ sao thu được ở Warden Rig, cả kíp nổ máy, đưa trạm rời bãi vỡ để tiếp tục hành trình tìm một nơi định cư.
 
 
 
@@ -1314,3 +1312,4 @@ Khi tỉnh khỏi giấc ngủ đông, Nguyễn Việt phát hiện trạm Ember
 | 2026-12-29 | GD-166 theo bảng GDM chốt: sửa neo xong là tối, cảnh nối tới Tikko gọi. Thêm nhánh Linh đã về mà chưa bán. C1.10 không là điều kiện bắt buộc. Night Expedition cần C1.8 và C1.5 | briefs/dot68-onboarding-ban-som.md, commit cfbeaa8a | gd-story |
 | 2026-12-29 | GD-175: viết lại thoại chương 1, câu đổi lời mang mã mới. Sơ đồ có chữ Oru, Trạm ghi âm lời Tikko, Ingrid nói chuyện lõi | Lead duyệt bảng ban-giao/thoai/thoai-chuong-1-moi.md | gd-story |
 | 2026-12-30 | GD-207: thêm phân cảnh mở đầu 5 khung và câu VO_EMB_14 | Người chơi thử không hiểu mình là ai và vì sao phải ra ngoài. Lead duyệt |
+| 2026-12-31 | GD-212, GD-207: bỏ neo của trạm (Khoang hãm xoay, vòi hãm, "Lên đường"), VO_EMB_15 và 16 thay 11 và 14, bốn câu intro.k1 tới k4 thay năm câu | Lead duyệt, commit e10b86b2 |
