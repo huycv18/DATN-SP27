@@ -1,7 +1,7 @@
 // Chữ, thẻ và thanh bám theo vật trong cảng: HCH-05, 06, 11, 13 đến 18 và thẻ tại chỗ UI-46 (ux-ui.md 2.7, 2.14).
 // moHinhVat là hàm thuần, chỉ đọc ctx.trade. veChuCang vẽ mô hình đó. Phần HUD ở mép màn: src/ui/man/cang.mjs.
 import { nhanPhim } from '../data/nhan-phim.mjs';
-import { mayManCham } from '../data/cai-dat.mjs';
+import { mayManCham, giamChuyenDong } from '../data/cai-dat.mjs';
 import { SCREEN_W, SCREEN_H, le } from '../core/camera.mjs';
 import { so, price, productName, parseKey, cangHong } from '../trade/menu.mjs';
 import { SO_TAM } from '../trade/so-tam.mjs';
@@ -465,37 +465,11 @@ function theDon(g, x, y, tau) {
   hangCho(g, x, y + 124, don, THE_DON);
 }
 
-// Thẻ trên điện thoại: bỏ dòng tên dock, chỉ có vạch, không số giây (Lead). Hình 44 px, sao 16 px thật, mọi món cùng một cỡ thẻ.
+// Thẻ giữ nút trên điện thoại rộng THE_DT.
 const THE_DT = 240;
 export const tenGon = (ten) => ten.replace(/^Hàng (.)/, (_, c) => c.toUpperCase()); // món nào cũng mở đầu bằng "Hàng"
-const CAO_DON_DT = 92; // cao hơn thì thẻ dịch vụ dock 2 đè thẻ đơn dock 3 ở 962 x 325
-function hangCho(g, x, y, v, rong = THE_DT) {
+function hangCho(g, x, y, v, rong) {
   thanhKienNhan(g, x + 16, y - 5, rong - (nac(v.ti) === 1 ? 68 : 32), v.ti);
-}
-// f: cỡ phóng của thẻ, hình và sao phải đúng px thật nên chia lại.
-function theDonDt(g, x, y, tau, f) {
-  const { don } = tau;
-  const u = pxMay() / f;
-  nen(g, x, y, THE_DT, CAO_DON_DT);
-  veMon(g, x + 8 + 22 * u, y + 6 + 22 * u, (44 * u) / 2.7, don.key);
-  const tx = x + 16 + 44 * u;
-  chu(g, tenGon(don.ten), tx, y + 22, { dam: 700, rong: x + THE_DT - 8 - tx });
-  if (don.sao) veSao(g, tx, y + 50, don.sao, 16 * u);
-  else if (don.chet) chu(g, '✕ Chết', tx, y + 50, { mau: NGUY });
-  if (tau.voi) dauVoi(g, x + THE_DT - 18, y + 48, 7 * u); // hàng sao: hàng trên để trọn cho tên món
-  hangCho(g, x, y + CAO_DON_DT - 15, don);
-}
-const caoDvDt = (d) => 72 + (d.rieng ? 26 : 0) + (d.tienDo !== null ? 24 : 0);
-// Nút việc, nút Từ chối và dòng gợi ý đã nói cách làm, thẻ chỉ còn việc gì, tới đâu, trả bao nhiêu.
-function theDichVuDt(g, x, y, d) {
-  nen(g, x, y, THE_DT, caoDvDt(d), d.canh ? MAU.amber : null);
-  netDichVu(g, x + 26, y + 22, 11, d.loai, MAU.amber);
-  chu(g, d.ten, x + 48, y + 22, { dam: 700 });
-  chu(g, d.trangThai, x + 14, y + 50, { mau: d.sai ? NGUY : MAU.chuPhu });
-  if (!d.sai) chu(g, d.tien, x + THE_DT - 12, y + 50, { canh: 'right' });
-  let yy = y + 76;
-  if (d.rieng) { hangCho(g, x, yy, d.rieng); yy += 24; }
-  if (d.tienDo !== null) thanhNgang(g, x + 16, yy - 6, THE_DT - 32, d.tienDo);
 }
 function theViecDt(g, x, y, v) {
   nen(g, x, y, THE_DT, 92);
@@ -590,7 +564,90 @@ function theViec(g, x, y, v) {
   chu(g, v.ghi, x + 16, y + 104, { mau: MAU.chuPhu });
 }
 
-// Thẻ đơn và thẻ dịch vụ nằm ngoài vách, cạnh khung dock, không che lối đi. Dock 2 nằm dưới ô Tally, kể cả chữ 125%. px tính từ chỗ tàu đậu, ở cỡ khung của cảng.
+// GD-190, thẻ gọn trên điện thoại. Mọi số trong khối này là px màn thật, vẽ dưới phép phóng pxMay().
+const NHAN = { w: 52, h: 50 };
+const THE_DU = { w: 200, h: 64 };
+const LE_NHAN = 6; // chừa cho dấu tàu vội, dấu "!" và đĩa dịch vụ lòi khỏi thân
+const mauCho = (ti) => [NGUY, MAU.amber, MAU.chu][nac(ti) - 1];
+function vachCho(g, x, y, w, ti, cao) {
+  thanhNgang(g, x, y, w, ti, mauCho(ti), cao);
+}
+// Thân nền đậm bo 12, đuôi liền thân chỉ về điểm a. Tính đuôi ở cỡ gấp 4 vì duoiChi chừa mép theo đơn vị khung.
+function bongThe(g, w, h, a, vien) {
+  g.fillStyle = MAU.muc;
+  g.strokeStyle = vien;
+  g.lineWidth = 2;
+  g.lineJoin = 'round';
+  g.beginPath();
+  (g.roundRect ?? g.rect).call(g, 0, 0, w, h, 12);
+  g.fill();
+  g.stroke();
+  const d = duoiChi({ l: 0, t: 0, r: w * 4, b: h * 4 }, { x: a.x * 4, y: a.y * 4 }, 56, 40);
+  const [p, q, c] = [...d.chan, d.chot].map((v) => ({ x: v.x / 4, y: v.y / 4 }));
+  const giua = { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 };
+  const xa = Math.hypot(giua.x - c.x, giua.y - c.y) || 1;
+  const vao = (v) => ({ x: v.x + (2 * (giua.x - c.x)) / xa, y: v.y + (2 * (giua.y - c.y)) / xa }); // phần tô lùi vào thân, che đoạn viền dưới đuôi
+  g.beginPath();
+  [vao(p), p, c, q, vao(q)].forEach((v, i) => (i ? g.lineTo(v.x, v.y) : g.moveTo(v.x, v.y)));
+  g.fill();
+  g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(c.x, c.y); g.lineTo(q.x, q.y); g.stroke();
+}
+// Đĩa dịch vụ: hình riêng từng loại, đã nhận thì tô đặc.
+function diaDv(g, x, y, r, d) {
+  g.fillStyle = d.nhan ? MAU.amber : MAU.muc;
+  g.strokeStyle = MAU.amber;
+  g.lineWidth = 2;
+  g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); g.stroke();
+  netDichVu(g, x, y, r * 0.6, d.loai, d.nhan ? MAU.muc : MAU.amber);
+}
+const choCua = (tau) => (tau.don ?? tau.dichVu.rieng)?.ti ?? null; // kiên nhẫn đang chạy của tàu, null: không có đồng hồ
+function dauCanh(g, tau, yCanh) {
+  if (tau.voi) dauVoi(g, 2, 4, 8);
+  if (choCua(tau) === null || nac(choCua(tau)) > 1) return;
+  g.fillStyle = NGUY;
+  g.beginPath(); g.arc(2, yCanh, 8, 0, Math.PI * 2); g.fill();
+  chu(g, '!', 2, yCanh + 1, { co: 14, dam: 700, canh: 'center', vien: false });
+}
+function nhanDt(g, tau) {
+  const { don, dichVu: d } = tau;
+  if (don) {
+    veMon(g, 26, 19, 34 / 2.7, don.key);
+    if (don.sao) veSao(g, 26 - rongSao(don.sao, 8) / 2, 36, don.sao, 8);
+  } else netDichVu(g, 26, 20, 14, d.loai, MAU.amber); // giao rồi, còn dịch vụ: chỉ hình và đồng hồ riêng (D-TRADE-18)
+  if (choCua(tau) !== null) vachCho(g, 6, 42, 40, choCua(tau), 5);
+  else if (d.tienDo !== null) thanhNgang(g, 6, 42, 40, d.tienDo, MAU.chu, 5);
+  if (don && d) diaDv(g, 47, 5, 11, d);
+  dauCanh(g, tau, 40);
+}
+function theDu(g, tau) {
+  const { don, dichVu: d } = tau;
+  if (don) {
+    veMon(g, 22, 20, 32 / 2.7, don.key);
+    if (don.sao) veSao(g, 22 - rongSao(don.sao, 8) / 2, 36, don.sao, 8);
+    if (d) diaDv(g, 22, 52, 10, d);
+  } else diaDv(g, 22, 30, 16, d);
+  const tien = d && !d.sai ? chu(g, d.tien, THE_DU.w - 8, 14, { co: 14, dam: 700, mau: MAU.amber, canh: 'right', vien: false }) + 6 : 0;
+  chu(g, don ? tenGon(don.ten) : d.ten, 44, 14, { co: 14, dam: 700, vien: false, rong: THE_DU.w - 52 - tien });
+  if (choCua(tau) !== null) vachCho(g, 44, 27, 148, choCua(tau), 8);
+  else if (d.tienDo !== null) thanhNgang(g, 44, 27, 148, d.tienDo, MAU.chu, 8);
+  if (d) {
+    const viec = don ? `${d.ten}, ${d.trangThai[0].toLowerCase()}${d.trangThai.slice(1)}` : d.trangThai;
+    chu(g, viec, 44, 49, { co: 14, mau: d.sai ? NGUY : MAU.chu, vien: false, rong: 148 });
+  }
+  dauCanh(g, tau, 56);
+}
+// Tàu được mở thẻ đủ: tàu mà nút đang tác động, không thì tàu gần nhất trong tầm. Đang mở tàu nào thì tàu kia phải gần hơn 1 u mới đổi.
+let dockThe = null;
+function tauTrongTam(m, t) {
+  const xa = (i) => Math.hypot(t.layout.docks[i].x - t.player.x, t.layout.docks[i].z - t.player.z);
+  const co = (i) => m.tau[i]?.dangDung && (m.tau[i].don || m.tau[i].dichVu);
+  if (['accept', 'service', 'deliver'].includes(t.prompt?.type) && co(t.prompt.i)) return (dockThe = t.prompt.i);
+  const gan = [0, 1, 2].filter((i) => co(i) && isNear(t.player, t.layout.docks[i])).sort((a, b) => xa(a) - xa(b));
+  if (!gan.includes(dockThe) || xa(dockThe) - xa(gan[0]) >= 1) dockThe = gan[0] ?? null;
+  return dockThe;
+}
+
+// Thẻ đơn và thẻ dịch vụ trên máy tính nằm ngoài vách, cạnh khung dock, không che lối đi. Dock 2 nằm dưới ô Tally, kể cả chữ 125%. px tính từ chỗ tàu đậu, ở cỡ khung của cảng.
 const CHO_THE = [{ don: [-521, -128], viec: [-770, 28] }, { don: [177, -96], viec: [197, 60] }, { don: [165, 74], viec: [165, 230] }];
 // Ngắt dòng theo từ, đo bằng canvas.
 function ngatDong(g, s, rong, co) {
@@ -659,14 +716,6 @@ function veBongDt(g, anh, tau, v, a) {
   g.restore();
 }
 
-// Đuôi thẻ chỉ về tàu, để ba thẻ cạnh nhau vẫn biết thẻ nào của tàu nào.
-function duoiThe(g, than, a, f) {
-  const { chan: [p, q], chot } = duoiChi(than, a, 24 * f, 30 * f);
-  g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(chot.x, chot.y); g.lineTo(q.x, q.y);
-  g.fillStyle = MAU.muc; g.fill();
-  g.lineWidth = 2 * f; g.strokeStyle = MAU.chu; g.stroke();
-}
-
 /** tauO: chỗ tàu đậu { x, z } theo thứ tự dock, do cang.mjs tính. */
 export function veChuCang(g, cam, ctx, tauO, tayO = null, duoiNguoi = (ve) => ve()) {
   const t = ctx.trade;
@@ -703,8 +752,9 @@ export function veChuCang(g, cam, ctx, tauO, tayO = null, duoiNguoi = (ve) => ve
     return { x, y, yDt, w };
   })();
   const giuCho = dt && choViec && xep(trongMan(choViec.x, choViec.w), choViec.yDt, choViec.w, 92 * fThe);
+  const chon = dt ? tauTrongTam(m, t) : null;
   const bongO = m.tau.map((tau, i) => {
-    if (!tau?.bong) return null;
+    if (!tau?.bong || (i === chon && tau.dichVu)) return null;
     const o = oBong(at(tauO[i], 1), dt, px);
     if (!dt) return o;
     const sat = neSat(o.w, o.h, quanh(tauO[i], 1.1, 0.9, 0.2), vung, chan, 4 * px);
@@ -712,14 +762,28 @@ export function veChuCang(g, cam, ctx, tauO, tayO = null, duoiNguoi = (ve) => ve
     chan.push({ l: sat.x, t: sat.y, r: sat.x + o.w, b: sat.y + o.h });
     return sat;
   });
-  // Thẻ trên điện thoại bám sát tàu của nó và không đè tàu khác (GD-186). Hết chỗ sát mới lùi về chỗ trống quanh x, y.
-  const quay = dt ? [...layout.counter, layout.stash].map((d) => quanh(d, 0.4, 0.6, 0.3)) : []; // thẻ bám tàu chừa quầy và ô cất
-  const satTau = (hop, w, h, x, y, thuTu) => {
-    const p = neSat(w, h, hop, vung, [...chan, ...than, ...quay], 4 * px, thuTu);
-    if (!p) return xep(x, y, w, h);
-    chan.push({ l: p.x, t: p.y, r: p.x + w, b: p.y + h });
-    return p;
-  };
+  // GD-190: mỗi tàu một nhãn ngay dưới tàu, tàu trong tầm thay nhãn bằng thẻ đủ. Chừa người chơi, quầy, ô cất, máy.
+  const popup = [];
+  if (dt) {
+    const vat = [...[...layout.counter, layout.stash, layout.fab].map((d) => quanh(d, 0.4, 0.6, 0.3)), quanh(t.player, 0.35, 0.9, 0.2)];
+    const dat = (i, loai) => {
+      const c = loai === 'the' ? THE_DU : NHAN;
+      const [w, h] = [(c.w + 2 * LE_NHAN) * px, (c.h + 2 * LE_NHAN) * px];
+      const hop = quanh(tauO[i], 1.1, 0.9, 0.2);
+      // Không có chỗ sát tàu thì cho đè thân tàu khác, còn hơn trôi ra xa: HUD, nút, người, quầy, máy thì không bao giờ.
+      // neSat: 3 dưới, 0 trên, 1 trái, 2 phải. Nhãn thích bên trái hơn bên trên, để tàu dock 3 không chiếm chỗ dưới tàu dock 2.
+      const thu = loai === 'the' ? [3, 0, 1, 2] : [3, 1, 0, 2];
+      let o = neSat(w, h, hop, vung, [...chan, ...than, ...vat], 4 * px, thu) ?? neSat(w, h, hop, vung, [...chan, ...vat], 4 * px, thu);
+      if (o) chan.push({ l: o.x, t: o.y, r: o.x + w, b: o.y + h });
+      else o = xep(at(tauO[i]).x - w / 2, hop.b, w, h, [...than, ...vat]);
+      popup.push({ i, loai, x: o.x, y: o.y, w, h });
+    };
+    const co = (i) => m.tau[i]?.dangDung && (m.tau[i].don || m.tau[i].dichVu) && !bongO[i];
+    if (chon !== null && co(chon)) dat(chon, 'the'); // thẻ đủ chọn chỗ trước, nhãn nhỏ dễ lách
+    for (const i of [2, 0, 1]) if (co(i) && i !== chon) dat(i, 'nhan'); // dock 3 trước: ít chỗ quanh nhất
+    popup.sort((x, y) => (x.loai === 'the') - (y.loai === 'the')); // thẻ đủ vẽ sau cùng
+  }
+
   // Trạng thái dock nằm trên sàn, dưới vòng đậu. Dock 3 có tàu ở ngay dưới nên chữ nằm trên vòng.
   duoiNguoi(() => m.dock.forEach((d, i) => {
     if (!d.chu || !hien(layout.docks[i])) return;
@@ -788,31 +852,9 @@ export function veChuCang(g, cam, ctx, tauO, tayO = null, duoiNguoi = (ve) => ve
   if (!satQuay && layout.counter.some(hien)) chu(g, 'Quầy', dauQuay.x, dauQuay.y - 0.28 * k - 22 * f, { co, canh: 'center', dam: 700 });
   if (!dt && m.quay.every((q) => !q)) chu(g, 'Trống', giua.x + 0.4 * k + 10, giua.y - 0.35 * k, { mau: MAU.chuPhu });
 
-  // Điện thoại xếp dock 3 trước, để tàu khác không chiếm mất chỗ trống bên phải và dưới nó.
-  (dt ? [2, 0, 1] : [0, 1, 2]).forEach((i) => {
-    const tau = m.tau[i];
+  if (!dt) m.tau.forEach((tau, i) => {
     if (!tau?.dangDung) return;
     const s = at(tauO[i]);
-    if (dt) {
-      const w = THE_DT * fThe;
-      const theMon = tau.don && !tau.bong; // có bong bóng thì bong bóng đã nói món (GD-186)
-      const caoDon = theMon ? CAO_DON_DT * fThe + 8 : 0;
-      // Chỗ lùi khi hết chỗ sát tàu. Dock 1 bên trái tàu. Dock 2 dưới ô Tally, chừa nút việc và nút Từ chối (cham.mjs). Dock 3 dưới nút việc.
-      const [x, y] = [[s.x - 221 - w, s.y - 128], [kep(SCREEN_W - 172 * px - w, s.x + (tau.dichVu?.diem ? 150 : 60), s.x + 177), 50 * px], [s.x + 165, SCREEN_H - 143 * px + 8]][i];
-      const tauHop = quanh(tauO[i], 1.1, 0.9, 0.2);
-      const thuTu = i === 2 ? [2, 3, 0, 1] : undefined; // dock 3: bên trái là quầy và người chơi, phải và dưới còn trống
-      const don = theMon && satTau(tauHop, w, CAO_DON_DT * fThe, x, y, thuTu);
-      if (don) {
-        phong(g, don.x, don.y, fThe, (a, b) => theDonDt(g, a, b, tau, f));
-        duoiThe(g, { l: don.x, t: don.y, r: don.x + w, b: don.y + CAO_DON_DT * fThe }, at(tauO[i], 0.5), fThe);
-      }
-      if (!tau.dichVu) return;
-      // Thẻ dịch vụ bám cụm tàu cộng thẻ đơn của nó.
-      const cum = don ? { l: Math.min(tauHop.l, don.x), t: Math.min(tauHop.t, don.y), r: Math.max(tauHop.r, don.x + w), b: Math.max(tauHop.b, don.y + CAO_DON_DT * fThe) } : tauHop;
-      const dv = satTau(cum, w, caoDvDt(tau.dichVu) * fThe, i ? (don?.x ?? x) : Math.max(x - 209, choBang.x + BANG_DT.rong * f + 20), (don?.y ?? y) + caoDon, thuTu);
-      phong(g, dv.x, dv.y, fThe, (a, b) => theDichVuDt(g, a, b, tau.dichVu));
-      return;
-    }
     const { don, viec } = CHO_THE[i];
     if (tau.don) theDon(g, trongMan(s.x + don[0], THE_DON), trongCao(s.y + don[1], CAO_DON), tau);
     if (tau.dichVu) theDichVu(g, trongMan(s.x + viec[0], THE_DV), trongCao(s.y + viec[1], caoTheDichVu(tau.dichVu)), tau.dichVu);
@@ -821,7 +863,7 @@ export function veChuCang(g, cam, ctx, tauO, tayO = null, duoiNguoi = (ve) => ve
   // Dấu dịch vụ trên đầu tàu và các điểm hở trên thân.
   m.tau.forEach((tau, i) => {
     if (!tau?.dichVu) return;
-    if (!(tau.dichVu.diem && tau.dichVu.nhan)) { // đang vá vỏ thì các điểm hở đã nói đủ
+    if (!(tau.dichVu.diem && tau.dichVu.nhan) && !popup.some((q) => q.i === i)) { // đang vá vỏ thì điểm hở đã nói đủ, điện thoại có đĩa trên nhãn
       const s = at(tauO[i], 1.5);
       dia(g, s.x, s.y, 28, MAU.amber);
       netDichVu(g, s.x, s.y, 15, tau.dichVu.loai, MAU.chu);
@@ -845,7 +887,7 @@ export function veChuCang(g, cam, ctx, tauO, tayO = null, duoiNguoi = (ve) => ve
     g.save();
     g.imageSmoothingQuality = 'high'; // hình nét gấp đôi thu nhỏ lại, mức thường thì răng cưa
     m.tau.forEach((tau, i) => {
-      if (!tau?.bong) return;
+      if (!bongO[i]) return;
       const { o, rong, cao, net } = BONG_HINH;
       const v = bongO[i];
       if (dt) return veBongDt(g, anh, tau, v, at(tauO[i], 0.5));
@@ -853,6 +895,23 @@ export function veChuCang(g, cam, ctx, tauO, tayO = null, duoiNguoi = (ve) => ve
     });
     g.restore();
   }
+
+  for (const q of popup) {
+    const tau = m.tau[q.i];
+    const c = q.loai === 'the' ? THE_DU : NHAN;
+    const gap = choCua(tau) !== null && nac(choCua(tau)) === 1;
+    const rung = gap && !giamChuyenDong() ? Math.sin(t.time * 4 * Math.PI) * 2 : 0; // 2 lần mỗi giây
+    const goc = { x: q.x + (LE_NHAN + rung) * px, y: q.y + LE_NHAN * px };
+    const a = at(tauO[q.i], 0.5);
+    phong(g, goc.x, goc.y, px, (x, y) => {
+      g.save();
+      g.translate(x, y);
+      bongThe(g, c.w, c.h, { x: (a.x - goc.x) / px, y: (a.y - goc.y) / px }, gap ? NGUY : tau.dichVu?.canh ? MAU.amber : MAU.chu);
+      (q.loai === 'the' ? theDu : nhanDt)(g, tau);
+      g.restore();
+    });
+  }
+  m.popup = popup;
 
   if (m.the) {
     if (dt) phong(g, giuCho.x, giuCho.y, fThe, (a, b) => theViecDt(g, a, b, m.the));

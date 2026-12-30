@@ -278,6 +278,9 @@ html.cham .ui-goc:has(.ui-bao-cao) .ui-chi-dan{left:calc(50% + 90px*var(--px));t
 .dt-muc::before{top:2px;bottom:2px}
 .dt-muc::after{top:6px}
 .dt-muc span{line-height:16px}
+/* Ở cảng (GD-190): hai nút việc hạ xuống, Từ chối không lòi khỏi mép trên và không đè Tạm dừng. */
+.dt.o-cang button.viec{bottom:calc(var(--mb) + 68px)}
+.dt.o-cang .tu-choi{bottom:calc(var(--mb) + 128px)}
 }
 `;
 
@@ -520,6 +523,7 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
       }
       const dock = o === 'port' && ctx.trade?.prompt && ['accept', 'service'].includes(ctx.trade.prompt.type);
       an_(tuChoi, !dock);
+      lop.classList.toggle('o-cang', o === 'port');
       for (const e of [can.phai, dash]) an_(e, !bay);
 
       const mo = bay ? moHinhHudUi(ctx, {}, giay, nho) : null;

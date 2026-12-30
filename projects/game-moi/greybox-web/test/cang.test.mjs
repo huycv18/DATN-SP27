@@ -160,7 +160,7 @@ test('điện thoại 962 x 325: mọi chữ trong cảnh đủ 14 px thật, th
       arc: (x, y, r) => tron.push({ x: m.x + x * m.k, y: m.y + y * m.k, r: r * m.k }),
     };
     const g = new Proxy({}, {
-      get: (o, k) => (k in o ? o[k] : k === 'fillText' ? (s, x, y, rong) => ra.push({ s, rong, k: m.k, y: m.y + y * m.k, x: (m.x + x * m.k) / px, co: (Number(/(\d+(?:\.\d+)?)px/.exec(o.font)[1]) * m.k) / px }) : lam[k] ?? (() => ({ addColorStop() {} }))),
+      get: (o, k) => (k in o ? o[k] : k === 'fillText' ? (s, x, y, rong) => ra.push({ s, rong, k: m.k, y: m.y + y * m.k, x: (m.x + x * m.k) / (1080 / innerHeight), co: (Number(/(\d+(?:\.\d+)?)px/.exec(o.font)[1]) * m.k) / (1080 / innerHeight) }) : lam[k] ?? (() => ({ addColorStop() {} }))),
       set: (o, k, v) => { o[k] = v; return true; },
     });
     veCanh(g);
@@ -173,40 +173,50 @@ test('điện thoại 962 x 325: mọi chữ trong cảnh đủ 14 px thật, th
     datBangDt(33, 137);
     t.docks.forEach((d, i) => { d.ship = { id: 90 + i, type: 'TA02', state: 'waiting', orderId: 90 + i, timer: 0, service: { ...DV.hull(), when: 'pre', state: 'accepted', wait: 0, patience: 10 } }; });
     t.orders = [0, 1, 2].map((i) => ({ id: 90 + i, dock: i, shipId: 90 + i, key: 'CGO-101', patience: 20, patienceMax: 40 }));
-    const xem = (p, prompt) => { Object.assign(t.player, { x: p.x, z: p.z }); t.prompt = prompt; const v = ve(); for (const r of v.ra) assert.ok(r.co > 13.99 && r.x >= 0 && r.x <= 962, JSON.stringify(r)); return v; };
-    const dock = xem(t.layout.docks[1], null);
-    assert.equal(dock.the.length, 7); // sáu thẻ và bảng máy
-    dock.the.forEach((a, i) => dock.the.slice(i + 1).forEach((b) => assert.ok(!(Math.min(a.x + a.w, b.x + b.w) > Math.max(a.x, b.x) && Math.min(a.y + a.h, b.y + b.h) > Math.max(a.y, b.y)), JSON.stringify([a, b]))));
-    for (const r of dock.the) assert.ok(r.y >= 0 && r.y + r.h <= 1080, JSON.stringify(r));
-    // GD-187: iPhone trong Safari còn 750 x 260. Thẻ thu 82%, kể cả thẻ giữ nút làm mát, vẫn không đè nhau.
-    Object.assign(globalThis, { innerWidth: 750, innerHeight: 260 });
-    datRong(2 * Math.round((750 * 1080) / 260 / 2));
-    t.prompt = { type: 'cool' };
-    const thap = ve().the;
-    assert.equal(thap.length, 8); // sáu thẻ, bảng máy, thẻ làm mát
-    assert.ok(thap.some((r) => Math.abs(r.w - 240 * 0.7 * (1080 / 260) * 0.82) < 1), JSON.stringify(thap));
-    thap.forEach((a, i) => thap.slice(i + 1).forEach((b) => assert.ok(!(Math.min(a.x + a.w, b.x + b.w) > Math.max(a.x, b.x) && Math.min(a.y + a.h, b.y + b.h) > Math.max(a.y, b.y)), JSON.stringify([a, b]))));
+    const xem = (p, prompt) => { Object.assign(t.player, { x: p.x, z: p.z }); t.prompt = prompt; const v = ve(); for (const r of v.ra) assert.ok(r.co > 13.99 && r.x >= 0 && r.x <= innerWidth, JSON.stringify(r)); return v; };
+    const tauO = t.layout.docks.map((d, i) => { const { u, v } = toScreen(d.x, d.z); return toWorld(...shipSpot(ctx, [u, v], i, { state: 'waiting' })); });
+    const popup = () => { let m; ve((g) => { m = veChuCang(g, portCamera(createCamera()), ctx, tauO); }); return m.popup; };
+    const de = (a, b) => Math.min(a.x + a.w, b.x + b.w) > Math.max(a.x, b.x) && Math.min(a.y + a.h, b.y + b.h) > Math.max(a.y, b.y);
+    const xaDock = (q) => t.layout.docks.every((d) => Math.hypot(d.x - q.x, d.z - q.z) > 3.05);
+    const { cooling, waste, stash, fab } = t.layout;
+    const xaTau = [cooling, waste, stash, fab, { x: cooling.x + 2, z: cooling.z }].find(xaDock);
+    // GD-190: một nhãn mỗi tàu, thẻ đủ chỉ cho tàu trong tầm, nằm trọn trong màn, không đè nhau, không quá 15% màn.
+    for (const [w, h] of [[962, 325], [750, 260], [667, 375]]) {
+      Object.assign(globalThis, { innerWidth: w, innerHeight: h });
+      const u = Math.max(1080 / h, 1920 / w);
+      datRong(Math.max(RONG_CHUAN, 2 * Math.round((w * u) / 2)));
+      for (const [ai, tam] of [[xaTau, null], [t.layout.docks[0], 0], [t.layout.docks[1], 1], [t.layout.docks[2], 2]]) {
+        xem(ai, null);
+        const ds = popup();
+        assert.deepEqual(ds.map((q) => q.i).sort(), [0, 1, 2], `${w}: mỗi tàu một popup`);
+        assert.deepEqual(ds.filter((q) => q.loai === 'the').map((q) => q.i), tam === null ? [] : [tam], `${w}: đứng ${tam ?? 'xa'}`);
+        ds.forEach((a, k) => ds.slice(k + 1).forEach((b) => assert.ok(!de(a, b), `${w} đứng ${tam ?? 'xa'}: ${JSON.stringify([a, b])}`)));
+        for (const q of ds) assert.ok(q.x >= 0 && q.y >= 0 && q.x + q.w <= w * u + 1 && q.y + q.h <= h * u + 1, `${w}: ${JSON.stringify(q)}`);
+        const than = ds.reduce((s, q) => s + (q.w - 12 * u) * (q.h - 12 * u), 0);
+        assert.ok(than <= 0.15 * w * h * u * u, `${w}: popup chiếm ${((than * 100) / (w * h * u * u)).toFixed(0)}%`);
+      }
+      const chu = xem(t.layout.docks[2], { type: 'accept', i: 2 }).ra.map((r) => r.s);
+      for (const s of ['Vá vỏ, đã vá 0/2', '+20 Tally']) assert.ok(chu.includes(s), `${w} ${s}: ${chu.join(' | ')}`);
+      assert.ok(!chu.some((s) => / giây$/.test(s)), 'còn số giây');
+    }
     Object.assign(globalThis, { innerWidth: 962, innerHeight: 325 });
     datRong(2 * Math.round((962 * px) / 2));
-    t.prompt = null;
-    // GD-186: chưa có Linh thì tàu chỉ có bong bóng, một tàu một popup: không thẻ đơn, không số giây (còn mỗi bảng máy).
+    // GD-186: chưa có Linh thì tàu chỉ có bong bóng, một tàu một popup: không nhãn, không thẻ.
     const dichVu = t.docks.map((d) => d.ship.service);
     t.docks.forEach((d) => { d.ship.service = null; });
     delete ctx.game.milestones['C1.6'];
-    const chiBong = ve();
-    assert.equal(chiBong.the.length, 1);
-    assert.ok(!chiBong.ra.some((r) => /^\d+ giây$/.test(r.s)), 'tàu có bong bóng mà còn thẻ đơn');
+    t.prompt = null;
+    assert.deepEqual(popup(), []);
     ctx.game.milestones['C1.6'] = 3;
-    // GD-186: thẻ đơn bám sát tàu của nó (cách không quá 8 px thật), không trôi ra giữa sàn.
-    const cam = portCamera(createCamera()), k = cam.scale() * 108;
-    const tauO = t.layout.docks.map((d, i) => { const { u, v } = toScreen(d.x, d.z); return toWorld(...shipSpot(ctx, [u, v], i, { state: 'waiting' })); });
-    const hop = tauO.map((d) => { const q = cam.toScreen(d.x, d.z, 0); return { l: q.x - 1.1 * k, t: q.y - 0.9 * k, r: q.x + 1.1 * k, b: q.y + 0.2 * k }; });
-    const { the } = ve((g) => veChuCang(g, cam, ctx, tauO));
-    for (const h of hop) {
-      const xa = Math.min(...the.map((a) => Math.hypot(Math.max(h.l - a.x - a.w, a.x - h.r, 0), Math.max(h.t - a.y - a.h, a.y - h.b, 0))));
-      assert.ok(xa <= 8 * px, `thẻ đơn cách tàu ${(xa / px).toFixed(0)} px`);
-    }
     t.docks.forEach((d, i) => { d.ship.service = dichVu[i]; });
+    // Giao hàng rồi mà dịch vụ còn chạy: nhãn chỉ còn hình dịch vụ, không tên món, không số giây (D-TRADE-18).
+    const hang = t.orders;
+    t.orders = [];
+    const conDv = xem(xaTau, null);
+    assert.equal(popup().length, 3);
+    assert.ok(!conDv.ra.some((r) => / giây$|\+\d+ Tally/.test(r.s)), conDv.ra.map((r) => r.s).join(' | '));
+    t.orders = hang;
+    const dock = xem(t.layout.docks[1], null);
     // GD-180: ô sao của hàng đang cầm không đè đầu chữ ở quầy.
     const don = t.orders; // bỏ thẻ đơn để chữ "Bộ vá vỏ" còn lại là nhãn quầy
     Object.assign(t, { orders: [], counter: [null, 'CGO-101', null], prompt: null });
@@ -215,23 +225,18 @@ test('điện thoại 962 x 325: mọi chữ trong cảnh đủ 14 px thật, th
     assert.ok(xNhan('CGO-161:1') > xNhan('CGO-101'), 'nhãn chưa né ô sao');
     Object.assign(t, { orders: don, hand: null, counter: [null, null, null] });
     const chu = (v) => v.ra.map((r) => r.s);
-    // GD-183: bảy tên món, đồng hồ tàu vội không đè chữ và chữ không tràn khỏi thẻ.
+    // GD-183: bảy tên món trên thẻ đủ, chữ dài thì ép hẹp chứ không tràn khỏi thẻ, đĩa dịch vụ không đè chữ.
+    Object.assign(t.player, { x: t.layout.docks[0].x, z: t.layout.docks[0].z });
     for (const p of ctx.c1.TradeProduct) {
       t.orders = don.map((d, i) => ({ ...d, key: p.TradeProductID >= 'CGO-16' ? `${p.TradeProductID}:3` : p.TradeProductID, dock: i }));
       const v = ve();
-      const ten = v.ra.filter((r) => r.s === productName(ctx, p.TradeProductID));
-      assert.ok(ten.length >= 3, p.TradeProductID);
-      for (const r of ten) {
-        const phai = r.x * px + Math.min(r.rong ?? Infinity, r.s.length * 11) * r.k;
-        const the = v.the.find((c) => r.x * px >= c.x && r.x * px < c.x + c.w && r.y >= c.y && r.y < c.y + c.h);
-        if (!the) continue; // nhãn quầy không nằm trong thẻ
-        assert.ok(phai <= the.x + the.w, `${r.s} tràn thẻ`);
-        for (const c of v.tron) assert.ok(!(c.x + c.r > r.x * px && c.x - c.r < phai && c.y + c.r > r.y - 10 * r.k && c.y - c.r < r.y + 10 * r.k), `${r.s} bị đè ${JSON.stringify(c)}`);
-      }
+      const ten = v.ra.find((r) => r.s === productName(ctx, p.TradeProductID).replace(/^Hàng (.)/, (_, c) => c.toUpperCase()));
+      assert.ok(ten?.rong, p.TradeProductID);
+      const phai = ten.x * px + ten.rong * ten.k;
+      for (const c of v.tron) assert.ok(!(c.x + c.r > ten.x * px && c.x - c.r < phai && c.y + c.r > ten.y - 10 * ten.k && c.y - c.r < ten.y + 10 * ten.k), `${ten.s} bị đè ${JSON.stringify(c)}`);
     }
     t.orders = don;
     assert.ok(!chu(dock).some((s) => /Làm mát|Ô cất|Dock \d: |\d\/100|Loose Bolt/.test(s)), chu(dock).join(' | '));
-    const { cooling, waste } = t.layout;
     assert.ok(chu(xem({ x: cooling.x + 2, z: cooling.z }, null)).includes('Làm mát'));
     assert.ok(chu(xem(cooling, { type: 'cool' })).includes('Làm mát máy'));
     assert.ok(chu(xem(waste, { type: 'dispose' })).includes('Nén chất thải'));

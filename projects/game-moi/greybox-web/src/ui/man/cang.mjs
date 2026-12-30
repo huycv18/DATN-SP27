@@ -197,11 +197,11 @@ export function taoHudCang(chon = () => {}) {
     if (s === menuCu) return;
     menuCu = s;
     ds.replaceChildren(...mo.menu.map((m) => {
-      const h = el('div', `mon${m.het ? ' het' : ''}`, [
+      const h = el('div', `mon${m.het ? ' het' : ''}${m.chet ? ' chet' : ''}`, [
         m.ma ? hinhMa(m.ma) : hinhVat(m.ten),
         // "Hết suất" đứng dưới tên: để bên phải thì thẻ rộng ra, đè bảng Fabricator, còn bỏ tên thì không biết món nào hết.
         el('span', 'ten', [el('span', null, m.ngan ?? m.ten), el('span', 'duoi', [m.sao ? el('small', 'sao', '★'.repeat(m.sao)) : m.chet && el('small', null, '✕ Chết'), m.het && el('small', null, m.con)])]),
-        !m.het && el('b', null, m.con)]);
+        el('b', m.het ? 'het' : null, m.het ? 'Hết' : m.con)]); // máy tính giấu chữ Hết, đã có Hết suất dưới tên
       h.setAttribute('aria-label', `${m.ten}, ${m.con}`);
       return h;
     }));

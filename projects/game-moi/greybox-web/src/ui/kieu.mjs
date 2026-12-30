@@ -108,16 +108,22 @@ export const KIEU = `${NAP_PHONG}
 .ui-goc:has(>.ui-chi-dan:not([hidden])) .ui-cang-goi{display:none}
 .ui-chi-dan.canh{color:var(--ui-canh-bao)}
 /* Màn chạm: 14 px thật (--px ở lop.mjs). Lúc bay đứng trên cả tam giác của ô dụng cụ đang cầm (ui/cham.mjs .dt-o). */
-/* Cảng: thực đơn nằm giữa cần trái và vách, có hình và tên ngắn. */
+/* Cảng trên điện thoại (GD-190): menu còn lại là một hàng ngang sát đáy bên phải vùng cần trái, câu chỉ dẫn đứng bên phải hàng đó. */
 html.cham .ui-goc.dt-may .ui-cang>*,html.cham .ui-goc.dt-may .ui-cang .dau-bang{font-size:calc(14px*var(--px))}
-html.cham .ui-goc.dt-may .ui-cang-menu{left:calc((120px + max(32px,env(safe-area-inset-left)))*var(--px) - var(--ria,0px));bottom:calc(max(8px,env(safe-area-inset-bottom))*var(--px));padding:calc(3px*var(--px)) calc(8px*var(--px))}
-html.cham .ui-goc.dt-may .ui-cang-goi{left:calc((313px + max(32px,env(safe-area-inset-left)))*var(--px) - var(--ria,0px));transform:none;max-width:calc(300px*var(--px))}
-html.cham .ui-chi-dan[data-o=cang]{left:calc((313px + max(32px,env(safe-area-inset-left)))*var(--px));transform:none}
-html.cham .ui-goc.dt-may .ui-cang-menu .mon{min-height:calc(34px*var(--px));gap:calc(5px*var(--px));white-space:nowrap}
-html.cham .ui-goc.dt-may .ui-cang-menu .mon .ui-icon{width:calc(30px*var(--px));height:calc(30px*var(--px))}
-html.cham .ui-goc.dt-may .ui-cang-menu .mon :is(b,small){font-size:inherit}
-/* Điện thoại nhỏ (GD-187): thực đơn chỉ còn hình và số, để không che quầy, ô cất và không tụt đáy. */
-@media (max-height:300px),(max-width:700px){html.cham .ui-goc.dt-may .ui-cang-menu .mon .ten>span:first-child{display:none}}
+html.cham .ui-goc.dt-may .ui-cang-menu{left:calc((128px + max(32px,env(safe-area-inset-left)))*var(--px) - var(--ria,0px));bottom:calc(max(8px,env(safe-area-inset-bottom))*var(--px));padding:0 calc(2px*var(--px))}
+html.cham .ui-goc.dt-may .ui-cang-menu .ds{display:flex;gap:calc(4px*var(--px))}
+html.cham .ui-goc.dt-may .ui-cang-menu .mon{position:relative;min-height:calc(28px*var(--px));gap:calc(2px*var(--px));white-space:nowrap}
+html.cham .ui-goc.dt-may .ui-cang-menu .mon .ui-icon{width:calc(24px*var(--px));height:calc(24px*var(--px))}
+html.cham .ui-goc.dt-may .ui-cang-menu .mon b{font-size:inherit;margin-left:0}
+html.cham .ui-goc.dt-may .ui-cang-menu .mon b.het{display:inline}
+/* Tên món bỏ, còn sao và dấu mẫu chết nằm đè chân hình. */
+html.cham .ui-goc.dt-may .ui-cang-menu .mon .ten{position:absolute;left:0;bottom:0}
+html.cham .ui-goc.dt-may .ui-cang-menu .mon .ten>span:first-child,html.cham .ui-goc.dt-may .ui-cang-menu .mon .ten small:not(.sao){display:none}
+html.cham .ui-goc.dt-may .ui-cang-menu .mon small.sao{font-size:calc(8px*var(--px))}
+html.cham .ui-goc.dt-may .ui-cang-menu .mon.chet .ten::after{content:'✕';font-size:calc(12px*var(--px));color:var(--ui-nguy)}
+/* 352: cần trái 128, hàng menu 216, khe 8. Câu dồn mép phải để không đè nhãn Ô cất, hẹp thì xuống hai dòng. */
+html.cham .ui-goc.dt-may .ui-cang-goi,html.cham .ui-goc.dt-may>.ui-chi-dan[data-o=cang]{left:calc((352px + max(32px,env(safe-area-inset-left)))*var(--px) - var(--ria,0px));right:calc(max(32px,env(safe-area-inset-right))*var(--px) - var(--ria,0px));bottom:calc(max(8px,env(safe-area-inset-bottom))*var(--px));transform:none;width:fit-content;max-width:calc(270px*var(--px));margin-left:auto;white-space:normal;text-align:center}
+html.cham .ui-goc.dt-may>.ui-chi-dan[data-o=cang]{left:calc((352px + max(32px,env(safe-area-inset-left)))*var(--px));right:calc(max(32px,env(safe-area-inset-right))*var(--px))}
 /* Đồng hồ phiên (kéo theo bảng máy) và ô Tally tránh tai thỏ. */
 html.cham .ui-goc.dt-may .ui-cang-gio{margin-left:calc(env(safe-area-inset-left)*var(--px))}
 html.cham .ui-goc.dt-may .ui-cang-tally{margin-right:calc(env(safe-area-inset-right)*var(--px))}
@@ -715,14 +721,6 @@ html .ui-goc.dt-may:has(.ui-cb.gon)>.ui-chi-dan{left:calc(max(32px,env(safe-area
 html .ui-goc.dt-may:has(.ui-cb.gon) .ui-hop{width:calc(360px*var(--px));gap:calc(8px*var(--px));padding:calc(14px*var(--px));font-size:calc(14px*var(--px))}
 html .ui-goc.dt-may:has(.ui-cb.gon) .ui-hop h2{font-size:calc(17px*var(--px))}
 html .ui-goc.dt-may:has(.ui-cb.gon) .ui-hop .ui-nut{min-width:calc(120px*var(--px));min-height:calc(48px*var(--px));font-size:calc(14px*var(--px))}
-/* Màn rất thấp (GD-187, 750 x 260): câu hướng dẫn ở cảng một dòng, không che thẻ và nhãn Ô cất. */
-/* Màn thấp: câu nhắc sát mép phải (tối đa 280 px) để không che ô cất, thực đơn lùi khỏi cần điều khiển. */
-@media (max-height:300px){
-html.cham .ui-goc.dt-may .ui-cang-goi,html.cham .ui-goc.dt-may>.ui-chi-dan[data-o=cang]{width:max-content;max-width:calc(280px*var(--px));left:auto;bottom:calc(max(8px,env(safe-area-inset-bottom))*var(--px))}
-html.cham .ui-goc.dt-may .ui-cang-goi{right:calc(max(32px,env(safe-area-inset-right))*var(--px) - var(--ria,0px))}
-html.cham .ui-goc.dt-may>.ui-chi-dan[data-o=cang]{right:calc(max(32px,env(safe-area-inset-right))*var(--px))}
-html.cham .ui-goc.dt-may .ui-cang-menu{left:calc((128px + max(32px,env(safe-area-inset-left)))*var(--px) - var(--ria,0px))}
-}
 
 /* HUD cảng */
 .ui-cang-menu{position:absolute;left:96px;bottom:54px;padding:14px 16px}
@@ -733,6 +731,7 @@ html.cham .ui-goc.dt-may .ui-cang-menu{left:calc((128px + max(32px,env(safe-area
 .ui-cang-menu .mon .ten{display:flex;flex-direction:column;line-height:1.1}
 .ui-cang-menu .mon .duoi{display:flex;gap:8px}
 .ui-cang-menu .mon b{margin-left:auto;font-size:26px}
+.ui-cang-menu .mon b.het{display:none}
 .ui-cang-menu .mon.het{opacity:.5}
 .ui-cang-gio{position:absolute;left:96px;top:54px}
 .ui-cang-tally{position:absolute;right:96px;top:54px;display:flex;align-items:center;gap:20px;white-space:nowrap}
