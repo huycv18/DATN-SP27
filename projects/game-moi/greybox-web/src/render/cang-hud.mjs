@@ -648,7 +648,7 @@ export function veChuCang(g, cam, ctx, tauO, tayO = null, duoiNguoi = (ve) => ve
   const chan = dt ? [...oHud(g.canvas), { l: choBang.x, t: choBang.y + 14, r: choBang.x + 6 + BANG_DT.rong * f, b: choBang.y + 14 + ((m.nhiet ? BANG_DT.cao : 83) + (m.may.dang ? 58 : 0)) * f }] : [];
   const quanh = (p, rong, tren, duoi) => { const s = at(p); return { l: s.x - rong * k, t: s.y - tren * k, r: s.x + rong * k, b: s.y + duoi * k }; };
   const than = dt ? m.tau.map((tau, i) => tau && quanh(tauO[i], 1.1, 0.9, 0.2)).filter(Boolean) : [];
-  const tranh = dt ? [...than, ...layout.docks.map((d) => quanh(d, 0.6, 0.4, 0.4))] : []; // thân tàu và vòng đậu
+  const tranh = dt ? [...than, ...layout.docks.filter((_, i) => m.tau[i]).map((d) => quanh(d, 0.6, 0.4, 0.4))] : []; // thân tàu và vòng đậu của bến đang có tàu
   const xep = (x, y, w, h, ne = tranh) => {
     const p = neKhung({ x, y, w, h }, vung, chan, ne, 4 * px);
     chan.push({ l: p.x, t: p.y, r: p.x + w, b: p.y + h });
