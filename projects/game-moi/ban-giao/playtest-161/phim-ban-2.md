@@ -1,0 +1,61 @@
+# Phim mở đầu, bản 2 (GD-207)
+
+PROPOSED, gd-story soạn theo `briefs/dot88-phim-mo-dau-va-bo-neo.md`, chờ Lead. Thay mọi bản phim trong `mo-dau.md`.
+
+Tám cảnh, 43 giây, bốn câu kể (bản trước năm câu). Tranh tách lớp, chỉ trượt, xoay, phóng, mờ dần và hạt. Chạm để sang câu kế, có nút Bỏ qua góc phải trên, chỉ chiếu khi bản lưu mới.
+
+## Hình dùng chung
+
+| Thứ | Tả |
+|---|---|
+| Cradle | Đĩa tròn khổng lồ như một thành phố trạm, vành đĩa đầy nắp khoang tròn, giữa là tháp lõi. Không bao giờ vẽ thành thân dài |
+| Ember | Trạm con bé, cùng tông màu với Cradle, sơn chữ EMBER, sáng hơn trạm khác một chút. Chỉ sáng rõ khi có ánh sáng rọi |
+| Trạm con | Chấm bé, mỗi cái kéo một vệt sáng dài sau đuôi |
+| Người | Chỉ thấy găng tay, bóng lưng, chân. Một bộ hình cho cả bốn dáng |
+
+## Kịch bản
+
+| # | Khuôn hình | Lớp trước | Lớp giữa | Lớp sau | Máy quay | Hiệu ứng | Tiếng | Giây | Nối sang | Câu |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Cận kén ngủ, trong Cradle trước giờ bay | Găng tay áp lên kính rồi buông | Nắp kén hạ, biển chữ EMBER trên kén | Dãy kén đóng lần lượt, đèn dịu | Đứng, nhích vào chậm | Sương phủ kính từ mép vào | Nắp đóng, hơi xì, nhạc ấm một nhạc cụ | 5,5 | Sương trắng kín khung | intro.k1 |
+| 2 | Toàn cảnh rất rộng | Mảng vành đĩa lướt qua sát ống kính | Cradle trọn vành, hàng ngàn đốm cửa sổ | Trái Đất nâu nứt, nhỏ hơn đĩa trên khung | Lùi xa cho thấy đĩa to cỡ nào | Vành động cơ sáng dần | Động cơ trầm, nhạc nở ra | 5,0 | Đèn vành đĩa chuyển đỏ | intro.k1 còn trên màn |
+| 3 | Sát vành đĩa | Một nắp khoang bật tung | Hàng chục trạm con bé vọt ra, vệt sáng dài, có Ember | Vành đĩa cong, đèn đỏ chớp | Bám theo Ember | Vệt đẩy, hơi phụt từ khoang | Còi báo động, nắp khoang nổ chốt liên tiếp | 5,5 | Chớp trắng từ tâm đĩa | intro.k2 |
+| 4 | Toàn cảnh, khoảng lặng không chữ | Mảnh vỏ và trạm con vỡ lao sát ống kính | Lửa từ tháp lõi lan ra, nuốt cả vành, vành gãy thành nhiều mảng. Trạm còn trong khoang và vừa ra cửa bị xé tan | Sóng nổ tròn đẩy các vệt sáng tắt dần, chỉ còn vài vệt | Lùi giật rồi đứng im | Ba lớp nổ nối nhau, mảnh văng, chớp | Một tiếng nổ, rồi cắt hẳn tiếng, chỉ ù tai | 7,0 | Một mảnh che kín khung, mở ra thấy Ember | Không |
+| 5 | Trung cảnh Ember | Thiên thạch và mảnh vỏ trôi ngang | Ember xoay tít | Vùng xác tàu, mảnh vỡ, thiên thạch. Xác Cradle mờ xa | Theo Ember, không xoay theo, để thấy nó quay | Mảnh va vào trạm tóe lửa | Kim loại rên, va chạm trầm | 5,5 | Phóng vào sườn trạm | intro.k3 |
+| 6 | Cận sườn Ember | Một vòi hãm lớn | Các vòi lần lượt phụt khí trắng, khạc, tịt, tóe lửa | Sao quét thành vệt vì trạm vẫn xoay | Xoay cùng trạm | Khí phụt ngược chiều xoay, tia lửa, vòi cuối tắt | Phụt, khạc, "tạch", im | 6,0 | Vòi cuối tắt, lùi ra | Không |
+| 7 | Rất rộng | Bụi mỏng | Ember thành một chấm, vẫn xoay | Bãi vỡ mênh mông | Lùi xa đều | Khung tối dần tới đen | Gió điện tử thưa, rồi im | 4,0 | Đen hẳn, một tiếng "cạch" | Không |
+| 8 | Trong buồng ngủ Ember | Nắp kén mở, hơi lạnh tràn | Găng tay bám mép kén, chân bước xuống sàn, bóng lưng đứng dậy | Đèn đỏ quét chậm, cửa sổ thấy sao quay | Từ găng tay lùi ra sau lưng người | Sương bò trên sàn, cảnh ngoài cửa sổ xoay | Khóa kén, hơi xì, bước chân | 4,5 | Vào thẳng cảnh tỉnh dậy, VO_EMB_08 bắt đầu | intro.k4 |
+
+Tổng 43 giây.
+
+## Bốn câu kể, giọng trạm Ember
+
+`/` nghỉ ngắn, `//` nghỉ dài. Đọc chậm, nhỏ hơn radio, lọc nhẹ.
+
+| Key | Cảnh | Câu đọc theo nhịp | Cách đọc | Giây |
+|---|---|---|---|---|
+| intro.k1 | 1 sang 2 | Trái Đất đã cạn. // Bạn ngủ, / chờ một quê nhà mới. | Ấm, chậm | 5,0 |
+| intro.k2 | 3 | Rồi tàu mẹ gặp nạn. | Đổi hẳn giọng, gấp và phẳng. Đọc trước còi | 2,0 |
+| intro.k3 | 5 | Trạm Ember của bạn thoát được, // nhưng mất lái. | Nghỉ sau "thoát được" cho người xem thở | 4,0 |
+| intro.k4 | 8 | Vòi hãm hỏng. // Ra ngoài tìm đồ sửa, / trạm mới hết xoay. | Giọng làm việc, chắc. Đọc hết trước khi vào VO_EMB_08 | 4,5 |
+
+## Xem xong trả lời được
+
+| Câu hỏi | Cảnh |
+|---|---|
+| Tôi là ai | 1 (biển EMBER trên kén), 5 ("Trạm Ember của bạn") |
+| Ở đâu | 5, 7: trạm Ember giữa bãi vỡ |
+| Chuyện gì xảy ra | 2, 3, 4 |
+| Vì sao ra ngoài | 6 (vòi hỏng, trạm vẫn xoay), 8 (câu kể) |
+
+## Đã kiểm với cot-truyen.md (The Scattering)
+
+| Truyện ghi | Phim |
+|---|---|
+| Vụ phục kích trong Glass Nebula, The Wardens đánh từ ngoài vào | Không vẽ tàu nào bắn, không nêu nguyên nhân: để người chơi tự lần ra |
+| Cradle nổ, phi hành đoàn đang thức chết | Cảnh 4. Không vẽ người chết |
+| Cradle kịp phóng các Seed Station, phần lớn vỡ theo | Cảnh 3, 4 |
+| Người chơi còn đi vào xác Cradle ở chương 4 | Đĩa **gãy thành mảng lớn**, không tan thành bụi. Cảnh 5 thấy xác đĩa ở xa |
+| Ember đang trôi vì hỏng, chu kỳ đánh thức chạy muộn nhiều năm | Cảnh 7 |
+
+Không lộ hành tinh Solace, chuyện Linh, hay ai gây ra.
