@@ -74,3 +74,7 @@ export const bienCss = () => [
   ...Object.entries(MAU_HUD).map(([k, v]) => `--ui-hud-${gach(k)}:${v}`),
   ...Object.entries(CO).map(([k, v]) => `--ui-co-${gach(k)}:${v}px`),
 ].join(';');
+
+// Ánh sáng chuyển động trên menu (GD-200), dạng 'r,g,b' để pha độ trong.
+export const SANG_MENU = { hat: '150,255,220', tiaQuang: '150,220,255', tia: '200,240,255' };
+export const pha = (mau, a) => `rgba(${mau},${a})`;
