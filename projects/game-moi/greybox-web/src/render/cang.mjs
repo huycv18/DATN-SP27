@@ -256,12 +256,11 @@ export function drawPort(g, baseCam, ctx, time, { lot = null, vach = null, dat =
   const khuat = (c) => { for (const d of lop('L1')) if (gan(d) || sauVat(d) < sauNguoi) veLen(c, d); };
   giuNguoi(ctx, g, () => { g.globalCompositeOperation = 'lighter'; den.forEach(veTam); g.globalCompositeOperation = 'source-over'; }, false, [], khuat);
   g.restore();
+  // Vẽ trước phu() như tàu khách thường, vẽ sau thì không ăn đèn bến nên xỉn hơn.
+  if (truyen) giuSang(() => dat(cam, truyen.key, toWorld(truyen.u, truyen.v), truyen.state, 'ship'));
   if (noiSang) anhSang.phu(cam, noiSang, { phong: () => [[-U, -V], [U, -V], [U, V], [-U, V]], phat: den }, time);
   sauCanh?.();
-  if (truyen) { // tàu khách VIP lơ lửng trên mọi thứ, không cập, không chiếm dock. Không HUD, không người, không thẻ
-    giuSang(() => dat(cam, truyen.key, toWorld(truyen.u, truyen.v), truyen.state, 'ship'));
-    return;
-  }
+  if (truyen) return; // tàu khách VIP lơ lửng trên mọi thứ, không cập, không chiếm dock. Không HUD, không người, không thẻ
   // G80: dock chưa sửa, van làm mát và máy nén tối đèn.
   if (t.docks.some((d) => d.closed)) for (const [p, r] of [...t.docks.filter((d) => d.closed).map((d) => [layout.docks[d.index], 2.4]), [layout.cooling, 1.4], [layout.waste, 1.4]]) toiDen(g, cam, p, r);
   if (t.hold && t.prompt?.kind !== 'recharge') { // nạp năng lượng có thanh riêng trên đầu người, kèm vùng sáng

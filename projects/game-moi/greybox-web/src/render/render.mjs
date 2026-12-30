@@ -48,7 +48,7 @@ import { MAU_CANVAS, phongCanvas } from '../ui/mau.mjs';
 import { createNhac } from './nhac.mjs';
 import { GIAY_CHET, GIAY_LOI_VO, createTrumTrung, dangAnh, veBongBung } from './trum-trung.mjs';
 import { drawPort, portCamera, CANH_CANG } from './cang.mjs';
-import { canhCangVip, tauVip, treoBang, CHO_BANG } from './canh-vip.mjs';
+import { canhCangVip, tauVip, treoBang, CHO_BANG, DEN_BANG } from './canh-vip.mjs';
 import { drawTram } from '../tram/ve.mjs';
 import { maCanh, PHONG } from '../tram/index.mjs';
 import { veNguoi, giuNguoi, coModel, co3d, mauNguoi, hinhNguoi } from './nguoi.mjs';
@@ -1576,6 +1576,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       // Bản khối và bản tắt đèn thì không hỏi, để trình chiếu vẽ nhiều bản trong một khung không kéo nhau tắt sáng.
       // Phao hành lang tự rọi một vũng ấm quanh nó, số của Art (ART-72).
       if (noiSang?.nang) noiSang.den.push(...buoysOf(c.map).filter((b) => Math.hypot(b.x - cam.x, b.z - cam.z) < 16).map((b) => ({ id: b.id, x: b.x, z: b.z, h: 0.6, tam: 2.8, mau: [255, 206, 140], manh: 0.42, bong: 0, k: anhSang.phao(b.id, time), phan: 1 })));
+      if (noiSang && treoBang(ctx)) noiSang.den.push(DEN_BANG);
       if (noiSang) {
         const mon = [...(canhNay?.che ?? []), ...(canhNay?.khac ?? [])].filter((m) => m.entry.room.foot && !/PH-/.test(m.entry.name)).map((m) => vatCua(m.entry.room.foot, m.entry.room.h));
         // Ngoài trời chỉ vật đang ở trên sàn tranh mới có bóng này, ra khoảng không mà còn thì thành bóng lơ lửng.

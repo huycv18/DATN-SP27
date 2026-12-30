@@ -17,6 +17,8 @@ export function canhCangVip(ctx) {
 // Bảng TRUMBO trên vách sau của bến, chỗ Art đặt (art/C/41-khach-vip/README.md). Thấy khi ra khỏi Cửa khí.
 export const CHO_BANG = { x: -0.2, z: 41.2 };
 export const treoBang = (ctx) => !!batVip(ctx) && !!ctx.game?.flags.dobu?.daTreoBang;
+// Đèn ấm tại bảng, số Art ước: chữ vàng sáng cỡ dải đèn cam trên bình Oxy.
+export const DEN_BANG = { id: 'bang-trumbo', ...CHO_BANG, h: 1, tam: 2.6, mau: [255, 208, 138], manh: 0.9, bong: 0, k: 1, phan: 1 };
 
 // Elip lệch 0,3 u xuống dưới: khung 6,5 đứng yên, vòng cao hơn thế này thì mui tàu bị cắt ở mép trên. Đường chéo lướt trên góc sàn.
 const tren = (th) => {
