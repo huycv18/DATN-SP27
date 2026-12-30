@@ -45,3 +45,16 @@ Mục 5 (vòng quanh thân con đang ra đòn): bỏ dòng `ring()` trong `song.
 
 **Mục 6, bóng người khi bị che:** thay `playerOutline` ở `render.mjs`, không có hình. Vẽ lại đúng người của khung đó lên canvas phụ, đổ màu người kiểu source-in ở độ đậm 0,5, thêm viền 2 px cùng màu bằng cách vẽ lệch bốn hướng, rồi đắp lên trên vật che. Mỗi người một màu.
 **Vòng choáng nét đứt** (`render.mjs`, `stunTime`): bỏ, thay bằng ba tia điện nhỏ chạy quanh thân, dùng `veTia` đang có ở `hazard.mjs`.
+
+### Nhóm 3, tờ soi `to-san-cang.png`, `to-nhom-3.png`
+
+| File | Thay cho | Cách đặt |
+|---|---|---|
+| `cang-san` | `canh/KH07-giao-thuong/fede79b0edd6.webp` (Sàn Cảng) | Cùng cỡ 1608 x 1140, cùng neo. Ba bệ và ba rãnh nằm đúng chỗ cũ |
+| `cang-sang` | `canh/KH07-giao-thuong/85efb856f8de.webp` (Đèn và màn trong phòng) | Cùng cỡ, cùng neo. Phải đổi cùng lúc với sàn, đổi một mình thì vòng cũ sáng lệch lên bệ mới |
+| `may-dong-ho` | Vòng nền tiến độ ở máy (`cang-hud.mjs`, khu máy) | 220 x 225, vẽ 88 x 90 px ở 1080p, tâm vòng ở (44; 44). Hình món vẫn đặt giữa mặt |
+| `may-day-tot`, `may-day-xau` | Cung xanh, cung đỏ | Cùng chỗ, cắt hình quạt từ đỉnh theo tiến độ |
+| `doc-vo`, `doc-nhiet`, `doc-chat-thai` | File cùng tên ở `anh/ui/` | Cùng cỡ, cùng mép cắt, chép đè là xong. `doc-qua`, `doc-nguong` giữ |
+| `khai-thac-1`, `-2`, `-3` | Vạch vàng tiến độ đào | 400 x 400, vẽ 160 x 160 px, giữa mỏm đá, cắt trong hình đá. Đổi nấc ở 5%, 40%, 75%, chuyển mềm 0,2 giây, nhịp sáng 0,75 tới 1. Bỏ vạch vàng |
+
+**Mục 10, số mét được nhắc:** bỏ ô viền cam, dùng nét cọ sẵn có `menu/menu-gach-cam.webp` gạch dưới số, rộng bằng số cộng 24 px, quét từ trái sang trong 0,25 giây.
