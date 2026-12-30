@@ -1099,7 +1099,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       add(poly, 1, look.draw, { box: look.box });
     }
     const phao = ctx.gear?.phao;
-    if (phao) add(around(phao.x, phao.z, phao.radius), 1, () => vePhao(g, cam, phao, time));
+    if (phao) add(around(phao.x, phao.z, phao.radius), 1, () => vePhao(g, cam, phao, time, findImage));
     let self = null;
     if (pl) {
       const shape = shapeOf(ctx, 'Player');
@@ -1670,7 +1670,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         const giu = ctx.gear?.beam?.targetId;
         const trongMan = (cr) => { const p = cam.toScreen(cr.x, cr.z, 0.3); return p.x > 60 && p.x < SCREEN_W - 60 && p.y > 60 && p.y < SCREEN_H - 60; };
         if (!ctx.debug?.paused && !xemPhim) captureHud(g, cam, ctx, pl, time);
-        if (!ctx.debug?.paused && !xemPhim) veNgam(g, cam, ctx, pl);
+        if (!ctx.debug?.paused && !xemPhim) veNgam(g, cam, ctx, pl, findImage);
         dungCu.ve(g, cam, pl, time); // dây Tether nằm trên vòng tiến độ, dưới tên con vật
         if (!ctx.debug?.paused && !xemPhim) drawCreatureMarks(g, cam, ctx.creatures ?? [], giu, tenLoai.cua(ctx.creatures ?? [], { pl, input: ctx.input, giu, time, trongMan }), pl);
       }

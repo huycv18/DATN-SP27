@@ -1,4 +1,4 @@
-// GD-209: phao tập (hình tạm, chờ Art) và đường ngắm, dấu đích. Nét mực có viền, không nét đứt.
+// GD-209: phao tập và đường ngắm, dấu đích. Nét mực có viền, không nét đứt.
 import { MAU as UI, MAU_HUD as H } from '../ui/mau.mjs';
 import { ngam, words } from './bat.mjs';
 import { giamChuyenDong, giamNhapNhay } from '../data/cai-dat.mjs';
@@ -6,27 +6,22 @@ import { PX_U } from '../core/camera.mjs';
 
 const itNhay = () => giamChuyenDong() || giamNhapNhay();
 
-export function vePhao(g, cam, p, time) {
-  const k = PX_U * cam.scale() * p.radius;
-  const q = cam.toScreen(p.x, p.z, 0.55 + (itNhay() ? 0 : Math.sin(time * 2) * 0.08));
+// Hình của Art (art/C/46-phao-tap): tâm thân là điểm neo, cao 0,55 u. Mặt bia luôn quay về người xem.
+function veHinh(g, cam, hinh, x, z, cao, nghieng, to = 1) {
+  if (!hinh) return;
+  const k = (PX_U * cam.scale() / hinh.pxPerU) * to;
+  const q = cam.toScreen(x, z, cao);
+  const { img } = hinh;
   g.save();
   g.translate(q.x, q.y);
-  g.lineJoin = 'round';
-  g.strokeStyle = H.lot;
-  g.lineWidth = 7;
-  const khoi = (diem, mau) => {
-    g.beginPath();
-    diem.forEach(([x, y], i) => g[i ? 'lineTo' : 'moveTo'](x * k, y * k));
-    g.closePath();
-    g.stroke();
-    g.fillStyle = mau;
-    g.fill();
-  };
-  khoi([[-0.12, -0.6], [0.12, -0.6], [0.12, -1.15], [-0.12, -1.15]], UI.chuPhu); // cần đèn
-  khoi([[-0.8, 0], [-0.4, -0.65], [0.4, -0.65], [0.8, 0], [0.4, 0.65], [-0.4, 0.65]], UI.chuPhu); // thân
-  khoi([[-0.8, -0.12], [0.8, -0.12], [0.8, 0.2], [-0.8, 0.2]], UI.amber); // đai
-  khoi([[-0.22, -1.1], [0, -1.42], [0.22, -1.1]], itNhay() || (time * 1.2) % 1 < 0.6 ? UI.amber : UI.chuPhu); // đèn hỏng chớp
+  g.rotate(nghieng);
+  g.drawImage(img, (-img.width / 2) * k, -(img.height - hinh.anchorUp) * k, img.width * k, img.height * k);
   g.restore();
+}
+
+export function vePhao(g, cam, p, time, tim) {
+  const nhip = itNhay() ? 0 : Math.sin(time * 2);
+  veHinh(g, cam, tim(['phao-thuong']), p.x, p.z, 0.55 + nhip * 0.08, itNhay() ? 0 : Math.sin(time * 1.3) * (Math.PI / 60));
 }
 
 function net(g, a, b, mau, rong) {
@@ -39,24 +34,18 @@ function net(g, a, b, mau, rong) {
   g.lineCap = 'butt';
 }
 
-// Phao vỡ: sáu mảnh văng ra trong nửa giây.
-function vePhaoVo(g, cam, ctx) {
+// Vỡ: phóng 1 lên 1,15 trong 0,12 giây rồi mờ hết trong 0,5 giây (bước 50 Hz).
+function vePhaoVo(g, cam, ctx, tim) {
   const vo = ctx.gear?.phaoVo;
-  const t = vo ? (ctx.gear.tick - vo.tick) / 25 : 1;
-  if (t >= 1) return;
-  const q = cam.toScreen(vo.x, vo.z, 0.55);
-  const k = PX_U * cam.scale() * 0.6;
-  g.globalAlpha = 1 - t;
-  for (let i = 0; i < 6; i++) {
-    const a = (i / 6) * Math.PI * 2 + 0.4;
-    const d = k * (0.3 + (itNhay() ? 0.6 : t * 2));
-    net(g, { x: q.x + Math.cos(a) * d, y: q.y + Math.sin(a) * d }, { x: q.x + Math.cos(a) * (d + k * 0.4), y: q.y + Math.sin(a) * (d + k * 0.4) }, i % 2 ? UI.amber : UI.chuPhu, 9);
-  }
+  const t = vo ? (ctx.gear.tick - vo.tick) / 50 : 1;
+  if (t >= 0.62) return;
+  g.globalAlpha = Math.min(1, (0.62 - t) / 0.5);
+  veHinh(g, cam, tim(['phao-vo']), vo.x, vo.z, 0.55, 0, itNhay() ? 1 : 1 + 0.15 * Math.min(1, t / 0.12));
   g.globalAlpha = 1;
 }
 
-export function veNgam(g, cam, ctx, pl) {
-  vePhaoVo(g, cam, ctx);
+export function veNgam(g, cam, ctx, pl, tim) {
+  vePhaoVo(g, cam, ctx, tim);
   const n = ctx.gear?.ngam;
   const cham = ctx.chamPhai; // chạm cần phải mà chưa kéo: vòng tầm
   if (!pl || (!n && !cham)) return;
