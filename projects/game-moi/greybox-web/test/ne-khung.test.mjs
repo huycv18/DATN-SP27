@@ -39,3 +39,10 @@ test('bong bóng bám quanh tàu, né ô HUD mà không rời tàu, đuôi chỉ
     assert.ok(Math.hypot(a.x - d.chot.x, a.y - d.chot.y) < Math.hypot(a.x - d.chan[0].x, a.y - d.chan[0].y));
   }
 });
+
+test('popup theo thứ tự cạnh: phải trước, hết chỗ bên phải thì xuống dưới', () => {
+  const v = { l: 0, t: 0, r: 1000, b: 600 };
+  const phaiTruoc = (l) => neSat(200, 100, { l, t: 200, r: l + 100, b: 300 }, v, [], 8, [2, 3, 0, 1]);
+  assert.equal(phaiTruoc(400).x, 508);
+  assert.equal(phaiTruoc(850).y, 308);
+});

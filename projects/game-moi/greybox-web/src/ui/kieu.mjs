@@ -110,12 +110,17 @@ export const KIEU = `${NAP_PHONG}
 /* Màn chạm: 14 px thật (--px ở lop.mjs). Lúc bay đứng trên cả tam giác của ô dụng cụ đang cầm (ui/cham.mjs .dt-o). */
 /* Cảng: thực đơn nằm giữa cần trái và vách, có hình và tên ngắn. */
 html.cham .ui-goc.dt-may .ui-cang>*,html.cham .ui-goc.dt-may .ui-cang .dau-bang{font-size:calc(14px*var(--px))}
-html.cham .ui-goc.dt-may .ui-cang-menu{left:calc((120px + max(32px,env(safe-area-inset-left)))*var(--px) - var(--ria,0px));bottom:calc(8px*var(--px));padding:calc(3px*var(--px)) calc(8px*var(--px))}
+html.cham .ui-goc.dt-may .ui-cang-menu{left:calc((120px + max(32px,env(safe-area-inset-left)))*var(--px) - var(--ria,0px));bottom:calc(max(8px,env(safe-area-inset-bottom))*var(--px));padding:calc(3px*var(--px)) calc(8px*var(--px))}
 html.cham .ui-goc.dt-may .ui-cang-goi{left:calc((313px + max(32px,env(safe-area-inset-left)))*var(--px) - var(--ria,0px));transform:none;max-width:calc(300px*var(--px))}
 html.cham .ui-chi-dan[data-o=cang]{left:calc((313px + max(32px,env(safe-area-inset-left)))*var(--px));transform:none}
 html.cham .ui-goc.dt-may .ui-cang-menu .mon{min-height:calc(34px*var(--px));gap:calc(5px*var(--px));white-space:nowrap}
 html.cham .ui-goc.dt-may .ui-cang-menu .mon .ui-icon{width:calc(30px*var(--px));height:calc(30px*var(--px))}
 html.cham .ui-goc.dt-may .ui-cang-menu .mon :is(b,small){font-size:inherit}
+/* Điện thoại nhỏ (GD-187): thực đơn chỉ còn hình và số, để không che quầy, ô cất và không tụt đáy. */
+@media (max-height:300px),(max-width:700px){html.cham .ui-goc.dt-may .ui-cang-menu .mon .ten>span:first-child{display:none}}
+/* Đồng hồ phiên (kéo theo bảng máy) và ô Tally tránh tai thỏ. */
+html.cham .ui-goc.dt-may .ui-cang-gio{margin-left:calc(env(safe-area-inset-left)*var(--px))}
+html.cham .ui-goc.dt-may .ui-cang-tally{margin-right:calc(env(safe-area-inset-right)*var(--px))}
 html.cham .ui-chi-dan{font-size:calc(14px*var(--px))}
 /* Báo cáo phiên trên điện thoại (GD-166): chữ 14 px thật, khung Kiếm được rộng gấp đôi để bóng Tikko đứng cạnh nút. */
 .ui-bong-oxy{flex:none;width:240px;height:132px}

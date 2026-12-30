@@ -530,7 +530,8 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
       const khungMap = k ? { left: r.left + (k.x + k.w / 2) * ti - kw / 2, top: r.top + (k.y + k.h / 2) * ti - kh / 2 } : null;
       if (khungMap) Object.assign(banDo.style, { left: `${khungMap.left}px`, top: `${khungMap.top}px`, width: `${kw}px`, height: `${kh}px` });
       if (mo) an_(banDo, !k);
-      Object.assign(dungLai.style, { left: `${(khungMap?.left ?? r.right) - 56}px`, top: `${r.top + 8}px` });
+      // Không có bản đồ nhỏ (đang ở cảng) thì nút nằm ở mép phải, lùi khỏi tai thỏ.
+      Object.assign(dungLai.style, { left: khungMap ? `${khungMap.left - 56}px` : `calc(${r.right - 56}px - env(safe-area-inset-right))`, top: `${r.top + 8}px` });
       if (!mo) return;
 
       dash.classList.toggle('khoa', ctx.player.oxygen <= (ctx.params['DashProfile.DashOxyCost'] ?? 0));

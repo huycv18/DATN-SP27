@@ -52,8 +52,8 @@ export function neKhung(o, vung, chan = [], tranh = [], khe = 8) {
   return tot;
 }
 
-/** Popup w x h bám quanh tàu (ô tau): trượt dọc bốn cạnh, trong vung, không dính chan. Sát tàu nhất, rồi trên, trái, phải, dưới. Hết chỗ: null. */
-export function neSat(w, h, tau, vung, chan = [], khe = 8) {
+/** Popup w x h bám quanh tàu (ô tau): trượt dọc bốn cạnh, trong vung, không dính chan. Sát tàu nhất, rồi theo thuTu (0 trên, 1 trái, 2 phải, 3 dưới). Hết chỗ: null. */
+export function neSat(w, h, tau, vung, chan = [], khe = 8, thuTu = [0, 1, 2, 3]) {
   let tot = null, diem = Infinity;
   const chua = { l: tau.l - khe, t: tau.t - khe, r: tau.r + khe, b: tau.b + khe }; // chừa khe cả khi bị kẹp vào vung
   for (let i = 0; i <= 8; i++) {
@@ -62,7 +62,7 @@ export function neSat(w, h, tau, vung, chan = [], khe = 8) {
       const p = { x: Math.max(vung.l, Math.min(vung.r - w, a)), y: Math.max(vung.t, Math.min(vung.b - h, b)), w, h };
       if (de(p, chua) || chan.some((c) => de(p, c))) return;
       const xa = Math.hypot(Math.max(tau.l - p.x - w, p.x - tau.r, 0), Math.max(tau.t - p.y - h, p.y - tau.b, 0));
-      const d = Math.round(xa) * 100 + canh * 10 + Math.abs(i - 4);
+      const d = Math.round(xa) * 100 + thuTu.indexOf(canh) * 10 + Math.abs(i - 4);
       if (d < diem) [tot, diem] = [p, d];
     });
   }
