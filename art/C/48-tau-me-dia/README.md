@@ -4,7 +4,7 @@ Lead 2026-12-30: "tàu mẹ tôi muốn nó kiểu như đĩa bay nó giống m�
 
 | File | Là gì |
 |---|---|
-| `to-muoi.png` | **Tờ mới nhất.** Mười dáng khuyết gen nhanh để Lead chọn, đánh số 1 tới 10, có bóng đặc. `to_muoi.py` ghép tờ, tranh ở `goc/d1.webp` tới `d10.webp` |
+| `to-muoi.png` | **Tờ mới nhất.** Mười dáng tròn khác nhau để Lead chọn, có bóng đặc: năm dáng khuyết (1, 2, 4, 5, 10) và năm dáng trạm tròn khác (9, 11 tới 14). Số 3, 6, 7, 8 đã bỏ vì trùng kiểu vành C hoặc không ra khuyết, tranh vẫn ở `goc/`. `to_muoi.py` ghép tờ |
 | `to-khuyet.png` | K4 vành khuyết (đề xuất, vẽ sau khi Lead bảo tham khảo cách làm tàu trong Star Wars), K1 trăng khuyết, K2 khuyết sâu, K3 vành chữ C, rộng khoảng 18 Ember, có bóng đặc. `khung_khuyet.py` dựng khung đúng tỉ lệ cho GPT tô, `to_khuyet.py` ghép tờ |
 | `to-cradle.png` | Lượt đầu, đã bỏ vì to quá: A xếp tầng, B bánh xe, C lòng chảo, có Ember đúng tỉ lệ |
 | `to-ember.png` | Trạm con khác, Ember, Ember khi có đèn rọi |
