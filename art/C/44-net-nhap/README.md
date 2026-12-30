@@ -67,9 +67,9 @@ Mục 5 (vòng quanh thân con đang ra đòn): bỏ dòng `ring()` trong `song.
 
 ### Sửa xong khoang (`room:repaired`)
 
-Code vẽ ở `sang-phong.mjs`, chép vào `src/render/`, không có hình. Đã chạy thử trong game ở KH04, KH05, PC và 750 x 260.
+Code vẽ ở `sang-phong.mjs`, chép vào `src/render/`, không có hình. Đã chạy thử trong game ở KH04, KH05, KH06, KH07, ENG1. Sửa lượt 2 sau khi soi bản ráp của Dev 1: màu vàng ấm không có kênh 255 (trước đó chỗ tối cháy thành đỏ), vũng sáng không quá 4,2 u, vùng cắt thu vào 5% để không tràn ra ngoài vách.
 
-1. `phongVuaSua` ở `hieu-ung-canh.mjs`: bỏ ba lượt phát `room:repaired`, `room:wall` và dòng `machine_ring` của `machine:on` (vòng đứt và các thanh xanh ở vách, cùng họ nét nháp). Giữ tia lửa và hơi nước ở máy. Thay bằng ghi `{ dinh, cua, luc }`: `dinh` lấy từ `nocPhong(kh, kh)`, `cua` từ `cuaPhong(dinh, nocPhong('HUB', 'HUB').dinh)`.
+1. `phongVuaSua` ở `hieu-ung-canh.mjs`: bỏ ba lượt phát `room:repaired`, `room:wall` và hai dòng `machine_ring`, `machine_steam` của `machine:on` (vòng đứt, thanh xanh ở vách, cụm hơi trắng che mặt người). Chỉ giữ tia lửa ở máy, riêng KH07 bỏ cả tia lửa vì điểm `e` của nó là lối vào, không phải máy. Thay bằng ghi `{ dinh, cua, luc }`: `dinh` lấy từ `nocPhong(kh, kh)`, `cua` từ `cuaPhong(dinh, nocPhong('HUB', 'HUB').dinh)`.
 2. `tram/ve.mjs`: gọi `veSangPhong(g, cam, s, giây từ lúc sửa, giamChuyenDong())` ngay sau `anhSang.phu` và `giuNguoi`, trước `sauCanh`.
 3. `anh-sang.mjs`, hàm `chon`, dòng `bat`: thay `(i / s.den.length) * 1.2` bằng `lucToi(dinh, cua, d.x, d.z)`. Đèn gần cửa bật trước, đúng lúc vũng sáng đi tới. Đèn cuối bật xong ở 1,15 giây.
 4. Giảm chuyển động: cả phòng sáng dần rồi dịu lại, không vệt chạy, không hạt bụi.

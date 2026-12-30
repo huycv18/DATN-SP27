@@ -32,16 +32,16 @@ export function veSangPhong(g, cam, { dinh, cua }, t, yen = false) {
   const tb = [0, 1].map((i) => dinh.reduce((s, p) => s + p[i], 0) / dinh.length);
   const tan = Math.min(1, (GIAY - t) / 0.6);
   const d = yen ? dai / 2 : muot(Math.min(1, t / QUET)) * dai; // tâm vũng sáng
-  const r = yen ? dai * 0.95 : dai * (0.5 + 0.35 * Math.min(1, t / QUET)); // vào sâu thì tỏa rộng ra
+  const r = Math.min(4.2, yen ? dai * 0.95 : dai * (0.5 + 0.35 * Math.min(1, t / QUET))); // vào sâu thì tỏa rộng ra, phòng lớn như Cảng cũng không quá 4,2 u
   const manh = yen ? 0.55 * Math.sin((Math.PI * t) / GIAY) : 0.8 * Math.min(1, t / 0.12) * tan;
   g.save();
   g.beginPath(); // sàn và phần vách trên sàn, để sáng không tràn ra ngoài phòng
-  for (const h of [0, 1.2, 2.4]) { dinh.forEach(([x, z], i) => { const p = cam.toScreen(x, z, h); g[i ? 'lineTo' : 'moveTo'](p.x, p.y); }); g.closePath(); }
+  for (const h of [0, 0.9, 1.8]) { dinh.forEach(([x, z], i) => { const p = cam.toScreen(tb[0] + (x - tb[0]) * 0.95, tb[1] + (z - tb[1]) * 0.95, h); g[i ? 'lineTo' : 'moveTo'](p.x, p.y); }); g.closePath(); }
   g.clip();
   g.transform(a.x - o.x, a.y - o.y, b.x - o.x, b.y - o.y, o.x, o.y); // từ đây tính bằng u: x là đi sâu vào phòng, y là ngang
-  g.globalCompositeOperation = 'color-dodge'; // chỗ tối vẫn tối, chỗ sáng bừng lên: giống đèn rọi, không đục như lớp phủ
+  g.globalCompositeOperation = 'color-dodge'; // chỗ tối vẫn tối, chỗ sáng bừng lên: giống đèn rọi, không đục như lớp phủ. Màu không được có kênh 255: kênh đó cháy hết cỡ, chỗ tối thành đỏ
   const n = g.createRadialGradient(d, 0, 0, d, 0, r);
-  for (const c of [0, 0.25, 0.5, 0.75, 1]) n.addColorStop(c, `rgba(255,192,126,${(manh * (1 - c * c) ** 2 * 0.62).toFixed(3)})`);
+  for (const c of [0, 0.25, 0.5, 0.75, 1]) n.addColorStop(c, `rgba(180,168,92,${(manh * (1 - c * c) ** 2).toFixed(3)})`);
   g.fillStyle = n;
   g.fillRect(d - r, -r, r * 2, r * 2);
   g.restore();

@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw
 from scipy.ndimage import gaussian_filter
 R = D / "xuat"; NGUOI = {"viet": ("#F26B1D", "#FFD2AE"), "jonas": ("#1FB5D6", "#C9F5FF"), "mei": ("#D8E21F", "#FBFFC0"), "niamh": ("#D6309B", "#FFC4E8")}
 def vong_chan(mau, sang):      # hai vệt cọ hình trăng khuyết trên mặt sàn, đậm ở giữa, nhọn hai đầu, kèm quầng. 216 px một u, đã ép dẹt 0,707
-    s = T(-78, -78, 78, 78, 5); r, g = np.hypot(s.X, s.Y), np.arctan2(s.Y, s.X); s.phu(np.clip(1 - r / 74, 0, 1) ** 1.5, mau, .55); n = np.random.default_rng(6); h = gaussian_filter(n.normal(size=s.X.shape), 12); h = h / h.std() * .4
+    s = T(-78, -78, 78, 78, 5); r, g = np.hypot(s.X, s.Y), np.arctan2(s.Y, s.X); s.phu(np.clip(1 - np.abs(r - 50) / 26, 0, 1) ** 1.6, mau, .3); n = np.random.default_rng(6); h = gaussian_filter(n.normal(size=s.X.shape), 12); h = h / h.std() * .4
     for a in (np.pi * .28, np.pi * 1.28):
         t = np.abs(np.angle(np.exp(1j * (g - a)))) / 1.12; c = np.cos(np.clip(t, 0, 1) * np.pi / 2); w = np.where(t < 1, 6 * c ** .9 - .5, -9); d = np.abs(r - 50 - 1.5 * np.cos(t * 2)) - w + h * np.minimum(1, c * 3); s.phu(s.aa(d - 2.6 * np.minimum(1, c * 4)), KHOI, .85); s.phu(s.aa(d), mau); s.phu(s.aa(d + 2.6 + .8 * np.sign(r - 50)), sang, .9)
     return s.xong().resize((312, round(312 * .7071)), Image.LANCZOS)
