@@ -87,7 +87,7 @@ test('GD-195: ghé giữa phiên, chừa hai phiên, đổi khách và câu qua 
       assert.deepEqual(tau, [[id === 'dobu' ? 'PORT-VIP2' : 'PORT-VIP1', toWorld(CHO_DAU.u, CHO_DAU.v)]]);
       assert.ok(chu.some((c) => c.s === ten));
       assert.ok(chu.map((c) => c.s).join(' ').includes(cau));
-      chay(ctx, 299);
+      chay(ctx, id === 'dobu' ? 449 : 299); // Trumbo nói chậm, bong bóng 9 giây
       assert.ok(t.gheVip);
       chay(ctx, 2);
       assert.equal(t.gheVip, undefined);

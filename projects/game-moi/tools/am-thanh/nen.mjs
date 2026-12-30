@@ -17,6 +17,7 @@ const GOC = new URL('../../am-thanh/', import.meta.url);
 const RA = new URL('../../greybox-web/am-thanh/', import.meta.url);
 const LE = 0.25;
 const BIT = { 1: 72000, 2: 80000 }; // theo số kênh
+const BIT_GIONG = 28000; // giọng nói một kênh, mức này 91 câu mới nằm trong trần 1,5 MB
 const HOME = ['SFX_UI_Click'];
 const NGOAI = /^(SFX_(Thrust|Brake|Dash|Oxy|Player|Mine|Tether|Capture|Stasis|Rifle|Door_Unlock|Door_Thumping|Ammo|Tool|Container|Item|Beacon|Recall|Corridor|Hazard|Cryo|Pod_Pulse|Story|Enemy|Anchor|Boss|Core|Stun|Zone|Bag|Expedition)|AMB_(Helmet|Void|Cinder|Core|Corridor))/;
 const GIONG = process.argv[2] === 'giong';
@@ -132,7 +133,7 @@ try {
       const co = cu.get(f.ten);
       if (co) { tong += Math.floor(co.am.length * 0.75); Object.assign(f, { dai: co.dai, am: co.am }); continue; }
       const kenh = readFileSync(new URL(`${f.ten}.wav`, NGUON)).readUInt16LE(22);
-      const g = await edge.chay(`nen(${JSON.stringify(f.ten)}, ${a.lap}, ${le}, ${BIT_RIENG[a.ten] ?? (a.ten.startsWith('AMB_Room_') ? 32000 : BIT[kenh])})`);
+      const g = await edge.chay(`nen(${JSON.stringify(f.ten)}, ${a.lap}, ${le}, ${BIT_RIENG[a.ten] ?? (GIONG ? BIT_GIONG : a.ten.startsWith('AMB_Room_') ? 32000 : BIT[kenh])})`);
       const ogg = dongOgg(Buffer.from(g.dau, 'base64'), g.goi.map((b) => Buffer.from(b, 'base64')), 960, g.n);
       const noi = ogg.toString('base64');
       const k = await edge.chay(`so(${JSON.stringify(f.ten)}, ${a.lap}, ${le}, ${JSON.stringify(noi)})`);

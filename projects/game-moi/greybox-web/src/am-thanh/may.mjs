@@ -138,12 +138,13 @@ export function createMay(ac, { ngau = Math.random } = {}) {
       if (Math.abs(v.muc - muc) > 0.01) { v.muc = muc; ve(v.t.g.gain, a.muc * muc, tau); }
       if (Math.abs(v.cao - cao) > 0.002) { v.cao = cao; ve(v.t.nguon.playbackRate, cao, 0.05); }
     },
-    /** Giọng nói (GD-128): một câu một lúc, câu mới cắt câu cũ. dem: AudioBuffer. Trả về hàm dừng câu này. */
-    noi(dem) {
+    /** Giọng nói (GD-128): một câu một lúc, câu mới cắt câu cũ. dem: AudioBuffer. Trả về hàm dừng câu này.
+     * ha: false là câu nói chen giữa giờ bán, không hạ tiếng nền và tiếng báo. */
+    noi(dem, { muc = 1, ha = true } = {}) {
       dangNoi?.();
-      const t = keu('giong', { dem, tu: 0 }, { muc: 1, cao: 1, uu: 11, dich: duong.giong });
+      const t = keu('giong', { dem, tu: 0 }, { muc, cao: 1, uu: 11, dich: duong.giong });
       if (!t) return () => {};
-      ve(nen.gain, HA_KHI_NOI, 0.06);
+      if (ha) ve(nen.gain, HA_KHI_NOI, 0.06);
       const xong = () => { if (dangNoi === dung) { dangNoi = null; ve(nen.gain, 1, 0.25); } };
       const dung = () => { tat(t, 0.02); xong(); };
       const cu = t.nguon.onended;
