@@ -756,6 +756,9 @@ html .ui-goc.dt-may:has(.ui-cb.gon) .ui-hop .ui-nut{min-width:calc(120px*var(--p
 .ui-cang-menu .mon.het{opacity:.5}
 .ui-cang-gio{position:absolute;left:96px;top:54px}
 .ui-cang-tally{position:absolute;right:96px;top:54px;display:flex;align-items:center;gap:20px;white-space:nowrap}
+.ui-tien.ui-tien.ui-tien{display:inline-block;position:static;flex:none;margin:0 .1em 0 .2em;padding:0;width:1.2em;height:1.1em;overflow:hidden;white-space:nowrap;text-indent:2em;vertical-align:-.2em;background:center/contain no-repeat}
+.ui-cang .dong-tien{position:absolute;left:0;top:0;width:44px;pointer-events:none;z-index:2}
+html.cham .ui-cang .dong-tien{width:84px}
 .ui-cang-tally .cho{color:var(--ui-canh-bao);font-weight:600}
 .ui-cang-goi{position:absolute;left:1310px;bottom:54px;transform:translateX(-50%);max-width:800px;font-size:26px;font-weight:600;text-align:center}
 .ui-cang-bang{position:absolute;left:620px;bottom:130px;width:max-content;max-width:900px;display:flex;flex-direction:column;gap:14px;padding:20px 26px;pointer-events:auto}
