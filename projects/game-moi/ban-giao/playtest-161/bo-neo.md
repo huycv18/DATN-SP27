@@ -1,6 +1,6 @@
 # Bỏ neo trong cả game (GD-212)
 
-PROPOSED, gd-story soạn, chờ Lead. Chưa sửa nguồn. Luật, vật liệu, thứ tự mở, id và bản lưu không đổi. Neo của Scrapmaw giữ.
+Lead duyệt 2026-12-31. Tên chọn: phương án A. Luật, vật liệu, thứ tự mở, id và bản lưu không đổi. Neo của Scrapmaw giữ.
 
 Phần trạm và cảng của gd-quan ở `bo-neo-tram.md`: `{ten_khoang}` trong đó điền bằng tên chọn ở bảng dưới. K10 lấy một câu duy nhất ở file này. Map ngoài trạm không quay, xoay chỉ là hình ở phim và cửa sổ.
 
@@ -52,3 +52,15 @@ Ingrid, Linh, Tikko không có câu nào nói neo của trạm. NOI_ING_03 và N
 | Art | Hình khoang KH04 ("máy neo"), cảnh C1.2 |
 | Dev | thoai.mjs, muc-tieu.mjs, so-tam.mjs, game/index.mjs, tram, ui, test/tram.test.mjs |
 | gd-quan xem | "Cửa neo" nên gọi "cửa cập". "Khóa neo", "kẹp neo" ở dock cũng nên đổi thành "kẹp cập" để khỏi lẫn |
+
+## Ba địa danh còn chữ neo
+
+PROPOSED, GDM chọn 2026-12-31, đã báo Lead. Chỉ đổi tên hiện và tên trong tài liệu, id trong config và code (`EmberMooring`) giữ. Đã soát không trùng tên nào ở map.md mục 3.11.
+
+| Đang ghi | Là chỗ nào | Tên chọn | Dự phòng |
+|---|---|---|---|
+| Ember Anchorage | Dải ngoài cùng, Vành đai ngoài | **Ember Fringe** (rìa quanh Ember) | Ember Verge |
+| Ember Mooring | Khoảng trời ngay ngoài cửa khí | **Ember Doorstep** (bậc cửa của trạm) | Ember Porch |
+| Vũng Neo, Mooring Basin | Vùng trên bản đồ quanh trạm | **Vũng Nhà, Home Basin** | Vũng Lặng, Still Basin |
+
+Chú thích nhỏ của vùng trên map giữ nguyên, không có chữ neo. Ký hiệu mỏ neo ở chú giải bản đồ đổi thành hình trạm (gd-ux, Art).

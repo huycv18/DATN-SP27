@@ -1,6 +1,6 @@
 # Cổng về trạm và chuyển cảnh ra vào (GD-208, PROPOSED)
 
-Art Lead soạn 2026-12-30. Lượt 2: Lead bỏ cổng đứng, "Làm cổng ở tròn đặt dưới đất ấy". Ảnh phác: `art/C/45-cong-tram/to-tron.png`, đoạn cửa mở: `tron-thu.webp`. Dấu chỉ hướng Lead đã duyệt. Cửa tròn và đèn dẫn chờ Lead xem. Mọi số là PROTOTYPE, chưa thử trong game.
+Art Lead soạn 2026-12-30. Lượt 2: Lead bỏ cổng đứng, "Làm cổng ở tròn đặt dưới đất ấy". Ảnh phác: `art/C/45-cong-tram/to-tron.png`, đoạn cửa mở: `tron-thu.webp`. Dấu chỉ hướng Lead đã duyệt. Cửa tròn và đèn dẫn Lead duyệt 2026-12-31. Mọi số là PROTOTYPE, chưa thử trong game.
 
 ## Cửa tròn
 
