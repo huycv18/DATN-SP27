@@ -1,6 +1,6 @@
 # Phân cảnh mở đầu (GD-207)
 
-PROPOSED, gd-story soạn, chờ Lead duyệt. Chưa giao Art Lead. Chèn trước cảnh tỉnh dậy (UI-05).
+LOCKED, gd-story soạn, Lead duyệt 2026-12-30 ("Duyệt mở đầu"), gồm cả ba câu đề xuất ở cuối. Chèn trước cảnh tỉnh dậy (UI-05).
 
 Mạch một câu: đang ngủ trên đường tới nhà mới, tàu mẹ vỡ, trạm của mình đứt neo trôi, phải ra ngoài nhặt đồ sửa neo.
 
