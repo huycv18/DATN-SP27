@@ -5,8 +5,9 @@ import { test, assert, gan, busGia, docJson } from './khung.mjs';
 import { createMay } from '../src/am-thanh/may.mjs';
 import { createAmThanh } from '../src/am-thanh/index.mjs';
 import { AM, TOI_DA, HA_KHI_NOI, BU_TONG } from '../src/am-thanh/bang.mjs';
+import { createHash } from 'node:crypto';
 import { createGiong, NHOM, CACH_NHOM } from '../src/am-thanh/giong.mjs';
-import { CANH, BONG_BONG } from '../src/data/thoai.mjs';
+import { CANH, BONG_BONG, CANH_FIZZO, maGheVip } from '../src/data/thoai.mjs';
 import * as T from '../thu-vien/three.module.js';
 import { taoDoNghe } from '../src/nhan-vat/khoi.mjs';
 import { dungModel } from '../src/nhan-vat/index.mjs';
@@ -38,7 +39,8 @@ function acGia() {
   return ac;
 }
 const MA_CANH = [...new Set([...Object.values(CANH).flat(), ...Object.values(BONG_BONG)].map((d) => d.ma))];
-const MA_GIONG = [...MA_CANH, ...Object.values(NHOM).flat()];
+const MA_VIP = [...new Set([...Object.values(CANH_FIZZO).flat().map((d) => d.ma), ...['fizzo', 'dobu'].flatMap((id) => [0, 1, 2].flatMap((i) => [maGheVip(id, false, i), maGheVip(id, true, i)]))])];
+const MA_GIONG = [...MA_CANH, ...Object.values(NHOM).flat(), ...MA_VIP];
 const giongGia = { am: MA_GIONG.map((ten) => ({ ten, file: [{ am: btoa(ten) }] })) }; // giải nén giả trả lại đúng mã
 const xaHang = () => new Promise((xong) => setImmediate(xong));
 const goiGia = { le: 0.25, am: GOI.am.map((a) => ({ ...a, file: a.file.map((f) => ({ ...f, am: '' })) })) };
@@ -488,11 +490,14 @@ test('nút giao diện: bấm, xác nhận, quay lại, rê chuột. Nút tắt 
 });
 
 // ---- Giọng đọc (GD-128) ----
-test('gói giọng: mỗi mã trong thoai.mjs và mỗi câu ngắn đều có tiếng đủ 48 câu, dưới 1,5 MB', () => {
+test('gói giọng: mỗi mã trong thoai.mjs và mỗi câu ngắn đều có tiếng đủ 91 câu, dưới 3 MB', () => {
   const goi = docJson('am-thanh/bo-giong.json');
   assert.equal(MA_CANH.length, 28);
+  assert.equal(MA_VIP.length, 43);
   assert.deepEqual(goi.am.map((a) => a.ten).sort(), [...MA_GIONG].sort());
-  assert.ok(JSON.stringify(goi).length < 1.5e6);
+  assert.ok(JSON.stringify(goi).length < 3e6); // GD-198: nâng từ 1,5 MB để giữ nguyên giọng cũ, gói tải sau khi vào game
+  const cu = goi.am.filter((a) => !MA_VIP.includes(a.ten)).map((a) => a.file[0].am).join('');
+  assert.equal(createHash('sha256').update(cu).digest('hex').slice(0, 16), 'c06e856cc92fc61e', 'giọng cũ Lead đã chọn, không nén lại');
   for (const a of goi.am) assert.ok(a.file[0].dai > 0.3 && a.file[0].am.startsWith('T2dnU'), `${a.ten} phải là Ogg`);
 });
 

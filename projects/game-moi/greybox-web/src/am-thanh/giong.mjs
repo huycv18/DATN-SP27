@@ -11,6 +11,7 @@ export const NHOM = {
   tikkoCho: ['VO_TIK_08', 'VO_TIK_09', 'VO_TIK_10'],
 };
 export const CACH_NHOM = 20; // giây giữa hai câu cùng nhóm
+export const MUC_GHE = .6;
 
 /** may: () => bộ phát. giai: chuỗi base64 -> AudioBuffer. gio: () => giây. cam: () => thanh Giọng nói đang ở 0. */
 export function createGiong({ may, giai, gio, layGoi, cam = () => false, ngau = Math.random }) {
@@ -27,13 +28,13 @@ export function createGiong({ may, giai, gio, layGoi, cam = () => false, ngau = 
     dang?.tat?.();
     dang = null;
   }
-  function doc(ma, canh, nhom) {
+  function doc(ma, canh, nhom, cach) {
     thoi();
     const am = kho.get(ma);
     if (!am || cam()) return;
     const cau = dang = { canh, nhom };
     giai(am)
-      .then((dem) => { if (dang === cau) cau.tat = may().noi(dem); }) // bấm qua trong lúc giải nén thì bỏ
+      .then((dem) => { if (dang === cau) cau.tat = may().noi(dem, cach); }) // bấm qua trong lúc giải nén thì bỏ
       .catch((err) => { console.warn(`Giọng ${ma} không mở được: ${err.message}`); if (dang === cau) dang = null; });
   }
 
@@ -54,6 +55,12 @@ export function createGiong({ may, giai, gio, layGoi, cam = () => false, ngau = 
         hang = [...ds];
       }
       if (hang.length && !(dang?.canh && ban())) doc(hang.shift(), true);
+    },
+    /** Câu khách ghé giữa giờ bán: nhỏ hơn, đang có giọng khác thì trả false để khung sau thử lại. */
+    ghe(ma) {
+      if (!kho || khoaCanh || ban()) return false;
+      doc(ma, false, 'ghe', { muc: MUC_GHE, ha: false });
+      return true;
     },
     /** Phát một câu trong nhóm. Trả false khi phải nhường: đang có câu trong cảnh, nhóm vừa nói, hoặc đang có giọng khác. */
     ngan(nhom) {

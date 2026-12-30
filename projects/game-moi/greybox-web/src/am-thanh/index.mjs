@@ -321,6 +321,7 @@ export function createAmThanh(ctx, {
     const { 'C1.4': ingrid, 'C1.6': linh } = ctx.game?.milestones ?? {};
     if (ingrid && cang.job && t.fab.job !== cang.job) giong.ngan('monXong');
     cang.job = t.fab.job;
+    if (t.gheVip && t.gheVip !== cang.ghe && giong.ghe(t.gheVip.ma)) cang.ghe = t.gheVip;
     if (t.overheated && !cang.nong) giong.ngan('quaNong');
     cang.nong = t.overheated;
     for (const { ship } of t.docks) {

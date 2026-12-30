@@ -1,6 +1,6 @@
 import { matches } from '../trade/menu.mjs';
 import { hashSeed } from '../core/rng.mjs';
-import { KHACH_VIP, cauGheVip } from '../data/thoai.mjs';
+import { KHACH_VIP, cauGheVip, maGheVip } from '../data/thoai.mjs';
 
 // PROPOSED, chốt thì dời vào config
 const RP = 15;
@@ -94,7 +94,7 @@ export function gheVip(ctx) {
   const lan = f.soGhe ?? 0;
   f.soGhe = lan + 1;
   f.ghePhien = phien;
-  t.gheVip = { id, ten: KHACH_VIP[id].ten, cau: cauGheVip(id, f.buoc === 'xong', lan), den: t.time + 6 };
+  t.gheVip = { id, ten: KHACH_VIP[id].ten, cau: cauGheVip(id, f.buoc === 'xong', lan), ma: maGheVip(id, f.buoc === 'xong', lan), den: t.time + (id === 'dobu' ? 9 : 6) }; // PROPOSED: đủ cho câu đọc dài nhất của mỗi khách
   ctx.events.emit('trade:gheVip', {});
 }
 

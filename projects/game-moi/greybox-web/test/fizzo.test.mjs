@@ -202,7 +202,7 @@ test('Giao sau tổng kết hoặc vào ngủ, mở lại từ đầu, chỉ c�
     const ds = CANH_FIZZO['fizzo-nhan'];
     assert.equal(ds.length, 10);
     assert.equal(ds[7].cau, 'Thầy!');
-    assert.ok(ds[8].cau.startsWith('Nó chạy!'));
+    assert.ok(ds[8].cau.startsWith('Nó chạy.'));
     for (const c of ds) {
       assert.equal(v.xem().mo.cau, c.cau);
       assert.equal(v.g.storage.items[ma], 1);
@@ -215,7 +215,7 @@ test('Giao sau tổng kết hoặc vào ngủ, mở lại từ đầu, chỉ c�
     assert.equal(w.g.rp, 70);
     w.ui.phong = 'sotay';
     w.ui.soTay = { dong: 'fizzo' };
-    assert.deepEqual(w.xem().mo.noiDung, ['Elonko. Phóng 18 lần, thành công 18 lần. Tới nơi: năm sau.']);
+    assert.deepEqual(w.xem().mo.noiDung, ['Elonko. Nổ mười tám lần, được mười tám bộ dữ liệu.']);
   }
 });
 
@@ -401,6 +401,18 @@ test('Tên khai một lần, đổi tên xuyên suốt, lời và Sổ tay đủ
   }
   assert.deepEqual(CANH_FIZZO['dobu-gap'].slice(-2).map((c) => c.cau), [
     'Một trăm tám mươi Tally.',
-    'Một trăm tám mươi? Xúc phạm! Ba trăm sáu mươi! Trumbo thắng đậm!',
+    'Một trăm tám mươi? Yếu. Ba trăm sáu mươi! Trumbo thắng. Thắng đậm.',
   ]);
+});
+
+test('Lời khách VIP trong game đúng bản 2 đã duyệt (GD-198)', () => {
+  const md = readFileSync(new URL('../../ban-giao/hang-ban/loi-khach-vip-ban-2.md', import.meta.url), 'utf8');
+  const o = md.split(/\r?\n/).filter((d) => d.startsWith('|')).map((d) => d.split('|').slice(1, -1).map((x) => x.trim()));
+  const trongGame = new Map(Object.values(CANH_FIZZO).flat().map((c) => [c.ma, c.cau]));
+  const loi = o.filter((h) => h[0].startsWith('VO_'));
+  assert.equal(loi.length, trongGame.size);
+  for (const [ma, , cu, moi] of loi) assert.equal(trongGame.get(ma), moi === 'Giữ' ? cu : moi, ma);
+  const ghe = o.filter((h) => /^[123]$/.test(h[0])).map((h) => h[2]); // Elonko chưa có, đã xong, rồi Trumbo
+  assert.deepEqual(ghe, Object.values(KHACH_VIP).flatMap((v) => [...v.che, ...v.xong]));
+  assert.deepEqual(o.filter((h) => /^(Elonko|Trumbo)\./.test(h[0])).map((h) => h[1]), Object.values(KHACH_VIP).map((v) => v.ghiChu));
 });

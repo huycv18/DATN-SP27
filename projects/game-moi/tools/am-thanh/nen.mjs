@@ -2,7 +2,8 @@
 // Nén am-thanh/goc thành greybox-web/am-thanh/bo-am.json: Opus trong vỏ Ogg, cả bộ một file.
 // Riêng âm dùng ngay ở Home ra bo-home.json cùng dạng, để cú bấm đầu không phải đợi cả bộ tải xong.
 // Âm chỉ nghe ngoài không gian và ở Cinder ra bo-ngoai.json, game tải khi đứng ở Cửa khí. Mỗi gói một trần.
-// Thêm tham số "giong" thì nén am-thanh/goc/giong thành bo-giong.json (GD-128), trần 1,5 MB.
+// Thêm tham số "giong" thì nén am-thanh/goc/giong thành bo-giong.json (GD-128), trần 3 MB.
+// Câu đã có trong gói giữ nguyên byte (giọng Lead đã nghe và chọn). Muốn nén lại câu nào thì ghi mã: nen.mjs giong VO_A,VO_B
 // Tham số "moi": chỉ nén file chưa có trong bo-am.json hay bo-home.json.
 // Tham số "nhac": nén nhạc nghe thử (GD-138) thành am-thanh/goc/nhac.json, không vào game.
 //   ELECTRON_RUN_AS_NODE=1 "$HOME/AppData/Local/Programs/Microsoft VS Code/Code.exe" tools/am-thanh/nen.mjs   (đứng ở projects/game-moi)
@@ -17,6 +18,7 @@ const GOC = new URL('../../am-thanh/', import.meta.url);
 const RA = new URL('../../greybox-web/am-thanh/', import.meta.url);
 const LE = 0.25;
 const BIT = { 1: 72000, 2: 80000 }; // theo số kênh
+const BIT_GIONG = 48000; // câu nén từ GD-198, giọng cũ còn 72000 từ trước
 const HOME = ['SFX_UI_Click'];
 const NGOAI = /^(SFX_(Thrust|Brake|Dash|Oxy|Player|Mine|Tether|Capture|Stasis|Rifle|Door_Unlock|Door_Thumping|Ammo|Tool|Container|Item|Beacon|Recall|Corridor|Hazard|Cryo|Pod_Pulse|Story|Enemy|Anchor|Boss|Core|Stun|Zone|Bag|Expedition)|AMB_(Helmet|Void|Cinder|Core|Corridor))/;
 const GIONG = process.argv[2] === 'giong';
@@ -25,7 +27,8 @@ const NHAC = process.argv[2] === 'nhac';
 const NGUON = new URL(GIONG ? 'goc/giong/' : NHAC ? 'goc/nhac/' : 'goc/', GOC);
 const TEN_RA = GIONG ? 'bo-giong.json' : NHAC ? 'nhac.json' : 'bo-am.json';
 const NOI_RA = NHAC ? new URL('goc/', GOC) : RA;
-const TRAN = GIONG ? 1.5e6 : NHAC ? 16e6 : 4e6; // byte, mỗi gói
+// Gói giọng: 3 MB từ GD-198 (thêm 43 câu khách VIP mà không nén lại giọng cũ), gói tải sau khi vào game.
+const TRAN = GIONG ? 3e6 : NHAC ? 16e6 : 4e6; // byte, mỗi gói
 const BIT_RIENG = { AMB_Room_Storage: 40000 }; // ở 32000 mối nối vòng bị bậc
 const LANG_DAU = GIONG ? 300 : 10; // ms, giọng đọc được lấy hơi trước khi nói
 
@@ -113,7 +116,8 @@ async function so(ten, lap, le, chu) {
 const bang = GIONG
   ? readdirSync(NGUON).filter((f) => /^VO_\w+\.wav$/.test(f)).sort().map((f) => ({ ten: f.slice(0, -4), lap: false, file: [{ ten: f.slice(0, -4) }] }))
   : JSON.parse(readFileSync(new URL('danh-sach.json', NHAC ? NGUON : GOC), 'utf8'));
-const cu = new Map(CHI_MOI ? [TEN_RA, 'bo-home.json', 'bo-ngoai.json'].filter((t) => existsSync(new URL(t, RA))).flatMap((t) => JSON.parse(readFileSync(new URL(t, RA), 'utf8')).am.flatMap((a) => a.file.map((f) => [f.ten, f]))) : []);
+const LAI = new Set(GIONG ? process.argv[3]?.split(',') : []);
+const cu = new Map(CHI_MOI || GIONG ? [TEN_RA, 'bo-home.json', 'bo-ngoai.json'].filter((t) => existsSync(new URL(t, RA))).flatMap((t) => JSON.parse(readFileSync(new URL(t, RA), 'utf8')).am.flatMap((a) => a.file.map((f) => [f.ten, f]))).filter(([ten]) => !LAI.has(ten)) : []);
 const chu = createServer((req, res) => {
   const m = /^\/goc\/([\w-]+)\.wav$/.exec(req.url);
   res.writeHead(200, { 'Content-Type': m ? 'audio/wav' : 'text/html; charset=utf-8' });
@@ -132,7 +136,7 @@ try {
       const co = cu.get(f.ten);
       if (co) { tong += Math.floor(co.am.length * 0.75); Object.assign(f, { dai: co.dai, am: co.am }); continue; }
       const kenh = readFileSync(new URL(`${f.ten}.wav`, NGUON)).readUInt16LE(22);
-      const g = await edge.chay(`nen(${JSON.stringify(f.ten)}, ${a.lap}, ${le}, ${BIT_RIENG[a.ten] ?? (a.ten.startsWith('AMB_Room_') ? 32000 : BIT[kenh])})`);
+      const g = await edge.chay(`nen(${JSON.stringify(f.ten)}, ${a.lap}, ${le}, ${BIT_RIENG[a.ten] ?? (GIONG ? BIT_GIONG : a.ten.startsWith('AMB_Room_') ? 32000 : BIT[kenh])})`);
       const ogg = dongOgg(Buffer.from(g.dau, 'base64'), g.goi.map((b) => Buffer.from(b, 'base64')), 960, g.n);
       const noi = ogg.toString('base64');
       const k = await edge.chay(`so(${JSON.stringify(f.ten)}, ${a.lap}, ${le}, ${JSON.stringify(noi)})`);
