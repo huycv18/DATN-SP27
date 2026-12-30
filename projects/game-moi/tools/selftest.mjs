@@ -274,6 +274,13 @@ t('validate-gdd: bắt cụm phản diện cũ ở GDD và TSV Sheet, bỏ qua �
       for (const can of ['Thiếu lời: Vật phẩm / RES-101', 'Lời thừa', 'quá 200', 'chữ số: Moth', 'gạch dài: Kho', 'chấm phẩy: Tikko']) assert.ok(e.includes(can), 'thiếu bắt: ' + can);
       assert.equal(SC2.kiem(muc, null).length, 1);
     });
+    t('sinh-codex: tab có cột Phiên bản thì đọc cột, tab ra ít mục thì báo lỗi', () => {
+      w('Upgrade.tsv', [[...H, 'Phiên bản'], ['1', 'Bình Oxy', 'Loại', 'Chỉ là số', 'r', 'MVP'], ['', '', 'Cấp 1', 'Oxy 360 lên 480. 930 Tally', '', 'MVP'], ['', '', 'Cấp 2', 'Oxy 600. Giá chưa có. Sau MVP', '', 'Sau MVP']]);
+      const r = SC2.dung(goc), m = r.muc.find((x) => x.khoa === 'Bình Oxy');
+      assert.ok(m && m.dungcho.startsWith('Cấp 1:') && !m.dungcho.includes('Cấp 2'));
+      assert.equal(SC2.itMuc(r.muc).length, SC2.TABS.length);
+      assert.deepEqual(SC2.itMuc(r.muc, {}), []);
+    });
   } finally { rmSync(goc, { recursive: true }); }
   function TABS_DEM(r, dem) { return SC2.TABS.map((tab) => dem(tab)); }
 }
