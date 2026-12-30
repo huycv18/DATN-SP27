@@ -7,6 +7,7 @@ import { laDev } from '../data/dev.mjs';
 import * as manCaiDat from '../ui/man/cai-dat.mjs';
 import { nhanVat, mayManCham } from '../data/cai-dat.mjs';
 import * as manTinhDay from '../ui/man/tinh-day.mjs';
+import * as manPhim from '../ui/phim-mo-dau.mjs';
 import * as manThoai from '../ui/man/thoai.mjs';
 import { KHACH_VIP, GHI_CHU_TIKKO, CANH, CANH_FIZZO, NOI, cauNoi, canhCua, THE_CHUONG_1 } from '../data/thoai.mjs';
 import * as manNeo from '../ui/man/neo.mjs';
@@ -415,7 +416,9 @@ export function hanhDong(ctx, ui, viec) {
 
   return {
     // Màn mở đầu
-    choiMoi: () => lam(() => { const r = viec.choiMoi(); if (r.ok) viec.boGiu?.(); return r; }, () => { ui.canhMo = true; }), // thế giới mới mở bằng cảnh tỉnh dậy
+    choiMoi: () => lam(() => { const r = viec.choiMoi(); if (r.ok) viec.boGiu?.(); return r; }, () => { ui.canhMo = true; ui.phimMo = !!viec.coPhim; }), // thế giới mới mở bằng phim rồi tới cảnh tỉnh dậy
+    xongPhim: () => { if (ui.phimMo) doi({ phimMo: false }); },
+    tiengPhim: (ma) => ctx.events.emit('phim:tieng', { ma }),
     boCanh() {
       if (!ui.canhMo) return;
       doi({ canhMo: false });
@@ -569,6 +572,7 @@ export function moHinhTram(ctx, ui, viec) {
   const g = ctx.game;
   if (ui.caiDat) return ra('caidat', manCaiDat, {}); // màn tự đọc và đổi src/data/cai-dat.mjs
   if (!g) return ui.moDau ? ra('modau', manMoDau, moMoDau(ctx, ui, viec)) : null;
+  if (ui.canhMo && ui.phimMo) return ra('phim', manPhim, {});
   if (ui.canhMo) return ra('tinhday', manTinhDay, { buong: [true, false, false, false], radio: CANH['UI-05'] });
   if (ui.phong === 'sotay') return ra('sotay', manSoTay, moSoTay(ctx, ui));
   if (ui.tamDung) return ra('tamdung', manTamDung, moTamDung(ctx, ui));

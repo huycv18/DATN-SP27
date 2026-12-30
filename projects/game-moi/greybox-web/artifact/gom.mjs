@@ -111,7 +111,8 @@ ghi('anh/icon.json', JSON.stringify(icons));
 const LOGO = 'the-novent-logo.png'; // màn mở đầu dùng thẳng, không qua bảng
 const goiCanh = {}; // cảnh -> { tên hình: data URI }, main.mjs đọc khi GOI_CANH bật
 const MENU = readdirSync(join(WEB, 'anh/menu')).map((t) => `menu/${t}`); // nền và nét phấn menu, gọi thẳng như logo
-for (const ten of new Set([LOGO, ...MENU, ...(bangAnh.match(/[^"\\]+\.(?:png|webp|jpg)/g) ?? [])])) {
+const PHIM = readdirSync(join(WEB, 'anh/phim')).map((t) => `phim/${t}`); // phim mở đầu (GD-207), chỉ tải khi chiếu
+for (const ten of new Set([LOGO, ...MENU, ...PHIM, ...(bangAnh.match(/[^"\\]+\.(?:png|webp|jpg)/g) ?? [])])) {
   if (ten.includes('..') || ten.includes(':') || ten.startsWith('/')) throw new Error(`Đường dẫn hình lạ: ${ten}`);
   const goc = nguon.get(ten) ?? ten;
   if (!existsSync(join(WEB, 'anh', goc))) { console.warn(`Bảng hình có ${ten} nhưng chưa có file, trang sẽ vẽ khối`); continue; }
