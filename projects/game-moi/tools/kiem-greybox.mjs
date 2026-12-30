@@ -222,7 +222,7 @@ function napGdd() {
   const soH = {}, rui = {};
   for (const r of bangTu(md, '### 3.3 Loại chunk và marker', 'Loại chunk (')) { const m = r[0].match(/\((\w+)\)/)[1], s = r[5].split(' đến ').map(Number); soH[m] = [s[0], s[1] ?? s[0]]; rui[m] = r[2]; }
   const duPhong = {}; // cột Hàng ghi số hàng, 0 là hàng ngay phía nam Ember Mooring
-  for (const r of bangTu(md, 'Map dự phòng dựng tay.', 'Hàng')) r.slice(1).forEach((c, i) => { duPhong[`${i},${parseInt(r[0], 10)}`] = { 'Lối vào Cinder': 'AN-CINDER', 'Ember Mooring': 'AN-EMBER' }[c] || c; });
+  for (const r of bangTu(md, 'Map dự phòng dựng tay.', 'Hàng')) r.slice(1).forEach((c, i) => { duPhong[`${i},${parseInt(r[0], 10)}`] = { 'Lối vào Cinder': 'AN-CINDER', 'Ember Doorstep': 'AN-EMBER' }[c] || c; });
   const i = md.indexOf('### 6.5 Greybox Station Cinder');
   const reg = csv(doc('config/FieldRegistry.csv')), h = reg[0], bang = {};
   for (const r of reg.slice(1)) (bang[r[h.indexOf('Table')]] ||= {})[r[h.indexOf('Field')]] = { kieu: r[h.indexOf('DataType')], enum: (r[h.indexOf('EnumValues')] || '').split(',').filter(Boolean), macDinh: r[h.indexOf('Default')], trangThai: r[h.indexOf('Status')] };
