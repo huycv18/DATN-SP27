@@ -30,7 +30,7 @@ Ván đang chơi trên link claude.ai không tự sang được cách nào. Mu�
 | iOS 16.4 tới 18 | Trang phải khai manifest hoặc thẻ `apple-mobile-web-app-capable` thì mới mở không thanh địa chỉ. Gói GD-187 đã khai cả hai |
 | iOS 16.0 tới 16.3 | Chỉ Safari thêm được. Từ 16.4 trình duyệt khác cũng được thêm nếu họ hỗ trợ [2] |
 | Chrome | Có mục "Thêm vào MH chính" trong menu Chia sẻ [3]. Biểu tượng tạo từ Chrome mở kiểu gì thì chưa xác nhận, nên bảo Lead dùng Safari |
-| Khóa xoay ngang | Không. iOS bỏ qua `orientation` trong manifest [2]. Người chơi tự cầm ngang và tắt khóa xoay dọc của máy. Game cần lời nhắc xoay ngang |
+| Khóa xoay ngang | Không. iOS bỏ qua `orientation` trong manifest [2]. Người chơi tự cầm ngang và tắt khóa xoay dọc của máy. Game đã có lời nhắc "Xoay ngang máy để chơi" (`src/ui/cham.mjs`) |
 | Thanh trạng thái | Đang có lỗi WebKit 301994: thanh trạng thái vẫn hiện ở bản mở từ màn hình chính (iOS 26.1, sửa ở 26.2, mở lại với bản thử iOS 27) [4]. Cầm ngang có hiện không thì phải xem máy thật |
 | Vạch Home | Trang web không ẩn được (chưa xác nhận bằng nguồn). Gói đã đặt `viewport-fit=cover`, nút phải chừa `safe-area-inset` |
 | Thêm chính link claude.ai | Biểu tượng mở trang claude.ai, game vẫn nằm trong khung của claude.ai nên thanh của Claude còn (chưa xác nhận). Không giải quyết được phàn nàn |
@@ -109,7 +109,7 @@ Không thấy nút nào dưới 44 px trong các màn đã chụp.
 | L1 | Màn mở đầu: "Cách chơi" và "Cài đặt" tụt khỏi đáy màn | 750x260 | Cao |
 | L2 | Tạm dừng: "Về màn mở đầu" tụt khỏi đáy màn | 750x260 | Cao |
 | L3 | Cảng: cần trái đè lên bảng "Đang chế", danh sách hàng bị cắt đáy | 750x260 | Cao |
-| L4 | Cảng: danh sách hàng đè chữ "Ô cất" | 667x375, 844x390 | Vừa |
+| L4 | Cảng: danh sách hàng đè chữ "Ô cất" | 667x375 | Vừa |
 | L5 | Cài đặt: chỉ thấy một đến hai dòng, nhãn gãy ba bốn hàng | 750x260, 667x375 | Vừa |
 | L6 | Báo cáo phiên: tiêu đề bị cắt mép trên | 750x260 | Vừa |
 | L7 | Bay: ô mục tiêu dài bốn năm dòng che góc trái trên | 750x260, 667x375 | Vừa |
@@ -125,10 +125,9 @@ Chưa chụp: khung thoại với NPC trong trạm (mới chụp câu dẫn cả
 | 1 | Đăng bản chạy riêng (GD-187) để mở từ màn hình chính | Nhỏ | GDM, sau khi Lead cho phép |
 | 2 | Sửa L1, L2, L3 cho màn thấp dưới 300 px | Vừa | Tech Lead |
 | 3 | `resume()` khi tiếng ở trạng thái khác `running` | Một dòng | Tech Lead |
-| 4 | Lời nhắc xoay ngang nếu chưa có ở bản mở từ màn hình chính | Nhỏ | Tech Lead |
-| 5 | "Chép ván" và "Dán ván" | Nhỏ | Tech Lead, nếu Lead muốn giữ ván |
-| 6 | Phát tiếng khi gạt im lặng | Một dòng | Lead chọn |
-| 7 | Chặn vuốt mép trái, sửa L4 tới L9 | Nhỏ tới vừa | Tech Lead, sau khi thử máy thật |
+| 4 | "Chép ván" và "Dán ván" | Nhỏ | Tech Lead, nếu Lead muốn giữ ván |
+| 5 | Phát tiếng khi gạt im lặng | Một dòng | Lead chọn |
+| 6 | Chặn vuốt mép trái, sửa L4 tới L9 | Nhỏ tới vừa | Tech Lead, sau khi thử máy thật |
 
 ## Lead tự thử trên máy
 
