@@ -24,7 +24,7 @@ export const RIENG_DA = {
     ngoai: { khop: { goi: [-0.114, 0.262, -0.016] }, bung: [0, 0.5, 0.1] },
   },
   ingrid: { tram: { tayRoi: true, bung: [0, 0.45, 0.11] } }, // NPC (GD-182)
-  linh: { tram: { vay: 0.66, vayDai: 0.28 } }, // áo khoác xòe tới gối, theo chân tăng đều từ đai tới gấu
+  linh: { tram: { vay: 0.66, vayDai: 0.28, vayTran: 0.7 } }, // áo khoác xòe tới gối, theo chân tăng đều từ đai tới gấu
   mei: { // vay: bốn xương váy trước, sau, hai bên. duoiToc: đuôi tóc nảy
     tram: { vay: 0.6, duoiToc: [0, 0.93, -0.01] },
     ngoai: { vay: 0.59 },
@@ -138,5 +138,6 @@ export function dungNguoiDa(k, id, bo, chat, manhCua = null) {
   const khop = { goc, xoay: new T.Group(), nga: k.nhom(goc, [0, 0.5, 0], 'nga'), than: xuong.song3, dau: xuong.dau, lung: xuong.lung };
   for (const b of ['P', 'T']) Object.assign(khop, { [`vai${b}`]: xuong[`canhTay${b}`], [`khuyu${b}`]: xuong[`cangTay${b}`], [`hong${b}`]: xuong[`dui${b}`] });
   const long = longCua(T, so, (b) => cho[`cangTay${b}`]);
+  if (rieng.vayTran) xuong.vayTruoc.userData.tran = rieng.vayTran; // rad, ngồi thì gấu trước nằm trên đùi, không vểnh theo trọn góc gập
   return { T, da: true, goc, xuong, cho, luoi, khung, cao: coModelCua(id), khop, long, tay: long.P, voi: voiCua(so, cho.lung) };
 }

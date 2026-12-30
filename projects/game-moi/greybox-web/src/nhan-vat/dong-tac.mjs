@@ -187,7 +187,7 @@ export function doMem(T, s, m, { dy, dv, quay, dt, nhe }) {
     const truoc = Math.max(0, Math.atan2(p.z, -p.y), Math.atan2(t.z, -t.y));
     const sau = Math.max(0, Math.atan2(-p.z, -p.y), Math.atan2(-t.z, -t.y));
     const dat = (ten, dich) => lo(s(ten), dich, 6, 0.6, dt);
-    x.vayTruoc.rotation.set(-dat('vTruoc', truoc * 0.95) - loe, 0, 0);
+    x.vayTruoc.rotation.set(-dat('vTruoc', Math.min(truoc * 0.95, x.vayTruoc.userData.tran ?? 9)) - loe, 0, 0);
     x.vaySau.rotation.set(dat('vSau', sau * 0.8) + loe, 0, 0);
     x.vayP.rotation.set(0, 0, -dat('vP', Math.max(0, Math.atan2(-p.x, -p.y)) * 0.9 + truoc * 0.15) - loe);
     x.vayT.rotation.set(0, 0, dat('vT', Math.max(0, Math.atan2(t.x, -t.y)) * 0.9 + truoc * 0.15) + loe);
