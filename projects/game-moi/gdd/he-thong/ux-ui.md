@@ -300,7 +300,7 @@ Luật Giờ giao thương ở [tram-va-cang.md](tram-va-cang.md), giá và Tall
 | ID | Phần tử | Vị trí | Nội dung và số | Tín hiệu không dựa vào màu |
 |---|---|---|---|---|
 | HCH-01 | Thời gian phiên | Trên giữa | "Còn {m}:{s}" (phiên 300 giây, REFERENCE). Qua giây 225 (tàu ngừng đến, REFERENCE) thêm chữ "Ngừng nhận tàu". 10 giây cuối nhấp nháy tối đa 1 lần mỗi giây | Số, chữ, tiếng đếm |
-| HCH-02 | Tally phiên | Trên phải | Tally kiếm được trong phiên, cộng ngay khi giao hoặc xong dịch vụ | Số bay lên, tiếng |
+| HCH-02 | Tally phiên | Trên phải | Tally kiếm được trong phiên, cộng ngay khi giao hoặc xong dịch vụ | Đồng Tally bay từ tàu lên ô tiền, mỗi đồng một tiếng (GD-199) |
 | HCH-06 | Đơn trên tàu | Trên mỗi tàu ở dock | Bong bóng: biểu tượng sản phẩm, phẩm cấp (1 đến 3 sao hoặc dấu mẫu chết), thanh kiên nhẫn. Kiên nhẫn bắt đầu khi tàu đặt đơn (LOCKED D-TRADE-05). Chỉ có vạch, không ghi số giây, cả điện thoại lẫn máy tính (LOCKED, Lead 2026-12-30) | Hình sản phẩm, sao, thanh đổi hình ở 50% và 25% (PROPOSED) |
 | HCH-18 | Yêu cầu dịch vụ | Cạnh bong bóng | Biểu tượng Nạp năng lượng, Vá vỏ hoặc Chẩn đoán. Trước giao dùng chung thanh đơn chính, sau giao có thanh riêng (LOCKED D-TRADE-18). Thẻ dịch vụ chỉ có vạch, không ghi số giây (LOCKED, Lead 2026-12-30). Đồng hồ phiên HCH-01 giữ nguyên. Chỉ một yêu cầu mỗi lúc (LOCKED D-TRADE-17) | Hình riêng từng dịch vụ |
 | HCH-13 | Fabricator | Trên máy | Sản phẩm đang chế, vòng tiến độ, hàng đợi theo thứ tự đơn (một máy, một sản phẩm mỗi lúc, LOCKED D-TRADE-02, D-TRADE-04). Trạng thái dừng ghi rõ lý do | Vòng, chữ lý do |
@@ -311,7 +311,7 @@ Luật Giờ giao thương ở [tram-va-cang.md](tram-va-cang.md), giá và Tall
 | HCH-16 | Nhiệt Fabricator | Cạnh máy | Vạch nhiệt của máy. Nóng thì máy chạy chậm và chữ "Máy nóng", quá nhiệt thì dừng và chữ "Quá nhiệt" | Vạch, chữ, khói |
 | HCH-17 | Trạng thái dock | Trên mỗi dock | Chỉ hiện khi dock chưa dùng được: "Dock n: chưa sửa", "Dock n: khóa neo kẹt". Có tàu hay trống thì nhìn là thấy, không ghi chữ. Chữ nằm dưới người chơi | Biểu tượng khóa |
 | HCH-11 | Lời nhắc thao tác | Cạnh nhân vật | "E Lấy", "E Giao", "Giữ E Nén", "Giữ E Làm mát", "Giữ E Reset", "R Từ chối" | Chữ, glyph |
-| HCH-09 | Tally của nhóm | Trên phải ở UI-10 | Số Tally chung | Số |
+| HCH-09 | Tally của nhóm | Trên phải ở UI-10 | Số Tally chung | Số, đồng Tally |
 | HCH-10 | Sơ đồ trạm thu nhỏ | Góc phải ở UI-10 | Cụm module, phòng hỏng, người chơi | Hình phòng |
 
 #### Món hai nguyên liệu (UI-14, HCH-13, GD-183, PROPOSED)
@@ -376,7 +376,7 @@ Chỉ màn chạm, máy tính và luật bán giữ nguyên. Thay thẻ đơn v�
 | Dịch vụ | Một đĩa 22 ở góc trên phải nhãn, hình riêng từng dịch vụ. Đã nhận thì đĩa tô đặc cam. Không chữ |
 | Tàu vội | Đồng hồ bấm giờ 16 ở góc trên trái, như đang chạy |
 | Thẻ đủ | Chỉ một, của tàu người chơi đang trong tầm thao tác (cùng ngưỡng `isNear` đang dùng cho nhãn sàn). Không ở gần tàu nào thì không mở thẻ nào. Hai tàu cùng trong tầm: tàu gần hơn, chỉ đổi khi tàu kia gần hơn ít nhất 1 u |
-| Nội dung thẻ đủ | 200 x 64, thay nhãn của tàu đó: hình món 32 và hình dịch vụ ở cột trái. Cột phải ba dòng: tên món cùng "+20 Tally", vạch kiên nhẫn, tên dịch vụ và điều kiện ("Vá vỏ, 2 điểm hở", "Chẩn đoán, được mời"). Chữ 14 |
+| Nội dung thẻ đủ | 200 x 64, thay nhãn của tàu đó: hình món 32 và hình dịch vụ ở cột trái. Cột phải ba dòng: tên món cùng "+20" và đồng Tally, vạch kiên nhẫn, tên dịch vụ và điều kiện ("Vá vỏ, 2 điểm hở", "Chẩn đoán, được mời"). Chữ 14 |
 | Chỗ đặt nhãn và thẻ | Nằm trọn trong vùng an toàn (tai thỏ bên trái hay bên phải), không đè nút bên phải, cần, HUD, hàng Menu, dòng hướng dẫn, người chơi, quầy, máy. Nhãn ngay dưới tàu. Thẻ lấy chỗ trống đầu tiên quanh tàu: dưới, trên, trái, phải (dùng `neKhung` đang có) |
 | Menu còn lại | Một hàng ngang cao 28 sát đáy, ngay bên phải vùng cần trái, mỗi món một hình 24 và "còn/chọn", tối đa 4 món, cả hàng rộng không quá 216. Hết suất thì hình mờ, chữ "Hết" thay số. Máy tính giữ cột cũ |
 | Dòng hướng dẫn ở đáy | Đứng bên phải hàng Menu, hẹp thì xuống hai dòng |
@@ -518,6 +518,17 @@ Hết giờ thì dừng bán, tàu rời, không nhận đơn mới (LOCKED D-TR
 flowchart LR
   A["UI-14 chọn Menu"] --> B["UI-54 xác nhận, trừ kho"] --> C["UI-40 bán, UI-46 tại chỗ"] --> D["Hết giờ, tàu rời"] --> E["UI-43 báo cáo, lưu"]
 ```
+
+#### Ô tiền bằng đồng Tally (HCH-02, HCH-09, UI-15, UI-16, UI-43, GD-199, LOCKED Lead 2026-12-30)
+
+| Việc | Luật |
+|---|---|
+| Chỗ có số tiền | Trạm, cảng, báo cáo, Shop, Xưởng: hình đồng Tally (mau-tally đã duyệt) thay chữ "Tally". "35 Tally" hiện thành số rồi đồng, "Tally 35" thành đồng rồi số |
+| Chữ trong chuỗi | strings giữ chữ "Tally", game đổi thành hình lúc vẽ, máy đọc màn hình vẫn đọc chữ. Chưa có hình thì hiện chữ |
+| Khi nào đổi | "Tally" đứng liền sau số hoặc sau chữ "đủ", hoặc liền trước số. "Không đủ Tally" hiện "Không đủ" và đồng tiền |
+| Câu thường | Giữ chữ: "Tổng Tally", "bán cho tàu ghé lấy Tally" |
+| Tàu trả tiền ở cảng | Giao hàng hoặc xong dịch vụ: 3 đến 6 đồng (2 cộng 1 cho mỗi 40 Tally, làm tròn lên) bung khỏi tàu rồi bay lên ô tiền trong 0,75 giây, cách nhau 0,09 giây. Đồng tới nơi thì ô tiền nhún và kêu SFX_Tally_Coin, đồng sau cao hơn đồng trước |
+| Giảm chuyển động | Không bay, chỉ kêu 2 tiếng |
 
 ### 2.8 Wireframe
 
@@ -746,7 +757,7 @@ Số thời gian là ước để thử, không phải số cân bằng. Phối 
 | Đang được chia Oxy | Dòng sáng nối hai người | Tiếng khí | | PROPOSED |
 | Về tới nơi thoát | Vùng thoát sáng, chuyển cảnh ngắn | Tiếng nhẹ nhõm | | PROPOSED |
 | Thất bại | Màn tối dần, món giữ sáng | Tiếng tắt | | PROPOSED |
-| Giao hàng được Tally | Số Tally bay lên, tàu sáng đèn | Tiếng đếm tiền | Tip có tiếng thêm | PROPOSED |
+| Giao hàng được Tally | 3 đến 6 đồng Tally bay từ tàu lên ô tiền, tàu sáng đèn | SFX_Tally_Coin mỗi đồng, đồng sau cao hơn | Tip có tiếng thêm | PROPOSED |
 | Kiên nhẫn cạn | Bong bóng rung, nứt | Còi ngắn | Chỉ báo mép khi dock ngoài khung | PROPOSED |
 | Máy kẹt hoặc quá nhiệt | Máy đứng, khói | Còi máy | | PROPOSED |
 | Sửa phòng, nâng cấp | Đèn phòng bật, trạm ấm dần. Bộ đồ đổi hình | Tiếng khởi động | | PROPOSED |
@@ -861,7 +872,7 @@ Mỗi key một dòng. Giới hạn là số ký tự tối đa của chuỗi g�
 | toast.goal_new | Mục tiêu mới | 16 | UI-10 |
 | toast.joined | {name} đã vào | 28 | UI-10 |
 | toast.left | {name} đã rời phiên | 32 | UI-10 |
-| toast.tally | +{n} Tally | 16 | HCH-02 |
+| toast.tally | +{n} Tally | 16 | HCH-02, hiện số và đồng Tally (GD-199) |
 | toast.ship_left | Tàu đã rời | 16 | UI-40 |
 | toast.wrong_item | Sai loại | 12 | UI-40 |
 | toast.miss | Trượt, thử lại | 16 | UI-46 |
@@ -977,12 +988,12 @@ Mỗi key một dòng. Giới hạn là số ký tự tối đa của chuỗi g�
 | lbl.loss_warning | Nguyên liệu nạp mà không dùng sẽ mất | 40 | UI-14 |
 | lbl.confirm_load | Nạp {n} suất vào máy. Phần thừa mất | 44 | UI-54 |
 | lbl.no_undo | Không hoàn tác được | 24 | UI-54 |
-| lbl.max_value | Doanh thu tối đa {n} Tally | 32 | UI-14 |
+| lbl.max_value | Doanh thu tối đa {n} Tally | 32 | UI-14, chữ Tally thành đồng (GD-199) |
 | lbl.dock | Dock {n} | 10 | UI-40 |
 | lbl.sold_out | Hết suất | 10 | HCH-04 |
 | lbl.shift_left | Còn {m}:{s} | 16 | HCH-01 |
 | lbl.last_orders | Ngừng nhận tàu | 16 | HCH-01 |
-| lbl.tally | Tally {n} | 14 | HCH-02 |
+| lbl.tally | Tally {n} | 14 | HCH-02, hiện đồng Tally và số (GD-199) |
 | lbl.waste_near | Gần đầy | 10 | HCH-15 |
 | lbl.waste_full | Khay đầy | 20 | HCH-15 |
 | lbl.heat_hot | Máy nóng | 10 | HCH-16 |
@@ -1487,3 +1498,4 @@ Việc còn chờ nơi khác: TBD-04 (đối chiếu nguyên văn D-EXP-05), TBD
 | 2026-12-25 | GD-116: T50 tắt sau 1 phát thay vì 1 loạt, vì Plasma Rifle thành súng bắn tỉa (2.10) | Lead chốt dáng bảy vũ khí | gd-combat |
 | 2026-12-28 | GD-144: màn tạo thế giới chọn một trong bốn nhân vật | Lead 2026-12-28, DECISIONS | gd-character |
 | 2026-12-29 | GD-146: mục 2.7 thêm thẻ tên phòng, dấu mục tiêu dẫn qua từng cửa, bấm bảng tên để tự đi | `ux/tram-di-lai.md`, commit 4aa19a08, GDM duyệt | gd-ux |
+| 2026-12-30 | GD-199: ô tiền dùng đồng Tally thay chữ, đồng bay lên khi tàu trả tiền | Lead 2026-12-30 | gd-ux |
