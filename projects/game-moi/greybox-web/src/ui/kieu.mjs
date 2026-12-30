@@ -672,7 +672,7 @@ html .ui-goc .ui-man-lop .ui-cb.gon h1{font-size:calc(18px*var(--px));line-heigh
 html .ui-goc .ui-man-lop .ui-cb.gon .ui-dau .ui-phu{flex:1;display:flex;justify-content:space-between;margin-left:calc(80px*var(--px));color:inherit;font-size:calc(14px*var(--px))}
 html .ui-goc .ui-man-lop .ui-cb.gon .ui-than{gap:calc(8px*var(--px))}
 html .ui-goc .ui-man-lop .ui-cb.gon .ui-cb-trai{flex:1;min-width:0;display:flex;flex-direction:column;gap:calc(5px*var(--px))}
-html .ui-goc .ui-man-lop .ui-cb.gon .ui-cb-luoi{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:calc(61px*var(--px));gap:calc(5px*var(--px)) calc(8px*var(--px));align-content:start;touch-action:pan-y}
+html .ui-goc .ui-man-lop .ui-cb.gon .ui-cb-luoi{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(284px*var(--px)),1fr));grid-auto-rows:calc(61px*var(--px));gap:calc(5px*var(--px)) calc(8px*var(--px));align-content:start;touch-action:pan-y}
 html .ui-goc .ui-man-lop .ui-cb.gon .ui-cb-trai>.ui-nut{align-self:flex-end;min-width:calc(113px*var(--px));min-height:calc(48px*var(--px));font-size:calc(14px*var(--px))}
 html .ui-goc .ui-man-lop .ui-cb.gon .ui-cb-the{min-height:0;height:calc(61px*var(--px));gap:calc(6px*var(--px));padding:0 calc(5px*var(--px));border-width:calc(1.5px*var(--px));border-radius:calc(8px*var(--px))}
 html .ui-goc .ui-man-lop .ui-cb.gon .ui-cb-mon{width:calc(40px*var(--px))}

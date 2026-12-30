@@ -1,10 +1,12 @@
 // Giờ giao thương (Dev 2). Số đọc từ config/chuong-1 qua napC1, người chơi giả chỉ bấm phím như thật.
+import { readFileSync } from 'node:fs';
 import { test, assert, gan, busGia } from './khung.mjs';
 import * as trade from '../src/trade/index.mjs';
 import { huongCang } from './bot.mjs';
 import { products, planMenu, price, stageOf, phePhai, toWorld, toScreen } from '../src/trade/menu.mjs';
 import { LOAI, taoViec, viTriDiem, vungSang } from '../src/trade/dich-vu.mjs';
 import { createRng } from '../src/core/rng.mjs';
+import { SO_TAM } from '../src/trade/so-tam.mjs';
 import { napC1 } from '../src/data/chuong-1.mjs';
 
 const DT = 1 / 50;
@@ -521,21 +523,23 @@ test('G79, G81: cảng tạm khi chưa đủ KH06 và KH07, chỉ CGO-101 và t�
   assert.equal(planMenu(ctx, [{ key: 'CGO-116', qty: 1 }]).lyDo, 'Sửa xong cảng mới bán được');
 });
 
-test('G80, G82, G83, G84: chỉ dock 2, tàu nối nhau, bán hết thì đóng, không RP', () => {
+test('G80, G82, G83, G84: chỉ dock 3, tàu nối nhau, bán hết thì đóng, không RP', () => {
   const ctx = TAM();
   const t = mo(ctx, [{ key: 'CGO-101', qty: 3 }]);
   assert.equal(t.duration, 180);
-  assert.deepEqual(t.docks.map((d) => d.closed), [true, false, true]);
+  assert.deepEqual(t.docks.map((d) => d.closed), [true, true, false]);
+  const neo = JSON.parse(readFileSync(new URL('../anh/ui/tranh/neo-canh.json', import.meta.url), 'utf8'));
+  assert.equal(neo.lop.find((l) => l.ten === 'denBao').bat.indexOf(1), SO_TAM.tempDock, 'đèn báo sáng ở cảnh trời tối là đèn của dock nhận tàu');
   const tau = [];
   for (let i = 0; i < 3; i++) {
     cho(ctx, () => t.orders.length === 1);
     assert.equal(t.docks[0].ship, null);
-    assert.equal(t.docks[2].ship, null);
-    tau.push(t.docks[1].ship.type);
+    assert.equal(t.docks[1].ship, null);
+    tau.push(t.docks[2].ship.type);
     cho(ctx, () => t.counter.includes('CGO-101'));
     toi(ctx, t.layout.counter[t.counter.indexOf('CGO-101')]);
     bam(ctx);
-    toi(ctx, t.layout.docks[1]);
+    toi(ctx, t.layout.docks[2]);
     bam(ctx);
     assert.equal(t.stats.done, i + 1);
   }

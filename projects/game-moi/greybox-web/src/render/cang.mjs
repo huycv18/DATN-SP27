@@ -252,8 +252,8 @@ export function drawPort(g, baseCam, ctx, time, { lot = null, vach = null, dat =
   g.restore();
   if (noiSang) anhSang.phu(cam, noiSang, { phong: () => [[-U, -V], [U, -V], [U, V], [-U, V]], phat: den }, time);
   sauCanh?.();
-  // G80: dock 1, dock 3, van làm mát và máy nén tối đèn.
-  if (t.docks[0].closed) for (const [p, r] of [[layout.docks[0], 2.4], [layout.docks[2], 2.4], [layout.cooling, 1.4], [layout.waste, 1.4]]) toiDen(g, cam, p, r);
+  // G80: dock chưa sửa, van làm mát và máy nén tối đèn.
+  if (t.docks.some((d) => d.closed)) for (const [p, r] of [...t.docks.filter((d) => d.closed).map((d) => [layout.docks[d.index], 2.4]), [layout.cooling, 1.4], [layout.waste, 1.4]]) toiDen(g, cam, p, r);
   if (t.hold && t.prompt?.kind !== 'recharge') { // nạp năng lượng có thanh riêng trên đầu người, kèm vùng sáng
     const { i, diem } = t.hold;
     const va = t.hold.type === 'service' && viTriDiem(i, t.docks[i].ship.service.diem[diem].lech, SO_TAM.dichVu.dauNgoaiMep); // vá vỏ: vòng ôm dấu điểm hở, không che người

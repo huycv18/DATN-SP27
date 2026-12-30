@@ -406,12 +406,12 @@
    ],
    "y": 666,
    "bat": [
-    1,
     0,
-    0
+    0,
+    1
    ],
    "tuGiay": 5.42,
-   "ghiChu": "ba đèn báo trên vách, mỗi đèn một dock: đèn đầu bật cùng đèn dock, hai đèn sau còn tối"
+   "ghiChu": "ba đèn báo trên vách, mỗi đèn một dock: đèn cuối (dock 3, nơi Tikko đậu) bật cùng đèn dock, hai đèn đầu còn tối"
   },
   {
    "ten": "toiTrong",

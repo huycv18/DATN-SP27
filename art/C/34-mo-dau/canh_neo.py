@@ -21,7 +21,7 @@ BANG = dict(
         dict(ten="tau", o="tau", x=[[0, 1560], [6.15, 1560], [7.75, 848, "mem"]], y=[[0, 312], [6.15, 312], [7.75, 484, "mem"]], phong=[[0, 0], [6.15, 0], [6.16, .04, "deu"], [7.75, 1, "mem"]], nhun=[3, 2.4], ghiChu="lớn dần từ đốm sáng. phong: cỡ, gốc ở tâm hình. nhun: biên độ px, chu kỳ giây"),
         dict(ten="den", quang=[608, 333], mau="#FFB45A", r=[30, 420], a=[[0, 0], [5.2, 0], [5.24, .9, "deu"], [5.3, .15, "deu"], [5.42, 1, "deu"], [5.5, .5, "deu"], [5.62, 1, "deu"]], ghiChu="quầng sáng cộng màu ở đèn dock. r: lõi trắng ấm và vầng ngoài"),
         dict(ten="phong", hinh="splash/ngu-dong-giua.webp", x=[[0, 0]]),
-        dict(ten="denBao", o=["denTat", "denBat"], x=[936, 1000, 1064], y=666, bat=[1, 0, 0], tuGiay=5.42, ghiChu="ba đèn báo trên vách, mỗi đèn một dock: đèn đầu bật cùng đèn dock, hai đèn sau còn tối"),
+        dict(ten="denBao", o=["denTat", "denBat"], x=[936, 1000, 1064], y=666, bat=[0, 0, 1], tuGiay=5.42, ghiChu="ba đèn báo trên vách, mỗi đèn một dock: đèn cuối (dock 3, nơi Tikko đậu) bật cùng đèn dock, hai đèn đầu còn tối"),
         dict(ten="toiTrong", mau="#120C2C", a=[[0, 0], [2.22, 0], [2.26, .5, "deu"], [2.34, .1, "deu"], [2.46, .4, "deu"], [2.6, 0, "deu"], [3.9, 0], [5.1, .4, "mem"]], vung="phong", ghiChu="nháy một nhịp lúc neo cắm, rồi tối khi đêm xuống"),
         dict(ten="hatVao", quang=[620, 560], mau="#FF9A3C", r=[0, 760], a="den*0.45", ghiChu="ánh đèn dock hắt vào phòng qua cửa sổ, cộng màu, lên trên mọi thứ"),
         dict(ten="bong", hinh="ui/bong-tikko.webp", oBong="ghe", x=[[0, 790]], y=[[0, 412]], phong=[[0, 0], [7.9, 0], [8.12, 1.68, "nhanh"], [8.26, 1.5, "mem"]], ghiChu="x, y là chót đuôi, cũng là gốc phóng"),

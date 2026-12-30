@@ -5,14 +5,14 @@ import { test, assert, busGia, cho as choPhep } from './khung.mjs';
 import * as thoai from '../src/data/thoai.mjs';
 import { datNhap } from '../src/data/nhan-phim.mjs';
 import * as trade from '../src/trade/index.mjs';
-import { planMenu, stageOf, productName } from '../src/trade/menu.mjs';
+import { planMenu, stageOf, productName, toWorld, toScreen } from '../src/trade/menu.mjs';
 import { SO_TAM } from '../src/trade/so-tam.mjs';
 import { napC1 } from '../src/data/chuong-1.mjs';
 import { createCamera, datRong, RONG_CHUAN } from '../src/core/camera.mjs';
 import { createInput } from '../src/core/input.mjs';
-import { drawPort, shipSpot, promptSpot, CANH_CANG } from '../src/render/cang.mjs';
+import { drawPort, portCamera, shipSpot, promptSpot, CANH_CANG } from '../src/render/cang.mjs';
 import { datCaiDat, datManCham } from '../src/data/cai-dat.mjs';
-import { moHinhVat, hangDoiMay, nac, HINH, DICH_VU, datBangDt, BONG_HINH } from '../src/render/cang-hud.mjs';
+import { moHinhVat, hangDoiMay, nac, HINH, DICH_VU, datBangDt, veChuCang, BONG_HINH } from '../src/render/cang-hud.mjs';
 import * as cang from '../src/ui/man/cang.mjs';
 import * as chuanBi from '../src/ui/man/chuan-bi-ban.mjs';
 import * as buoiToi from '../src/ui/man/buoi-toi.mjs';
@@ -149,7 +149,7 @@ test('điện thoại 962 x 325: mọi chữ trong cảnh đủ 14 px thật, th
   ctx.game.milestones['C1.6'] = 3; // ba dock và dịch vụ thì đã có Linh, tàu nói bằng thẻ chứ không bong bóng
   const t = mo(ctx, THUONG);
   const px = 1080 / 325;
-  const ve = () => {
+  const ve = (veCanh = (g) => drawPort(g, createCamera(), ctx, 1)) => {
     const [ra, the, luu, tron] = [[], [], [], []];
     let m = { x: 0, y: 0, k: 1 };
     const lam = {
@@ -163,7 +163,7 @@ test('điện thoại 962 x 325: mọi chữ trong cảnh đủ 14 px thật, th
       get: (o, k) => (k in o ? o[k] : k === 'fillText' ? (s, x, y, rong) => ra.push({ s, rong, k: m.k, y: m.y + y * m.k, x: (m.x + x * m.k) / px, co: (Number(/(\d+(?:\.\d+)?)px/.exec(o.font)[1]) * m.k) / px }) : lam[k] ?? (() => ({ addColorStop() {} }))),
       set: (o, k, v) => { o[k] = v; return true; },
     });
-    drawPort(g, createCamera(), ctx, 1);
+    veCanh(g);
     return { ra, the, tron };
   };
   try {
@@ -186,6 +186,15 @@ test('điện thoại 962 x 325: mọi chữ trong cảnh đủ 14 px thật, th
     assert.equal(chiBong.the.length, 1);
     assert.ok(!chiBong.ra.some((r) => /^\d+ giây$/.test(r.s)), 'tàu có bong bóng mà còn thẻ đơn');
     ctx.game.milestones['C1.6'] = 3;
+    // GD-186: thẻ đơn bám sát tàu của nó (cách không quá 8 px thật), không trôi ra giữa sàn.
+    const cam = portCamera(createCamera()), k = cam.scale() * 108;
+    const tauO = t.layout.docks.map((d, i) => { const { u, v } = toScreen(d.x, d.z); return toWorld(...shipSpot(ctx, [u, v], i, { state: 'waiting' })); });
+    const hop = tauO.map((d) => { const q = cam.toScreen(d.x, d.z, 0); return { l: q.x - 1.1 * k, t: q.y - 0.9 * k, r: q.x + 1.1 * k, b: q.y + 0.2 * k }; });
+    const { the } = ve((g) => veChuCang(g, cam, ctx, tauO));
+    for (const h of hop) {
+      const xa = Math.min(...the.map((a) => Math.hypot(Math.max(h.l - a.x - a.w, a.x - h.r, 0), Math.max(h.t - a.y - a.h, a.y - h.b, 0))));
+      assert.ok(xa <= 8 * px, `thẻ đơn cách tàu ${(xa / px).toFixed(0)} px`);
+    }
     t.docks.forEach((d, i) => { d.ship.service = dichVu[i]; });
     // GD-180: ô sao của hàng đang cầm không đè đầu chữ ở quầy.
     const don = t.orders; // bỏ thẻ đơn để chữ "Bộ vá vỏ" còn lại là nhãn quầy
@@ -579,13 +588,13 @@ test('GD-166: cảng chạy tạm, màn chuẩn bị điền sẵn phần dư, c
   assert.ok(can && /^Còn thiếu \d+ .+ để sửa Xưởng$/.test(m.lan), m.lan);
 
   const t = mo(ctx, [{ key: SO_TAM.tutorialProduct, qty: 1 }]);
-  for (const cho1 of [t.layout.cooling, t.layout.waste, t.layout.docks[0], t.layout.docks[2]]) {
+  for (const cho1 of [t.layout.cooling, t.layout.waste, t.layout.docks[0], t.layout.docks[1]]) {
     dungO(ctx, cho1);
     chay(ctx, 1);
     assert.equal(t.prompt, null, 'G80: đứng gần không hiện phím');
   }
   const vat = moHinhVat(ctx);
-  assert.deepEqual([vat.nhiet, vat.thai, vat.dock[0].chu, vat.dock[2].chu], [null, null, 'Dock 1: chưa sửa', 'Dock 3: chưa sửa']);
+  assert.deepEqual([vat.nhiet, vat.thai, vat.dock[0].chu, vat.dock[1].chu], [null, null, 'Dock 1: chưa sửa', 'Dock 2: chưa sửa']);
 
   ctx.game.lastTrade = { tam: true, goods: 35, tips: 3, tally: 38, done: 1, taken: 1, rpTruoc: 0, rpSau: 0 };
   ctx.game.where = 'station';
