@@ -37,9 +37,9 @@ test('mỗi bảng đúng một nút X, không còn nút Đóng hay Quay lại (
   } finally { globalThis.document = cu; }
 });
 
-test('X rộng cao 48 px màn thật ở mọi lớp giao diện', () => {
+test('X 59 x 61 px màn thật (thấy được 48) ở mọi lớp giao diện', () => {
   const doc = (f) => readFileSync(new URL(`../src/ui/${f}`, import.meta.url), 'utf8');
-  assert.match(doc('kieu.mjs'), /\.ui-goc \.ui-x\{[^}]*width:calc\(48px\*var\(--px,1\)\);height:calc\(48px\*var\(--px,1\)\)/);
-  for (const f of ['man-dt.mjs', 'tui.mjs']) assert.match(doc(f), /\.ui-x\{[^}]*width:48px;height:48px/, f);
-  assert.match(doc('cham.mjs'), /\.dong-ban-do\{[^}]*width:48px;height:48px/);
+  assert.match(doc('kieu.mjs'), /\.ui-goc \.ui-x\{[^}]*width:calc\(59px\*var\(--px,1\)\);height:calc\(61px\*var\(--px,1\)\)/);
+  for (const f of ['man-dt.mjs', 'tui.mjs']) assert.match(doc(f), /\.ui-x\{[^}]*width:59px;height:61px/, f);
+  assert.match(doc('cham.mjs'), /\.dong-ban-do\{[^}]*width:59px;height:61px/);
 });

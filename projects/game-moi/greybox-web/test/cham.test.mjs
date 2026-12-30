@@ -708,7 +708,7 @@ test('GD-187: màn 750 x 260 (iPhone ngang trong Safari), thẻ mục tiêu né 
   const banDo = doc('man/ban-do.mjs');
   const chua = so(banDo, /safe-area-inset-bottom\) \+ (\d+)px/);
   const cach = so(banDo, /var\(--nut-cham\) \+ (\d+)px \* var/);
-  assert.match(cham, /\.dt \.dong-ban-do\{right:[^}]*top:[^}]*width:48px;height:48px/, 'X đóng bản đồ ở góc phải trên');
+  assert.match(cham, /\.dt \.dong-ban-do\{right:[^}]*top:[^}]*width:59px;height:61px/, 'X đóng bản đồ ở góc phải trên');
   assert.ok(h - 21 - chua - 3 * (48 + cach) >= 0, 'nút trên cùng không lọt khỏi màn');
   // Cài đặt: bốn thẻ trang đứng cạnh cột phải, không thẻ nào hẹp dưới 48 px (cả 667 px không tai thỏ).
   const nho = doc('man-dt.mjs').split('@media (max-height:300px),(max-width:700px){')[1].split('\n}')[0];

@@ -61,7 +61,9 @@ ${M} .vai:active::before{border-image-source:var(--dt-nut-vai-bam)}
 /* Thẻ đang mở trông như ô đang chọn: nền kem, viền cam. */
 ${M} .vai.chon{color:var(--ui-muc);padding-top:4px}
 ${M} .vai.chon::before{${vien('dt-the-chon', 44, '22px', '5px')}}
-${M} .ui-x{right:max(6px,env(safe-area-inset-right));top:max(4px,env(safe-area-inset-top));width:48px;height:48px;z-index:6}
+${M} .ui-x{right:calc(var(--mr) - 2px);top:14px;width:59px;height:61px;z-index:6}
+${M} .cot>:first-child{padding-inline:40px}
+${M}.tam-dung .ui-x{right:calc(50% - 170px);top:calc(50% - 148px)}
 ${M} .chinh{right:calc(var(--mr) + 16px);bottom:calc(var(--mb) + 8px);width:236px;height:54px;font-size:18px;font-weight:800;color:var(--ui-muc)}
 ${M} .chinh::before{border-image-source:var(--dt-nut-thuong)}
 ${M} .chinh:active::before{border-image-source:var(--dt-nut-bam)}
@@ -157,7 +159,7 @@ ${M}.so-tay button.hang{width:100%;min-height:49px!important;text-align:left}
 ${M}.so-tay .hang .mon{position:static;width:28px;height:28px;flex:none;object-fit:contain}
 ${M}.so-tay .dau{position:static;width:24px;height:24px;margin:0}
 ${M}.so-tay .hang-chip{right:calc(var(--mr) + 140px)}
-${M}.so-tay .nap{right:max(var(--mr),calc(env(safe-area-inset-right) + 60px))}
+${M}.so-tay .nap{right:calc(var(--mr) + 44px)}
 ${M} .trang-so{left:calc(var(--ml) + var(--ds) + 22px);right:calc(var(--mr) + 14px);top:46px;bottom:calc(var(--mb) + 67px);background:var(--ui-trang);border-radius:10px}
 ${M} .trang-so .cuon{display:flex;flex-direction:column;gap:4px;padding:6px 12px;font-size:14px;line-height:18px}
 ${M} .trang-so b{position:static;font-size:16px;font-weight:800;line-height:20px}
@@ -174,6 +176,7 @@ ${M}.tam-dung .hoi{top:calc(50% - 14px)}
 /* Màn rất thấp (GD-187, 750 x 260): bốn nút xếp hai cột để khung và chữ Tạm dừng không lọt khỏi màn. */
 @media (max-height:300px){
 ${M} .khung-dung{left:calc(50% - 220px);width:440px;top:calc(50% - 74px);height:164px}
+${M}.tam-dung .ui-x{right:calc(50% - 230px);top:calc(50% - 84px)}
 ${M} .nap-dung{top:calc(50% - 92px)}
 ${M} .cot-dung{left:calc(50% - 200px);width:400px;top:calc(50% - 46px);flex-direction:row;flex-wrap:wrap}
 ${M} .cot-dung button{width:196px}

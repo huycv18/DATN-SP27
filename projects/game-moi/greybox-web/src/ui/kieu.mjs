@@ -26,13 +26,15 @@ export const KIEU = `${NAP_PHONG}
 .ui-hud,.ui-man-lop{position:absolute;inset:0}
 .ui-hud{pointer-events:none}
 .ui-man-lop{pointer-events:auto}
-/* Nút X (GD-205): hình tạm chờ Art Lead. 48 px màn thật; .ui-man được kéo vào giữa trên màn rộng nên trừ --ria để bám mép. */
-.ui-x{${PHU};padding:0;background:none;cursor:pointer;pointer-events:auto;touch-action:manipulation}
-.ui-x>i{position:absolute;left:18%;top:18%;width:64%;height:64%;background:url(anh/ui/huy-hieu-thieu.webp) center/contain no-repeat;pointer-events:none}
-.ui-goc .ui-x{position:absolute;z-index:6;width:calc(48px*var(--px,1));height:calc(48px*var(--px,1));top:calc(max(4px,env(safe-area-inset-top))*var(--px,1));right:calc(max(6px,env(safe-area-inset-right))*var(--px,1) - var(--ria,0px))}
-/* Hộp nhỏ: X chìa ra ngoài góc hộp để không đè số liệu bên phải. */
-.ui-goc .ui-hop .ui-x{top:calc(-36px*var(--px,1));right:calc(-36px*var(--px,1))}
-.ui-man:has(>.ui-dau .ui-x) .ui-phai{margin-right:max(0px,calc(60px*var(--px,1) - var(--ria,0px)))}
+/* Nút X (GD-205, hình Art 43-chi-duong): 59 x 61 px màn thật thì phần thấy được đúng 48. .ui-man được kéo vào giữa trên màn rộng nên trừ --ria để bám mép. */
+/* Ba lớp .ui-x để thắng luật button{background:none} của màn điện thoại (man-dt, tui, cham). */
+.ui-x.ui-x.ui-x{border:0;padding:0;background:url(anh/ui/nut-dong-thuong.webp) center/100% 100% no-repeat;cursor:pointer;pointer-events:auto;touch-action:manipulation}
+.ui-x.ui-x.ui-x:hover{background-image:url(anh/ui/nut-dong-tro.webp)}.ui-x.ui-x.ui-x:active{background-image:url(anh/ui/nut-dong-bam.webp)}
+.ui-goc .ui-x{position:absolute;z-index:6;width:calc(59px*var(--px,1));height:calc(61px*var(--px,1));top:calc(max(4px,env(safe-area-inset-top))*var(--px,1));right:calc(max(4px,env(safe-area-inset-right))*var(--px,1) - var(--ria,0px))}
+/* Hộp nhỏ: tâm nút lùi 20 px vào từ góc hộp. */
+.ui-goc .ui-hop .ui-x{top:calc(-10px*var(--px,1));right:calc(-10px*var(--px,1))}
+.ui-goc .ui-hop:has(.ui-x){padding-right:calc(52px*var(--px,1))}
+.ui-man:has(>.ui-dau .ui-x) .ui-phai{margin-right:max(0px,calc(66px*var(--px,1) - var(--ria,0px)))}
 .ui-man-lop:empty{display:none}
 
 .ui-man{position:absolute;inset:0;display:flex;flex-direction:column;gap:var(--ui-co-giua-panel);padding:var(--ui-co-le-doc) var(--ui-co-le-ngang);background:var(--ui-nen-mo)}

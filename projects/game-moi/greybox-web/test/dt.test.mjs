@@ -47,7 +47,7 @@ test('Sổ tay 962 x 325: đọc lời Linh trước hình, chạm đổi mục 
     assert.match(css, /trang-so\{[^}]*top:46px;bottom:calc\(var\(--mb\) \+ 67px\)/);
     assert.match(css, /hinh-so\{[^}]*min-height:120px/);
     assert.ok(46 + 2 * 6 + 20 + 2 * 18 + 2 * 4 + 120 <= 325 - 16 - 67);
-    assert.match(css, /\.ui-x\{[^}]*width:48px;height:48px/);
+    assert.match(css, /\.ui-x\{[^}]*width:59px;height:61px/);
     assert.match(css, /so-tay \.nap\{right:/);
     chamNut('phong-hinh');
     const to = man.con.at(-1);

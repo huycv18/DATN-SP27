@@ -79,7 +79,7 @@ export function chiChamTrenNut(b, lam) {
 
 /** Nút X góc phải trên, chỗ đóng duy nhất của mọi bảng (GD-205). Esc và nút B bấm nó qua data-lui. */
 export function nutX(lam, khoa = 'dong') {
-  const b = nutBam('ui-x', [el('i')], khoa);
+  const b = nutBam('ui-x', [], khoa);
   b.dataset.lui = '1';
   b.setAttribute('aria-label', 'Đóng');
   if (lam) chiChamTrenNut(b, lam);

@@ -230,7 +230,7 @@ ${khung('.dt .dung', 'dt-tam', 38, '19px')}
 .dt .dt-tram button.bam{background-color:var(--ui-amber)}
 .dt-tram button::before{content:'';width:26px;height:26px;background:currentColor;-webkit-mask:var(--hinh) center/contain no-repeat;mask:var(--hinh) center/contain no-repeat}
 ${Object.entries(HINH_TRAM).map(([ten, d], i) => `.dt-tram button:nth-child(${i + 1}){--hinh:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='${d}'/%3E%3C/svg%3E")}`).join('\n')}
-.dt .dong-ban-do{right:max(6px,env(safe-area-inset-right));top:max(4px,env(safe-area-inset-top));width:48px;height:48px}
+.dt .dong-ban-do{right:max(4px,env(safe-area-inset-right));top:max(4px,env(safe-area-inset-top));width:59px;height:61px}
 .dt-muc{position:absolute;left:calc(var(--ml) + 12px);top:calc(var(--t) + 48px);max-width:min(340px,40vw);padding:9px 11px 9px 29px;line-height:17px;z-index:0;pointer-events:auto}
 .dt-muc::before{content:'';position:absolute;z-index:-1;left:0;right:0;top:5px;bottom:4px;border:0 solid transparent;border-image:var(--dt-tam-tron) 34 fill / 13px / 5px round;pointer-events:none}
 .dt-muc::after{content:'';position:absolute;left:6px;top:9px;width:18px;height:18px;background:var(--huy-hieu-can-sua) center/contain no-repeat}
@@ -425,7 +425,7 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
   const lop = el('div', 'dt dt-anh', [can.trai, can.phai, oxy, met, kg, binh, dungLai, banDo, tram, mucTieu, bao, hop, dash, chayNut, nutViec, tuChoi]);
   const xoay = el('div', 'dt-xoay', 'Xoay ngang máy để chơi');
   // World Map bản PC chỉ đóng bằng phím. Gửi Esc: phím M bị ô phím "M" trên chính màn đó nuốt mất (lop.mjs).
-  const dongBanDo = nut('dong-ban-do ui-x', el('i'), { bam: () => phim('Escape') });
+  const dongBanDo = nut('dong-ban-do ui-x', '', { bam: () => phim('Escape') });
   dongBanDo.setAttribute?.('aria-label', 'Đóng bản đồ');
   const ngoai = el('div', 'dt', [dongBanDo, xoay]);
   doc.body.append(lop, ngoai);

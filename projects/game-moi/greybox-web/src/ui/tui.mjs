@@ -48,7 +48,7 @@ ${G} .nhan{right:-1px;top:40px;height:17px;min-width:17px;padding:0 4px;line-hei
 ${G} .can{left:-2px;top:-2px;width:21px;height:21px;background:var(--huy-hieu-can-sua) center/contain no-repeat}
 ${G} .chet{left:-3px;top:-3px;width:18px;height:18px;background:var(--dt-chet) 0 0/100% 100%}
 ${G} .sao-dac{top:-3px;width:16px;height:16px;background:var(--sao-dac) center/contain no-repeat}
-${G} .ui-x{right:max(6px,env(safe-area-inset-right));top:max(4px,env(safe-area-inset-top));width:48px;height:48px;z-index:6}
+${G} .ui-x{right:calc(max(26px,env(safe-area-inset-right)) - 1px);top:14px;width:59px;height:61px;z-index:6}
 ${G} .hong{left:206px;top:-2px;width:159px;bottom:8px;border:0 solid transparent;border-image:var(--dt-khung-hong) 58 50 46 50 fill / 29px 25px 23px 25px / 7px 7px 5px 7px round}
 ${G} .ten{left:12px;width:135px;top:19px;text-align:center;font-size:15px;font-weight:800;max-height:36px;overflow:hidden}
 ${G} .to{left:43px;top:54px;width:74px;height:74px}

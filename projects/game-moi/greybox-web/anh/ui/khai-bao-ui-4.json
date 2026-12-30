@@ -1,0 +1,14 @@
+{
+ "nguon": "art/C/43-chi-duong (GD-205)",
+ "images": {
+  "nut-dong-thuong": {
+   "file": "ui/nut-dong-thuong.webp"
+  },
+  "nut-dong-tro": {
+   "file": "ui/nut-dong-tro.webp"
+  },
+  "nut-dong-bam": {
+   "file": "ui/nut-dong-bam.webp"
+  }
+ }
+}
