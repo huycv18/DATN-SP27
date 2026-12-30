@@ -1,6 +1,6 @@
 # Bố cục chữ menu chính (GD-202)
 
-Hai phương án, chờ Lead chọn. So sánh: `to-so-sanh.png`, chụp trong game thật. `a.css` và `b.css` là số chạy được: chèn sau `kieu.mjs` là ra đúng hình, khi dựng thật thì chép số vào luật gốc và bỏ `!important`.
+Lead chọn A ngày 2026-12-30, rồi xin đẩy cột vào trong và giảm cỡ chữ: số đang dùng là `a2.css`, mục Lượt 2 ở cuối. So sánh: `to-so-sanh.png`, chụp trong game thật. `a.css` và `b.css` là số chạy được: chèn sau `kieu.mjs` là ra đúng hình, khi dựng thật thì chép số vào luật gốc và bỏ `!important`.
 
 Số tính theo khung 1920 x 1080, điện thoại theo CSS px. Vị trí là góc trái trên. Điện thoại cộng thêm `env(safe-area-inset-left)` vào x như hiện nay, bản thử chưa cộng.
 
@@ -18,3 +18,18 @@ Số tính theo khung 1920 x 1080, điện thoại theo CSS px. Vị trí là g�
 - B trên điện thoại xếp mục phụ thành lưới hai cột (184 và 130, màn thấp 160 và 110). Phím và tay cầm phải đi được trái phải: `benHome` nhận sẵn hàng nhiều nút.
 - B chưa có ván lưu thì cụm mục vẫn neo đáy, khoảng trống phía trên dài thêm một dòng.
 - Đã đo ở sáu trạng thái: chữ không chạm lòng bình kính, không tràn màn, vùng bấm không chồng nhau.
+
+## Lượt 2 (`a2.css`, trước và sau: `to-luot-2.png`)
+
+| | 1920 x 1080 | 844 x 390 | 750 x 260 |
+|---|---|---|---|
+| Mép trái cột (x) | 250 | 84 | 76 |
+| Logo y, rộng | 305, 560 | 46, 270 | 9, 190 |
+| Mục chính y, cỡ chữ | 462, 45 | 107, 25 | 42, 21 |
+| Dòng phụ cỡ chữ | 22 | 14 | 13, cùng hàng |
+| Mục phụ y dòng đầu, cỡ chữ | 582, 31 | 172, 18 | 82, 17 |
+| Vùng bấm cao | 58 | 44 | 40 |
+
+- Màn rộng hơn 16:9: x cộng thêm 70% phần dư mỗi bên, để cột vẫn ở giữa khoảng trống.
+- Tai thỏ: x lấy số lớn hơn giữa số trong bảng và 44 cộng tai thỏ, không cộng dồn.
+- 750 x 260: dòng phụ dài thì xuống hai hàng, ngắt đều, dừng trước nắp bình.
