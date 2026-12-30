@@ -489,6 +489,13 @@ export const tenGon = (ten) => ten.replace(/^Hàng (.)/, (_, c) => c.toUpperCase
 function hangCho(g, x, y, v, rong) {
   thanhKienNhan(g, x + 16, y - 5, rong - (nac(v.ti) === 1 ? 68 : 32), v.ti);
 }
+function duoiNutViec(canvas, w, h, khe) {
+  const nut = canvas?.getBoundingClientRect && globalThis.document?.querySelector('.dt button.viec')?.getBoundingClientRect();
+  if (!nut?.width) return null;
+  const c = canvas.getBoundingClientRect(), k = SCREEN_W / c.width;
+  return { x: (nut.right - c.left) * k - w, y: Math.min((nut.bottom - c.top) * k + khe, SCREEN_H - h) };
+}
+
 function theViecDt(g, x, y, v) {
   nen(g, x, y, THE_DT, 92);
   chu(g, v.ten, x + 14, y + 22, { dam: 700 });
@@ -780,7 +787,10 @@ export function veChuCang(g, cam, ctx, tauO, tayO = null, duoiNguoi = (ve) => ve
     const yDt = cho === 'waste' ? o.y - 92 * f : cho === 'cooling' ? o.y - 130 : y; // chừa dòng gợi ý và thẻ Menu ở đáy
     return { x, y, yDt, w };
   })();
-  const giuCho = dt && choViec && xep(trongMan(choViec.x, choViec.w), choViec.yDt, choViec.w, 92 * fThe);
+  // Bảng mở khóa trên điện thoại nằm ở cạnh phải ngay dưới nút đang giữ, không đè sàn (Art Lead, GD-210). Không đo được nút thì đứng cạnh dock.
+  const duoi = dt && m.the?.cho === 'dock' ? duoiNutViec(g.canvas, choViec.w, 92 * fThe, 4 * px) : null;
+  if (duoi) chan.push({ l: duoi.x, t: duoi.y, r: duoi.x + choViec.w, b: duoi.y + 92 * fThe });
+  const giuCho = duoi ?? (dt && choViec && xep(trongMan(choViec.x, choViec.w), choViec.yDt, choViec.w, 92 * fThe));
   // Điện thoại đang hiện bảng mở khóa: đơn của dock đó thu về nhãn nhỏ, bỏ dòng chữ đỏ, khỏi chồng ba thứ lên nhau (GD-210).
   const moKhoa = dt && m.the?.cho === 'dock' ? m.the.i : null;
   const gan = dt ? tauTrongTam(m, t) : null;
