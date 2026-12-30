@@ -102,9 +102,12 @@ export function dung(mo, lam = {}) {
   const cv = el('canvas');
   Object.assign(cv.style, { position: 'absolute', inset: '0', width: '100%', height: '100%' });
   let cuoi = giamChuyenDong(), bamRoi = false; // cuoi: đang ở khung cuối
-  const bam = () => { if (cuoi || bamRoi) lam.tiepCanh?.(); else bamRoi = true; }; // hình không về thì bấm hai lần vẫn đóng được
+  const bam = () => { if (cuoi || bamRoi) lam.tiepCanh?.(); else { bamRoi = true; hien(); } }; // hình không về thì bấm hai lần vẫn đóng được
   const tiep = laFocus(nut({ chu: 'Tiếp', phim: 'E', phimTat: true, chinh: true, lam: bam, khoa: 'tiep' }));
   tiep.dataset.space = '1';
+  const hien = () => { tiep.style.visibility = ''; };
+  // Trên điện thoại nút che vòi hãm, nên chờ trạm đứng yên mới hiện (Art, GD-212). Chạm chỗ nào cũng vẫn bỏ qua được.
+  if (laDtMay() && !cuoi) tiep.style.visibility = 'hidden';
   Object.assign(tiep.style, { position: 'absolute', right: '48px', bottom: '48px' });
   const e = el('div', 'ui-neo', [cv, tiep]);
   if (laDtMay()) { e.classList.add('dt-anh'); napManhDt(); } // nút Tiếp cùng khung dt-nut-* với các nút điện thoại
@@ -121,11 +124,12 @@ export function dung(mo, lam = {}) {
       tu ??= luc;
       const t = cuoi || bamRoi ? bo.B.dai : (luc - tu) / 1000; // hết phim thì tàu vẫn nhún theo t
       ve(g, bo, t);
+      if (t >= bo.L.xa.x.at(-1)[0]) hien();
       cuoi ||= t >= bo.B.dai;
       requestAnimationFrame(khung);
     };
     requestAnimationFrame(khung);
-  }).catch((loi) => { cuoi = true; console.warn(`cảnh C1.2 thiếu hình: ${loi.message}`); });
+  }).catch((loi) => { cuoi = true; hien(); console.warn(`cảnh C1.2 thiếu hình: ${loi.message}`); });
   return e;
 }
 
