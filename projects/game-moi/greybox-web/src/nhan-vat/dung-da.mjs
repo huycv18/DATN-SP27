@@ -24,6 +24,7 @@ export const RIENG_DA = {
     ngoai: { khop: { goi: [-0.114, 0.262, -0.016] }, bung: [0, 0.5, 0.1] },
   },
   ingrid: { tram: { tayRoi: true, bung: [0, 0.45, 0.11] } }, // NPC (GD-182)
+  linh: { tram: { vay: 0.66, vayDai: 0.28 } }, // áo khoác xòe tới gối, theo chân tăng đều từ đai tới gấu
   mei: { // vay: bốn xương váy trước, sau, hai bên. duoiToc: đuôi tóc nảy
     tram: { vay: 0.6, duoiToc: [0, 0.93, -0.01] },
     ngoai: { vay: 0.59 },
@@ -77,7 +78,7 @@ function manhNguoi(k, id, bo, so, cho, xuong, rieng) {
   const than = trongThan(cho, rieng.bung);
   // Váy: càng xuống gấu càng theo bốn xương váy, chia theo hướng quanh người.
   const vay = rieng.vay && ((x, y, z) => {
-    const t = em((rieng.vay - y) / 0.09);
+    const t = rieng.vayDai ? Math.max(0, Math.min(1, (rieng.vay - y) / rieng.vayDai)) : em((rieng.vay - y) / 0.09);
     const L = Math.hypot(x, z * 1.2) || 1;
     const w = Object.entries(VAY).map(([ten, [ux, uz]]) => [ten, Math.max(0, (x * ux + z * 1.2 * uz) / L) ** 2]);
     return [['hong', 1 - t], ...w.filter((q) => q[1] > 0).map(([ten, q]) => [ten, q * t])];
@@ -99,6 +100,7 @@ function manhNguoi(k, id, bo, so, cho, xuong, rieng) {
       if (/^ngon-cai/.test(ten)) return mot(`ngonCai${b}`);
       if (/^(vien-)?de-?[PT]$/.test(ten)) return trongGiay(cho, b);
     }
+    if (/^khuyu[PT]$/.test(khop)) return mot(`cangTay${khop.at(-1)}`); // đồ cầm trên một tay (máy bảng của Linh)
     if (ten === 'co') return theoDoc('dau', [[cho.co[1] + 0.03, 0.02, 'co']]);
     if (khop !== 'than') return mot(khop); // dau, lung
     if (!CUNG.test(ten)) return than;

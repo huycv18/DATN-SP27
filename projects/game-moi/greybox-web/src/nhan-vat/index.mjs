@@ -180,6 +180,14 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
         await nghi();
         chup(id, bo, DANG_THANG, { yawDeg: 45, pitchDeg: 45, px: 64, vien: 1, da });
       }
+      for (const npcId of Object.keys(NPC_3D)) { // NPC trên trạm (GD-182): không để vào trạm mới dựng hai người trong một khung
+        if (!anh[HINH(npcId, 'tram')]) continue;
+        await nghi();
+        lay(npcId, 'tram', true);
+        await gl.compileAsync(canh, ong);
+        await nghi();
+        chup(npcId, 'tram', DANG_THANG, { yawDeg: 45, pitchDeg: 45, px: 64, vien: 1, da: true });
+      }
     },
     get xuong() { return xuong; },
     set xuong(v) { xuong = v; },
@@ -188,7 +196,7 @@ export async function taoNhanVat({ makeCanvas, thuVien = () => import('../../thu
     chamSan: 0, // số lần chân đã chạm sàn, cho tiếng bước
     hang: null, // chỗ thùng hàng đang bưng { truoc, cao }, u. null: bản khối rời, màn cảng dùng số cũ
     nhap: 0, // u, người đang nhô lên (dương) hay hụp xuống lúc lơ lửng, cho bóng dưới chân. Chỉ bản có xương
-    coNPC: (id) => !!anh[HINH(id, 'tram')],
+    coNPC: (id) => !mat && !!anh[HINH(id, 'tram')], // mất WebGL thì về hình 2D
     doNPC: (id) => doNPCs[id] ?? null,
     /** NPC đi lại trên trạm (GD-182), luôn là bản có xương. viec: [tên khung, giây] của việc đang làm. Trả tấm đã chép ra canvas riêng { anh, canh, x, y }, không đụng this.hinh của người chơi. */
     veNPC(g, cam, pl, time, { id, so, viec = null, yen = false, quayDau = 0 }) {

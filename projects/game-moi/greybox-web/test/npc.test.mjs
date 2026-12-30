@@ -37,7 +37,7 @@ test('tắt công tắc hay không có model: Ingrid đứng yên và vẫn ch�
 
 test('10 phút: đi và về, không ra ngoài sàn, không đứng chắn chỗ bấm, không đi quá tốc độ', () => {
   const ctx = tao(DU());
-  const san = tram.taoSan(DU(), new Set([MA]));
+  const san = tram.taoSan(DU(), new Set(Object.keys(SINH_HOAT)));
   let cu = viTriNPC(ctx, MA);
   let dung = 0;
   let vong = 0;
@@ -133,4 +133,57 @@ test('người chơi đứng chắn đường: vòng qua hay đứng chờ, khô
     for (let i = 0; i < 300 / DT; i++) { buoc(ctx); xa = Math.max(xa, u(n(), nha())); if (xa > 2 && u(n(), nha()) < 0.05) ve++; }
     assert.ok(xa > 2 && ve, `kẹt sau khi người chơi đi, xa nhất ${xa.toFixed(1)} u`);
   }
+});
+
+test('cả hai 10 phút: Linh đi và về, không ai đứng chung chỗ, gặp nhau thì dừng nhìn nhau', () => {
+  const ctx = tao(DU());
+  const san = tram.taoSan(DU(), new Set(Object.keys(SINH_HOAT)));
+  const LINH = 'NPC-LINH';
+  const nhaL = tram.NPC[LINH].cho;
+  let cu = viTriNPC(ctx, LINH);
+  let dung = 0, vong = 0, xaNha = false, chung = 0, dai = 0;
+  for (let i = 0; i < 600 / DT; i++) {
+    buoc(ctx);
+    const p = viTriNPC(ctx, LINH), q = viTriNPC(ctx, MA);
+    assert.ok(tram.diDuoc(san, ...p), `Linh ra ngoài sàn ở ${p}`);
+    const d = u(cu, p);
+    assert.ok(d <= SINH_HOAT[LINH].toc * DT + 1e-6, `${d / DT} u/s`);
+    dung = d < 1e-4 ? dung + DT : 0;
+    if (dung > 2 && u(p, nhaL) > 0.05) for (const [id, { e }] of Object.entries(tram.PHONG)) assert.ok(u(p, e) >= 0.8, `Linh đứng cách chỗ bấm ${id} ${u(p, e).toFixed(2)} u`);
+    chung = u(p, q) < 0.6 ? chung + DT : 0;
+    dai = Math.max(dai, chung);
+    if (u(p, nhaL) > 1) xaNha = true;
+    if (xaNha && u(p, nhaL) < 0.05) { vong++; xaNha = false; }
+    cu = p;
+  }
+  assert.ok(vong >= 3, `Linh chỉ ${vong} vòng`);
+  assert.ok(dai <= 2, `hai người chồng nhau ${dai.toFixed(1)} s`);
+});
+
+test('gặp nhau: cả hai đứng 3 giây rồi đi tiếp; tối có phiên bán Linh ở bàn liên lạc', () => {
+  const ctx = tao(DU());
+  const LINH = 'NPC-LINH';
+  let gap = false;
+  for (let i = 0; i < 900 / DT && !gap; i++) {
+    buoc(ctx);
+    const p = viTriNPC(ctx, LINH), q = viTriNPC(ctx, MA);
+    if (u(p, q) < 1.2 && u(p, tram.NPC[LINH].cho) > 0.3) {
+      buoc(ctx, {}, 5);
+      const a = viTriNPC(ctx, LINH), b = viTriNPC(ctx, MA);
+      buoc(ctx, {}, 2 / DT);
+      gap = u(a, viTriNPC(ctx, LINH)) < 1e-6 && u(b, viTriNPC(ctx, MA)) < 1e-6;
+      if (gap) { buoc(ctx, {}, 100 / DT); }
+    }
+  }
+  assert.ok(gap, '15 phút không lần nào gặp mà dừng');
+  const toi = tao(DU({ phase: 'evening' }));
+  for (let i = 0; i < 300 / DT; i++) { buoc(toi); assert.ok(u(viTriNPC(toi, LINH), tram.NPC[LINH].cho) < 0.05, 'Linh rời bàn lúc có phiên bán'); }
+});
+
+test('bật mặc định cả hai, không dựng được 3D thì không ai đi lại', async () => {
+  const { dangDong } = await import('../src/tram/npc.mjs');
+  const nv = (co) => ({ render: { nhanVat: { coNPC: () => co } } });
+  assert.deepEqual([...dangDong(nv(true))].sort(), ['NPC-INGRID', 'NPC-LINH']);
+  assert.equal(dangDong(nv(false)).size, 0);
+  assert.equal(dangDong({ render: {} }).size, 0);
 });

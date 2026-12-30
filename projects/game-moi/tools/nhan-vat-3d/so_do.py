@@ -14,6 +14,7 @@ KHUNG = {
     "mei-ngoai": dict(tranh="chinh/goc-mei-ngoai-v1.png", tren=0, lech=(0, 0, 0), giua=(390, 1218, 1590), dinh=182, cao=556),
     "mei-tram": dict(tranh="chinh/goc-mei-trong-v1.png", tren=0, lech=(0, 0, 0), giua=(391, 1190, 1591), dinh=182, cao=556),
     "ingrid-tram": dict(ra="ingrid-3d", latN=150, coLe=((1690, 95, 1870, 742), (96, 604)), tranh="../nguoi/chinh/turnaround-ingrid-v6.png", tren=0, lech=(0, 0, 0), giua=(332, 1092, 1454), dinh=182, cao=556),
+    "linh-tram": dict(ra="linh-3d", latN=100, tranh="../nguoi/chinh/turnaround-linh-v6.png", tren=0, lech=(0, 0, 0), giua=(425, 1176, 1559), dinh=172, cao=647),
 }
 # net: kẻ nét mực ở hai mép vòng màu trơn (tron). phong: nở khối ra mấy px. dich: xê khối [x, y, z] px. cheDoi: che cả hai tay.
 # doiXung: góc nào thì lấp chỗ che bằng nét của nửa bên kia.
@@ -29,6 +30,7 @@ KHOP = {
     "mei-ngoai": dict(vai=(350, 292, 1221), khuyu=(342, 358, 1219), hong=(369, 415, 1221), goi=(366, 543, 1214), dau=(390.5, 262, 1224)),
     "mei-tram": dict(vai=(349, 292, 1190), khuyu=(340, 354, 1188), hong=(368, 405, 1192), goi=(365, 537, 1187), dau=(391, 254, 1190)),
     "ingrid-tram": dict(vai=(213, 322, 1108), khuyu=(172, 408, 1106), hong=(270, 572, 1096), goi=(250, 656, 1082), dau=(332, 245, 1085)),
+    "linh-tram": dict(vai=(372, 300, 1178), khuyu=(350, 386, 1178), hong=(405, 482, 1174), goi=(405, 655, 1174), dau=(425, 246, 1178)),
 }
 
 TAY_CHE_VN = [(1000, 170), (1050, 170), (1110, 176), (1150, 200), (1160, 260), (1146, 312), (1114, 345), (1112, 400), (1100, 440), (1112, 500), (1104, 552), (1055, 552), (1048, 440), (1026, 370), (1000, 300)]
@@ -465,7 +467,64 @@ for _o in INGRID_TRAM:
         _o["va"] = True
         _o["che"].pop("N")  # tay đã được vẽ đè trên bản tranh vá
 KHUNG["ingrid-tram"]["va"] = INGRID_VA
-BO = {"ingrid-tram": INGRID_TRAM, "viet-ngoai": VIET_NGOAI, "viet-tram": VIET_TRAM, "niamh-ngoai": NIAMH_NGOAI, "niamh-tram": NIAMH_TRAM, "jonas-ngoai": JONAS_NGOAI, "jonas-tram": JONAS_TRAM, "mei-ngoai": MEI_NGOAI, "mei-tram": MEI_TRAM}
+# Linh (GD-182), tranh xoay v6 đã duyệt. Góc nghiêng trong tranh quay trái. Máy bảng là khối rời trên cẳng tay phải.
+AO_L, VIEN_L, KHAN_L, DA_L, TOC_L, DAI_L = "#EBDDD8", "#A083C4", "#A78ECB", "#F9CBA8", "#735452", "#7C6F80"
+_TAY_N = [(1158, 292), (1198, 292), (1198, 525), (1158, 525)]
+_DUOI_N = [(1130, 294), (1164, 294), (1164, 456), (1130, 456)]
+_DUOI_T = [(460, 296), (500, 296), (500, 450), (460, 450)]
+_BANG_T = [(318, 416), (388, 416), (388, 506), (318, 506)]
+LINH_TRAM = [
+    dict(ten="than", phang=1, khongBat=2, khop="than", mu=2.3, vien=3, mau=AO_L,
+         T="285:385-465 300:381-469 325:383-467 345:387-463 365:390-458 388:388-461",
+         N="285:1138-1200 300:1136-1200 325:1133-1196 345:1136-1190 365:1135-1190 388:1132-1193",
+         S="285:1515-1600 325:1515-1600 345:1521-1594 365:1524-1590 388:1522-1592",
+         che=dict(T=[_DUOI_T], N=[_TAY_N, _DUOI_N])),
+    dict(ten="dai", phang=1, khongBat=2, khop="than", mu=2.4, vien=2, phong=2.5, bo=.05, mau=DAI_L,
+         T="366:388-458 382:387-459", N="366:1131-1196 382:1130-1198", S="366:1522-1591 382:1521-1592", che=dict(T=[_DUOI_T], N=[_TAY_N, _DUOI_N])),
+    dict(ten="vay", phang=1, khongBat=2, khop="than", mu=2.2, vien=3, bo=.03, mau=AO_L, doiXung="T",
+         T="382:387-461 420:374-474 460:360-488 500:349-501 540:338-514 565:331-520 574:342-510",
+         N="382:1132-1192 420:1128-1207 460:1123-1222 500:1117-1234 540:1111-1246 565:1108-1253 574:1122-1240",
+         S="382:1522-1592 420:1505-1610 460:1491-1624 500:1478-1637 540:1468-1649 565:1461-1656 574:1475-1642",
+         che=dict(T=[_BANG_T, [(496, 440), (532, 440), (532, 528), (496, 528)], _DUOI_T], N=[_TAY_N, _DUOI_N],
+                  S=[[(1606, 424), (1668, 424), (1668, 508), (1606, 508)], [(1456, 440), (1482, 440), (1482, 526), (1456, 526)]])),
+    dict(ten="gau-vay", tron="timLinh", net=1, khongBat=2, khop="than", mu=2.2, bo=.02, phong=1.5, T="563:330-521 577:338-513", N="563:1108-1253 577:1116-1245"),
+    dict(ten="khan-choang", phang=1, khongBat=2, khop="than", mu=2.3, vien=3, bo=.2, mau=KHAN_L,
+         T="262:390-460 270:374-476 282:357-492 295:346-501 305:343-503 314:343-500 322:346-494",
+         N="262:1158-1205 275:1144-1211 290:1131-1216 300:1127-1218 310:1129-1213 322:1150-1205",
+         S="262:1530-1590 272:1503-1615 285:1485-1630 300:1473-1641 315:1470-1641 328:1482-1628",
+         che=dict(N=[[(1163, 300), (1197, 300), (1197, 332), (1163, 332)]])),
+    dict(ten="duoi-khan", phang=1, khongBat=2, khop="than", mu=2.8, vien=3, bo=.15, mau=KHAN_L, boVe="S",
+         T="298:463-495 340:461-497 390:461-497 440:462-497 448:468-494", N="298:1135-1163 340:1134-1163 390:1133-1163 448:1134-1162"),
+    dict(ten="co-ao", phang=1, khongBat=2, khop="than", mu=2.3, vien=2, bo=.1, mau=AO_L,
+         T="247:401-445 262:399-447", N="247:1158-1198 262:1154-1200", S="247:1534-1582 262:1532-1584"),
+    dict(ten="co", tron="daLinh", khongBat=2, khop="dau", mu=2.1, T="236:415-437 252:414-438", N="236:1164-1188 252:1160-1190"),
+    dict(ten="dau", phang=1, khongBat=2, khop="dau", mu=2.2, vien=2, bo=.1, mau=dict(T=TOC_L, N=TOC_L, S=TOC_L),
+         T="180:408-444 190:402-450 200:400-452 215:401-451 230:403-449 238:411-441 246:417-434",
+         N="182:1162-1200 190:1154-1210 200:1153-1214 215:1150-1218 225:1152-1218 235:1157-1212 240:1163-1200 246:1168-1192",
+         S="184:1540-1578 195:1532-1584 215:1530-1588 230:1534-1582 240:1546-1572",
+         che=dict(T=[[(380, 198), (406, 198), (406, 236), (380, 236)], [(445, 198), (472, 198), (472, 236), (445, 236)]], N=[[(1171, 199), (1214, 199), (1214, 232), (1171, 232)]])),
+    dict(ten="quai-tai", tron="khanLinh", khongBat=2, khop="dau", mu=2.4, bo=.3, T="168:422-430 171:414-438 176:405-447 186:398-453 200:395-456", N="168:1180-1186 171:1176-1190 176:1173-1194 200:1178-1196"),
+    dict(ten="tai-nghe", phang=1, khongBat=2, khop="dau", doi=1, mu=2.2, vien=3, bo=.5, mau=KHAN_L,
+         T="199:389-401 204:386-405 215:384-406 227:386-405 233:392-400", N="199:1181-1202 204:1173-1210 215:1170-1214 227:1173-1209 233:1183-1200"),
+    dict(ten="tay-tren", phang=1, cheDoi=1, khongBat=2, khop="vai", doi=1, mu=2.15, vien=3, bo=.3, mau=AO_L,
+         T="292:357-386 300:355-385 330:348-380 360:343-372 392:336-364",
+         N="292:1162-1197 330:1164-1195 360:1165-1194 392:1164-1193", che=dict(T=[[(300, 260), (400, 260), (400, 300), (300, 322)]])),
+    dict(ten="tay-duoi", phang=1, khongBat=2, khop="khuyu", doi=1, mu=2.15, vien=3, bo=.3, mau=AO_L,
+         T="378:338-366 420:329-354 450:322-349 464:320-348", N="378:1164-1193 420:1164-1191 450:1163-1190 464:1162-1190", che=dict(T=[_BANG_T])),
+    dict(ten="co-tay", tron="timLinh", net=1, khongBat=2, khop="khuyu", doi=1, mu=2.2, phong=2.5, bo=.1, T="450:321-350 466:319-349", N="450:1162-1191 466:1161-1191"),
+    dict(ten="ban-tay", phang=1, khongBat=2, khop="khuyu", doi=1, mu=2.5, vien=2, mau=DA_L,
+         T="464:321-347 478:319-346 492:321-347 505:327-345 516:333-342", N="464:1166-1185 480:1161-1185 500:1160-1183 515:1164-1180 522:1168-1176",
+         che=dict(T=[[(342, 418), (388, 418), (388, 498), (342, 498)]])),
+    dict(ten="may-bang", phang=1, khongBat=2, khop="khuyuP", mu=6, vien=2, bo=.4, mau="#4A4B66", boVe="N",
+         T="421:340-384 432:338-385 488:338-384 498:342-382", N="421:1158-1170 498:1158-1170"),
+    dict(ten="dui", phang=1, khongBat=2, khop="hong", doi=1, mu=2.2, vien=3, bo=.2, mau=AO_L,
+         T="470:390-423 560:387-424 590:386-424 630:389-421 662:392-418", N="470:1150-1198 560:1146-1200 590:1147-1199 630:1151-1195 662:1156-1192"),
+    dict(ten="ong", phang=1, khongBat=2, khop="goi", doi=1, mu=2.2, vien=2, bo=.2, mau=[(778, AO_L), (790, DA_L), (9999, VIEN_L)],
+         T="652:391-419 690:395-416 730:398-414 765:399-412 778:397-414 788:398-413", N="652:1155-1193 690:1159-1188 730:1164-1184 765:1167-1182 778:1164-1186 788:1164-1186"),
+    dict(ten="giay", phang=1, khongBat=2, khop="goi", doi=1, mu=2.5, vien=2, mau=VIEN_L,
+         T="786:397-413 795:394-414 805:392-416 812:392-416 819:396-412", N="786:1162-1188 795:1152-1192 800:1146-1193 807:1142-1192 813:1143-1186 819:1150-1178"),
+]
+BO = {"linh-tram": LINH_TRAM, "ingrid-tram": INGRID_TRAM, "viet-ngoai": VIET_NGOAI, "viet-tram": VIET_TRAM, "niamh-ngoai": NIAMH_NGOAI, "niamh-tram": NIAMH_TRAM, "jonas-ngoai": JONAS_NGOAI, "jonas-tram": JONAS_TRAM, "mei-ngoai": MEI_NGOAI, "mei-tram": MEI_TRAM}
 # Khăn vai rời của Việt: vùng vẽ ở góc trước. lech: mũi khăn trong tranh lệch khỏi trục người mấy px. Khăn của Niamh liền thân, nằm trong nét vẽ của "than".
 KHAN = {
     "viet-ngoai": dict(T=(126, 158, 334, 268), lech=8, mau="#FE872A", Tp=[(148, 172), (172, 162), (200, 180), (231, 184), (262, 180), (288, 163), (310, 174), (318, 182), (231, 260), (140, 187)]),

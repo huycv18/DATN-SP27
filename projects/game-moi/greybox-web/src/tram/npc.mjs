@@ -1,4 +1,4 @@
-// GD-182: NPC 3D đi lại trên trạm, sau công tắc ?npc3d=1. Tắt thì trạm y như cũ. Vị trí không lưu vào ván.
+// GD-182: NPC 3D đi lại trên trạm, bật mặc định, ?npc3d=0 để tắt. Tắt hay máy không dựng được 3D thì trạm y như cũ. Vị trí không lưu vào ván.
 // Luật: gdd/he-thong/ho-so-nhan-vat.md mục 2b.2. Mọi số ở đây là PROPOSED.
 import { NPC, PHONG, choNPC, sangTranh, tuTranh, timDuong, diTheoDuong, xoayBo, chanQuanh } from './index.mjs';
 import { mucTieu } from '../game/muc-tieu.mjs';
@@ -15,10 +15,24 @@ export const SINH_HOAT = {
     nhin: { gan: 2, xa: 2.5, goc: 70 }, // u, u, độ: quay đầu theo người chơi
     sauNoi: 1, // s đứng thêm sau khi đóng thoại
   },
+  'NPC-LINH': {
+    id: 'linh',
+    toc: 1.4,
+    lam: [25, 45],
+    diSau: [60, 90],
+    dung: [6, 12],
+    cho: [[600, 620], [840, 420], [610, 300]], // px tranh: bàn bản đồ, bảng phía bắc, Xưởng
+    nhin: { gan: 2, xa: 2.5, goc: 70 },
+    sauNoi: 1,
+    toiOBan: true, // tối có phiên bán: ở bàn liên lạc, không đi vòng
+    ngoai: 4, // s: đang đi thì cứ chừng này ngoái nhìn một bên 0,6 s
+  },
 };
+// Hai người gặp nhau: dừng nhìn nhau. u, s, s.
+const GAP = { gan: 1.2, nhin: 3, nghi: 60 };
 
-/** Những NPC đang đi lại: bật công tắc và có model. Còn lại đứng yên bằng hình 2D và chặn đường như cũ. */
-export const dangDong = (ctx) => new Set(ctx.npc3d ?? /[?&]npc3d=1/.test(globalThis.location?.search ?? '') ? Object.keys(SINH_HOAT).filter((ma) => ctx.render?.nhanVat?.coNPC?.(SINH_HOAT[ma].id)) : []);
+/** Những NPC đang đi lại: công tắc không tắt và có model. Còn lại đứng yên bằng hình 2D và chặn đường như cũ. */
+export const dangDong = (ctx) => new Set(ctx.npc3d ?? !/[?&]npc3d=0/.test(globalThis.location?.search ?? '') ? Object.keys(SINH_HOAT).filter((ma) => ctx.render?.nhanVat?.coNPC?.(SINH_HOAT[ma].id)) : []);
 
 // Người chơi đứng chắn: còn cách GAN_NGUOI thì vòng qua vùng TRANH quanh họ, không có đường vòng thì đứng chờ. u, s.
 const [GAN_NGUOI, TRANH, CHO_LAU] = [0.75, 0.55, 5];
@@ -31,9 +45,9 @@ function moi(ctx, ma) {
   if (!nha) return null;
   const huong = NPC[ma].lat ? 1 : -1; // hướng mặt lúc đứng việc, như hình 2D
   return {
-    ...tuTranh(...nha), faceX: huong * Math.SQRT1_2, faceZ: huong * Math.SQRT1_2, nhinX: huong * Math.SQRT1_2, nhinZ: huong * Math.SQRT1_2,
+    ma, ...tuTranh(...nha), faceX: huong * Math.SQRT1_2, faceZ: huong * Math.SQRT1_2, nhinX: huong * Math.SQRT1_2, nhinZ: huong * Math.SQRT1_2,
     nha: tuTranh(...nha), duong: [], v: 0, vx: 0, vz: 0, mode: 'normal',
-    viec: 'lam', gio: 0, doi: 0, con: giua(SINH_HOAT[ma].lam), daLam: 0, nguong: giua(SINH_HOAT[ma].diSau), han: 0, noi: 0, dau: 0, gan: false, xem: 0, hoi: false,
+    viec: 'lam', gio: 0, doi: 0, con: giua(SINH_HOAT[ma].lam), daLam: 0, nguong: giua(SINH_HOAT[ma].diSau), han: 0, noi: 0, dau: 0, gan: false, xem: 0, hoi: false, gap: 0, hetGap: -GAP.nghi,
   };
 }
 
@@ -93,9 +107,18 @@ const veNha = (st, n, toc) => {
   return n;
 };
 
+/** Hai người tới gần nhau thì cùng dừng, quay mặt nhìn nhau. */
+function gapNhau(a, b) {
+  const d = Math.hypot(b.x - a.x, b.z - a.z);
+  if (d >= GAP.gan || d < 0.05 || (!a.duong.length && !b.duong.length) || a.noi || b.noi || a.gio - a.hetGap < GAP.nghi || b.gio - b.hetGap < GAP.nghi) return;
+  for (const [n, k] of [[a, b], [b, a]]) Object.assign(n, { gap: GAP.nhin, hetGap: n.gio + GAP.nhin, nhinX: (k.x - n.x) / d, nhinZ: (k.z - n.z) / d });
+}
+
 /** Một bước sinh hoạt. me: người chơi ở trạm. */
 export function buocNPC(ctx, st, me, dt) {
   const so = soBuoc(ctx);
+  const ds = [...dangDong(ctx)].map((ma) => cua(ctx, ma)).filter(Boolean);
+  if (ds.length === 2) gapNhau(...ds);
   for (const ma of dangDong(ctx)) {
     const n = cua(ctx, ma);
     if (!n) continue;
@@ -109,18 +132,25 @@ export function buocNPC(ctx, st, me, dt) {
     const xaToi = Math.hypot(me.x - n.x, me.z - n.z);
     n.gan = n.gan ? xaToi < S.nhin.xa : xaToi < S.nhin.gan;
     const veToi = Math.atan2(me.x - n.x, -(me.z - n.z));
-    const dichDau = n.gan && !n.noi ? Math.max(-1, Math.min(1, lechGoc(veToi - Math.atan2(n.faceX, -n.faceZ)) / (S.nhin.goc * Math.PI / 180))) * (S.nhin.goc * Math.PI / 180) : 0;
+    const ngoai = S.ngoai && n.v > 0.1 && n.gio % S.ngoai < 0.6 ? (Math.floor(n.gio / S.ngoai) % 2 ? 0.8 : -0.8) : 0; // rad, ngoái nhìn một bên lúc đi
+    const dichDau = n.gan && !n.noi ? Math.max(-1, Math.min(1, lechGoc(veToi - Math.atan2(n.faceX, -n.faceZ)) / (S.nhin.goc * Math.PI / 180))) * (S.nhin.goc * Math.PI / 180) : ngoai;
     n.dau += (dichDau - n.dau) * Math.min(1, dt / 0.1); // tới nơi trong khoảng 0,3 giây
 
     if (n.noi > 0) {
       n.noi = Math.max(0, n.noi - dt);
       n.v = 0;
       if (xaToi > 0.05) Object.assign(n, { nhinX: (me.x - n.x) / xaToi, nhinZ: (me.z - n.z) / xaToi });
+    } else if (n.gap > 0) { // đang nhìn người kia, việc đang dở để nguyên
+      n.gap = Math.max(0, n.gap - dt);
+      n.v = 0;
+      const q = n.duong[0] && tuTranh(...n.duong[0]), h = (NPC[ma].lat ? 1 : -1) * Math.SQRT1_2;
+      const l = q ? Math.hypot(q.x - n.x, q.z - n.z) || 1 : 1;
+      if (!n.gap) Object.assign(n, q ? { nhinX: (q.x - n.x) / l, nhinZ: (q.z - n.z) / l } : { nhinX: h, nhinZ: h });
     } else {
       // Ở buồng ngủ đông thì chỉ đứng. Cuối ngày về phòng mình nghỉ. Dấu mục tiêu chỉ vào phòng thì chờ ở chỗ làm.
       const oBuong = !ctx.game.rooms[NPC[ma].kh];
       if (!oBuong && n.gio >= n.xem) { const m = mucTieu(ctx); Object.assign(n, { xem: n.gio + 0.5, hoi: m.phong === NPC[ma].kh || m.dich === NPC[ma].kh }); } // hỏi công thức mỗi nửa giây là đủ
-      const cho = !oBuong && ctx.game.phase !== 'sleep' && !n.hoi;
+      const cho = !oBuong && ctx.game.phase !== 'sleep' && !(S.toiOBan && ctx.game.phase === 'evening') && !n.hoi;
       if (!cho && (n.viec === 'di' || n.viec === 'dung')) veNha(st, n, S.toc);
       if (n.duong.length && vuong(n, me) && !(n.doi % 0.5 < dt && vongQua(st, n, me))) {
         n.v = 0;
@@ -165,7 +195,7 @@ export function buocNPC(ctx, st, me, dt) {
 }
 
 /** Việc đang diễn, [tên khung, giây] cho bộ vẽ. */
-export const dienNPC = (ctx, n) => (n.duong.length || n.noi ? null : n.viec === 'dung' ? ['nghiNPC-ingrid', n.gio] : n.viec === 'lam' && ctx.game.rooms.KH05 && ctx.game.phase !== 'sleep' ? ['lamNPC-ingrid', n.gio] : null);
+export const dienNPC = (ctx, n) => (n.duong.length || n.noi || n.gap ? null : n.viec === 'dung' ? [`nghiNPC-${SINH_HOAT[n.ma].id}`, n.gio] : n.viec === 'lam' && ctx.game.rooms[NPC[n.ma].kh] && ctx.game.phase !== 'sleep' ? [`lamNPC-${SINH_HOAT[n.ma].id}`, n.gio] : null);
 
 /** Vẽ một NPC đang đi lại. time: giờ thật, để lúc thoại (game đứng) người vẫn thở. Trả tấm cho giuNguoi, null nếu không vẽ được. */
 export function veNPC3D(ctx, g, cam, ma, me, time) {

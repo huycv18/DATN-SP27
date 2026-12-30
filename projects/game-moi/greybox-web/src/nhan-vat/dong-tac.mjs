@@ -50,6 +50,14 @@ export const NET = {
     lacHong: 4, dauTruoc: 6, vangTay: 0.2,
     thung: { truoc: 0.34, cao: 0.41, tay: [0.195, 0.56, 0.28] },
   },
+  linh: { // NPC (GD-182): bước nhẹ, gọn, tay sát thân
+    nhip: 1.55, rong: 0.8, rongDung: 0.9, mui: 3,
+    nhun: 0.75, lac: 0.01,
+    hong: 4, vai: 6, xoeTay: 3, vungDi: 14, vungChay: 22, ghimP: 0.2, // tay phải ôm máy bảng sát hông
+    nhac: 0.036, treThan: 0.04, nang: 0.7, cam: 1,
+    lacHong: 3, dauTruoc: 7.5,
+    thung: { truoc: 0.27, cao: 0.5, tay: [0.176, 0.67, 0.19] },
+  },
   mei: { // nhún, nhanh: bật lên mỗi bước, đầu quay nhanh và nghiêng
     nhip: 1.18, rong: 0.9, rongDung: 0.95, mui: 0,
     nhun: 1.4, lac: 0.008,
@@ -83,6 +91,11 @@ export const DANG = {
     { nhip: 1.012, quang: 0.84, truoc: 0.4, ha: -0.005, nhun: 0.6, got: 40.849, mui: 16, dui: 20, goi: 62.097, chui: 1.54, gap: 40, doi: 11.75, tre: 0.039, tre2: 0.045, dau: 0.62, dap: 1.029 },
     { nhip: 1.125, quang: 0.6, truoc: 0.32, ha: 0.002, nhun: 0.637, got: 30, mui: -0.384, dui: 16, goi: 81.826, chui: 6.649, gap: 79.071, doi: 18.25, tre: 0.074, tre2: 0.045, dau: 0.642, dap: 0.966 },
     { nhip: 1, quang: 0.934, truoc: 0.307, ha: -0.005, nhun: 0.783, got: 47.813, mui: -8, dui: 41.134, goi: 98.5, chui: 8.97, gap: 84.671, doi: 18.801, tre: 0.05, tre2: 0.062, dau: 0.3, dap: 0.939 },
+  ],
+  linh: [ // chỉ đi ở trạm: số đi của Niamh, hàng đầu bước ngắn và khuỷu gần thẳng
+    { nhip: 1, quang: 0.72, truoc: 0.456, ha: 0.013, nhun: 1.938, got: 57.587, mui: 22, dui: 18, goi: 61.134, chui: 3.751, gap: 12, doi: 8, tre: 0.054, tre2: 0.035, dau: 0.513, dap: 1.035 },
+    { nhip: 1, quang: 0.777, truoc: 0.38, ha: 0.002, nhun: 0.6, got: 30, mui: 2.878, dui: 31.5, goi: 88.267, chui: 5.377, gap: 83.084, doi: 21.25, tre: 0.011, tre2: 0.035, dau: 0.447, dap: 0.973 },
+    { nhip: 1, quang: 0.923, truoc: 0.331, ha: -0.003, nhun: 0.6, got: 47.5, mui: -8, dui: 47.082, goi: 102, chui: 9.5, gap: 90.038, doi: 21.441, tre: 0.018, tre2: 0.035, dau: 0.41, dap: 0.982 },
   ],
   mei: [
     { nhip: 1, quang: 0.84, truoc: 0.48, ha: 0.012, nhun: 1.938, got: 58, mui: 19, dui: 31.25, goi: 69.75, chui: 3, gap: 42, doi: 21.5, tre: 0.005, tre2: 0.032, dau: 0.59, dap: 1.035 },
@@ -474,9 +487,10 @@ export function createDongTac(T, dien = null) {
         const lechVai = ben * van * 0.5;
         // Bả vai: đưa theo tay, nhô lên khi hít vào và lúc chân chạm đất.
         quat(0, sg * 0.16 * lacTay * -ben, ben * (0.02 * tho2 + 0.16 * kSiet + 0.03 * lac * Math.cos(TAU * (buoc - 0.3)) - 0.02 * chay * manh), x[`baVai${ten}`].quaternion);
-        const vaiX = vung * (sg + 0.12 * Math.cos(2 * TAU * (pt - 0.1))) - 0.06 * manh + tron(0, 0.14, chay) * manh + tha * 0.8 + lechVai + tho2 * 0.012;
+        const om = ten === 'P' ? k.ghimP ?? 1 : 1;
+        const vaiX = vung * om * (sg + 0.12 * Math.cos(2 * TAU * (pt - 0.1))) - 0.06 * manh + tron(0, 0.14, chay) * manh + tha * 0.8 + lechVai + tho2 * 0.012;
         const xoe = k.xoeTay * DO * (1 - 0.3 * chay * manh) + xoeThem + 0.02 * tho2 + 0.02 * lacTay * Math.cos(TAU * 2 * (pt - 0.1));
-        const khuyu = -gapTay + Math.cos(TAU * (pt - 0.035 - P('tre') * nhipGiay)) * (P('doi') / 2) * DO * lacTay + Math.min(0.12, tha * 0.7) - xoeThem * 0.8;
+        const khuyu = -tron(9 * DO, gapTay, om) + Math.cos(TAU * (pt - 0.035 - P('tre') * nhipGiay)) * (P('doi') / 2) * DO * lacTay * om + Math.min(0.12, tha * 0.7) - xoeThem * 0.8;
         const w = kep(bam, 0, 1);
         quat(tron(vaiX, d[`vai${ten}`], w), tron(-ben * 0.1, 0, w), tron(ben * xoe, ben * (d.dang + d[`dang${ten}`] + 0.12), w), x[`canhTay${ten}`].quaternion);
         x[`cangTay${ten}`].rotation.set(Math.min(-0.02, tron(khuyu, d[`khuyu${ten}`], w)), 0, 0);

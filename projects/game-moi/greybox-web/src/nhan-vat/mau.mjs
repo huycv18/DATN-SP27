@@ -48,6 +48,9 @@ export const MAU = {
   tocMei: '#85595F', // vật cảnh
   tocMeiSang: '#8F5D66', // vật cảnh
   longMuMei: '#C4C8DE', // vật cảnh
+  daLinh: '#F9CBA8', // vật cảnh
+  timLinh: '#A083C4', // vật cảnh
+  khanLinh: '#A78ECB', // vật cảnh
 };
 export const VIEN = '#1F2238'; // vật cảnh
 export const NGAT = '#FFB0B0'; // vật cảnh
