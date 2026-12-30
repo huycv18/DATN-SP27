@@ -1055,7 +1055,8 @@ Mỗi key một dòng. Giới hạn là số ký tự tối đa của chuỗi g�
 | set.fullscreen | Chế độ màn hình | 16 | UI-51 |
 | set.fullscreen.note | Toàn màn hình thì ẩn thanh của trình duyệt. | 90 | UI-51 |
 | set.fullscreen.denied | Chỗ đang mở game chưa cho toàn màn hình. Mở link bằng Chrome hoặc Edge rồi bấm lại. | 90 | UI-51 |
-| set.fullscreen.ios | Safari trên iPhone không cho game chạy toàn màn hình. | 90 | UI-51 |
+| set.fullscreen.ios_link | Trong Safari, mở menu của ô địa chỉ rồi chọn Ẩn thanh công cụ. | 70 | UI-51 |
+| set.fullscreen.ios_app | Bấm Chia sẻ, chọn Thêm vào Màn hình chính, rồi mở game từ đó. | 70 | UI-51 |
 | set.fullscreen.unsupported | Chỗ đang mở game không cho toàn màn hình. Mở link bằng Chrome hoặc Edge. | 90 | UI-51 |
 | set.brightness | Độ sáng | 12 | UI-51 |
 | set.on | Bật | 6 | UI-51 |
