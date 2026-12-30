@@ -222,16 +222,14 @@ ART-53, 2026-12-24. ENV-51, BNG-101. 3 hình, 127 KB, 216 px mỗi u. File `tam-
 
 ### Scrapmaw hai pha, ba neo, lõi phòng (tạm, từ concept AI)
 
+2026-12-30 (GD-169): trùm vẽ bằng mẫu 3D. `BS-1_p1.webp`, `BS-1_p2.webp` là ảnh chụp từ mẫu, dùng khi máy không dựng được 3D. Chụp lại: `tools/chup-man/scrapmaw-3d.mjs <thư mục ra> pc anh`. Đừng chạy lại `tach_scrapmaw.py`, nó ghi đè hai ảnh này bằng tranh 2D cũ.
+
 ART-53, 2026-12-24. 17 hình, 411 KB. File `tam-concept/D/BS-1_*.webp`, khai báo `tam-concept/D/khai-bao-D-scrapmaw.json`. Nguồn: `art/C/16-concept-art-v2/driftlife/trang-thai/gen/scrapmaw-*`, chỉ đọc. Chạy lại: `python -X utf8 art/C/17-demo-web/tach_scrapmaw.py`. Tờ kiểm: `to-kiem-D-C6-boss.png`, `to-kiem-D-C6-boss-quet.png`, `to-kiem-D-scrapmaw-2.png` cùng thư mục.
 
 | Khóa | `state` | Hình | `pxPerU` |
 |---|---|---|---|
-| `BS-1` | `p1` | Quấn quanh lõi. Gốc xúc tu nam đã đứt nằm sẵn, neo nam còn thì che kín | 70,5 |
-| `BS-1` | `p1_attack` | Quét, càng đỏ | 70,5 |
-| `BS-1` | `transition` | Rời tổ | 70,5 |
-| `BS-1` | `p2`, `p2_attack`, `p2_open`, `p2_stagger` | Ngực đóng, lao húc, ngực mở, khựng vì điện | 99 |
-| `BS-1` | `p2_attack`, `facing: "trai-duoi"` | Lao húc lật ngang, quay xuống trái. Hai hướng quay lên dùng tạm hướng gần nhất | 99 |
-| `BS-1` | `dead` | Lõi vỡ | 99 |
+| `BS-1` | `p1` | Ảnh dự phòng phase 1, thân quấn trụ, không xúc tu | 108 |
+| `BS-1` | `p2` | Ảnh dự phòng phase 2, hai ô bằng nhau: vỏ khép, vỏ mở | 108 |
 | `BS-1:NEO-N`, `BS-1:NEO-S`, `BS-1:NEO-E` | không, `broken` | Tấm neo kèm xúc tu tới thân, tấm neo vỡ. Mỗi neo một hình riêng vì ba tường khác góc | 70,5 |
 | `BS-1:NEO-S` | `cracked` | Neo rạn | 45,8 |
 | `CORE` | không | Lõi phòng đứng riêng | 70,5 |

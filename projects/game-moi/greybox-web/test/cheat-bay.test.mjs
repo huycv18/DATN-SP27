@@ -183,17 +183,3 @@ test('điểm bấm trên World Map đổi đúng về tọa độ map (GD-171)'
   assert.ok(Math.hypot(ra.x - 123, ra.z - 45) < 1e-6, JSON.stringify(ra));
 });
 
-test('Scrapmaw: hình 3D bật tắt ngay lúc đang bay, bản không có phần 3D thì nút khóa', async () => {
-  const v = await moVan('C1.5');
-  diBay(v);
-  assert.ok(v.nut('boss:3d').lyDo);
-  v.ctx.render = { muonTrum3D: true, datTrum3D: (bat = true) => { v.ctx.render.muonTrum3D = bat; } };
-  assert.match(v.nut('boss:3d').chu, /Bật$/);
-  v.bam('boss:3d');
-  assert.match(v.nut('boss:3d').chu, /Tắt$/);
-  v.bam('boss:3d');
-  assert.match(v.nut('boss:3d').chu, /Bật$/);
-  v.bam('boss:3d');
-  assert.equal(traVanThat(v.ctx, v.luu).ok, true);
-  assert.match(v.nut('boss:3d').chu, /Bật$/, 'về ván thật mà hình 3D chưa về mặc định');
-});

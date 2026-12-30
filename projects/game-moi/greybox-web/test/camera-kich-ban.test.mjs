@@ -93,7 +93,8 @@ test('P3: đẩy vào thân, giữ, về; mô phỏng đứng; không quá trầ
       const P = c.proj();
       nhanh = Math.max(nhanh, Math.abs(c.size - cu.size) / DT);
       lia = Math.max(lia, (Math.hypot(P.X(c.x - cu.x, c.z - cu.z), P.Y(c.x - cu.x, c.z - cu.z)) * BASE_SIZE) / c.size / SCREEN_W / DT);
-      if (Math.hypot(c.x - boss.x, c.z - boss.z) < 0.01 && Math.abs(c.size - (cham ? 4.6 : 4.8)) < 0.01) gan += DT;
+      const v = c.toScreen(boss.x, boss.z, 0.8); // cảnh nhắm cao 0,8 u trên thân
+      if (Math.hypot(v.x - SCREEN_W / 2, v.y - SCREEN_H / 2) < 1 && Math.abs(c.size - (cham ? 4.6 : 4.8)) < 0.01) gan += DT;
       cu = { x: c.x, z: c.z, size: c.size };
     }
     assert.equal(dem(), truoc, 'trong cảnh mô phỏng vẫn chạy');
@@ -110,19 +111,18 @@ test('P3: đẩy vào thân, giữ, về; mô phỏng đứng; không quá trầ
   datMayCham(false);
 });
 
-test('P3 có Scrapmaw 3D thì nhắm chỗ xác trượt tới, bản 2D vẫn nhắm chỗ chết', async () => {
-  for (const [ba3, xac, dich] of [[true, { x: 6, z: 5 }, { x: 6, z: 5 }], [false, { x: 6, z: 5 }, { x: 9, z: 7 }], [true, null, { x: 9, z: 7 }]]) {
+test('P3 nhắm chỗ xác trượt tới, chưa chọn được chỗ thì nhắm chỗ chết', async () => {
+  for (const [xac, dich] of [[{ x: 6, z: 5 }, { x: 6, z: 5 }], [null, { x: 9, z: 7 }]]) {
     const { w, c, boss } = await haBoss(true);
-    w.ctx.render.trum3D = { dangVe: ba3 }; // đã nạp mà máy mất WebGL thì trùm vẽ 2D, camera cũng phải nhắm chỗ chết
     Object.assign(boss, { state: 'dead', xac });
     w.step({});
     assert.equal(w.ctx.phim.toiNoi(), false, 'đang lia thì chưa tới');
     for (let i = 0; i < 120; i++) w.step({});
     assert.equal(w.ctx.phim.dang(), 'P3');
     assert.equal(w.ctx.phim.toiNoi(), true);
-    const v = c.toScreen(dich.x, dich.z, ba3 ? 0.8 : 0); // bản 3D: nhắm cao 0,8 u trên xác, cộng nửa phần chỗ chết cao hơn
-    const bu = ba3 ? Math.max(0, c.toScreen(dich.x, dich.z).y - c.toScreen(boss.x, boss.z).y) / 2 : 0;
-    assert.ok(Math.hypot(v.x - SCREEN_W / 2, v.y - SCREEN_H / 2 - bu) < 1, `3D ${ba3}: lệch ${(v.x - SCREEN_W / 2).toFixed(1)} ${(v.y - SCREEN_H / 2).toFixed(1)}`);
+    const v = c.toScreen(dich.x, dich.z, 0.8); // nhắm cao 0,8 u trên xác, cộng nửa phần chỗ chết cao hơn
+    const bu = Math.max(0, c.toScreen(dich.x, dich.z).y - c.toScreen(boss.x, boss.z).y) / 2;
+    assert.ok(Math.hypot(v.x - SCREEN_W / 2, v.y - SCREEN_H / 2 - bu) < 1, `lệch ${(v.x - SCREEN_W / 2).toFixed(1)} ${(v.y - SCREEN_H / 2).toFixed(1)}`);
   }
   datManCham(false);
   datMayCham(false);

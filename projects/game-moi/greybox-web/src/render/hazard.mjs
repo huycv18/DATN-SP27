@@ -219,7 +219,7 @@ export function dauDich(cam, c, screenW, screenH, hud = [], mui = [], canh = nul
 }
 
 function dauLoi(cam, boss, rong, cao, hud, mui) {
-  const { x, z, h } = choLoi(boss, boss);
+  const { x, z, h } = choLoi(boss);
   const p = cam.toScreen(x, z, h);
   const cach = Math.min(p.x, rong - p.x, p.y, cao - p.y);
   const che = !thayTrenMan(p, rong, cao, hud.filter((o) => o.trangBi));

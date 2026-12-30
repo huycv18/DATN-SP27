@@ -2,15 +2,15 @@
 // Chỉ đọc ctx và báo cho vfx.mjs, số ở VfxProfile.csv. Nền và viền vùng báo đòn vẫn ở song.mjs.
 import { FLY, creatureHeight } from './song.mjs';
 import { createBossFeedback } from './nhac.mjs';
-import { GIAY_CHET, GIAY_LOI_VO } from './khop.mjs';
+import { GIAY_CHET, GIAY_LOI_VO } from './trum-trung.mjs';
 
 const TAU = Math.PI * 2;
 const NGUONG = [0.7, 0.3]; // phần HP đổi mức thương tích (combat-driftlife.md mục 7)
 const TIA = 6; // số tia điện tỏa ra của đòn phóng điện
 const KHUC = { x: 86, y: 158, w: 68, h: 88 }; // px, khúc xúc tu đứt trên hình BS-1_NEO-N_broken của Art
 const VIEN_KHUC = [[2, 4], [40, 0], [67, 46], [44, 62], [24, 88], [8, 48]];
-const CAO_LOI = 0.67; // u, tinh thể trong ngực Scrapmaw
-const LECH_LOI = 0.5; // u theo x và ngược z: ở dáng đứng của Art, tinh thể nằm bên phải giữa thân. Dáng khựng thì ở ngay giữa
+const CAO_THAN = 0.67; // u, giữa thân Scrapmaw
+const CAO_LOI = 2.27; // u, tinh thể trên ảnh dự phòng của Scrapmaw. Mẫu 3D đưa đúng chỗ của nó qua trum3D.loi
 const CAO_NEO = 0.9; // u
 
 const giua = (c) => ({ x: c.x, z: c.z, h: FLY + creatureHeight(c) / 2 });
@@ -33,7 +33,7 @@ export function vachBao(at, p, than = 0.3) {
 }
 
 /** Tâm tinh thể của Scrapmaw lúc lõi lộ. */
-export const choLoi = (than, boss) => { const s = boss?.staggered ? 0 : LECH_LOI; return { x: than.x + s, z: than.z - s, h: CAO_LOI }; };
+export const choLoi = (boss, mau3D) => mau3D?.loi ?? { x: boss.x, z: boss.z, h: CAO_LOI };
 
 export function createHieuUngSong(ctx, vfx, { calm, hinh = () => null, makeCanvas = null }) {
   let khuc = null; // khúc xúc tu cắt ra dùng lại
@@ -141,7 +141,7 @@ export function createHieuUngSong(ctx, vfx, { calm, hinh = () => null, makeCanva
     }
     if (chetCho && (chetCho.con -= dt) <= 0) { const { o } = chetCho; chetCho = null; vfx.phat('boss:death', 'BS-1', 'Core', { ...o, x: p.x, z: p.z }, o); }
     for (const f of v.fx) {
-      const o = !f.neo && ['hurt', 'death'].includes(f.kind) ? ctx.render?.trum3D?.loi ?? choLoi(f, b) : { x: f.x, z: f.z, h: f.neo ? CAO_NEO : CAO_LOI };
+      const o = !f.neo && ['hurt', 'death'].includes(f.kind) ? choLoi(b, ctx.render?.trum3D) : { x: f.x, z: f.z, h: f.neo ? CAO_NEO : CAO_THAN };
       if (f.kind === 'death') { chetCho = { o, con: GIAY_LOI_VO }; xacCho = GIAY_CHET; continue; } // mảnh bung lúc lõi vỡ
       vfx.phat(`boss:${f.kind}`, 'BS-1', f.neo ? 'Anchor' : 'Core', { ...o, x: p.x, z: p.z }, o, f.kind === 'break' ? { img: khucDut() } : undefined); // tia văng về phía người bắn
     }
@@ -150,7 +150,7 @@ export function createHieuUngSong(ctx, vfx, { calm, hinh = () => null, makeCanva
     if (phaBoss && phaBoss !== b.state && ['transition', 'p2'].includes(b.state)) vfx.phat('boss:phase', 'BS-1', b.state === 'p2' ? 'Free' : 'Roar', san);
     phaBoss = b.state;
     if (b.state === 'transition') vfx.giu(g, 'boss:roar', 'BS-1', null, san, san, dt);
-    const o = ctx.render?.trum3D?.loi ?? choLoi(b, b);
+    const o = choLoi(b, ctx.render?.trum3D);
     // Lõi lộ: vỏ bật ra, lõi đập nhanh dần trước khi khép.
     const con = b.state === 'p2' && b.exposed ? b.exposedTime ?? 0 : 0;
     if (con > 0) {

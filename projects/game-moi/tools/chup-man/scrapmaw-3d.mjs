@@ -1,6 +1,7 @@
 // GD-163: chụp mẫu Scrapmaw 3D trong Khoang máy thật, cạnh Việt và cạnh bản 2D, ở 962 x 325 và 1920 x 1080, rồi đo thời gian vẽ.
 //   node projects/game-moi/tools/chup-man/scrapmaw-3d.mjs <thư mục ra> [pc|dt] [do|do2|dem:<giây>|tam|p2|clip:<đòn>:<2d|3d>|tron:<bỏ qua giây>:<số khung>:<bước>|tran:<bỏ qua giây>:<số khung>[:<số bước mỗi khung, 4>[:<nấc lõi đã rạn sẵn>[:2d]]]]     dem: chạy trận thật pha 2 rồi đếm khung người nằm dưới nút, lõi lộ hay miệng ra ngoài màn (cỡ điện thoại). tran: trận thật từ lúc vỡ neo cuối, 12,5 khung mỗi giây, camera thật, người né vệt, lõi lộ thì áp sát và bắn. tam: đầu quay tám hướng. p2: pha 2, dáng rình tám hướng và dáng mở ngực. do2: như do, ở pha 2. clip: quay một đòn từng khung 30 hình mỗi giây. do: không chụp, đo thời gian khung khi không có trùm, bản 2D, bản 3D, máy thường và giả chậm 4 lần. Mỗi lượt mở một Edge, tự tắt sau 90 giây. Máy đang nặng thì chạy từng cỡ màn
-// Mở trang với ?trum3d=1, bật tắt mẫu bằng ctx.render.trum3D để chụp bản 2D và 3D cùng một chỗ.
+// Bật tắt mẫu bằng ctx.render.trum3D để chụp ảnh dự phòng (2D) và mẫu 3D cùng một chỗ.
+// Chế độ anh: chụp lại hai ảnh dự phòng BS-1_p1.webp, BS-1_p2.webp từ mẫu, in anchorUp để chép vào khai-bao-D-scrapmaw.json. Mẫu đổi hình thì chạy lại.
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -136,11 +137,27 @@ try {
     await e.lenh('Emulation.setDeviceMetricsOverride', { width: w, height: hh, deviceScaleFactor: dt ? 2 : 1, mobile: !!dt });
     await e.lenh('Emulation.setTouchEmulationEnabled', { enabled: !!dt, maxTouchPoints: 5 });
     if (process.env.GIAM) await e.lenh('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] }); // GIAM=1: chụp ở chế độ Giảm chuyển động
-    await e.lenh('Page.navigate', { url: `${goc}?choi=1&trum3d=1&cham=${dt}` });
+    await e.lenh('Page.navigate', { url: `${goc}?choi=1&cham=${dt}` });
     await doi('window.greybox?.ctx?.c1', 'trang'); await h.js(TRANG); await doi('greybox.ctx.render?.nhanVat&&greybox.ctx.render.trum3D', 'mẫu 3D', 40);
     await h.js(`T.bay(${JSON.stringify(GIUA)})`); await h.cho(0.6);
     await h.js("(()=>{const c=greybox.ctx;c.events.emit('scene:request',{to:'cinder'});c.events.emit('door:open',{id:'D2'});T.toi(44.4,4.6);return 1})()"); await h.cho(1.2);
     await h.js(dat(dt)); await h.js(`V.size=${dt ? 4.6 : 5.7};V.dat(${CANH['nhin-truoc']})`); await h.cho(dt ? 7 : 3); // cỡ khung thật trong trận, cầm Plasma Tether
+    if (process.argv[4] === 'anh') { // trùm nhìn thẳng camera, không bóng, không xúc tu (tranh neo có sẵn xúc tu). Phase 2 là hai ô: vỏ khép, vỏ mở
+      const chup = (pha, mo = false) => h.js(`(async()=>{const c=greybox.ctx,b=c.boss,t=V.t3,k=t.trum.khoi,nv=c.render.nhanVat;
+        Object.assign(b,{exposed:${mo},exposedTime:3});Object.assign(c.player,{x:b.x-2.5,z:b.z-2.5});c.creatures.find((o)=>o.id==='BS-1').faceDeg=225;Object.assign(c.camera,{size:5,x:b.x+1.2,z:b.z+1.2});
+        const xt=k.datXucTu;k.datXucTu=(id)=>xt(id,null);const cv=Object.assign(document.createElement('canvas'),{width:1920,height:1080});const g=cv.getContext('2d');const hinh=nv.hinh;nv.hinh=null;const vo=b.anchors.map((a)=>a.broken);for(const a of b.anchors)a.broken=true;
+        for(let i=0;i<90;i++){g.clearRect(0,0,1920,1080);t.ve(g,c.camera,c.player,V.gioAnh=(V.gioAnh??c.tick*.02)+.02);k.goc.traverse((m)=>{if(m.isMesh&&(m.layers.mask===8||m.layers.mask===16))m.visible=false})}
+        nv.hinh=hinh;k.datXucTu=xt;b.anchors.forEach((a,i)=>{a.broken=vo[i]});(V.anh??={})['${pha}${mo ? '-mo' : ''}']=cv;return c.camera.toScreen(b.x,b.z).y})()`);
+      const day = await chup('p1'); await h.js('V.tam=[-3,0.2];V.pha2();1'); await chup('p2'); await chup('p2', true);
+      for (const [f, ds] of [['BS-1_p1', ['p1']], ['BS-1_p2', ['p2', 'p2-mo']]]) {
+        const r = await h.js(`(()=>{const ds=${JSON.stringify(ds)}.map((k)=>V.anh[k]);let [n,y0,y1]=[0,1080,0];for(const c of ds){const d=c.getContext('2d').getImageData(0,0,1920,1080).data;for(let y=0;y<1080;y++)for(let x=0;x<1920;x++)if(d[(y*1920+x)*4+3]>8){n=Math.max(n,Math.abs(x-960)+3);y0=Math.min(y0,y-2);y1=Math.max(y1,y+3)}}
+          const o=Object.assign(document.createElement('canvas'),{width:n*2*ds.length,height:y1-y0});const g=o.getContext('2d');ds.forEach((c,i)=>g.drawImage(c,960-n,y0,n*2,y1-y0,i*n*2,0,n*2,y1-y0));return{y1,co:[o.width,o.height],url:o.toDataURL('image/webp',.88)}})()`);
+        const b = Buffer.from(r.url.split(',')[1], 'base64'); writeFileSync(join(RA, `${f}.webp`), b);
+        console.log(f, r.co, `${b.length} byte, anchorUp ${(r.y1 - day).toFixed(1)}`);
+      }
+      console.log(await h.js('JSON.stringify([...__loi,...V.shader()].slice(0,3))'));
+      continue;
+    }
     if (process.argv[4] === 'p2') {
       await h.js(`V.tam=${dt ? 'null' : '[-3,0.2]'};V.pha2();V.quay(225);1`); await h.cho(1);
       const anh = async (f) => writeFileSync(join(RA, `${ten}-p2-${f}.png`), await e.chup());

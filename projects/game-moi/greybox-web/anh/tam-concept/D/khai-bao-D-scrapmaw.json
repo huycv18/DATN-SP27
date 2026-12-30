@@ -3,35 +3,13 @@
   "BS-1_p1": {
    "type": "sprite",
    "file": "tam-concept/D/BS-1_p1.webp",
-   "pxPerU": 70.54,
-   "anchorUp": 147.5,
+   "pxPerU": 108,
+   "anchorUp": 128.4,
    "base": {
     "r": 1.8
    },
    "state": "p1",
-   "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen"
-  },
-  "BS-1_p1_attack": {
-   "type": "sprite",
-   "file": "tam-concept/D/BS-1_p1_attack.webp",
-   "pxPerU": 70.54,
-   "anchorUp": 161.5,
-   "base": {
-    "r": 1.8
-   },
-   "state": "p1_attack",
-   "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen"
-  },
-  "BS-1_transition": {
-   "type": "sprite",
-   "file": "tam-concept/D/BS-1_transition.webp",
-   "pxPerU": 70.54,
-   "anchorUp": 67.5,
-   "base": {
-    "r": 1.8
-   },
-   "state": "transition",
-   "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen"
+   "nguon": "projects/game-moi/tools/chup-man/scrapmaw-3d.mjs, chế độ anh"
   },
   "BS-1_loi": {
    "type": "sprite",
@@ -121,69 +99,12 @@
    "type": "sprite",
    "file": "tam-concept/D/BS-1_p2.webp",
    "pxPerU": 108,
-   "anchorUp": 376.9,
+   "anchorUp": 206.4,
    "base": {
     "r": 1.4
    },
    "state": "p2",
-   "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen"
-  },
-  "BS-1_p2_attack": {
-   "type": "sprite",
-   "file": "tam-concept/D/BS-1_p2_attack.webp",
-   "pxPerU": 108,
-   "anchorUp": 275.6,
-   "base": {
-    "r": 1.4
-   },
-   "state": "p2_attack",
-   "facing": "phai-duoi",
-   "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen"
-  },
-  "BS-1_p2_open": {
-   "type": "sprite",
-   "file": "tam-concept/D/BS-1_p2_open.webp",
-   "pxPerU": 108,
-   "anchorUp": 458.6,
-   "base": {
-    "r": 1.4
-   },
-   "state": "p2_open",
-   "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen"
-  },
-  "BS-1_p2_stagger": {
-   "type": "sprite",
-   "file": "tam-concept/D/BS-1_p2_stagger.webp",
-   "pxPerU": 108,
-   "anchorUp": 330.3,
-   "base": {
-    "r": 1.4
-   },
-   "state": "p2_stagger",
-   "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen"
-  },
-  "BS-1_dead": {
-   "type": "sprite",
-   "file": "tam-concept/D/BS-1_dead.webp",
-   "pxPerU": 108,
-   "anchorUp": 319.4,
-   "base": {
-    "r": 1.4
-   },
-   "state": "dead",
-   "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen"
-  },
-  "BS-1_p2_attack_trai": {
-   "type": "sprite",
-   "file": "tam-concept/D/BS-1_p2_attack_trai.webp",
-   "pxPerU": 108,
-   "anchorUp": 275.6,
-   "base": {
-    "r": 1.4
-   },
-   "state": "p2_attack",
-   "facing": "trai-duoi",
-   "nguon": "art/C/16-concept-art-v2/driftlife/trang-thai/gen"
+   "nguon": "projects/game-moi/tools/chup-man/scrapmaw-3d.mjs, chế độ anh"
   },
   "BS-1_NEO-N_cracked": {
    "type": "sprite",
@@ -317,14 +238,7 @@
  "use": {
   "BS-1": [
    "BS-1_p1",
-   "BS-1_p1_attack",
-   "BS-1_transition",
-   "BS-1_p2",
-   "BS-1_p2_attack",
-   "BS-1_p2_open",
-   "BS-1_p2_stagger",
-   "BS-1_dead",
-   "BS-1_p2_attack_trai"
+   "BS-1_p2"
   ],
   "CORE": [
    "CORE_phong",

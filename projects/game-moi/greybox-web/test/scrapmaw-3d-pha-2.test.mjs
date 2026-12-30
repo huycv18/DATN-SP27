@@ -5,8 +5,7 @@ import * as creature from '../src/creature/index.mjs';
 import { createWorld } from '../src/core/world.mjs';
 import { napC1 } from '../src/data/chuong-1.mjs';
 import { createDongTac2 } from '../src/trum-3d/dong-tac-2.mjs';
-import { CHET } from '../src/trum-3d/bang-dong-tac-2.mjs';
-import { GIAY_LOI_VO } from '../src/render/khop.mjs';
+import { GIAY_CHET, GIAY_LOI_VO } from '../src/render/trum-trung.mjs';
 import { HUONG_CAM } from '../src/trum-3d/dong-tac.mjs';
 import { RAD, goc, CHO_THAN } from '../src/trum-3d/so.mjs';
 import { isFree } from '../src/creature/geometry.mjs';
@@ -291,5 +290,5 @@ test('Lõi rời ngực trước khi trùm khựng chờ camera, viên dưới s
   const van = nac.find(([, n]) => n === 4)[0];
   assert.ok(van < 0.42, `lõi văng ở giây ${van.toFixed(2)}`);
   assert.ok(nac.filter(([t]) => t > van).every(([, n]) => n === 4));
-  assert.ok(CHET.loiSan >= GIAY_LOI_VO + 0.8 && CHET.loiSan < 3, 'viên dưới sàn hiện lúc mảnh vỡ còn chụm, hoặc sau khi camera đã đi khỏi');
+  assert.ok(GIAY_CHET >= GIAY_LOI_VO + 0.8 && GIAY_CHET < 3, 'viên dưới sàn hiện lúc mảnh vỡ còn chụm, hoặc sau khi camera đã đi khỏi');
 });

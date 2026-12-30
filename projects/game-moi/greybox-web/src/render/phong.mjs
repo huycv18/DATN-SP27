@@ -46,16 +46,4 @@ export function createPhong() {
 }
 
 /** Hình của thân Scrapmaw theo pha: khóa state trong khai-bao-D-scrapmaw.json. */
-export function dangBoss(boss, cr, P) {
-  const a = cr?.attack;
-  if (boss.state === 'dead') return 'dead';
-  if (boss.state === 'transition') return 'transition';
-  if (boss.state !== 'p2') return a && a.phase !== 'recover' ? 'p1_attack' : 'p1';
-  if (boss.staggered) return 'p2_stagger';
-  if (boss.exposed) return 'p2_open';
-  if (!a) return 'p2';
-  const goc = (a.dirDeg * Math.PI) / 180;
-  return P.side(Math.cos(goc), Math.sin(goc)) < 0 ? 'p2_attack_trai' : 'p2_attack';
-}
-
 export const nutNeo = (hp, max) => (hp <= 0 ? 'broken' : hp <= max / 2 ? 'cracked' : null);

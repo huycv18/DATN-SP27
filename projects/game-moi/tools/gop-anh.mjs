@@ -38,8 +38,6 @@ for (const ten of Object.keys(images)) {
   const ma = /^(SLV-\d+)(_\w+)?$/.exec(ten)?.[1];
   if (ma) (use[ma] ??= []).includes(ten) || use[ma].push(ten);
 }
-// Hai hướng lao của Scrapmaw tách trạng thái, code chọn theo hướng đòn.
-if (images['BS-1_p2_attack_trai']) images['BS-1_p2_attack_trai'].state = 'p2_attack_trai';
 // Đèn trên vỏ Cinder: chỗ đặt ở render.mjs.
 if (images['ENV-20_vach_on']) Object.assign(use, { 'cinder:den': ['ENV-20_vach_off', 'ENV-20_vach_on'], 'cinder:hieu': ['ENV-20_hieu_off', 'ENV-20_hieu_on'] });
 // Hòm trong Cinder dùng hình thùng của nhóm B.
@@ -51,18 +49,13 @@ for (const ten of Object.keys(images)) {
   if (/^TOL-\d+_(kim|dia|than)$/.test(ten)) use[ten] = [ten]; // hình rời: kim Stasis Gun, đĩa và thân Salvage Cutter
 }
 // Sinh vật cắt bộ phận có khớp (GD-149): tấm nghỉ mang bảng khớp ở sinh-vat/, dáng nào đã ghép từ bộ phận thì bỏ tấm cũ của dáng đó.
-for (const [ma, tam, bo] of [['DL-G01', 'drift', ['alert', 'flee', 'stasis']], ['DL-G04', 'drift', ['alert', 'flee', 'attack', 'stasis']], ['DL-G02', 'drift', ['alert', 'flee', 'stasis']], ['DL-G05', 'drift', ['alert', 'flee', 'attack', 'stasis', 'attack2']], ['BS-1', 'p1', []], ['BS-1', 'p2', []]]) {
-  const khop = `sinh-vat/${ma === 'BS-1' ? `${ma}-${tam}` : ma}.json`;
+for (const [ma, tam, bo] of [['DL-G01', 'drift', ['alert', 'flee', 'stasis']], ['DL-G04', 'drift', ['alert', 'flee', 'attack', 'stasis']], ['DL-G02', 'drift', ['alert', 'flee', 'stasis']], ['DL-G05', 'drift', ['alert', 'flee', 'attack', 'stasis', 'attack2']]]) {
+  const khop = `sinh-vat/${ma}.json`;
   const ten = `${ma}_${tam}`;
   if (!images[ten] || !existsSync(join(ANH, khop))) continue;
   const { type, file, ...con } = images[ten];
   images[ten] = { type, file, khop, ...con };
   use[ma] = use[ma].filter((t) => !bo.some((d) => t === `${ma}_${d}`));
-}
-for (const t of ['tay', 'tay-dut', 'tay-mong']) { // xúc tu Scrapmaw là đốt lặp, vẽ dài theo vệt đòn
-  if (!existsSync(join(ANH, `sinh-vat/BS-1-${t}.webp`))) continue;
-  images[`BS-1_${t}`] = { type: 'sprite', file: `sinh-vat/BS-1-${t}.webp`, pxPerU: 108, anchorUp: 48 };
-  use[`BS-1:${t}`] = [`BS-1_${t}`];
 }
 // Nền sâu: ba lớp dùng chung bộ L2 của từng khu, bộ cũ màu ấm bỏ.
 for (const lop of ['L0', 'L2', 'L3']) delete use[lop];

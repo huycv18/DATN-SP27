@@ -26,7 +26,7 @@ import { createRng, hashSeed } from '../core/rng.mjs';
 import { createNgach, denNgach } from './ngach.mjs';
 import { createHulls, mauNoc } from './than.mjs';
 import { anhMan } from '../ui/hinh-vat.mjs';
-import { createPhong, dangBoss, nutNeo } from './phong.mjs';
+import { createPhong, nutNeo } from './phong.mjs';
 import { createCanh, dungTruoc } from './canh.mjs';
 import { createCuon, SO_DAI } from './cuon.mjs';
 import { createPhu, laLon, nong } from './nong.mjs';
@@ -38,8 +38,7 @@ import { cacVung } from '../ui/hinh-vat.mjs';
 import * as caiDat from '../data/cai-dat.mjs';
 const itNhay = () => giamChuyenDong() || caiDat.giamNhapNhay(); // đèn và cảnh báo sáng đều
 import { createDungCu, dungCuCam, nhipLoai, veTayCam } from './dung-cu.mjs';
-import { createKhop, dangKhop, dangTrum, gocCua, noiDang, themGoc, DANG, GIAY_CHET } from './khop.mjs';
-import { DON_TAY, daiTay, daiTrongPhong, veTay } from './tay.mjs';
+import { createKhop, dangKhop, noiDang, DANG } from './khop.mjs';
 import { VU_KHI } from '../nhan-vat/vu-khi.mjs';
 import { createAnhSang, vatCua, vatTron } from './anh-sang.mjs';
 import { createVoNode } from './vo-node.mjs';
@@ -47,7 +46,7 @@ import { createTroi, SAO_TROI } from './troi.mjs';
 import { createDapDenh, lech } from './dap-denh.mjs';
 import { MAU_CANVAS, phongCanvas } from '../ui/mau.mjs';
 import { createNhac } from './nhac.mjs';
-import { bung, createTrumTrung, veBongBung } from './trum-trung.mjs';
+import { GIAY_CHET, GIAY_LOI_VO, createTrumTrung, dangAnh, veBongBung } from './trum-trung.mjs';
 import { drawPort, portCamera, CANH_CANG } from './cang.mjs';
 import { drawTram } from '../tram/ve.mjs';
 import { maCanh, PHONG } from '../tram/index.mjs';
@@ -225,8 +224,16 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     nocCua = images?.version;
     for (const k of HULLS) { const e = findImage([k], { id: k, box: true }); if (e?.type === 'block') hang.xep(() => { mauNoc(e.top, makeCanvas); return false; }); }
   }
+  // Ảnh dự phòng phase 2 của Scrapmaw gồm hai ô cạnh nhau: vỏ khép, vỏ mở.
+  const oAnh = new WeakMap(); // hình gốc -> hai canvas
+  function oTrum(entry, o) {
+    const [w, cao] = [Math.floor(entry.img.width / 2), entry.img.height];
+    if (!oAnh.has(entry.img)) oAnh.set(entry.img, [0, 1].map((i) => { const c = makeCanvas(w, cao); c.getContext('2d').drawImage(entry.img, -i * w, 0); return c; }));
+    return { ...entry, img: oAnh.get(entry.img)[o] };
+  }
   function dress(cam, keys, { x, z, poly, h, block, draw, extras, shape = null, extent, state = null, alpha = 1, lift = 0, hull = false, song = null, toi = false, nap = true }) {
-    const entry = findImage(keys, { id: keys[0], box: !!shape, state });
+    let entry = findImage(keys, { id: keys[0], box: !!shape, state });
+    if (entry && song?.o != null) entry = oTrum(entry, song.o);
     const trims = trimsOf(keys, shape, poly, h);
     const tam = !entry && imageMode() !== 'khoi' && images?.dangTai?.(keys); // hình còn đang tải thì để trống, đừng ra khối
     if (!entry && !trims.length) return { box: block, draw: () => { if (!tam) draw(); extras?.(); } };
@@ -286,15 +293,15 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   let canhNay = null; // lớp bối cảnh từ file cảnh của khung này: của phòng, hoặc của chỗ ngoài không gian
   let phongNay = null; // lớp phòng Cinder của khung này, null thì vẽ khối
   let bossCu = { state: null, luc: -9 };
-  let trum3 = null; // mẫu Scrapmaw 3D (trum-3d/noi.mjs) của khung đang vẽ, null là vẽ bản 2D
+  let trum3 = null; // mẫu Scrapmaw 3D (trum-3d/noi.mjs) của khung đang vẽ, null là vẽ ảnh dự phòng
   const noiCu = new Map(); // id sinh vật -> trạng thái nối dáng
-  const dutLuc = new Map(); // id neo -> lúc đứt
   let thanCu = null; // thân Scrapmaw lần vẽ cuối, để còn hình lúc gục
   // Vỡ tổ: giây 1,2 tới 2 rời trụ lõi ra chỗ đứng đầu pha 2. raTo: chỗ đó cách tâm trụ bao xa về phía cửa, đúng như boss.mjs.
   const raTo = () => (ctx.map.solids?.find((s) => s.id === 'CINDER:CORE')?.r ?? 1) + (ctx.c1?.so?.BossPhase?.['BS-1-P2']?.BodyRadius ?? 1.4) + 0.2;
   const truot = (time) => { const k = Math.max(0, Math.min(1, (time - bossCu.luc - 1.2) / 0.8)); return k * k * (3 - 2 * k); };
   const trumTrung = createTrumTrung();
-  let neoLuc = -9; let quayLuc = -9; let trumTrai = true; // Scrapmaw: lần cuối neo trúng đạn, đang quay sang bên nào
+  const TAM_3D = { p1: [4.07, 4.98, 3.45], p2: [5.76, 5.06, 5.1] }; // u quanh tâm thân: ngang, lên, xuống
+  let quayLuc = -9; let trumTrai = true; // ảnh dự phòng của Scrapmaw đang quay sang bên nào
   const dungCu = createDungCu(ctx, { calm: giamChuyenDong, makeCanvas, hinh: (ten, opts) => findImage([ten], opts) });
   const anhSang = createAnhSang({ g, ctx, makeCanvas, itNhay });
   // Node khai thác xong vỡ thành mảnh cắt từ đúng hình đang vẽ, ở đúng chỗ khung cuối. Hòm và đồ nhặt bằng tay thì không.
@@ -768,7 +775,6 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     // Dáng đòn giữ từ lúc báo trước tới hết lúc còn gây đòn, hồi sức mới về dáng cảnh giác. Đòn vùng (Arc Eel phóng điện) có hình đỏ riêng, khóa attack2, chưa có hình thì dùng alert.
     const coBoss = ctx.boss && findImage(['BS-1'], { state: 'p1' });
     const poseOf = (cr, keys) => {
-      if (cr.part === 'body' && ctx.boss) return dangBoss(ctx.boss, cr, P);
       if (cr.part === 'anchor') return nutNeo(cr.hp, cr.maxHp);
       if (cr.state !== 'attack') return cr.state;
       if (!['telegraph', 'active'].includes(cr.attack?.phase)) return 'alert';
@@ -808,11 +814,6 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     };
     // Con đã cắt bộ phận (bang-anh.json có "khop" ở tấm nghỉ) thì ảnh ghép lo mọi dáng còn sống.
     const khopCua = (cr) => {
-      if (cr.part === 'body') { // Scrapmaw: vỡ tổ và lúc gục dùng luôn tấm khớp pha 2
-        const pha = ['p2', 'transition', 'dead'].includes(ctx.boss?.state) ? 'p2' : ['idle', 'p1'].includes(ctx.boss?.state) ? 'p1' : null;
-        const e = pha && findImage(['BS-1'], { state: pha });
-        return e?.khop ? e : null;
-      }
       if (cr.part || !DANG[cr.speciesId] || cr.hp <= 0) return null;
       const e = findImage([cr.id, cr.speciesId], { id: cr.id });
       return e?.khop ? e : null;
@@ -826,7 +827,6 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       if (!cu || cr.hp > cu.hp) mauCu.set(cr.id, { hp: cr.hp, luc: -1 });
       else if (cr.hp < cu.hp) {
         mauCu.set(cr.id, { hp: cr.hp, luc: time });
-        if (cr.part === 'anchor') neoLuc = time;
       }
       const t = time - (mauCu.get(cr.id).luc);
       // Scrapmaw thở nhẹ.
@@ -843,98 +843,46 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const doi = time - dangCu.get(cr.id).luc;
       if (nhip && !cr.part && !rig && !giamChuyenDong() && doi >= 0 && doi < 0.1) { const k = 0.85 + 1.5 * doi; nhip = { ...nhip, sx: nhip.sx * k, sy: nhip.sy * k }; }
       // Trúng đòn: Driftlife sáng tối đa một nửa và viền sáng một nhịp (Art, GD-121). Scrapmaw và neo chớp trắng đúng bộ phận (GD-165):
-      // xúc tu là cả tấm của nó, thân có khớp thì phủ trong khop.mjs (song.khop.chop).
+      // xúc tu là cả tấm của nó.
       const sangLen = !cr.part && t >= 0 && t < 0.15 ? 1 - t / 0.15 : 0;
       const { muc: chop, mat } = cr.part ? trumTrung.trung(cr.id, cr.hp, time, giamChuyenDong()) : { muc: 0, mat: false };
       if (mat) dungCu.tia(cr.id); // trắng và tia trắng nghĩa là có mất máu (GD-165)
-      return { nhip, lat: !cr.part && !!huongCu.get(cr.id), loe: cr.part ? (rig ? 0 : chop) : 0.5 * sangLen, chop, sanTrang: cr.part === 'anchor', vien: sangLen ? { mau: '#FFFFFF', muc: 0.7 * sangLen } : null, sam: cr.part ? 0 : 0.16 * rieng(`${cr.id}:sam`) };
+      return { nhip, lat: !cr.part && !!huongCu.get(cr.id), loe: cr.part ? chop : 0.5 * sangLen, sanTrang: cr.part === 'anchor', vien: sangLen ? { mau: '#FFFFFF', muc: 0.7 * sangLen } : null, sam: cr.part ? 0 : 0.16 * rieng(`${cr.id}:sam`) };
     };
-    // Tay vươn theo vệt của đòn Đâm càng và Quật xúc tu. Chỉ về phía sau màn thì vẽ dưới thân.
-    const tayCua = (cam, cr) => {
-      const don = cr.attack;
-      const dai = don ? daiTay(don) : 0;
-      const [ong, dau] = dai ? [findImage(['BS-1:tay']), findImage(['BS-1:' + DON_TAY[don.name]])] : [];
-      if (!ong?.img || !dau?.img) return null;
-      const run = don.phase === 'telegraph' && !giamChuyenDong() ? Math.sin(time * 40) * 0.05 : 0;
-      const goc = (don.dirDeg * Math.PI) / 180;
-      const diem = (d, ngang) => cam.toScreen(cr.x + Math.cos(goc) * d - Math.sin(goc) * ngang, cr.z + Math.sin(goc) * d + Math.cos(goc) * ngang, 0.6);
-      const a = diem(0.8, 0);
-      const phong = ctx.map.zones?.find((v) => cr.x >= v.minX && cr.x <= v.maxX && cr.z >= v.minZ && cr.z <= v.maxZ);
-      const b = diem(Math.max(0.8, daiTrongPhong(dai, phong, cr.x, cr.z, goc)), run);
-      return { sau: b.y < a.y, ve: () => veTay(g, a, b, 0.9 * PX_PER_U * cam.scale(), ong.img, dau.img) };
-    };
-    // Xúc tu vừa đứt: phần còn dính thân rụt về trong 0,2 giây.
-    const tayRut = (cam, cr) => {
-      const [ong, dau] = [findImage(['BS-1:tay']), findImage(['BS-1:tay-dut'])];
-      return (ctx.boss?.anchors ?? []).flatMap((n) => {
-        if (!n.broken) { dutLuc.delete(n.id); return []; }
-        if (!dutLuc.has(n.id)) dutLuc.set(n.id, time);
-        const u = (time - dutLuc.get(n.id)) / 0.2;
-        if (u < 0 || u >= 1 || !ong?.img || !dau?.img) return [];
-        const goc = Math.atan2(n.z - cr.z, n.x - cr.x);
-        const diem = (d) => cam.toScreen(cr.x + Math.cos(goc) * d, cr.z + Math.sin(goc) * d, 0.6);
-        const [a, b] = [diem(0.8), diem(0.8 + Math.max(0, Math.hypot(n.x - cr.x, n.z - cr.z) - 0.8) * (1 - u))];
-        return [() => veTay(g, a, b, 0.9 * PX_PER_U * cam.scale(), ong.img, dau.img)];
-      });
-    };
-    const addCreature = (goc, tam, alpha = 1) => {
+    const addCreature = (goc) => {
       if (trum3 && goc.part === 'anchor' && !trum3.truoc(goc)) return; // mẫu 3D tự vẽ xúc tu và tấm neo, riêng tấm sát vách gần camera xếp lượt riêng để nằm trên trụ điện
-      const vo = goc.part === 'body' && ctx.boss?.state === 'transition';
-      if (vo && trum3) tam = trum3.giuTru ? 'p1' : 'p2'; // mẫu 3D liền một con, không mờ chéo hai tấm
-      if (vo && !tam) { // 0,15 giây mờ chéo giữa hai tấm, lúc thân đang động
-        const doi = time - bossCu.luc;
-        if (doi >= 1.2 && doi < 1.35) { const k = (doi - 1.2) / 0.15; addCreature(goc, 'p1', 1 - k); addCreature(goc, 'p2', k); return; }
-        tam = doi < 1.2 ? 'p1' : 'p2';
-      }
-      // Tấm pha 2 đứng trước trụ lõi rồi trượt tới chỗ đứng đầu pha 2.
+      const trum = goc.part === 'body';
+      const doi = time - bossCu.luc; // giây từ lúc trùm đổi trạng thái
+      const vo = trum && ctx.boss?.state === 'transition';
+      const chet = trum && ctx.boss?.state === 'dead';
+      const pha = !trum ? null : ['idle', 'p1'].includes(ctx.boss?.state) || (vo && (trum3 ? trum3.giuTru : doi < 1.2)) ? 'p1' : 'p2';
+      // Lúc rời tổ, tấm pha 2 đứng trước trụ lõi rồi trượt tới chỗ đứng đầu pha 2.
+      const roi = vo && pha === 'p2';
       const k = vo ? truot(time) : 0;
-      const cr = vo && tam === 'p2' ? { ...goc, x: goc.x - 0.6 - (raTo() - 0.6) * k, z: goc.z - 0.6 * (1 - k) } : goc;
-      if (goc.part === 'body' && ctx.boss?.state !== 'dead') thanCu = goc;
-      const keys = [cr.part === 'body' ? null : cr.id, cr.part === 'anchor' ? `${cr.speciesId}:anchor` : cr.speciesId];
-      const poly = around(cr.x, cr.z, vo && tam === 'p2' ? 0.6 : cr.radius); // chân nhỏ lại để xếp hẳn trước trụ
+      let cr = roi ? { ...goc, x: goc.x - 0.6 - (raTo() - 0.6) * k, z: goc.z - 0.6 * (1 - k) } : goc;
+      if (chet && !trum3 && ctx.boss.xac) { const m = Math.max(0, Math.min(1, doi / 0.6)); cr = { ...goc, x: goc.x + (ctx.boss.xac.x - goc.x) * m, z: goc.z + (ctx.boss.xac.z - goc.z) * m }; } // xác ảnh cũng nằm đúng chỗ đã chọn, viên lõi rơi ngoài nó
+      if (trum && !chet) thanCu = goc;
+      const keys = [trum ? null : cr.id, cr.part === 'anchor' ? `${cr.speciesId}:anchor` : cr.speciesId];
+      const poly = around(cr.x, cr.z, roi ? 0.6 : cr.radius); // chân nhỏ lại để xếp hẳn trước trụ
       const h = creatureHeight(cr) + FLY;
-      const dang = poseOf(cr, keys);
+      const dang = pha ?? poseOf(cr, keys);
       const rig = khopCua(cr);
       const song = songOf(cr, dang, rig);
       // Ghép mỗi khung chỉ cho con đang trên màn, gan() còn nhận cả con cách 8 u.
       const [sx, sy, le] = [P.X(cr.x, cr.z), P.Y(cr.x, cr.z), 6 * PX_PER_U];
       const trenMan = visible({ x0: sx - le, x1: sx + le, y0: sy - le, y1: sy + le });
-      if (vo && tam === 'p2' && !giamChuyenDong()) { // rơi xuống, bung quá cỡ rồi về cỡ thật (GD-167)
-        const b = bung(time - bossCu.luc);
-        song.nhip = { ...song.nhip, dy: song.nhip.dy + b.cao, sx: song.nhip.sx * b.to, sy: song.nhip.sy * b.to };
-      }
-      if (rig && cr.part === 'body') {
+      if (trum) {
         const a = cr.attack;
         const goc = a ? (a.dirDeg * Math.PI) / 180 : pl ? Math.atan2(pl.z - cr.z, pl.x - cr.x) : Math.PI;
         const ben = P.side(Math.cos(goc), Math.sin(goc));
-        if (Math.abs(ben) > 0.25 && trumTrai !== ben < 0 && time - quayLuc >= 0.4 && !ctx.boss.exposed) { trumTrai = ben < 0; quayLuc = time; }
-        const tu = time - neoLuc;
-        const doi = time - bossCu.luc; // giây từ lúc đổi trạng thái trùm
-        const { vuaDam, ham } = trumTrung.truoc(ctx, cr, time);
-        const [ma, d] = dangTrum(ctx.boss, a, { trai: trumTrai, trung: tu >= 0 && tu < 0.45, quay: time - quayLuc, doi, tam, vuaDam, ham });
-        const { giay, motLan, tienDo } = DANG[ma][d];
-        const giam = giamChuyenDong();
-        // Lấy đà và đánh chạy theo giờ của đòn, dáng khác theo đồng hồ chung. Giảm chuyển động vẫn giữ lấy đà và đánh vì đó là thông tin né.
-        const tuLuc = d.startsWith('vo') ? 0 : d.startsWith('noi') ? 0.5 : d === 'gam' ? 1.2 : d === 'ru' ? 0.6 : ctx.boss.state === 'transition' ? 1.35 : null; // dáng chạy theo giờ vỡ tổ, chết
-        const pha = tienDo && tuLuc !== null ? (doi - tuLuc) / giay
-          : d === 'ham' ? ham : tienDo && a ? a.t / (d.startsWith('bao') ? a.telegraph || 1 : giay) : giam ? 0 : motLan ? tu / giay : time / giay;
-        const khoa = tam ? `${cr.id}:${tam}` : cr.id; // lúc mờ chéo hai tấm nối dáng riêng
-        const nho = noiCu.get(khoa) ?? noiCu.set(khoa, {}).get(khoa);
-        if (ctx.boss.state === 'p2' && noiCu.has(`${cr.id}:p2`)) { Object.assign(nho, noiCu.get(`${cr.id}:p2`)); noiCu.delete(`${cr.id}:p2`); noiCu.delete(`${cr.id}:p1`); }
-        const goc0 = noiDang(nho, ma, d, pha, time) ?? gocCua(ma, d, pha);
-        const goc1 = giam ? goc0 : themGoc(goc0, ma, { tho: Math.sin(time * 2.4), rung: (d.startsWith('bao') && d !== 'baoVach' && pha > 2 / 3) || d === 'gam' || d === 'sung' || /^(vo|noi)/.test(d) ? 1.5 * Math.sin(time * 45) : 0, vay: d === 'lao' ? Math.sin(time * 18) : d === 'gam' ? 2 * Math.sin(time * 12) : 0 });
-        song.khop = { ma, dang: d, pha, goc: goc1, hien: nho.hien, khoa, chop: song.chop };
-        song.lat = ma === 'BS-1-p2' && trumTrai; // pha 1 tự lật đầu trong dáng, pha 2 lật cả con
-        if (ma === 'BS-1-p2') { // cú đâm vách: hình húc sát, dồn lại, vỏ rung lúc sắp khép (GD-164)
-          const v = trumTrung.sau(ctx, cam, cr, rig.khop, goc1, { dang: d, time, lat: song.lat, giam, fly: FLY });
-          if (song.chop) song.khop.bo = trumTrung.bo(rig.khop, cam, cr, ctx.player, song.lat, FLY);
-          song.nhip = { ...song.nhip, dx: song.nhip.dx + v.dx, dy: song.nhip.dy + v.dy, sx: song.nhip.sx * v.sx, sy: song.nhip.sy * v.sy };
-        }
-        if (d === 'mo' || d === 'khung') { // lõi đập, cửa sổ A (3,2 giây) đập nhanh dần
-          const qua = Math.max(0, 3.2 - ctx.boss.exposedTime);
-          song.khop.sang = giamChuyenDong() ? 0.2 : 0.22 + 0.2 * Math.sin(d === 'mo' ? qua * (5 + 4 * qua) : time * 9);
-        }
-      } else if (rig && trenMan) {
+        if (!chet && Math.abs(ben) > 0.25 && trumTrai !== ben < 0 && time - quayLuc >= 0.4 && !ctx.boss?.exposed) { trumTrai = ben < 0; quayLuc = time; }
+        const n = dangAnh(ctx.boss ?? {}, a, { pha, ben: trumTrai ? -1 : 1, doi, time, giam: giamChuyenDong() });
+        song.nhip = { ...song.nhip, ...n, sy: n.sy * song.nhip.sy };
+        song.lat = pha === 'p2' && trumTrai;
+        song.sam = chet ? 0.45 * Math.min(1, Math.max(0, doi / GIAY_CHET)) : 0;
+        song.o = pha === 'p2' ? +!!(ctx.boss?.exposed || (chet && doi < GIAY_LOI_VO)) : null; // ô nào của ảnh: vỏ khép hay vỏ mở. Lõi vỡ rồi thì về ô khép, ô mở có viên lõi trong ngực
+      }
+      if (rig && trenMan) {
         const tu = time - mauCu.get(cr.id).luc;
         const d = dangKhop(cr.speciesId, cr.state, tu >= 0 && tu < 0.35, cr.attack?.phase);
         const { giay, motLan } = DANG[cr.speciesId][d];
@@ -942,23 +890,24 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         const pha = giamChuyenDong() ? 0 : motLan ? tu / giay : time / giay + rieng(cr.id);
         const nho = noiCu.get(cr.id) ?? noiCu.set(cr.id, {}).get(cr.id);
         const goc = noiDang(nho, cr.speciesId, d, pha, time);
-        song.khop = { ma: cr.speciesId, dang: d, pha, goc, hien: nho.hien, khoa: cr.id, sam: song.sam };
+        song.khop = { ma: cr.speciesId, dang: d, pha, goc, khoa: cr.id, sam: song.sam };
       }
       const look = dress(cam, keys, {
-        x: cr.x, z: cr.z, poly, h, block: boxOf(poly, h), extent: cr.part === 'body' ? null : { w: cr.radius * 2, d: cr.radius * 2 }, /* boss: cỡ hình nằm ở tấm, không co theo bán kính va chạm (GD-167) */ state: !rig ? dang : cr.part !== 'body' ? null : song.khop.ma === 'BS-1-p2' ? 'p2' : 'p1',
-        song, alpha,
-        lift: cr.part === 'anchor' ? 0 : FLY, draw: () => drawCreature(g, cam, cr, view.time),
+        x: cr.x, z: cr.z, poly, h, block: boxOf(poly, h), extent: cr.part === 'body' ? null : { w: cr.radius * 2, d: cr.radius * 2 }, /* boss: cỡ hình nằm ở tấm, không co theo bán kính va chạm (GD-167) */ state: rig ? null : dang,
+        song,
+        lift: cr.part ? 0 : FLY, draw: () => drawCreature(g, cam, cr, view.time),
       });
       const b = !cr.part && ctx.render.bongHinh && BONG_THAT.has(cr.speciesId) ? look.bong : null;
       if (b && !b.img.manh) {
         const n = b.song?.nhip; const k = cam.scale();
         hinhBong.set(cr.id, { anh: b.img, w: (b.box.x1 - b.box.x0) * k * (n?.sx ?? 1), h: (b.box.y1 - b.box.y0) * k * (n?.sy ?? 1), ax: 0.5, ay: 0.5, lat: !!b.song?.lat, bay: true, x: cr.x, z: cr.z, day: cr.radius * 2 }); // day: tầm đẩy bóng tối thiểu, ngay dưới bụng thì thân che mất
       }
-      const tay = cr.part === 'body' && look.image ? tayCua(cam, cr) : null;
-      const rut = cr.part === 'body' && look.image ? tayRut(cam, goc) : [];
-      const veThan = tay || rut.length ? () => { for (const ve of rut) ve(); if (tay?.sau) tay.ve(); look.draw(); if (tay && !tay.sau) tay.ve(); } : look.draw;
-      const than = trum3 && cr.part ? () => (cr.part === 'body' ? trum3.ve(g, cam, pl, time) : trum3.veTam(g, cam, cr)) : cr.part === 'body' && look.image ? () => trongPhong(cam, cr, 8, veThan, 3) : look.draw;
-      add(poly, h, look.image ? () => { than(); if (ctx.boss?.state !== 'dead' || cr.part !== 'body') drawCreatureCue(g, cam, cr); } : look.draw, { box: look.box, sang: true, ...(cr.part === 'body' && look.image && { trum: true, id: 'TRUM', theoHinh: true, con: 0.45 }) }); // trùm che người thì khoét như vách
+      const than = trum3 && cr.part ? () => (cr.part === 'body' ? trum3.ve(g, cam, pl, time) : trum3.veTam(g, cam, cr)) : trum && look.image ? () => trongPhong(cam, cr, 8, look.draw, 3) : look.draw;
+      // Khung che và khung trên màn của mẫu 3D rộng hơn ảnh: càng, đuôi, xúc tu vươn ra.
+      const [bx, by] = basePoint(cr.x, cr.z, FLY, P);
+      const [ngang, tren, duoi] = TAM_3D[pha] ?? [];
+      const box = trum && trum3 ? { x0: bx - ngang * PX_PER_U, x1: bx + ngang * PX_PER_U, y0: by - tren * PX_PER_U, y1: by + duoi * PX_PER_U } : look.box;
+      add(poly, h, look.image ? () => { than(); if (!chet) drawCreatureCue(g, cam, cr); } : look.draw, { box, sang: true, ...(trum && look.image && { trum: true, id: 'TRUM', theoHinh: true, con: 0.45, xac: chet && !trum3 }) }); // trùm che người thì khoét như vách
     };
 
     // Vật trang trí không va chạm: phao hành lang, dấu hiệu ngách, đầu cáp, miệng ống. Thiếu hình thì không vẽ.
@@ -1000,10 +949,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     // Neo đã vỡ và xác Scrapmaw: vật không còn trong danh sách sinh vật nhưng vẫn nằm đó.
     if (coBoss) {
       for (const a of ctx.boss.anchors) if (a.broken) deco(`BS-1:${a.id}`, a.id, a.x, a.z, 0.6, 0.4, { rung: true }, 'broken');
-      if (ctx.boss.state === 'dead' && bossCu.thay) {
-        if ((trum3 || time - bossCu.luc < GIAY_CHET) && thanCu) addCreature({ ...thanCu, x: ctx.boss.x, z: ctx.boss.z, attack: null }); // đang gục, chưa thành xác
-        else deco('BS-1', 'BS-1', ctx.boss.x, ctx.boss.z, 1.4, 1, { xac: true, sang: true }, 'dead'); // sáng như sinh vật, không tối theo phòng (Art)
-      }
+      if (ctx.boss.state === 'dead' && bossCu.thay && thanCu) addCreature({ ...thanCu, x: ctx.boss.x, z: ctx.boss.z, attack: null }); // xác
     }
 
     const doiHinh = `${images?.version}|${imageMode()}`;
@@ -1056,7 +1002,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     const iconOf = (ma, x, z, nhip) => imageMode() !== 'khoi' && drawIcon(g, cam, ma, x, z, nhip, 0.9);
     const node = shapeOf(ctx, 'Node');
     for (const n of node ? map.nodes ?? [] : []) {
-      if (n.id === 'BS-1:LOOT' && trum3?.conLoi) continue; // lõi còn trong ngực Scrapmaw 3D, văng ra rồi mới hiện dưới sàn
+      if (n.id === 'BS-1:LOOT' && ctx.boss?.state === 'dead' && time - bossCu.luc < GIAY_CHET) continue; // lõi vừa vỡ trong ngực Scrapmaw, mảnh tản hết rồi viên dưới sàn mới hiện, kẻo thấy hai viên
       if (n.done || !gan(n.x, n.z)) continue; // lấy rồi thì mất hẳn, mảnh vỡ bay ra ở vo-node.mjs
       // Mã vẽ cả khi dùng ảnh, để người thử đọc được. Chế độ Chơi hiện tên ở lượt vẽ dấu.
       const label = () => {
@@ -1201,13 +1147,12 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   // Lỗ nhìn xuyên vật che người (GD-113): bán kính px màn ở size 5, tan: mép mờ dần 0,5 u, con: vật che còn lại chừng này ở giữa lỗ.
   const LO = { rx: 270, ry: 189, tan: 54, con: 0.25 };
   const nenLo = []; // một tờ cho mỗi lỗ
-  // Lõi Scrapmaw đang lộ: trụ lõi phòng che nó thì khoét trụ như lúc che người (GD-169). Dò tâm thân, lõi hình 2D (lệch ngang) và lõi hình 3D (cao 2,5 u).
+  // Lõi Scrapmaw đang lộ: trụ lõi phòng che nó thì khoét trụ như lúc che người (GD-169). Dò tâm thân và chỗ lõi (cao 2,5 u).
   function truCheLoi(order, cam) {
     const b = ctx.boss;
     if (!b?.exposed) return false;
     const giua = cam.toScreen(b.x, b.z, 0.5);
-    const [san, k] = [cam.toScreen(b.x, b.z, 0), PX_U * cam.scale()];
-    const probes = [giua, { x: san.x + (trumTrai ? -1.22 : 1.22) * k, y: san.y + 0.52 * k }, cam.toScreen(b.x, b.z, 2.5)];
+    const probes = [giua, cam.toScreen(b.x, b.z, 2.5)];
     return [...occluders(order, order.find((it) => it.trum), cam, probes)].some((it) => it.id === 'CINDER:CORE');
   }
   // Đứng ở đâu thì theo ánh sáng nơi đó. Trong Cinder lấy phòng gần nhất, để đứng ở khung cửa không bị hụt sáng.

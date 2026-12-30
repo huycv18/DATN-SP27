@@ -1,8 +1,8 @@
-// Nối Scrapmaw 3D vào cảnh, main.mjs nạp sau Home. Thiếu WebGL, thiếu hình hay vẽ hỏng (khiHong) thì cảnh vẽ bản 2D.
+// Nối Scrapmaw 3D vào cảnh, main.mjs nạp sau Home. Thiếu WebGL, thiếu hình hay vẽ hỏng (khiHong) thì cảnh vẽ ảnh dự phòng.
 import { giamChuyenDong, mucDen } from '../data/cai-dat.mjs';
 import { daiTrongPhong } from '../render/tay.mjs';
 import { NO } from './so.mjs';
-import { CHET, ROI } from './bang-dong-tac-2.mjs';
+import { ROI } from './bang-dong-tac-2.mjs';
 import { taoScrapmaw } from './scrapmaw.mjs';
 
 const VACH = ['N', 'E', 'S']; // ba tấm neo
@@ -33,9 +33,7 @@ export async function noiTrum3D({ ctx, makeCanvas, khiHong }) {
   let [trum, cua, cu, serial, donCu] = [null, null, null, 0, null];
   let dangDanh = false; // đã vẽ con vật còn sống trong trận này: chết thì vẽ tiếp thành xác. Vào phòng lúc nó đã chết sẵn thì dùng tranh xác
   let roiLuc = null; // giây neo cuối vỡ
-  let chetLuc = null; // giây trùm chết, theo đồng hồ của hiệu ứng (trễ thêm lúc chậm thời gian)
   const giay = () => ctx.tick * 0.02;
-  const giayVe = () => giay() - (ctx.phim?.tre?.() ?? 0);
   const quanTru = () => ['idle', 'p1'].includes(ctx.boss?.state) || (ctx.boss?.state === 'transition' && (roiLuc === null || giay() - roiLuc < ROI.roiTru));
   // Shader hỏng thì three.js im lặng vẽ ra khoảng trống. Có chương trình mới thì nửa giây sau hỏi lại card, hỏi ngay sẽ khựng khung.
   let [soCT, hoiSau] = [0, 0];
@@ -57,22 +55,17 @@ export async function noiTrum3D({ ctx, makeCanvas, khiHong }) {
       const nv = ctx.render.nhanVat;
       if (!nv || nv.mat || !ctx.boss || (ctx.boss.state === 'dead' && !dangDanh)) { cu = null; dangDanh = false; return false; }
       dangDanh = true;
-      chetLuc = ctx.boss.state === 'dead' ? chetLuc ?? giayVe() : null;
       if (cua !== nv) { // WebGL vừa dựng lại thì dựng lại con vật
         try { dungTrum(nv); } catch (err) { dangDanh = false; khiHong(err); return false; }
       }
       return true;
     },
-    /** Khung vừa rồi trùm có được vẽ bằng mẫu 3D không. */
-    get dangVe() { return dangDanh; },
     truoc: (c) => truoc(c.z),
     /** Thân còn quấn trụ: con vật tự vẽ trụ để hai bên che nhau đúng, cảnh đừng vẽ. */
     get giuTru() { return quanTru(); },
-    /** Vừa chết, lõi còn trong ngực hoặc mảnh vỡ còn đang bung: đồ rơi đã có dưới sàn nhưng chưa được vẽ, kẻo thấy hai viên. */
-    get conLoi() { return chetLuc !== null && giayVe() - chetLuc < CHET.loiSan; },
     cheNguoi: (cam, pl, probes) => !!trum?.cheNguoi(cam, ctx.boss, pl, probes),
     /** Tâm pha lê đang lộ { x, z, h }, null là vỏ khép. */
-    get loi() { const c = trum?.khoi.choLoi; return c && ctx.boss ? { x: ctx.boss.x + c[0], z: ctx.boss.z + c[2], h: c[1] } : null; },
+    get loi() { const c = trum?.khoi.choLoi; return dangDanh && c && ctx.boss ? { x: ctx.boss.x + c[0], z: ctx.boss.z + c[2], h: c[1] } : null; },
     veTam(g, cam, c) { const rung = trum?.dang?.rungTam ?? 0; tamNeo(g, cam, c.id.slice(-1), c.x + rung, c.z + rung, c.hp / c.maxHp); },
     ve(g, cam, pl, time) {
       const b = ctx.boss;
@@ -97,7 +90,7 @@ export async function noiTrum3D({ ctx, makeCanvas, khiHong }) {
         nguoi: hinh && { x: pl.x, z: pl.z, hinh },
         tru: (k) => quanTru() && dat(k, cam, tru, b.x, b.z, TRU.px / NO, TRU.len),
         tam: (k, n) => { if (!truoc(n.z) && !n.broken) { const c = neo[n.id]; tamNeo(k, cam, n.id.slice(4), n.x, n.z, c ? c.hp / c.maxHp : 1); } }, // tấm vỡ thì cảnh đã vẽ
-      }); } catch (err) { khiHong(err); } // khung này thiếu trùm, khung sau vẽ bản 2D
+      }); } catch (err) { khiHong(err); } // khung này thiếu trùm, khung sau vẽ ảnh dự phòng
     },
   };
 }

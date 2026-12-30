@@ -121,7 +121,6 @@ export const ROI = {
 /** Chết, giây tính từ lúc lõi vỡ. Xác giữ dáng ở giây het. */
 export const CHET = {
   het: 1.75,
-  loiSan: 1.5, // viên lõi dưới sàn hiện ở giây này. Lõi vỡ ở giây 0,6, hiện sớm hơn thì cụm mảnh đang bung trông như viên thứ hai
   buoc: { gan: 2, dai: 0.8, C1: [2.3, 2.1, 0], C2: [2.3, -2.0, 0], nhun: 0.16 }, // chỗ nằm xa hơn gan u thì phần dôi đi trước bằng hai bước loạng choạng trong dai giây, C1 bước trước rồi C2, chỗ đặt móng tính từ thân
   giu: { tu: 0.42, dai: 1, lac: 5, nhip: 0.9 }, // chờ camera P3 tới nơi rồi mới đổ: khựng ở giây tu, lâu nhất dai giây, thân lảo đảo lac độ, nhip vòng mỗi giây
   ngua: [[0.1, 0], [0.28, 14], [0.45, 4]], dau: [[0.1, 0], [0.28, 26], [0.5, -6]], lan: [[0, 0]], ha: [[0.1, 0.12], [0.3, 0.05]], phong: [[1.1, 1], [1.6, 0.95]], thang: [[0, 0]], nang: [[0, 0]], ngang: [[0, 0]],

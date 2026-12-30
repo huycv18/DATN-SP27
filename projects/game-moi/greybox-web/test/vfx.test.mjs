@@ -1,5 +1,5 @@
 // Hiệu ứng chạy bằng bảng (GD-121): bảng đúng luật, đạn vẽ đúng khung trúng, kho hạt không tràn.
-import { GIAY_LOI_VO } from '../src/render/khop.mjs';
+import { GIAY_LOI_VO } from '../src/render/trum-trung.mjs';
 import { test, assert, gan, busGia } from './khung.mjs';
 import { readFileSync } from 'node:fs';
 import { docCsv } from '../src/data/chuong-1.mjs';

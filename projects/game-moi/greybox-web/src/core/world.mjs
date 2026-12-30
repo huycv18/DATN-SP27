@@ -171,17 +171,16 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
   const moHaBoss = (boss) => {
     const cham = soCham(ctx, 'BossSize') !== null;
     const size = cham ? 4.6 : 4.8;
-    const ba3 = ctx.render.trum3D?.dangVe; // đã nạp mà máy mất WebGL thì trùm vẫn vẽ 2D
-    const than = (ba3 && boss.xac) || boss; // bản 3D xác trượt khỏi chỗ chết, bản 2D nằm tại chỗ
-    // Mẫu 3D đứng cao: nhắm lên 0,8 u cho đầu có lề trên (Art xin 0,5 u, đỉnh đầu vẫn chạm mép). Chỗ chết cao hơn xác trên màn thì bù một nửa (bù đủ là xác tụt sát mép dưới).
+    const than = boss.xac ?? boss; // xác trượt khỏi chỗ chết
+    // Trùm đứng cao: nhắm lên 0,8 u cho đầu có lề trên (Art xin 0,5 u, đỉnh đầu vẫn chạm mép). Chỗ chết cao hơn xác trên màn thì bù một nửa (bù đủ là xác tụt sát mép dưới).
     const P = camera.proj();
     const [sx, sz] = [P.depth(1, 0), P.depth(0, 1)];
-    const t = ba3 ? (P.Y(0, 0, 0.8) - Math.max(0, P.Y(than.x, than.z) - P.Y(boss.x, boss.z)) / 2) / P.Y(sx, sz) : 0;
+    const t = (P.Y(0, 0, 0.8) - Math.max(0, P.Y(than.x, than.z) - P.Y(boss.x, boss.z)) / 2) / P.Y(sx, sz);
     const cao = { x: sx * t, z: sz * t };
     phim.mo('P3', {
       tu: { x: camera.x, z: camera.z, size: truocCo }, P: camera.proj(), cham, khongBoQua: 1, chamLai: { giay: 0.6, con: 0.4 },
       doan: [
-        { toi: { x: than.x + cao.x, z: than.z + cao.z, size }, giay: 1.2, giu: ba3 ? 2 : 1.5 },
+        { toi: { x: than.x + cao.x, z: than.z + cao.z, size }, giay: 1.2, giu: 2 },
         { toi: veNguoi(), giay: cham ? 1.5 : 1.2 },
       ],
     });

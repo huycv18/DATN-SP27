@@ -88,7 +88,7 @@ export function choTrung(ctx, { id, dirX, dirZ, hitId }) {
   const p = ctx.player;
   const c = hitId && (ctx.creatures ?? []).find((v) => v.id === hitId);
   if (c) {
-    if (c.part === 'body' && ctx.boss?.exposed) return { ...choLoi(c, ctx.boss), ket: 'Flesh' };
+    if (c.part === 'body' && ctx.boss?.exposed) return { ...choLoi(ctx.boss, ctx.render?.trum3D), ket: 'Flesh' };
     const t = c.den && chamThan(c, p.x, p.z, dirX, dirZ); // xúc tu: tóe đúng chỗ tia chạm
     if (t !== null && t !== undefined) return { x: p.x + dirX * t, z: p.z + dirZ * t, h: giuaThan(c), ket: 'Metal' };
     const [dx, dz] = [p.x - c.x, p.z - c.z];

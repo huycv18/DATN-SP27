@@ -160,20 +160,9 @@ async function main() {
   const dung3D = () => taoNhanVat({ makeCanvas, canvas: khung3D, napAnh: taiNguoi, khiMat: () => setTimeout(() => { if (ctx.render.nhanVat?.mat) dung3D(); }, 5000) })
     .then(async (nv) => { khung3D = undefined; if (!nv) return; await nv.dungSan(nhanVat()); ctx.render.nhanVat = nv; });
   ctx.render.bongHinh = query.get('bong') === '1'; // bóng theo hình (GD-173), chờ Lead xem rồi mới bật mặc định
-  // Scrapmaw 3D (GD-169), mặc định bật. Tắt ngay trong trận bằng bảng cheat hoặc ?trum3d=0. Không có card đồ họa, nạp hỏng hay vẽ hỏng thì về bản 2D.
-  let mau3D = null;
-  const macDinh3D = !mayCham() && query.get('trum3d') !== '0';
-  ctx.render.muonTrum3D = macDinh3D;
-  const hong3D = (err) => {
-    ctx.render.muonTrum3D = false;
-    ctx.render.trum3D = mau3D = null; // bật lại bằng cheat thì nạp lại từ đầu
-    console.warn(`Scrapmaw 3D hỏng, dùng bản 2D: ${err.message}`);
-  };
-  ctx.render.datTrum3D = async (bat = macDinh3D) => {
-    ctx.render.muonTrum3D = bat;
-    try { if (bat) mau3D ??= await import('./trum-3d/noi.mjs').then((m) => m.noiTrum3D({ ctx, makeCanvas, khiHong: hong3D })); } catch (err) { hong3D(err); }
-    ctx.render.trum3D = ctx.render.muonTrum3D ? mau3D : null;
-  };
+  // Scrapmaw 3D (GD-169). Không có card đồ họa, nạp hỏng hay vẽ hỏng thì trùm vẽ bằng ảnh dự phòng chụp từ mẫu này.
+  const hong3D = (err) => { ctx.render.trum3D = null; console.warn(`Scrapmaw 3D hỏng, dùng ảnh dự phòng: ${err.message}`); };
+  const napTrum3D = () => (mayCham() ? null : import('./trum-3d/noi.mjs').then((m) => m.noiTrum3D({ ctx, makeCanvas, khiHong: hong3D })).then((t) => { ctx.render.trum3D = t; }).catch(hong3D));
   const taiNguoi = (ten) => nho.lay(`nhan-vat/${ten}.webp`)?.then((src) => new Promise((xong, hong) => { const i = new Image(); i.onload = () => xong(i); i.onerror = () => hong(new Error(ten)); i.src = src; })) ?? taiAnh(ten);
   const thuLai = (ten) => taiNguoi(ten).catch(() => new Promise((xong) => { setTimeout(xong, 1500); }).then(() => taiNguoi(ten)));
   // Vào chơi thì chỉ chờ bảng hình và một tấm hình của người đang chọn, thư viện 3D và phần còn lại nạp phía sau Home. Trình chiếu vào thẳng cảnh nên chờ đủ hơn.
@@ -183,7 +172,7 @@ async function main() {
   const khongHome = che === 'chieu' || ['do-toc-do', 'map', 'xem'].some((k) => query.has(k)); // vào thẳng cảnh, không qua Home hay trạm
   const nguoi2d = taoHinh2D({ makeCanvas, napAnh: thuLai, dau: khongHome ? null : nhanVat() }).then((n) => { ctx.render.nguoi2d = n; }).catch((err) => console.warn(err.message));
   let nguoi3d = khongHome && !mayCham() ? dung3D() : null;
-  if (khongHome || query.get('trum3d') === '1') ctx.render.datTrum3D(); // vào từ Home thì nạp sau, cùng phần còn lại
+  if (khongHome) napTrum3D(); // vào từ Home thì nạp sau, cùng phần còn lại
   if (khongHome) { moQuaHome(); moCong(); coiCong = false; }
   else {
     // shortcut: chỉ chờ phòng ngủ, nơi luôn dậy. Phòng khác nạp khi bước vào, có phủ tối che.
@@ -401,7 +390,7 @@ async function main() {
     moCong();
     if (nho.co) for (const g of ['nho/nguoi-tram', 'nho/tranh-man']) layGoi(g).catch(() => {}); // chân dung và tranh màn, mở màn nào cũng có ngay
     await Promise.all([loading, duNguoi]);
-    if (ctx.render.muonTrum3D) await toiDa(ctx.render.datTrum3D(true)); // trùm nằm cuối Chương 1, nạp sau hình của các khu
+    await toiDa(napTrum3D()); // trùm nằm cuối Chương 1, nạp sau hình của các khu
     if (GOI_CANH) layGoi(nho.co ? 'nho/ngoai-khu' : 'canh/mon').catch(() => {}); // gói to nhất, sau cùng
   });
   splash.xong(() => document.querySelectorAll('.ui-mo-dau img')).catch(console.error);

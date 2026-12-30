@@ -1,6 +1,7 @@
 // Trang bị, bắn, bắt, khai thác, Cargo (Dev 2). Số đọc thẳng từ config/chuong-1, sinh vật và node là đồ giả đúng hợp đồng.
 import { readFileSync } from 'node:fs';
 import { test, assert, gan, docJson, busGia } from './khung.mjs';
+import { choLoi } from '../src/render/hieu-ung-song.mjs';
 import * as gear from '../src/gear/index.mjs';
 import * as player from '../src/player/index.mjs';
 import { chiXucTu } from '../src/gear/index.mjs';
@@ -726,7 +727,7 @@ test('Dấu lõi Scrapmaw ở bốn mép và dưới ô trang bị, nhường ch
     const le = 0.9 * PX_U * cam.scale();
     const [x, y] = [rong / 2, CAO / 2];
     const ve = (u, v, giam = false, dich = null) => {
-      const { x, z } = cam.toWorld(u, v - cam.proj().Y(0, 0, 0.67) * cam.scale());
+      const { x, z } = cam.toWorld(u, v - cam.proj().Y(0, 0, choLoi({ x: 0, z: 0 }).h) * cam.scale());
       Object.assign(boss, { x, z });
       const g = {
         translate(a, b) { this.x = a; this.y = b; },
@@ -857,8 +858,8 @@ test('66d: Scrapmaw pha 2 thì chuột trên hình thân là ngắm vào tâm th
     const p = camera.toWorld(tam.x + dx * PX_U * camera.scale(), tam.y + dy * PX_U * camera.scale());
     return { diem: p, ra: chiXucTu({ camera, creatures: [], boss: { ...boss, ...them.boss }, input: { aimX: p.x, aimZ: p.z, chuot: them.chuot ?? true } }) };
   };
-  // Đo trên tấm BS-1_p2 (lật được hai phía): lõi, giữa miệng, mép xa của miệng, đáy khoang ngực. Lõi hình 3D cao 2,5 u.
-  const HINH = [[1.22, 0.52], [-1.22, 0.52], [1.07, -1.17], [-1.07, -1.17], [1.75, -1.9], [-1.75, -1.9], [0.5, 1.3], [0, -1.77]];
+  // Đo trên ảnh chụp mẫu 3D: lõi, giữa miệng lúc khép vỏ, hai mép miệng, hai vai, đáy ngực.
+  const HINH = [[0, -1.6], [0, -1.4], [1.1, -1.4], [-1.1, -1.4], [1.4, -0.9], [-1.4, -0.9], [0, 0.2]];
   for (let k = 0; k < 36; k++) {
     for (const xa of [2.5, 4, 5.5, 7]) {
       const g = (k * Math.PI) / 18;

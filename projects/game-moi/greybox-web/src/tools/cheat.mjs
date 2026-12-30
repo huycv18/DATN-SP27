@@ -56,7 +56,6 @@ export function traVanThat(ctx, luu) {
     luu.setItem(KHOA_LUU, ghi);
     if (luu.getItem(KHOA_LUU) !== ghi) return tu('Ghi lại ván thật không khớp, bản giữ vẫn còn');
     luu.removeItem(KHOA_THAT);
-    ctx.render?.datTrum3D?.(); // ván thật dùng hình mặc định
     return { ok: true };
   } catch (err) {
     return tu(`Không trả được ván thật: ${err.message}`);
@@ -268,7 +267,6 @@ function theTranCang(ctx) {
   const phien = ctx.trade?.state === 'open' ? null : 'Chỉ dùng trong phiên bán';
   const boss = (id, chu, lyDo, sua) => ({ id, chu, lyDo: lyBoss ?? lyDo, sua, dong: true });
   return [
-    { id: 'boss:3d', chu: `Scrapmaw: hình 3D: ${ctx.render?.muonTrum3D ? 'Bật' : 'Tắt'}`, lyDo: ctx.render?.datTrum3D ? null : 'Bản này không có hình 3D', sua: () => { ctx.render.datTrum3D(!ctx.render.muonTrum3D); } },
     boss('boss:loi', 'Scrapmaw: sang giai đoạn lõi', ['idle', 'p1'].includes(ctx.boss?.state) ? null : 'Đã qua giai đoạn xúc tu', () => {
       for (const c of ctx.creatures.filter((v) => v.part === 'anchor')) ctx.events.emit('creature:damage', { id: c.id, amount: LON, source: TETHER });
     }),
