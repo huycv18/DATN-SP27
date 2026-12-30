@@ -1,4 +1,4 @@
-# Kịch bản thu giọng GD-175 (24 câu, chương 1)
+# Kịch bản thu giọng GD-175 (28 câu, chương 1)
 
 LOCKED, Lead duyệt lời 2026-12-29, sửa cùng ngày theo DECISIONS ede3bc7a ("Trả lại kiểu đùa nhé"). Thu bổ sung cho [kich-ban-thu.md](kich-ban-thu.md): năm giọng, cách thu và tên file giữ như mục 1 và 6 ở đó. Thu bằng công cụ giọng AI đang dùng.
 
@@ -26,6 +26,17 @@ LOCKED, Lead duyệt lời 2026-12-29, sửa cùng ngày theo DECISIONS ede3bc7a
 
 ## Câu cần thu
 
+### 0. Câu kể phim mở đầu (giọng Trạm Ember, thu 2026-12-31)
+
+Đọc chậm, nhỏ hơn radio, lọc nhẹ. Hình ở `ban-giao/playtest-161/phim-ban-2.md`.
+
+| # | Mã | Giọng | Lời | Chỗ ngắt | Tình huống | Cách đọc | Nhấn | Giây | Lọc |
+|---|---|---|---|---|---|---|---|---|---|
+| K1 | intro.k1 | Trạm Ember | Trái Đất đã cạn. Bạn ngủ, chờ một quê nhà mới. | Trái Đất đã cạn. // Bạn ngủ, / chờ một quê nhà mới. | Kén ngủ rồi toàn cảnh Cradle | Ấm, chậm | quê nhà mới | 5,0 | Nhẹ |
+| K2 | intro.k2 | Trạm Ember | Rồi tàu mẹ gặp nạn. | Rồi tàu mẹ gặp nạn. | Trạm con phóng ra, đọc trước còi | Đổi hẳn giọng, gấp và phẳng | gặp nạn | 2,0 | Nhẹ |
+| K3 | intro.k3 | Trạm Ember | Trạm Ember của bạn thoát được, nhưng mất lái. | Trạm Ember của bạn thoát được, // nhưng mất lái. | Ember xoay giữa bãi vỡ | Nghỉ sau "thoát được" | mất lái | 4,0 | Nhẹ |
+| K4 | intro.k4 | Trạm Ember | Vòi hãm hỏng. Ra ngoài tìm đồ sửa, trạm mới hết xoay. | Vòi hãm hỏng. // Ra ngoài tìm đồ sửa, / trạm mới hết xoay. | Bước ra khỏi kén. Đọc hết trước VO_EMB_08 | Giọng làm việc, chắc | hết xoay | 4,5 | Nhẹ |
+
 ### 1. Tỉnh dậy (nghe theo đúng thứ tự, sau câu 3 im một nhịp)
 
 | # | Mã | Giọng | Lời | Chỗ ngắt | Tình huống | Cách đọc | Nhấn | Giây | Lọc |
@@ -33,8 +44,8 @@ LOCKED, Lead duyệt lời 2026-12-29, sửa cùng ngày theo DECISIONS ede3bc7a
 | 1 | VO_EMB_08 | Trạm Ember | Buồng ngủ đông đã mở. Chào mừng trở lại. | Buồng ngủ đông đã mở. // Chào mừng trở lại. | Người chơi vừa tỉnh sau nhiều năm | Thủ tục bình thường, lịch sự máy móc, không biết có chuyện | trở lại | 3,0 | Có |
 | 2 | VO_EMB_09 | Trạm Ember | Đang kết nối với tàu mẹ Cradle. | Đang kết nối / với tàu mẹ Cradle. | Trạm tự làm thủ tục | Đều, chờ đợi | Cradle | 2,5 | Có |
 | 3 | VO_EMB_10 | Trạm Ember | Không có tín hiệu. | Không có tín hiệu. | Không ai đáp | Y hệt giọng trên, không buồn. Sau câu này game im 2 giây | tín hiệu | 1,5 | Có |
-| 4 | VO_EMB_11 | Trạm Ember | Neo đã hỏng. Trạm đang trôi. | Neo đã hỏng. // Trạm đang trôi. | Giờ mới báo việc | Phẳng, rõ từng chữ | trôi | 2,5 | Có |
-| 4b | VO_EMB_14 | Trạm Ember | Việc cần làm ngay: sửa neo. Vật liệu ở ngoài cửa khí. | Việc cần làm ngay: // sửa neo. // Vật liệu ở ngoài cửa khí. | Nói ngay sau câu 4. Thêm 2026-12-30 (GD-207), thu bổ sung | Vẫn giọng thủ tục, rõ từng chữ | sửa neo, cửa khí | 4,0 | Có |
+| 4 | VO_EMB_15 | Trạm Ember | Vòi hãm hỏng. Trạm đang xoay. | Vòi hãm hỏng. // Trạm đang xoay. | Giờ mới báo việc. Thu mới 2026-12-31 | Phẳng, rõ từng chữ | xoay | 2,5 | Có |
+| 4b | VO_EMB_16 | Trạm Ember | Việc cần làm ngay: sửa vòi hãm. Đồ ở ngoài cửa khí. | Việc cần làm ngay: // sửa vòi hãm. // Đồ ở ngoài cửa khí. | Nói ngay sau câu 4. Thu mới 2026-12-31 | Vẫn giọng thủ tục, rõ từng chữ | vòi hãm | 4,0 | Có |
 
 ### 2. Ingrid và Linh tỉnh
 
