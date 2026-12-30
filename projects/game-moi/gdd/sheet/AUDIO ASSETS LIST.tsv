@@ -2,7 +2,7 @@ STT	Name	Loại	Mô tả	Sự kiện phát	Phát	Nhãn	Nguồn GDD	Link	Web Ref
 1	BGM_Main_Menu	BGM	Nhạc nền menu, cùng chủ đề với nhạc trong trạm nhưng thưa hơn	Người chơi ở menu chính, danh sách thế giới và màn tạo thế giới	Lặp	MVP	ux-ui.md mục 2.2 (đề xuất)		
 2	BGM_Station_Day	BGM	Nhạc nền trong trạm, ấm hơn so với bên ngoài. Chất hài chỉ có ở trong trạm và giờ giao thương	Người chơi ở trong khoang trạm ngoài giờ giao thương	Lặp	MVP	cot-truyen.md mục 7b		
 3	BGM_Port_Shift	BGM	Nhạc giờ giao thương, nhịp nhanh vừa phải, không đếm ngược hét lên	Từ lúc bấm Mở bán tới khi hết giờ giao thương	Lặp	MVP	tram-va-cang.md mục 7		
-4	BGM_Wake_Near	BGM	Nhạc nền Vành đai ngoài (Ember Anchorage). Thêm lớp nhạc khi đi từ khu Gần ra Giữa và Xa	Người chơi ở Vành đai ngoài, lớp nhạc dày dần theo khu	Lặp	MVP	map.md mục 7		
+4	BGM_Wake_Near	BGM	Nhạc nền Vành đai ngoài (Ember Fringe). Thêm lớp nhạc khi đi từ khu Gần ra Giữa và Xa	Người chơi ở Vành đai ngoài, lớp nhạc dày dần theo khu	Lặp	MVP	map.md mục 7		
 5	BGM_Wake_Mid	BGM	Nhạc nền Vành đai trong (Shepherd Belt)	Người chơi ở Vành đai trong	Lặp	Sau MVP	map.md mục 7		
 6	BGM_Wake_Far	BGM	Nhạc nền Vùng trung tâm (Glass Nebula)	Người chơi ở Vùng trung tâm	Lặp	Sau MVP	map.md mục 7		
 7	BGM_Boss_Scrapmaw	BGM	Nhạc boss Scrapmaw, đổi đoạn khi chuyển sang đánh lõi	Người chơi vào khoang máy có Scrapmaw, đổi đoạn khi vỡ đủ ba điểm neo, tắt khi rời phòng hoặc hạ boss	Lặp	MVP	combat-driftlife.md mục 7		
@@ -76,13 +76,13 @@ STT	Name	Loại	Mô tả	Sự kiện phát	Phát	Nhãn	Nguồn GDD	Link	Web Ref
 75	SFX_Pod_Lock	SFX	Tiếng khóa buồng khi buồng về trạm	Buồng ngủ đông về tới trạm	Một lần	MVP	cot-truyen.md mục 7		
 76	SFX_Story_Clue	SFX	Một tiếng chuông ngắn khi nhặt vật manh mối	Nhặt một vật manh mối của truyện	Một lần	MVP	cot-truyen.md mục 7		
 77	SFX_Wake_Alarm	SFX	Báo động yếu và tiếng buồng xả khí khi tỉnh dậy	Cảnh tỉnh dậy ở đầu game	Một lần	MVP	cot-truyen.md mục 7		
-78	SFX_Anchor_Lock	SFX	Tiếng bộ neo bắt vào khối xác khi neo trạm	Cảnh neo trạm vào khối xác	Một lần	MVP	cot-truyen.md mục 7		
+78	SFX_Anchor_Lock	SFX	Tiếng vòi hãm phụt một loạt rồi trạm đứng yên	Cảnh trạm hết xoay	Một lần	MVP	cot-truyen.md mục 7		
 79	SFX_Oru_Engine	SFX	Động cơ lọc xọc của tàu Oru đầu tiên	Tàu Oru đầu tiên tới cảng	Một lần	MVP	cot-truyen.md mục 7		
 80	SFX_Lantern_Signal	SFX	Giọng người lẫn nhiễu của sóng Lantern	Bắt được sóng Lantern ở mốc đóng chương một	Một lần	MVP	cot-truyen.md mục 7		
 81	SFX_Skiff_Engine	SFX	Động cơ Skiff tách bến	Skiff tách bến để vào map nhánh	Một lần	Sau MVP	map.md mục 7		
 82	SFX_Warden_Net	SFX	Âm điện rè khi bị lưới The Wardens trói	Người chơi bị lưới của The Wardens trói	Một lần	Sau MVP	combat-driftlife.md mục 7		
 83	SFX_Far_Static	SFX	Tiếng rè khi vào Vùng trung tâm lần đầu	Lần đầu vào Vùng trung tâm	Một lần	Sau MVP	cot-truyen.md mục 7		
-84	SFX_Main_Engine	SFX	Động cơ chính khi rời neo	Trạm rời neo ở cuối game	Một lần	Sau MVP	cot-truyen.md mục 7		
+84	SFX_Main_Engine	SFX	Động cơ chính khi lên đường	Trạm lên đường ở cuối game	Một lần	Sau MVP	cot-truyen.md mục 7		
 85	SFX_Black_Box_Static	SFX	Tiếng hộp ghi rè rồi tắt ở cảnh không có gì ở đó	Cảnh hộp ghi ở cuối truyện	Một lần	Sau MVP	cot-truyen.md mục 7		
 86	SFX_Repair_Confirm	SFX	Tiếng hàn và vặn ốc ngắn theo cảnh sửa	Xác nhận sửa một khoang	Một lần	MVP	tram-va-cang.md mục Sửa khoang		
 87	SFX_Room_Online	SFX	Đèn bật từng dãy, máy khởi động và tiếng ù nền của khoang	Sửa xong một khoang, khoang chuyển sang Hoạt động	Một lần	MVP	tram-va-cang.md mục 7		
@@ -92,8 +92,8 @@ STT	Name	Loại	Mô tả	Sự kiện phát	Phát	Nhãn	Nguồn GDD	Link	Web Ref
 91	SFX_Blueprint_Unlock	SFX	Tiếng mở khóa khi có công thức trang bị mới	Nhặt hoặc nhận một Blueprint	Một lần	MVP	vat-pham.md mục 2.4		
 92	SFX_Day_End	SFX	Buồng ngủ đóng nhẹ, tiếng máy hạ dần	Người chơi vào buồng ngủ để kết thúc ngày	Một lần	MVP	ux-ui.md mục 2.2		
 93	SFX_Session_Start	SFX	Nguyên liệu trôi vào máy, cổng cảng mở	Xác nhận Mở bán	Một lần	MVP	tram-va-cang.md mục 7b		
-94	SFX_Ship_Dock	SFX	Còi tàu riêng theo thương nhân, kèm kẹp neo	Một tàu vào dock	Một lần	MVP	tram-va-cang.md mục 7		
-95	SFX_Ship_Waiting	SFX	Còi xa khi tàu chờ ngoài	Tàu tiếp theo chờ ngoài cảng khi cửa neo đang đầy	Một lần	MVP	tram-va-cang.md mục 7		
+94	SFX_Ship_Dock	SFX	Còi tàu riêng theo thương nhân, kèm kẹp cập	Một tàu vào dock	Một lần	MVP	tram-va-cang.md mục 7		
+95	SFX_Ship_Waiting	SFX	Còi xa khi tàu chờ ngoài	Tàu tiếp theo chờ ngoài cảng khi cửa cập đang đầy	Một lần	MVP	tram-va-cang.md mục 7		
 96	SFX_Fabricator_Loop	SFX	Máy chế chạy đều	Fabricator đang chế	Lặp	MVP	tram-va-cang.md mục Fabricator và hàng đợi		
 97	SFX_Product_Ready	SFX	Chuông máy khi thành phẩm ra quầy	Một sản phẩm chế xong và ra quầy	Một lần	MVP	tram-va-cang.md mục 7		
 98	SFX_Product_Take	SFX	Tiếng nhấc hàng khẽ	Lấy một thành phẩm khỏi quầy	Một lần	MVP	tram-va-cang.md mục Giao hàng		
@@ -108,8 +108,8 @@ STT	Name	Loại	Mô tả	Sự kiện phát	Phát	Nhãn	Nguồn GDD	Link	Web Ref
 107	SFX_Cooling_Vent	SFX	Hơi xả mạnh	Giữ phím làm mát	Lặp	MVP	tram-va-cang.md mục Làm mát		
 108	SFX_Heat_Warning	SFX	Rít hơi tăng dần	Nhiệt Fabricator vượt mức cảnh báo	Lặp	MVP	tram-va-cang.md mục 7		
 109	SFX_Machine_Stop	SFX	Tiếng máy tắt nặng	Fabricator dừng vì quá nhiệt hoặc khay chất thải đầy	Một lần	MVP	tram-va-cang.md mục 7		
-110	SFX_Dock_Stuck	SFX	Kẹp neo kẹt, một tiếng báo lỗi ngắn	Một dock bị kẹt khóa sau khi tàu rời	Một lần	MVP	tram-va-cang.md mục Mở lại khóa neo		
-111	SFX_Dock_Reset	SFX	Khóa neo bật mở gọn	Giữ đủ để reset dock	Một lần	MVP	tram-va-cang.md mục Mở lại khóa neo		
+110	SFX_Dock_Stuck	SFX	Kẹp cập kẹt, một tiếng báo lỗi ngắn	Một dock bị kẹt khóa sau khi tàu rời	Một lần	MVP	tram-va-cang.md mục Mở lại khóa cập		
+111	SFX_Dock_Reset	SFX	Khóa cập bật mở gọn	Giữ đủ để reset dock	Một lần	MVP	tram-va-cang.md mục Mở lại khóa cập		
 112	SFX_Service_Request	SFX	Một tiếng gọi ngắn từ tàu	Tàu nhờ một dịch vụ	Một lần	MVP	tram-va-cang.md mục Dịch vụ theo giai đoạn		
 113	SFX_Recharge_Loop	SFX	Năng lượng dâng, cao độ theo thanh nạp	Giữ phím nạp năng lượng cho tàu	Lặp	MVP	tram-va-cang.md mục Nạp năng lượng		
 114	SFX_Recharge_Slip	SFX	Tiếng trượt ngắn	Thả phím ngoài vùng mục tiêu	Một lần	MVP	ux-ui.md mục 2.7		
