@@ -1,6 +1,6 @@
 // UI-51 Cài đặt bản 3 (ux-tung-man.md U2.17): bốn trang, một cột ở giữa màn, một câu giải thích cho dòng đang chọn.
 // Mọi mục đổi thẳng ở đây và tự lưu theo máy. Bản web chưa đổi phím được. Nhạc chưa có nên chưa hiện thanh kéo.
-import { el, thanhDay, phimDay, phim, dongChinh } from '../bo.mjs';
+import { el, thanhDay, phimDay, phim, dongChinh, nutX } from '../bo.mjs';
 import { bienCss, CO } from '../mau.mjs';
 import { nenMenu } from '../hinh-vat.mjs';
 import { CO_GIAO_DIEN, DO_SANG, MAC_DINH, datCaiDat, doSang, heSoSang, chatLuong, tuChonMuc, coGiaoDien, giuHayBam, dieuKhienCham, kieuCan, goiY, giamChuyenDong, giamNhapNhay, mucAm, tocDo, tiLe, TI_LE, bangCheat } from '../../data/cai-dat.mjs';
@@ -144,8 +144,8 @@ export function dung(mo, lam = {}) {
       el('span', 'nhom-phim', [phimDay({ phim: 'Q', lam: () => doiTrang(n - 1) }), phimDay({ phim: 'E', chu: 'Đổi trang', lam: () => doiTrang(n + 1) })]),
       phimDay({ phim: '← →', chu: 'Chỉnh' }),
       phimDay({ phim: 'R', chu: 'Về mặc định', lam: () => { dang.m.dat(dang.m.md); sangNen(); dang.b.capNhat(); } }),
-      phimDay({ phim: 'Esc', chu: 'Quay lại', lui: true, lam: lam.dongCaiDat }),
     ]),
+    nutX(lam.dongCaiDat),
   ]);
   function doiTrang(i) {
     trang = (i + TRANG.length) % TRANG.length;

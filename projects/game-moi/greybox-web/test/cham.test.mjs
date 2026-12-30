@@ -106,7 +106,7 @@ test('không phải màn chạm thì ra như bản PC: không HUD chạm, cú ch
 });
 
 test('màn chạm: câu chỉ dẫn nào cũng ghi tên nút trên màn, không còn tên phím', () => {
-  assert.deepEqual(tachChu('tut.t01', PHIM_CHAM), [{ phim: 'Cần trái' }, ' tới vòng sáng']);
+  assert.deepEqual(tachChu('tut.t01', PHIM_CHAM), [{ phim: 'Cần trái' }, ' đi theo vệt sáng']);
   for (const ma of Object.keys(CHU)) for (const t of tachChu(ma, PHIM_CHAM)) if (t.phim) assert.ok(Object.values(PHIM_CHAM).includes(t.phim), `${ma}: ${t.phim}`);
 });
 
@@ -456,33 +456,30 @@ test('nút giữ: ngón trượt quá 32 px là nhả, chạm vạch cam gọi v
   } finally { t.xong(); }
 });
 
-test('nút Chạy: chỉ ở trạm, chạm bật chạm tắt, nhớ khi mở màn, rời trạm thì tắt (GD-161)', () => {
+test('nút Chạy: chỉ ở trạm, giữ thì chạy, thả, trượt ra hay mất cảm ứng thì nhả (GD-205)', () => {
   let man = null;
   const t = dungCham(() => man);
   try {
     const nut = t.nut('chay');
-    const vanBay = t.ctx.game;
-    const cham = (id) => { nut.phat('pointerdown', { pointerId: id }); nut.phat('pointerup', { pointerId: id }); t.cham.capNhat(0); };
+    const dat = (id) => { nut.phat('pointerdown', { pointerId: id }); t.cham.capNhat(0); return t.doc_().runHeld; };
+    const sau = (loai, e) => { nut.phat(loai, e); t.cham.capNhat(0); return t.doc_().runHeld; };
     t.cham.capNhat(0);
     assert.equal(nut.hidden, true, 'đang bay thì là chỗ của Dash');
     t.ctx.game = { where: 'station' };
     t.cham.capNhat(0);
     assert.deepEqual([nut.hidden, t.nut('dash').hidden, t.doc_().runHeld], [false, true, false]);
-    cham(1);
-    assert.equal(t.doc_().runHeld, true, 'một chạm là bật, không phải giữ');
+    for (const [i, loai] of ['pointerup', 'pointercancel', 'lostpointercapture'].entries()) {
+      assert.equal(dat(i + 1), true, 'đang giữ');
+      assert.equal(sau(loai, { pointerId: i + 1 }), false, loai);
+    }
+    assert.equal(dat(7), true);
+    assert.equal(sau('pointermove', { pointerId: 7, clientX: 900, clientY: 900 }), false, 'trượt ra ngoài nút');
+    assert.equal(dat(8), true);
     man = 'tram';
     t.cham.capNhat(1);
     man = null;
     t.cham.capNhat(2);
-    assert.equal(t.doc_().runHeld, true, 'mở màn phòng rồi đóng vẫn nhớ');
-    cham(2);
-    assert.equal(t.doc_().runHeld, false);
-    cham(3);
-    t.ctx.game = vanBay;
-    t.cham.capNhat(3);
-    t.ctx.game = { where: 'station' };
-    t.cham.capNhat(4);
-    assert.equal(t.doc_().runHeld, false, 'rời trạm thì tắt');
+    assert.equal(t.doc_().runHeld, false, 'mở màn thì nhả, đóng lại không chạy hộ');
   } finally { t.xong(); }
 });
 
@@ -701,7 +698,7 @@ test('GD-187: màn 750 x 260 (iPhone ngang trong Safari), thẻ mục tiêu né 
   // Lúc bay: mục tiêu tối đa hai dòng, chạm để bung đủ câu.
   assert.match(cham, /\.dt-muc span\{[^}]*-webkit-line-clamp:2/);
   assert.match(cham, /\.dt-muc\.mo span\{display:block\}/);
-  assert.match(cham, /closest\?\.\('\.ui-the-muc-tieu,\.dt-muc'\)\?\.classList\.toggle\('mo'\)/);
+  assert.match(cham, /closest\?\.\('\.dt-muc'\)\?\.classList\.toggle\('mo'\)/);
   // Màn mở đầu 750x260 (GD-202, bố cục A): năm dòng menu, mọi dòng 40 px, lấn vạch Home không quá 3 px.
   const thap194 = doc('kieu.mjs').split('@media (max-height:360px){')[1].split('\n}')[0];
   const dinh = so(thap194, /\.cot-menu\{top:calc\(var\(--u\)\*(\d+)\)/);
@@ -711,15 +708,15 @@ test('GD-187: màn 750 x 260 (iPhone ngang trong Safari), thẻ mục tiêu né 
   const banDo = doc('man/ban-do.mjs');
   const chua = so(banDo, /safe-area-inset-bottom\) \+ (\d+)px/);
   const cach = so(banDo, /var\(--nut-cham\) \+ (\d+)px \* var/);
-  assert.ok(chua >= so(cham, /\.dt \.dong-ban-do\{right:[^}]*bottom:calc\(var\(--b\) \+ (\d+)px/) + 48, 'trên nút Đóng bản đồ');
+  assert.match(cham, /\.dt \.dong-ban-do\{right:[^}]*top:[^}]*width:59px;height:61px/, 'X đóng bản đồ ở góc phải trên');
   assert.ok(h - 21 - chua - 3 * (48 + cach) >= 0, 'nút trên cùng không lọt khỏi màn');
-  // Cài đặt: bốn thẻ trang và nút Đóng đứng cạnh nhau, không thẻ nào hẹp dưới 48 px (cả 667 px không tai thỏ).
+  // Cài đặt: bốn thẻ trang đứng cạnh cột phải, không thẻ nào hẹp dưới 48 px (cả 667 px không tai thỏ).
   const nho = doc('man-dt.mjs').split('@media (max-height:300px),(max-width:700px){')[1].split('\n}')[0];
   for (const [w, le] of [[750, 47], [667, 32]]) {
-    const trai = le + 12, phaiChip = le + so(nho, /\.cai-dat \.hang-chip\{right:calc\(var\(--mr\) \+ (\d+)px/);
-    const phaiDong = le + so(nho, /\.cai-dat \.dong\{right:calc\(var\(--mr\) \+ (\d+)px/);
+    const trai = le + 12, phaiChip = le + so(doc('man-dt.mjs'), /\.hang-chip\{left:[^;]*;right:calc\(var\(--mr\) \+ (\d+)px/);
+    assert.ok(phaiChip >= le - le + 260, 'thẻ trang không lấn cột phải');
     assert.ok((w - trai - phaiChip - 3 * 6) / 4 >= 48, `thẻ trang ở ${w}`);
-    assert.ok(phaiChip >= phaiDong + so(nho, /\.cai-dat \.dong\{[^}]*width:(\d+)px/), `thẻ trang không chạm Đóng ở ${w}`);
+
   }
   // Tạm dừng: khung và chữ tên màn nằm trong 260 px.
   const dung = doc('man-dt.mjs').split('@media (max-height:300px){')[1];

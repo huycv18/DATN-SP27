@@ -1,11 +1,13 @@
 // GD-154: túi đồ trên màn chạm (ux/dien-thoai.md 3b, ban-giao/art/ui-dien-thoai.md). Tính bằng px thật của máy:
 // gốc phóng ngược khung 1920 (--px ở lop.mjs). Số vị trí là của Art ở 962 x 325, neo theo mép phải, trên và dưới.
 // Dữ liệu và thao tác dùng chung với màn Cargo của PC (man/cargo.mjs).
-import { el } from './bo.mjs';
+import { el, nutX, chiChamTrenNut } from './bo.mjs';
 import { hinhVat } from './hinh-vat.mjs';
 import { napManhDt } from './manh-dt.mjs';
 import { PHONG } from './mau.mjs';
 import { giamChuyenDong } from '../data/cai-dat.mjs';
+
+export { chiChamTrenNut };
 
 // cat: px của file hình, vien và tran: px màn (khai-bao-dt.json).
 export const vien = (ten, cat, rong, tran) => `border:0 solid transparent;border-image:var(--${ten}) ${cat} fill / ${rong} / ${tran} round`;
@@ -26,13 +28,13 @@ ${G}.vao .khoi{animation:dt-tui-vao .15s ease-out}
 @keyframes dt-tui-vao{from{transform:translateX(60px);opacity:0}}
 ${G} .quai{top:-26px;width:18px;height:30px;background:var(--dt-quai) 0 0/100% 100%}
 ${G} .bat{inset:0;${vien('dt-khung-bat', 66, '33px', '5px')}}
-${G} .ngan{left:9px;top:20px;width:186px;bottom:84px;${vien('dt-khung-ngan', 42, '21px', '7px')}}
+${G} .ngan{left:9px;top:20px;width:186px;bottom:11px;${vien('dt-khung-ngan', 42, '21px', '7px')}}
 ${G} .nap{left:4px;top:-21px;width:196px;height:36px;${vien('dt-khung-nap', 42, '21px', '5px')}}
 ${G} .ranh{left:14px;top:-12px;width:108px;height:18px;${vien('dt-dai-ranh', '22 18', '11px 9px', '2px')}}
 ${G} .ruot{left:14px;top:-12px;height:18px;background:left/48px 18px repeat-x}
 ${G} .khoa-dai{top:-19px;width:16px;height:32px;background:var(--dt-dai-khoa) 0 0/100% 100%}
 ${G} .kg{right:183px;top:-12px;font-weight:800;white-space:nowrap}
-${G} .luoi{left:7px;top:17px;width:193px;bottom:83px;display:grid;grid-template-columns:repeat(3,56px);grid-auto-rows:56px;gap:6px;padding:5px;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;overscroll-behavior:contain;pointer-events:auto}
+${G} .luoi{left:7px;top:17px;width:193px;bottom:10px;display:grid;grid-template-columns:repeat(3,56px);grid-auto-rows:56px;gap:6px;padding:5px;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;overscroll-behavior:contain;pointer-events:auto}
 ${G} .luoi::-webkit-scrollbar{width:3px}
 ${G} .luoi::-webkit-scrollbar-thumb{background:var(--ui-chu-phu);border-radius:2px}
 ${G} .luoi .o{position:relative;width:56px;height:56px}
@@ -46,12 +48,7 @@ ${G} .nhan{right:-1px;top:40px;height:17px;min-width:17px;padding:0 4px;line-hei
 ${G} .can{left:-2px;top:-2px;width:21px;height:21px;background:var(--huy-hieu-can-sua) center/contain no-repeat}
 ${G} .chet{left:-3px;top:-3px;width:18px;height:18px;background:var(--dt-chet) 0 0/100% 100%}
 ${G} .sao-dac{top:-3px;width:16px;height:16px;background:var(--sao-dac) center/contain no-repeat}
-${G} .dong{left:11px;bottom:15px;width:182px;height:58px;z-index:0;display:flex;align-items:center;justify-content:center;gap:10px;color:var(--ui-chu);font-size:16px;font-weight:700}
-${G} .dong::before{content:'';position:absolute;inset:0;z-index:-1;${vien('dt-nut-vai-thuong', 44, '22px', '5px')}}
-${G} .dong:active::before{border-image-source:var(--dt-nut-vai-bam)}
-${G} .dong i{position:static;width:36px;height:40px;background:var(--dt-ba-lo) 0 0/100% 100%}
-${G} .dong span{position:static}
-${G} .khoa-cai{bottom:32px;width:20px;height:47px;background:var(--dt-khoa-cai) 0 0/100% 100%}
+${G} .ui-x{right:calc(max(26px,env(safe-area-inset-right)) - 1px);top:14px;width:59px;height:61px;z-index:6}
 ${G} .hong{left:206px;top:-2px;width:159px;bottom:8px;border:0 solid transparent;border-image:var(--dt-khung-hong) 58 50 46 50 fill / 29px 25px 23px 25px / 7px 7px 5px 7px round}
 ${G} .ten{left:12px;width:135px;top:19px;text-align:center;font-size:15px;font-weight:800;max-height:36px;overflow:hidden}
 ${G} .to{left:43px;top:54px;width:74px;height:74px}
@@ -95,16 +92,6 @@ export const nutDt = (lop, khoa, con, lam) => {
   if (lam) b.addEventListener('click', lam);
   return b;
 };
-
-// Nút Đóng nằm đúng chỗ nút túi: click sinh ra từ cú chạm mở túi rơi vào đây và đóng ngay.
-// Nên chỉ nhận cú chạm đặt xuống từ chính nút này, click chỉ dành cho bàn phím (detail 0).
-export function chiChamTrenNut(b, lam) {
-  let xuong = false;
-  b.addEventListener('pointerdown', () => { xuong = true; });
-  b.addEventListener('pointercancel', () => { xuong = false; });
-  b.addEventListener('pointerup', () => { if (xuong) lam(); xuong = false; });
-  b.addEventListener('click', (e) => { if (!e.detail) lam(); });
-}
 
 // Giữ − + thì chạy. Mỗi lần đổi là màn vẽ lại và nút bị thay, nên nhả tay nghe ở window.
 let lap = null;
@@ -171,17 +158,15 @@ export function dungTui(mo, lam = {}, doc = document) {
   });
   const luoi = el('div', 'luoi', o);
   luoi.dataset.cuon = 'tui';
-  const dong = nutDt('dong', 'dong', [el('i'), el('span', null, 'Đóng')]);
-  chiChamTrenNut(dong, () => lam.dong?.());
-  dong.dataset.lui = '1';
   const viTri = (lop, x) => { const e = el('i', lop); e.style.left = `${x}px`; return e; };
   const e = el('div', `dt-tui dt-anh${!doc.querySelector('.dt-tui') && !giamChuyenDong() ? ' vao' : ''}`, el('div', 'khoi', [
     viTri('quai', 33), viTri('quai', 145), viTri('quai', 313),
     el('i', 'bat'), el('i', 'ngan'), el('i', 'nap'), el('i', 'ranh'), p > 0 && ruot, khoa,
     el('div', 'kg', `${so(mo.kg)}/${so(mo.capKg)}`),
-    luoi, dong, viTri('khoa-cai', 21), viTri('khoa-cai', 163),
+    luoi,
     el('div', 'hong', cotMon(mo, lam)),
   ]));
+  e.append(nutX(() => lam.dong?.()));
   e.dataset.bay = '1';
   return e;
 }

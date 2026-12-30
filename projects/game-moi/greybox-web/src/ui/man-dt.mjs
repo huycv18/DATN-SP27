@@ -1,10 +1,11 @@
 // GD-154: Kho, Đã về trạm, Xưởng, Shop trên màn chạm (ux/dien-thoai.md 3c). Một khung chung: đầu khung, lưới ô 56 px,
-// cột phải 260 px, nút phụ Đóng và nút chính ở cùng một chỗ trên mọi màn. Dữ liệu và thao tác dùng chung với bản PC.
+// cột phải 260 px, nút X góc phải trên và nút chính ở cùng một chỗ trên mọi màn. Dữ liệu và thao tác dùng chung với bản PC.
 import { el, giaKe, giaTai } from './bo.mjs';
 import { hinhVat, hinhMa } from './hinh-vat.mjs';
 import { napManhDt } from './manh-dt.mjs';
 import { PHONG } from './mau.mjs';
 import { vien, kieuGoc, nutDt, nutSo, chiChamTrenNut, hinhChung } from './tui.mjs';
+import { nutX } from './bo.mjs';
 
 export const laDtMay = () => !!globalThis.document?.querySelector?.('.ui-goc.dt-may');
 
@@ -51,7 +52,7 @@ ${M} .sao-dac{top:-3px;width:16px;height:16px;background:var(--sao-dac) center/c
 ${M} .chet{left:-3px;top:-3px;width:18px;height:18px;background:var(--dt-chet) 0 0/100% 100%}
 ${M} .can{left:-2px;top:-2px;width:21px;height:21px;background:var(--huy-hieu-can-sua) center/contain no-repeat}
 ${M} .khoa-o{right:-2px;top:-2px;width:22px;height:22px;background:var(--huy-hieu-khoa) center/contain no-repeat}
-${M} .hang-chip{left:calc(var(--ml) + 12px);right:calc(var(--mr) + 394px);bottom:calc(var(--mb) + 8px);height:54px;display:flex;gap:6px}
+${M} .hang-chip{left:calc(var(--ml) + 12px);right:calc(var(--mr) + 270px);bottom:calc(var(--mb) + 8px);height:54px;display:flex;gap:6px}
 ${M} .hang-chip button{position:relative;flex:1;max-width:120px;height:54px}
 ${M} .vai,${M} .chinh{z-index:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;font-weight:700;line-height:16px;padding:0 6px}
 ${M} .vai{color:var(--ui-chu)}
@@ -60,7 +61,9 @@ ${M} .vai:active::before{border-image-source:var(--dt-nut-vai-bam)}
 /* Thẻ đang mở trông như ô đang chọn: nền kem, viền cam. */
 ${M} .vai.chon{color:var(--ui-muc);padding-top:4px}
 ${M} .vai.chon::before{${vien('dt-the-chon', 44, '22px', '5px')}}
-${M} .dong{right:calc(var(--mr) + 266px);bottom:calc(var(--mb) + 8px);width:120px;height:54px;font-size:16px}
+${M} .ui-x{right:calc(var(--mr) - 2px);top:14px;width:59px;height:61px;z-index:6}
+${M} .cot>:first-child{padding-inline:40px}
+${M}.tam-dung .ui-x{right:calc(50% - 170px);top:calc(50% - 148px)}
 ${M} .chinh{right:calc(var(--mr) + 16px);bottom:calc(var(--mb) + 8px);width:236px;height:54px;font-size:18px;font-weight:800;color:var(--ui-muc)}
 ${M} .chinh::before{border-image-source:var(--dt-nut-thuong)}
 ${M} .chinh:active::before{border-image-source:var(--dt-nut-bam)}
@@ -102,7 +105,7 @@ ${M} .the{position:relative;width:108px;height:114px;color:var(--ui-muc);border:
 ${M} .the img{left:6px;top:9px;width:96px;height:64px}
 ${M} .the .hinh-chung{left:22px;top:10px;width:64px;height:64px}
 /* Tên tối đa hai dòng, căn giữa trong ô cao cố định để số lượng không nhảy. */
-${M} .the .ten-mon{left:4px;right:4px;top:71px;height:27px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;line-height:13px;font-weight:700;overflow:hidden}
+${M} .the .ten-mon{left:4px;right:4px;top:71px;height:27px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;line-height:13px;font-weight:700;overflow:hidden}
 ${M} .the .sl{left:0;right:0;top:96px;line-height:17px;text-align:center;font-weight:800;white-space:nowrap}
 ${M} .the .sao-dac{top:14px}
 ${M} .the .chet{left:4px;top:14px}
@@ -156,7 +159,7 @@ ${M}.so-tay button.hang{width:100%;min-height:49px!important;text-align:left}
 ${M}.so-tay .hang .mon{position:static;width:28px;height:28px;flex:none;object-fit:contain}
 ${M}.so-tay .dau{position:static;width:24px;height:24px;margin:0}
 ${M}.so-tay .hang-chip{right:calc(var(--mr) + 140px)}
-${M}.so-tay .dong{right:calc(var(--mr) + 12px)}
+${M}.so-tay .nap{right:calc(var(--mr) + 44px)}
 ${M} .trang-so{left:calc(var(--ml) + var(--ds) + 22px);right:calc(var(--mr) + 14px);top:46px;bottom:calc(var(--mb) + 67px);background:var(--ui-trang);border-radius:10px}
 ${M} .trang-so .cuon{display:flex;flex-direction:column;gap:4px;padding:6px 12px;font-size:14px;line-height:18px}
 ${M} .trang-so b{position:static;font-size:16px;font-weight:800;line-height:20px}
@@ -173,6 +176,7 @@ ${M}.tam-dung .hoi{top:calc(50% - 14px)}
 /* Màn rất thấp (GD-187, 750 x 260): bốn nút xếp hai cột để khung và chữ Tạm dừng không lọt khỏi màn. */
 @media (max-height:300px){
 ${M} .khung-dung{left:calc(50% - 220px);width:440px;top:calc(50% - 74px);height:164px}
+${M}.tam-dung .ui-x{right:calc(50% - 230px);top:calc(50% - 84px)}
 ${M} .nap-dung{top:calc(50% - 92px)}
 ${M} .cot-dung{left:calc(50% - 200px);width:400px;top:calc(50% - 46px);flex-direction:row;flex-wrap:wrap}
 ${M} .cot-dung button{width:196px}
@@ -183,8 +187,6 @@ ${M}.cai-dat .hong{width:172px}
 ${M}.cai-dat .cot{width:152px}
 ${M}.cai-dat .tam,${M}.cai-dat .nap{right:calc(var(--mr) + 188px)}
 ${M}.cai-dat .md{width:156px;font-size:15px}
-${M}.cai-dat .dong{right:calc(var(--mr) + 186px);width:96px}
-${M}.cai-dat .hang-chip{right:calc(var(--mr) + 288px)}
 ${M}.cai-dat .dk button.gia{width:122px}
 ${M} .ngang{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
 }
@@ -222,11 +224,7 @@ const iconMa = (ma, ten) => hinhMa(ma, 'mon') ?? icon(ten);
 const iconNang = (d) => iconMa(/^TOL-/.test(d.dich) ? d.dich : d.id, d.ten);
 const hoa = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const sao = (n, x) => Array.from({ length: n ?? 0 }, (_, j) => { const e = el('i', 'sao-dac'); e.style.left = `${x + j * 12}px`; return e; });
-const dong = (lam) => {
-  const b = nutM('vai dong', 'dong', 'Đóng', lam);
-  b.dataset.lui = '1';
-  return b;
-};
+const dong = (lam) => nutX(lam);
 const chip = (ds) => el('div', 'hang-chip', ds.map((c) => nutM(`vai${c.chon ? ' chon' : ''}`, c.khoa, c.ten, c.lam)));
 
 function goc(con, doc = document) {
@@ -432,10 +430,10 @@ export function dungTamDung(mo, lam = {}) {
       nutM('vai', 'quay', 'Quay lại', lam.thoiBo), nutM('chinh', 'dong-y', mo.hoi.dongY, lam.boVeMoDau)])]);
   } else {
     const tiep = nutM('chinh', 'tiep', 'Tiếp tục', lam.tiepTuc);
-    tiep.dataset.lui = '1';
     e = goc([el('i', 'khung-dung'), el('div', 'nap-dung', 'Tạm dừng'), el('div', 'cot-dung', [
       tiep, nutM('vai', 'sotay', 'Sổ tay', lam.soTay), nutM('vai', 'caidat', 'Cài đặt', lam.caiDat), nutM('vai', 'vemodau', 'Về màn mở đầu', lam.veMoDau),
     ])]);
+    e.append(nutX(lam.tiepTuc));
   }
   e.classList.add('tam-dung');
   return e;

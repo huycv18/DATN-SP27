@@ -3,7 +3,7 @@
 export const CHU = {
   'tut.t67': 'Hôm nay bay được 2 chuyến trước khi tối',
   'tut.t68': 'Càng xa trạm, Oxy hao càng nhanh.',
-  'tut.t01': '{move} tới vòng sáng',
+  'tut.t01': '{move} đi theo vệt sáng',
   'tut.t08': 'Giữ {tool} tới khi vỡ',
   'tut.t09': 'Bay về hành lang sáng',
   'tut.t16': 'Giữ {interact} để kéo buồng ngủ',
@@ -53,7 +53,7 @@ export const BAT_YEU = 'Skitter Ray phải bắn yếu bớt thì Tether mới b
 export const CACH_CHAM = {
   dau: 'Cầm ngang điện thoại, chơi bằng hai ngón cái.',
   muc: [
-    ['Cần trái', 'Kéo để bay, thả tay là tự dừng. Trong trạm thì để đi, chạm nút Chạy để chạy.'],
+    ['Cần trái', 'Kéo để bay, thả tay là tự dừng. Trong trạm thì để đi, giữ nút Chạy để chạy.'],
     ['Cần phải', 'Kéo để ngắm, kéo xa hơn là bắn một phát. Khoan, cắt, Tether thì giữ nguyên, thả tay là dừng.'],
     ['Dash', 'Lướt nhanh để né. Tốn Oxy.'],
     ['Nút lớn bên phải', 'Hiện khi có việc để làm: nhặt, khoan, mở container, qua cổng.'],

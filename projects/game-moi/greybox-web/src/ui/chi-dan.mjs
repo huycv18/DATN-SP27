@@ -60,6 +60,7 @@ export function taoThanh() {
     const manCham = !!trang?.documentElement?.classList.contains('cham');
     const dungCham = !laMayTinh(kieu, trang);
     const phimO = phimTheo(mo.phim, kieu, manCham);
+    if (mo.ma === 'tut.t01' && dungCham) e.hidden = true; // GD-205: màn chạm đã có ô nhiệm vụ và vệt sáng nói thay
     const s = JSON.stringify([mo.ma, phimO, dungCham]);
     if (s === cu) return;
     cu = s;
