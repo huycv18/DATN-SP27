@@ -1,6 +1,6 @@
 1. TÓM TẮT CỐT TRUYỆN							
 STT	Giai đoạn	Diễn biến	Chương				Phiên bản
-1	Tỉnh dậy	Nguyễn Việt tỉnh dậy khỏi giấc ngủ đông. Trạm Ember đang trôi giữa xác Cradle, con tàu mẹ chở đoàn di cư rời Trái Đất đi Solace	1				MVP
+1	Tỉnh dậy	Nguyễn Việt tỉnh dậy khỏi giấc ngủ đông. Trạm Ember đang xoay giữa xác Cradle, con tàu mẹ chở đoàn di cư rời Trái Đất đi Solace	1				MVP
 2	Sửa trạm	Cùng những người sống sót, Việt thu hồi vật liệu để sửa trạm. Muốn chạy lại động cơ, cả nhóm phải hạ Scrapmaw để lấy cái lõi nó đang giữ	1 và 2				MVP một phần
 3	Gặp The Wardens	Họ lần theo tọa độ cũ thì gặp The Wardens đang phong tỏa bãi vỡ	3				Sau MVP
 4	Cứu Sevra	Cả nhóm cứu Sevra Ilvane, người thừa kế của Sennar đang giả làm thương nhân	3				Sau MVP
@@ -8,7 +8,7 @@ STT	Giai đoạn	Diễn biến	Chương				Phiên bản
 6	Bằng chứng trong Cradle	Tổ Ember quay lại Cradle, tìm bản ghi chứng minh tàu đã thấy tọa độ giả trước khi bị đánh	4				Sau MVP
 7	Cách mạng	Họ đưa bằng chứng cho Sevra, rồi giữ chân Daskel ở Warden Rig để lực lượng của cô giành quyền ở Sennar	5				Sau MVP
 8	Phong tỏa được dỡ	Daskel bị bắt, vòng phong tỏa được dỡ, tàu cứu hộ đi tìm các buồng ngủ đông còn tín hiệu	5				Sau MVP
-9	Rời neo	Sevra trao tọa độ một hành tinh có sự sống. Cả kíp kiểm tra bằng bản đồ sao lấy ở Warden Rig, rồi nhả neo rời bãi vỡ đi tìm nơi định cư	Kết				Sau MVP
+9	Lên đường	Sevra trao tọa độ một hành tinh có sự sống. Cả kíp kiểm tra bằng bản đồ sao lấy ở Warden Rig, rồi nổ máy rời bãi vỡ đi tìm nơi định cư	Kết				Sau MVP
 							
 2. BỐI CẢNH THEO DÒNG THỜI GIAN (nguồn: cot-truyen.md mục 2.4)							
 STT	Thời điểm	Việc xảy ra					Phiên bản
@@ -23,21 +23,21 @@ STT	Thời điểm	Việc xảy ra					Phiên bản
 9	Sennar dưới Daskel	Hành tinh từng hòa bình thành hiếu chiến: ép lính, dung túng cướp bóc, gây chiến với láng giềng. Người của Ilvane lập mạng lưới cách mạng The Kindling					MVP
 10	Sevra lớn lên	Sống trong thương hội dưới tên Ilsume, đi các tuyến buôn để nối người của The Kindling. Cô tới bãi vỡ vì đây là nơi còn bằng chứng lời nói dối của Daskel					MVP
 11	Các trạm con	Trạm còn chạy tự đánh thức người theo chu kỳ. Lantern thức sớm và để đèn sáng. Một số trạm ghép lại thành The Raft. Ember hỏng nặng nên thức muộn nhiều năm					MVP
-12	Lúc game bắt đầu	Ember đang trôi, người chơi tỉnh dậy. Chơi bao nhiêu người thì bấy nhiêu người tỉnh, các buồng còn lại đã hỏng sau vụ nổ					MVP
+12	Lúc game bắt đầu	Ember đang xoay và trôi, người chơi tỉnh dậy. Chơi bao nhiêu người thì bấy nhiêu người tỉnh, các buồng còn lại đã hỏng sau vụ nổ					MVP
 13	Để cho phần sau	Hành tinh có sự sống thật mà Sevra trao tọa độ ra sao, đường tới đó thế nào: game này không trả lời					MVP
 							
 3. NĂM CHƯƠNG (nguồn: cot-truyen.md mục 2.5)							
 STT	Chương	Mục tiêu người chơi	Map nhánh có truyện	Người vớt	Đóng chương khi	Phạm vi	Phiên bản
-1	Chương 1. Tỉnh dậy	Hãm trôi và neo Ember, giao đơn hàng đầu tiên, cứu Ingrid rồi Linh, sửa cảng, hạ Scrapmaw lấy lõi cho động cơ, nghe được tiếng người khác	Station Cinder	Ingrid, Linh	Lắp xong động cơ giai đoạn 1 (cần van tiết lưu, lõi của Scrapmaw và vật liệu), bắt được sóng của Lantern, mở Vành đai trong	MVP	MVP
+1	Chương 1. Tỉnh dậy	Hãm cho Ember hết xoay, giao đơn hàng đầu tiên, cứu Ingrid rồi Linh, sửa cảng, hạ Scrapmaw lấy lõi cho động cơ, nghe được tiếng người khác	Station Cinder	Ingrid, Linh	Lắp xong động cơ giai đoạn 1 (cần van tiết lưu, lõi của Scrapmaw và vật liệu), bắt được sóng của Lantern, mở Vành đai trong	MVP	MVP
 2	Chương 2. Không cô độc	Phá vây cho Lantern, đưa về Nhà sinh học và Hoa tiêu, học nuôi và bắt sống loài Driftlife khó hơn, tìm hiểu vì sao các trạm con vỡ	Station Lantern, Station Wick	Amara, Rafa	Thấy vết phá từ ngoài vào, mở Vùng trung tâm	Sau MVP	Sau MVP
 3	Chương 3. Kẻ canh giữ	Vào Vùng trung tâm, tới Veyl Waypost và The Raft, đón Trưởng cảng, biết ai đã đánh Cradle, cứu một thương nhân khỏi tay The Wardens	Veyl Waypost, The Raft, Station Flint	Yusuf	Cứu Sevra khỏi toán bắt cóc của The Wardens, Sevra lộ danh tính	Sau MVP	Sau MVP
 4	Chương 4. Tâm vụ nổ	Vào trong Cradle lấy bằng chứng của chính loài người, xem đường tới Solace có thật không	Cradle Interior	Không	Hộp ghi hành trình xác nhận Solace là mồi. Gói tin mật đầu tiên tới The Kindling	Sau MVP	Sau MVP
-5	Chương 5. Rời neo	Đưa Sevra về căn cứ của The Kindling, giữ đường dây tin thông suốt, đánh Warden Rig khi cách mạng nổ ra, lấy bản đồ sao thật, sửa xong động cơ chính và rời neo	Warden Rig	Không	Daskel thua ở Warden Rig, Sevra lên nắm quyền và trao tọa độ hành tinh thật. Ember rời neo	Sau MVP	Sau MVP
+5	Chương 5. Lên đường	Đưa Sevra về căn cứ của The Kindling, giữ đường dây tin thông suốt, đánh Warden Rig khi cách mạng nổ ra, lấy bản đồ sao thật, sửa xong động cơ chính và rời bãi vỡ	Warden Rig	Không	Daskel thua ở Warden Rig, Sevra lên nắm quyền và trao tọa độ hành tinh thật. Ember lên đường	Sau MVP	Sau MVP
 							
 4. MỐC TRUYỆN (nguồn: cot-truyen.md mục 2.5)							
 STT	Chương	Mốc	Điều kiện	Nơi diễn ra	Mở ra	Phạm vi	Phiên bản
 1	1	Tỉnh dậy	Bắt đầu game	Ember, buồng ngủ đông	Cửa khí, Vành đai ngoài. Trang bị đầu là Plasma Tether và Mining Drill	MVP	MVP
-2	1	Hãm trôi và neo	Khoang neo hoạt động	Ember	Trạm ngừng xoay, lối vào khu Ingrid của Station Cinder. Tối đó tàu Loose Bolt của Tikko cập một cửa neo, phiên hướng dẫn mở	MVP	MVP
+2	1	Hãm xoay	Khoang hãm xoay hoạt động	Ember	Trạm ngừng xoay, lối vào khu Ingrid của Station Cinder. Tối đó tàu Loose Bolt của Tikko cập một cửa cập, phiên hướng dẫn mở	MVP	MVP
 3	1	Đơn đầu tiên	Giao thành công đơn hướng dẫn đầu tiên cho Tikko, ngay tối ngày 1	Ember, cảng chạy tạm một cửa	Tally đầu tiên, sơ đồ Tikko để lại, tối nào cũng bán tạm được	MVP	MVP
 4	1	Một trạm khác	Tới lối vào Station Cinder	Station Cinder, khu ngoài	Vật truyện của Station Cinder hiện ra	MVP	MVP
 5	1	Người đầu tiên	Buồng của Ingrid đã về tới Ember	Ember	Ingrid tỉnh ngay trong ngày và giao quest sửa xưởng	MVP	MVP
@@ -74,8 +74,8 @@ STT	Chương	Mốc	Điều kiện	Nơi diễn ra	Mở ra	Phạm vi	Phiên bản
 36	5	Mở lồng	Đã thả Driftlife ở Holding Pens	Warden Rig, Holding Pens	Driftlife quay sang đánh lính The Wardens. Đường vào Command Deck	Sau MVP	Sau MVP
 37	5	First Warden	Trận Daskel xong	Warden Rig, Command Deck	Trận đối đầu cuối (kiểu chơi mới). Daskel bị khuất phục, bị bắt và giao cho The Kindling. Data Core mở	Sau MVP	Sau MVP
 38	5	Tọa độ thật	Đã nộp Bản đồ sao thật ở khoang dẫn đường	Ember, khoang dẫn đường	Sevra, vừa được tôn làm Steward of Sennar, trao tọa độ một hành tinh có sự sống thật. Mở công thức chế Lõi dẫn hướng rời bãi vỡ từ Bản đồ sao thật và Hộp ghi hành trình Cradle đang nằm trong kho	Sau MVP	Sau MVP
-39	5	Rời neo	Động cơ chính xong giai đoạn 5 và mọi người chơi đang có mặt xác nhận rời neo ở khoang dẫn đường	Ember	Cảnh rời neo: mỗi người vớt đứng ở khoang của mình. Lantern và một phần The Raft đi cùng, Elias đứng ở cửa khí nhìn Wren lên xuồng. Tàu The Kindling tỏa vào bãi vỡ dò buồng ngủ đông	Sau MVP	Sau MVP
-40	5	Ngoài bãi vỡ (kết)	Cảnh Rời neo xong	Ember, ngoài Glass Nebula	Cảnh kết: bầu trời sao sạch, Rafa mở bản đồ thật, Amara đặt hiến chương định cư lên bàn. Màn hình cuối là tên người trong các buồng đã tắt. Rồi về menu chính	Sau MVP	Sau MVP
+39	5	Lên đường	Động cơ chính xong giai đoạn 5 và mọi người chơi đang có mặt xác nhận rời bãi vỡ ở khoang dẫn đường	Ember	Cảnh lên đường: mỗi người vớt đứng ở khoang của mình. Lantern và một phần The Raft đi cùng, Elias đứng ở cửa khí nhìn Wren lên xuồng. Tàu The Kindling tỏa vào bãi vỡ dò buồng ngủ đông	Sau MVP	Sau MVP
+40	5	Ngoài bãi vỡ (kết)	Cảnh Lên đường xong	Ember, ngoài Glass Nebula	Cảnh kết: bầu trời sao sạch, Rafa mở bản đồ thật, Amara đặt hiến chương định cư lên bàn. Màn hình cuối là tên người trong các buồng đã tắt. Rồi về menu chính	Sau MVP	Sau MVP
 							
 5. NHÂN VẬT (nguồn: cot-truyen.md mục 2.6)							
 STT	Tên	Nhóm	Vai trò	Xuất hiện	Phạm vi		Phiên bản
