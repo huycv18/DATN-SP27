@@ -18,6 +18,7 @@ import { createAmThanh } from './am-thanh/index.mjs';
 import { napHinhVat, napHinhMan, srcMan, tepNenMenu } from './ui/hinh-vat.mjs';
 import { lopChung } from './ui/lop.mjs';
 import { createLopPhim } from './ui/phim.mjs';
+import { createChuyenCanh } from './render/chuyen-canh.mjs';
 import { apKhung } from './ui/khung.mjs';
 import { taoCham, laManCham, leTrai, chanVuotLui } from './ui/cham.mjs';
 import { hutCua, HUT_TAY } from './gear/hut.mjs';
@@ -295,8 +296,12 @@ async function main() {
   const noiSuy = createNoiSuy(() => [...(ctx.creatures ?? []), ...(ctx.tow?.pods ?? []), ...(ctx.trade?.player ? [ctx.trade.player] : [])]);
   const docInput = () => input.read(ctx.camera, ctx.player, { khoaTayCam: lopChung(canvas).dangMo() !== null });
   const cham = laCham ? taoCham({ ctx, input, canvas, goc: lopChung(canvas).goc, menu: () => lopChung(canvas).dangMo() }) : null;
-  const lopPhim = createLopPhim(lopChung(canvas).goc, { boQua: () => ctx.phim.boQua(), cham: () => laCham });
+  const cc = (ctx.chuyenCanh = createChuyenCanh(ctx, { giam: giamChuyenDong }));
+  const lopPhim = createLopPhim(lopChung(canvas).goc, { boQua: () => (cc.dang() ? cc.boQua() : ctx.phim.boQua()), cham: () => laCham || !!cc.dang() }); // cảnh ra vào không thêm dải đen
   ctx.events.on('phim:xong', ({ boQua }) => { input.nha(); if (boQua) cham?.docLai(); }); // nút đang giữ được đọc lại, bỏ qua thì cần lái chạy ngay
+  ctx.events.on('canh:xong', () => { input.nha(); cham?.docLai(); });
+  const phuSang = document.body.appendChild(Object.assign(document.createElement('div'), { className: 'phu-sang' }));
+  phuSang.style.cssText = 'position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,#FFF3C4,#FFC24A 70%,#F59A23)'; // vật cảnh
   const stepper = createStepper(() => {
     prev = snapshot();
     noiSuy.nho();
@@ -352,7 +357,11 @@ async function main() {
       const player = ctx.player ? { ...ctx.player, ...lerp(prev?.player, ctx.player, t) } : null;
       const hazards = (ctx.hazards ?? []).map((h) => ({ ...h, ...(h.x === undefined ? {} : lerp(prev?.hazards.get(h.id), h, t)) }));
       noiSuy.ve(t, () => renderer.draw({ cheKin: !ctx.game && (coiCong || lopChung(canvas).dangMo() === 'modau'), camera: eye, player, hazards, time: (ctx.tick + t) * DT - ctx.phim.tre(), dt: seconds }));
-      lopPhim(!!ctx.phim.dang(), ctx.phim.ten());
+      lopPhim(!!ctx.phim.dang() || !!cc.dang(), ctx.phim.ten());
+      phuSang.style.opacity = cc.sang().toFixed(3);
+      // Ngước theo người bay lên: đẩy cả khung vẽ xuống, phóng nhẹ cho khỏi hở mép.
+      const nguoc = (cc.khi()?.cao ?? 0) / 3.6;
+      canvas.style.transform = nguoc ? `translateY(${(4 * nguoc).toFixed(2)}%) scale(${(1 + 0.09 * nguoc).toFixed(3)})` : '';
       lopChung(canvas).goc.classList.toggle('cho-hinh', !!ctx.render.stats.cho); // đang chờ hình thì chỉ còn logo và thanh
       cham?.capNhat(ctx.tick * DT);
       nhip.xong(performance.now() - now);

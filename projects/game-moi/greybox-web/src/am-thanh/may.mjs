@@ -89,6 +89,7 @@ export function createMay(ac, { ngau = Math.random } = {}) {
       }));
     },
     co: (ten) => kho.has(ten),
+    ngat: (ten) => { for (const t of tieng.filter((t) => t.ten === ten)) tat(t, 0.03); },
     /** Phát một tiếng. ban: số thứ tự hay danh sách để bốc ngẫu nhiên, bỏ trống thì bốc mọi bản. muc, cao: nhân thêm. */
     phat(ten, { ban, muc = 1, cao = 1, thay, tre = 0, phia = 0 } = {}) { // tre: giây, hoãn tiếng cho khỏi chồng đầu. phia: -1 trái tới 1 phải
       const a = AM[ten];

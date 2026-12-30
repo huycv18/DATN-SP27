@@ -215,12 +215,24 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
       if ((ctx.game?.where ?? 'trip') === 'trip' && ctx.player && (phim.dang() !== 'P3' || ctx.boss?.state === 'dead')) { buocPhim(); return ctx; }
       phim.xoa();
     }
+    // GD-208: cảnh ra vào. Đứng mô phỏng lúc còn chiếu cảnh, bấm mới thì bỏ qua.
+    const cc = ctx.chuyenCanh;
+    if (cc?.dang()) {
+      if (ctx.input.dash || ctx.input.interact || ctx.input.fire || ctx.input.decline) cc.boQua();
+      if (cc.dung()) {
+        cc.buoc(DT);
+        if (jumped) { jumped = false; gong.xoa(); phim.huyVe(); snapToPlayer(); }
+        return ctx;
+      }
+      if (cc.khoa()) Object.assign(ctx.input, emptyInput());
+    }
     applyCameraParams();
     const where = ctx.game?.where ?? 'trip';
     const runs = RUNS[where] ?? RUNS.trip;
     for (const name of MODULE_ORDER) {
       if (runs(name) && mods[name]?.step) mods[name].step(ctx, DT);
     }
+    if (cc?.dang()) cc.buoc(DT); // sau các module: cánh cửa dưới chân theo cảnh, không theo luật cửa
     const trum = ctx.map?.scene === 'cinder' ? ctx.boss?.state ?? null : null;
     const vuaHa = trum === 'dead' && ['p1', 'transition', 'p2'].includes(trumTruoc);
     trumTruoc = trum;

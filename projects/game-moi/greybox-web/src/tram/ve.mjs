@@ -2,6 +2,7 @@
 import { SCREEN_W, SCREEN_H, PX_U, createCamera } from '../core/camera.mjs';
 import { DT } from '../core/loop.mjs';
 import { giuNguoi, veNguoi, hinhNguoi } from '../render/nguoi.mjs';
+import { SAN_KHI, veTrongNap, veAnhKhi } from '../render/chuyen-canh.mjs';
 import { veSangPhong } from '../render/sang-phong.mjs';
 import { bongNguoi } from '../render/bong-hinh.mjs';
 import { cylinder } from '../render/khoi.mjs';
@@ -419,7 +420,7 @@ function nhichThoai(ctx, me) {
  * view.time như renderer.draw nhận. mo: mô hình của màn trạm (moTram), dùng mo.o để vẽ dấu và tên phòng.
  * sauCanh: gọi khi xong cảnh, trước chữ và dấu.
  */
-export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = () => [], anhSang = null } = {}) {
+export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = () => [], anhSang = null, canhKhi = () => null } = {}) {
   const t = ctx.tram;
   const k = Math.max(0, Math.min(1, time / DT - ctx.tick));
   const me = { ...t, ...giua(t.cu, t, k) };
@@ -533,7 +534,12 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
   if (dich && t.vet?.id === dich.id && t.prompt?.id !== dich.id && !(t.oBom && ctx.game.oxy != null)) veVet(g, t, tren, s, time);
 
   // Người đứng xa vẽ trước. Sau mỗi người vẽ lại các mảnh nằm trước người đó.
-  const nguoi = [{ toi: true, p: sangTranh(me), ve: () => veNguoi(ctx, g, cam, me, time, { bo: 'tram', dung: true }) || cylinder(g, cam, me.x, me.z, 0.3, 1, MAU.chu) }];
+  // GD-208: đang chạy cảnh ra vào thì người đứng ở vạch tròn dưới nắp trần, bay lên hay hạ xuống.
+  const khi = ctx.chuyenCanh?.khi();
+  const khiHinh = (ten) => canhKhi(ten);
+  const ai = khi ? { ...me, ...SAN_KHI } : me;
+  const veMe = () => veNguoi(ctx, g, cam, ai, time, { bo: 'tram', dung: true }) || cylinder(g, cam, ai.x, ai.z, 0.3, 1, MAU.chu);
+  const nguoi = [{ toi: true, p: sangTranh(ai), ve: () => (khi ? veTrongNap(g, cam, khi, khiHinh, veMe) : veMe()) }];
   const dong = dangDong(ctx);
   const coMat = Object.keys(NPC).map((ma) => ({ ma, cho: viTriNPC(ctx, ma, dong) }))
     .filter(({ cho }) => cho && !(tachLop && !hienO(phongTai(...cho)))); // phòng đóng chỉ thấy nóc
@@ -635,7 +641,7 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
   const nguc = chieu(me.x, me.z);
   nguc[1] -= 60;
   const biChe = truoc.some(({ entry, box, a = 1 }) => !(cap && KHOET.test(entry.name)) && a > 0.5 && nguc[0] > box.x0 && nguc[0] < box.x1 && nguc[1] > box.y0 && nguc[1] < box.y1);
-  if (biChe) veNguoi(ctx, g, cam, me, time, { bo: 'tram', dung: true, alpha: 0.45 });
+  if (biChe && !khi) veNguoi(ctx, g, cam, me, time, { bo: 'tram', dung: true, alpha: 0.45 });
   if (tachLop) veLop(lop('L0'));
   if (conMo) {
     g.globalAlpha = conMo;
@@ -724,7 +730,8 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
     bang.at(-1).id = dich.id;
   }
 
-  if (nhac) nhacE(g, ...nhac, t.prompt.chu, t.prompt.giu);
+  if (nhac && !khi) nhacE(g, ...nhac, t.prompt.chu, t.prompt.giu);
   if (ctx.render) ctx.render.tramBang = bang.filter((b) => b.id); // index.mjs đọc để bấm
   g.restore();
+  if (khi) veAnhKhi(g, cam, khi, khiHinh);
 }

@@ -16,7 +16,7 @@ export const GIUA = { day: 6, tripIndex: 9, tally: 1240, rp: 46, storage: { item
 export const HONG = { day: 1, milestones: MOC(1), storage: { items: { 'RES-101': 6, 'RES-102': 6, 'RES-104': 1 }, specimens: [] } };
 
 // ---- Mã chạy trong trang ----
-export const TRANG = `window.T = {
+export const TRANG = `greybox.ctx.chuyenCanh && (greybox.ctx.chuyenCanh.tat = true); window.T = {
   async g(them = {}) { const G = await import('${GB}/game/index.mjs'); const c = greybox.ctx; c.game = { ...G.trangThaiMoi(1), ...structuredClone(them) }; c.game.flags.canh = undefined; c.events.emit('game:changed', {}); return 1; },
   nha() { for (let i = 0; i < 5; i++) { const b = document.querySelector('.ui-man-lop [data-lui]'); if (!b) break; b.click(); } return 1; },
   mo(id) { greybox.ctx.events.emit('tram:mo', { id }); return 1; },

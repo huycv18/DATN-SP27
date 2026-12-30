@@ -1443,13 +1443,15 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         painter.sprite(c2, ve.img, spriteBox(ve, ...basePoint(p.x, p.z, 0, P)), 1, false, troi ?? undefined);
         return true;
       };
+      // GD-208: đang chìm xuống cửa thì trò chơi đã vào trạm nhưng màn còn chiếu bến.
+      const oTram = ctx.game?.where === 'station' && !ctx.chuyenCanh?.conNgoai();
       if (ctx.game?.where === 'station') amNoc();
       // Trong trạm: tranh luôn ở góc 45, không theo góc người chơi chỉnh.
       const vip = canhCangVip(ctx);
       const truyen = vip && tauVip(ctx, vip, performance.now(), giamChuyenDong());
       // hình nạp lúc hỏi: hỏi trước đủ bốn hướng, không thì tàu biến mất đúng lúc đổi hình
       if (truyen) for (const k of [truyen.key.replace(/_sau$/, ''), `${truyen.key.replace(/_sau$/, '')}_sau`]) for (const state of [null, 'doc']) findImage([k], { state });
-      if (ctx.game?.where === 'station' && ctx.tram && !truyen) {
+      if (oTram && ctx.tram && !truyen) {
         P = ctx.tram.cam.proj();
         if (images && imageMode() !== 'khoi' && phuTram(ctx.tram, started, () => [...images.all(`tram:${maCanh(ctx.game, ctx.tram.phong)}`), ...images.all(`tram:${maCanh(ctx.game, null)}`).filter((e) => e.room.lop === 'ngoai')].map((e) => e.img).some(nong.laTrong))) {
           veCho(g, started, giamChuyenDong());
@@ -1465,7 +1467,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
           if (xa.includes('cuakhi')) bo.push(...images.all('canh:wake').filter((e) => e.room.id === 'BEN-EMBER').map((e) => e.tho));
           nong.tha(bo, started - 1000);
         }
-        drawTram(g, ctx, view, { mo: ctx.render.tramMo, dat, sauCanh: () => { dungCu.veCanh(g, ctx.tram.cam, time); nhanSang(); }, canh: (ma) => (images && imageMode() !== 'khoi' ? images.all(`tram:${ma}`) : []), anhSang });
+        drawTram(g, ctx, view, { mo: ctx.render.tramMo, dat, canhKhi: (ten) => findImage([`khi:${ten}`])?.img, sauCanh: () => { dungCu.veCanh(g, ctx.tram.cam, time); nhanSang(); }, canh: (ma) => (images && imageMode() !== 'khoi' ? images.all(`tram:${ma}`) : []), anhSang });
         chePhim();
         drawOverlays(view);
         ctx.render.stats.drawMs = performance.now() - started;
