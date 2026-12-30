@@ -23,7 +23,7 @@ Art Lead soạn 2026-12-30. Lượt 2: Lead bỏ cổng đứng, "Làm cổng �
 1. **Dấu chỉ hướng** cạnh người, hiện từ lúc Oxy còn một nửa hoặc túi đầy: cam, vàng ở 25%, đỏ ở 10%. Lead duyệt và cho nới luật không chỉ đường về. Hình bên trong đổi sang cửa tròn. Còn 6 u thì tan.
 2. **Hai hàng đèn** như trên.
 3. **Cửa:** vành đèn, cột sáng và quầng vàng trên sàn.
-4. **Máy quay giữ nguyên khung**, kể cả 750 x 260, vì cửa nằm phẳng. Chỉ cần ô nhiệm vụ gập còn icon khi đang về và còn trong 8 u.
+4. **Máy quay giữ nguyên cỡ khung**, vì cửa nằm phẳng. Ở điện thoại, đang về và còn trong 8 u thì tâm khung nhích lên khoảng nửa cửa (2,2 u theo chiều dọc màn) trong 0,6 giây, để hàng ô phía trên không che vành đèn, và ô nhiệm vụ gập còn icon. Ra khỏi 9 u thì trả lại. Máy tính không cần (GDM 2026-12-30).
 
 ## Chuyển cảnh ra ngoài, 2,6 giây
 
