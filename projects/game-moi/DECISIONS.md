@@ -1246,3 +1246,4 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - 2026-12-30, Lead xem bản phác bốn poster nhân vật (art/C/42-poster-nguoi/to-phac.png): "Duyệt poster". Art Lead hoàn thiện khói phản lực và mép cắt rồi đưa vào màn Thế giới mới, bản 158 (GD-201).
 - 2026-12-30, Lead về chữ ở menu chính: "vị trí và tỉ lệ của Text ở màn home menu ấy tôi thấy nó chưa ổn và chưa tối ưu lắm. GIúp tôi cải thiện về tỉ lệ, bố cục nhé". Art Lead làm hai phương án, Lead chọn rồi mới dựng (GD-202).
 - 2026-12-30, Lead xem hai bố cục menu chính: "Chọn A". Cột trái ngang bình kính, logo ngang nắp bình, Thoát ngang đế bình (art/C/40-menu-chinh/bo-cuc/a.css). Dev 5 dựng cho bản 158 (GD-202).
+- 2026-12-30, Lead về thẻ đang chọn ở màn chọn nhân vật: "Phần highline viền khi chọn làm dày lên có màu theo thẻ chọn là phát sáng kiểu neon". Viền dày hơn, màu theo từng người, phát sáng kiểu đèn neon, thay viền cam chung (GD-201).
