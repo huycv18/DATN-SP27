@@ -439,6 +439,8 @@ NOI_LIN_06	Tối nay mình bán gì ta? Thấy gì ngon thì tha về giùm.	80	
 tut.t67	Hôm nay bay được 2 chuyến trước khi tối	40	T67
 tut.t68	Càng xa trạm, Oxy hao càng nhanh.	40	T68
 tut.t69	Giữ {use} bơm Oxy trước khi ra	40	T69
+tut.ban	{tool} để bắn phao	40	T70
+hud.aim.far	Xa quá	10	HUD-05
 toast.phase.noon	Buổi chiều	12	HTR-02
 toast.phase.eve	Buổi tối	12	HTR-02
 lbl.gate.morning	Chuyến sáng	16	UI-11

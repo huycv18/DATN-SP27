@@ -136,7 +136,7 @@ function stateLabel(g, text, x, y, r, kind, duoi = false) {
 }
 
 // Bốn ngàm kẹp quanh con vật.
-function ngam(g, x, y, r, mau, dai = 34) {
+export function ngam(g, x, y, r, mau, dai = 34) {
   for (const [c, w] of [[H.lot, 15], [mau, 8]]) {
     g.strokeStyle = c;
     g.lineWidth = w;

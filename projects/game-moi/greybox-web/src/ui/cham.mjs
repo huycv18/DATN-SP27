@@ -3,6 +3,7 @@
 import { el } from './bo.mjs';
 import { kieuCan } from '../data/cai-dat.mjs';
 import { napManhDt, DONG_HO_DT } from './manh-dt.mjs';
+import { taoTayMa } from './tay-ma.mjs';
 import { SCREEN_W } from '../core/camera.mjs';
 import { toanManHinhBiChan, xinToanManHinh } from './khung.mjs';
 import { hinhVat, hinhMa } from './hinh-vat.mjs';
@@ -432,6 +433,7 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
   dongBanDo.setAttribute?.('aria-label', 'Đóng bản đồ');
   const ngoai = el('div', 'dt', [dongBanDo, xoay]);
   doc.body.append(lop, ngoai);
+  const tayMa = taoTayMa(doc, ctx, lop);
 
   // Cần: ngón đặt lên tranh (canvas hay dải đen) trong vùng ngón cái. Nút của các lớp giao diện khác giữ nguyên.
   const ngon = {}; // { trai: { id, goc, ban } , phai }
@@ -512,6 +514,8 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
     /** input vừa nhả hết (hết cảnh quay): cần lái đang giữ yên thì ghi lại hướng, không đợi ngón nhúc nhích. */
     docLai() { if (ngon.trai) keo('trai', ngon.trai.cuoi); },
     capNhat(giay) {
+      const np = ngon.phai;
+      tayMa(giay, { can: tamDe('phai'), o1: oDs[0], ngon: np && { x: np.goc.x, y: np.goc.y }, keo: !!phai.ngam });
       const kieu = input.kieu();
       const hien = kieu !== 'phim' && kieu !== 'tay'; // có phím hay tay cầm thì ẩn, chạm lại thì hiện
       goc.classList.toggle('dt-may', hien);

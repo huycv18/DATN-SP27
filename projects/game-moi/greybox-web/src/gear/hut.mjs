@@ -1,6 +1,7 @@
 // Độ hút ngắm cho cần: màn chạm (ux/dien-thoai.md mục 2) và tay cầm (nguoi-choi.md 2.7). Một cách tính, khác số.
 // Chuột không hút. Đầu vào đã hút mới được ghi vào bản phát lại.
 import { toolReason } from './nguon.mjs';
+import { mucTieu } from './phao.mjs';
 import { miningStats, weaponStats } from './c1.mjs';
 import { TOOL_NAMES, TETHER, BOSS_SPECIES, SO_TAM } from './so-tam.mjs';
 
@@ -51,7 +52,7 @@ export function chonDich(ctx) {
     return c ? { dich: [huong(c)], cuaSo: 50, luc: 0.6 } : null;
   }
   const tam = Number(weaponStats(ctx, id)?.EffectiveRange ?? 0);
-  let gan = (ctx.creatures ?? []).filter((c) => c.hp > 0 && xa(c, me) <= tam);
+  let gan = mucTieu(ctx).filter((c) => c.hp > 0 && xa(c, me) <= tam);
   const boss = gan.filter((c) => c.speciesId === BOSS_SPECIES);
   if (boss.length) { // điểm neo trước, rồi lõi khi hở, không hút vào giáp
     const neo = boss.filter((c) => c.part === 'anchor');

@@ -86,6 +86,7 @@ const laDa = (s) => s.kind === 'Asteroid' || s.kind === 'Shatterline' || ['bank'
 /** Chỗ phát bắn dừng lại: { x, z, h, ket }, ket là Flesh, Metal, Rock hay Miss. Chỉ để vẽ, mô phỏng đã tính trúng rồi. */
 export function choTrung(ctx, { id, dirX, dirZ, hitId }) {
   const p = ctx.player;
+  if (hitId === 'phao') return { x: ctx.gear.phaoVo.x, z: ctx.gear.phaoVo.z, h: 0.55, ket: 'Metal' }; // phao GD-209 vừa vỡ
   const c = hitId && (ctx.creatures ?? []).find((v) => v.id === hitId);
   if (c) {
     if (c.part === 'body' && ctx.boss?.exposed) return { ...choLoi(ctx.boss, ctx.render?.trum3D), ket: 'Flesh' };

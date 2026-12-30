@@ -19,6 +19,7 @@ import {
   SPECIES, FLY, drawCreatureCue, drawIcon,
 } from './song.mjs';
 import { createCaptureHud } from './bat.mjs';
+import { vePhao, veNgam } from './ngam.mjs';
 import { giamChuyenDong, chatLuong } from '../data/cai-dat.mjs';
 import { createSights } from './moc-nhin.mjs';
 import { createSongSau, laHo, laTau } from './song-sau.mjs';
@@ -135,6 +136,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
   // Ảnh thử. F9 đổi ctx.render.imageMode, mặc định dùng ảnh nếu có khai.
   const imageMode = () => ctx.render.imageMode ?? 'anh';
   const findImage = (keys, opts) => (imageMode() === 'khoi' ? null : images?.find(keys, opts) ?? null);
+  ctx.render.tim = findImage; // lớp vẽ đè (ui/chi-dan.mjs) cũng cần hình
   const painter = createPainter(g, makeCanvas);
   let P = DEFAULT_PROJECTION; // phép chiếu của khung đang vẽ, theo góc camera
   const boxOf = (poly, h) => screenBox(poly, h, P);
@@ -1097,6 +1099,8 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       const look = dress(cam, [h.id, 'H01'], { x: h.x, z: h.z, poly, h: 1, block: boxOf(poly, 1), extent: { w: r * 2, d: r * 2 }, draw: () => cylinder(g, cam, h.x, h.z, r, 1, MAU.H01) });
       add(poly, 1, look.draw, { box: look.box });
     }
+    const phao = ctx.gear?.phao;
+    if (phao) add(around(phao.x, phao.z, phao.radius), 1, () => vePhao(g, cam, phao, time, findImage));
     let self = null;
     if (pl) {
       const shape = shapeOf(ctx, 'Player');
@@ -1667,6 +1671,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         const giu = ctx.gear?.beam?.targetId;
         const trongMan = (cr) => { const p = cam.toScreen(cr.x, cr.z, 0.3); return p.x > 60 && p.x < SCREEN_W - 60 && p.y > 60 && p.y < SCREEN_H - 60; };
         if (!ctx.debug?.paused && !xemPhim) captureHud(g, cam, ctx, pl, time);
+        if (!ctx.debug?.paused && !xemPhim) veNgam(g, cam, ctx, pl, findImage);
         dungCu.ve(g, cam, pl, time); // dây Tether nằm trên vòng tiến độ, dưới tên con vật
         if (!ctx.debug?.paused && !xemPhim) drawCreatureMarks(g, cam, ctx.creatures ?? [], giu, tenLoai.cua(ctx.creatures ?? [], { pl, input: ctx.input, giu, time, trongMan }), pl);
       }

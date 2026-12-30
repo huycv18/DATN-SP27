@@ -721,6 +721,24 @@
     "d": 1.65
    }
   },
+  "ngam-cam": {
+   "type": "sprite",
+   "file": "ngam-cam.webp",
+   "pxPerU": 216,
+   "anchorUp": 184
+  },
+  "phao-thuong": {
+   "type": "sprite",
+   "file": "phao-thuong.webp",
+   "pxPerU": 216,
+   "anchorUp": 144
+  },
+  "phao-vo": {
+   "type": "sprite",
+   "file": "phao-vo.webp",
+   "pxPerU": 216,
+   "anchorUp": 144
+  },
   "ENV-12_a": {
    "type": "sprite",
    "file": "tam-concept/A/ENV-12_a.webp",
@@ -34170,6 +34188,15 @@
    "troi-da-2",
    "troi-bang-1",
    "troi-bang-2"
+  ],
+  "ngam-cam": [
+   "ngam-cam"
+  ],
+  "phao-thuong": [
+   "phao-thuong"
+  ],
+  "phao-vo": [
+   "phao-vo"
   ],
   "station-hull": [
    "ENV-12_a"

@@ -44,12 +44,16 @@ export function chamThan(c, x, z, ux, uz) {
 }
 
 // Vật cản L1 (và cửa đóng) chắn giữa người và điểm cách max theo hướng (ux, uz).
-export function blocked(map, x, z, ux, uz, max) {
+export const blocked = (map, x, z, ux, uz, max) => chanO(map, x, z, ux, uz, max) !== null;
+
+// Quãng tới vật cản gần nhất dưới max, không có thì null.
+export function chanO(map, x, z, ux, uz, max) {
+  let gan = null;
   for (const list of [map.solids || [], (map.doors || []).filter((d) => !d.open)]) {
     for (const s of list) {
       const t = raySolid(s, x, z, ux, uz);
-      if (t !== null && t < max - 1e-6) return true;
+      if (t !== null && t < max - 1e-6 && (gan === null || t < gan)) gan = t;
     }
   }
-  return false;
+  return gan;
 }

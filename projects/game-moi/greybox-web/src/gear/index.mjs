@@ -3,7 +3,8 @@
 import { SO_TAM, TETHER, STASIS, RIFLE, BOSS_SPECIES, TOOL_NAMES } from './so-tam.mjs';
 import { weaponStats, miningStats, captureProfile, stasisProfile, num, yes } from './c1.mjs';
 import { emptyCargo, addStack, takeStack, addSpecimen, takeSpecimen, addDrop, troiDrops, recount } from './cargo.mjs';
-import { rayCircle, chamThan, blocked } from './geometry.mjs';
+import { rayCircle, chamThan, blocked, chanO } from './geometry.mjs';
+import { chanPhao, mucTieu, hocBan } from './phao.mjs';
 import { toolReason, handRule } from './nguon.mjs';
 import { SCREEN_W, SCREEN_H, PX_U } from '../core/camera.mjs';
 import { mayManCham } from '../data/cai-dat.mjs';
@@ -44,6 +45,7 @@ function reset(ctx, state) {
     if (cap !== null) ammo[id] = cap; // nạp đầy đầu chuyến
   }
   ctx.gear = { slots, active: 0, cooldown: 0, ammo, beam: { state: 'idle', targetId: null, progress: 0, grace: 0, graceMax: 0 }, mining: { nodeId: null }, dich: null, notice: null, feedback: [], tick: 0 };
+  ctx.gear.phao = chanPhao(ctx);
   ctx.drops = (ctx.roiDauChuyen ?? []).map((d) => ({ ...d, id: `drop:${++state.dropSeq}`, troi: 0 }));
   emptyCargo(ctx, ctx.params['CargoStats.CapacityKg'] ?? Infinity);
 }
@@ -129,7 +131,7 @@ function firstHit(ctx, range, chiThay = false) {
   const u = aim(ctx);
   let best = null;
   let bestT = range;
-  for (const c of ctx.creatures || []) {
+  for (const c of mucTieu(ctx)) {
     if (c.hp <= 0 || (chiThay && !trongKhung(ctx, c))) continue;
     const t = chamThan(c, me.x, me.z, u.x, u.z);
     if (t !== null && t <= bestT) { best = c; bestT = t; }
@@ -285,6 +287,8 @@ function use(ctx, state, id, dt, hit) {
   const ban = input.fire || (id === TETHER && input.fireHeld && !state.beam && hit?.speciesId === BOSS_SPECIES);
   if (!ban || !stats || state.cooldown[id] > 0 || !spend(ctx, state, id)) return;
   state.cooldown[id] = Math.round(Number(stats.FireInterval) / dt);
+  if (hit) hocBan(ctx, hit);
+  if (hit?.phao) { if (state.beam) escape(ctx, state); baoBan(ctx, id, hit); return; } // phao chỉ vỡ, không bắt không mất máu
   if (id === TETHER) { fireTether(ctx, state, stats, hit); return; }
   baoBan(ctx, id, hit);
   if (!hit) return;
@@ -298,6 +302,25 @@ function use(ctx, state, id, dt, hit) {
     }
     ctx.events.emit('creature:stasis', { id: hit.id, seconds: Number(stats.StasisDuration) }); // Dev 3 nhân hệ số loài
   }
+}
+
+// GD-209: vạch ngắm cho render/ngam.mjs. Trúng hay không là chính con `hit` mà phát bắn dùng.
+function vachNgam(ctx, state, id, stats, hit, chiThay, stunned) {
+  if (!stats || !ctx.input.aimActive || state.beam || stunned) return null;
+  const me = ctx.player;
+  const u = aim(ctx);
+  const tam = Number(stats.EffectiveRange);
+  const hoi = state.cooldown[id] > 0;
+  const het = ctx.gear.ammo[id] === 0;
+  const con = (c) => ({ id: c.id, r: c.radius, ...(choNgam(ctx, c) ?? { x: c.x, z: c.z }) });
+  if (hit && !het) return { kieu: 'trung', ux: u.x, uz: u.z, hoi, ...con(hit) };
+  if (ctx.input.chuot) return null; // máy tính chỉ cần bốn ngàm lúc trúng
+  const vach = (kieu, len, them) => ({ kieu, ux: u.x, uz: u.z, len, hoi, ...them });
+  if (het) return vach('het', tam);
+  const vat = chanO(ctx.map, me.x, me.z, u.x, u.z, tam);
+  if (vat !== null) return vach('chan', vat);
+  const xa = firstHit(ctx, 30, chiThay);
+  return xa ? vach('xa', tam, con(xa)) : vach('truot', tam);
 }
 
 function switchSlot(ctx, state) {
@@ -373,6 +396,7 @@ export function init(ctx) {
       endBeam(ctx, state);
       state.mine = { nodeId: null, ticks: 0 };
       ctx.gear.dich = null;
+      ctx.gear.ngam = null;
       if (name === 'scene:changed') ctx.gear.feedback = []; // vị trí thuộc cảnh cũ
       publish(ctx, state);
       recount(ctx);
@@ -400,11 +424,13 @@ export function step(ctx, dt) {
   const id = ctx.gear.slots[ctx.gear.active];
   const stats = id && !TOOL_NAMES[id] && weaponStats(ctx, id);
   const coDau = mayManCham() && ctx.input.aimActive;
-  const hit = stats ? firstHit(ctx, Number(stats.EffectiveRange), id === RIFLE && !coDau) : null;
+  const chiThay = id === RIFLE && !coDau;
+  const hit = stats ? firstHit(ctx, Number(stats.EffectiveRange), chiThay) : null;
   ctx.gear.dich = coDau && hit && ctx.gear.ammo[id] !== 0 ? { id: hit.id, ...choNgam(ctx, hit) } : null;
   if (!reeling) use(ctx, state, id, dt, hit);
   else state.mine = { nodeId: null, ticks: 0 };
   updateBeam(ctx, state, dt, stunned);
+  ctx.gear.ngam = vachNgam(ctx, state, id, stats, hit?.phao && !ctx.gear.phao ? null : hit, chiThay, stunned);
   troiDrops(ctx, dt);
   publish(ctx, state);
 }
