@@ -818,7 +818,12 @@ html .ui-goc.dt-may .ui-hop .ui-phu,html .ui-goc.dt-may .ui-hop .ui-ly-do,html .
 html .ui-goc.dt-may .ui-hop .ui-hang{min-height:calc(24px*var(--px));padding:0 calc(6px*var(--px))}
 html .ui-goc.dt-may .ui-hop .ui-hang img{width:calc(20px*var(--px));height:calc(20px*var(--px))}
 html .ui-goc.dt-may .ui-hop .ui-khoang-to{height:calc(44px*var(--px))}
-html .ui-goc.dt-may .ui-hop .ui-ba-o{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(12px*var(--px));align-items:start}
+/* Động cơ: mỗi món một dòng, nơi kiếm đứng cùng dòng, dài quá thì cuộn */
+html .ui-goc.dt-may .ui-hop .ui-ba-o{display:block;max-height:calc(150px*var(--px));overflow-y:auto}
+html .ui-goc.dt-may .ui-hop .ui-ba-o .o{display:grid;grid-template-columns:minmax(0,1fr) calc(150px*var(--px));align-items:center;padding:0;border:0;background:none}
+html .ui-goc.dt-may .ui-hop .ui-ba-o h3{display:none}
+html .ui-goc.dt-may .ui-hop .ui-ba-o .ui-hang{grid-column:1;min-height:calc(30px*var(--px))}
+html .ui-goc.dt-may .ui-hop .ui-ba-o .ui-phu{grid-column:2;grid-row:1;padding-left:calc(12px*var(--px))}
 html .ui-goc.dt-may .ui-hop .ui-nut{min-width:calc(120px*var(--px));min-height:calc(48px*var(--px));font-size:calc(15px*var(--px))}
 html .ui-goc.dt-may .ui-man-lop .ui-man:is(:has(.ui-the-lon),:has(.ui-nguoi-deo)){left:0!important;right:0!important;gap:calc(8px*var(--px));padding:calc(6px*var(--px)) max(calc(16px*var(--px)),calc(env(safe-area-inset-right)*var(--px)))}
 html .ui-goc.dt-may .ui-man-lop .ui-man:is(:has(.ui-the-lon),:has(.ui-nguoi-deo)) .ui-dau{min-height:calc(48px*var(--px));gap:calc(10px*var(--px));align-items:center}
