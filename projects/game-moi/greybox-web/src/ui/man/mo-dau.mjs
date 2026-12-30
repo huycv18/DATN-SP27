@@ -96,7 +96,6 @@ function home(mo, lam, sang) {
     hinhMenu('net-phan', 'menu-net'),
     el('div', 'cot-menu', [...dong, bay]),
     mayCham() && baoCham(),
-    thanhDay([phimDay({ phim: '↑ ↓', chu: 'Chọn' }), phimDay({ phim: 'Enter', chu: 'Vào' })], el('span', 'ui-phu', 'Demo chương 1')),
   ];
 }
 

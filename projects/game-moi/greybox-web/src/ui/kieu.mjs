@@ -565,7 +565,6 @@ button.ui-phim-day{cursor:pointer;min-height:48px}
 .nut-menu:disabled{color:var(--ui-khoa);cursor:default}
 .ui-goc .nut-menu:focus,.ui-goc .nut-bay:focus{outline:0}
 .ui-goc .nut-menu:focus::after{content:none}
-.ui-mo-dau:has(.cot-menu) .ui-thanh-day{background:none;border:0}
 .nut-bay{position:fixed;right:24px;top:24px;padding:8px 20px;font:inherit;font-size:var(--ui-co-phu);color:var(--ui-menu-phu);background:none;border:2px solid currentColor;border-radius:12px;cursor:pointer}
 .nut-bay.dang-chon{color:var(--ui-menu-chon)}
 html.cham .ui-goc.dt-may :is(.ui-mo-dau,.ui-cai-dat){--u:calc(var(--px)*1px);--k:.62}
