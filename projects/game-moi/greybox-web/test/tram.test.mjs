@@ -1167,13 +1167,18 @@ test('GD-166: bản lưu cũ đã bán, đã sửa neo mà chưa bán, Linh đã
   assert.deepEqual(await bacCua({ KH04: true, KH05: true, KH06: true, KH07: true }, { 'C1.6': 4, 'C1.7': 5 }), [true, 'tutorial'], 'Linh đã về chưa bán: cảnh cũ');
 });
 
-test('cảnh neo: nội suy theo bảng của Art, mọi hình bảng gọi đều có và vào bản đóng gói', async () => {
+test('cảnh C1.2: nội suy theo bảng của Art, mọi hình bảng gọi đều có và vào bản đóng gói', async () => {
   const { gt } = await import('../src/ui/man/neo.mjs');
   const B = docJson('anh/ui/tranh/neo-canh.json');
   const L = Object.fromEntries(B.lop.map((l) => [l.ten, l]));
-  assert.deepEqual([gt(L.mong.x, 0), Math.round(gt(L.mong.x, 2.0)), gt(L.mong.x, 2.2), gt(L.mong.x, 9), gt(462, 3)], [980, 1138, 1612, 1392, 462], 'nhanh là u bình phương');
+  assert.deepEqual([gt(L.xa.x, 0), Math.round(gt(L.xa.x, 2.2)), gt(L.tau.phong, 9), gt(462, 3)], [3074, 434, 1, 462]);
+  // Vòi phụt trước, trạm mới đứng yên: khí bật (phong > 0) khi bãi vỡ còn trôi, và tắt hẳn trước mốc bãi vỡ dừng.
+  const khi = B.lop.filter((l) => /^khi/.test(l.ten)).flatMap((l) => l.phong.filter((m) => m[1] > 0).map((m) => m[0]));
+  const dung = L.xa.x.at(-1)[0];
+  assert.ok(khi.length && Math.min(...khi) < dung && Math.max(...khi) < dung, 'khí phụt trước khi trạm đứng yên');
+  assert.ok(gt(L.xa.x, Math.min(...khi)) !== gt(L.xa.x, dung) && gt(L.xa.x, B.dai) === gt(L.xa.x, dung), 'lúc phụt còn trôi, dừng rồi đứng yên');
   const gom = readFileSync(new URL('../artifact/gom.mjs', import.meta.url), 'utf8');
-  for (const f of ['ui/tranh/neo-canh.webp', 'ui/tranh/neo-canh.json', 'ui/bong-tikko.webp', 'ui/bong-tikko.json']) assert.ok(gom.includes(f), `gom thiếu ${f}`);
+  for (const f of ['ui/tranh/neo-canh.webp', 'ui/tranh/neo-canh.json', 'ui/tranh/neo-xa.webp', 'ui/bong-tikko.webp', 'ui/bong-tikko.json']) assert.ok(gom.includes(f), `gom thiếu ${f}`);
   for (const l of B.lop) if (l.hinh) assert.ok(readFileSync(new URL(`../anh/${l.hinh}`, import.meta.url)).length, l.hinh);
   const motFile = readFileSync(new URL('../artifact/mot-file.mjs', import.meta.url), 'utf8');
   for (const l of B.lop) if (l.hinh?.startsWith('splash/')) assert.ok(motFile.includes(l.hinh.split('/')[1].replace('.webp', '')), `bản một file thiếu ${l.hinh}`);

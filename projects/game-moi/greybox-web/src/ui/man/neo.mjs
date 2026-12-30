@@ -82,18 +82,7 @@ function ve(g, { B, bong, hinh, L, phong }, t) {
       const s = gt(l.phong, t), o = bong.o.indexOf(l.oBong), [dx, dy] = bong.duoi, { rong, cao, net: n } = bong;
       if (s > 0.05) g.drawImage(hinh[l.hinh], 0, o * cao * n, rong * n, cao * n, gt(l.x, t) - dx * s, gt(l.y, t) - dy * s, rong * s, cao * s);
     } else if (l.hinh) g.drawImage(hinh[l.hinh], gt(l.x, t), 0);
-    else if (l.ten === 'cap') { // dây lặp theo chiều dài từ điểm tu tới chuôi móng
-      if (t <= l.tuGiay) continue;
-      const m = L.mong, goc = m.xoay * Math.PI / 180, [cx, cy] = m.chuoi, [ax, ay] = l.tu;
-      const bx = gt(m.x, t) + Math.cos(goc) * cx - Math.sin(goc) * cy, by = gt(m.y, t) + Math.sin(goc) * cx + Math.cos(goc) * cy;
-      const [sx, sy, sw, sh] = B.tam.o[l.o], buoc = sw / net, dai = Math.hypot(bx - ax, by - ay) + 6;
-      g.save(); g.translate((ax + bx) / 2, (ay + by) / 2); g.rotate(Math.atan2(by - ay, bx - ax));
-      for (let d = 0; d < dai; d += buoc) {
-        const doan = Math.min(buoc, dai - d);
-        g.drawImage(tam, sx, sy, sw * doan / buoc, sh, d - dai / 2, -sh / net / 2, doan, sh / net);
-      }
-      g.restore();
-    } else if (l.ten === 'denBao') l.x.forEach((lx, i) => mon(l.o[l.bat[i] && t >= l.tuGiay ? 1 : 0], lx, l.y));
+    else if (l.ten === 'denBao') l.x.forEach((lx, i) => mon(l.o[l.bat[i] && t >= l.tuGiay ? 1 : 0], lx, l.y));
     else if (l.o) { // phong: cỡ quanh tâm hình (tàu lớn dần từ đốm sáng)
       const co = gt(l.phong ?? 1, t);
       if (co >= 0.02) mon(l.o, gt(l.x, t), gt(l.y, t) + (l.nhun ? l.nhun[0] * Math.sin(2 * Math.PI * t / l.nhun[1]) : 0), l.xoay, co);
