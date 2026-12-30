@@ -43,7 +43,10 @@ export function tauVip(ctx, v, now, giam) {
   const p = bay ? t / (GIAY_VONG * bay.vong) : 0;
   const o = viTriBay(p, bay?.vong);
   const sau = viTriBay(p + 0.01, bay?.vong);
-  const doc = p > 0 && p < 1 && Math.abs(sau.v - o.v) > Math.abs(sau.u - o.u); // bay dọc vách thì dùng hình trạng thái doc, không lật bằng mã
+  // Chọn hình theo hướng đang bay, không lật bằng mã: doc là bay theo z, _sau là bay ra xa (+x hoặc +z) nên thấy đuôi. Đậu thì hình thường.
+  const [du, dv] = p > 0 && p < 1 ? [sau.u - o.u, sau.v - o.v] : [0, 0];
+  const doc = Math.abs(dv) > Math.abs(du);
+  const duoi = (doc ? dv : du) > 0;
   const rung = bay && !giam && t < 0.8 ? Math.sin(t * 60) * 0.06 * (1 - t / 0.8) : 0;
-  return { key: TAU[v.id], state: doc ? 'doc' : null, ...o, rung };
+  return { key: TAU[v.id] + (duoi ? '_sau' : ''), state: doc ? 'doc' : null, ...o, rung };
 }

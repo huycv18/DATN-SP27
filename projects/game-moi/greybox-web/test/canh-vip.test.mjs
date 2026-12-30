@@ -45,10 +45,24 @@ test('chuyến bay: đầu và cuối ở chỗ đậu, giữa chừng đi quanh
 // Hỏi sai khóa thì không có gì được vẽ: tàu biến mất giữa vòng bay.
 test('mọi hình tàu trong vòng bay đều có trong bảng hình', () => {
   const bang = JSON.parse(readFileSync(new URL('../anh/bang-anh.json', import.meta.url), 'utf8'));
-  for (const id of ['fizzo', 'dobu']) for (let i = 0; i <= 100; i++) {
+  for (const [id, het] of [['fizzo', 100], ['dobu', 0]]) for (let i = 0; i <= het; i++) { // chỉ Elonko bay, Trumbo đậu yên
     const ctx = { render: { bayVip: { tu: 0, giay: GIAY_VONG, vong: 1 } } };
     const { key, state } = tauVip(ctx, { id }, i * GIAY_VONG * 10, false);
     const co = (bang.use[key] ?? []).some((ten) => (bang.images[ten].state ?? null) === state);
     assert.ok(co, `không có hình ${key} trạng thái ${state} ở ${i}%`);
   }
+});
+
+// Bay giật lùi (đuôi đi trước) nếu chọn sai hướng.
+test('hình tàu theo đúng hướng bay', () => {
+  const ctx = { render: { bayVip: { tu: 0, giay: GIAY_VONG, vong: 1 } } };
+  const thay = new Set();
+  for (let i = 1; i < 100; i++) {
+    const [p, o, sau] = [i / 100, viTriBay(i / 100), viTriBay(i / 100 + 0.01)];
+    const { key, state } = tauVip(ctx, { id: 'fizzo' }, p * GIAY_VONG * 1000, false);
+    const d = state === 'doc' ? sau.v - o.v : sau.u - o.u;
+    assert.equal(key.endsWith('_sau'), d > 0, `${key} ${state} ở ${i}%`);
+    thay.add(`${key} ${state}`);
+  }
+  assert.equal(thay.size, 4);
 });
