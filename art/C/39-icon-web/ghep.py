@@ -7,7 +7,7 @@ from scipy.ndimage import binary_erosion, label
 D = pathlib.Path(__file__).resolve().parent; GOC = D.parents[2]; N = 1024
 goc = lambda t: Image.open(D / f"gpt/{t}.png").convert("RGB")
 def thu(i, k):      # thu hình về giữa, mép tan vào nền chàm
-    m = round(N * k); i = i.resize((m, m), Image.LANCZOS); a = Image.new("L", (m, m), 0); r = 40; a.paste(255, (r, r, m - r, m - r)); o = Image.new("RGB", (N, N), i.getpixel((60, 60))); o.paste(i, ((N - m) // 2,) * 2, a.filter(ImageFilter.GaussianBlur(r / 2))); return o
+    m = round(N * k); i = i.resize((m, m), Image.LANCZOS); a = Image.new("L", (m, m), 0); r = 10; a.paste(255, (r, r, m - r, m - r)); o = Image.new("RGB", (N, N), i.getpixel((60, 60))); o.paste(i, ((N - m) // 2,) * 2, a.filter(ImageFilter.GaussianBlur(r / 2))); return o
 def gan(i, k): w, h = i.size; m = round(w / k); x = (w - m) // 2; return i.crop((x, h - m, x + m, h)).resize((N, N), Image.LANCZOS)      # phóng vào, giữ mép dưới
 def viet():      # bỏ nền trắng quanh nét mực và luồng jetpack
     i = Image.open(D.parent / "16-concept-art-v2/nhan-vat/chinh/gen/viet-ngoai-v5.png").convert("RGB"); c = np.asarray(i, "f4"); sang = c.min(2) > 150; v, _ = label(sang); m = v != v[5, 5]; q = Image.new("L", i.size, 255); k = i.width / 800
