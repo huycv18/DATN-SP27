@@ -102,7 +102,7 @@ Ví dụ: "Con Arc Eel lao tới, tôi Dash ngang, trượt qua đúng lúc răn
 
 7. Bình Oxy nhỏ: chỉ tự dùng. Hủy khi trúng đòn, thả phím hoặc Dash (bình chưa tiêu). Không dùng khi Ngạt (LOCKED D-EXP-06) hoặc khi Oxy đã đầy. Lần dùng chạm trần 25% hay dung lượng thì chỉ hồi phần còn lại và bình vẫn tiêu.
 8. Cache: mỗi người giữ riêng, số lần hữu hạn. Cache dùng chung hay mỗi người một phần khi co-op là TBD-05. Cache do `map.md` đặt.
-9. Cảnh báo theo ngưỡng dung lượng (LOCKED D-EXP-05, ngưỡng PROTOTYPE `OxyWarningProfile`). Game không vẽ đường về, không ước lượng Oxy cần để về, không ép rút (LOCKED D-EXP-05, D-EXP-49). Người chơi tự đọc bản đồ và tự quyết.
+9. Cảnh báo theo ngưỡng dung lượng (LOCKED D-EXP-05, ngưỡng PROTOTYPE `OxyWarningProfile`). Game không vẽ đường về, không ước lượng Oxy cần để về, không ép rút (LOCKED D-EXP-05, D-EXP-49). Từ 50% Oxy có dấu chỉ hướng thẳng về (HUD-23 ở ux-ui.md, LOCKED Lead 2026-12-30). Người chơi tự chọn đường và tự quyết.
 
 | Ngưỡng | Hiển thị | Âm |
 |---|---|---|
@@ -473,7 +473,7 @@ Thứ tự xử lý mỗi khung vật lý (REFERENCE): nhận input, cập nhậ
 | Bay | Bộ đẩy phụt ngược hướng, thân nghiêng 10 độ | Xì nhẹ theo tốc độ | "Bay" | Cao |
 | Tự hãm khi thả tay | Chân văng tới, thân ngả ngược, phụt ngược một nhịp, mạnh theo tốc độ | Xì ngắn | Không có bài gợi ý | Cao |
 | Dash | Vệt mờ, phụt lớn | Vút ngắn | "Dash tốn Oxy" | Cao |
-| Oxy thấp | Thanh đổi màu theo ngưỡng 50, 25, 10 (không có vạch gợi đường về) | Bíp theo ngưỡng | Gợi ý lần đầu ở 25%: xem bản đồ để tìm lối về | Cao |
+| Oxy thấp | Thanh đổi màu theo ngưỡng 50, 25, 10 (không có vạch đủ để về), từ 50% có dấu chỉ về HUD-23 | Bíp theo ngưỡng | Gợi ý lần đầu ở 50%: câu T62 và dấu HUD-23 | Cao |
 | Trúng đòn | Phản ứng khác nhau theo loại đòn, Oxy tụt thấy được | Theo đòn | Không | Cao |
 | Ngạt | Viền tối, đồng hồ vòng, co người. Đồng đội thấy chỉ báo vị trí | Thở yếu, tim đập | "Chờ chia Oxy hoặc tới hành lang" | Cao |
 | Chia Oxy | Dây sáng nối hai bộ đồ, hạt chạy theo chiều Oxy, đồng hồ đổi màu khi đang dừng | Tiếng nạp ấm | "Đang chia Oxy" | Cao |

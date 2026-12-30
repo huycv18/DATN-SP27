@@ -11,7 +11,7 @@ Kết luận: ngày 1 còn 5 câu dạy, cộng 3 câu cảnh báo chỉ hiện 
 | 3 | T08 | Giữ Khoan tới khi vỡ | 5 | vỡ 1 node |
 | 4 | T09 | Bay về hành lang sáng | 5 | về tới trạm |
 | 5 | T23 | Lấy hàng, giao cho tàu | 5 | giao xong |
-| Cảnh báo | T62 | Oxy còn nửa. Tính đường về. | 6 | 8 giây |
+| Cảnh báo | T62 | Oxy còn nửa. Về lối này. | 6 | 8 giây |
 | Cảnh báo | T63 | Oxy sắp hết. Về ngay! | 6 | 8 giây hoặc đã về |
 | Cảnh báo | T60 | Xa quá bị đẩy vào | 5 | 8 giây |
 
