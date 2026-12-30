@@ -1,15 +1,15 @@
-// Hiệu ứng của cảnh vật (GD-121, nhóm D): khoáng sản lấp lánh, Recall Beacon dò sóng, cửa khí xì hơi, máy bật nguồn và sóng sáng sau khi sửa phòng, tàu cập bến.
+// Hiệu ứng của cảnh vật (GD-121, nhóm D): khoáng sản lấp lánh, Recall Beacon dò sóng, cửa khí xì hơi, máy bật nguồn và khoang sáng đèn sau khi sửa, tàu cập bến.
 // Chỉ đọc ctx và báo cho vfx.mjs, số ở VfxProfile.csv. Đèn phòng bật lần lượt vẫn ở anh-sang.mjs.
 import { hashSeed } from '../core/rng.mjs';
 import { shipSpot } from './cang.mjs';
 import { nocPhong } from '../tram/ve.mjs';
+import { cuaPhong } from './sang-phong.mjs';
 import { PHONG, tranhDaSua, tuTranh } from '../tram/index.mjs';
 
 const TAM = 11; // u, quanh người, vừa hết khung hình
 const TRU = { ra: 2, qua: 1.2 }; // u, hai trụ cửa cách giữa cửa: ở bến trạm, ở cửa trong Cinder
 const LAP_LANH = [2.5, 1.5]; // giây giữa hai lần lấp lánh của một node: ngắn nhất, xê dịch thêm
 const DO_SONG = 2.4; // giây giữa hai lần dò sóng của một Beacon
-const TOC_LAN = 5; // u mỗi giây, sóng sáng lan từ máy ra vách
 const RA = [[0, 1], [1, 0], [0, -1]]; // hướng tàu ở ngoài ba dock, theo x z, như OUT ở cang.mjs
 
 const rieng = (ma) => (hashSeed(0, ma) % 1000) / 1000;
@@ -33,17 +33,11 @@ export function createHieuUngCanh(ctx, vfx) {
     return cu !== undefined && cu !== n;
   };
 
-  function phongVuaSua(id) {
-    const may = { ...tuTranh(...PHONG[id].e), h: 0.6 };
-    vfx.phat('machine:on', null, null, may);
-    // Sóng chạm vách nào thì mép vách đó sáng lên, từ gần tới xa.
+  // Tia lửa ở máy và khoang sáng đèn lại từ cửa vào (GD-210). tram/ve.mjs vẽ theo ctx.render.sangPhong.
+  function phongVuaSua(id, time) {
+    if (id !== 'KH07') vfx.phat('machine:on', null, null, { ...tuTranh(...PHONG[id].e), h: 0.6 }); // e của Cảng là lối vào, không phải máy
     const { dinh } = nocPhong(PHONG[id].kh, PHONG[id].kh);
-    vfx.phat('room:repaired', null, null, { ...may, h: 0.05 }, undefined, { lon: dinh.reduce((s, [x, z]) => s + Math.hypot(x - may.x, z - may.z), 0) / dinh.length });
-    dinh.forEach(([x, z], i) => {
-      const [x1, z1] = dinh[(i + 1) % dinh.length];
-      const xa = Math.hypot((x + x1) / 2 - may.x, (z + z1) / 2 - may.z);
-      vfx.phat('room:wall', null, null, { x, z, h: 0.1 }, { x: x1, z: z1, h: 0.1 }, { tre: xa / TOC_LAN });
-    });
+    if (ctx.render) ctx.render.sangPhong = { dinh, cua: cuaPhong(dinh, nocPhong('HUB', 'HUB').dinh), luc: time };
   }
 
   function cang() {
@@ -101,7 +95,7 @@ export function createHieuUngCanh(ctx, vfx) {
       tau.length = 0;
       if (ctx.game?.where !== 'station') return;
       const nay = Object.fromEntries(Object.keys(PHONG).map((id) => [id, !!tranhDaSua(ctx.game, id)]));
-      if (daSua && ctx.tram?.phong && nay[ctx.tram.phong] && daSua[ctx.tram.phong] === false) phongVuaSua(ctx.tram.phong);
+      if (daSua && ctx.tram?.phong && nay[ctx.tram.phong] && daSua[ctx.tram.phong] === false) phongVuaSua(ctx.tram.phong, time);
       daSua = nay;
     },
   };

@@ -330,7 +330,7 @@ test('Scrapmaw: lõi đập không quá 3 lần mỗi giây, lộ và khép báo
   assert.equal(lenh('fill'), 0, 'tàn hết');
 });
 
-test('cảnh vật: khoáng sản lấp lánh ở gần, Beacon dò sóng, sửa phòng đang đứng thì sóng lan và vách xa sáng sau, tàu cập xong kẹp neo đóng', () => {
+test('cảnh vật: khoáng sản lấp lánh ở gần, Beacon dò sóng, sửa phòng đang đứng thì máy tóe tia và khoang được rọi sáng, tàu cập xong kẹp neo đóng', () => {
   const dem = (b) => b.log.filter(([k]) => ['fill', 'stroke'].includes(k)).length;
   const bay = (x, vat) => {
     const ctx = tao('TOL-601', { creatures: [] });
@@ -350,10 +350,10 @@ test('cảnh vật: khoáng sản lấp lánh ở gần, Beacon dò sóng, sửa
   assert.equal(dem(tram(1.02)), 0);
   g.rooms.KH04 = true;
   tram(1.04);
-  const vach = (t) => new Set(tram(t).log.filter(([k]) => k === 'moveTo').map(([, x, y]) => `${Math.round(x)},${Math.round(y)}`)).size;
-  assert.ok(ctx.render.denTam && vach(1.2) > 0, 'máy tóe tia trước');
-  const luc = [1.5, 1.7, 1.9, 2.1, 2.3, 2.5].map(vach);
-  assert.ok(luc[0] === 0 && Math.max(...luc) > 0 && dem(tram(4)) === 0, `rồi sóng tới vách, sau đó hết: ${luc}`);
+  assert.ok(ctx.render.denTam && dem(tram(1.2)) > 0, 'máy tóe tia');
+  const { dinh, cua, luc } = ctx.render.sangPhong;
+  assert.ok(luc === 1.04 && dinh.length > 2 && cua.every(Number.isFinite), 'ghi khoang để màn trạm rọi sáng từ cửa vào');
+  assert.equal(dem(tram(4)), 0, 'sau đó hết');
   assert.equal(dem(tram(4.02)), 0, 'không lặp lại');
 
   const tau = { id: 1, type: 'TA02', state: 'docking', timer: 1 };

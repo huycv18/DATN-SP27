@@ -1,0 +1,19 @@
+{
+ "images": {
+  "vong-chan-viet": { "type": "sprite", "file": "vong-chan-viet.webp", "pxPerU": 216, "anchorUp": 110, "nguon": "art/C/44-net-nhap/xuat" },
+  "vong-chan-niamh": { "type": "sprite", "file": "vong-chan-niamh.webp", "pxPerU": 216, "anchorUp": 110, "nguon": "art/C/44-net-nhap/xuat" },
+  "vong-chan-jonas": { "type": "sprite", "file": "vong-chan-jonas.webp", "pxPerU": 216, "anchorUp": 110, "nguon": "art/C/44-net-nhap/xuat" },
+  "vong-chan-mei": { "type": "sprite", "file": "vong-chan-mei.webp", "pxPerU": 216, "anchorUp": 110, "nguon": "art/C/44-net-nhap/xuat" },
+  "bat-vong-nen": { "type": "sprite", "file": "bat-vong-nen.webp", "pxPerU": 216, "anchorUp": 0, "nguon": "art/C/44-net-nhap/xuat" },
+  "bat-vong-thuong": { "type": "sprite", "file": "bat-vong-thuong.webp", "pxPerU": 216, "anchorUp": 0, "nguon": "art/C/44-net-nhap/xuat" },
+  "bat-vong-lech": { "type": "sprite", "file": "bat-vong-lech.webp", "pxPerU": 216, "anchorUp": 0, "nguon": "art/C/44-net-nhap/xuat" },
+  "bat-vong-thoat": { "type": "sprite", "file": "bat-vong-thoat.webp", "pxPerU": 216, "anchorUp": 0, "nguon": "art/C/44-net-nhap/xuat" },
+  "bat-ngam-thuong": { "type": "sprite", "file": "bat-ngam-thuong.webp", "pxPerU": 216, "anchorUp": 0, "nguon": "art/C/44-net-nhap/xuat" },
+  "bat-ngam-lech": { "type": "sprite", "file": "bat-ngam-lech.webp", "pxPerU": 216, "anchorUp": 0, "nguon": "art/C/44-net-nhap/xuat" },
+  "bat-ngam-thoat": { "type": "sprite", "file": "bat-ngam-thoat.webp", "pxPerU": 216, "anchorUp": 0, "nguon": "art/C/44-net-nhap/xuat" },
+  "khai-thac-1": { "type": "sprite", "file": "khai-thac-1.webp", "pxPerU": 216, "anchorUp": 0, "nguon": "art/C/44-net-nhap/xuat" },
+  "khai-thac-2": { "type": "sprite", "file": "khai-thac-2.webp", "pxPerU": 216, "anchorUp": 0, "nguon": "art/C/44-net-nhap/xuat" },
+  "khai-thac-3": { "type": "sprite", "file": "khai-thac-3.webp", "pxPerU": 216, "anchorUp": 0, "nguon": "art/C/44-net-nhap/xuat" }
+ },
+ "use": { "vong-chan-viet": ["vong-chan-viet"], "vong-chan-niamh": ["vong-chan-niamh"], "vong-chan-jonas": ["vong-chan-jonas"], "vong-chan-mei": ["vong-chan-mei"], "bat-vong-nen": ["bat-vong-nen"], "bat-vong-thuong": ["bat-vong-thuong"], "bat-vong-lech": ["bat-vong-lech"], "bat-vong-thoat": ["bat-vong-thoat"], "bat-ngam-thuong": ["bat-ngam-thuong"], "bat-ngam-lech": ["bat-ngam-lech"], "bat-ngam-thoat": ["bat-ngam-thoat"], "khai-thac-1": ["khai-thac-1"], "khai-thac-2": ["khai-thac-2"], "khai-thac-3": ["khai-thac-3"] }
+}

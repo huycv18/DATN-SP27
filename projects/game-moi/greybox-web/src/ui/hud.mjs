@@ -225,6 +225,7 @@ export function taoHud() {
     chu(toiDa, `/${mo.oxyMax}`);
     met.hidden = !mo.met;
     chu(met, mo.met);
+    if (met.dataset.so !== met.textContent) met.dataset.so = met.textContent;
     chu(binh, mo.binh);
     chu(hoi, mo.hoi);
     theBinh.hidden = !mo.binh;

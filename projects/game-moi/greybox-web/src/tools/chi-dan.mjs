@@ -71,13 +71,13 @@ export const BUOC = [
   { id: 'tut.t39', khi: (s) => bay(s) && dangDanhBoss(s.ctx) && s.ctx.gear?.beam.state === 'slipping', xong: (s) => s.dem.giuLai > 0 || s.dem.thoat > 0 },
   { id: 'tut.t19', khi: (s) => bay(s) && dangDanhBoss(s.ctx) && s.ctx.gear?.beam.state === 'holding', xong: (s) => s.dem.bat > 0 || s.dem.chet > 0 },
   // Đứng cạnh đồ nhặt được thì nhường câu nhặt (tut.t07), nhặt được món đầu là thôi (GD-181).
-  { id: 'tut.t04', bo: 60, khi: (s) => ngoai(s) && s.g.tripIndex === 1 && s.vong.length > 0 && !node('Loose', 4)(s), dich: (s) => ({ ...s.vong[0], r: 1.6, ngam: true }), xong: (s) => s.dem.nhat > 0 || (ngoai(s) && s.vong.length > 0 && xa(s.p, s.vong[0]) < 1.6) },
+  { id: 'tut.t04', bo: 60, khi: (s) => ngoai(s) && s.g.tripIndex === 1 && s.vong.length > 0 && !node('Loose', 4)(s), dich: (s) => ({ ...s.vong[0], r: 1.6, nho: true }), xong: (s) => s.dem.nhat > 0 || (ngoai(s) && s.vong.length > 0 && xa(s.p, s.vong[0]) < 1.6) },
   { id: 'tut.t08', khi: (s) => bay(s) && s.ctx.gear?.slots.includes(KHOAN) && !!s.quang, dich: (s) => s.quang, xong: (s) => s.dem.vo > 0,
     chu: (s) => (s.ctx.gear.slots[s.ctx.gear.active] === KHOAN ? 'tut.t08' : 'demo.drill'), phim: (s) => ({ slot: String(s.ctx.gear.slots.indexOf(KHOAN) + 1) }) },
   { id: 'tut.t38', khi: (s) => bay(s) && !!node('Container', 3.2)(s), dich: node('Container', 3.2), xong: (s) => s.dem.thung > 0 },
   { id: 'tut.t16', khi: (s) => bay(s) && !!s.buong, dich: (s) => s.buong, xong: (s) => !!s.ctx.tow?.attachedId },
   // GD-209: cờ do gear đặt lúc bắn trúng lần đầu (phao hay con vật).
-  { id: 'tut.ban', khi: (s) => bay(s) && !!s.ctx.gear?.phao && xa(s.p, s.ctx.gear.phao) < 6, dich: (s) => ({ ...s.ctx.gear.phao, r: 1, ngam: true }) },
+  { id: 'tut.ban', khi: (s) => bay(s) && !!s.ctx.gear?.phao && xa(s.p, s.ctx.gear.phao) < 6, dich: (s) => ({ ...s.ctx.gear.phao, r: 1, nho: true }) },
   { id: 'tut.t07', khi: (s) => bay(s) && !!node('Loose', 4)(s), dich: node('Loose', 4), xong: (s) => s.dem.nhat > 0 },
   { id: 'tut.t11', giay: GIAY_DOC, khi: (s) => bay(s) && s.dem.nhat >= 3, xong: (s) => s.man === 'cargo' },
   { id: 'tut.t13', khi: (s) => bay(s) && !!s.moi, dich: (s) => s.moi, xong: (s) => !!s.g.flags.moiBat }, // con Driftmoth dạy bắt (combat-driftlife.md 45a)
@@ -208,7 +208,7 @@ export function createChiDan(ctx) {
         g.flags.daBayHinh = 1;
         game.ghiLuu(ctx);
       }
-      const vongDich = (d) => (d ? { x: d.x, z: d.z, r: d.r ?? 1, ...(d.ngam && { ngam: true }) } : null);
+      const vongDich = (d) => (d ? { x: d.x, z: d.z, r: d.r ?? 1, ...(d.nho && { nho: true }) } : null);
       const khongCau = (dau || hieu.length) && {
         ma: null, canh: false, bayHinh, phim: Object.assign({}, ...hieu.map((h) => h.b.phim?.(s))), hieu: hieu.map((h) => h.ma),
         dich: vongDich(dichHieu?.b.dich(s) ?? dau), nhay: !!dichHieu && !dichHieu.b.giay && luc[dichHieu.b.id] > GIAY_NHAY,

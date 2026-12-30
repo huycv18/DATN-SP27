@@ -294,6 +294,51 @@ export function dinhKhungBat(cam, c, pl = null) {
   return the < mepTren(SAFE.y) || dayQuaThe(cam, p, r, pl) ? p.y - r - 8 : the;
 }
 
+const HAU = { holding: 'thuong', slipping: 'lech', leaving: 'thoat' };
+
+// Vòng khi bắt bằng hình của Art (art/C/44-net-nhap, mục 7). r: bán kính vòng đang dùng.
+function veAnh(g, hinh, x, y, r, item, time, calm) {
+  const { kind } = item;
+  const hau = HAU[kind] ?? 'thuong';
+  const vong = hinh('bat-vong-' + hau), nen = hinh('bat-vong-nen'), goc = hinh('bat-ngam-' + hau);
+  if (!vong || !nen || !goc || !(HAU[kind] || kind === 'escaped')) return false;
+  if (kind === 'escaped') { // tám mảnh cắt từ vòng đầy, văng ra
+    const out = item.age * 45, w = r * 2.6;
+    g.globalAlpha = 1 - item.age / SHOW.escaped;
+    for (let i = 0; i < 8; i++) {
+      const a = (i * TURN) / 8 + 0.2;
+      g.save();
+      g.translate(x + Math.cos(a + 0.2) * out, y + Math.sin(a + 0.2) * out);
+      g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, w, a, a + 0.45); g.closePath(); g.clip();
+      g.drawImage(vong, -w / 2, -w / 2, w, w);
+      g.restore();
+    }
+    g.globalAlpha = 1;
+    return true;
+  }
+  const cx = x + (kind === 'slipping' && !calm ? Math.sin(time * 42) * 6 : 0);
+  const rr = kind === 'leaving' ? r * 0.8 : r;
+  const w = rr * 2.6;
+  if (kind === 'leaving') g.globalAlpha = calm || (time * 2.5) % 1 < 0.6 ? 1 : 0.35;
+  g.drawImage(nen, cx - w / 2, y - w / 2, w, w);
+  g.save();
+  g.beginPath(); g.moveTo(cx, y); g.arc(cx, y, w, TOP, TOP + TURN * clamp(item.progress, 0, 1)); g.closePath(); g.clip();
+  g.drawImage(vong, cx - w / 2, y - w / 2, w, w);
+  g.restore();
+  const R = rr + (kind === 'holding' ? 20 + 14 * (1 - clamp(item.progress, 0, 1)) : kind === 'slipping' ? 40 : 26);
+  for (let q = 0; q < 4; q++) {
+    g.save();
+    g.translate(cx, y);
+    g.rotate((q * Math.PI) / 2);
+    g.translate(-R, -R);
+    if (kind === 'leaving') g.rotate(Math.PI);
+    g.drawImage(goc, -30, -30, 72, 72);
+    g.restore();
+  }
+  g.globalAlpha = 1;
+  return true;
+}
+
 export function createCaptureHud({ calm = () => globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false } = {}) {
   const memory = new Map();
   return (g, cam, ctx, player, time) => {
@@ -312,7 +357,8 @@ export function createCaptureHud({ calm = () => globalThis.matchMedia?.('(prefer
         g.globalAlpha = 1;
         continue;
       }
-      RING[item.kind](g, p.x, p.y, r, item, time, still);
+      const hinh = (ten) => ctx.render?.tim?.([ten])?.img;
+      if (!veAnh(g, hinh, p.x, p.y, r, item, time, still)) RING[item.kind](g, p.x, p.y, r, item, time, still);
       stateLabel(g, item.label, p.x, p.y, r, item.kind, ['holding', 'slipping', 'leaving'].includes(item.kind) && dayQuaThe(cam, p, r, player));
     }
   };
