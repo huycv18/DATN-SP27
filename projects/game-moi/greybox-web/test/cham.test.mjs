@@ -639,13 +639,22 @@ test('GD-187: màn 750 x 260 (iPhone ngang trong Safari), thẻ mục tiêu né 
   assert.match(cham, /closest\?\.\('\.ui-the-muc-tieu,\.dt-muc'\)\?\.classList\.toggle\('mo'\)/);
   // Màn mở đầu có bản lưu: ba hàng nút, mỗi hàng 48 px thật, đứng trên vạch Home. Thẻ nằm trong khung cao 1080.
   const px = 1080 / h;
-  assert.ok(so(thap, /\.ui-mo-dau \.cot-giua\{top:(\d+)px/) + 3 * 48 * px + 2 * 13 <= 1080 - 21 * px);
+  const chua0 = so(cham, /\.ui-mo-dau \.cot-giua\{top:auto;bottom:calc\(\(env\(safe-area-inset-bottom\) \+ (\d+)px/);
+  assert.ok(chua0 >= 0 && 3 * 48 * px + 2 * 13 <= 1080 - (21 + chua0) * px, 'ba hàng nút vừa trên vạch Home');
   // World Map: ba nút phóng to, thu nhỏ, chú giải không chồng nhau, nằm trên nút "Đóng bản đồ" và dưới mép trên.
   const banDo = doc('man/ban-do.mjs');
   const chua = so(banDo, /safe-area-inset-bottom\) \+ (\d+)px/);
   const cach = so(banDo, /var\(--nut-cham\) \+ (\d+)px \* var/);
   assert.ok(chua >= so(cham, /\.dt \.dong-ban-do\{right:[^}]*bottom:calc\(var\(--b\) \+ (\d+)px/) + 48, 'trên nút Đóng bản đồ');
   assert.ok(h - 21 - chua - 3 * (48 + cach) >= 0, 'nút trên cùng không lọt khỏi màn');
+  // Cài đặt: bốn thẻ trang và nút Đóng đứng cạnh nhau, không thẻ nào hẹp dưới 48 px (cả 667 px không tai thỏ).
+  const nho = doc('man-dt.mjs').split('@media (max-height:300px),(max-width:700px){')[1].split('\n}')[0];
+  for (const [w, le] of [[750, 47], [667, 32]]) {
+    const trai = le + 12, phaiChip = le + so(nho, /\.cai-dat \.hang-chip\{right:calc\(var\(--mr\) \+ (\d+)px/);
+    const phaiDong = le + so(nho, /\.cai-dat \.dong\{right:calc\(var\(--mr\) \+ (\d+)px/);
+    assert.ok((w - trai - phaiChip - 3 * 6) / 4 >= 48, `thẻ trang ở ${w}`);
+    assert.ok(phaiChip >= phaiDong + so(nho, /\.cai-dat \.dong\{[^}]*width:(\d+)px/), `thẻ trang không chạm Đóng ở ${w}`);
+  }
   // Tạm dừng: khung và chữ tên màn nằm trong 260 px.
   const dung = doc('man-dt.mjs').split('@media (max-height:300px){')[1];
   const tren = (lop) => h / 2 - so(dung, new RegExp(`\\.${lop}\\{[^}]*top:calc\\(50% - (\\d+)px`));

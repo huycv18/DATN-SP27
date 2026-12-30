@@ -260,16 +260,17 @@ ${DONG_HO_DT}
 .ui-goc.dt-may .ui-cai-dat nav .dang-chon::before{bottom:calc(50% - 30px)} /* nút cao 48 px thật tràn khỏi hàng, vạch chọn giữ sát chữ */
 .ui-goc.dt-may .ui-cai-dat .khung{min-height:0;overflow-y:auto;touch-action:pan-y}
 .ui-goc.dt-may .ui-cai-dat .khung>*{flex:none}
+/* Màn mở đầu trên điện thoại: cột nút neo từ đáy lên, đủ ba hàng và đứng trên vạch Home ở mọi cỡ. */
+@media (max-height:500px){html.cham .ui-goc.dt-may .ui-mo-dau .cot-giua{top:auto;bottom:calc((env(safe-area-inset-bottom) + 6px)*var(--px))}}
 /* Nút Tiếp tục của báo cáo đứng trên vạch Home. */
 html.cham .ui-goc.dt-may .ui-man-lop .ui-bao-cao{padding-bottom:calc(max(6px,env(safe-area-inset-bottom))*var(--px))}
 /* Mục tiêu ở trạm chỉ hiện câu, chạm mới bung phần còn lại. Thẻ nằm trong khung 1920 nên cỡ chữ tính theo --nut-cham (48 px màn thật). */
 .ui-goc.dt-may .ui-the-muc-tieu{pointer-events:auto;width:900px;min-height:var(--nut-cham);justify-content:center}
 .ui-goc.dt-may .ui-the-muc-tieu h2,.ui-goc.dt-may .ui-the-muc-tieu .ui-hang,.ui-goc.dt-may .ui-the-muc-tieu .ui-phu{font-size:calc(var(--nut-cham)*.28)}
 .ui-goc.dt-may .ui-the-muc-tieu:not(.mo)>:not(h2){display:none}
-/* Màn rất thấp (GD-187, iPhone ngang trong Safari còn 750 x 260): màn mở đầu đủ ba hàng nút, nút việc dâng tới sát đỉnh, thẻ mục tiêu ở trạm đứng bên trái ô Tally và nút đó. */
+/* Màn rất thấp (GD-187, iPhone ngang trong Safari còn 750 x 260): nút việc dâng tới sát đỉnh, thẻ mục tiêu ở trạm đứng bên trái ô Tally và nút đó. */
 @media (max-height:300px){
 .ui-goc.dt-may .ui-the-muc-tieu{top:calc(6px*var(--px));right:calc((max(32px,env(safe-area-inset-right)) + 140px)*var(--px));width:calc(290px*var(--px))}
-.ui-mo-dau .cot-giua{top:340px}
 /* Báo cáo phiên: câu chỉ dẫn lùi sang trái nút Tiếp tục. */
 html.cham .ui-goc:has(.ui-bao-cao) .ui-chi-dan{left:calc(50% + 90px*var(--px));transform:translateX(-100%);bottom:calc((env(safe-area-inset-bottom) + 6px)*var(--px))}
 /* Dải mục tiêu lúc bay: bung ra thì câu dài nhất gói trong ba dòng, đáy dải ở trên cần lái. */

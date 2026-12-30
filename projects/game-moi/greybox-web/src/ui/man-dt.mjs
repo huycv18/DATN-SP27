@@ -69,6 +69,10 @@ ${M} .chinh:disabled::before{border-image-source:var(--dt-nut-khoa)}
 ${M} .hong{right:calc(var(--mr) + 8px);width:252px;top:24px;bottom:max(17px,env(safe-area-inset-bottom));border:0 solid transparent;border-image:var(--dt-khung-hong) 58 50 46 50 fill / 29px 25px 23px 25px / 7px 7px 5px 7px round}
 ${M} .cot{right:calc(var(--mr) + 18px);width:232px;top:40px;bottom:calc(var(--mb) + 66px);display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;overflow:hidden}
 ${M} .cot *{position:static;flex:none}
+/* Cột phải dài hơn chỗ có thì cuộn, không cắt chữ. */
+${M} .cot{overflow-y:auto;pointer-events:auto;touch-action:pan-y;overscroll-behavior:contain}
+${M} .cot::-webkit-scrollbar{width:3px}
+${M} .cot::-webkit-scrollbar-thumb{background:var(--ui-chu-phu);border-radius:2px}
 ${M} .cot .ten{font-size:15px;font-weight:800;line-height:18px}
 ${M} .cot .to{position:relative;width:74px;height:74px}
 ${M} .cot .to img{position:absolute;inset:0;width:100%;height:100%}
@@ -172,6 +176,37 @@ ${M} .khung-dung{left:calc(50% - 220px);width:440px;top:calc(50% - 74px);height:
 ${M} .nap-dung{top:calc(50% - 92px)}
 ${M} .cot-dung{left:calc(50% - 200px);width:400px;top:calc(50% - 46px);flex-direction:row;flex-wrap:wrap}
 ${M} .cot-dung button{width:196px}
+}
+/* Điện thoại nhỏ (GD-187): Cài đặt thu cột giải thích để mỗi nhãn một dòng, thẻ Xưởng và Shop hai cột để tên món không bị cắt. */
+@media (max-height:300px),(max-width:700px){
+${M}.cai-dat .hong{width:172px}
+${M}.cai-dat .cot{width:152px}
+${M}.cai-dat .tam,${M}.cai-dat .nap{right:calc(var(--mr) + 188px)}
+${M}.cai-dat .md{width:156px;font-size:15px}
+${M}.cai-dat .dong{right:calc(var(--mr) + 186px);width:96px}
+${M}.cai-dat .hang-chip{right:calc(var(--mr) + 288px)}
+${M}.cai-dat .dk button.gia{width:122px}
+${M} .ngang{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+}
+/* Màn rất thấp: đầu khung và hàng nút đáy mỏng lại để danh sách được ba dòng. Nút vẫn cao 46 px. */
+@media (max-height:300px){
+${M} .cot{top:38px;bottom:calc(var(--mb) + 58px);gap:1px}
+${M} .cot .to{width:48px;height:48px}
+/* Có ô nguyên liệu hay số lượng thì bỏ hình to (thẻ đang chọn bên trái đã có hình), để nút - + không lẩn dưới nút chính. */
+${M} .cot:has(.nl,.so-hang) .to{display:none}
+${M} .cot .nl{padding-bottom:2px}
+${M} .cot .nl button{width:46px;height:46px}
+${M} .cot .nl img{left:6px;width:34px;height:34px}
+${M} .cot .nl .nhan{top:30px}
+${M} .md,${M} .chinh{height:46px;bottom:calc(var(--mb) + 5px)}
+${M}:is(.cai-dat,.so-tay) .bat{top:20px}
+${M}:is(.cai-dat,.so-tay) .nap{top:2px;height:32px}
+${M}:is(.cai-dat,.so-tay) .hong{top:18px}
+${M}:is(.cai-dat,.so-tay) :is(.tam,.trang-so){top:36px;bottom:calc(var(--mb) + 58px)}
+${M}:is(.cai-dat,.so-tay) :is(.hang-chip,.dong){height:46px;bottom:calc(var(--mb) + 5px)}
+${M}:is(.cai-dat,.so-tay) .hang-chip button{height:46px}
+${M}.cai-dat .hang{min-height:calc(48px*max(1,var(--co,1)))}
+${M}.so-tay button.hang{min-height:47px!important}
 }
 `;
 
