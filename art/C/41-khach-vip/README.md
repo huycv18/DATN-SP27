@@ -28,11 +28,13 @@ Cả hai là nhân vật gốc, người Oru cùng chủng với Tikko: da nâu 
 
 ## Nét nhận dạng
 
+Lead bỏ ghế trên nóc cả hai tàu ngày 2026-12-30 ("bỏ ghế đi"). Tờ phác `to-vip.png` còn ghế, chỉ để tra. Khổ file giữ như cũ.
+
 | | Elonko, ông trùm tên lửa | Trumbo, vua chốt kèo |
 |---|---|---|
 | Giữ từ bản đã duyệt | Thân, mặt cháy một bên, râu, tư thế, ống tên lửa sau lưng, bình chữa cháy giấu sau lưng | Nhân vật mới |
 | Thêm | Áo khoác da đen cháy sém, áo thun đen tự vẽ tên lửa, bảng điều khiển dán băng keo, kính gắn mảnh vỡ, xấp vé thò ra túi áo | Vest vai gấp đôi người, cà vạt đỏ chấm đất, tóc vàng như ngọn sóng, đai ốc mạ vàng ở mọi ngón |
 | Bỏ | Mũ bay, khăn vé, áo xanh | |
-| Tàu | Tàu cũ, mũi móp vì tự lái đâm dock, dính mảnh cản vàng đen, hộp tự lái nhìn lệch hướng | Mạ vàng tróc, ngai trên nóc, cửa cung điện có cột giả nứt, biển đèn TRUMBO |
+| Tàu | Tàu cũ, mũi móp vì tự lái đâm dock, dính mảnh cản vàng đen, hộp tự lái nhìn lệch hướng | Mạ vàng tróc, cửa cung điện có cột giả nứt, biển đèn TRUMBO |
 
 `goc/*.webp`: bốn hình gốc GPT vẽ, nền xanh phẳng.
