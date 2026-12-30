@@ -267,7 +267,7 @@ Thay dòng Tạm dừng ở bảng mục 3 và phần Cài đặt ở đoạn d�
 | Cột phải | tên mục đang chọn, câu giải thích cỡ 14 (câu sẵn có). Đáy cột là "Về mặc định" (`dt-nut-vai-*` 240 x 54), thay phím R, áp cho mục đang chọn | | |
 | Đang kéo Độ sáng | khung và cột mờ còn 25% để thấy cảnh phía sau, hàng Độ sáng giữ rõ. Nhả tay thì hiện lại | | |
 
-- Trang Hình ảnh: Tỉ lệ khung hình, Chế độ màn hình đứng đầu, tiếp là Độ sáng, Chất lượng hình, Tốc độ khung hình, Cỡ chữ và nút (hai mục cuối phải cuộn ở 962).
+- Trang Hình ảnh: Chế độ màn hình, Tỉ lệ khung hình đứng đầu (GD-187, bản 151), tiếp là Độ sáng, Chất lượng hình, Tốc độ khung hình, Cỡ chữ và nút (hai mục cuối phải cuộn ở 962).
 - Trang Điều khiển: trên màn chạm ẩn bảng phím. Chữ "Giữ phím", "Bấm phím" ghi là "Giữ nút", "Bấm nút".
 - Chế độ màn hình bị chặn thì hàng mờ, câu giải thích sẵn có ở cột phải.
 - Cỡ chữ và nút trên 100%: hàng được cao thêm, chấp nhận thấy ít hơn 4 hàng.
