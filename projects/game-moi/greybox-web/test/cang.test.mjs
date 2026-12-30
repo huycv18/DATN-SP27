@@ -85,7 +85,7 @@ test('cảnh cảng của Art: vẽ đủ tấm đúng thứ tự, thay hết kh
   }
 });
 
-test('cảnh cảng: đủ chỗ làm việc, thẻ đơn có tên tàu, tên món, số giây, không lộ mã, chữ nằm trong màn', () => {
+test('cảnh cảng: đủ chỗ làm việc, thẻ đơn có tên tàu, tên món, chỉ vạch không số giây, không lộ mã, chữ nằm trong màn', () => {
   const ctx = tao();
   const t = mo(ctx, THUONG);
   cho(ctx, () => t.orders.length > 0);
@@ -102,7 +102,7 @@ test('cảnh cảng: đủ chỗ làm việc, thẻ đơn có tên tàu, tên m�
   assert.equal(kq.filter((r) => /Khay đầy/.test(r.s)).length, 1);
   for (const s of ['Fabricator', 'Nhiệt', 'Chất thải', 'Chờ chế', '100/100']) { const r = kq.find((c) => c.s === s); assert.ok(r && r.x >= 286 && r.y > 830 && r.y < 1026, s); }
   assert.ok(chu.some((s) => /^Dock \d: (Loose Bolt|Tàu vội)$/.test(s)));
-  assert.ok(chu.some((s) => /^\d+ giây$/.test(s)));
+  assert.ok(!chu.some((s) => / giây$/.test(s)), 'GD-190: thẻ chỉ có vạch');
   assert.deepEqual(chu.filter((s) => MA.test(s)), []);
   for (const r of ra) assert.ok(r.x >= 0 && r.x <= 1920 && r.y >= 0 && r.y <= 1080, `${r.s} ${r.x} ${r.y}`);
 });

@@ -465,13 +465,12 @@ function theDon(g, x, y, tau) {
   hangCho(g, x, y + 124, don, THE_DON);
 }
 
-// Thẻ trên điện thoại: bỏ dòng tên dock, giây nằm cùng hàng với thanh. Hình 44 px, sao 16 px thật, mọi món cùng một cỡ thẻ.
+// Thẻ trên điện thoại: bỏ dòng tên dock, chỉ có vạch, không số giây (Lead). Hình 44 px, sao 16 px thật, mọi món cùng một cỡ thẻ.
 const THE_DT = 240;
 export const tenGon = (ten) => ten.replace(/^Hàng (.)/, (_, c) => c.toUpperCase()); // món nào cũng mở đầu bằng "Hàng"
 const CAO_DON_DT = 92; // cao hơn thì thẻ dịch vụ dock 2 đè thẻ đơn dock 3 ở 962 x 325
 function hangCho(g, x, y, v, rong = THE_DT) {
-  chu(g, `${v.giay} giây`, x + rong - 12, y, { canh: 'right', mau: nac(v.ti) === 1 ? NGUY : MAU.chu });
-  thanhKienNhan(g, x + 16, y - 5, rong - (nac(v.ti) === 1 ? 148 : 120), v.ti);
+  thanhKienNhan(g, x + 16, y - 5, rong - (nac(v.ti) === 1 ? 68 : 32), v.ti);
 }
 // f: cỡ phóng của thẻ, hình và sao phải đúng px thật nên chia lại.
 function theDonDt(g, x, y, tau, f) {
@@ -561,7 +560,6 @@ function theDichVu(g, x, y, d) {
   chu(g, d.ten, x + 50, y + 22, { dam: 700 });
   chu(g, d.tien, x + THE_DV - 16, y + 22, { canh: 'right' });
   chu(g, d.trangThai, x + 16, y + 50, { mau: d.sai ? NGUY : MAU.chuPhu });
-  if (d.rieng) chu(g, `${d.rieng.giay} giây`, x + THE_DV - 16, y + 50, { canh: 'right', mau: nac(d.rieng.ti) === 1 ? NGUY : MAU.chu });
   let yy = y + 70;
   if (d.rieng) { thanhKienNhan(g, x + 16, yy, THE_DV - 52, d.rieng.ti); yy += 24; }
   if (d.tienDo !== null) { thanhNgang(g, x + 16, yy, THE_DV - 32, d.tienDo); yy += 24; }
