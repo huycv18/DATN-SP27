@@ -1,6 +1,8 @@
+import { readFileSync } from 'node:fs';
+import { batVip } from '../src/game/fizzo.mjs';
 import { test, assert, busGia } from './khung.mjs';
 import { napC1 } from '../src/data/chuong-1.mjs';
-import { CANH_FIZZO, canhCua } from '../src/data/thoai.mjs';
+import { CANH_FIZZO, canhCua, KHACH_VIP, cauGheVip } from '../src/data/thoai.mjs';
 import * as game from '../src/game/index.mjs';
 import { hanhDong, moHinhTram } from '../src/tools/tram.mjs';
 import { products } from '../src/trade/menu.mjs';
@@ -108,7 +110,7 @@ test('Nhường cảnh chính đang chờ hoặc vừa xem, tối sau gặp qua 
     lam.moPhong('ngu');
     assert.equal(xem().loai, 'thoai');
     const ds = canhCua(g, game.canhDau(ctx));
-    assert.equal(ds[1].cau, 'Trạm báo đuôi tàu ông có khói kìa.');
+    assert.equal(ds[1].cau, 'Trạm báo có tàu vừa húc vô bến.');
     assert.equal(ds[6].cau, 'Nghe tiếng là biết. Ống xả lắp ngược. Đừng lắp thêm gì mạnh.');
   }
 });
@@ -195,7 +197,7 @@ test('Giao sau tổng kết hoặc vào ngủ, mở lại từ đầu, chỉ c�
     assert.equal(w.g.rp, 70);
     w.ui.phong = 'sotay';
     w.ui.soTay = { dong: 'fizzo' };
-    assert.deepEqual(w.xem().mo.noiDung, ['Fizzo. Chủ hãng tên lửa. Số lần phóng: 18. Số lần gọi là thành công: 18.']);
+    assert.deepEqual(w.xem().mo.noiDung, ['Elonko. Phóng 18 lần, thành công 18 lần. Tới nơi: năm sau.']);
   }
 });
 
@@ -217,4 +219,170 @@ test('Tắt giữa cảnh nhận vẫn ngủ và bán được, bật lại gi�
   assert.equal(game.canhDau(w.ctx), 'fizzo-nhan');
   w.lam.boThoai();
   assert.equal(w.g.rp, 15);
+});
+
+const bang = 'QST-DOBU';
+const ray = (star, live = true) => ({ ...mau(star, live), speciesId: 'DL-G02' });
+
+async function gapDobu() {
+  const v = await daGap();
+  game.ngu(v.ctx);
+  ban(v.ctx);
+  assert.equal(game.canhDau(v.ctx), 'dobu-gap');
+  v.lam.boThoai();
+  return v;
+}
+
+test('Trumbo chờ phiên đủ dock sau tối gặp Elonko và cần Linh, chưa cần giao lõi', async () => {
+  const { ctx, g } = await daGap();
+  ban(ctx);
+  assert.ok(!g.flags.dobu);
+  for (const lyDo of ['tam', 'KH06', 'KH07', 'C1.6']) {
+    game.ngu(ctx);
+    const ds = lyDo === 'C1.6' ? g.milestones : g.rooms;
+    const cu = ds[lyDo];
+    if (lyDo !== 'tam') delete ds[lyDo];
+    ban(ctx, { tam: lyDo === 'tam' });
+    assert.ok(!g.flags.dobu);
+    if (lyDo !== 'tam') ds[lyDo] = cu;
+  }
+  game.ngu(ctx);
+  g.phase = 'evening';
+  assert.ok(!game.gapTruocNgu(ctx));
+  ban(ctx);
+  assert.equal(game.canhDau(ctx), 'dobu-gap');
+  assert.equal(g.flags.fizzo.buoc, 'che');
+  assert.equal(game.congThuc(ctx, bang), null);
+});
+
+test('Cảnh chính trước, Elonko trước Trumbo, loa Trumbo dùng nguyên lời', async () => {
+  const { ctx, g } = await daGap();
+  game.ngu(ctx);
+  g.storage.specimens = [mau(1)];
+  g.storage.items = { ...du };
+  assert.ok(game.che(ctx, ma).ok);
+  g.flags.canh = ['khen-mau'];
+  ban(ctx);
+  assert.equal(game.canhDau(ctx), 'khen-mau');
+  game.xongCanh(ctx);
+  assert.ok(!game.gapTruocNgu(ctx));
+  game.ngu(ctx);
+  g.phase = 'evening';
+  assert.ok(game.gapTruocNgu(ctx));
+  assert.equal(game.canhDau(ctx), 'fizzo-nhan');
+  game.xongCanh(ctx);
+  assert.ok(!game.gapTruocNgu(ctx));
+  game.ngu(ctx);
+  g.phase = 'evening';
+  assert.ok(game.gapTruocNgu(ctx));
+  assert.equal(game.canhDau(ctx), 'dobu-loa');
+  assert.deepEqual(canhCua(g, 'dobu-loa'), canhCua(g, 'dobu-gap'));
+});
+
+test('Xưởng chỉ lấy hai Ray sống 3 sao và bốn vỏ, thiếu thì giữ nguyên kho', async () => {
+  const { ctx, g, lam, xem } = await gapDobu();
+  const k = g.storage;
+  const giu = [ray(3, false), ray(2), ray(1), mau(3)];
+  k.specimens = [...giu, ray(3)];
+  k.items = { 'RES-101': 2 };
+  lam.moPhong('KH05');
+  lam.chonCongThuc(bang);
+  const ct = xem().mo.chiTiet;
+  assert.equal(ct.ten, 'Bảng tên khổng lồ');
+  assert.equal(ct.vatLieu[0].co, 1);
+  for (const lyDo of ['Thiếu 1 Skitter Ray sống 3 sao, 2 Mảnh vỏ Cradle', 'Thiếu 2 Mảnh vỏ Cradle']) {
+    const truoc = JSON.stringify(k);
+    assert.equal(game.che(ctx, bang, 1, { cheThieu: true }).lyDo, lyDo);
+    assert.equal(JSON.stringify(k), truoc);
+    k.specimens.push(ray(3));
+  }
+  k.items['RES-101'] = 5;
+  g.rooms.KH05 = false;
+  assert.ok(!game.che(ctx, bang).ok);
+  g.rooms.KH05 = true;
+  assert.ok(!game.che(ctx, bang, 2).ok);
+  assert.ok(lam.che().ok);
+  assert.deepEqual(k.specimens, [...giu, ray(3)]);
+  assert.deepEqual(k.items, { 'RES-101': 1, [bang]: 1 });
+  assert.ok(!game.che(ctx, bang).ok);
+  assert.ok(!products(ctx).some((p) => p.key === bang));
+  assert.ok(!game.moPhien(ctx, [{ key: bang, qty: 1 }]).ok);
+});
+
+test('Giao bảng sau tổng kết hoặc lúc ngủ, lưu cờ treo và thưởng đúng một lần', async () => {
+  for (const coBan of [true, false]) {
+    const { ctx, g, kho } = await gapDobu();
+    g.storage.specimens = [ray(3), ray(3)];
+    g.storage.items = { 'RES-101': 4 };
+    assert.ok(game.che(ctx, bang).ok);
+    assert.ok(!game.gapTruocNgu(ctx));
+    game.ngu(ctx);
+    g.phase = 'evening';
+    if (coBan) ban(ctx);
+    else game.gapTruocNgu(ctx);
+    assert.equal(game.canhDau(ctx), 'dobu-nhan');
+    const v = await moi(true, kho);
+    assert.equal(v.g.tally, 0);
+    v.lam.boThoai();
+    assert.equal(v.g.storage.items[bang], undefined);
+    assert.ok(!game.xongCanh(v.ctx).ok);
+    const w = await moi(true, kho);
+    assert.equal(w.g.tally, 180);
+    assert.equal(w.g.rp, 15);
+    assert.equal(w.g.flags.dobu.daTreoBang, true);
+    w.ui.phong = 'sotay';
+    w.ui.soTay = { dong: 'dobu' };
+    assert.deepEqual(w.xem().mo.noiDung, [KHACH_VIP.dobu.ghiChu]);
+    game.ngu(w.ctx);
+    ban(w.ctx);
+    assert.ok(!game.canhDau(w.ctx));
+  }
+});
+
+test('Hai đường bật VIP, mặc định tắt, bản lưu fizzo cũ không phát lại', async () => {
+  const cu = await moi();
+  cu.g.flags.fizzo = { buoc: 'xong', toi: 1, baSao: true };
+  cu.g.rp = 15;
+  cu.g.day = 2;
+  game.ghiLuu(cu.ctx);
+  const truoc = globalThis.location;
+  try {
+    for (const search of ['', '?vip=0', '?vip=1', '?fizzo=1']) {
+      globalThis.location = { search };
+      const v = await moi(true, game.khoBoNho(cu.kho.doc()));
+      delete v.ctx.fizzo;
+      ban(v.ctx);
+      const bat = search.endsWith('=1');
+      assert.equal(batVip(v.ctx), bat);
+      assert.equal(game.canhDau(v.ctx), bat ? 'dobu-gap' : undefined);
+      assert.equal(v.g.rp, 15);
+      assert.deepEqual(v.g.flags.fizzo, cu.g.flags.fizzo);
+      if (!bat) assert.ok(!Object.hasOwn(JSON.parse(v.kho.doc()).flags, 'dobu'));
+    }
+  } finally {
+    globalThis.location = truoc;
+  }
+});
+
+test('Tên khai một lần, đổi tên xuyên suốt, lời và Sổ tay đủ ngắn, ghé xoay vòng', async () => {
+  const maNguon = readFileSync(new URL('../src/data/thoai.mjs', import.meta.url), 'utf8');
+  const doi = maNguon.replace("'Elonko'", "'An'").replace("'Trumbo'", "'Bình'");
+  const moi = await import('data:text/javascript;base64,' + Buffer.from(doi).toString('base64'));
+  const cu = { CANH_FIZZO, KHACH_VIP };
+  const thay = JSON.stringify(cu).replaceAll('Elonko', 'An').replaceAll('Trumbo', 'Bình').replaceAll('TRUMBO', 'BÌNH');
+  assert.deepEqual(JSON.parse(JSON.stringify({ CANH_FIZZO: moi.CANH_FIZZO, KHACH_VIP: moi.KHACH_VIP })), JSON.parse(thay));
+  for (const c of Object.values(CANH_FIZZO).flat()) assert.ok(c.cau.length <= 80, c.cau);
+  for (const [id, v] of Object.entries(KHACH_VIP)) {
+    assert.ok(v.ghiChu.length <= 60);
+    for (const xong of [false, true]) {
+      const ds = Array.from({ length: 6 }, (_, i) => cauGheVip(id, xong, i));
+      assert.equal(new Set(ds).size, 3);
+      assert.deepEqual(ds.slice(0, 3), ds.slice(3));
+      for (const cau of ds) assert.ok(cau.length <= 80);
+    }
+  }
+  assert.deepEqual(CANH_FIZZO['dobu-gap'].slice(-2).map((c) => c.cau), [
+    'Một trăm tám mươi Tally.',
+    'Một trăm tám mươi? Xúc phạm! Ba trăm sáu mươi! Trumbo thắng đậm!',
+  ]);
 });

@@ -8,10 +8,10 @@ import * as manCaiDat from '../ui/man/cai-dat.mjs';
 import { nhanVat, mayManCham } from '../data/cai-dat.mjs';
 import * as manTinhDay from '../ui/man/tinh-day.mjs';
 import * as manThoai from '../ui/man/thoai.mjs';
-import { GHI_CHU_FIZZO, GHI_CHU_TIKKO, CANH, CANH_FIZZO, NOI, cauNoi, canhCua, THE_CHUONG_1 } from '../data/thoai.mjs';
+import { KHACH_VIP, GHI_CHU_TIKKO, CANH, CANH_FIZZO, NOI, cauNoi, canhCua, THE_CHUONG_1 } from '../data/thoai.mjs';
 import * as manNeo from '../ui/man/neo.mjs';
 import { KET, THUA, CACH_CHAM, BAT_YEU } from '../data/chi-dan.mjs';
-import { batFizzo, congThucFizzo } from '../game/fizzo.mjs';
+import { VIP, batVip, congThucVip } from '../game/fizzo.mjs';
 import * as game from '../game/index.mjs';
 import { xongHinhTikko } from './chi-dan.mjs';
 import { mucTieu, khoangCanSua } from '../game/muc-tieu.mjs';
@@ -120,8 +120,10 @@ function moCuaKhi(ctx, ui) {
 // ---- UI-13, UI-16 ----
 const CONG_THUC_XUONG = (ctx) => {
   const ds = ctx.c1.Recipe.filter((r) => r.OutputID && ['Refine', 'Craft', 'Quest'].includes(r.Use));
-  const loi = congThucFizzo(ctx);
-  if (loi) ds.push(loi);
+  for (const v of VIP) {
+    const mon = congThucVip(ctx, v);
+    if (mon) ds.push(mon);
+  }
   return ds;
 };
 const TEN_NANG = { Oxygen: 'Bình Oxy bộ đồ', Cargo: 'Cargo', Thruster: 'Thruster', Suit: 'Vỏ bộ đồ' };
@@ -269,8 +271,11 @@ function moSoTay(ctx, ui) {
     ds = [{ id: 'nay', ten: 'Mục tiêu hiện tại', noi: [mucTieu(ctx).viec] }, ...(coHinh ? [veTikko] : []),
       ...Object.keys(g.milestones).filter((m) => MOC[m]).sort().map((m) => ({ id: m, ten: MOC[m], xong: true, noi: [`Đạt vào ngày ${g.milestones[m]}`] }))];
   }
-  if (idMuc === 'muctieu' && batFizzo(ctx) && g.flags.fizzo?.buoc === 'xong') {
-    ds.push({ id: 'fizzo', ten: 'Fizzo', xong: true, noi: [GHI_CHU_FIZZO] });
+  if (idMuc === 'muctieu' && batVip(ctx)) {
+    for (const { id } of VIP) {
+      const { ten, ghiChu } = KHACH_VIP[id];
+      if (g.flags[id]?.buoc === 'xong') ds.push({ id, ten, xong: true, noi: [ghiChu] });
+    }
   }
   const dang = ds.find((d) => d.id === s.dong) ?? ds[0];
   return {

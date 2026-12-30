@@ -1,6 +1,6 @@
 // Trạm và vòng một ngày. ctx.game là dữ liệu thuần, không đụng DOM. null là chế độ Bay thử.
 // Mọi thao tác trả { ok, lyDo }. Xong thì lưu và phát game:changed.
-import { canhFizzo, cheLoiDay, congThucFizzo, daXemCanhChinh, kiemLoiDay, LOI_DAY, xepFizzo, xongFizzo } from './fizzo.mjs';
+import { VIP, canhVip, cheMonVip, congThucVip, daXemCanhChinh, kiemMonVip, soMauVip, xepVip, xongVip } from './fizzo.mjs';
 import { CANH } from '../data/thoai.mjs';
 import { napC1 } from '../data/chuong-1.mjs';
 import { TRANG_BI } from '../data/so-tam.mjs';
@@ -200,15 +200,24 @@ export function veMoDau(ctx) {
 
 // ---- Công thức, sửa, nâng cấp ----
 
-export const congThuc = (ctx, id) => id === LOI_DAY.RecipeID ? congThucFizzo(ctx) : ctx.c1.Recipe.find((r) => r.RecipeID === id);
+const monVip = (id) => VIP.find((v) => v.mon.OutputID === id);
+const mauVip = (ctx, id) => VIP.find((v) => v.mon.inputs[0].itemId === id && congThucVip(ctx, v));
+export const congThuc = (ctx, id) => {
+  const v = monVip(id);
+  return v ? congThucVip(ctx, v) : ctx.c1.Recipe.find((r) => r.RecipeID === id);
+};
 const tenBanVe = (id) => { const tb = Object.values(TRANG_BI).find((v) => v.blueprint === id); return tb ? `Bản thiết kế ${tb.ten}` : null; };
-export const tenVat = (ctx, id) => (id === LOI_DAY.OutputID ? LOI_DAY.ten : null)
-  ?? (id === LOI_DAY.inputs[0].itemId && congThucFizzo(ctx) ? LOAI[id] : null)
-  ?? (id.startsWith('CGO') ? productName(ctx, id) : null) ?? TRANG_BI[id]?.ten ?? tenBanVe(id)
-  ?? ctx.c1.ItemDefinition.find((v) => v.ItemDefinitionID === id)?.NameKey ?? id;
-export const coTrongKho = (ctx, id) => id === LOI_DAY.inputs[0].itemId && congThucFizzo(ctx)
-  ? ctx.game.storage.specimens.filter((m) => m.speciesId === id).length : ctx.game.storage.items[id] ?? 0;
-export const laNhiemVu = (ctx, id) => id === LOI_DAY.OutputID || ctx.c1.ItemDefinition.find((v) => v.ItemDefinitionID === id)?.Category === 'QuestItem';
+export const tenVat = (ctx, id) => {
+  const v = mauVip(ctx, id);
+  return monVip(id)?.mon.ten ?? (v ? LOAI[id] + (v.phu ?? '') : null)
+    ?? (id.startsWith('CGO') ? productName(ctx, id) : null) ?? TRANG_BI[id]?.ten ?? tenBanVe(id)
+    ?? ctx.c1.ItemDefinition.find((v) => v.ItemDefinitionID === id)?.NameKey ?? id;
+};
+export const coTrongKho = (ctx, id) => {
+  const v = mauVip(ctx, id);
+  return v ? soMauVip(ctx, v) : ctx.game.storage.items[id] ?? 0;
+};
+export const laNhiemVu = (ctx, id) => !!monVip(id) || ctx.c1.ItemDefinition.find((v) => v.ItemDefinitionID === id)?.Category === 'QuestItem';
 
 // Tính trước mà không trừ. cheThieu: thiếu vật liệu tinh chế thì tinh chế từ đồ thô (Craft Missing).
 // Trả { kho: kho sau khi trừ, cheTruoc: [{ recipeId, outputId, n }], thieu: [{ itemId, qty }] }.
@@ -246,7 +255,8 @@ export function kiemChe(ctx, recipeId, n = 1, { cheThieu = false } = {}) {
     if (ctx.game.equipment[r.OutputID]) return tu('Đã có');
     if (n !== 1) return tu('Trang bị chỉ chế một cái');
   }
-  if (r === LOI_DAY) return n === 1 ? kiemLoiDay(ctx, keHoach, tenVat) : tu('Chỉ chế một lõi đẩy');
+  const v = monVip(recipeId);
+  if (v) return n === 1 ? kiemMonVip(ctx, v, keHoach, tenVat) : tu('Chỉ chế một món');
   const kh = keHoach(ctx, r.inputs, n, { cheThieu });
   return kh.thieu.length ? tu('Thiếu vật liệu', kh) : { ok: true, ...kh };
 }
@@ -256,7 +266,8 @@ export function che(ctx, recipeId, n = 1, chon = {}) {
   if (!k.ok) return k;
   const r = congThuc(ctx, recipeId);
   ctx.game.storage.items = k.kho;
-  if (r === LOI_DAY) cheLoiDay(ctx.game, k.mau);
+  const v = monVip(recipeId);
+  if (v) cheMonVip(ctx.game, v, k.mau);
   if (laTrangBi(r.OutputID)) ctx.game.equipment[r.OutputID] = 1;
   else ctx.game.storage.items[r.OutputID] = (k.kho[r.OutputID] ?? 0) + n * r.OutputQuantity;
   ctx.events.emit('game:che', {});
@@ -278,13 +289,14 @@ export function kiemSua(ctx, id) {
 
 // Cảnh thoại chờ xem (UI-53). Nằm trong bản lưu nên tải lại vẫn còn.
 const xepCanh = (g, id) => { if (CANH[id]) (g.flags.canh ??= []).push(id); };
-export const canhDau = (ctx) => ctx.game?.flags.canh?.[0] ?? canhFizzo(ctx);
+export const canhDau = (ctx) => ctx.game?.flags.canh?.[0] ?? ctx.game?.flags[canhVip(ctx)?.id]?.canh;
 
 export function xongCanh(ctx) {
   const g = ctx.game;
   const ds = g?.flags.canh;
-  if (!ds?.length && canhFizzo(ctx)) {
-    xongFizzo(ctx, congRP);
+  const v = canhVip(ctx);
+  if (!ds?.length && v) {
+    xongVip(ctx, v, congRP);
     return xong(ctx);
   }
   if (!ds?.length) return tu('Không có cảnh nào');
@@ -422,7 +434,7 @@ export function kiemNgu(ctx) {
 }
 
 export function gapTruocNgu(ctx) {
-  if (!kiemNgu(ctx).ok || !xepFizzo(ctx, false)) return false;
+  if (!kiemNgu(ctx).ok || !xepVip(ctx, false)) return false;
   luu(ctx);
   return true;
 }
@@ -622,7 +634,8 @@ export function muaTikko(ctx) {
 export function moPhien(ctx, menu) {
   const k = kiemMoPhien(ctx);
   if (!k.ok) return k;
-  if (menu?.some((m) => m.key === LOI_DAY.OutputID)) return tu('Lõi đẩy đặt riêng không bán được');
+  const mon = menu?.find((m) => monVip(m.key));
+  if (mon) return tu(`${tenVat(ctx, mon.key)} không bán được`);
   const p = planMenu(ctx, menu);
   if (!p.ok) return tu(p.lyDo, { missing: p.missing });
   const g = ctx.game;
@@ -651,7 +664,7 @@ function ketPhien(ctx, { tally = 0, rp = 0, sold = {}, leftover = {}, report = {
   if (report.delivered) datMoc(ctx, 'C1.8');
   g.lastTrade = { ...report, tally, sold, leftover, rpTruoc, rpSau: g.rp, day: g.day };
   g.flags.soPhien = (g.flags.soPhien ?? 0) + 1;
-  xepFizzo(ctx, true);
+  xepVip(ctx, true);
   Object.assign(g, { where: 'station', phase: 'sleep' });
   xong(ctx);
 }
