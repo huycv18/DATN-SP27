@@ -333,11 +333,11 @@ function thanhKienNhan(g, x, y, w, ti) {
   if (n === 1) chu(g, '!', x + w + 6, y + 5, { co: 24, dam: 700, mau: NGUY });
 }
 
-function thanhNgang(g, x, y, w, ti, mau = MAU.amber) {
+function thanhNgang(g, x, y, w, ti, mau = MAU.amber, cao = 12) {
   g.fillStyle = MAU.vien;
-  g.fillRect(x, y, w, 12);
+  g.fillRect(x, y, w, cao);
   g.fillStyle = mau;
-  g.fillRect(x, y, w * kep(ti, 0, 1), 12);
+  g.fillRect(x, y, w * kep(ti, 0, 1), cao);
 }
 
 // Thanh dọc cho nhiệt và chất thải, có vạch ngưỡng, không chữ: số nằm ở bảng máy.
@@ -417,7 +417,7 @@ function bangMayDt(g, m, f, gon) {
     chu(g, may.chu[0], x + 12, y + 20, { dam: 700, vien: false, mau: may.xau ? NGUY : may.canh ? CANH : MAU.chu });
     if (may.dang) {
       veMon(g, x + (gon ? w - 20 : w / 2), y + (gon ? 18 : 52), gon ? 13 : 16, may.dang.key);
-      thanhNgang(g, x + 10, y + (gon ? 28 : 80), w - 20, may.dang.tienDo, MAU.chu);
+      thanhNgang(g, x + 10, y + (gon ? 33 : 80), w - 20, may.dang.tienDo, MAU.chu, gon ? 7 : 12); // màn thấp: thanh mỏng, chừa chân chữ
     }
     let yy = y + (gon ? 52 : 46) + them;
     for (const [hinh, v] of m.nhiet ? [['ic-nhiet', m.nhiet], ['ic-chat-thai', m.thai]] : []) {
