@@ -29,7 +29,7 @@ export function gopTrung(bang, doc) {
   return { bangAnh: chu.replace(TEN_HINH, (ca, t) => (doi.has(t) ? JSON.stringify(doi.get(t)) : ca)), nguon };
 }
 
-const NHO = 10e3; // byte. Hình lẻ cỡ này nhiều nhất mà nhẹ nhất: 63 file, chưa tới 0,4 MB
+const NHO = 20e3; // byte. Nâng từ 10e3 ở bản 156: thêm khoảng 40 file, 0,6 MB vào gói, chừa chỗ dưới trần 512 file
 /** Hình nhỏ của vật ngoài trời luôn nạp cùng một lượt sau Home, nên dồn vào gói canh/nho như gói của một cảnh, cho khỏi chạm trần số file.
  *  Hình phòng và hình các màn giao diện nằm ngoài, vì chỗ khác gọi thẳng. Nhận và trả cùng dạng với gopTrung. */
 export function gopNho({ bangAnh, nguon }, doc) {

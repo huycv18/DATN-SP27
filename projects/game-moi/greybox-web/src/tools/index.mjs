@@ -275,10 +275,12 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
     else lop.dong();
   };
   let napCheat = null; // chỉ nạp bảng cheat khi Cài đặt bật
+  let thanh = null; // thanh chỉ dẫn người mới, dựng ở dưới
   viec.ve = () => {
     trang.man = coGame ? moHinhTram(ctx, trang, viec) : null;
     ctx.render.tramMo = trang.man?.loai === 'tram' ? trang.man.mo : null; // dấu và tên phòng vẽ trên cảnh
     ctx.render.thoaiTen = trang.man?.loai === 'thoai' ? trang.man.mo.ten : null; // cảnh trạm nhích theo người đang nói
+    if (ctx.render.thoaiTen) thanh?.capNhat(null); // cảnh khách VIP không vẽ lớp đè nên thanh không tự tắt
     if (lop && bangCheat() && !napCheat) napCheat = import('../ui/man/cheat.mjs').then((c) => c.moCheat({ ctx, trang, viec, luu: cua.localStorage, khung: man, dung: capNhatDung,
       duoc: () => !trang.moDau && !trang.che && !trang.dangMo && (!trang.man || ['tram', 'cargo'].includes(trang.man.loai)) })).catch((e) => console.warn(`Bảng cheat không nạp được: ${e.message}`));
     veLop();
@@ -568,7 +570,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
 
   // Chỉ dẫn người mới: một thanh chữ ở đáy màn, đích có vòng sáng. Không dừng game. Đăng ký trước HUD để vòng sáng nằm dưới minimap.
   const chiDan = createChiDan(ctx);
-  const thanh = typeof document === 'undefined' ? null : taoThanh(); // test chạy DOM giả thì không dựng thanh
+  thanh = typeof document === 'undefined' ? null : taoThanh(); // test chạy DOM giả thì không dựng thanh
   if (thanh) lopChung(man).goc.append(thanh);
   ctx.render.addOverlay((g, _, view) => {
     const mo = goiY() && !trang.che && !trang.cheat ? chiDan.goi(trang.man?.loai ?? (trang.banDoMo ? 'bando' : null), performance.now() / 1000, laMayTinh(nhapDang()), trang.banDoMo) : null;
