@@ -1233,3 +1233,4 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - 2026-12-30, Lead: "Tên khách là A". Fizzo đổi tên thành **Elonko**, Dobu đổi thành **Trumbo**. GDM đã báo Lead là tên càng giống thì rủi ro pháp lý khi bán càng cao, nên tên hiển thị khai ở một chỗ để đổi nhanh lúc phát hành, id trong code giữ `fizzo`, `dobu`. Hình phác và lời Lead đã xem, chưa nói lời duyệt riêng, nên làm xong để tắt và trình Lead trước khi bật (GD-195).
 - 2026-12-30, Lead: "Niamh cũ". Giữ Niamh 3D đang có trong game, không dùng hai mẫu Meshy, chưa nâng hình (GD-197). Gỡ đoạn thử 4d78aace, lịch sử git còn giữ.
 - 2026-12-30, Lead: "bỏ ghế đi", sau khi hỏi vì sao tàu có ghế trên nóc trong khi đã có khoang lái. Bỏ ghế và xô trên tàu Elonko, bỏ ngai và mái che trên tàu Trumbo. Không thêm lại câu thoại về ghế (GD-195).
+- 2026-12-30, Lead xem hình hai khách VIP trong game rồi nhắn: "bật đi". Elonko và Trumbo bật mặc định từ bản 155, chưa có giọng đọc (GD-195).
