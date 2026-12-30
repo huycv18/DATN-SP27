@@ -71,6 +71,79 @@ Không mở tài khoản và không cài gì trong đợt này.
 10. https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/
 11. https://webkit.org/blog/14403/updates-to-storage-policy/
 
-## Chưa làm
+## 4. Cử chỉ hệ thống
 
-Câu 4, 5, 6 và phần kiểm trong game.
+| Cử chỉ | Game đã chặn chưa (đọc mã) | Ghi chú |
+|---|---|---|
+| Kéo giật trang, nảy trang | Có: `overscroll-behavior: none`, `touch-action: none` ở `html.cham` | iOS không luôn theo `overscroll-behavior` [12], cần thử máy thật |
+| Chạm hai lần, chụm để phóng | Có: `touch-action: none`, vùng cuộn dùng `pan-y` | Chưa xác nhận trên máy |
+| Giữ lâu hiện menu, bôi chọn chữ | Có: chặn `contextmenu`, `user-select: none`, `-webkit-touch-callout: none` | |
+| Vuốt mép trái để lùi trang | Chưa | Cần trái nằm sát mép trái nên dễ vuốt nhầm. Chặn được bằng `preventDefault` ở `touchstart` sát mép [13]. Bản mở từ màn hình chính có còn cử chỉ này không: chưa xác nhận |
+| Vạch Home | Không chặn được (chưa xác nhận bằng nguồn) | Nút đáy đã chừa `safe-area-inset-bottom`, trừ hai chỗ ở bảng lỗi |
+
+## 5. Âm thanh
+
+| Chuyện | Hiện trạng trong mã | Việc |
+|---|---|---|
+| Khóa tiếng tới cú chạm đầu | Đã xử lý: mở ở `pointerdown`, `pointerup`, `keydown` (`src/am-thanh/index.mjs`) | Không |
+| Công tắc im lặng | Không đặt `navigator.audioSession`, nên gạt im lặng là mất tiếng [14] | Đặt `audioSession.type = 'playback'` (Safari 16.4 trở lên). Đổi lại nhạc Lead đang nghe sẽ tắt. Lead chọn |
+| Có cuộc gọi, khóa máy rồi quay lại | Cú chạm chỉ `resume()` khi trạng thái là `suspended`. Safari có thể để `interrupted` [14] | Đổi điều kiện thành khác `running`. Một dòng |
+
+Nguồn mục này là ghi chép của lập trình viên, không phải tài liệu WebKit.
+
+## 6. Sức máy
+
+- Apple không công bố trần bộ nhớ một trang. Vượt trần thì Safari giết tiến trình và tải lại trang, lặp nhiều thì báo "A problem repeatedly occurred" [15].
+- `greybox-web/anh` có 1612 hình, giải nén hết là khoảng 2,5 GB. Game không giữ hết: kho hình trần 180 MB (150 MB ở mức Nhẹ), `src/render/nong.mjs`. Trần này không tính canvas, tiếng và WebGL của hình 3D.
+- Hình 3D bật `antialias` (`src/nhan-vat/index.mjs`), tốn thêm bộ nhớ. Máy tự tải lại thì tắt khử răng cưa trên màn chạm là việc thử đầu tiên.
+- Game có bị tải lại trên iPhone hay không: chưa xác nhận, chỉ máy thật mới biết. Chưa đo bộ nhớ.
+
+## Kiểm trong game
+
+Chụp bằng Edge giả lập cảm ứng ở 844x390 và 750x260 (có chừa 47 px hai bên, 21 px đáy như máy tai thỏ) và 667x375 (không chừa). Đây không phải Safari. Trong claude.ai, game nằm trong khung nên lề an toàn có thể khác. Ảnh: `anh-iphone/to-844.jpg`, `to-750.jpg`, `to-667.jpg`, vạch tím là lề an toàn.
+
+Không thấy nút nào dưới 44 px trong các màn đã chụp.
+
+| # | Lỗi | Cỡ | Mức |
+|---|---|---|---|
+| L1 | Màn mở đầu: "Cách chơi" và "Cài đặt" tụt khỏi đáy màn | 750x260 | Cao |
+| L2 | Tạm dừng: "Về màn mở đầu" tụt khỏi đáy màn | 750x260 | Cao |
+| L3 | Cảng: cần trái đè lên bảng "Đang chế", danh sách hàng bị cắt đáy | 750x260 | Cao |
+| L4 | Cảng: danh sách hàng đè chữ "Ô cất" | 667x375, 844x390 | Vừa |
+| L5 | Cài đặt: chỉ thấy một đến hai dòng, nhãn gãy ba bốn hàng | 750x260, 667x375 | Vừa |
+| L6 | Báo cáo phiên: tiêu đề bị cắt mép trên | 750x260 | Vừa |
+| L7 | Bay: ô mục tiêu dài bốn năm dòng che góc trái trên | 750x260, 667x375 | Vừa |
+| L8 | Đồng hồ phiên, bảng "Chờ đơn", nút tạm dừng ở cảng và mép trái World Map lấn vào lề tai thỏ | 844x390, 750x260 | Thấp |
+| L9 | Nút "Tiếp tục" ở báo cáo nằm trong vùng vạch Home | 844x390, 750x260 | Thấp |
+
+Chưa chụp: khung thoại với NPC trong trạm (mới chụp câu dẫn cảnh tỉnh dậy), Sổ tay, Kho, Xưởng. Ảnh Cargo và Scrapmaw pha 1 hiện phím bàn phím vì công cụ chụp bấm phím, không tính là lỗi.
+
+## Việc nên làm, xếp theo lợi ích trên công sức
+
+| Thứ tự | Việc | Công sức | Ai |
+|---|---|---|---|
+| 1 | Đăng bản chạy riêng (GD-187) để mở từ màn hình chính | Nhỏ | GDM, sau khi Lead cho phép |
+| 2 | Sửa L1, L2, L3 cho màn thấp dưới 300 px | Vừa | Tech Lead |
+| 3 | `resume()` khi tiếng ở trạng thái khác `running` | Một dòng | Tech Lead |
+| 4 | Lời nhắc xoay ngang nếu chưa có ở bản mở từ màn hình chính | Nhỏ | Tech Lead |
+| 5 | "Chép ván" và "Dán ván" | Nhỏ | Tech Lead, nếu Lead muốn giữ ván |
+| 6 | Phát tiếng khi gạt im lặng | Một dòng | Lead chọn |
+| 7 | Chặn vuốt mép trái, sửa L4 tới L9 | Nhỏ tới vừa | Tech Lead, sau khi thử máy thật |
+
+## Lead tự thử trên máy
+
+1. Mở trang bằng Safari, bấm Chia sẻ rồi "Thêm vào MH chính", mở bằng biểu tượng và cầm ngang: còn thanh nào ở trên không?
+2. Nhìn đáy màn: vạch Home có đè lên nút nào không?
+3. Ở màn mở đầu và Tạm dừng: có nút nào bị mất nửa dưới không?
+4. Kéo cần trái từ sát mép trái sang phải vài lần: trang có lùi hay trượt đi không?
+5. Gạt công tắc im lặng: còn nghe tiếng không?
+6. Đang chơi thì khóa máy một phút rồi mở lại và chạm: tiếng có trở lại không?
+7. Bay vào Station Cinder đánh Scrapmaw: trang có tự tải lại không?
+8. Đóng hẳn rồi mở lại bằng biểu tượng: ván còn không?
+
+## Nguồn thêm
+
+12. https://www.xjavascript.com/blog/how-to-prevent-pull-down-to-refresh-of-mobile-chrome/
+13. https://pqina.nl/blog/blocking-navigation-gestures-on-ios-13-4/
+14. https://github.com/dirkharrington/chronograph/pull/36
+15. https://bugs.webkit.org/show_bug.cgi?id=300782
