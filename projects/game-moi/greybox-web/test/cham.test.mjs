@@ -600,6 +600,10 @@ test('GD-187: iPhone chỉ hiện lời giải thích, mở từ màn hình chí
         cua.matchMedia = (q) => ({ matches: q === `(display-mode: ${cheDo})` });
         assert.equal(dong().con[0].con[0], 'Tỉ lệ khung hình');
       }
+      cua.matchMedia = () => ({ matches: true });
+      doc.fullscreenElement = {}; // bật bằng nút thì mục phải còn để tắt
+      kiem('Bấm Chia sẻ, chọn Thêm vào Màn hình chính, rồi mở game từ đó.');
+      doc.fullscreenElement = null;
       cua.matchMedia = () => ({ matches: false });
     }
     doc.dispatchEvent = cua.dispatchEvent;

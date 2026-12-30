@@ -19,16 +19,18 @@ const biTuChoi = new WeakSet();
 export const toanManHinhBiChan = (doc = document) => !doc.fullscreenEnabled || typeof doc.documentElement?.requestFullscreen !== 'function';
 const laIPhone = (doc) => /iPhone|iPod/.test(doc.defaultView?.navigator?.userAgent);
 export const chiGiaiThichToanManHinh = (doc = document) => laIPhone(doc) && toanManHinhBiChan(doc);
+const goiRieng = (doc) => !!doc.querySelector?.('link[rel="manifest"]');
+/** Mở từ màn hình chính thì đã kín màn, khỏi hiện mục. Bật bằng nút cũng khớp display-mode fullscreen, lúc đó phải còn mục để tắt. */
 export function coToanManHinh(doc = document) {
   const cua = doc.defaultView;
-  return cua?.navigator?.standalone !== true && !cua?.matchMedia?.('(display-mode: standalone)')?.matches
-    && !cua?.matchMedia?.('(display-mode: fullscreen)')?.matches;
+  const khop = (kieu) => !!cua?.matchMedia?.(`(display-mode: ${kieu})`)?.matches;
+  return cua?.navigator?.standalone !== true && !(goiRieng(doc) && !doc.fullscreenElement && (khop('standalone') || khop('fullscreen')));
 }
 
 export function giaiThichToanManHinh(doc = document) {
   if (toanManHinhBiChan(doc)) {
     if (laIPhone(doc)) {
-      if (doc.querySelector?.('link[rel="manifest"]')) return 'Bấm Chia sẻ, chọn Thêm vào Màn hình chính, rồi mở game từ đó.';
+      if (goiRieng(doc)) return 'Bấm Chia sẻ, chọn Thêm vào Màn hình chính, rồi mở game từ đó.';
       return 'iPhone không cho trang web mở toàn màn hình.';
     }
     return 'Chỗ đang mở game không cho toàn màn hình. Mở link bằng Chrome hoặc Edge.';
