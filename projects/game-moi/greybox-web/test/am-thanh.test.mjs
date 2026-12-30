@@ -5,6 +5,7 @@ import { test, assert, gan, busGia, docJson } from './khung.mjs';
 import { createMay } from '../src/am-thanh/may.mjs';
 import { createAmThanh } from '../src/am-thanh/index.mjs';
 import { AM, TOI_DA, HA_KHI_NOI, BU_TONG } from '../src/am-thanh/bang.mjs';
+import { createHash } from 'node:crypto';
 import { createGiong, NHOM, CACH_NHOM } from '../src/am-thanh/giong.mjs';
 import { CANH, BONG_BONG, CANH_FIZZO, maGheVip } from '../src/data/thoai.mjs';
 import * as T from '../thu-vien/three.module.js';
@@ -489,12 +490,14 @@ test('nút giao diện: bấm, xác nhận, quay lại, rê chuột. Nút tắt 
 });
 
 // ---- Giọng đọc (GD-128) ----
-test('gói giọng: mỗi mã trong thoai.mjs và mỗi câu ngắn đều có tiếng đủ 91 câu, dưới 1,5 MB', () => {
+test('gói giọng: mỗi mã trong thoai.mjs và mỗi câu ngắn đều có tiếng đủ 91 câu, dưới 3 MB', () => {
   const goi = docJson('am-thanh/bo-giong.json');
   assert.equal(MA_CANH.length, 28);
   assert.equal(MA_VIP.length, 43);
   assert.deepEqual(goi.am.map((a) => a.ten).sort(), [...MA_GIONG].sort());
-  assert.ok(JSON.stringify(goi).length < 1.5e6);
+  assert.ok(JSON.stringify(goi).length < 3e6); // GD-198: nâng từ 1,5 MB để giữ nguyên giọng cũ, gói tải sau khi vào game
+  const cu = goi.am.filter((a) => !MA_VIP.includes(a.ten)).map((a) => a.file[0].am).join('');
+  assert.equal(createHash('sha256').update(cu).digest('hex').slice(0, 16), 'c06e856cc92fc61e', 'giọng cũ Lead đã chọn, không nén lại');
   for (const a of goi.am) assert.ok(a.file[0].dai > 0.3 && a.file[0].am.startsWith('T2dnU'), `${a.ten} phải là Ogg`);
 });
 

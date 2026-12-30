@@ -1,7 +1,7 @@
 """Thu giọng khách VIP bản 2 (GD-198): Elonko, Trumbo, và câu của Linh, Ingrid trong các cảnh đó. Chỉ giọng có sẵn của VieNeu.
 
     C:/Users/AHy/VieNeu-TTS/venv/Scripts/python.exe projects/game-moi/tools/am-thanh/thu_vip.py [elonko|trumbo|tram]
-    Không ghi vai thì thu cả ba. Thu xong tự nén lại cả bo-giong.json.
+    Không ghi vai thì thu cả ba. Thu xong chỉ nén lại các câu vừa thu, câu khác giữ nguyên byte.
 
 Đổi giọng một ông: sửa VAI_VIP rồi chạy lệnh với tên ông đó. Chữ hiện trong game ở src/data/thoai.mjs, ở đây là lời đọc.
 """
@@ -108,6 +108,7 @@ def main(vai):
     may = Vieneu()
     ten = {**d.bang_doc(), 'Solace': 'Xô lát', 'Tally': 'ta li'}
     RA.mkdir(parents=True, exist_ok=True)
+    moi = []
     for ai in vai:
         if ai == 'tram':
             d.SO_LUOT = 5
@@ -116,9 +117,10 @@ def main(vai):
             cau = ((ma, doc_vip(may, ai, phan)) for ma, phan in LOI[ai].items())
         for ma, x in cau:
             g.ghi_wav(RA / f'{ma}.wav', x)
+            moi.append(ma)
             print('xong', ma, round(len(x) / g.SR, 2), flush=True)
     node = Path.home() / 'AppData/Local/Programs/Microsoft VS Code/Code.exe'
-    sys.exit(subprocess.run([str(node), 'tools/am-thanh/nen.mjs', 'giong'], cwd=g.GOC, env={**os.environ, 'ELECTRON_RUN_AS_NODE': '1'}).returncode)
+    sys.exit(subprocess.run([str(node), 'tools/am-thanh/nen.mjs', 'giong', ','.join(moi)], cwd=g.GOC, env={**os.environ, 'ELECTRON_RUN_AS_NODE': '1'}).returncode)
 
 
 if __name__ == '__main__':
