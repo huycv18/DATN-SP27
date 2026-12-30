@@ -4,7 +4,7 @@ Nguồn: Lead ghi lại từ người chơi, gửi GDM. Có nhắc nút Chạy n
 
 **Kết luận:** người mới chưa qua được 5 phút đầu một cách dễ chịu. Ba chỗ chặn: không hiểu mình là ai và ra ngoài làm gì, không biết đi đâu trong trạm, không biết về trạm thế nào.
 
-| # | Lời người chơi | Mức | Vì sao xảy ra | Hướng sửa (PROPOSED) | Việc | Bản |
+| # | Lời người chơi | Mức | Nghi vì sao (chưa kiểm) | Hướng sửa (PROPOSED) | Việc | Bản |
 |---|---|---|---|---|---|---|
 | 1 | "User không hiểu và không biết bối cảnh game thế nào, tôi là ai, đang ở đâu, tôi đang làm gì và gì sao lại đi ra ngoài không gian" | Chặn | Cảnh tỉnh dậy chỉ có bốn câu của trạm (GD-175), không có câu nào nói vì sao phải ra ngoài | Mở đầu bằng hình, khoảng 25 giây, bỏ qua được: tàu mẹ vỡ, trạm văng ra, tỉnh dậy một mình, nhìn ra cửa thấy bãi vỡ. Câu cuối nói việc đầu tiên: ra ngoài nhặt mảnh vỏ về vá trạm | GD-207 | 161 |
 | 2 | "Nút chạy sao ko phải là nhấn giữ mà là bật tắt" | Nhẹ | GDM chọn bật tắt ở GD-161 | Giữ để chạy, thả là đi bộ | GD-205 | 160 |
