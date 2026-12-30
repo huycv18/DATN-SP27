@@ -72,6 +72,7 @@ Nằm ở `art/C/45-cong-tram/xuat/`, xem nhanh ở `to-ky.png`. Số đặt tro
 | | `kep-sang`, `kep-tat` | Đèn kẹp cáp, đã xoay theo cáp chạy dọc trục z. Vẽ cáp trước, đèn đè lên |
 | `khi.json` | `sau`, `truoc` | Nắp trần trong Cửa khí, chỉ hiện lúc ra vào. Người bay lọt giữa hai lớp. Cánh dùng lại `tron-canh`, thu còn một nửa, vẽ giữa hai lớp, tâm ở `tran` |
 | | `den`, `cam` | Cộng sáng. `cam` phủ dưới người, đèn trắng của phòng hạ còn khoảng 65% |
+| | `hoi-1` tới `hoi-3` | Hơi trắng xì từ sàn, neo ở chân tia. Sáu tia quanh vạch tròn, bán kính 0,57 u, mỗi 0,1 giây đổi hình, nở từ 0,4 tới 1 lần cỡ rồi tan |
 
 ## Luật chung
 
