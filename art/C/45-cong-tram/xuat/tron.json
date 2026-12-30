@@ -35,11 +35,11 @@
    "file": "tron-vanh.webp",
    "anchor": [
     245.6,
-    179.2
+    178.2
    ],
    "co": [
     488,
-    352
+    351
    ]
   },
   "den-1": {
@@ -134,7 +134,7 @@
    ],
    "co": [
     711,
-    532
+    533
    ],
    "cong": true
   }
@@ -164,6 +164,7 @@
   "BEN-EMBER|san|086|Vòng đáp"
  ],
  "thay": {
+  "BEN-EMBER|sang|037|Đèn Cụm B Cẩu dỡ hàng": "ben-037.webp",
   "BEN-EMBER|sang|041|Đèn cửa khí": "ben-041.webp",
   "BEN-EMBER|sang|042|Vòng LED cửa khí (chạy 2)": "ben-042.webp",
   "BEN-EMBER|sang|043|Vòng LED cửa khí (chạy 2)": "ben-043.webp",

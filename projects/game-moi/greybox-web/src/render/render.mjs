@@ -25,7 +25,7 @@ import { createSights } from './moc-nhin.mjs';
 import { createSongSau, laHo, laTau } from './song-sau.mjs';
 import { createRng, hashSeed } from '../core/rng.mjs';
 import { createNgach, denNgach } from './ngach.mjs';
-import { veCua, veDenDan, denDan, denSang, ngoaiCua } from './cua-tron.mjs';
+import { veCua, veDenDan, denDan, denSang } from './cua-tron.mjs';
 import { choCua } from '../player/cua-tron.mjs';
 import { createHulls, mauNoc } from './than.mjs';
 import { anhMan } from '../ui/hinh-vat.mjs';
@@ -723,7 +723,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     const { cua, ds } = denCua(map);
     if (!cua) return;
     const giam = giamChuyenDong();
-    const tim = (keys) => findImage(keys, { id: keys[0] });
+    const tim = (keys, types) => findImage(keys, { id: keys[0], ...(types && { types }) });
     const trongKhung = (x, z) => { const p = cam.toScreen(x, z); return p.x > -150 && p.y > -150 && p.x < SCREEN_W + 150 && p.y < SCREEN_H + 150; };
     veDenDan(g, cam, ds, { time, zCua: cua.z, ...song(), giam, tim, trongKhung });
     const pl = ctx.player;
@@ -1690,7 +1690,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         anhSang.phu(cam, noiSang, { phong: vach, mu: pl, phat: (canhNay?.khac ?? []).filter((m) => m.entry.room.lop === 'sang' && visible(m.box)), chan: (id) => canh.chanDen(id, canhNay.che, P), bien: noiSang.nang ? { id: 'BEN-EMBER', ...c.map.spawn } : null }, time);
         if (!phongNay) anhSang.vienXa(cam, noiSang);
       }
-      if (canhNay && !view.tatDen) ngoaiCua(g, cam, c.map && denCua(c.map).cua, () => giuNguoi(ctx, g, () => canh.sang(cam, canhNay.khac, P, time, canhNay.che), !pl || hidden.size > 0 || !!trum3));
+      if (canhNay && !view.tatDen) giuNguoi(ctx, g, () => canh.sang(cam, canhNay.khac, P, time, canhNay.che), !pl || hidden.size > 0 || !!trum3);
       for (const [x, z, h] of quangDen) glow(g, cam, x, z, 1.8, MAU.wreckLamp, h);
       const towed = pl && isCinder(c.map) ? ctx.tow?.pods.find((p) => p.id === ctx.tow.attachedId) : null;
       if (towed) drawRope(g, cam, pl, towed);

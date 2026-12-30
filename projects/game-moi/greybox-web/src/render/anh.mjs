@@ -49,6 +49,7 @@ export function readImage(raw) {
     edge: raw.edge ?? null,
     state: raw.state ?? null,
     asIs: raw.asIs === true, // lớp sâu không lọc màu thêm
+    dai: Array.isArray(raw.dai) ? raw.dai : null, // dải khung trên một ảnh: [số cột, số khung]
     ...(khop && { khop }),
   };
   const diem = (p) => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite);

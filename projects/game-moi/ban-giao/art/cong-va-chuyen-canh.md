@@ -7,7 +7,7 @@ Art Lead soạn 2026-12-30. Lượt 2: Lead bỏ cổng đứng, "Làm cổng �
 - **Chỗ đặt:** nằm phẳng trên sàn bến, thay vòng đáp xanh, tâm khoảng (1,62; 34,56), vành ngoài bán kính 2,2 u, lòng giếng 1,75 u. Không thêm vật cản. Trụ đèn ở mép dưới đè lên cửa nên bỏ, trụ trong giữ nguyên.
 - **Xa hơn 7 u:** mười cánh khép kín như màn trập. Vành đèn vàng sáng chạy vòng, một vòng 1,7 giây. Cột sáng mờ dựng từ mặt cửa, cao 6 tới 7 u.
 - **Trong 7 u:** cánh xoay và xòe ra trong 0,6 giây, lòng giếng sáng vàng, hơi xì ở mép. Ra khỏi 9 u thì khép lại.
-- **Về trạm:** bay vào trong 1,2 u quanh tâm và ở đó quá 0,4 giây thì chìm xuống. Bay ngang qua không bị hút. Vừa ra khỏi trạm thì cửa chưa nhận lại cho tới khi người đi xa quá 3 u.
+- **Về trạm:** bay vào trong 1,2 u quanh tâm và ở đó quá 0,4 giây thì chìm xuống. Bay ngang qua không bị hút. Vừa ra khỏi trạm thì cửa chưa nhận lại cho tới khi người đi xa quá 3 u. Ngưỡng nhận là đi chậm hơn 3 u/s (DoorEnterMaxSpeed, PROTOTYPE, GDM duyệt 2026-12-31). Nút "Về trạm" không bị ngưỡng này chặn.
 - **Lớp vẽ, từ dưới lên:** lòng giếng, thành giếng, người đang chìm (cắt theo mép gần của miệng giếng), cánh cửa, vành kim loại, vành đèn, cột sáng cộng sáng, người đứng hoặc bay ngang. Người chỉ xuống lớp dưới khi đang chìm hoặc đang trồi.
 
 ## Đèn dẫn, thay phao trắng ENV-16
@@ -23,7 +23,7 @@ Art Lead soạn 2026-12-30. Lượt 2: Lead bỏ cổng đứng, "Làm cổng �
 1. **Dấu chỉ hướng** cạnh người, hiện từ lúc Oxy còn một nửa hoặc túi đầy: cam, vàng ở 25%, đỏ ở 10%. Lead duyệt và cho nới luật không chỉ đường về. Hình bên trong đổi sang cửa tròn. Còn 6 u thì tan.
 2. **Hai hàng đèn** như trên.
 3. **Cửa:** vành đèn, cột sáng và quầng vàng trên sàn.
-4. **Máy quay giữ nguyên cỡ khung**, vì cửa nằm phẳng. Ở điện thoại, đang về và còn trong 8 u thì tâm khung nhích lên khoảng nửa cửa (2,2 u theo chiều dọc màn) trong 0,6 giây, để hàng ô phía trên không che vành đèn, và ô nhiệm vụ gập còn icon. Ra khỏi 9 u thì trả lại. Máy tính không cần (GDM 2026-12-30).
+4. **Máy quay giữ nguyên cỡ khung**, vì cửa nằm phẳng. Ở điện thoại, đang về và còn trong 8 u thì khung dời về phía cửa trong 0,6 giây cho miệng giếng lọt giữa hàng ô trên và hàng ô dụng cụ, người vẫn trong vùng trống. Cùng lúc đó ô nhiệm vụ gập còn icon, nút "Về trạm" còn icon nhà, thẻ tên khu chờ tới khi ra khỏi. Ra khỏi 9 u thì trả lại. Máy tính không cần (GDM 2026-12-31).
 
 ## Chuyển cảnh ra ngoài, 2,6 giây
 
@@ -67,7 +67,7 @@ Nằm ở `art/C/45-cong-tram/xuat/`, xem nhanh ở `to-ky.png`. Số đặt tro
 | `tron.json` | `va`, `gieng`, `canh`, `vanh` | Vẽ trên sàn bến theo đúng thứ tự này, neo ở (1,62; 34,56). `canh` là dải 12 khung từ khép tới mở hết, thay cho vẽ cánh bằng code. Khung 11 trống, bỏ qua cũng được |
 | | `den-1` tới `den-7`, `quang` | Cộng sáng. Bảy quãng đèn nối vòng, bật lệch nhau để sáng chạy vòng, bật hết là sáng đều |
 | | `bo` | Chín lớp của BEN-EMBER phải tắt: vòng đáp, đèn vòng đáp, trụ cửa khí nam |
-| | `thay` | Bảy lớp sáng của BEN-EMBER phải đổi sang hình mới cùng cỡ, cùng neo. Không đổi thì vạch sáng của sàn đè qua miệng giếng |
+| | `thay` | Tám lớp sáng của BEN-EMBER phải đổi sang hình mới cùng cỡ, cùng neo. Không đổi thì vạch sáng của sàn và ánh đèn cẩu đè lên cửa |
 | `den.json` | `chim-sang`, `chim-tat` | Đèn chìm trên sàn, neo ở giữa. Bóng tiếp đất và quầng vẽ bằng code |
 | | `kep-sang`, `kep-tat` | Đèn kẹp cáp, đã xoay theo cáp chạy dọc trục z. Vẽ cáp trước, đèn đè lên |
 | `khi.json` | `sau`, `truoc` | Nắp trần trong Cửa khí, chỉ hiện lúc ra vào. Người bay lọt giữa hai lớp. Cánh dùng lại `tron-canh`, thu còn một nửa, vẽ giữa hai lớp, tâm ở `tran` |
