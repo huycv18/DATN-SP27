@@ -642,6 +642,11 @@
    "file": "tam-concept/B/UPG-RIF-2.webp",
    "type": "icon",
    "nguon": "C/16-concept-art-v2/trang-bi/gp_plasma_rifle.png"
+  },
+  "QST-VIP2": {
+   "type": "icon",
+   "file": "tam-concept/B/QST-VIP2.webp",
+   "nguon": "C/41-khach-vip/xuat.py"
   }
  }
 }

@@ -261,6 +261,17 @@
    },
    "state": "doc",
    "nguon": "C/41-khach-vip/xuat.py"
+  },
+  "ENV-BANG-VIP2": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/ENV-BANG-VIP2.webp",
+   "pxPerU": 108,
+   "anchorUp": 117,
+   "base": {
+    "w": 3.9,
+    "d": 0.3
+   },
+   "nguon": "C/41-khach-vip/xuat.py"
   }
  },
  "use": {
@@ -313,6 +324,9 @@
   "PORT-VIP2": [
    "PORT-VIP2",
    "PORT-VIP2_doc"
+  ],
+  "ENV-BANG-VIP2": [
+   "ENV-BANG-VIP2"
   ]
  }
 }

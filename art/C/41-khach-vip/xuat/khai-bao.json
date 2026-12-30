@@ -73,6 +73,22 @@
    "nguoi": "trumbo",
    "state": "hut_hang",
    "nguon": "C/41-khach-vip/xuat.py"
+  },
+  "ENV-BANG-VIP2": {
+   "type": "sprite",
+   "file": "tam-concept/E/45/ENV-BANG-VIP2.webp",
+   "pxPerU": 108,
+   "anchorUp": 117,
+   "base": {
+    "w": 3.9,
+    "d": 0.3
+   },
+   "nguon": "C/41-khach-vip/xuat.py"
+  },
+  "QST-VIP2": {
+   "type": "icon",
+   "file": "tam-concept/B/QST-VIP2.webp",
+   "nguon": "C/41-khach-vip/xuat.py"
   }
  }
 }
