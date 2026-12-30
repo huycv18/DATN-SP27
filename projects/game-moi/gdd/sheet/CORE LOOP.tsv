@@ -7,7 +7,7 @@ STT	Task	Sub Task	Short Description	Ref	Ref 2	Phiên bản
 		1. Khám phá	Chặng gánh: Ra ngoài thu thập. Mốc lớn cố định, nội dung đổi mỗi chuyến, truyện mở vùng mới	00-khung-game.md mục 2		MVP
 		2. Rủi ro và phần thưởng	Chặng gánh: Ra ngoài thu thập. Oxy vừa là thời gian vừa là sinh lực, Cargo giới hạn bằng kg. Đi càng xa đồ càng quý, đường về càng dài	00-khung-game.md mục 2		MVP
 		3. Quản lý và tối ưu	Chặng gánh: Sửa trạm, chế đồ và Giờ giao thương. Chọn sửa gì trước, bán gì, nạp bao nhiêu nguyên liệu	00-khung-game.md mục 2		MVP
-		4. Phát triển liên tục	Chặng gánh: Nâng cấp. Mỗi trang bị một đường nâng cấp thẳng. Đích cuối là sửa xong động cơ và rời neo	00-khung-game.md mục 2		MVP
+		4. Phát triển liên tục	Chặng gánh: Nâng cấp. Mỗi trang bị một đường nâng cấp thẳng. Đích cuối là sửa xong động cơ và lên đường	00-khung-game.md mục 2		MVP
 		5. Đa dạng và bất ngờ	Chặng gánh: Mở thêm truyện. Mỗi chương thêm kiểu chơi mới, người cứu mới, thương nhân mới	00-khung-game.md mục 2		MVP
 3	Một ngày	Các pha	Sáng, Chiều, Tối, Ngủ. Buổi tối chọn Giờ giao thương hoặc bay đêm hoặc nghỉ. Chi tiết ở tab Day	00-khung-game.md mục 4		MVP
 4	Luật chuyến ra ngoài	Oxy	Chỉ số duy nhất, vừa là thời gian vừa là sinh lực. Giảm đều, giảm thêm khi trúng đòn hoặc vào môi trường xấu. Đứng yên không hồi. Hồi từ bình mang theo, kho Oxy khẩn cấp trên map và đồng đội chia	nguoi-choi.md		MVP
@@ -24,7 +24,7 @@ STT	Task	Sub Task	Short Description	Ref	Ref 2	Phiên bản
 		Hazard	Vừa cản vừa tạo cơ hội. Trên đường chính luôn có cách tránh	map.md		MVP
 		Boss	Mỗi boss một cơ chế riêng, không thanh máu. Bỏ trận thì boss hồi lại từ đầu. Đã hạ thì không quay lại	combat-driftlife.md		MVP
 		Lớp sâu	Cảnh có 5 lớp, chỉ lớp chơi có luật. Tiền cảnh được che kẻ địch lúc nó chưa tấn công. Nhân vật, báo đòn, hazard, đồng đội cần cứu và mục tiêu luôn đọc được	do-sau-thi-giac.md		MVP
-5	Luật trạm và cảng	Neo và rời neo	Ember neo một chỗ suốt game. Việc sửa đầu tiên là hãm trôi và neo. Sửa xong động cơ chính thì rời neo	tram-va-cang.md		MVP một phần
+5	Luật trạm và cảng	Hãm xoay và lên đường	Ember đứng yên một chỗ suốt game. Việc sửa đầu tiên là vòi hãm cho trạm hết xoay. Sửa xong động cơ chính thì rời bãi vỡ	tram-va-cang.md		MVP một phần
 		Trạm	Cụm module quanh trung tâm kết nối, một tầng, bố cục cố định. Phòng có từ đầu, chức năng mở dần	tram-va-cang.md		MVP
 		Người cứu mở chức năng	Người cứu về tỉnh ngay trong ngày. Sửa khoang người đó phụ trách thì mở chức năng	tram-va-cang.md		MVP một phần
 		Kho và Xưởng	Kho chung không giới hạn. Xưởng tinh chế, chế và nâng cấp xong ngay, làm hàng loạt được	tram-va-cang.md	vat-pham.md	MVP
