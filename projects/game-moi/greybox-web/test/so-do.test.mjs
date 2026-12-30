@@ -473,7 +473,7 @@ test('World Map: phép chiếu khớp tranh map của Art, vẽ được khi tra
   const chu = [];
   const ve = new Proxy({ fillText: (t) => chu.push(t) }, { get: (o, k) => (k in o ? o[k] : () => {}), set: () => true });
   veWorldMap(ve, g.ctx, { suong: { minX: -6, minZ: 0, rongU: 174, sauU: 72 }, anh: {}, anhVat: { world_map: { mo: {} } }, doPhanGiai: 8 });
-  assert.ok(chu.includes('Ember Anchorage'));
+  assert.ok(chu.includes('Ember Fringe'));
 });
 
 test('World Map phóng: chỗ dưới con trỏ đứng yên, 1 tới 4 lần, không hở mép, đổi êm 0,15 giây (GD-124)', () => {

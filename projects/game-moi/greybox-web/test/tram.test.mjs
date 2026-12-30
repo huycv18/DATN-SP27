@@ -204,7 +204,7 @@ test('xuất phát: đặt số theo cấp đồ, seed cố định theo chuyế
     assert.equal(g.storage.items['CON-101'], undefined);
     assert.deepEqual(su('map:request'), [{ layout: 'seed', seed: game.seedChuyen(7, 1, false) }]);
     assert.deepEqual(su('game:launch'), [{ night: false }]);
-    assert.deepEqual(su('portal:lock'), [{ id: 'cinder-enter', locked: true, text: 'Cần sửa Khoang neo' }]);
+    assert.deepEqual(su('portal:lock'), [{ id: 'cinder-enter', locked: true, text: 'Cần sửa Khoang hãm xoay' }]);
     assert.notEqual(game.seedChuyen(7, 1, false), game.seedChuyen(7, 2, true));
     assert.equal(game.seedChuyen(7, 1, false), game.seedChuyen(8, 1, false), 'chuyến đầu của người mới dùng map chọn sẵn');
     assert.notEqual(game.seedChuyen(7, 2, true), game.seedChuyen(8, 2, true));
@@ -325,7 +325,7 @@ test('mục tiêu ở trạm theo giờ trong ngày: tối chưa có việc thì
   const { ctx, g } = await moi();
   const la = (cau, dich) => { const k = mucTieu(ctx); assert.deepEqual([k.cau, k.dich], [cau, dich]); };
   const du = (id) => { for (const i of game.kiemSua(ctx, id).inputs) g.storage.items[i.itemId] = i.qty; };
-  la('Ra Cửa khí kiếm đồ sửa Khoang neo', 'cuakhi');
+  la('Ra Cửa khí kiếm đồ sửa Khoang hãm xoay', 'cuakhi');
   ctx.boss = { state: 'transition' };
   assert.equal(mucTieu(ctx).viec, 'Dụ nó húc tường rồi bắn lõi', 'lúc chuyển pha đã nói việc của pha 2');
   ctx.boss = null;
@@ -335,7 +335,7 @@ test('mục tiêu ở trạm theo giờ trong ngày: tối chưa có việc thì
   la('Nghỉ ở Buồng ngủ đông', 'ngu');
   g.phase = 'morning';
   du('KH04');
-  la('Đủ đồ rồi. Đi sửa Khoang neo', 'KH04');
+  la('Đủ đồ rồi. Đi sửa Khoang hãm xoay', 'KH04');
   g.rooms.KH04 = true; g.storage.items = {};
   la('Vào Cinder, kéo buồng Ingrid về', 'cuakhi');
   g.milestones['C1.4'] = 1;
@@ -919,7 +919,7 @@ test('chế độ Chơi không hiện chữ phím F4 của rìa, lời báo bị
 });
 
 test('UI-05 phụ đề đi theo bản thu, tắt tiếng thì theo tốc độ đọc và giữ khoảng im', () => {
-  const thu = { cau: 'Neo đã hỏng. Trạm đang trôi.', giay: 1.2 };
+  const thu = { cau: 'Vòi hãm hỏng. Trạm đang xoay.', giay: 1.2 };
   assert.equal(giayCau(thu, true), 1.45);
   assert.ok(giayCau(thu, false) > giayCau(thu, true), 'đọc bằng mắt lâu hơn nghe');
   const [, , im] = CANH['UI-05'];
@@ -1094,9 +1094,9 @@ test('Đã về trạm (GD-154): câu việc tiếp theo nói còn thiếu gì �
   const { ui, xem } = man(ctx);
   chuyen(ctx, 'extracted', { stacks: [dong('RES-101', 6)] });
   ui.xemKetQua = true;
-  assert.equal(xem().mo.viec, `Còn thiếu 4 ${game.tenVat(ctx, 'RES-102')} để sửa Khoang neo.`);
+  assert.equal(xem().mo.viec, `Còn thiếu 4 ${game.tenVat(ctx, 'RES-102')} để sửa Khoang hãm xoay.`);
   Object.assign(g.storage.items, { 'RES-102': 4, 'RES-104': 1 });
-  assert.equal(xem().mo.viec, 'Đủ đồ sửa Khoang neo.');
+  assert.equal(xem().mo.viec, 'Đủ đồ sửa Khoang hãm xoay.');
 });
 
 test('72a: chỉ đếm lần thua khi trận Scrapmaw đang chạy, thoát chuyến hay rút về thì không', async () => {
@@ -1109,7 +1109,7 @@ test('72a: chỉ đếm lần thua khi trận Scrapmaw đang chạy, thoát chuy
 
 test('GD-166: cảng tạm mở từ Khoang neo, động cơ chờ đủ cảng, Tikko bán một bình Oxy', async () => {
   const { ctx, g } = await moi();
-  assert.equal(game.kiemMoPhien(ctx).lyDo, 'Cần sửa Khoang neo');
+  assert.equal(game.kiemMoPhien(ctx).lyDo, 'Cần sửa Khoang hãm xoay');
   g.rooms.KH04 = true;
   g.phase = 'evening';
   assert.equal(game.kiemMoPhien(ctx).ok, true);

@@ -59,6 +59,6 @@ export const mau = {
     T('ban', 'Giờ giao thương', ['Chọn hàng, mở cảng, bán cho tàu ghé lấy Tally'], 'Chuẩn bị bán', null, true),
     T('dem', 'Đi đêm', DEM, 'Đi đêm'), T('ngu', 'Bỏ qua và đi ngủ', ['Bỏ tối nay, sang Ngày 7'], 'Đi ngủ')] },
   'Cảng chưa sửa': { phu: 'Ngày 2, Tối. Tally 0', the: [
-    T('ban', 'Giờ giao thương', ['Phiên hướng dẫn: giao một Bộ vá vỏ cho Tikko'], 'Chuẩn bị bán', 'Cần sửa Khoang neo'),
+    T('ban', 'Giờ giao thương', ['Phiên hướng dẫn: giao một Bộ vá vỏ cho Tikko'], 'Chuẩn bị bán', 'Cần sửa Khoang hãm xoay'),
     T('dem', 'Đi đêm', DEM, 'Đi đêm', 'Đi đêm mở sau đơn hướng dẫn'), T('ngu', 'Bỏ qua và đi ngủ', ['Bỏ tối nay, sang Ngày 3'], 'Đi ngủ', null, true)] },
 };

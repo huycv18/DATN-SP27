@@ -90,7 +90,7 @@ export function nhay(ctx, luu, mau, { roi, vao }) {
 // Mốc nhảy. mau: khóa trong cheat-mau.mjs. da: ván này đã qua mốc chưa.
 export const MOC_NHAY = [
   { mau: 'C1.1', ten: 'Tỉnh dậy', da: () => true },
-  { mau: 'C1.2', ten: 'Sửa neo xong', da: (g) => !!g.milestones['C1.2'] },
+  { mau: 'C1.2', ten: 'Sửa vòi hãm xong', da: (g) => !!g.milestones['C1.2'] },
   { mau: 'C1.8', ten: 'Xong đơn đầu', da: (g) => !!g.milestones['C1.8'] },
   { mau: 'C1.4', ten: 'Cứu Ingrid xong', da: (g) => !!g.milestones['C1.4'] },
   { mau: 'C1.5', ten: 'Xưởng xong', da: (g) => !!g.milestones['C1.5'] },
@@ -272,7 +272,7 @@ function theTranCang(ctx) {
     }),
     boss('boss:ha', 'Scrapmaw: hạ luôn', chet ? 'Đã hạ' : null, () => { ctx.events.emit('boss:cheat', { lam: 'ha' }); }),
     boss('boss:lai', 'Scrapmaw: đánh lại', null, (v) => { v.flags.bossDown = false; ctx.events.emit('boss:cheat', { lam: 'lai' }); vaoPhongBoss(ctx); }),
-    { id: 'cang:mo', chu: 'Mở phiên bán ngay', dong: true, lyDo: oTram(g) ?? (g.rooms.KH04 ? null : 'Cần sửa Khoang neo'), sua: () => moPhienNgay(ctx, moPhien) },
+    { id: 'cang:mo', chu: 'Mở phiên bán ngay', dong: true, lyDo: oTram(g) ?? (g.rooms.KH04 ? null : 'Cần sửa Khoang hãm xoay'), sua: () => moPhienNgay(ctx, moPhien) },
     { id: 'cang:tau', chu: 'Gọi tàu tới', dong: true, lyDo: phien, sua: () => { ctx.trade.queue.push({ id: 900 + ++tauGoi, type: ctx.trade.stage === 'tutorial' ? SO_TAM.tutorialShip : 'TA02', wait: 0 }); } },
     { id: 'cang:gio', chu: 'Cộng 60 giây', lyDo: phien, sua: () => { ctx.trade.duration += 60; } },
   ];

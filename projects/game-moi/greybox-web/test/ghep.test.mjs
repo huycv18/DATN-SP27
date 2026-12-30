@@ -121,7 +121,7 @@ if (thieu.length) {
     dom.phim('Escape');
     assert.equal(t.trang.bang, false);
     dom.phim('KeyM');
-    assert.match(chu(), /Ember Anchorage/);
+    assert.match(chu(), /Ember Fringe/);
     dom.phim('KeyM');
     dom.phim('KeyH');
     assert.equal(ctx.debug.paused, true);

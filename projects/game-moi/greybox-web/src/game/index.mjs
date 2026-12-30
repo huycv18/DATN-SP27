@@ -340,7 +340,7 @@ export function sua(ctx, id) {
   if (id === 'KH05') xepCanh(g, 'sua-KH05');
   if (id === 'KH04') {
     datMoc(ctx, 'C1.2');
-    if (g.phase !== 'sleep') g.phase = 'evening'; // T9b: sửa neo tốn cả buổi, tối đó Tikko ghé
+    if (g.phase !== 'sleep') g.phase = 'evening'; // T9b: sửa vòi hãm tốn cả buổi, tối đó Tikko ghé
   }
   if (id === 'KH05') datMoc(ctx, 'C1.5');
   if (g.rooms.KH06 && g.rooms.KH07) datMoc(ctx, 'C1.7');
@@ -511,7 +511,7 @@ export function xuatPhat(ctx) {
   for (const [id, b] of Object.entries(BUONG)) {
     if (g.milestones[b.moc] && ctx.tow && !ctx.tow.pods.some((x) => x.id === id)) ctx.tow.pods.push({ id, x: 0, z: 0, delivered: true });
   }
-  ctx.events.emit('portal:lock', { id: 'cinder-enter', locked: !g.rooms.KH04, text: 'Cần sửa Khoang neo' });
+  ctx.events.emit('portal:lock', { id: 'cinder-enter', locked: !g.rooms.KH04, text: 'Cần sửa Khoang hãm xoay' });
   return xong(ctx, { binh });
 }
 
@@ -623,7 +623,7 @@ export function kiemMoPhien(ctx) {
   const lyDo = oTram(ctx);
   if (lyDo) return tu(lyDo);
   const g = ctx.game;
-  if (!g.rooms.KH04) return tu('Cần sửa Khoang neo'); // chưa đủ KH06, KH07 thì cảng chạy tạm (G79)
+  if (!g.rooms.KH04) return tu('Cần sửa Khoang hãm xoay'); // chưa đủ KH06, KH07 thì cảng chạy tạm (G79)
   if (g.phase !== 'evening') return tu(g.phase === 'sleep' ? 'Đến giờ ngủ' : 'Cảng mở vào buổi tối');
   return { ok: true };
 }

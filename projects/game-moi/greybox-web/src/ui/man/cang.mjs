@@ -83,7 +83,7 @@ function goiY(ctx) {
   if (t.fab.blocked.includes('khay chất thải đầy')) return `Khay chất thải đầy: tới khay, ${theoNut('giữ E để nén', 'giữ nút Nén rác')}`;
   if (t.fab.blocked.includes('quầy đầy')) return 'Quầy đầy: lấy bớt hàng đi giao hoặc cất vào ô cất';
   const ket = t.docks.find((d) => d.needsReset);
-  if (ket && t.queue.length) return `Có tàu chờ: tới dock ${ket.index + 1}, ${theoNut('giữ E để mở khóa neo', 'giữ nút Mở khóa')}`;
+  if (ket && t.queue.length) return `Có tàu chờ: tới dock ${ket.index + 1}, ${theoNut('giữ E để mở khóa cập', 'giữ nút Mở khóa')}`;
   if (!t.stats.taken && !t.docks.some((d) => d.ship)) return 'Chờ tàu đầu tiên';
   return null;
 }

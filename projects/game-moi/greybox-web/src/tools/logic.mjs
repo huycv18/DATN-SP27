@@ -263,7 +263,7 @@ export function vatTrenBanDo(ctx, thay = new Set()) {
     const mo = map.rim?.mode === 'open';
     const choi = ctx.data.MapBounds.PlayArea;
     const vien = mo ? map.rim.edge ?? map.rim.base : { minX: choi.Min[0], maxX: choi.Max[0], minZ: choi.Min[1], maxZ: choi.Max[1] };
-    ra.push({ loai: 'ZoneBounds', ten: 'Ember Anchorage', minX: vien.minX, maxX: vien.maxX, minZ: vien.minZ, maxZ: vien.maxZ, ...(mo && { dut: true }), ...(map.rim?.vien && { vien: map.rim.vien }) });
+    ra.push({ loai: 'ZoneBounds', ten: 'Ember Fringe', minX: vien.minX, maxX: vien.maxX, minZ: vien.minZ, maxZ: vien.maxZ, ...(mo && { dut: true }), ...(map.rim?.vien && { vien: map.rim.vien }) });
     for (const n of map.labels ?? []) ra.push({ loai: 'AreaLabel', ten: n.name, chuThich: n.note, x: n.x, z: n.z });
     for (const [id, loai] of [['LM-MOORING', 'EmberMooring'], ['LM-CINDER', 'CinderEntrance']]) {
       const l = map.landmarks?.find((v) => v.id === id);

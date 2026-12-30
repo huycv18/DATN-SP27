@@ -27,7 +27,7 @@ export const PHONG = {
   cuakhi: { kh: 'KH02', e: diem(1020, 260), bang: diem(985, 156), chu: 'Chuẩn bị ra ngoài' },
   kho: { kh: 'KH03', e: diem(1180, 390), bang: diem(1135, 276), chu: 'Mở Kho' },
   KH06: { kh: 'KH06', e: diem(1200, 665), bang: diem(1165, 610), chu: 'Mua hàng', sua: 'Sửa Liên lạc' },
-  KH04: { kh: 'KH04', e: diem(965, 870), bang: diem(955, 700), sua: 'Sửa Khoang neo' },
+  KH04: { kh: 'KH04', e: diem(965, 870), bang: diem(955, 700), sua: 'Sửa Khoang hãm xoay' },
   ENG1: { kh: 'KH13', e: diem(450, 830), bang: diem(455, 664), sua: 'Sửa Động cơ' },
   KH07: { kh: 'KH07', e: diem(1190, 555), bang: diem(1540, 390), chu: 'Vào cảng', sua: 'Sửa Cảng' },
 };

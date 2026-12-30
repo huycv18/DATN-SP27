@@ -119,7 +119,7 @@ export function capNhatTram(ctx, mo, lam) {
 
 export const mau = {
   'Ngày đầu': {
-    ngay: 1, pha: 'morning', dich: 'cuakhi', tally: 0, baoMoc: null, loiLuu: null, nhiemVu: 'Lấy Mảnh vỏ Cradle, Dây cáp, Bo mạch về sửa Khoang neo',
+    ngay: 1, pha: 'morning', dich: 'cuakhi', tally: 0, baoMoc: null, loiLuu: null, nhiemVu: 'Lấy Mảnh vỏ Cradle, Dây cáp, Bo mạch về sửa Khoang hãm xoay',
     thieu: [{ ten: 'Mảnh vỏ Cradle', co: 0, can: 14 }, { ten: 'Dây cáp đứt', co: 6, can: 6 }],
   },
   'Đã sửa hết, lỗi lưu': {

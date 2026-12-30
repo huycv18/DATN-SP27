@@ -514,11 +514,11 @@ test('Blueprint trong hòm không tính kg, Cargo đầy vẫn nhặt được',
 });
 
 test('cổng đang khóa thì hiện lý do, giữ E không qua được', () => {
-  const portal = { id: 'cinder-enter', minX: 98, maxX: 102, minZ: 98, maxZ: 102, holdSeconds: 0.5, to: 'cinder', locked: true, lockedText: 'Cần sửa Khoang neo' };
+  const portal = { id: 'cinder-enter', minX: 98, maxX: 102, minZ: 98, maxZ: 102, holdSeconds: 0.5, to: 'cinder', locked: true, lockedText: 'Cần sửa Khoang hãm xoay' };
   const ctx = tao({ map: { portals: [portal] } });
   chay(ctx, 100, { interactHeld: true });
   assert.equal(su(ctx, 'scene:request').length, 0);
-  assert.equal(ctx.player.prompt.text, 'Cần sửa Khoang neo');
+  assert.equal(ctx.player.prompt.text, 'Cần sửa Khoang hãm xoay');
 });
 
 test('Scrapmaw: neo không báo "không bắt được", thân chưa lộ báo vỏ cứng', () => {

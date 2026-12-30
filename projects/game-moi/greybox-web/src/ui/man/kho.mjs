@@ -122,7 +122,7 @@ export function dung(mo, lam = {}) {
 const the = (khoa, ten, n, kg, sao = 0, chet = false) => ({ khoa, ten, soLuong: `x${n}`, phu: `${so(kg)} kg`, sao, chet });
 const DAY_DU = {
   loc: null, rong: null,
-  chiTiet: { khoa: 'd', ten: 'Mảnh vỏ Cradle', soLuong: 24, kgMoi: '0,5 kg', dung: ['Tấm thép nén', 'Sửa Khoang neo'] },
+  chiTiet: { khoa: 'd', ten: 'Mảnh vỏ Cradle', soLuong: 24, kgMoi: '0,5 kg', dung: ['Tấm thép nén', 'Sửa Khoang hãm xoay'] },
   boLoc: ['vatlieu', 'mausong', 'mauchet'].map((n) => ({ id: n, ten: NHOM[n][0] })),
   nhom: [
     { ten: 'Vật liệu', muc: [the('d', 'Mảnh vỏ Cradle', 24, 12), the('e', 'Quặng sắt thiên thạch', 118, 141.6), the('f', 'Đồ Trái Đất vụn', 4, 2), the('g', 'Tấm thép nén', 6, 9)] },

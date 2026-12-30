@@ -74,5 +74,5 @@ function nutCham(giai) {
 const c = (ky, ten) => ({ ky, ten, mau: 'var(--ui-chu)' });
 export const mau = {
   'Chỉ lối về': { chuGiai: [c('▲', 'Bạn'), c('▬', 'Recovery Corridor')] },
-  'Đủ dấu, đang bay': { dangBay: true, chuGiai: [c('▲', 'Bạn'), c('▬', 'Recovery Corridor'), c('◉', 'Beacon'), c('■', 'Lối vào Cinder'), c('⚓', 'Ember Mooring')] },
+  'Đủ dấu, đang bay': { dangBay: true, chuGiai: [c('▲', 'Bạn'), c('▬', 'Recovery Corridor'), c('◉', 'Beacon'), c('■', 'Lối vào Cinder'), c('⚓', 'Ember Doorstep')] },
 };

@@ -2,7 +2,7 @@
 
 // Khoang, công thức sửa, mốc phải đạt trước. tram-va-cang.md A3, A4, A8. vat-pham.md 2.7.
 export const KHOANG = {
-  KH04: { ten: 'Khoang neo', congThuc: 'RPR-KH04', can: null, moKhiXong: 'Lối vào Station Cinder' },
+  KH04: { ten: 'Khoang hãm xoay', congThuc: 'RPR-KH04', can: null, moKhiXong: 'Lối vào Station Cinder' },
   KH05: { ten: 'Xưởng', congThuc: 'RPR-KH05', can: 'C1.4', thieuMoc: 'Cần cứu Ingrid', moKhiXong: 'Tinh chế, chế, nâng cấp' },
   KH06: { ten: 'Khoang liên lạc và Shop', congThuc: 'RPR-KH06', can: 'C1.6', thieuMoc: 'Cần cứu Linh', moKhiXong: 'Shop' },
   KH07: { ten: 'Cảng', congThuc: 'RPR-KH07', can: 'C1.6', thieuMoc: 'Cần cứu Linh', moKhiXong: 'Giờ giao thương' },
@@ -11,7 +11,7 @@ export const KHOANG = {
 
 // cot-truyen.md, bảng mốc chương 1.
 export const MOC = {
-  'C1.1': 'Tỉnh dậy', 'C1.2': 'Hãm trôi và neo', 'C1.3': 'Một trạm khác', 'C1.4': 'Người đầu tiên',
+  'C1.1': 'Tỉnh dậy', 'C1.2': 'Hãm xoay', 'C1.3': 'Một trạm khác', 'C1.4': 'Người đầu tiên',
   'C1.5': 'Xưởng sáng đèn', 'C1.6': 'Người thứ hai', 'C1.7': 'Lời gọi đầu tiên', 'C1.8': 'Đơn đầu tiên',
   'C1.9': 'Sóng của Lantern',
 };

@@ -136,8 +136,8 @@ export function dung(mo, lam = {}) {
       requestAnimationFrame(khung);
     };
     requestAnimationFrame(khung);
-  }).catch((loi) => { cuoi = true; console.warn(`cảnh neo thiếu hình: ${loi.message}`); });
+  }).catch((loi) => { cuoi = true; console.warn(`cảnh C1.2 thiếu hình: ${loi.message}`); });
   return e;
 }
 
-export const mau = { 'Tối ngày sửa neo': {} };
+export const mau = { 'Tối ngày sửa vòi hãm': {} };
