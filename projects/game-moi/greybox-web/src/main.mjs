@@ -177,7 +177,7 @@ async function main() {
   else {
     // shortcut: chỉ chờ phòng ngủ, nơi luôn dậy. Phòng khác nạp khi bước vào, có phủ tối che.
     const xong = new Set();
-    splash.theo('home', bangDoc.then(() => Promise.all([taiHinh(`anh/${tepNenMenu()}`), ...NHAN_VAT.map(([id]) => srcMan(`dung-${id}`).then((s) => s && taiHinh(s)))])));
+    splash.theo('home', bangDoc.then(() => Promise.all([taiHinh(`anh/${tepNenMenu()}`), ...NHAN_VAT.map(([id]) => taiHinh(`anh/menu/menu-poster-${id}.webp`))])));
     splash.hoi('tram', () => {
       if (hongBang) return 1;
       const ds = images.all(`tram:${canhDau()[0]}`);

@@ -596,7 +596,11 @@ html.cham .ui-goc.dt-may .nut-menu.muc-dau small{margin:0;line-height:calc(var(-
 /* GD-196: Thế giới mới và Cách chơi trên điện thoại, cỡ theo px thật. Neo đỉnh và đáy nên đủ chỗ ở mọi chiều cao. */
 html.cham .ui-goc.dt-may .ui-mo-dau>h1:not(.menu-logo){top:calc(var(--u)*4);left:0;width:100%;text-align:center;line-height:1.5;font-size:calc(var(--u)*18)}
 html.cham .ui-goc.dt-may .ui-mo-dau .cac-the{top:calc(var(--u)*36);height:auto;bottom:calc(env(safe-area-inset-bottom)*var(--px) + var(--u)*78);gap:calc(var(--u)*8)}
-html.cham .ui-goc.dt-may .the-nguoi{gap:calc(var(--u)*2);padding:calc(var(--u)*6)}
+html.cham .ui-goc.dt-may .ui-mo-dau .cac-the{left:calc(var(--u)*24 + env(safe-area-inset-left)*var(--px) - var(--ria,0px));right:calc(var(--u)*24 + env(safe-area-inset-right)*var(--px) - var(--ria,0px));width:auto}
+html.cham .ui-goc.dt-may .the-nguoi{border-width:calc(var(--u)*2)}
+html.cham .ui-goc.dt-may .the-nguoi b{bottom:0;padding:calc(var(--u)*16) 0 calc(var(--u)*3);background:linear-gradient(transparent,var(--ui-nen) 70%);border-radius:0 0 calc(var(--u)*8) calc(var(--u)*8)}
+html.cham .ui-goc.dt-may .the-nguoi.dang-chon{transform:translateY(calc(var(--u)*-3))}
+html.cham .ui-goc.dt-may .the-nguoi.dang-chon::before{width:calc(var(--u)*24);height:calc(var(--u)*24);right:calc(var(--u)*4);top:calc(var(--u)*4)}
 html.cham .ui-goc.dt-may .the-nguoi b{font-size:calc(var(--u)*14)}
 html.cham .ui-goc.dt-may .ui-mo-dau .giong{left:0;width:100%;top:auto;margin:0;bottom:calc(env(safe-area-inset-bottom)*var(--px) + var(--u)*56);line-height:1.4;font-size:calc(var(--u)*13)}
 html.cham .ui-goc.dt-may .ui-mo-dau .di{top:auto;bottom:calc(env(safe-area-inset-bottom)*var(--px) + var(--u)*3)}
@@ -618,13 +622,20 @@ button.the-tiep{cursor:pointer}
 .cot-giua .dang-chon small{color:var(--ui-muc)}
 .ui-goc .nut-home:focus,.ui-goc .the-tiep:focus{outline:0}
 .ui-goc .nut-home:focus::after,.ui-goc .the-tiep:focus::after{content:none}
-.ui-mo-dau .cac-the{position:absolute;left:160px;top:200px;width:1600px;height:580px;display:flex;gap:32px}
-.the-nguoi{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:16px;padding:24px;font:inherit;color:var(--ui-chu);background:var(--ui-panel);border:4px solid var(--ui-vien);border-radius:20px;cursor:pointer}
-.the-nguoi .nguoi{flex:1;min-height:0;width:100%;object-fit:contain}
-.the-nguoi b{font-size:var(--ui-co-panel)}
-.the-nguoi.dang-chon{border-color:var(--ui-amber)}
-.the-nguoi.dang-chon::before{content:'';position:absolute;right:16px;top:16px;width:48px;height:48px;background:url(anh/ui/huy-hieu-du.webp) center/contain no-repeat}
-.ui-mo-dau .giong{position:absolute;left:520px;width:880px;top:800px;text-align:center}
+/* GD-201: thẻ là poster đầy khung, tên nằm ở vùng tối đáy tranh. Thẻ đang chọn sáng, nhích lên, có khe sáng thở và huy hiệu. */
+.ui-mo-dau .cac-the{position:absolute;left:70px;top:150px;width:1780px;height:640px;display:flex;gap:24px}
+.the-nguoi{position:relative;flex:1;min-width:0;padding:0;font:inherit;color:var(--ui-trang);background:none;border:4px solid var(--ui-vien);border-radius:20px;cursor:pointer;transition:transform .2s}
+.the-nguoi .nguoi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;border-radius:16px;filter:brightness(.55);transition:filter .2s}
+.the-nguoi b{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:var(--ui-co-panel)}
+.the-nguoi::after{content:'';position:absolute;inset:-4px;z-index:-1;border-radius:20px;opacity:0}
+.the-nguoi.dang-chon{border-color:var(--ui-amber);transform:translateY(-14px)}
+.the-nguoi.dang-chon .nguoi{filter:none}
+.the-nguoi.dang-chon::after{box-shadow:0 0 36px 14px var(--ui-amber);animation:khe-tho 4s ease-in-out infinite;opacity:.55}
+@keyframes khe-tho{0%,100%{opacity:.3}50%{opacity:.8}}
+.ui-mo-dau.tinh .the-nguoi,.ui-mo-dau.tinh .the-nguoi .nguoi{transition:none}
+.ui-mo-dau.tinh .the-nguoi.dang-chon::after{animation:none}
+.the-nguoi.dang-chon::before{content:'';position:absolute;right:16px;top:16px;z-index:1;width:48px;height:48px;background:url(anh/ui/huy-hieu-du.webp) center/contain no-repeat}
+.ui-mo-dau .giong{position:absolute;left:520px;width:880px;top:808px;text-align:center}
 .ui-mo-dau .di{position:absolute;left:760px;width:400px;top:864px;display:flex;justify-content:center}
 .ui-mo-dau .di .ui-nut{width:400px;min-height:72px;font-size:var(--ui-co-panel)}
 .ui-mo-dau .giua-phim{position:absolute;left:535px;width:850px;top:176px;display:flex;flex-direction:column;gap:20px;text-align:center}
