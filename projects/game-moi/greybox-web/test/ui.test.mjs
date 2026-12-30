@@ -20,7 +20,7 @@ test('GD-195: Kho chỉ ghi đơn đặt riêng cho nguyên liệu chỉ VIP dù
     ctx.vip = false;
     assert.deepEqual(dung(chon), []);
     ctx.vip = true;
-    assert.deepEqual(dung(chon), ['Dùng cho đơn đặt riêng']);
+    assert.deepEqual(dung(chon), ['Đơn đặt riêng']);
   }
   assert.deepEqual(dung('mau:DL-G02:2'), []);
   assert.deepEqual(dung('RES-101'), thuong);

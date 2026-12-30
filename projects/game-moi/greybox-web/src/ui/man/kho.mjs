@@ -55,7 +55,7 @@ function dungCho(ctx, itemId) {
   if (!dung.length && batVip(ctx)) {
     const [, loai, sao] = itemId.split(':');
     if (VIP.some((v) => v.mon.inputs.some((i) => i.itemId === itemId)
-      || (v.mon.inputs[0].itemId === loai && v.sao.includes(Number(sao))))) dung.push('Dùng cho đơn đặt riêng');
+      || (v.mon.inputs[0].itemId === loai && v.sao.includes(Number(sao))))) dung.push('Đơn đặt riêng');
   }
   return dung;
 }
