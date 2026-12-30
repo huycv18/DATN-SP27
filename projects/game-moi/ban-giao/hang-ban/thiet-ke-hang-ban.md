@@ -334,7 +334,7 @@ Khách thường **thiếu**. Fizzo **muốn**: một cái lõi đẩy mạnh t�
 | Lúc | Chuyện gì xảy ra |
 |---|---|
 | Lần đầu | Tối có phiên đủ ba dock đầu tiên, sau bảng tổng kết. Khoảng phút 50 với người trung bình |
-| Đứng ở đâu | Tên lửa lơ lửng **ngoài mép cảng**, sau dock 2, đuôi còn bốc khói. Không cập, không chiếm dock, vì chính Linh không cho cập |
+| Đứng ở đâu | Tên lửa lơ lửng **ngoài mép cảng phía dock 3**, góc phải dưới màn, đuôi còn bốc khói. Tọa độ thử (5, -5,5) u, tính từ giữa cảng (PROPOSED). Không đứng sau dock 2 vì chỗ đó nằm dưới ô Tally và nút tạm dừng (GD-186). Không cập, không chiếm dock, vì chính Linh không cho cập |
 | Nói xong | Fizzo bay đi. Công thức hiện ở Xưởng, ghim được như mọi công thức |
 | Khi chưa có món | Ông không vào cảng và không có cảnh nào. Cứ vài tối, giữa giờ bán, có một tiếng nổ nhỏ, một vệt khói ở nền xa và một câu trên loa (ba câu ở `khach-dac-biet.md`). Đủ để nhớ, không bắt bấm gì |
 | Khi kho đã có món | Lần kế tiếp có bảng tổng kết hoặc vào Buồng ngủ đông thì ông tới nhận. Chế xong sau bảng tổng kết thì gặp ngay lúc đi ngủ tối đó |
@@ -348,8 +348,17 @@ Khách thường **thiếu**. Fizzo **muốn**: một cái lõi đẩy mạnh t�
 
 1. Ingrid bảo lật ống xả lại. Fizzo im một nhịp.
 2. Tên lửa nổ máy. Khung hình rung nhẹ, ai cũng chờ nó nổ.
-3. Nó **không nổ**. Nó bay thành một vòng gọn quanh cảng, kéo vệt sáng dài qua cả ba dock.
+3. Nó **không nổ**. Nó bay từ phía dock 3 thành một vòng gọn quanh cảng, cách mép sàn khoảng 2 u, kéo vệt sáng dài qua cả ba dock, rồi về chỗ cũ.
 4. Fizzo đứng nhìn, hơi thất vọng.
+
+**Khung hình của cảnh (PROPOSED):** camera đặt giữa cảng, đứng yên, cỡ 6,5 trên mọi máy, đặt sẵn từ lúc cảnh mở ra. HUD ẩn cả cảnh. Lúc tên lửa bay thì cất hộp thoại, bay xong mới nói tiếp. Đo ở 962 x 325, tính cả thân tên lửa cao 1,8 u:
+
+| Khung | Vòng bay theo chiều dọc màn 325 px | Thấy trọn không |
+|---|---|---|
+| Cỡ 6,5, đứng giữa cảng | 10 tới 315 | Có |
+| Cỡ 5,4 bám theo người, như giờ bán trên điện thoại | -21 tới 346, hoặc lệch hơn | Không, bị cắt trên và dưới |
+
+Chỗ đứng ở khung 6,5 là (667, 169), thân tên lửa vừa nằm trên hộp thoại (hộp thoại bắt đầu từ khoảng 201). Đây là phép tính từ camera của bản web, chưa thử bằng tay.
 
 Các lần ghé sau, tên lửa vẫn nổ một phát nhỏ lúc tới, phụt khói đen rồi bay tiếp. Chỉ để vui: không hỏng gì, không đẩy ai, không ngắt việc đang làm. Bật Giảm chuyển động thì bỏ rung.
 
