@@ -12,7 +12,7 @@ export function dung(mo, lam = {}) {
   const di = nut({ chu: mo.xuatPhat.chu, chinh: true, tat: !mo.xuatPhat.ok, lyDo: mo.xuatPhat.lyDo, lam: lam.xuatPhat, khoa: 'di' });
   const banDo = nut({ chu: 'Bản đồ', phim: 'M', lam: lam.banDo });
   const dt = laDtMay(); // điện thoại: khung như nút Mua ở Shop (GD-210)
-  if (dt) { napManhDt(); for (const n of [di, banDo]) n.classList.add('khung-dt', 'dt-anh'); }
+  if (dt) { napManhDt(); for (const n of [di, banDo]) n.classList.add('khung-dt', 'dt-anh'); banDo.classList.add('phu'); } // chỉ Sẵn sàng được cam
   const o = mo.o.map((s) => oDeo({ so: s.so, ten: s.ten === 'Trống' ? null : s.ten, coDinh: s.khoa, chon: s.chon, lam: s.khoa ? null : () => lam.chonO?.(s.so - 1) }));
   return man({
     ten: 'Cửa khí',
