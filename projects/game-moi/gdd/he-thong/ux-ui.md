@@ -365,6 +365,34 @@ Cỡ và vị trí không phụ thuộc món (hình và tên món sẽ đổi �
 | HTR-04 | Trạng thái phòng | Trên cửa phòng | Hỏng, Cần người phụ trách, Hoạt động | Biểu tượng khóa, ánh sáng |
 | HTR-05 | Ready thu gọn | Dưới mục tiêu ở UI-10 | Số người Ready trên số online, tên từng người theo màu slot, host có nút Mời ra. Hiện từ lúc có người Ready tới khi cả nhóm đi (D-UX-01) | Tick, hình slot, chữ |
 
+#### Thẻ cảng gọn trên điện thoại (HCH-06, HCH-18, GD-190, PROPOSED, bản 152)
+
+Chỉ màn chạm, máy tính và luật bán giữ nguyên. Thay thẻ đơn và thẻ dịch vụ rời bằng một nhãn mỗi tàu. Wireframe: `ux/wireframe-png/cang-gon/` (750, 667), dựng bằng `ux/ve-cang-gon.py`. Số là px màn thật.
+
+| Phần | Luật |
+|---|---|
+| Nhãn nhỏ (mặc định) | 52 x 50, ngay dưới tàu, đuôi chỉ lên tàu, kiểu bong bóng Tikko (606f23c7). Hình món 34, vạch kiên nhẫn 40 x 5. Không tên, không số giây |
+| Sao, mẫu chết | Món có đòi phẩm cấp: sao đặc 8 px trên vạch, mẫu chết dấu ✕ (giữ HCH-06) |
+| Dịch vụ | Một đĩa 22 ở góc trên phải nhãn, hình riêng từng dịch vụ. Đã nhận thì đĩa tô đặc cam. Không chữ |
+| Tàu vội | Đồng hồ bấm giờ 16 ở góc trên trái, như đang chạy |
+| Thẻ đủ | Chỉ một, của tàu người chơi đang trong tầm thao tác (cùng ngưỡng `isNear` đang dùng cho nhãn sàn). Không ở gần tàu nào thì không mở thẻ nào. Hai tàu cùng trong tầm: tàu gần hơn, chỉ đổi khi tàu kia gần hơn ít nhất 1 u |
+| Nội dung thẻ đủ | 196 x 92, thay nhãn của tàu đó: hình 40, tên món, vạch kiên nhẫn, rồi dịch vụ: hình, tên, điều kiện ("2 điểm hở" hoặc "Được mời"), "+20 Tally". Chữ 14 trở lên. Không che người chơi |
+| Kiên nhẫn | Vạch đổi ở 50% (cam) và 25% (đỏ). Từ 25%: viền đỏ, dấu "!", rung ngang 2 px 2 lần mỗi giây. "Giảm chuyển động" thì không rung |
+| Sau khi giao, dịch vụ còn chạy | Nhãn chỉ còn hình dịch vụ 34 và thanh riêng của dịch vụ (D-TRADE-18) |
+| Tàu đang có bong bóng Tikko | Bong bóng thay nhãn, một tàu một popup (GD-186) |
+
+Tiêu chí kiểm (750 x 260 và 667 x 375, ba tàu, ba dịch vụ):
+
+| # | Đạt khi |
+|---|---|
+| 1 | Nhãn không đè nhau, không đè HUD, người chơi, quầy, máy, Menu còn lại |
+| 2 | Người chơi đứng xa cả ba tàu: không thẻ đủ nào mở. Đứng cạnh một tàu: đúng một thẻ, nằm trọn trong màn |
+| 3 | Tổng diện tích nhãn và thẻ không quá 15% màn |
+| 4 | Trước khi bấm Nhận đã thấy tên dịch vụ, điều kiện và số Tally |
+| 5 | Một người chưa đọc spec nhìn bảy nhãn ở cỡ thật gọi đúng cả bảy món khác nhau |
+| 6 | Ở 25% nhận ra được khi ảnh chuyển xám (nhờ "!" và độ dài vạch) |
+| 7 | Máy tính không đổi |
+
 #### Khung thoại trên điện thoại (UI-53, UI-05, GD-185, PROPOSED, bản 149)
 
 Chỉ màn chạm thấp (`html.cham .ui-goc.dt-may`), máy tính giữ nguyên. Số là px màn thật (nhân `var(--px)` khi đặt trong khung 1920). Câu, giọng và thứ tự không đổi. Ảnh: `ux/wireframe-png/thoai-dt/`, dựng bằng `ux/ve-thoai-dt.py` (nền trong ảnh là nền mượn).
