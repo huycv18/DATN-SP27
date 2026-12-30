@@ -115,16 +115,16 @@ export function taoSan(g, dong = new Set()) { // dong: NPC đang đi lại (GD-1
 export const diDuoc = (san, x, y) => x >= 0 && y >= 0 && x < NX * O && y < NY * O && san[Math.floor(y / O) * NX + Math.floor(x / O)] === 1;
 
 const xa = (ax, ay, bx, by) => Math.hypot(ax - bx, (ay - by) * Math.SQRT2) / (SCREEN_H / 2 / CO_TRANH); // u trên sàn giữa hai điểm của tranh
-function ganNhat(san, x, y) {
-  let tot = null;
+function ganNhat(san, x, y) { // so bình phương, cùng thứ tự với xa(): quét vạn ô mỗi lần nên không gọi hypot, không tạo mảng
+  let tot = -1;
   let d = Infinity;
   for (let i = 0; i < san.length; i++) {
     if (!san[i]) continue;
-    const [ox, oy] = tamO(i);
-    const v = xa(x, y, ox, oy);
-    if (v < d) { d = v; tot = [ox, oy]; }
+    const dx = ((i % NX) + 0.5) * O - x, dy = (Math.floor(i / NX) + 0.5) * O - y;
+    const v = dx * dx + 2 * dy * dy;
+    if (v < d) { d = v; tot = i; }
   }
-  return tot;
+  return tot < 0 ? null : tamO(tot);
 }
 
 /** Đường ngắn nhất từ a tới b, px tranh, đã kéo thẳng qua chỗ trống. Không tới được thì null. */
@@ -218,7 +218,7 @@ export function diemCua(san, phong) {
     const n = Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]));
     for (let i = 1; i <= n; i++) {
       const a = [p[0] + ((q[0] - p[0]) * i) / n, p[1] + ((q[1] - p[1]) * i) / n];
-      if (phongTai(...a) === phong) return tuTranh(...a);
+      if (trongVong(VONG[PHONG[phong].kh], ...a)) return tuTranh(...a); // chỉ hỏi phòng đích, phongTai thử cả bảy phòng
     }
     p = q;
   }
