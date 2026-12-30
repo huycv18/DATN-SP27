@@ -74,5 +74,5 @@ ctx.events.emit('trade:end',{tally:stats.goods + stats.tips + stats.services,rp:
 export function init(ctx){const st={};states.set(ctx,st);ctx.trade=null;ctx.events.on('trade:start',(data)=>{if(ctx.game)start(ctx,st,data??{});});ctx.events.on('trade:board',({pick:n,dong})=>{if(ctx.trade?.state!=='open'||ctx.trade.board===null)return;if(dong)ctx.trade.board=null;else pick(ctx,n);});}
 export function step(ctx,dt){if(!ctx.game){ctx.trade=null;return;}
 const t=ctx.trade;if(t?.state!=='open')return;const st=states.get(ctx);if(!(st.tutorial&&chuaDich(ctx)&&t.docks.some((d)=>d.ship?.state==='done')))t.time +=dt;if(t.time>=t.duration - 1e-9){close(ctx,st);return;}
-stepPlayer(ctx,st,dt);stepShips(ctx,st,dt);stepFab(ctx,st,dt);if(over(ctx,st))close(ctx,st);else if(t.gheVip){if(t.time>=t.gheVip.den)delete t.gheVip;}else if(t.time>=st.lucGhe){st.lucGhe=undefined;gheVip(ctx);}
+stepPlayer(ctx,st,dt);stepShips(ctx,st,dt);stepFab(ctx,st,dt);if(over(ctx,st))close(ctx,st);else if(t.gheVip){if(t.time>=t.gheVip.den)delete t.gheVip;}else if(t.time>=st.lucGhe&&!['accept','service'].includes(t.prompt?.type)){st.lucGhe=undefined;gheVip(ctx);}
 }
