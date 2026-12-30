@@ -361,6 +361,23 @@ function thanhDoc(g, x, y, cao, m, loai) {
   g.fillRect(x - 6, y + cao * (1 - m.vach) - 1, 28, 3);
 }
 
+// GD-210: mặt đồng hồ và vành đầy dần ở máy (art/C/44-net-nhap). Tâm vòng ở (44; 44) của khung 88 x 90.
+function vongMay(g, x, y, ti, xau) {
+  const [nenMay, day] = ['may-dong-ho', xau ? 'may-day-xau' : 'may-day-tot'].map(anhMan);
+  const toi = -Math.PI / 2 + Math.PI * 2 * kep(ti, 0, 1);
+  if (!nenMay || !day) { // hình chưa về
+    g.lineWidth = 8;
+    g.strokeStyle = xau ? NGUY : MAU.dat;
+    g.beginPath(); g.arc(x, y, 30, -Math.PI / 2, toi); g.stroke();
+    return;
+  }
+  g.drawImage(nenMay, x - 44, y - 44, 88, 90);
+  g.save();
+  g.beginPath(); g.moveTo(x, y); g.arc(x, y, 60, -Math.PI / 2, toi); g.closePath(); g.clip();
+  g.drawImage(day, x - 44, y - 44, 88, 90);
+  g.restore();
+}
+
 // Dấu "tới đây làm", tâm ở x, y.
 function tamGiac(g, x, y, co = 40) {
   const img = anhMan('huy-hieu-canh-bao');
@@ -764,7 +781,10 @@ export function veChuCang(g, cam, ctx, tauO, tayO = null, duoiNguoi = (ve) => ve
     return { x, y, yDt, w };
   })();
   const giuCho = dt && choViec && xep(trongMan(choViec.x, choViec.w), choViec.yDt, choViec.w, 92 * fThe);
-  const chon = dt ? tauTrongTam(m, t) : null;
+  // Điện thoại đang hiện bảng mở khóa: đơn của dock đó thu về nhãn nhỏ, bỏ dòng chữ đỏ, khỏi chồng ba thứ lên nhau (GD-210).
+  const moKhoa = dt && m.the?.cho === 'dock' ? m.the.i : null;
+  const gan = dt ? tauTrongTam(m, t) : null;
+  const chon = gan === moKhoa ? null : gan;
   const bongO = m.tau.map((tau, i) => {
     if (!tau?.bong || (i === chon && tau.dichVu)) return null;
     const o = oBong(at(tauO[i], 1), dt, px);
@@ -798,7 +818,7 @@ export function veChuCang(g, cam, ctx, tauO, tayO = null, duoiNguoi = (ve) => ve
 
   // Trạng thái dock nằm trên sàn, dưới vòng đậu. Dock 3 có tàu ở ngay dưới nên chữ nằm trên vòng.
   duoiNguoi(() => m.dock.forEach((d, i) => {
-    if (!d.chu || !hien(layout.docks[i])) return;
+    if (!d.chu || i === moKhoa || !hien(layout.docks[i])) return;
     const s = at(layout.docks[i]);
     chu(g, d.ket ? `▲ ${d.chu}` : d.chu, s.x, s.y + (i === 2 ? -1 : 1) * (0.57 * k + 18 * f), { co, canh: 'center', mau: d.ket ? NGUY : MAU.chu });
   }));
@@ -809,11 +829,7 @@ export function veChuCang(g, cam, ctx, tauO, tayO = null, duoiNguoi = (ve) => ve
   if (dt) bangMayDt(g, m, f, gon); else bangMay(g, m);
   if (m.may.dang) {
     const s = at(layout.fab, 1.2);
-    g.lineWidth = 8;
-    g.strokeStyle = MAU.nen;
-    g.beginPath(); g.arc(s.x, s.y, 30, 0, Math.PI * 2); g.stroke();
-    g.strokeStyle = m.may.xau ? NGUY : MAU.dat;
-    g.beginPath(); g.arc(s.x, s.y, 30, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * m.may.dang.tienDo); g.stroke();
+    vongMay(g, s.x, s.y, m.may.dang.tienDo, m.may.xau);
     veMon(g, s.x, s.y, dt ? 20 : 14, m.may.dang.key);
   }
   if (m.may.xau) { const s = at(layout.fab, 1.2); tamGiac(g, s.x, s.y - 62, 56); }

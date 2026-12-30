@@ -20498,7 +20498,7 @@
   },
   "KH07-giao-thuong|sang|003|Đèn và màn trong phòng": {
    "type": "room",
-   "file": "canh/KH07-giao-thuong/85efb856f8de.webp",
+   "file": "canh/KH07-giao-thuong/f584c96c3bb1.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -21103,7 +21103,7 @@
   },
   "KH07-giao-thuong|san|019|Sàn Cảng": {
    "type": "room",
-   "file": "canh/KH07-giao-thuong/fede79b0edd6.webp",
+   "file": "canh/KH07-giao-thuong/ba8e2f444676.webp",
    "pxPerU": 108,
    "at": [
     0,
@@ -39317,6 +39317,11 @@
   "kien-nhan-du": "ui/kien-nhan-du.webp",
   "kien-nhan-thap": "ui/kien-nhan-thap.webp",
   "kien-nhan-nguy": "ui/kien-nhan-nguy.webp",
+  "may-dong-ho": "ui/may-dong-ho.webp",
+  "may-day-tot": "ui/may-day-tot.webp",
+  "may-day-xau": "ui/may-day-xau.webp",
+  "ngam-cam": "ui/ngam-cam.webp",
+  "ngam-ket": "ui/ngam-ket.webp",
   "doc-vo": "ui/doc-vo.webp",
   "doc-chat-thai": "ui/doc-chat-thai.webp",
   "doc-nhiet": "ui/doc-nhiet.webp",

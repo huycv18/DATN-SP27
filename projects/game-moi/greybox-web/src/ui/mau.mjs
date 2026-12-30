@@ -7,6 +7,7 @@ export const MAU = {
   vien: '#4E5A8A',          // đường chia, viền trang trí
   vienNut: '#7C8AC4',       // viền nút phụ, ô bấm được
   chu: '#EAF1FF', chuPhu: '#AAB6DC',
+  lotCam: '#F26B1E', lotCamBam: '#E76417', lotPhu: '#333A71', lotPhuBam: '#2D3465', // lòng khung nút điện thoại, đo từ hình (GD-210)
   amber: '#F26B1D',         // cam Ember: nút chính (chữ màu muc), thứ đang chọn, mục tiêu
   oxy: '#62DDEB',           // chỉ thanh Oxy và số Oxy của mình trên HUD
   canhBao: '#FFF08A',       // Oxy 50% và 25%, gần đầy. Luôn kèm biểu tượng tam giác
