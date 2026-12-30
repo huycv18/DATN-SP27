@@ -1,5 +1,6 @@
 // Quãng ngắn nhất trên lưới, chỉ dùng cho số đo trong file xuất.
-// LOCKED: không bao giờ hiện quãng này hay đường này lên màn (không "Oxy cần để về", không chỉ đường).
+// LOCKED: không bao giờ hiện quãng này hay đường này lên màn (không "Oxy cần để về", không vẽ đường).
+// Từ 50% Oxy chỉ có một mũi theo đường thẳng (HUD-23, src/render/dau-ve.mjs), không dùng lưới này.
 
 import { luoiNgoaiVien } from '../map/vien.mjs';
 

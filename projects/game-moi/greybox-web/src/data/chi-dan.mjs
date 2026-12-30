@@ -14,7 +14,7 @@ export const CHU = {
   'tut.t39': 'Vòng rung: ngắm theo trước khi thoát',
   'tut.t14': 'Thấy báo đòn thì {dash} để né',
   'tut.t06': 'Hết Oxy là thua chuyến',
-  'tut.t62': 'Oxy còn nửa. Tính đường về.',
+  'tut.t62': 'Oxy còn nửa. Về lối này.',
   'tut.t63': 'Oxy sắp hết. Về ngay!',
   'tut.t60': 'Xa quá bị đẩy vào',
   'tut.t15': 'Giữ {recall} ở Beacon để về',
