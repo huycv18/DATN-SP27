@@ -368,7 +368,6 @@ tut.t33	{ping} để ping cho đồng đội	40	T33
 tut.t20	Bay tới bạn hoặc vùng thoát	40	T20
 tut.t52	Giữ {share} chia Oxy cho bạn	40	T52
 tut.t57	{move} đổi người đang theo dõi	40	T57
-VO_EMB_01	Trạm Ember đây, trạm đang trôi, vẫn chưa neo lại được.	60	UI-05
 VO_EMB_02	Buồng ngủ đông vừa mở. Liên lạc hỏng, cảng cũng hỏng.	60	UI-05
 VO_ING_01	Thôi, cảm ơn để sau đi, đưa tôi cái cờ lê cái đã.	80	UI-53
 VO_ING_06	Xưởng hỏng bét rồi, kiếm mảnh vỏ, quặng, cáp với bo mạch về đây.	80	UI-53
@@ -412,13 +411,12 @@ VO_LIN_18	Chữ bên cạnh ghi Scrapmaw. Nó nằm sau cửa khoang máy ở Ci
 VO_EMB_08	Buồng ngủ đông đã mở. Chào mừng trở lại.	60	UI-05
 VO_EMB_09	Đang kết nối với tàu mẹ Cradle.	60	UI-05
 VO_EMB_10	Không có tín hiệu.	60	UI-05
-VO_EMB_11	Neo đã hỏng. Trạm đang trôi.	60	UI-05
-VO_EMB_14	Việc cần làm ngay: sửa neo. Vật liệu ở ngoài cửa khí.	60	UI-05
-intro.k1	Trái Đất đã cạn. Cả đoàn ngủ, bay tới nhà mới.	60	UI-05
-intro.k2	Bạn ngủ ở Ember, trạm nhỏ gắn trên tàu mẹ.	60	UI-05
-intro.k3	Rồi tàu mẹ vỡ. Ember văng ra, không ai hay.	60	UI-05
-intro.k4	Neo đứt. Trạm trôi mãi, không tàu nào cập được.	60	UI-05
-intro.k5	Muốn neo lại thì ra ngoài nhặt đồ về sửa.	60	UI-05
+VO_EMB_15	Vòi hãm hỏng. Trạm đang xoay.	60	UI-05
+VO_EMB_16	Việc cần làm ngay: sửa vòi hãm. Đồ ở ngoài cửa khí.	60	UI-05
+intro.k1	Trái Đất đã cạn. Bạn ngủ, chờ một quê nhà mới.	60	UI-05
+intro.k2	Rồi tàu mẹ gặp nạn.	60	UI-05
+intro.k3	Trạm Ember của bạn thoát được, nhưng mất lái.	60	UI-05
+intro.k4	Vòi hãm hỏng. Ra ngoài tìm đồ sửa, trạm mới hết xoay.	60	UI-05
 VO_ING_13	Vỏ thủng. Dây đứt. Máy nằm im cả. Được, vẫn cứu được.	80	UI-53
 VO_LIN_20	Khoan, đang nói gì vậy ta? Chữ Oru này tôi học hồi ở phái bộ.	80	UI-53
 VO_LIN_21	Để tôi coi hết đã. Đọc sót một nét là sai cả đường đi.	80	UI-53
