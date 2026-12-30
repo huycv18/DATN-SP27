@@ -8,9 +8,10 @@ import * as manCaiDat from '../ui/man/cai-dat.mjs';
 import { nhanVat, mayManCham } from '../data/cai-dat.mjs';
 import * as manTinhDay from '../ui/man/tinh-day.mjs';
 import * as manThoai from '../ui/man/thoai.mjs';
-import { GHI_CHU_TIKKO, CANH, NOI, cauNoi, canhCua, THE_CHUONG_1 } from '../data/thoai.mjs';
+import { GHI_CHU_FIZZO, GHI_CHU_TIKKO, CANH, CANH_FIZZO, NOI, cauNoi, canhCua, THE_CHUONG_1 } from '../data/thoai.mjs';
 import * as manNeo from '../ui/man/neo.mjs';
 import { KET, THUA, CACH_CHAM, BAT_YEU } from '../data/chi-dan.mjs';
+import { batFizzo, congThucFizzo } from '../game/fizzo.mjs';
 import * as game from '../game/index.mjs';
 import { mucTieu, khoangCanSua } from '../game/muc-tieu.mjs';
 import * as manMoDau from '../ui/man/mo-dau.mjs';
@@ -46,7 +47,7 @@ const kgMon = (ctx, id) => Number(ctx.c1.ItemDefinition.find((v) => v.ItemDefini
 
 // ---- UI-53 ----
 function moThoai(ctx, ui) {
-  const ds = canhCua(ctx.game, ctx.game.flags.canh[0]);
+  const ds = canhCua(ctx.game, game.canhDau(ctx));
   const i = Math.min(ui.cau ?? 0, ds.length - 1);
   const { ten, cau, mat, im } = ds[i];
   return { ten, cau, mat, im, cuoi: i === ds.length - 1 };
@@ -116,7 +117,12 @@ function moCuaKhi(ctx, ui) {
 }
 
 // ---- UI-13, UI-16 ----
-const CONG_THUC_XUONG = (ctx) => ctx.c1.Recipe.filter((r) => r.OutputID && ['Refine', 'Craft', 'Quest'].includes(r.Use));
+const CONG_THUC_XUONG = (ctx) => {
+  const ds = ctx.c1.Recipe.filter((r) => r.OutputID && ['Refine', 'Craft', 'Quest'].includes(r.Use));
+  const loi = congThucFizzo(ctx);
+  if (loi) ds.push(loi);
+  return ds;
+};
 const TEN_NANG = { Oxygen: 'Bình Oxy bộ đồ', Cargo: 'Cargo', Thruster: 'Thruster', Suit: 'Vỏ bộ đồ' };
 export const tenNang = (u) => TEN_NANG[u.TargetID] ?? TRANG_BI[u.TargetID]?.ten ?? u.TargetID;
 
@@ -262,6 +268,9 @@ function moSoTay(ctx, ui) {
     ds = [{ id: 'nay', ten: 'Mục tiêu hiện tại', noi: [mucTieu(ctx).viec] }, ...(coHinh ? [veTikko] : []),
       ...Object.keys(g.milestones).filter((m) => MOC[m]).sort().map((m) => ({ id: m, ten: MOC[m], xong: true, noi: [`Đạt vào ngày ${g.milestones[m]}`] }))];
   }
+  if (idMuc === 'muctieu' && batFizzo(ctx) && g.flags.fizzo?.buoc === 'xong') {
+    ds.push({ id: 'fizzo', ten: 'Fizzo', xong: true, noi: [GHI_CHU_FIZZO] });
+  }
   const dang = ds.find((d) => d.id === s.dong) ?? ds[0];
   return {
     muc: muc.map(([id, ten]) => ({ id, ten, chon: id === idMuc })),
@@ -400,7 +409,7 @@ export function hanhDong(ctx, ui, viec) {
     tiepCanh() {
       ctx.events.emit('ui:thoai', {});
       if (ui.noi) return doi({ noi: null });
-      const id = ctx.game.flags.canh?.[0];
+      const id = game.canhDau(ctx);
       const ds = id && canhCua(ctx.game, id);
       if (!ds) return;
       if ((ui.cau ?? 0) + 1 < ds.length) return doi({ cau: (ui.cau ?? 0) + 1 });
@@ -415,6 +424,7 @@ export function hanhDong(ctx, ui, viec) {
     // Trạm
     moPhong(id) {
       const g = ctx.game;
+      if (id === 'ngu' && game.gapTruocNgu(ctx)) return doi({ phong: null });
       if (NOI[id]) { // người trên trạm (GD-136): một câu mỗi lần
         const c = cauNoi(g, id, game.coTrongKho(ctx, 'ENG-101') > 0, (ui.daNoi ??= {})[id]);
         ui.daNoi[id] = c.ma;
@@ -553,8 +563,9 @@ export function moHinhTram(ctx, ui, viec) {
   // Đơn đầu khi chưa có Linh thì không có cảnh thoại: bỏ khỏi hàng chờ.
   while (g.where === 'station' && g.flags.canh?.[0] === 'C1.8' && !g.milestones['C1.6']) g.flags.canh.shift();
   if (g.flags.canh && !g.flags.canh.length) delete g.flags.canh;
-  if (!ui.dangMo && g.where === 'station' && CANH[g.flags.canh?.[0]]) {
-    return g.flags.canh[0] === 'C1.2' ? ra('neo', manNeo, {}) : ra('thoai', manThoai, moThoai(ctx, ui));
+  const idCanh = game.canhDau(ctx);
+  if (!ui.dangMo && g.where === 'station' && (CANH[idCanh] || CANH_FIZZO[idCanh])) {
+    return idCanh === 'C1.2' ? ra('neo', manNeo, {}) : ra('thoai', manThoai, moThoai(ctx, ui));
   }
   if (g.milestones['C1.9'] && !g.flags.daXemKet) return ra('hetchuong', manHetChuong, moHetChuong(ctx));
   if (ui.noi && g.where === 'station') return ra('thoai', manThoai, { ...ui.noi, cuoi: true });

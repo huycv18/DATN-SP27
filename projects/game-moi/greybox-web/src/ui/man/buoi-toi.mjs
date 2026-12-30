@@ -26,7 +26,7 @@ export const thaoTac = ({ ctx, doi }) => ({
   toi: {
     ban: () => doi({ menu: menuDau(ctx) }),
     dem: () => doi({ phong: 'cuakhi' }),
-    ngu: () => doi({ phong: 'ngu' }),
+    ngu: () => doi({ phong: game.gapTruocNgu(ctx) ? null : 'ngu' }),
   },
   suaCang: () => doi({ phong: 'khoang:KH07' }),
 });

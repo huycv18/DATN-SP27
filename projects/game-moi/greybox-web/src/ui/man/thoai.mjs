@@ -3,7 +3,7 @@
 // Enter, E, Space hay bấm bất kỳ đâu để sang câu, Esc bỏ cả cảnh. Đang mở thì game đứng.
 // Điện thoại (GD-185, ux-ui.md "Khung thoại trên điện thoại"): chạm là sang câu, Bỏ qua ở góc trên phải, có chống chạm đúp.
 import { el, nut } from '../bo.mjs';
-import { CANH } from '../../data/thoai.mjs';
+import { CANH, CANH_FIZZO } from '../../data/thoai.mjs';
 import { chanDung } from '../hinh-vat.mjs';
 import { laDtMay } from '../man-dt.mjs';
 import { napManhDt } from '../manh-dt.mjs';
@@ -14,14 +14,14 @@ export const id = 'thoai';
 export const CHO_CHAM = 400; // ms câu mới chưa nhận chạm
 /** Dấu sang câu trên điện thoại: CSS giấu đúng CHO_CHAM rồi mới nháy. */
 export const dauTiep = () => el('i', `dau-tiep${giamChuyenDong() ? ' tinh' : ''}`);
-const MA = new Map(Object.values(CANH).flat().map((d) => [d.cau, d.ma]));
+const MA = new Map(Object.values({ ...CANH, ...CANH_FIZZO }).flat().map((d) => [d.cau, d.ma]));
 
 export function dung(mo, lam = {}) {
   const dt = laDtMay();
   const tiep = laFocus(nut({ chu: mo.cuoi ? 'Xong' : 'Tiếp', phim: 'E', phimTat: true, chinh: true, lam: lam.tiepCanh, khoa: 'tiep' }));
   tiep.dataset.space = '1';
   // Trạm Ember là máy phát thanh, không vẽ bóng người thay chân dung.
-  const mat = mo.ten === 'Trạm Ember' ? null : chanDung(mo.ten, mo.mat) ?? el('div', 'ui-chan-dung thieu');
+  const mat = mo.ten === 'Trạm Ember' || mo.ten === 'Fizzo' ? null : chanDung(mo.ten, mo.mat) ?? el('div', 'ui-chan-dung thieu');
   // Việt và Niamh đứng bên phải, người khác bên trái.
   const bo = nut({ chu: 'Bỏ qua', phim: dt ? null : 'Esc', lui: true, lam: lam.boThoai, khoa: 'bo' });
   const loi = el('section', 'loi', [
