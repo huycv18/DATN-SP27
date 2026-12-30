@@ -1,0 +1,49 @@
+{
+ "pxPerU": 216,
+ "lop": {
+  "chim-sang": {
+   "file": "den-chim-sang.webp",
+   "co": [
+    205,
+    155
+   ],
+   "anchor": [
+    102.5,
+    77.5
+   ]
+  },
+  "chim-tat": {
+   "file": "den-chim-tat.webp",
+   "co": [
+    205,
+    155
+   ],
+   "anchor": [
+    102.5,
+    77.5
+   ]
+  },
+  "kep-sang": {
+   "file": "den-kep-sang.webp",
+   "co": [
+    134,
+    122
+   ],
+   "anchor": [
+    66.7,
+    63.1
+   ]
+  },
+  "kep-tat": {
+   "file": "den-kep-tat.webp",
+   "co": [
+    134,
+    122
+   ],
+   "anchor": [
+    66.7,
+    63.1
+   ]
+  }
+ }
+}

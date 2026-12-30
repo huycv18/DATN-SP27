@@ -24,13 +24,14 @@ const phang = (s) => bo(s).split('\n').map((l) => l.replace(/^- /, '').trim()).f
 const hoa = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const catDai = (s, n = 600) => (s.length > n ? s.slice(0, n - 3) + '...' : s);
 
-// Gom hàng TSV (bỏ header) thành khối: { stt, ten, ref, subs: [{ten, txt}] }.
+// Gom hàng TSV (bỏ header) thành khối: { stt, ten, ref, pb, subs: [{ten, txt, pb}] }. pb là cột "Phiên bản", tab không có cột thì ''.
 export function gomKhoi(rows) {
-  const out = [];
+  const out = [], cot = (rows[0] || []).indexOf('Phiên bản');
   for (const r of rows.slice(1)) {
     const [stt, task, sub, txt, ref] = [r[0] || '', r[1] || '', r[2] || '', r[3] || '', r[4] || ''];
-    if (stt !== '' || !out.length) out.push({ stt, ten: task, ref, subs: [] });
-    out[out.length - 1].subs.push({ ten: sub, txt });
+    const pb = (cot >= 0 && r[cot]) || '';
+    if (stt !== '' || !out.length) out.push({ stt, ten: task, ref, pb, subs: [] });
+    out[out.length - 1].subs.push({ ten: sub, txt, pb });
   }
   return out;
 }
@@ -71,19 +72,25 @@ function dungMap(d) {
   return { ten, rcp, quai, sK, rK, canh };
 }
 
+// ITEM LIST: nhãn ở cột "Phiên bản", bản cũ ghi ngay trong Note (cột 5).
+const phienBanVat = (rows) => { const i = rows[0].indexOf('Phiên bản'); return i >= 0 ? i : 5; };
+// Bậc Upgrade thuộc MVP: cột "Phiên bản", không có cột thì chữ "MVP" cuối ô.
+const bacMvp = (s) => (s.pb ? nhanMvp(s.pb) : /(^|[ .])MVP\s*$/.test(s.txt) && !/Sau MVP\s*$/.test(s.txt));
+
 // Mục Sau MVP, xác định từ nhãn trong chính các tab nguồn: ID thô và tên. Trả { ids, names, re }.
 export function dungSau(d, M) {
   const ids = new Set(), names = new Set();
   const them = (id, ten) => { if (id) ids.add(id); if (ten) names.add(ten); };
   const sau = (nl) => nl !== undefined && !nhanMvp(nl);
-  d.item.slice(1).forEach((r, i) => { if (!nhanMvp(r[5])) them(d.itemJ[i][0], r[1]); });
+  const iPb = phienBanVat(d.item);
+  d.item.slice(1).forEach((r, i) => { if (!nhanMvp(r[iPb] || '')) them(d.itemJ[i][0], r[1]); });
   for (const k of M.sK) if (sau(dongNhan(sub(k, 'Type')))) them(k.id, k.ten);
   for (const k of M.rK) if (sau(dongNhan(sub(k, 'Unlock')))) them(k.id, k.ten);
   for (const k of gomKhoi(d.upg)) {
     const a = Object.keys(UPG).find((x) => UPG[x].replace(/ (bậc|cấp)$/, '') === k.ten);
     if (!a) continue;
     for (const s of k.subs.filter((x) => /^(Bậc|Cấp) \d/.test(x.ten))) {
-      if (/(^|[ .])MVP\s*$/.test(s.txt) && !/Sau MVP\s*$/.test(s.txt)) continue;
+      if (bacMvp(s)) continue;
       const n = /\d/.exec(s.ten)[0];
       them(`UPG-${a}-${n}`, `${UPG[a]} ${n}`);
     }
@@ -115,10 +122,10 @@ const PHIM = { F: 'Recall', V: 'Chia Oxy', E: 'Tương tác' };
 export const phimTen = (s) => s.replace(/\b([Gg]iữ) ([FVE])\b/g, (_, g, p) => `${g} phím ${PHIM[p]}`);
 // Cột Dùng cho của các mục Player không có kỹ năng: [Sub Task, tiền tố dòng MVP].
 const DUNG_P = {
-  'Nhân vật người chơi (ngoài không gian và trong trạm)': [['Move', 'Bay (bậc 0)'], ['Attribute', 'Hao nền'], ['Attribute', 'Bán kính va chạm']],
-  'Oxy, Ngạt, cứu và bị kéo về': [['Characteristic', 'Oxy hao nền'], ['Characteristic', 'Oxy chạm 0 thì vào Ngạt']],
-  'Túi đồ và dụng cụ': [['Attribute', 'Bộ khởi điểm'], ['Characteristic', 'Túi đầy thì không nhặt thêm']],
-  'Bộ đồ: 5 trục nâng cấp (giá ở tab Upgrade)': [['Type', 'Nâng cấp mua một lần'], ['Type', 'MVP có bậc']],
+  'Nhân vật người chơi (ngoài không gian và trong trạm)': [['Move', 'Tốc độ tối đa'], ['Attribute', 'Oxy'], ['Attribute', 'Bán kính va chạm']],
+  'Oxy, Ngạt, cứu và thất bại': [['Type', 'Chơi một mình'], ['Type', 'Co-op']],
+  'Cargo và Toolbelt': [['Attribute', 'Sức chứa'], ['Attribute', 'Toolbelt']],
+  'Bộ đồ: 4 trục nâng cấp (giá ở tab Upgrade)': [['Type', 'Suit'], ['Type', 'Chương 1']],
   'Co-op 1 đến 4 người': [['Characteristic', 'Riêng từng người'], ['Characteristic', 'Chung cả nhóm']],
 };
 
@@ -136,9 +143,10 @@ export function dung(goc) {
   const them = (e) => muc.push({ nguon: '', congthuc: '', dungcho: '', ten_en: '', ...e });
 
   // Vật phẩm: khóa là ID của ITEM LIST.json, tên lấy từ TSV.
+  const iPb = phienBanVat(d.item);
   d.item.slice(1).forEach((r, i) => {
-    if (!nhanMvp(r[5])) return;
-    const id = d.itemJ[i][0], note = r[5];
+    if (!nhanMvp(r[iPb] || '')) return;
+    const id = d.itemJ[i][0], note = r[5] || '';
     const en0 = ascii(note.split('. ')[0]) && /[A-Za-z]/.test(note.split('. ')[0]) ? note.split('. ')[0] : '';
     // Tên Anh lấy từ bảng ID của vat-pham.md, GDD không có thì để trống (không tự dịch)
     const en = (d.en[id] || en0).replace(/\b(DL-[A-Z]\d{2}|BS-\d)\b/g, (m) => M.quai[m] || m);
@@ -166,7 +174,7 @@ export function dung(goc) {
     const boss = /^- Boss/.test(type), dong = type.split('\n').map((l) => l.replace(/^- /, ''));
     const noi = boss ? (dong.find((l) => /^Nơi: /.test(l)) || '').slice(5) : dong[0];
     const chiHa = /^Bắt sống: .*Sau MVP/m.test(dong.join('\n')); // bắt sống còn Sau MVP thì không kể Mẫu sống
-    const roi = dong.filter((l) => /^(Rơi khi|Bắt sống cho)/.test(l) && !(chiHa && /^Bắt sống cho/.test(l))).join('. ');
+    const roi = dong.filter((l) => /^(Hạ cho|Rơi khi|Bắt sống cho)/.test(l) && !(chiHa && /^Bắt sống cho/.test(l))).join('. ');
     them({ khoa: k.ten, tab: 'Driftlife', loai: boss ? 'Boss' : 'Loài', ten: k.ten, ten_en: k.ten, nguon: noi, dungcho: sachM(roi), tom: catDai(k.subs.map((s) => `${s.ten}: ${phang(sach(s.txt, M))}`).join(' | ')) });
   }
 
@@ -187,37 +195,37 @@ export function dung(goc) {
   // Trạm và nâng cấp: khoang từ khối "Khoang trạm" của Customer, nâng cấp từ Upgrade (mỗi trục có bậc MVP một mục).
   const kt = cK.find((k) => k.ten === 'Khoang trạm');
   for (const s of kt ? kt.subs : []) {
-    const nl = dongNhan(s.txt);
-    if (nl === undefined) continue; // các dòng luật không có Nhãn
+    const nl = s.pb || dongNhan(s.txt);
+    if (nl === undefined || !/^- Chức năng:/.test(s.txt)) continue; // các dòng luật của khối không phải khoang
     if (!nhanMvp(nl)) continue;
     const f = (nhan) => ((new RegExp(`^- ${nhan}: (.*)$`, 'm').exec(s.txt)) || [])[1] || '';
     const { ten } = tachTen(s.ten);
-    const vot = f('Người vớt');
+    const vot = f('Người phụ trách') || f('Người vớt');
     // Nhãn "MVP giai đoạn N": chỉ nêu giai đoạn MVP (mỗi chương một giai đoạn), không nêu 5 giai đoạn
-    const gd = /^MVP giai đoạn (\d)/.exec(nl);
+    const gd = /^MVP giai đoạn (\d)/.exec(nl) || (nl === 'MVP một phần' && /\d+ giai đoạn/.test(f('Chức năng')) ? [nl, '1'] : null);
     const chg = gd ? gd[1] : f('Mở ở chương');
-    const chucNang = gd ? f('Chức năng').replace(/\d+ giai đoạn/, `giai đoạn ${gd[1]}`) : f('Chức năng');
-    them({ khoa: s.ten, tab: 'Trạm và nâng cấp', loai: 'Khoang', ten, nguon: `${vot === 'Có sẵn' || /^Có sẵn/.test(vot) ? 'Có sẵn' : 'Người vớt ' + vot}, mở ở chương ${chg}`, dungcho: chucNang, tom: catDai(phang(sach(s.txt, M))) });
+    const chucNang = gd ? f('Chức năng').replace(/\d+ giai đoạn(, mỗi chương một giai đoạn)?/, `giai đoạn ${gd[1]}`) : f('Chức năng');
+    them({ khoa: s.ten, tab: 'Trạm và nâng cấp', loai: 'Khoang', ten, nguon: `${vot === 'Có sẵn' || /^Có sẵn/.test(vot) ? 'Có sẵn' : (f('Người phụ trách') ? 'Người phụ trách: ' : 'Người vớt ') + vot}, mở ở chương ${chg}`, dungcho: chucNang, tom: catDai(phang(sach(s.txt, M))) });
   }
   for (const k of gomKhoi(d.upg)) {
     const bac = k.subs.filter((s) => /^(Bậc|Cấp) \d/.test(s.ten));
-    const mvp = bac.filter((s) => /(^|[ .])MVP\s*$/.test(s.txt) && !/Sau MVP\s*$/.test(s.txt));
-    bac.filter((s) => !/MVP\s*$/.test(s.txt)).forEach((s) => khongNhan.push(`Upgrade: ${k.ten} ${s.ten}`));
+    const mvp = bac.filter(bacMvp);
+    bac.filter((s) => !s.pb && !/MVP\s*$/.test(s.txt)).forEach((s) => khongNhan.push(`Upgrade: ${k.ten} ${s.ten}`));
     if (!mvp.length) continue;
     const t = mvp.map((s) => { const p = s.txt.replace(/\.?\s*MVP\s*$/, '').split('. '); return { ten: s.ten, hieu: p[0], gia: p[1] || '', mo: p.slice(2).join('. ') }; });
     them({ khoa: k.ten, tab: 'Trạm và nâng cấp', loai: 'Nâng cấp', ten: k.ten, nguon: t.map((x) => `${x.ten}: ${x.mo}`).join('\n'), congthuc: t.map((x) => `${x.ten}: ${x.gia}`).join('\n'), dungcho: t.map((x) => `${x.ten}: ${x.hieu}`).join('\n'), tom: catDai(`${sub(k, 'Loại')} | ${t.map((x) => `${x.ten}: ${x.hieu}. ${x.gia}. ${x.mo}`).join(' | ')}`) });
   }
 
   // Nhân vật và trạng thái: Task MVP của Player, kỹ năng đặc biệt tách theo từng tên.
-  const LOAI_P = { 'Nhân vật người chơi (ngoài không gian và trong trạm)': 'Nhân vật', 'Oxy, Ngạt, cứu và bị kéo về': 'Trạng thái', 'Túi đồ và dụng cụ': 'Chỉ số', 'Bộ đồ: 5 trục nâng cấp (giá ở tab Upgrade)': 'Chỉ số', 'Co-op 1 đến 4 người': 'Cách chơi' };
+  const LOAI_P = { 'Nhân vật người chơi (ngoài không gian và trong trạm)': 'Nhân vật', 'Oxy, Ngạt, cứu và thất bại': 'Trạng thái', 'Cargo và Toolbelt': 'Chỉ số', 'Bộ đồ: 4 trục nâng cấp (giá ở tab Upgrade)': 'Chỉ số', 'Co-op 1 đến 4 người': 'Cách chơi' };
   for (const k of gomKhoi(d.player)) {
     const nl = k.subs.map((s) => s.txt).join('\n');
     if (k.ten.startsWith('Hồ sơ nhân vật')) { khongNhan.push(`Player: ${k.ten} (hồ sơ art, bỏ)`); continue; }
-    if (!/\(MVP\)|MVP chạy|MVP có|MVP bậc/.test(nl)) { khongNhan.push(`Player: ${k.ten}`); continue; }
+    if (k.pb ? !nhanMvp(k.pb) : !/\(MVP\)|MVP chạy|MVP có|MVP bậc/.test(nl)) { khongNhan.push(`Player: ${k.ten}`); continue; }
     const loai = LOAI_P[k.ten];
     if (!loai) throw new Error(`Player: chưa có Loại cho "${k.ten}", thêm vào LOAI_P`);
-    const ten = k.ten === 'Bộ đồ: 5 trục nâng cấp (giá ở tab Upgrade)' ? 'Bộ đồ' : tachTen(k.ten).ten;
-    const tom = catDai(phimTen(k.subs.map((s) => `${s.ten}: ${phang(s.txt)}`).join(' | ')));
+    const ten = k.ten.startsWith('Bộ đồ:') ? 'Bộ đồ' : tachTen(k.ten).ten;
+    const tom = catDai(phimTen(k.subs.filter((s) => !/^Sau MVP/.test(s.pb)).map((s) => `${s.ten}: ${phang(s.txt)}`).join(' | ')));
     // Dùng cho: các dòng MVP chọn theo tiền tố trong DUNG_P (bậc cao của chỉ số là Sau MVP nên không lấy cả khối)
     const dungcho = (DUNG_P[k.ten] || []).flatMap(([sn, tt]) => bo(sub(k, sn)).split('\n').map((l) => l.replace(/^- /, '')).filter((l) => l.startsWith(tt))).join(' / ');
     them({ khoa: k.ten, tab: 'Nhân vật và trạng thái', loai, ten, tom, dungcho });
@@ -268,6 +276,13 @@ export function kiem(muc, loi) {
   return e;
 }
 
+// Sàn số mục mỗi tab của game thật. Ra ít hơn là dấu hiệu tab nguồn đổi cột hoặc đổi nhãn: dừng, không ghi đè codex.
+// shortcut: số đặt tay, nguồn bỏ bớt mục thật thì hạ sàn.
+export const SAN = { 'Vật phẩm': 35, 'Điểm khai thác': 6, Driftlife: 5, 'Thương nhân': 3, 'Trạm và nâng cấp': 14, 'Nhân vật và trạng thái': 8 };
+export function itMuc(muc, san = SAN) {
+  return TABS.map((tab) => [tab, muc.filter((m) => m.tab === tab).length]).filter(([tab, n]) => n < san[tab]).map(([tab, n]) => `Tab ${tab} chỉ ra ${n} mục, sàn là ${san[tab]}`);
+}
+
 export function ghiTab(muc, loi) {
   return TABS.map((tab) => {
     const ms = muc.filter((m) => m.tab === tab);
@@ -281,12 +296,14 @@ function chay() {
   const dir = join(goc, 'codex');
   const { muc, khongNhan, canh } = dung(goc);
   const loi = docLoi(join(dir, 'loi.tsv'));
+  const it = a.includes('--goc') ? [] : itMuc(muc);
   if (a.includes('--kiem')) {
-    const e = kiem(muc, loi);
+    const e = [...it, ...kiem(muc, loi)];
     e.forEach((x) => console.log('LỖI ' + x));
     console.log(e.length ? `${e.length} lỗi` : `Đạt: ${muc.length} mục đủ lời`);
     process.exit(e.length ? 1 : 0);
   }
+  if (it.length) { it.forEach((x) => console.log('LỖI ' + x)); process.exit(1); }
   mkdirSync(dir, { recursive: true });
   if (a.includes('--khung')) {
     writeFileSync(join(dir, 'khung.tsv'), tsv([['khoa', 'tab', 'loai', 'ten', 'ten_en', 'tom_tat_luat'], ...muc.map((m) => [m.khoa, m.tab, m.loai, m.ten, m.ten_en, m.tom])]));
