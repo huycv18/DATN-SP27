@@ -17,6 +17,7 @@ Lead đặt tên ngày 2026-12-30: Fizzo thành **Elonko**, Dobu thành **Trumbo
 | Biển rời | `xuat/bien-ten.webp`, `xuat/tau-bien-trong.webp` | Không vào game, để ghép lại khi cần |
 | Bảng tên ngoài trạm | `ENV-BANG-VIP2` | Đứng ở x = -0,2, z = 41,2, `anchorUp` 117, trên vách sau của bến. Vẽ sau tháp giàn, trước hay sau vách đều được. Không chặn đường, không đổ bóng lên sàn |
 | Icon món bảng tên | `QST-DOBU` | 128 x 128, chữ cái đầu của tên |
+| Icon Lõi đẩy đặt riêng | `QST-FIZZO` | 128 x 128, loa phụt lắp ngược lên trên, lươn điện trong bình kính |
 
 Bảng ghép thử trong cảnh: `to-bang.png`. Chữ trên bảng và trên icon cũng đổi theo TÊN khi chạy `xuat.py TÊN`, lớp chữ rời là `xuat/bang-chu.webp`, bảng trống là `goc/bang-trong.webp`.
 

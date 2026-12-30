@@ -89,6 +89,11 @@
    "type": "icon",
    "file": "tam-concept/B/QST-DOBU.webp",
    "nguon": "C/41-khach-vip/xuat.py"
+  },
+  "QST-FIZZO": {
+   "type": "icon",
+   "file": "tam-concept/B/QST-FIZZO.webp",
+   "nguon": "C/41-khach-vip/xuat.py"
   }
  }
 }
