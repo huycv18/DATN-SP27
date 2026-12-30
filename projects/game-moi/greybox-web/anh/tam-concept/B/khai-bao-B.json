@@ -643,9 +643,9 @@
    "type": "icon",
    "nguon": "C/16-concept-art-v2/trang-bi/gp_plasma_rifle.png"
   },
-  "QST-VIP2": {
+  "QST-DOBU": {
    "type": "icon",
-   "file": "tam-concept/B/QST-VIP2.webp",
+   "file": "tam-concept/B/QST-DOBU.webp",
    "nguon": "C/41-khach-vip/xuat.py"
   }
  }

@@ -37,11 +37,11 @@ if __name__ == "__main__":
     ten = next((a for a in sys.argv[1:] if a != "game"), "TRUMBO"); X.mkdir(exist_ok=True); H = {}; te = lay("tau-fizzo"); g = lay("tau-trumbo-bien-trong", False); hop = g.getchannel("A").getbbox(); lat_hop = (g.width - hop[2], hop[1], g.width - hop[0], hop[3])
     H["PORT-VIP1"] = khung(te); H["PORT-VIP1_doc"] = khung(te.transpose(Image.FLIP_LEFT_RIGHT)); a, l = dan_bien(g, ten, False); b, l2 = dan_bien(g, ten, True); H["PORT-VIP2"] = khung(a.crop(hop)); H["PORT-VIP2_doc"] = khung(b.crop(lat_hop)); T = khung(g.crop(hop))
     H |= {"elonko_vui": mat_(lay("elonko-vui"), .655), "elonko_hut_hang": mat_(lay("elonko-hut-hang"), .66), "trumbo_vui": mat_(lay("dobu"), .74), "trumbo_hut_hang": mat_(lay("trumbo-hut-hang"), .74)}
-    H["ENV-BANG-VIP2"], H["QST-VIP2"], lb = bang(ten); lb.save(X / "bang-chu.webp", quality=90, method=6)
+    H["ENV-BANG-VIP2"], H["QST-DOBU"], lb = bang(ten); lb.save(X / "bang-chu.webp", quality=90, method=6)
     for k, i in H.items(): i.save(X / f"{k}.webp", quality=90, alpha_quality=95, method=6)
     l.crop(hop).save(X / "bien-ten.webp", quality=90, method=6); g.crop(hop).save(X / "tau-bien-trong.webp", quality=92, method=6)
     im = {k: dict(type="sprite", file=f"tam-concept/E/45/{k}.webp", pxPerU=108, anchorUp=45, base=dict(w=1.2, d=2.4) if "_doc" in k else dict(w=2.4, d=1.2), **(dict(state="doc") if "_doc" in k else {}), nguon="C/41-khach-vip/xuat.py") for k in H if k[:4] == "PORT"} | {k: dict(type="portrait", file=f"tam-concept/chan-dung/{k}.webp", nguoi=k.split("_")[0], state=k.split("_", 1)[1], nguon="C/41-khach-vip/xuat.py") for k in H if k.split("_")[0] in ("elonko", "trumbo")}
-    im["ENV-BANG-VIP2"] = dict(type="sprite", file="tam-concept/E/45/ENV-BANG-VIP2.webp", pxPerU=108, anchorUp=neo_bang(H["ENV-BANG-VIP2"])[0], base=dict(w=3.9, d=.3), nguon="C/41-khach-vip/xuat.py"); im["QST-VIP2"] = dict(type="icon", file="tam-concept/B/QST-VIP2.webp", nguon="C/41-khach-vip/xuat.py")
+    im["ENV-BANG-VIP2"] = dict(type="sprite", file="tam-concept/E/45/ENV-BANG-VIP2.webp", pxPerU=108, anchorUp=neo_bang(H["ENV-BANG-VIP2"])[0], base=dict(w=3.9, d=.3), nguon="C/41-khach-vip/xuat.py"); im["QST-DOBU"] = dict(type="icon", file="tam-concept/B/QST-DOBU.webp", nguon="C/41-khach-vip/xuat.py")
     (X / "khai-bao.json").write_text(json.dumps(dict(images=im), ensure_ascii=False, indent=1) + "\n", "utf8", newline="\n"); print({k: i.size for k, i in H.items()})
     o = Image.new("RGB", (1900, 1330), "#3A3350"); d = ImageDraw.Draw(o); dat = lambda i, x, y: o.paste(i, (round(x), round(y)), i)
     for n, (k, t) in enumerate((("elonko_vui", "Elonko, cười"), ("elonko_hut_hang", "Elonko, hụt hẫng"), ("trumbo_vui", "Trumbo, cười"), ("trumbo_hut_hang", "Trumbo, hụt hẫng"))): chu(d, 20 + n * 470, 28, t, 22, neo="lm"); q = H[k].resize((455, 455), Image.LANCZOS); dat(q, 15 + n * 470, 45)
@@ -54,7 +54,7 @@ if __name__ == "__main__":
     o.save(D / "to-xuat.png")
     b = H["ENV-BANG-VIP2"]; au, xc, day, m = neo_bang(b); n = Image.open(D.parent / "20-boi-canh/canh-ben/cua.png").convert("RGB"); q = co(b, b.width * m); n.paste(q, (round(xc - q.width / 2), round(day - q.height)), q); o = Image.new("RGB", (1920, 1420), "#3A3350"); o.paste(n, (0, 0)); d = ImageDraw.Draw(o); dat = lambda i, x, y: o.paste(i, (round(x), round(y)), i); chu(d, 20, 1105, "Bảng, đúng cỡ máy tính", 20, neo="lm"); dat(b, 20, 1130)
     chu(d, 420, 1105, "Icon món, cạnh hai món khác, ba cỡ", 20, neo="lm"); x = 420
-    for i in (H["QST-VIP2"], *(Image.open(GAME / f"B/CGO-{c}.webp").convert("RGBA") for c in (162, 101))): dat(i, x, 1135); dat(co(i, 56), x, 1280); dat(co(i, 28), x + 76, 1294); x += 170
+    for i in (H["QST-DOBU"], *(Image.open(GAME / f"B/CGO-{c}.webp").convert("RGBA") for c in (162, 101))): dat(i, x, 1135); dat(co(i, 56), x, 1280); dat(co(i, 28), x + 76, 1294); x += 170
     chu(d, 1000, 1105, "Cỡ điện thoại, bến thu còn 45%", 20, neo="lm"); g = n.crop((250, 0, 1250, 640)); o.paste(g.resize((450, 288), Image.LANCZOS), (1000, 1125)); o.save(D / "to-bang.png"); print("anchorUp bảng", au, b.size)
     if "game" in sys.argv:
         [shutil.copy2(X / f"{k}.webp", GAME / pathlib.Path(im[k]["file"]).parent.name if im[k]["file"].count("/") == 2 else GAME / "E/45") for k in H]; 
