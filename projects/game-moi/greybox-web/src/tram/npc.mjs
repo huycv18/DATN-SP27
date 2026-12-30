@@ -129,7 +129,7 @@ export function truocGhe(ghe) {
 /** Ghế NPC đang ngồi, [x, z] u, để vẽ ghế đó dưới người. */
 export function gheDangNgoi(ctx, ma) {
   const n = cua(ctx, ma);
-  return n?.viec === 'ngoi' ? n.ghe.ghe : null;
+  return n?.viec === 'ngoi' && n.gio - n.ngoiTu > 0.35 ? n.ghe.ghe : null; // còn đang hạ người thì ghế vẫn che, kẻo chân nằm trên mặt ghế
 }
 
 /** Một bước sinh hoạt. me: người chơi ở trạm. */
@@ -184,7 +184,7 @@ export function buocNPC(ctx, st, me, dt) {
         diTheoDuong(n, n.v * dt);
         if (n.han < 0 && n.viec === 'di') veNha(st, n, S.toc);
         if (!n.duong.length) {
-          if (n.viec === 'di' && n.ghe) Object.assign(n, { viec: 'ngoi', con: giua(S.ngoi) });
+          if (n.viec === 'di' && n.ghe) Object.assign(n, { viec: 'ngoi', con: giua(S.ngoi), ngoiTu: n.gio });
           else if (n.viec === 'di') Object.assign(n, { viec: 'dung', con: giua(S.dung) });
           else Object.assign(n, { viec: 'lam', con: giua(S.lam), daLam: 0, nguong: giua(S.diSau) });
         }
