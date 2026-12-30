@@ -91,7 +91,7 @@ Bốn câu hỏi người chơi tự hỏi trong một chuyến:
 Một phút đầu của chuyến đầu tiên: người chơi trôi ra khỏi cửa khí vào Ember Mooring. Chỗ này không có hazard, không có loài tấn công. Phế liệu trôi trong tầm tay, món này dẫn mắt tới món kia (mục 2.4.1). Phía xa có một vỏ xác lớn nháy đèn, đó là Cinder.
 
 - Pillar: CP1 (khung quen, nội dung lạ, vùng mở theo truyện) và CP2 (đi sâu thì được nhiều nhưng khó về).
-- Không làm: chỉ đường tự động, đánh dấu tài nguyên, vùng mới chỉ khác màu.
+- Không làm: chỉ đường tự động, đánh dấu tài nguyên, vùng mới chỉ khác màu. Dấu chỉ hướng về khi Oxy từ 50% (HUD-23, GD-208) chỉ hướng thẳng, không vẽ đường.
 
 ## 2. Luật
 
@@ -469,7 +469,7 @@ Thứ không bao giờ hiện, vì chính người chơi phải tự tìm và t�
 | Ước lượng Oxy cần để về | Thanh Oxy, ngưỡng cảnh báo, khoảng cách tới hành lang trên bản đồ |
 
 Hỗ trợ thêm, chưa chốt (PROPOSED):
-- Không có la bàn hay mũi tên mép màn chỉ về Ember và Beacon, chỉ dùng minimap (Lead 2026-12-23). Playtest thấy người chơi hay lạc thì xét lại.
+- Không có la bàn hay mũi tên mép màn chỉ về Ember và Beacon (Lead 2026-12-23). Từ 50% Oxy có dấu chỉ hướng về cạnh người, HUD-23 ở ux-ui.md (LOCKED, Lead 2026-12-30, GD-208).
 - Pin tay: người chơi tự đặt trên World Map để nhớ một chỗ. Pin mất khi hết ngày. Số pin tối đa là TBD-10.
 - Chỉ báo ở mép màn hình cho đồng đội.
 

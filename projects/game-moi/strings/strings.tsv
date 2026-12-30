@@ -38,6 +38,8 @@ prompt.hand_catch	Giữ {key} bắt	16	HUD-10
 prompt.recall	Giữ {key} về trạm	24	HUD-10
 prompt.extract	{key} về trạm	18	HUD-10
 prompt.oxy_cache	Giữ {key} lấy Oxy	24	HUD-10
+prompt.oxy_pump	Giữ {key} bơm Oxy	24	HUD-10
+prompt.oxy_pump_go	Giữ để bơm rồi ra	24	UI-11
 prompt.bottle	Giữ {key} dùng bình	24	HUD-10
 prompt.need_key	Cần {tool} để mở	28	HUD-10
 prompt.weak_tool	Cần dụng cụ tốt hơn	24	HUD-10
@@ -411,6 +413,12 @@ VO_EMB_08	Buồng ngủ đông đã mở. Chào mừng trở lại.	60	UI-05
 VO_EMB_09	Đang kết nối với tàu mẹ Cradle.	60	UI-05
 VO_EMB_10	Không có tín hiệu.	60	UI-05
 VO_EMB_11	Neo đã hỏng. Trạm đang trôi.	60	UI-05
+VO_EMB_14	Việc cần làm ngay: sửa neo. Vật liệu ở ngoài cửa khí.	60	UI-05
+intro.k1	Trái Đất đã cạn. Cả đoàn ngủ, bay tới nhà mới.	60	UI-05
+intro.k2	Bạn ngủ ở Ember, trạm nhỏ gắn trên tàu mẹ.	60	UI-05
+intro.k3	Rồi tàu mẹ vỡ. Ember văng ra, không ai hay.	60	UI-05
+intro.k4	Neo đứt. Trạm trôi mãi, không tàu nào cập được.	60	UI-05
+intro.k5	Muốn neo lại thì ra ngoài nhặt đồ về sửa.	60	UI-05
 VO_ING_13	Vỏ thủng. Dây đứt. Máy nằm im cả. Được, vẫn cứu được.	80	UI-53
 VO_LIN_20	Khoan, đang nói gì vậy ta? Chữ Oru này tôi học hồi ở phái bộ.	80	UI-53
 VO_LIN_21	Để tôi coi hết đã. Đọc sót một nét là sai cả đường đi.	80	UI-53
@@ -430,6 +438,7 @@ NOI_LIN_05	Trong tiếng rè có một đoạn cứ lặp lại. Chưa rõ là g
 NOI_LIN_06	Tối nay mình bán gì ta? Thấy gì ngon thì tha về giùm.	80	UI-53
 tut.t67	Hôm nay bay được 2 chuyến trước khi tối	40	T67
 tut.t68	Càng xa trạm, Oxy hao càng nhanh.	40	T68
+tut.t69	Giữ {use} bơm Oxy trước khi ra	40	T69
 toast.phase.noon	Buổi chiều	12	HTR-02
 toast.phase.eve	Buổi tối	12	HTR-02
 lbl.gate.morning	Chuyến sáng	16	UI-11

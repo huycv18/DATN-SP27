@@ -11,7 +11,7 @@ Kết luận: ngày 1 còn 5 câu dạy, cộng 3 câu cảnh báo chỉ hiện 
 | 3 | T08 | Giữ Khoan tới khi vỡ | 5 | vỡ 1 node |
 | 4 | T09 | Bay về hành lang sáng | 5 | về tới trạm |
 | 5 | T23 | Lấy hàng, giao cho tàu | 5 | giao xong |
-| Cảnh báo | T62 | Oxy còn nửa. Tính đường về. | 6 | 8 giây |
+| Cảnh báo | T62 | Oxy còn nửa. Về lối này. | 6 | 8 giây |
 | Cảnh báo | T63 | Oxy sắp hết. Về ngay! | 6 | 8 giây hoặc đã về |
 | Cảnh báo | T60 | Xa quá bị đẩy vào | 5 | 8 giây |
 
@@ -46,7 +46,7 @@ Câu trong trận boss và T62, T63 giữ nguyên luật. Câu từ ngày 2 tr�
 
 ## Vì sao phải sửa neo, bán ở đâu
 
-Tiêu chí của gd-qa hỏi hai điều này, mà bỏ T12 thì không còn câu nào nói. Đề xuất ghi vào ô mục tiêu (không tính là câu hướng dẫn): "Sửa Khoang neo cho tàu ghé". Bán ở đâu thì cảnh tàu vào dock đã nói.
+Tiêu chí của gd-qa hỏi hai điều này, mà bỏ T12 thì không còn câu nào nói. Đề xuất ghi vào ô mục tiêu (không tính là câu hướng dẫn): "Sửa neo để trạm hết trôi". Bán ở đâu thì cảnh tàu vào dock đã nói.
 
 ## Ý 3: thứ tự T04 và T07 (vào bản 147)
 

@@ -345,6 +345,7 @@ Cảnh đóng (cảnh của C1.9, pha Tối hoặc điểm nghỉ kế tiếp): 
 | 2 | UI-05, cảnh tỉnh dậy | VO_EMB_09 | Trạm Ember | Đang kết nối với tàu mẹ Cradle. | Connecting to the Cradle. | Radio |
 | 3 | UI-05, sau đó im một nhịp | VO_EMB_10 | Trạm Ember | Không có tín hiệu. | No signal. | Radio |
 | 4 | UI-05, cảnh tỉnh dậy | VO_EMB_11 | Trạm Ember | Neo đã hỏng. Trạm đang trôi. | Anchor failed. Station adrift. | Radio |
+| 4b | UI-05, cảnh tỉnh dậy | VO_EMB_14 | Trạm Ember | Việc cần làm ngay: sửa neo. Vật liệu ở ngoài cửa khí. | First job: repair the anchor. Materials are outside the airlock. | Radio |
 | 5 | C1.4, Ingrid tỉnh | VO_ING_01 | Ingrid | Thôi, cảm ơn để sau đi, đưa tôi cái cờ lê cái đã. | Don't thank me. Hand me the wrench. | Hộp thoại |
 | 6 | C1.4, giao quest Xưởng | VO_ING_13 | Ingrid | Vỏ thủng. Dây đứt. Máy nằm im cả. Được, vẫn cứu được. | Hull holed. Cables cut. Every machine dead. Right, it can be saved. | Hộp thoại |
 | 7 | C1.4, nộp vật liệu KH05 | VO_ING_07 | Ingrid | Trời ạ, bo mạch gì mà cháy quá nửa rồi. Thôi thôi, đưa hết đây. | This board's more than half burnt. Fine. Give me all of it. | Hộp thoại |
@@ -674,6 +675,18 @@ Hành vi ở cảng của từng loại tàu do gd-quan giữ.
 - Ba lập trường của con người trước sự thật: Odile muốn đi tiếp tới đích đã được giao. Elias không muốn đi đâu nữa. Tổ Ember chọn tin một người lạ. Chương 4 lấy mất đích của Odile. Chương 5 cho thấy ở lại như Elias là chờ lính tới cướp, và đích mới chỉ có được nhờ đã cứu người.
 - Steward Ilvane không xuất hiện. Ông có mặt qua lời Sevra và qua nghi thức cô giữ.
 - Gieo trước về Ilsume: Linh nhận xét nghi thức của bà cổ hơn mọi thương hội (chương 2), bà vẫn tới dù thương hội cấm (chuyện riêng đoạn hai), Maro hỏi về các thương hội Sennari ghé Ember (lần cập bến thứ hai).
+
+### 2.6b Phân cảnh mở đầu `MVP`
+
+- LOCKED, Lead duyệt 2026-12-30 (GD-207). Năm khung chiếu trước cảnh tỉnh dậy, khoảng 25 giây, chạm để qua, có nút Bỏ qua, chỉ chiếu khi bản lưu mới. Hình, tiếng và luật xem ở `ban-giao/playtest-161/mo-dau.md`.
+
+| Khung | Key | Câu | Tiếng Anh | Giây |
+|---|---|---|---|---|
+| 1 | intro.k1 | Trái Đất đã cạn. Cả đoàn ngủ, bay tới nhà mới. | Earth is spent. Everyone sleeps, bound for a new home. | 5 |
+| 2 | intro.k2 | Bạn ngủ ở Ember, trạm nhỏ gắn trên tàu mẹ. | You sleep aboard Ember, a small station on the mothership. | 5 |
+| 3 | intro.k3 | Rồi tàu mẹ vỡ. Ember văng ra, không ai hay. | Then the mothership broke. Ember was flung out, unnoticed. | 4 |
+| 4 | intro.k4 | Neo đứt. Trạm trôi mãi, không tàu nào cập được. | The anchor snapped. Adrift, no ship can dock. | 5 |
+| 5 | intro.k5 | Muốn neo lại thì ra ngoài nhặt đồ về sửa. | To anchor again, go outside and bring back parts. | 6 |
 
 ### 2.7 Cảnh tỉnh dậy, người vào sau, người rời phiên `MVP`
 
@@ -1299,3 +1312,4 @@ Khi tỉnh khỏi giấc ngủ đông, Nguyễn Việt phát hiện trạm Ember
 | 2026-12-29 | GD-166: bán chuyến đầu ngay tối ngày 1. C1.8 xảy ra ngay sau C1.2, Tikko không ai dịch. Thêm mốc C1.10 (Linh đọc hình vẽ, mở khu Scrapmaw). Câu mới VO_LIN_15 đến 18 (PROPOSED, chưa thu). Thêm luật bản lưu cũ | Lead 2026-12-29, briefs/dot68-onboarding-ban-som.md | gd-story |
 | 2026-12-29 | GD-166 theo bảng GDM chốt: sửa neo xong là tối, cảnh nối tới Tikko gọi. Thêm nhánh Linh đã về mà chưa bán. C1.10 không là điều kiện bắt buộc. Night Expedition cần C1.8 và C1.5 | briefs/dot68-onboarding-ban-som.md, commit cfbeaa8a | gd-story |
 | 2026-12-29 | GD-175: viết lại thoại chương 1, câu đổi lời mang mã mới. Sơ đồ có chữ Oru, Trạm ghi âm lời Tikko, Ingrid nói chuyện lõi | Lead duyệt bảng ban-giao/thoai/thoai-chuong-1-moi.md | gd-story |
+| 2026-12-30 | GD-207: thêm phân cảnh mở đầu 5 khung và câu VO_EMB_14 | Người chơi thử không hiểu mình là ai và vì sao phải ra ngoài. Lead duyệt |

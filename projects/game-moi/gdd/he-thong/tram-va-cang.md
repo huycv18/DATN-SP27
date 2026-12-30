@@ -45,7 +45,7 @@ Sim 23/12/2026 trên bộ số chương 1, một người trung bình: giao 20 �
 | ID | Khoang | Chức năng | Người phụ trách | Trạng thái đầu game | Mở ở chương | Phạm vi |
 |---|---|---|---|---|---|---|
 | KH01 | Buồng ngủ đông và khu hồi sức | Ngủ sang ngày, lưu. Nơi người được cứu tỉnh lại | Có sẵn | Hoạt động | 1 | MVP |
-| KH02 | Cửa khí | Xuất phát và về, nạp đầy Oxy khi cả nhóm kết thúc chuyến | Có sẵn | Hoạt động | 1 | MVP |
+| KH02 | Cửa khí | Xuất phát và về, bơm Oxy bằng tay (T39) | Có sẵn | Hoạt động | 1 | MVP |
 | KH03 | Kho | Chỗ chứa chung, tìm và lọc đồ | Có sẵn | Hoạt động | 1 | MVP |
 | KH04 | Khoang neo | Hãm trôi và neo Ember, việc sửa đầu tiên | Có sẵn | Hỏng | 1 | MVP |
 | KH05 | Xưởng | Tinh chế, chế, nâng cấp | Kỹ sư | Hỏng | 1 | MVP |
@@ -279,7 +279,16 @@ Ví dụ: người chơi muốn chế món cần 4 tấm thép, kho chỉ có ph
 - T36 (LOCKED D-ST-06, MVP): sang ngày mới khi mọi người đang online đã Ready ở buồng ngủ đông. Lúc đó game lưu, Shop làm mới hàng, ngày tăng lên một.
 - T37 (LOCKED D-EXP-65, C5, MVP): mọi người online Ready ở cửa khí thì mới xuất phát. Không ai ở lại trạm.
 - T38 (LOCKED D-EXP-56, 59, C9, MVP): người thoát chuyến trước đồng đội không dùng được trạm cho tới khi cả nhóm kết thúc.
-- T39 (LOCKED D-ST-06, MVP): cả nhóm kết thúc chuyến thì Oxy của mọi người được nạp đầy.
+- T39 (LOCKED, Lead 2026-12-30 "Cho bơm tay", thay phần tự nạp đầy của D-ST-06, MVP): về trạm bình giữ mức còn lại, không tự đầy. Muốn đầy thì người chơi tự bơm ở Cửa khí. Số PROPOSED:
+  - T39a: chỗ bơm là một điểm tương tác cạnh cửa ngoài của Cửa khí. Giữ nút tương tác, từ cạn tới đầy mất `PumpFullSeconds` = 2 giây, bình còn một phần thì nhanh hơn theo tỉ lệ. Thả nút thì giữ phần đã bơm. Không tốn Tally hay vật liệu, không giới hạn lần.
+  - T39b: bình chưa đầy thì ở màn chuẩn bị của Cửa khí nút Sẵn sàng đổi thành "Giữ để bơm rồi ra", bơm ngay tại đó. Giữ tới đầy là tính Sẵn sàng, thả giữa chừng thì giữ phần đã bơm và chưa Sẵn sàng. Vì vậy không ai ra ngoài với bình vơi.
+  - T39c: bật "Bấm phím" thay giữ thì bấm một lần để bơm tới đầy, bấm lần nữa để dừng.
+  - T39d: ngủ dậy, sang buổi, mở giờ giao thương hay sửa khoang không làm đầy bình, và cũng không bắt bơm. Chỉ cần bơm trước khi ra ngoài, kể cả đi đêm.
+  - T39e: chết hay hết Oxy giữa chuyến được đưa về với bình 0, bơm như thường, không phạt thêm.
+  - T39f: Bình Oxy nhỏ (kể cả mua của Tikko) và Oxygen Cache không đổi, chỉ dùng trong chuyến bay, trong trạm không dùng được vì bơm miễn phí. Trần hồi bằng bình 25% giữ nguyên.
+  - T39g: co-op, mỗi người bơm bình của mình, hai người bơm cùng lúc được, không xếp hàng. Host giữ số, người kia thấy trạng thái đang bơm. Người mới vào phòng có bình đầy, người vào lại giữ số đã lưu.
+  - T39h: bản chơi mới bắt đầu với bình đầy. Bản lưu cũ không có số Oxy thì coi là đầy. Nâng cấp Oxy tăng trần, giữ nguyên số đang có.
+  - T39i (Sau MVP): mô-đun tự bơm ở Cửa khí, về tới là đầy, mở từ chương 2, mua một lần, không thêm track nâng cấp. Giá do gd-economy đặt.
 - T40 (LOCKED R02-DAY, D-C1-07, MVP): buổi tối chọn một trong ba: Giờ giao thương, Night Expedition, bỏ qua. Night Expedition có khi đã giao xong đơn hướng dẫn (LOCKED D-C1-07) và Xưởng đã Hoạt động (PROPOSED GD-166). Trạm không có đồng hồ chạy.
 - T41 (LOCKED D-ST-07, MVP): sửa xong liên lạc và cảng trong ngày thì tối đó mở phiên đủ ba dock, miễn là chưa mở phiên tối đó.
 - T42 (PROPOSED I-CFG-12, MVP): bỏ qua một pha cần cả nhóm đang online đồng ý.
@@ -1303,3 +1312,4 @@ Tham chiếu: Dave the Diver (quán sushi ban đêm). Chỉ lấy cấu trúc.
 | 2026-12-29 | GD-166: trần bán tạm 5 xuống 3 suất, Tikko bán 1 bình Oxy giá 35 mỗi tối (bỏ cách tặng tối đầu), điền sẵn chừa cả Bộ kích nguồn | gd-economy chốt, `TempPort` ở `config/chuong-1/ThamSoDon.csv` | gd-quan |
 | 2026-12-29 | GD-183: rút món và giữ suất lúc tàu được gọi vào dock, trước khi cập (G8, G17, G19, G20, G21, G62, sơ đồ B5). Thêm G14b đổi hàng cũ trong bản lưu, G20b chọn hình tàu theo món, G34b tàu lành trước mắt. Đưa bảy món vào nhóm menu, ví dụ và B19. Thêm G11b (hiện đủ nguyên liệu), G44b (dịch vụ theo món) | Lead duyệt bảy món, GDM và Tech Lead chốt | gd-quan |
 | 2026-12-30 | GD-186: cảng chạy tạm và phiên hướng dẫn nhận tàu ở dock 3 thay dock 2 (T9b, G51, G80, bảng B12b, tiêu chí 17) | Lead 2026-12-30, bong bóng Tikko bị ô Tally che | gd-quan |
+| 2026-12-30 | GD-211: T39 đổi sang bơm Oxy bằng tay ở Cửa khí | Lead "Cho bơm tay", playtest bản 159 điểm 8 | gd-character |
