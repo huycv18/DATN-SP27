@@ -53,7 +53,7 @@ function theoTienDo(ctx) {
   const g = ctx.game;
   const m = g.milestones;
   const toi = g.phase === 'evening';
-  if (!g.rooms.KH04) return { viec: 'Sửa neo để trạm hết trôi', ...(toi ? NGU : ra('Ra cửa khí nhặt đồ về sửa neo')) };
+  if (!g.rooms.KH04) return { viec: 'Sửa Khoang neo cho tàu ghé', ...(toi ? NGU : ra('Ra Cửa khí kiếm đồ sửa Khoang neo')) };
   if (toi && !m['C1.8']) return { viec: 'Mở phiên hướng dẫn ở Cảng, giao một Bộ vá vỏ cho Tikko', cau: 'Ra cảng, giao đơn đầu cho Tikko', dich: 'KH07' };
   const banToi = toi && { cau: g.rooms.KH05 ? 'Tối: bán hàng, đi đêm hoặc đi ngủ' : 'Tối: bán hàng hoặc đi ngủ', dich: 'KH07' };
   const viec = (v, tram) => ({ viec: v, ...(banToi || tram) });
