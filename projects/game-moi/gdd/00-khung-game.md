@@ -19,8 +19,8 @@ Nhãn trạng thái dùng trong mọi tài liệu:
 
 ## 1. Một câu, fantasy, người chơi
 
-- Một câu: tỉnh dậy trên một trạm hỏng giữa bãi vỡ của tàu mẹ, mỗi ngày đổi oxy lấy thứ làm trạm sống lại, buôn bán với thương nhân ngoài hành tinh ở cảng, một mình hoặc cùng tối đa ba người bạn, cho tới khi trạm đủ sức rời neo.
-- Mục tiêu người chơi theo chặng (LOCKED): chương 1 đến 3 là sống sót và tìm đường tới Solace, cuối chương 3 cứu Sevra. Chương 4 lộ ra Solace là mồi do Daskel dựng và giúp mạng lưới của Sevra. Chương 5 hộ tống Sevra, nối tình báo, cách mạng thành công, nhận tọa độ hành tinh có sự sống thật và rời neo. Kết mở: hành trình tới hành tinh thật để cho phần sau.
+- Một câu: tỉnh dậy trên một trạm hỏng giữa bãi vỡ của tàu mẹ, mỗi ngày đổi oxy lấy thứ làm trạm sống lại, buôn bán với thương nhân ngoài hành tinh ở cảng, một mình hoặc cùng tối đa ba người bạn, cho tới khi trạm đủ sức lên đường.
+- Mục tiêu người chơi theo chặng (LOCKED): chương 1 đến 3 là sống sót và tìm đường tới Solace, cuối chương 3 cứu Sevra. Chương 4 lộ ra Solace là mồi do Daskel dựng và giúp mạng lưới của Sevra. Chương 5 hộ tống Sevra, nối tình báo, cách mạng thành công, nhận tọa độ hành tinh có sự sống thật và lên đường. Kết mở: hành trình tới hành tinh thật để cho phần sau.
 - Fantasy: tôi là người sống sót giỏi nghề, tự tay kéo một trạm chết sống lại. Mỗi chuyến ra ngoài là một lần liều có tính toán, mỗi lần về là thấy trạm đổi khác.
 - Thể loại (LOCKED): hành động nhập vai phiêu lưu kết hợp mô phỏng quản lý. Bán đứt. Unity, PC. Thời gian phát triển 6 tháng, nhóm 1 GD, 4 Dev, 1 Artist 2D.
 - Hai vòng chơi (LOCKED D-R01-01): Expedition khoảng 60%, trạm và Giờ giao thương khoảng 40%. Đây là tỷ trọng định hướng cho cả game, không phải hạn mức từng ngày.
@@ -50,9 +50,9 @@ Mã pillar cũ trong tài liệu cũ: P1 đọc là CP2, P2 là CP3, P3 là lu�
 | B4 | Solace là thông tin mồi. Hồ sơ về một hành tinh sống được tên Solace và đường tới đó do chế độ của Daskel dựng lên, phát qua mạng tin của thương nhân The Veyl trung lập, dẫn Cradle vào điểm phục kích | L, kênh phát G |
 | B5 | Cái nhìn "loài người tham lam, xấu tính" là cái nhìn phiến diện của Daskel, sinh từ hận thù vì cha hắn là sĩ quan hy sinh trong chiến tranh vũ trụ. Daskel không tham lam hơn loài người. Dưới Daskel, hành tinh từng hòa bình thành hiếu chiến: ép lính, dung túng cướp bóc và tệ nạn, khơi mào chiến tranh | L |
 | B6 | Driftlife là sinh vật bản địa của vùng chân không nơi bãi vỡ trôi vào. Cú lật giữa game: nhà sinh học tìm thấy dấu săn bắt của quân The Wardens trên Driftlife, bằng chứng chế độ của Daskel cướp bóc tràn lan, trái với hình ảnh chúng tự dựng | G, sửa theo B5 |
-| B7 | Cradle phóng các Seed Station, mỗi trạm 4 buồng ngủ đông. Phần lớn vỡ theo tàu mẹ. Người chơi tỉnh dậy trên Station Ember đang trôi vì hỏng. Chơi N người thì N người tỉnh, buồng còn lại hỏng do không may | L |
+| B7 | Cradle phóng các Seed Station, mỗi trạm 4 buồng ngủ đông. Phần lớn vỡ theo tàu mẹ. Người chơi tỉnh dậy trên Station Ember đang xoay tít và trôi vì vòi hãm hỏng. Chơi N người thì N người tỉnh, buồng còn lại hỏng do không may | L |
 | B8 | Dấu vết phản diện lộ dần theo tiến trình. Sevra Ilvane [TẠM], con gái người cai trị cũ và người thừa kế hợp pháp, giả làm thương nhân. Người chơi cứu Sevra khỏi một cuộc tấn công bắt cóc, Sevra lộ danh tính và xin giúp. Sevra cùng mạng lưới quân cách mạng và người nằm vùng chuẩn bị lật đổ Daskel | L |
-| B9 | Giọng: nền nghiêm, hài nhẹ từ tính cách người vớt về và thương nhân. Kết: cách mạng thành công, Sevra lên nắm quyền, lập lại hòa bình, giúp loài người tìm người sống sót và trao tọa độ một hành tinh có sự sống thật. Ember rời neo lên đường. Hành trình tới hành tinh đó để cho phần sau | L |
+| B9 | Giọng: nền nghiêm, hài nhẹ từ tính cách người vớt về và thương nhân. Kết: cách mạng thành công, Sevra lên nắm quyền, lập lại hòa bình, giúp loài người tìm người sống sót và trao tọa độ một hành tinh có sự sống thật. Ember lên đường. Hành trình tới hành tinh đó để cho phần sau | L |
 | B10 | Không phạt khai thác. Chủ đề nói qua nhân vật, cú lật Driftlife và lựa chọn nuôi thay vì săn | L |
 | B11 | Móc cho phần sau: tọa độ hành tinh thật Sevra trao. Phần sau là hành trình tới đó và xây dựng lại. Không trả lời trong game này | L, G |
 
@@ -116,7 +116,7 @@ Ví dụ một ngày: buổi sáng bay ra dải Gần nhặt phế liệu và b�
 - K34 (LOCKED D-MAP-01): che khuất có kiểm soát. Lớp L0 được che kẻ địch ngoài pha tấn công. Người chơi, đồng đội, dấu nguồn đòn, vùng và hướng báo đòn, hazard, cứu đồng đội, objective và tương tác thiết yếu luôn đọc được. L0 không va chạm, không chặn đạn, không đổi AI hay khám phá.
 
 ### Trạm và Giờ giao thương
-- K10 (LOCKED): Ember neo cố định suốt game. Việc sửa đầu tiên là hãm trôi và neo. Sửa xong động cơ chính ở chương 5 thì rời neo và game kết.
+- K10 (LOCKED): Ember đứng yên một chỗ suốt game: việc sửa đầu tiên là vòi hãm cho trạm hết xoay, sửa xong động cơ chính ở chương 5 thì rời bãi vỡ và game kết.
 - K11 (LOCKED D-ST-06, 09, D-C1-18): Ember một tầng, dạng cụm module quanh trung tâm kết nối, bố cục cố định. Phòng có từ đầu và đi vào được, chức năng mở dần. Sửa khoang: xác nhận, trừ vật liệu một lần, chạy animation ngắn rồi hoạt động. Không xuống cấp, không xây tự do.
 - K12 (LOCKED D-ST-05): người sống sót cứu về tỉnh ngay trong ngày. Sửa khoang người đó phụ trách thì mở chức năng. Năm người: Kỹ sư, Thông dịch viên, Hoa tiêu, Nhà sinh học, Trưởng cảng.
 - K13 (LOCKED D-TRADE-01 đến 14, 20 đến 23, 30): trước phiên, người chơi chọn loại sản phẩm và số lượng tối đa, rồi nạp đủ nguyên liệu vào Fabricator. Mỗi tàu một đơn, mỗi đơn một sản phẩm. Fabricator tự chế một sản phẩm mỗi lúc theo thứ tự đơn đến. Người chơi lấy thành phẩm giao cho bất kỳ tàu nào đang gọi đúng loại và phẩm cấp. Ba dock xếp chữ U đối diện Fabricator và khu bảo trì. Hết giờ thì tàu rời, thành phẩm giữ lại, nguyên liệu đã nạp mà chưa dùng mất 100%. Giá cố định.
@@ -156,11 +156,11 @@ Mọi luật đúng với 1 đến 4 người. Thêm người là thêm tay, kh�
 
 | Chương | Tên tạm | Vùng mới | Người cứu | Kiểu chơi mới | Mốc truyện |
 |---|---|---|---|---|---|
-| 1 | Tỉnh dậy | Vành đai ngoài, Station Cinder | Kỹ sư, Thông dịch viên | Khai thác, bắt bằng Plasma Tether, Giờ giao thương, Night Expedition, boss Scrapmaw | Neo trạm, sửa cảng, đơn hàng đầu tiên, hạ Scrapmaw, bắt được sóng của Lantern |
+| 1 | Tỉnh dậy | Vành đai ngoài, Station Cinder | Kỹ sư, Thông dịch viên | Khai thác, bắt bằng Plasma Tether, Giờ giao thương, Night Expedition, boss Scrapmaw | Hãm xoay trạm, sửa cảng, đơn hàng đầu tiên, hạ Scrapmaw, bắt được sóng của Lantern |
 | 2 | Không cô độc | Vành đai trong, Station Lantern | Hoa tiêu, Nhà sinh học | Nuôi Driftlife, bắt loài khó hơn bằng Tether cấp cao và trang bị chuyên dụng | Gặp người sống ở Lantern, dấu vết phá từ ngoài vào trên các xác trạm |
 | 3 | Kẻ canh giữ | Vùng trung tâm, Veyl Waypost, The Remainers | Trưởng cảng | Kẻ địch có vũ khí, sự cố trạm trong Giờ giao thương (REFERENCE) | Tàu lạ ghé cảng, cú lật Driftlife, quân The Wardens lộ mặt. Cuối chương: cứu Sevra, Sevra lộ danh tính |
 | 4 | Tâm vụ nổ | Cradle Interior | Không | Map nhánh lớn trong nội thất tàu | Hộp ghi hành trình: Solace là thông tin mồi. Mục tiêu đổi sang giúp Sevra lật đổ Daskel |
-| 5 | Rời neo | Warden Rig | Không | Hộ tống Sevra, trận đối đầu cuối | Cách mạng nổ ra, Sevra lên nắm quyền, trao tọa độ hành tinh thật. Sửa xong động cơ, rời neo |
+| 5 | Lên đường | Warden Rig | Không | Hộ tống Sevra, trận đối đầu cuối | Cách mạng nổ ra, Sevra lên nắm quyền, trao tọa độ hành tinh thật. Sửa xong động cơ, lên đường |
 
 Chương 1 đã xong hướng thiết kế (D-C1-01 đến 19), đọc ở [chuong-1.md](he-thong/chuong-1.md). Chương 2 đến 5 là khung truyện LOCKED, nội dung và cân bằng chi tiết còn TBD.
 
@@ -234,7 +234,7 @@ Các số đo bằng sim trước ngày 22/12 chạy trên luật cũ nên khôn
 | Khoang | Một phòng chức năng của trạm |
 | Expedition, chuyến | Một lần ra ngoài không gian rồi về |
 | Night Expedition | Expedition ở pha Tối, thay cho Giờ giao thương |
-| The Wake | Map tổng. Ba dải: Vành đai ngoài (Ember Anchorage), Vành đai trong (Shepherd Belt), Vùng trung tâm (Glass Nebula) |
+| The Wake | Map tổng. Ba dải: Vành đai ngoài (Ember Fringe), Vành đai trong (Shepherd Belt), Vùng trung tâm (Glass Nebula) |
 | Gần, Giữa, Xa | Ba mức độ xa bên trong Vành đai ngoài ở chương 1 |
 | Recovery Corridor | Hành lang dọc rìa gần bãi vỡ, nơi về trạm |
 | Recall Beacon | Điểm thoát nằm sâu trong map, phải tìm ra |
@@ -250,7 +250,7 @@ Các số đo bằng sim trước ngày 22/12 chạy trên luật cũ nên khôn
 | Sản phẩm | Thứ Fabricator chế ra và bán cho tàu. Có loại và phẩm cấp |
 | Menu | Loại sản phẩm và số lượng tối đa chọn trước phiên |
 | Fabricator | Máy chế ở cảng, khác Xưởng |
-| Dock, cửa neo | Chỗ một tàu đỗ. MVP có 3 dock. Ưu tiên dùng "dock" |
+| Dock, cửa cập | Chỗ một tàu đỗ. MVP có 3 dock. Ưu tiên dùng "dock" |
 | Dịch vụ | Việc phụ tàu nhờ: nạp năng lượng, vá vỏ, chẩn đoán |
 | Tally | Đồng tiền duy nhất |
 | RP, Hạng cảng | Uy tín cảng và bậc quy ra từ uy tín |
@@ -274,7 +274,7 @@ MVP là trọn chương 1. Giới hạn MVP nằm ở Art (GD-SCOPE-01): không 
 | Map | Vành đai ngoài chia Gần, Giữa, Xa. Station Cinder ba khu: Ingrid, Linh, Scrapmaw. Bản đồ và Fog of War đủ | D-C1-05, 06, D-EXP-49 |
 | Ngày | Sáng, Chiều, Tối với Giờ giao thương hoặc Night Expedition | D-C1-07 |
 | Người cứu | Ingrid (Kỹ sư), Linh (Thông dịch viên) | D-C1-05 |
-| Trạm | 8 chức năng: Buồng ngủ đông, Cửa khí, Kho, Khoang neo, Xưởng, Khoang liên lạc và Shop, Cảng, Động cơ chính giai đoạn 1 | D-C1-18 |
+| Trạm | 8 chức năng: Buồng ngủ đông, Cửa khí, Kho, Khoang hãm xoay, Xưởng, Khoang liên lạc và Shop, Cảng, Động cơ chính giai đoạn 1 | D-C1-18 |
 | Giờ giao thương | Đủ 7 hoạt động, 3 dock chữ U, 1 Fabricator, làm tay toàn bộ | D-TRADE-16, 22, 35 |
 | Trang bị | 6 món: Plasma Tether, Stasis Gun, Plasma Rifle, Mining Drill, Thermal Cutter, Salvage Cutter. Một mốc nâng cấp mỗi track | D-C1-15 đến 17 |
 | Driftlife | 4 loài: Driftmoth, Skitter Ray, Sting Krill, Arc Eel. Dùng chung cho ngày và đêm | D-C1-08 |
