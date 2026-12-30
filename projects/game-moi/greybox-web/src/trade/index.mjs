@@ -554,7 +554,7 @@ export function step(ctx, dt) {
   if (over(ctx, st)) close(ctx, st);
   else if (t.gheVip) {
     if (t.time >= t.gheVip.den) delete t.gheVip;
-  } else if (t.time >= st.lucGhe) {
+  } else if (t.time >= st.lucGhe && !['accept', 'service'].includes(t.prompt?.type)) { // đang lo dịch vụ thì khách chờ: nút trên điện thoại chiếm chỗ của bong bóng
     st.lucGhe = undefined;
     gheVip(ctx);
   }
