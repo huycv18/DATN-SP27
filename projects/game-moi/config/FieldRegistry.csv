@@ -1204,7 +1204,7 @@ CFG-07,Ship,MerchantID,FK,ref:Merchant,—,True,,existing,—,SCHEMA,True,NONE,N
 CFG-07,Ship,ShipCategory,,string,—,True,,category,—,SCHEMA,True,NONE,NONE,,D-TRADE-08/13/17; CFG-07,Loại.,,,False
 CFG-07,Ship,UnlockConditionID,FK,ref:ConditionDefinition,—,False,null,existing,—,SCHEMA,True,NONE,NONE,ConditionDefinition,D-TRADE-08/13/17; CFG-07,Mở.,,null,True
 CFG-07,Ship,ArrivalWeight,,decimal,weight,True,1,>=0,decimal finite (schema sets precision),PROTOTYPE,True,Chapter,REPLACE (ADD/MULTIPLY only via explicit whitelist),,D-TRADE-08/13/17; CFG-07,"Chọn ship, không ảnh hưởng chọn hàng.",,1.0,True
-CFG-07,Ship,CompatibleDockTags,,strings,—,True,[],compatible dock exists,—,SCHEMA,True,NONE,NONE,,D-TRADE-08/13/17; CFG-07,Neo.,,[],True
+CFG-07,Ship,CompatibleDockTags,,strings,—,True,[],compatible dock exists,—,SCHEMA,True,NONE,NONE,,D-TRADE-08/13/17; CFG-07,Cửa cập.,,[],True
 CFG-07,Ship,DockingDuration,,decimal,s,True,,>=0,decimal finite (schema sets precision),TBD,True,NONE,NONE,,D-TRADE-08/13/17; CFG-07,Cập.,,,False
 CFG-07,Ship,UndockingDuration,,decimal,s,True,,>=0,decimal finite (schema sets precision),TBD,True,NONE,NONE,,D-TRADE-08/13/17; CFG-07,Rời.,,,False
 CFG-07,Ship,OrderPatienceProfileID,FK,ref:PatienceProfile,—,True,,existing,—,SCHEMA,True,NONE,NONE,PatienceProfile,D-TRADE-08/13/17; CFG-07,Kiên nhẫn.,,,False
