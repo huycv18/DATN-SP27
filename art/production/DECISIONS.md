@@ -149,3 +149,4 @@
 | 2026-12-30 | Lead chê phao hành lang ENV-16: "cái này là cái gì mà xấu kinh" (GDM chuyển) | Bỏ ENV-16, thay bằng đèn chìm trên sàn và đèn kẹp cáp ngoài không gian. Phác chờ duyệt |
 | 2026-12-30 | Lead xem phác phim lượt 3: "Tệ quá", tàu mẹ phải "kiểu như đĩa bay", Ember đồng bộ màu với tàu mẹ, bỏ neo (GDM chuyển) | Bỏ phác phim lượt 3. Vẽ ba dáng Cradle và Ember mới ở `C/48-tau-me-dia/`, chờ Lead chọn rồi mới phác tám cảnh |
 | 2026-12-30 | Lead xem ba dáng Cradle: "Làm tròn khuyết đi, trông tàu giờ lại to quá" (GDM chuyển) | Cradle là đĩa tròn khuyết, rộng khoảng 18 trạm Ember. Ba kiểu khuyết ở `C/48-tau-me-dia/to-khuyet.png`, chờ Lead chọn |
+| 2026-12-30 | Lead: "Tham khảo các tàu vũ trụ trong star war xem" (GDM chuyển) | Chỉ lấy cách làm: một dáng lớn đọc từ bóng đặc, vỏ trống, chi tiết dồn vào rãnh và mép, ô sáng li ti để ra cỡ, vỏ cũ. Không chép tàu nào, không để khối tròn giữa vành chữ C. Thêm kiểu K4, chờ Lead chọn |
