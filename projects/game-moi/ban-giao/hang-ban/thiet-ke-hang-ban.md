@@ -1,6 +1,6 @@
 # Thiết kế hàng bán chương 1 (GD-183)
 
-gd-quan chủ trì, gd-story góp phần khách, 2026-12-29. Trạng thái: bảy món và hướng LOCKED (Lead "Duyệt" 2026-12-29). Giá, giây chế và phần Fizzo còn PROPOSED. Chưa sửa GDD, config, mã. Thay cho `bang-mon-gd183.md`.
+gd-quan chủ trì, gd-story góp phần khách, 2026-12-29. Trạng thái: bảy món và hướng LOCKED (Lead "Duyệt" 2026-12-29). Giá, giây chế và phần Elonko còn PROPOSED. Chưa sửa GDD, config, mã. Thay cho `bang-mon-gd183.md`.
 
 ## Tóm tắt cho Lead
 
@@ -13,7 +13,7 @@ Khách là dân Oru: sống luôn trên tàu, lang thang nhiều tuần, không 
 | Bán | Sắp thiếu một thứ | Giao đúng món | Tàu đi tiếp được |
 | Sửa | Đang hỏng | Giao phụ tùng, lắp giúp nếu tàu nhờ | Chỗ hỏng lành ngay trước mắt |
 | Cứu (sau MVP) | Không tự tới được | Ban ngày kéo tàu trôi về, tối nó thành khách | Con tàu tối đen sáng đèn lại |
-| Khách VIP | Không thiếu gì, chỉ muốn một thứ | Chế món đặt riêng, khó hơn hẳn. Người đầu tiên là Fizzo, trùm tên lửa (Lead chốt 2026-12-29) | Tên lửa lần đầu chạy mà không nổ |
+| Khách VIP | Không thiếu gì, chỉ muốn một thứ | Chế món đặt riêng, khó hơn hẳn. Hai người: Elonko, trùm tên lửa, rồi Trumbo, vua chốt kèo (Lead chốt 2026-12-30) | Tên lửa lần đầu chạy mà không nổ |
 
 **Bảy món.** Mỗi món là một chỗ hỏng nhìn thấy được trên tàu:
 
@@ -37,11 +37,11 @@ Khách là dân Oru: sống luôn trên tàu, lang thang nhiều tuần, không 
 - **Độ khó:** số đơn giao ngang hiện nay, nhưng đó là phép tính, chưa chơi thật.
 - **Đọc tàu:** không cho lợi thế lớn, vì thẻ hiện ngay sau đó. Giá trị của nó là làm con tàu có chuyện, không phải làm khó người chơi.
 
-**Còn treo:** đồ Trái Đất giờ có chỗ dùng là Lõi đẩy của Fizzo, nhưng chỉ 3 món. Cả chương nhặt được nhiều hơn thế, nên đề xuất cho rơi ít đi ở ngoài bãi (mục 8.6).
+**Còn treo:** đồ Trái Đất giờ có chỗ dùng là Lõi đẩy của Elonko, nhưng chỉ 3 món. Cả chương nhặt được nhiều hơn thế, nên đề xuất cho rơi ít đi ở ngoài bãi (mục 8.6).
 
 **Cần Lead quyết:** bảy món này đã đúng là thứ người ta ghé vào mua vì cần chưa? Đề xuất duyệt cả bảy, rồi gd-economy cân giá.
 
-**Làm lúc nào:** bảy món, dấu hiệu, cảnh chữa tàu, nối dịch vụ và Fizzo làm trong chương 1. Fizzo thêm khoảng 3 phút (ước). Cứu tàu trôi cần mã mới nên để sau MVP, trừ khi Tech Lead thấy rẻ.
+**Làm lúc nào:** bảy món, dấu hiệu, cảnh chữa tàu, nối dịch vụ và Elonko làm trong chương 1. Elonko thêm khoảng 3 phút (ước). Cứu tàu trôi cần mã mới nên để sau MVP, trừ khi Tech Lead thấy rẻ.
 
 ## 1. Ai ghé
 
@@ -79,7 +79,7 @@ Ba câu: (1) còn ba ngày mới tới chỗ kế, có chịu ghé và trả ti�
 
 Cả bảy qua được ba câu. Mạnh nhất là Cáp kéo tàu, Bộ vá vỏ và Lõi lọc khí.
 
-**Hệ quả cần biết:** đồ Trái Đất không còn dùng cho món thường nào. Chỗ dùng duy nhất là Lõi đẩy của Fizzo (mục 8.6).
+**Hệ quả cần biết:** đồ Trái Đất không còn dùng cho món thường nào. Chỗ dùng duy nhất là Lõi đẩy của Elonko (mục 8.6).
 
 **Vai trò riêng của bốn loài:** Driftmoth lọc bụi, Skitter Ray chịu nóng, Sting Krill làm tê, Arc Eel tích điện. Hai loài sau khớp với đòn đánh đã có trong game: gai Sting Krill làm người chơi khựng lại, Arc Eel phóng điện. Hai loài trước là đề xuất mới, gd-combat và gd-story cần xem.
 
@@ -307,11 +307,11 @@ Vì vậy dịch vụ chỉ đổi **nội dung**, không đổi **số lần**.
 
 **Xa hơn nữa:** mỗi ngày một tàu trôi khác nhau. Phần này cần nhiều tàu, nhiều chỗ đặt, luật chọn tàu nào, và cân tiền thưởng để kéo tàu không lời hơn đi nhặt đồ.
 
-## 8. Khách VIP: Fizzo, trùm tên lửa
+## 8. Khách VIP: Elonko, trùm tên lửa
 
 Lead chốt người ngày 2026-12-29. Lời thoại và ngoại hình do gd-story giữ ở `khach-dac-biet.md`. Mục này là món, cách tới, cảnh và thưởng, đều PROPOSED.
 
-Khách thường **thiếu**. Fizzo **muốn**: một cái lõi đẩy mạnh tới mức chính ông cũng sợ. Thứ ông thật sự cần là một người dám nói rằng ống xả lắp ngược.
+Khách thường **thiếu**. Elonko **muốn**: một cái lõi đẩy mạnh tới mức chính ông cũng sợ. Thứ ông thật sự cần là một người dám nói rằng ống xả lắp ngược.
 
 ### 8.1. Món: Lõi đẩy đặt riêng
 
@@ -319,7 +319,7 @@ Khách thường **thiếu**. Fizzo **muốn**: một cái lõi đẩy mạnh t�
 |---|---|
 | Công thức | 1 Arc Eel, 3 đồ Trái Đất, 1 bo mạch |
 | Làm ở đâu | Xưởng, làm một lần. Không qua Fabricator, không vào menu |
-| Mỗi thứ để làm gì | Arc Eel cho cú nổ máy. Bo mạch giữ nhịp. Đồ Trái Đất là mảnh máy của giống loài từng bay thật, cũng là thứ duy nhất trong tên lửa của Fizzo không tự chế |
+| Mỗi thứ để làm gì | Arc Eel cho cú nổ máy. Bo mạch giữ nhịp. Đồ Trái Đất là mảnh máy của giống loài từng bay thật, cũng là thứ duy nhất trong tên lửa của Elonko không tự chế |
 | Arc Eel mức nào | Con đã chết cũng được. Con sống 3 sao thì tên lửa bay hai vòng thay vì một |
 
 **Khác đề xuất của GDM ở hai chỗ:**
@@ -327,7 +327,7 @@ Khách thường **thiếu**. Fizzo **muốn**: một cái lõi đẩy mạnh t�
 1. **Không ghép từ Pin khởi động và Bình đẩy.** Hai món này là hàng của Fabricator, chỉ ra lò khi có đơn trong giờ bán. Người chơi không chủ động làm ra được, chỉ có khi bán ế. Bắt ghép chúng là bắt người chơi cố ý bán hỏng. Dùng thẳng nguyên liệu thô thì cùng ý mà không kẹt.
 2. **Không bắt buộc Arc Eel 3 sao.** Bắt sống Arc Eel cần Tether cấp 2, giá 450 Tally. Trong mô hình, người mua Tether 2 trước van xong chương muộn hơn khoảng 5 phút (99 so với 94). Để 3 sao thành phần thưởng thêm thì người giỏi vẫn có lý do, còn người khác không bị kéo dài chương.
 
-**Khó ở đâu:** Arc Eel là con nguy hiểm nhất chương 1, và nặng 6 tới 9 kg trong túi 30 kg. Đồ Trái Đất nằm nhiều nhất trong Station Cinder: một hòm thường ở đó có 57% khả năng có, trung bình 0,86 món mỗi hòm. Tới lúc gặp Fizzo, người chơi đã vào Cinder hai lần nên thường đã có sẵn vài món.
+**Khó ở đâu:** Arc Eel là con nguy hiểm nhất chương 1, và nặng 6 tới 9 kg trong túi 30 kg. Đồ Trái Đất nằm nhiều nhất trong Station Cinder: một hòm thường ở đó có 57% khả năng có, trung bình 0,86 món mỗi hòm. Tới lúc gặp Elonko, người chơi đã vào Cinder hai lần nên thường đã có sẵn vài món.
 
 ### 8.2. Tới lúc nào, đứng ở đâu
 
@@ -335,21 +335,21 @@ Khách thường **thiếu**. Fizzo **muốn**: một cái lõi đẩy mạnh t�
 |---|---|
 | Lần đầu | Tối có phiên đủ ba dock đầu tiên, sau bảng tổng kết. Khoảng phút 50 với người trung bình |
 | Đứng ở đâu | Tên lửa lơ lửng **ngoài mép cảng phía dock 3**, góc phải dưới màn, đuôi còn bốc khói. Tọa độ thử (5, -5,5) u, tính từ giữa cảng (PROPOSED). Không đứng sau dock 2 vì chỗ đó nằm dưới ô Tally và nút tạm dừng (GD-186). Không cập, không chiếm dock, vì chính Linh không cho cập |
-| Nói xong | Fizzo bay đi. Công thức hiện ở Xưởng, ghim được như mọi công thức |
+| Nói xong | Elonko bay đi. Công thức hiện ở Xưởng, ghim được như mọi công thức |
 | Khi chưa có món | Ông không vào cảng và không có cảnh nào. Cứ vài tối, giữa giờ bán, có một tiếng nổ nhỏ, một vệt khói ở nền xa và một câu trên loa (ba câu ở `khach-dac-biet.md`). Đủ để nhớ, không bắt bấm gì |
 | Khi kho đã có món | Lần kế tiếp có bảng tổng kết hoặc vào Buồng ngủ đông thì ông tới nhận. Chế xong sau bảng tổng kết thì gặp ngay lúc đi ngủ tối đó |
 | Tối không bán | Cảnh chạy khi người chơi vào Buồng ngủ đông, qua loa trạm |
 
-- Mỗi tối tối đa một cảnh. Có cảnh truyện chính thì Fizzo nhường sang tối sau.
-- Không hạn, không phạt. Kết chương mà chưa làm thì Fizzo vẫn chờ.
+- Mỗi tối tối đa một cảnh. Có cảnh truyện chính thì Elonko nhường sang tối sau.
+- Không hạn, không phạt. Kết chương mà chưa làm thì Elonko vẫn chờ.
 - Không cần đơn đặt trước, không chiếm suất bán hay thời gian phiên.
 
 ### 8.3. Giao xong thì thấy gì
 
-1. Ingrid bảo lật ống xả lại. Fizzo im một nhịp.
+1. Ingrid bảo lật ống xả lại. Elonko im một nhịp.
 2. Tên lửa nổ máy. Khung hình rung nhẹ, ai cũng chờ nó nổ.
 3. Nó **không nổ**. Nó bay từ phía dock 3 thành một vòng gọn quanh cảng, cách mép sàn khoảng 2 u, kéo vệt sáng dài qua cả ba dock, rồi về chỗ cũ.
-4. Fizzo đứng nhìn, hơi thất vọng.
+4. Elonko đứng nhìn, hơi thất vọng.
 
 **Khung hình của cảnh (PROPOSED):** camera đặt giữa cảng, đứng yên, cỡ 6,5 trên mọi máy, đặt sẵn từ lúc cảnh mở ra. HUD ẩn cả cảnh. Lúc tên lửa bay thì cất hộp thoại, bay xong mới nói tiếp. Đo ở 962 x 325, tính cả thân tên lửa cao 1,8 u:
 
@@ -366,10 +366,10 @@ Các lần ghé sau, tên lửa vẫn nổ một phát nhỏ lúc tới, phụt 
 
 Không trả Tally. Hai thứ không mua được:
 
-- **Vé số 18 đi Solace**, treo ở Trung tâm. Fizzo đã "thành công ngoài dự kiến" mười bảy lần, vé này là chỗ có ghế.
-- **Tiếng tăm:** ông đi khoe khắp bãi vỡ. Cộng một lần 15 RP (số thử). Hạng 2 cần 70 RP và một phiên thường được khoảng 45, nên 15 RP là một phần ba phiên. Ai đang có từ 55 RP thì lên Hạng 2 luôn, không sao. RP không khóa truyện (D-ECO-01), nên người bỏ qua Fizzo không thiệt gì cho chương.
+- **Vé số 18 đi Solace**, treo ở Trung tâm. Elonko đã "thành công ngoài dự kiến" mười bảy lần, vé này là chỗ có ghế.
+- **Tiếng tăm:** ông đi khoe khắp bãi vỡ. Cộng một lần 15 RP (số thử). Hạng 2 cần 70 RP và một phiên thường được khoảng 45, nên 15 RP là một phần ba phiên. Ai đang có từ 55 RP thì lên Hạng 2 luôn, không sao. RP không khóa truyện (D-ECO-01), nên người bỏ qua Elonko không thiệt gì cho chương.
 
-Đã cân mà không chọn: cho Fizzo chở người chơi bay nhanh ra bãi. Rất hợp nhân vật, nhưng trùng việc của Skiff ở chương 2 và phải cân lại cả chuyến bay.
+Đã cân mà không chọn: cho Elonko chở người chơi bay nhanh ra bãi. Rất hợp nhân vật, nhưng trùng việc của Skiff ở chương 2 và phải cân lại cả chuyến bay.
 
 ### 8.5. Thêm bao nhiêu phút
 
@@ -380,13 +380,13 @@ Không trả Tally. Hai thứ không mua được:
 | Chế và đi lại trong trạm | 0,5 | Ước |
 | **Cộng** | **khoảng 3** | Chưa đo bằng sim cả chương |
 
-Phần lớn rơi vào khoảng sau khi hạ boss, lúc người trung bình chỉ còn chờ đủ tiền mua van (đoạn này dài 13 tới 19 phút trong mô hình). Vì vậy với nhiều người Fizzo lấp chỗ trống chứ không kéo dài. Nếu giữ công thức bắt buộc 3 sao thì cộng thêm khoảng 5 phút nữa.
+Phần lớn rơi vào khoảng sau khi hạ boss, lúc người trung bình chỉ còn chờ đủ tiền mua van (đoạn này dài 13 tới 19 phút trong mô hình). Vì vậy với nhiều người Elonko lấp chỗ trống chứ không kéo dài. Nếu giữ công thức bắt buộc 3 sao thì cộng thêm khoảng 5 phút nữa.
 
 ### 8.6. Đồ Trái Đất: mới giải quyết một phần
 
-Fizzo dùng 3 món, một lần. Cả chương người chơi nhặt được nhiều hơn thế: mỗi chuyến trung bình khoảng 0,5 món, mười một chuyến là 5 tới 6, cộng các hòm trong Cinder. Phần còn lại vẫn nằm trong kho.
+Elonko dùng 3 món, một lần. Cả chương người chơi nhặt được nhiều hơn thế: mỗi chuyến trung bình khoảng 0,5 món, mười một chuyến là 5 tới 6, cộng các hòm trong Cinder. Phần còn lại vẫn nằm trong kho.
 
-Đề xuất: gd-items giảm tỉ lệ đồ Trái Đất trong hòm thường ngoài bãi, giữ nguyên trong Cinder. Như vậy nó thành thứ hiếm phải vào Cinder mới có, đúng với Fizzo hơn. Đổi cái gì vào chỗ trống đó thì gd-items và gd-economy quyết.
+Đề xuất: gd-items giảm tỉ lệ đồ Trái Đất trong hòm thường ngoài bãi, giữ nguyên trong Cinder. Như vậy nó thành thứ hiếm phải vào Cinder mới có, đúng với Elonko hơn. Đổi cái gì vào chỗ trống đó thì gd-items và gd-economy quyết.
 
 ### 8.7. Ước lượng phần việc của cả tài liệu
 
@@ -396,9 +396,31 @@ Tính theo số thứ phải làm mới, chưa quy ra ngày. Tech Lead cần xem
 |---|---|---|---|
 | Bảy món và dấu hiệu | Chọn nghề sau khi rút món, lớp chỗ hỏng, cảnh chữa | 7 lớp chỗ hỏng, 4 màu và đồ gắn, 7 hình món | Ít |
 | Nối dịch vụ | Bảng món đi với dịch vụ | Không | Không |
-| Fizzo | Công thức riêng ở Xưởng, cảnh sau tổng kết, chờ kho có món thì quay lại | 1 tên lửa, 1 chân dung, 1 hình lõi đẩy, 1 tấm vé, cảnh bay một vòng | 13 câu |
+| Elonko | Công thức riêng ở Xưởng, cảnh sau tổng kết, chờ kho có món thì quay lại | 1 tên lửa, 1 chân dung, 1 hình lõi đẩy, 1 tấm vé, cảnh bay một vòng | 13 câu |
 | Pim (sau MVP) | Kéo vật ngoài bãi, đơn dựng sẵn, tàu đậu cạnh cảng | 1 tàu tối đèn, 1 chân dung | 2 tới 4 câu |
 | Tàu trôi mỗi ngày (sau MVP) | Bộ sinh tàu trôi, cân thưởng | Nhiều tàu | Nhiều |
+
+## 8b. Khách VIP thứ hai: Trumbo (PROPOSED, GD-195)
+
+Vua chốt kèo người Oru: thứ gì cũng phải to nhất và mang tên ông. Thứ ông thật sự cần là một người thích mình không vì tiền. Lời và ngoại hình ở `khach-dac-biet.md` (tên cũ Dobu).
+
+| Khung | Luật |
+|---|---|
+| Món | Bảng tên khổng lồ chịu nhiệt: 2 Skitter Ray còn sống 3 sao, 4 mảnh vỏ. Chế một lần ở Xưởng, không qua Fabricator. Không thêm nguyên liệu mới |
+| Ghé lần đầu | Sau bảng tổng kết của một phiên đủ ba dock, sớm nhất là phiên kế tiếp sau tối Elonko ghé lần đầu. Không cần giao xong cho Elonko |
+| Đứng ở đâu | Ngoài mép cảng phía dock 3, chỗ của Elonko. Không chiếm dock |
+| Một tối một khách | Cả hai cùng tới hạn thì Elonko trước, Trumbo sang tối sau. Cảnh truyện chính vẫn được ưu tiên |
+| Chờ bao lâu | Không hạn, không phạt. Kho có bảng tên thì lần kế tiếp có bảng tổng kết hoặc lúc đi ngủ ông tới nhận |
+| Tối không bán | Cảnh chạy qua loa trạm ở Buồng ngủ đông, như Elonko |
+| Nhận xong | 180 Tally và 15 RP một lần (số thử). Bảng không lọt cửa tàu ông nên ở lại, treo ngoài trạm: ra khỏi cửa khí là thấy chữ TRUMBO. Sau đó ông ghé chỉ để ngồi |
+
+**Tiền:** không có công thức riêng. Nguyên liệu bằng đúng hai Tấm chắn nhiệt 3 sao, nên trả 2 x 90 Tally (`kinh-te-tien-trinh.md` mục 3.3). Một tối bán đủ ba dock ra khoảng 1.170 tới 1.290 Tally, nên 180 là khoảng 14 tới 15%, không vượt nguồn thu một tối. Người chơi không lời hơn so với bán hai tấm chắn (còn mất tip), cái được thêm là RP và tấm bảng.
+
+**Lệch với lời thoại, cần gd-story sửa:** Ingrid đang báo giá 200 và Trumbo đòi 400. Đề xuất đổi thành "Một trăm tám mươi" và "Ba trăm sáu mươi". Ông vẫn đòi trả gấp đôi, Ingrid chỉ nhận 180.
+
+**Vì sao 3 sao bắt buộc được, khác Elonko:** Skitter Ray bắt được bằng Tether cấp 1. Trong mô hình người trung bình ra 3 sao 68%, người mới 56%, nên chừng ba tới bốn con là đủ hai. Con dưới 3 sao vẫn bán được bình thường.
+
+**Phần thêm:** khoảng 2 phút vào chương (ước, chưa sim). Mới phải làm: tàu, chân dung, hình bảng tên và bảng treo ngoài trạm ở lớp nền. Mã trong game giữ `dobu`, tên hiển thị khai một chỗ như Elonko.
 
 ## 9. Tới ngày 10 còn gì mới
 
@@ -473,7 +495,7 @@ Có một chỗ phải sửa chữ, không phải sửa quyết định: `ho-so-
 | gd-economy | Cân lại giá để Tally mỗi phiên lệch không quá 10% so với 1.168 tới 1.189. `lapMenu()` trong sim chỉ đọc nguyên liệu đầu tiên của công thức, phải sửa trước khi đo |
 | gd-items | Đổi công thức, tên, mã CGO. Công thức Lõi đẩy, tỉ lệ rơi đồ Trái Đất |
 | gd-ux | Bỏ chữ "Hàng ...", ghim món bán, ghi "còn cần cho động cơ" ở màn chuẩn bị |
-| gd-story | Bốn nghề, lời Fizzo. Đã soát: dùng đồ loài người trong bãi vỡ không vướng lệnh cấm, tên lửa chỉ bay trong bãi, và trước hết chương 3 không ai nghi ngờ Solace |
+| gd-story | Bốn nghề, lời Elonko. Đã soát: dùng đồ loài người trong bãi vỡ không vướng lệnh cấm, tên lửa chỉ bay trong bãi, và trước hết chương 3 không ai nghi ngờ Solace |
 | gd-combat | Xem lý do sinh học của Driftmoth và Skitter Ray |
 | Dev | Món có Driftlife đang bỏ qua nguyên liệu thứ hai (`trade/menu.mjs`, hàm `craftable` và `planMenu`). Chọn món lúc tàu quay đầu vào dock. Lớp chỗ hỏng và cảnh chữa |
 | Art | Sau cùng, theo mục 6 |
@@ -487,7 +509,7 @@ Nguồn đầy đủ ở `nghien-cuu-hang-ban.md`.
 | Tàu và trạm thật thiếu nhất là lọc khí, vá rò khí, ắc quy khởi động, nhiên liệu sạch | Trùng bốn món: Lõi lọc khí, Bộ vá vỏ, Pin khởi động, Bình đẩy |
 | Tín hiệu ngoài đời nhìn một lần là phân biệt được, dùng cả hình lẫn màu | Mục 3.3 |
 | Chất lượng nên đến từ cách bắt | Mục 4.2 |
-| Khách đặc biệt nói một điều, cần một điều khác. Khó vì một việc cụ thể, không vì số lượng | Fizzo, mục 8 |
+| Khách đặc biệt nói một điều, cần một điều khác. Khó vì một việc cụ thể, không vì số lượng | Elonko, mục 8 |
 | Chưa thấy game bán hàng nào cho nhìn tàu từ ngoài rồi đoán món | Thiết kế không dựa vào việc đoán: thẻ vẫn hiện khi tàu cập, nên không đoán được cũng không sao |
 | Mỗi dấu hiệu chỉ có một đáp án thì thuộc rồi là hết chơi | Dấu hiệu ở đây là phần kể chuyện, không phải câu đố, nên thuộc rồi vẫn không mất gì. Cái mới đến từ món mở dần và khách quen (mục 9) |
 
