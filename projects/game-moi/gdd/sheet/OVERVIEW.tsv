@@ -27,11 +27,11 @@ GAME VISION & CONCEPT	"- Vision: tự tay kéo một trạm chết sống lại 
 - Fantasy: tôi là người sống sót giỏi nghề. Mỗi lần ra ngoài là đổi Oxy lấy hy vọng, mỗi lần về là thấy trạm đổi khác
 - Bối cảnh: Trái Đất cạn kiệt, đoàn di cư của United Accord trên tàu mẹ Cradle đi tìm hành tinh mới
 - Daskel, tên độc tài của hành tinh Sennar, phát tín hiệu giả về hành tinh Solace để dụ và phục kích đoàn di cư (vụ The Scattering)
-- Người chơi tỉnh dậy trên Station Ember, một trạm con hỏng đang trôi giữa bãi vỡ
+- Người chơi tỉnh dậy trên Station Ember, một trạm con hỏng đang xoay tít giữa bãi vỡ
 - Concept: ban ngày bay ra bãi xác tàu mẹ, buổi tối mở cảng bán hàng hoặc bay đêm. Oxy vừa là thời gian vừa là sinh lực
 - Ngoài không gian: nhặt phế liệu, khai thác, bắt sống hoặc hạ Driftlife, vào map nhánh cứu người và tìm manh mối
 - Về trạm: sửa khoang, chế đồ, rồi bán hàng cho tàu thương nhân The Veyl trong Giờ giao thương để lấy Tally. Tally dùng để mua linh kiện động cơ và nâng cấp
-- Truyện 5 chương: sống sót, tìm đường tới Solace, cứu Sevra (người thừa kế hợp pháp của Sennar), biết Solace là mồi, giúp mạng lưới của Sevra lật đổ Daskel. Sevra trao tọa độ hành tinh có sự sống thật, Ember rời neo. Kết mở cho phần sau
+- Truyện 5 chương: sống sót, tìm đường tới Solace, cứu Sevra (người thừa kế hợp pháp của Sennar), biết Solace là mồi, giúp mạng lưới của Sevra lật đổ Daskel. Sevra trao tọa độ hành tinh có sự sống thật, Ember lên đường. Kết mở cho phần sau
 - Thể loại: hành động nhập vai phiêu lưu kết hợp mô phỏng quản lý, cấu trúc tham khảo Dave the Diver. Khoảng 60% thời gian ở ngoài không gian, 40% ở trạm và cảng. Chơi đơn hoặc co-op online 2 đến 4 người"
 
 CORE PILLARS	Five Core Pillars theo Dave the Diver, game bám đúng năm pillar này. Mỗi tính năng phải phục vụ ít nhất một pillar và không phạm cột Cấm. Khi hai pillar xung đột, ưu tiên theo thứ tự 1 đến 5. Bản đủ: 00-khung-game.md mục 2. Tab CORE LOOP ghi chặng nào của vòng chơi gánh pillar nào
@@ -46,7 +46,7 @@ Rủi ro và phần thưởng"	Người chơi cân nhắc Oxy còn lại, số k
 Quản lý và tối ưu"	Thứ mang về trở thành vật liệu sửa trạm, trang bị, hoặc hàng bán. Người chơi chọn sửa gì trước, bán loại nào, nạp bao nhiêu nguyên liệu vào Fabricator, rồi vừa giao hàng vừa giữ cảng chạy	Ownership, Strategy, Efficiency	"Luật: sửa khoang, chọn menu và cam kết nguyên liệu, bảy hoạt động ở cảng, uy tín cảng, đánh đổi giữa sửa, chế và bán
 Đo: 85 đến 100% đơn đã nhận được giao, người chơi rảnh dưới 20% thời gian phiên (mục tiêu thử)"	Tài nguyên chỉ để lấy số. Trạm tự xấu đi khi người chơi nghỉ. Bắt cày đủ số ngày
 "4. Progression & Growth
-Phát triển liên tục"	Tally và vật liệu nâng cấp bộ đồ, bình Oxy, bộ đẩy, Cargo, vũ khí và dụng cụ. Truyện mở vùng mới, trang bị tốt giúp đi vùng đó hiệu quả hơn. Đích của cả hành trình là sửa xong động cơ và rời neo	Achievement, Empowerment, Growth	"Luật: mỗi trang bị nâng cấp theo một đường thẳng, Tally là tiền duy nhất, qua chương theo mốc truyện
+Phát triển liên tục"	Tally và vật liệu nâng cấp bộ đồ, bình Oxy, bộ đẩy, Cargo, vũ khí và dụng cụ. Truyện mở vùng mới, trang bị tốt giúp đi vùng đó hiệu quả hơn. Đích của cả hành trình là sửa xong động cơ và lên đường	Achievement, Empowerment, Growth	"Luật: mỗi trang bị nâng cấp theo một đường thẳng, Tally là tiền duy nhất, qua chương theo mốc truyện
 Đo: chương 1 dài 1,5 đến 2 giờ, cả game 12 đến 15 giờ (một người)"	Mất tiến trình khi thất bại. Tiền thứ hai hay XP. Khóa truyện bằng Hạng cảng
 "5. Variety & Delight
 Đa dạng và bất ngờ"	Cốt truyện có chiều sâu (vụ The Scattering, tên độc tài Daskel, người thừa kế Sevra). Nhân vật độc đáo, thương nhân The Veyl mỗi loài một tính cách, hài nhẹ. Mỗi chương thêm cách chơi mới	Surprise, Humor, Relaxation	"Luật: mỗi chương thêm một đến hai kiểu chơi mới, dấu vết phản diện lộ dần, giọng nền nghiêm, hài nhẹ
@@ -74,7 +74,7 @@ PROJECT SCOPE	"- Nhóm: 1 Game Designer, 4 Game Developer, 1 Artist 2D. Unity, P
 - Cả game: 5 chương, 3 dải map tổng, 8 map nhánh, 15 loài Driftlife, 4 đơn vị The Wardens, 5 boss, 5 người cứu, 5 thương nhân, 12 đến 15 giờ chơi một mình
 - MVP: trọn chương 1, dài 1,5 đến 2 giờ, một người hoặc co-op online 2 người. Giới hạn của MVP là khối lượng Art, không cắt chiều sâu gameplay
 - MVP map: Vành đai ngoài chia Gần, Giữa, Xa và map nhánh Station Cinder ba khu. Hazard: Mảnh trôi, Cáp chập, Ống xì
-- MVP trạm: cứu Ingrid (Kỹ sư) và Linh (Thông dịch viên). 8 chức năng: Buồng ngủ đông, Cửa khí, Kho, Khoang neo, Xưởng, Khoang liên lạc, Cảng, Động cơ chính
+- MVP trạm: cứu Ingrid (Kỹ sư) và Linh (Thông dịch viên). 8 chức năng: Buồng ngủ đông, Cửa khí, Kho, Khoang hãm xoay, Xưởng, Khoang liên lạc, Cảng, Động cơ chính
 - MVP Giờ giao thương: 3 dock, 1 Fabricator, đủ 7 hoạt động, làm tay toàn bộ
 - MVP trang bị: Plasma Tether, Mining Drill, Thermal Cutter, Salvage Cutter, Stasis Gun, Plasma Rifle. Mỗi món một mốc nâng cấp trong chương 1
 - MVP Driftlife: 4 loài Driftmoth, Skitter Ray, Sting Krill, Arc Eel. Mẫu chết và mẫu sống 1 đến 3 sao dùng chung hình, khác viền màu và số sao. Boss Scrapmaw
