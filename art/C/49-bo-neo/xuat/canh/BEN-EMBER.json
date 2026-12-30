@@ -1,0 +1,2144 @@
+{
+ "images": {
+  "BEN-EMBER|L0|000|Dầm giàn phía trạm 1": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/1a73262095aa.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    4833.23,
+    1226
+   ],
+   "room": "BEN-EMBER",
+   "lop": "L0",
+   "tam": [
+    -1.19,
+    30.76
+   ],
+   "mon": 1,
+   "thay": [
+    "LM-AIRLOCK",
+    "station-hull",
+    "EMBER-001",
+    "EMBER-002",
+    "EMBER-005",
+    "EMBER-006",
+    "EMBER-007",
+    "EMBER-008"
+   ]
+  },
+  "BEN-EMBER|L0|001|Dầm giàn phía trạm 2": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/f8f6498b6f2b.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    4133.23,
+    774
+   ],
+   "room": "BEN-EMBER",
+   "lop": "L0",
+   "tam": [
+    -1.19,
+    30.76
+   ],
+   "mon": 2
+  },
+  "BEN-EMBER|L0|002|Dầm giàn phía trạm 3": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/ed35b23050b7.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    3433.23,
+    266
+   ],
+   "room": "BEN-EMBER",
+   "lop": "L0",
+   "tam": [
+    -1.19,
+    30.76
+   ],
+   "mon": 3
+  },
+  "BEN-EMBER|L0|003|Dầm giàn phía trạm 4": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/a658cb2799ed.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2733.23,
+    -231
+   ],
+   "room": "BEN-EMBER",
+   "lop": "L0",
+   "tam": [
+    -1.19,
+    30.76
+   ],
+   "mon": 4
+  },
+  "BEN-EMBER|L0|004|Dầm giàn phía nam 1": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/580120907f67.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    3655.23,
+    -91
+   ],
+   "room": "BEN-EMBER",
+   "lop": "L0",
+   "tam": [
+    -1.19,
+    30.76
+   ],
+   "mon": 5
+  },
+  "BEN-EMBER|L0|005|Dầm giàn phía nam 2": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/76e22f342b9d.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2955.23,
+    404
+   ],
+   "room": "BEN-EMBER",
+   "lop": "L0",
+   "tam": [
+    -1.19,
+    30.76
+   ],
+   "mon": 6
+  },
+  "BEN-EMBER|L0|006|Dầm giàn phía nam 3": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/41f882a0e7b1.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2255.23,
+    899
+   ],
+   "room": "BEN-EMBER",
+   "lop": "L0",
+   "tam": [
+    -1.19,
+    30.76
+   ],
+   "mon": 7
+  },
+  "BEN-EMBER|L0|007|Dầm giàn phía nam 4": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/9c6adde925ed.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1555.23,
+    1394
+   ],
+   "room": "BEN-EMBER",
+   "lop": "L0",
+   "tam": [
+    -1.19,
+    30.76
+   ],
+   "mon": 8
+  },
+  "BEN-EMBER|L0|008|Dầm giàn phía nam 5": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/e8342ca80586.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    855.23,
+    1889
+   ],
+   "room": "BEN-EMBER",
+   "lop": "L0",
+   "tam": [
+    -1.19,
+    30.76
+   ],
+   "mon": 9
+  },
+  "BEN-EMBER|L0|009|Dầm giàn phía nam 6": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/e4333745f709.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    155.23,
+    1963
+   ],
+   "room": "BEN-EMBER",
+   "lop": "L0",
+   "tam": [
+    -1.19,
+    30.76
+   ],
+   "mon": 10
+  },
+  "BEN-EMBER|L0|010|Dầm giàn phía bắc 1": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/4d7858361dbd.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    3898.23,
+    3220
+   ],
+   "room": "BEN-EMBER",
+   "lop": "L0",
+   "tam": [
+    -1.19,
+    30.76
+   ],
+   "mon": 11
+  },
+  "BEN-EMBER|L0|011|Dầm giàn phía bắc 2": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/8e11177a0bc8.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    3198.23,
+    3715
+   ],
+   "room": "BEN-EMBER",
+   "lop": "L0",
+   "tam": [
+    -1.19,
+    30.76
+   ],
+   "mon": 12
+  },
+  "BEN-EMBER|L0|012|Dầm giàn phía bắc 3": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/67a266ed1e34.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2498.23,
+    3777
+   ],
+   "room": "BEN-EMBER",
+   "lop": "L0",
+   "tam": [
+    -1.19,
+    30.76
+   ],
+   "mon": 13
+  },
+  "BEN-EMBER|sang|013|Cửa sổ Cradle ấm": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/665e6d1e774f.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1555.23,
+    1096
+   ],
+   "room": "BEN-EMBER",
+   "lop": "sang",
+   "mon": 14
+  },
+  "BEN-EMBER|sang|014|Cửa sổ Cradle lạnh 3": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/8e013c3e4681.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    3807.23,
+    2251
+   ],
+   "room": "BEN-EMBER",
+   "lop": "sang",
+   "mon": 15
+  },
+  "BEN-EMBER|sang|015|Cửa sổ Cradle lạnh 2": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/594b9116c558.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1915.23,
+    2734
+   ],
+   "room": "BEN-EMBER",
+   "lop": "sang",
+   "mon": 16
+  },
+  "BEN-EMBER|sang|016|Cửa sổ Cradle lạnh 1": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/e04b72f48bed.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1549.23,
+    2804
+   ],
+   "room": "BEN-EMBER",
+   "lop": "sang",
+   "mon": 17
+  },
+  "BEN-EMBER|sang|017|Đèn tháp 4 (chớp 4)": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/a6930f520733.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    3998.23,
+    2641
+   ],
+   "room": "BEN-EMBER",
+   "lop": "sang",
+   "chop": 4,
+   "mon": 18
+  },
+  "BEN-EMBER|sang|018|Đèn tháp 3 (chớp 3)": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/eeb711445868.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2601.23,
+    3004
+   ],
+   "room": "BEN-EMBER",
+   "lop": "sang",
+   "chop": 3,
+   "mon": 19
+  },
+  "BEN-EMBER|sang|019|Đèn tháp 2 (chớp 5)": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/51571f98b464.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    3212.23,
+    3064
+   ],
+   "room": "BEN-EMBER",
+   "lop": "sang",
+   "chop": 5,
+   "mon": 20
+  },
+  "BEN-EMBER|sang|020|Đèn tháp 1 (chớp 4)": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/0155e16abf46.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    3433.23,
+    2661
+   ],
+   "room": "BEN-EMBER",
+   "lop": "sang",
+   "chop": 4,
+   "mon": 21
+  },
+  "BEN-EMBER|sang|021|Đèn cẩu (chớp 3)": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/ed12164bf3a5.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2023.23,
+    2313
+   ],
+   "room": "BEN-EMBER",
+   "lop": "sang",
+   "chop": 3,
+   "mon": 22
+  },
+  "BEN-EMBER|sang|022|Đèn Cụm H Bình khí và vòi hãm": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/0567eb59269b.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2523.23,
+    2659
+   ],
+   "room": "BEN-EMBER",
+   "lop": "sang",
+   "mon": 23
+  },
+  "BEN-EMBER|sang|023|Đèn Cụm G Vách điện và màn": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/74dfd4f278fa.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2798.23,
+    2656
+   ],
+   "room": "BEN-EMBER",
+   "lop": "sang",
+   "mon": 24
+  },
+  "BEN-EMBER|sang|024|Màn điều khiển (chạy 3)": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/e79954da1327.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2666.23,
+    2512
+   ],
+   "room": "BEN-EMBER",
+   "lop": "sang",
+   "nhip": [
+    2,
+    3,
+    3
+   ],
+   "mon": 25
+  },
+  "BEN-EMBER|sang|025|Màn điều khiển (chạy 3)": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/904eb78c337e.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2702.23,
+    2528
+   ],
+   "room": "BEN-EMBER",
+   "lop": "sang",
+   "nhip": [
+    1,
+    3,
+    3
+   ],
+   "mon": 25
+  },
+  "BEN-EMBER|sang|026|Màn điều khiển (chạy 3)": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/fe045445a1d5.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2742.23,
+    2479
+   ],
+   "room": "BEN-EMBER",
+   "lop": "sang",
+   "nhip": [
+    0,
+    3,
+    3
+   ],
+   "mon": 25
+  },
+  "BEN-EMBER|sang|027|Màn điều khiển (chạy 3)": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/f9cebfb19f55.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2754.23,
+    2528
+   ],
+   "room": "BEN-EMBER",
+   "lop": "sang",
+   "mon": 25
+  },
+  "BEN-EMBER|sang|028|Đèn Cụm F Nạp Oxy": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/670dbd0665ef.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    3196.23,
+    2359
+   ],
+   "room": "BEN-EMBER",
+   "lop": "sang",
+   "mon": 26
+  },
+  "BEN-EMBER|sang|029|Đèn Cụm E Trạm drone": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/8ab64daafc4d.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    3439.23,
+    2123
+   ],
+   "room": "BEN-EMBER",
+   "lop": "sang",
+   "mon": 27
+  },
+  "BEN-EMBER|sang|030|Đèn Cụm D Thang nâng": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/776a944b8307.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    3070.23,
+    1799
+   ],
+   "room": "BEN-EMBER",
+   "lop": "sang",
+   "mon": 28
+  },
+  "BEN-EMBER|sang|031|Đèn Cụm C Băng và cổng quét": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/e4d4ca8f584d.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2633.23,
+    1909
+   ],
+   "room": "BEN-EMBER",
+   "lop": "sang",
+   "mon": 29
+  },
+  "BEN-EMBER|sang|032|Màn cổng quét (chạy 2)": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/08fe8b89c7b5.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2267.23,
+    1668
+   ],
+   "room": "BEN-EMBER",
+   "lop": "sang",
+   "nhip": [
+    3,
+    4,
+    2
+   ],
+   "mon": 30
+  },
+  "BEN-EMBER|sang|033|Màn cổng quét (chạy 2)": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/447a14763ad5.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2287.23,
+    1701
+   ],
+   "room": "BEN-EMBER",
+   "lop": "sang",
+   "nhip": [
+    2,
+    4,
+    2
+   ],
+   "mon": 30
+  },
+  "BEN-EMBER|sang|034|Màn cổng quét (chạy 2)": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/f58b5a05052e.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2287.23,
+    1736
+   ],
+   "room": "BEN-EMBER",
+   "lop": "sang",
+   "nhip": [
+    1,
+    4,
+    2
+   ],
+   "mon": 30
+  },
+  "BEN-EMBER|sang|035|Màn cổng quét (chạy 2)": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/ce280090fd00.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2296.23,
+    1758
+   ],
+   "room": "BEN-EMBER",
+   "lop": "sang",
+   "nhip": [
+    0,
+    4,
+    2
+   ],
+   "mon": 30
+  },
+  "BEN-EMBER|sang|036|Màn cổng quét (chạy 2)": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/98af1bc6d28e.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2341.23,
+    1876
+   ],
+   "room": "BEN-EMBER",
+   "lop": "sang",
+   "mon": 30
+  },
+  "BEN-EMBER|sang|037|Đèn Cụm B Cẩu dỡ hàng": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/03a03463341c.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2314.23,
+    2255
+   ],
+   "room": "BEN-EMBER",
+   "lop": "sang",
+   "mon": 31
+  },
+  "BEN-EMBER|sang|038|Đèn Cụm A Hàng chờ": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/2a66c4fe6727.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1781.23,
+    2272
+   ],
+   "room": "BEN-EMBER",
+   "lop": "sang",
+   "mon": 32
+  },
+  "BEN-EMBER|sang|039|Cửa sổ trạm": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/0fdbd49f2880.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    4533.23,
+    2206
+   ],
+   "room": "BEN-EMBER",
+   "lop": "sang",
+   "mon": 33
+  },
+  "BEN-EMBER|sang|040|Đèn Mép bến nam": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/eb70c40d8a1f.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1654.23,
+    2264
+   ],
+   "room": "BEN-EMBER",
+   "lop": "sang",
+   "mon": 34
+  },
+  "BEN-EMBER|sang|041|Đèn cửa khí": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/64b825e0b7bc.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2953.23,
+    2154
+   ],
+   "room": "BEN-EMBER",
+   "lop": "sang",
+   "mon": 35
+  },
+  "BEN-EMBER|sang|042|Vòng LED cửa khí (chạy 2)": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/ef8d30c0a30c.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2952.23,
+    2211
+   ],
+   "room": "BEN-EMBER",
+   "lop": "sang",
+   "nhip": [
+    3,
+    4,
+    2
+   ],
+   "mon": 36
+  },
+  "BEN-EMBER|sang|043|Vòng LED cửa khí (chạy 2)": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/149f40504ef8.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2952.23,
+    2211
+   ],
+   "room": "BEN-EMBER",
+   "lop": "sang",
+   "nhip": [
+    2,
+    4,
+    2
+   ],
+   "mon": 36
+  },
+  "BEN-EMBER|sang|044|Vòng LED cửa khí (chạy 2)": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/ef8d30c0a30c.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2952.23,
+    2211
+   ],
+   "room": "BEN-EMBER",
+   "lop": "sang",
+   "nhip": [
+    1,
+    4,
+    2
+   ],
+   "mon": 36
+  },
+  "BEN-EMBER|sang|045|Vòng LED cửa khí (chạy 2)": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/d1fe0eaf65c7.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2951.23,
+    2210
+   ],
+   "room": "BEN-EMBER",
+   "lop": "sang",
+   "nhip": [
+    0,
+    4,
+    2
+   ],
+   "mon": 36
+  },
+  "BEN-EMBER|sang|046|Vòng LED cửa khí (chạy 2)": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/390c7815c77a.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2952.23,
+    2211
+   ],
+   "room": "BEN-EMBER",
+   "lop": "sang",
+   "mon": 36
+  },
+  "BEN-EMBER|sang|047|Đèn mép sàn, đường nối": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/08eb5c194641.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    3439.23,
+    2647
+   ],
+   "room": "BEN-EMBER",
+   "lop": "sang",
+   "mon": 37
+  },
+  "BEN-EMBER|sang|048|Đèn vòng đáp (chạy 2)": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/31263037702b.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2739.23,
+    1939
+   ],
+   "room": "BEN-EMBER",
+   "lop": "sang",
+   "nhip": [
+    5,
+    6,
+    2
+   ],
+   "mon": 38
+  },
+  "BEN-EMBER|sang|049|Đèn vòng đáp (chạy 2)": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/f6026b5ff71b.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2741.23,
+    2045
+   ],
+   "room": "BEN-EMBER",
+   "lop": "sang",
+   "nhip": [
+    4,
+    6,
+    2
+   ],
+   "mon": 38
+  },
+  "BEN-EMBER|sang|050|Đèn vòng đáp (chạy 2)": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/6a07704b34ab.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2739.23,
+    2098
+   ],
+   "room": "BEN-EMBER",
+   "lop": "sang",
+   "nhip": [
+    3,
+    6,
+    2
+   ],
+   "mon": 38
+  },
+  "BEN-EMBER|sang|051|Đèn vòng đáp (chạy 2)": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/d5ee1fd11ad8.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2729.23,
+    2111
+   ],
+   "room": "BEN-EMBER",
+   "lop": "sang",
+   "nhip": [
+    2,
+    6,
+    2
+   ],
+   "mon": 38
+  },
+  "BEN-EMBER|sang|052|Đèn vòng đáp (chạy 2)": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/397086afe525.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2666.23,
+    2115
+   ],
+   "room": "BEN-EMBER",
+   "lop": "sang",
+   "nhip": [
+    1,
+    6,
+    2
+   ],
+   "mon": 38
+  },
+  "BEN-EMBER|sang|053|Đèn vòng đáp (chạy 2)": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/de66b2385f87.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2561.23,
+    2111
+   ],
+   "room": "BEN-EMBER",
+   "lop": "sang",
+   "nhip": [
+    0,
+    6,
+    2
+   ],
+   "mon": 38
+  },
+  "BEN-EMBER|sang|054|Đèn vòng đáp (chạy 2)": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/2b0944582b6d.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2741.23,
+    2115
+   ],
+   "room": "BEN-EMBER",
+   "lop": "sang",
+   "mon": 38
+  },
+  "BEN-EMBER|L1|055|Vách điện, khung trên [4x0,9 cao 0,75]": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/6a5bef6a90ce.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2869.23,
+    2669
+   ],
+   "room": "BEN-EMBER",
+   "lop": "L1",
+   "mon": 39,
+   "foot": [
+    [
+     3.29,
+     39.97
+    ],
+    [
+     7.29,
+     39.97
+    ],
+    [
+     7.29,
+     40.87
+    ],
+    [
+     3.29,
+     40.87
+    ]
+   ],
+   "h": 0.75
+  },
+  "BEN-EMBER|L1|056|Cẩu dỡ hàng, thân trên [1,3x1,3 cao 2,7]": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/88416cb4395c.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2071.23,
+    2299
+   ],
+   "room": "BEN-EMBER",
+   "lop": "L1",
+   "mon": 40,
+   "foot": [
+    [
+     5.64,
+     31.46
+    ],
+    [
+     6.94,
+     31.46
+    ],
+    [
+     6.94,
+     32.76
+    ],
+    [
+     5.64,
+     32.76
+    ]
+   ],
+   "h": 2.7
+  },
+  "BEN-EMBER|L1|057|Cẩu dỡ hàng, tay cẩu [2,4x0,9 cao 2,1]": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/769d9ce3f0d7.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2294.23,
+    2220
+   ],
+   "room": "BEN-EMBER",
+   "lop": "L1",
+   "mon": 41,
+   "foot": [
+    [
+     3.44,
+     32.58
+    ],
+    [
+     5.84,
+     32.58
+    ],
+    [
+     5.84,
+     33.48
+    ],
+    [
+     3.44,
+     33.48
+    ]
+   ],
+   "h": 2.1
+  },
+  "BEN-EMBER|L1|058|Thang nâng, khung trên [1,9x1,85 cao 0,9]": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/6c3273c6dff3.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2995.23,
+    1844
+   ],
+   "room": "BEN-EMBER",
+   "lop": "L1",
+   "mon": 42,
+   "foot": [
+    [
+     -4.05,
+     33.32
+    ],
+    [
+     -2.15,
+     33.32
+    ],
+    [
+     -2.15,
+     35.17
+    ],
+    [
+     -4.05,
+     35.17
+    ]
+   ],
+   "h": 0.9
+  },
+  "BEN-EMBER|L1|059|Trụ cửa khí bắc [0,76x0,76 cao 1,3]": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/9acf58bb2d11.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2962.23,
+    2211
+   ],
+   "room": "BEN-EMBER",
+   "lop": "L1",
+   "mon": 43,
+   "foot": [
+    [
+     -0.09,
+     37.94
+    ],
+    [
+     0.67,
+     37.94
+    ],
+    [
+     0.67,
+     38.7
+    ],
+    [
+     -0.09,
+     38.7
+    ]
+   ],
+   "h": 1.3
+  },
+  "BEN-EMBER|L1|060|Trụ cửa khí nam [0,76x0,76 cao 1,3]": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/00e9e8e20f3b.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2603.23,
+    1957
+   ],
+   "room": "BEN-EMBER",
+   "lop": "L1",
+   "mon": 44,
+   "foot": [
+    [
+     -0.08,
+     33.25
+    ],
+    [
+     0.68,
+     33.25
+    ],
+    [
+     0.68,
+     34.01
+    ],
+    [
+     -0.08,
+     34.01
+    ]
+   ],
+   "h": 1.3
+  },
+  "BEN-EMBER|san|061|Khoang trạm sau 1": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/1260b453b93f.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    4452.23,
+    2223
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 45
+  },
+  "BEN-EMBER|san|062|Khoang trạm Cửa khí": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/94db2654da75.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    4043.23,
+    1906
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 46
+  },
+  "BEN-EMBER|san|063|Khoang trạm sau 3": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/795be0a71114.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    4438.23,
+    1372
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 47
+  },
+  "BEN-EMBER|san|064|Khoang trạm sau 4": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/b6a37fce7a03.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    4533.23,
+    1820
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 48
+  },
+  "BEN-EMBER|san|065|Ngưỡng cửa khí": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/5a62f7dab592.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2901.23,
+    2137
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 49
+  },
+  "BEN-EMBER|san|066|Mép bến nam": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/a99f6e1cfd06.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1664.23,
+    2382
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 50
+  },
+  "BEN-EMBER|san|067|Cụm D Thang nâng": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/a5244ceaa1a5.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    3074.23,
+    1844
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 51
+  },
+  "BEN-EMBER|san|068|Cụm D Thang nâng": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/35a722d2bab4.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    3050.23,
+    1698
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 51
+  },
+  "BEN-EMBER|san|069|Cụm C Băng và cổng quét": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/bc15feb3c265.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2655.23,
+    1924
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 52
+  },
+  "BEN-EMBER|san|070|Cụm C Băng và cổng quét": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/d74f25a1519e.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2645.23,
+    1828
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 52
+  },
+  "BEN-EMBER|san|071|Cụm E Trạm drone": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/b6737d775f8f.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    3442.23,
+    2143
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 53
+  },
+  "BEN-EMBER|san|072|Cụm E Trạm drone": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/4ce77368049a.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    3413.23,
+    2008
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 53
+  },
+  "BEN-EMBER|san|073|Cụm B Cẩu dỡ hàng": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/0216685bad51.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2319.23,
+    2299
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 54
+  },
+  "BEN-EMBER|san|074|Cụm B Cẩu dỡ hàng": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/bd836da4debf.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2163.23,
+    2081
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 54
+  },
+  "BEN-EMBER|san|075|Cụm F Nạp Oxy": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/b74b2b5bc0b4.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    3214.23,
+    2386
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 55
+  },
+  "BEN-EMBER|san|076|Cụm F Nạp Oxy": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/34def46e43f7.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    3187.23,
+    2243
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 55
+  },
+  "BEN-EMBER|san|077|Cụm A Hàng chờ": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/3ae75e23f525.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1801.23,
+    2318
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 56
+  },
+  "BEN-EMBER|san|078|Cụm A Hàng chờ": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/93af5f1aa510.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1819.23,
+    2253
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 56
+  },
+  "BEN-EMBER|san|079|Cụm G Vách điện và màn": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/7b3eadcf3bbd.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2869.23,
+    2670
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 57
+  },
+  "BEN-EMBER|san|080|Cụm G Vách điện và màn": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/61017bc7d0eb.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2836.23,
+    2458
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 57
+  },
+  "BEN-EMBER|san|081|Cụm H Bình khí và vòi hãm": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/d19f2e1d1ec8.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2527.23,
+    2978
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 58
+  },
+  "BEN-EMBER|san|082|Đường nối": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/12769f15f754.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    3439.23,
+    2665
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 59
+  },
+  "BEN-EMBER|san|083|Vòng đáp": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/fe06b9f231c1.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2738.23,
+    2112
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 60
+  },
+  "BEN-EMBER|san|084|Sàn bến": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/25ef4d9421d5.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    3440.23,
+    2713
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 61
+  },
+  "BEN-EMBER|san|085|Vỏ trạm phía nam": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/c1491bb82317.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    4533.23,
+    1377
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 62
+  },
+  "BEN-EMBER|san|086|Vỏ trạm phía nam": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/a34ea13f11cf.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    3509.23,
+    1377
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 62
+  },
+  "BEN-EMBER|san|087|Vỏ trạm phía nam": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/f98764ddeff2.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2485.23,
+    1377
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 62
+  },
+  "BEN-EMBER|san|088|Vỏ trạm phía nam": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/b698f67be0b4.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    4533.23,
+    353
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 62
+  },
+  "BEN-EMBER|san|089|Vỏ trạm phía nam": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/c16a8c297165.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    3509.23,
+    353
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 62
+  },
+  "BEN-EMBER|san|090|Vỏ trạm phía nam": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/1d8efbe23c92.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2485.23,
+    353
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 62
+  },
+  "BEN-EMBER|san|091|Tháp ăng ten": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/6dffbc571fee.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    4090.23,
+    3265
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 63
+  },
+  "BEN-EMBER|san|092|Nền trạm": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/526a0ef54727.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    4279.23,
+    1528
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 64
+  },
+  "BEN-EMBER|san|093|Giàn đỡ bến": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/a5082393a8ec.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    3420.23,
+    2112
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 65
+  },
+  "BEN-EMBER|san|094|Tấm pin và ống lớn": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/07b3fc5bb737.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    4533.23,
+    3312
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 66
+  },
+  "BEN-EMBER|san|095|Tấm pin và ống lớn": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/80f16fe8f170.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    3509.23,
+    3312
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 66
+  },
+  "BEN-EMBER|san|098|Tấm pin và ống lớn": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/57e3554feecb.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    4533.23,
+    2288
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 66
+  },
+  "BEN-EMBER|san|101|Tấm pin và ống lớn": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/da69834a5e92.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1461.23,
+    2288
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 66
+  },
+  "BEN-EMBER|san|102|Mạn Cradle và trời": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/264d2ddad2e9.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    4533.23,
+    3312
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 67
+  },
+  "BEN-EMBER|san|103|Mạn Cradle và trời": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/7742ce886c31.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    3509.23,
+    3312
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 67
+  },
+  "BEN-EMBER|san|104|Mạn Cradle và trời": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/916096cfa431.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2485.23,
+    3312
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 67
+  },
+  "BEN-EMBER|san|105|Mạn Cradle và trời": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/9a2c0ac70cd0.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1461.23,
+    3312
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 67
+  },
+  "BEN-EMBER|san|106|Mạn Cradle và trời": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/81afadb82447.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    4533.23,
+    2288
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 67
+  },
+  "BEN-EMBER|san|107|Mạn Cradle và trời": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/912e0eecd904.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    3509.23,
+    2288
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 67
+  },
+  "BEN-EMBER|san|108|Mạn Cradle và trời": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/e32d7645c70e.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2485.23,
+    2288
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 67
+  },
+  "BEN-EMBER|san|109|Mạn Cradle và trời": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/7cb1193da723.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1461.23,
+    2288
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 67
+  },
+  "BEN-EMBER|san|110|Mạn Cradle và trời": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/434aed9d6393.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    4533.23,
+    1264
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 67
+  },
+  "BEN-EMBER|san|111|Mạn Cradle và trời": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/2de87a20f8ad.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    3509.23,
+    1264
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 67
+  },
+  "BEN-EMBER|san|112|Mạn Cradle và trời": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/7d2c0da5f302.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    2485.23,
+    1264
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 67
+  },
+  "BEN-EMBER|san|113|Mạn Cradle và trời": {
+   "type": "room",
+   "file": "canh/BEN-EMBER/0606e16b36f0.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    1461.23,
+    1264
+   ],
+   "room": "BEN-EMBER",
+   "lop": "san",
+   "mon": 67
+  }
+ },
+ "use": {
+  "canh:wake": [
+   "BEN-EMBER|san|113|Mạn Cradle và trời",
+   "BEN-EMBER|san|112|Mạn Cradle và trời",
+   "BEN-EMBER|san|111|Mạn Cradle và trời",
+   "BEN-EMBER|san|110|Mạn Cradle và trời",
+   "BEN-EMBER|san|109|Mạn Cradle và trời",
+   "BEN-EMBER|san|108|Mạn Cradle và trời",
+   "BEN-EMBER|san|107|Mạn Cradle và trời",
+   "BEN-EMBER|san|106|Mạn Cradle và trời",
+   "BEN-EMBER|san|105|Mạn Cradle và trời",
+   "BEN-EMBER|san|104|Mạn Cradle và trời",
+   "BEN-EMBER|san|103|Mạn Cradle và trời",
+   "BEN-EMBER|san|102|Mạn Cradle và trời",
+   "BEN-EMBER|san|101|Tấm pin và ống lớn",
+   "BEN-EMBER|san|098|Tấm pin và ống lớn",
+   "BEN-EMBER|san|095|Tấm pin và ống lớn",
+   "BEN-EMBER|san|094|Tấm pin và ống lớn",
+   "BEN-EMBER|san|093|Giàn đỡ bến",
+   "BEN-EMBER|san|092|Nền trạm",
+   "BEN-EMBER|san|091|Tháp ăng ten",
+   "BEN-EMBER|san|090|Vỏ trạm phía nam",
+   "BEN-EMBER|san|089|Vỏ trạm phía nam",
+   "BEN-EMBER|san|088|Vỏ trạm phía nam",
+   "BEN-EMBER|san|087|Vỏ trạm phía nam",
+   "BEN-EMBER|san|086|Vỏ trạm phía nam",
+   "BEN-EMBER|san|085|Vỏ trạm phía nam",
+   "BEN-EMBER|san|084|Sàn bến",
+   "BEN-EMBER|san|083|Vòng đáp",
+   "BEN-EMBER|san|082|Đường nối",
+   "BEN-EMBER|san|081|Cụm H Bình khí và vòi hãm",
+   "BEN-EMBER|san|080|Cụm G Vách điện và màn",
+   "BEN-EMBER|san|079|Cụm G Vách điện và màn",
+   "BEN-EMBER|san|078|Cụm A Hàng chờ",
+   "BEN-EMBER|san|077|Cụm A Hàng chờ",
+   "BEN-EMBER|san|076|Cụm F Nạp Oxy",
+   "BEN-EMBER|san|075|Cụm F Nạp Oxy",
+   "BEN-EMBER|san|074|Cụm B Cẩu dỡ hàng",
+   "BEN-EMBER|san|073|Cụm B Cẩu dỡ hàng",
+   "BEN-EMBER|san|072|Cụm E Trạm drone",
+   "BEN-EMBER|san|071|Cụm E Trạm drone",
+   "BEN-EMBER|san|070|Cụm C Băng và cổng quét",
+   "BEN-EMBER|san|069|Cụm C Băng và cổng quét",
+   "BEN-EMBER|san|068|Cụm D Thang nâng",
+   "BEN-EMBER|san|067|Cụm D Thang nâng",
+   "BEN-EMBER|san|066|Mép bến nam",
+   "BEN-EMBER|san|065|Ngưỡng cửa khí",
+   "BEN-EMBER|san|064|Khoang trạm sau 4",
+   "BEN-EMBER|san|063|Khoang trạm sau 3",
+   "BEN-EMBER|san|062|Khoang trạm Cửa khí",
+   "BEN-EMBER|san|061|Khoang trạm sau 1",
+   "BEN-EMBER|L1|060|Trụ cửa khí nam [0,76x0,76 cao 1,3]",
+   "BEN-EMBER|L1|059|Trụ cửa khí bắc [0,76x0,76 cao 1,3]",
+   "BEN-EMBER|L1|058|Thang nâng, khung trên [1,9x1,85 cao 0,9]",
+   "BEN-EMBER|L1|057|Cẩu dỡ hàng, tay cẩu [2,4x0,9 cao 2,1]",
+   "BEN-EMBER|L1|056|Cẩu dỡ hàng, thân trên [1,3x1,3 cao 2,7]",
+   "BEN-EMBER|L1|055|Vách điện, khung trên [4x0,9 cao 0,75]",
+   "BEN-EMBER|sang|054|Đèn vòng đáp (chạy 2)",
+   "BEN-EMBER|sang|053|Đèn vòng đáp (chạy 2)",
+   "BEN-EMBER|sang|052|Đèn vòng đáp (chạy 2)",
+   "BEN-EMBER|sang|051|Đèn vòng đáp (chạy 2)",
+   "BEN-EMBER|sang|050|Đèn vòng đáp (chạy 2)",
+   "BEN-EMBER|sang|049|Đèn vòng đáp (chạy 2)",
+   "BEN-EMBER|sang|048|Đèn vòng đáp (chạy 2)",
+   "BEN-EMBER|sang|047|Đèn mép sàn, đường nối",
+   "BEN-EMBER|sang|046|Vòng LED cửa khí (chạy 2)",
+   "BEN-EMBER|sang|045|Vòng LED cửa khí (chạy 2)",
+   "BEN-EMBER|sang|044|Vòng LED cửa khí (chạy 2)",
+   "BEN-EMBER|sang|043|Vòng LED cửa khí (chạy 2)",
+   "BEN-EMBER|sang|042|Vòng LED cửa khí (chạy 2)",
+   "BEN-EMBER|sang|041|Đèn cửa khí",
+   "BEN-EMBER|sang|040|Đèn Mép bến nam",
+   "BEN-EMBER|sang|039|Cửa sổ trạm",
+   "BEN-EMBER|sang|038|Đèn Cụm A Hàng chờ",
+   "BEN-EMBER|sang|037|Đèn Cụm B Cẩu dỡ hàng",
+   "BEN-EMBER|sang|036|Màn cổng quét (chạy 2)",
+   "BEN-EMBER|sang|035|Màn cổng quét (chạy 2)",
+   "BEN-EMBER|sang|034|Màn cổng quét (chạy 2)",
+   "BEN-EMBER|sang|033|Màn cổng quét (chạy 2)",
+   "BEN-EMBER|sang|032|Màn cổng quét (chạy 2)",
+   "BEN-EMBER|sang|031|Đèn Cụm C Băng và cổng quét",
+   "BEN-EMBER|sang|030|Đèn Cụm D Thang nâng",
+   "BEN-EMBER|sang|029|Đèn Cụm E Trạm drone",
+   "BEN-EMBER|sang|028|Đèn Cụm F Nạp Oxy",
+   "BEN-EMBER|sang|027|Màn điều khiển (chạy 3)",
+   "BEN-EMBER|sang|026|Màn điều khiển (chạy 3)",
+   "BEN-EMBER|sang|025|Màn điều khiển (chạy 3)",
+   "BEN-EMBER|sang|024|Màn điều khiển (chạy 3)",
+   "BEN-EMBER|sang|023|Đèn Cụm G Vách điện và màn",
+   "BEN-EMBER|sang|022|Đèn Cụm H Bình khí và vòi hãm",
+   "BEN-EMBER|sang|021|Đèn cẩu (chớp 3)",
+   "BEN-EMBER|sang|020|Đèn tháp 1 (chớp 4)",
+   "BEN-EMBER|sang|019|Đèn tháp 2 (chớp 5)",
+   "BEN-EMBER|sang|018|Đèn tháp 3 (chớp 3)",
+   "BEN-EMBER|sang|017|Đèn tháp 4 (chớp 4)",
+   "BEN-EMBER|sang|016|Cửa sổ Cradle lạnh 1",
+   "BEN-EMBER|sang|015|Cửa sổ Cradle lạnh 2",
+   "BEN-EMBER|sang|014|Cửa sổ Cradle lạnh 3",
+   "BEN-EMBER|sang|013|Cửa sổ Cradle ấm",
+   "BEN-EMBER|L0|012|Dầm giàn phía bắc 3",
+   "BEN-EMBER|L0|011|Dầm giàn phía bắc 2",
+   "BEN-EMBER|L0|010|Dầm giàn phía bắc 1",
+   "BEN-EMBER|L0|009|Dầm giàn phía nam 6",
+   "BEN-EMBER|L0|008|Dầm giàn phía nam 5",
+   "BEN-EMBER|L0|007|Dầm giàn phía nam 4",
+   "BEN-EMBER|L0|006|Dầm giàn phía nam 3",
+   "BEN-EMBER|L0|005|Dầm giàn phía nam 2",
+   "BEN-EMBER|L0|004|Dầm giàn phía nam 1",
+   "BEN-EMBER|L0|003|Dầm giàn phía trạm 4",
+   "BEN-EMBER|L0|002|Dầm giàn phía trạm 3",
+   "BEN-EMBER|L0|001|Dầm giàn phía trạm 2",
+   "BEN-EMBER|L0|000|Dầm giàn phía trạm 1"
+  ]
+ }
+}

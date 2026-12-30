@@ -17,7 +17,8 @@ export const CANH = {
     { ...c('VO_EMB_08', 'Trạm Ember', 'Buồng ngủ đông đã mở. Chào mừng trở lại.'), giay: 2.7 },
     { ...c('VO_EMB_09', 'Trạm Ember', 'Đang kết nối với tàu mẹ Cradle.'), giay: 2.4 },
     { ...c('VO_EMB_10', 'Trạm Ember', 'Không có tín hiệu.'), giay: 3.3, lang: 2 },
-    { ...c('VO_EMB_11', 'Trạm Ember', 'Neo đã hỏng. Trạm đang trôi.'), giay: 2.3 },
+    { ...c('VO_EMB_15', 'Trạm Ember', 'Vòi hãm hỏng. Trạm đang xoay.'), giay: 2.4 },
+    { ...c('VO_EMB_16', 'Trạm Ember', 'Việc cần làm ngay: sửa vòi hãm. Đồ ở ngoài cửa khí.'), giay: 4 },
   ],
   'C1.2': [], // cảnh không chữ, dựng ở ui/man/neo.mjs
   'C1.4': [

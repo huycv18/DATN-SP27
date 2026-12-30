@@ -1,0 +1,63 @@
+{
+ "pxPerU": 108,
+ "san": [
+  3.9,
+  3.8
+ ],
+ "tran": [
+  7,
+  -615
+ ],
+ "canh": {
+  "file": "tron-canh.webp",
+  "co": 0.5
+ },
+ "lop": {
+  "sau": {
+   "file": "khi-sau.webp",
+   "anchor": [
+    166,
+    738
+   ],
+   "co": [
+    346,
+    123
+   ]
+  },
+  "truoc": {
+   "file": "khi-truoc.webp",
+   "anchor": [
+    116,
+    615
+   ],
+   "co": [
+    244,
+    86
+   ]
+  },
+  "den": {
+   "file": "khi-den.webp",
+   "anchor": [
+    104,
+    697
+   ],
+   "co": [
+    222,
+    159
+   ],
+   "cong": true
+  },
+  "cam": {
+   "file": "khi-cam.webp",
+   "anchor": [
+    244,
+    816
+   ],
+   "co": [
+    562,
+    617
+   ],
+   "cong": true
+  }
+ }
+}

@@ -52,7 +52,7 @@ D-TRADE-01,A · Automatic Production,"Production Method: Fabricator tự chế t
 D-TRADE-02,A · One at a Time,"Production Capacity: Một máy, một sản phẩm đang chế tạo tại một thời điểm.",CHỐT,R05 — Decision Register,LOCKED
 D-TRADE-03,Dedicated Fabricator,"Production Facility: Fabricator ở cảng, tách Workshop; không bắt buộc mọi nguyên liệu đi qua Workshop.",CHỐT,R05 — Decision Register,LOCKED
 D-TRADE-04,A · FIFO,Production Queue: Thứ tự sản xuất theo đơn đến trước; điều phối lại nhu cầu khi giao hàng cùng loại.,CHỐT,R05 — Decision Register,LOCKED
-D-TRADE-05,Khi tàu đặt hàng,Patience Start: Không bắt đầu đồng hồ kiên nhẫn từ buổi sáng; đề xuất đơn được đặt tại cửa neo.,CHỐT,R05 — Decision Register,LOCKED
+D-TRADE-05,Khi tàu đặt hàng,Patience Start: Không bắt đầu đồng hồ kiên nhẫn từ buổi sáng; đề xuất đơn được đặt tại cửa cập.,CHỐT,R05 — Decision Register,LOCKED
 D-TRADE-06,B · Finish In-progress,"Order Cancellation: Hủy yêu cầu chưa sản xuất khi không còn nhu cầu; hoàn thành sản phẩm đang chế tạo, giữ thành phẩm.",CHỐT,R05 — Decision Register,LOCKED
 D-TRADE-07,B · Product-specific,"Production Duration: Mỗi sản phẩm có thời gian riêng, chưa chốt số.",CHỐT,R05 — Decision Register,LOCKED
 D-TRADE-08,A · One Unit,"Order Quantity: Mỗi tàu một đơn chính, một đơn vị sản phẩm; có thể yêu cầu dịch vụ bổ sung.",CHỐT,R05 — Decision Register,LOCKED
@@ -69,7 +69,7 @@ D-TRADE-18,B · Phase-based,"Service Patience: Trước giao hàng, đồng hồ
 D-TRADE-19,B · Manual Rejection,Service Rejection: Có thể chủ động từ chối mà không phạt tiền/uy tín. Trước giao tiếp tục chờ hàng; sau giao tàu rời đi.,CHỐT,R05 — Decision Register,LOCKED
 D-TRADE-20,A · Hard Closing,"Closing Method: Hết giờ dừng bán, tàu rời cảng; không bắt đầu đơn mới. Thành phẩm giữ lại, nguyên liệu dư mất.",CHỐT,R05 — Decision Register,LOCKED
 D-TRADE-21,B · Interchangeable,Product Assignment: Giao hàng đúng loại cho bất kỳ tàu nào yêu cầu; FIFO sản xuất không ép FIFO giao.,CHỐT,R05 — Decision Register,LOCKED
-D-TRADE-22,B · U-shaped,"Port Layout: Ba cửa neo đối diện Fabricator và khu bảo trì, lối đi chung ở giữa.",CHỐT,R05 — Decision Register,LOCKED
+D-TRADE-22,B · U-shaped,"Port Layout: Ba cửa cập đối diện Fabricator và khu bảo trì, lối đi chung ở giữa.",CHỐT,R05 — Decision Register,LOCKED
 D-TRADE-23,A · Shared Capacity,Co-op Production: Không tăng tốc độ máy theo số người; phối hợp để khai thác công suất tốt hơn.,CHỐT,R05 — Decision Register,LOCKED
 D-TRADE-24,A · Recruitment,Crew Recruitment: Tuyển qua hệ thống liên lạc bằng Tally; tách khỏi cứu NPC cốt truyện.,CHỐT,R05 — Decision Register,LOCKED
 D-TRADE-25,B · Autonomous,"Crew Assignment: Nhân viên tự tìm công việc phù hợp kỹ năng, không yêu cầu người chơi đặt ưu tiên.",CHỐT,R05 — Decision Register,LOCKED

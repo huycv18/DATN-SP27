@@ -251,7 +251,7 @@ t('validate-gdd: bắt cụm phản diện cũ ở GDD và TSV Sheet, bỏ qua �
       const r = SC2.dung(goc), tam = r.muc.find((m) => m.khoa === 'COM-101');
       assert.equal(tam.nguon, 'công thức Ép tấm');
       assert.equal(tam.congthuc, '3 x Mảnh vỏ (10 giây)');
-      assert.equal(tam.dungcho, 'nâng cấp Bình Oxy bậc 1, Sửa khoang'); // bậc 2 và Hầm sâu (Sau MVP) bị lọc khỏi ô
+      assert.equal(tam.dungcho, 'nâng cấp Bình Oxy cấp 1, Sửa khoang'); // bậc 2 và Hầm sâu (Sau MVP) bị lọc khỏi ô
       assert.equal(r.muc.find((m) => m.khoa === 'RES-101').ten_en, 'Hull Shard Mk1'); // tên Anh lấy từ vat-pham.md
       assert.equal(tam.congthuc, '3 x Mảnh vỏ (10 giây)');
       const tabs = SC2.ghiTab(r.muc, new Map([['RES-101', 'Lời mẫu.']]));
@@ -273,6 +273,14 @@ t('validate-gdd: bắt cụm phản diện cũ ở GDD và TSV Sheet, bỏ qua �
       const e = SC2.kiem(muc, x).join('\n');
       for (const can of ['Thiếu lời: Vật phẩm / RES-101', 'Lời thừa', 'quá 200', 'chữ số: Moth', 'gạch dài: Kho', 'chấm phẩy: Tikko']) assert.ok(e.includes(can), 'thiếu bắt: ' + can);
       assert.equal(SC2.kiem(muc, null).length, 1);
+      assert.ok(SC2.kiem([{ ...muc[0], dungcho: 'UPG-TET-2' }], ok1).some((x) => x.startsWith('Còn mã thô "UPG-TET-2"')));
+    });
+    t('sinh-codex: tab có cột Phiên bản thì đọc cột, tab ra ít mục thì báo lỗi', () => {
+      w('Upgrade.tsv', [[...H, 'Phiên bản'], ['1', 'Bình Oxy', 'Loại', 'Chỉ là số', 'r', 'MVP'], ['', '', 'Cấp 1', 'Oxy 360 lên 480. 930 Tally', '', 'MVP'], ['', '', 'Cấp 2', 'Oxy 600. Giá chưa có. Sau MVP', '', 'Sau MVP']]);
+      const r = SC2.dung(goc), m = r.muc.find((x) => x.khoa === 'Bình Oxy');
+      assert.ok(m && m.dungcho.startsWith('Cấp 1:') && !m.dungcho.includes('Cấp 2'));
+      assert.equal(SC2.itMuc(r.muc).length, SC2.TABS.length);
+      assert.deepEqual(SC2.itMuc(r.muc, {}), []);
     });
   } finally { rmSync(goc, { recursive: true }); }
   function TABS_DEM(r, dem) { return SC2.TABS.map((tab) => dem(tab)); }
