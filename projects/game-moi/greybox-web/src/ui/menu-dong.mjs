@@ -107,7 +107,7 @@ export function menuDong({ rung = Math.random, gio = globalThis.requestAnimation
       const dai = 30 + 40 * h.p / 6.3;
       const duoi = Math.min(BINH.y1, y + dai);
       const q = g.createLinearGradient(x, y, x, duoi);
-      q.addColorStop(0, pha(M.hat, 0)); q.addColorStop(1, pha(M.hat, 0.6 * Math.min(1, len * 10, (0.6 - len) * 5)));
+      q.addColorStop(0, pha(M.hat, 0)); q.addColorStop(0.67, pha(M.hat, 0.6 * Math.min(1, len * 10, (0.6 - len) * 5))); q.addColorStop(1, pha(M.hat, 0)); // hai đầu mờ, đậm nhất ở một phần ba từ dưới lên
       g.fillStyle = q; g.fillRect(x, y, h.r > 2.5 ? 4 : 3, duoi - y);
     });
     g.globalCompositeOperation = 'source-over';
