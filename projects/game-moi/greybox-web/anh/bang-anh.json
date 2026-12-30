@@ -727,6 +727,12 @@
    "pxPerU": 216,
    "anchorUp": 184
   },
+  "ngam-nho-cam": {
+   "type": "sprite",
+   "file": "ngam-nho-cam.webp",
+   "pxPerU": 216,
+   "anchorUp": 128
+  },
   "phao-thuong": {
    "type": "sprite",
    "file": "phao-thuong.webp",
@@ -34275,6 +34281,9 @@
   ],
   "ngam-cam": [
    "ngam-cam"
+  ],
+  "ngam-nho-cam": [
+   "ngam-nho-cam"
   ],
   "phao-thuong": [
    "phao-thuong"

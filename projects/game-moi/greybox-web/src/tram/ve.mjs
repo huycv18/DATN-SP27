@@ -2,6 +2,7 @@
 import { SCREEN_W, SCREEN_H, PX_U, createCamera } from '../core/camera.mjs';
 import { DT } from '../core/loop.mjs';
 import { giuNguoi, veNguoi, hinhNguoi } from '../render/nguoi.mjs';
+import { veSangPhong } from '../render/sang-phong.mjs';
 import { bongNguoi } from '../render/bong-hinh.mjs';
 import { cylinder } from '../render/khoi.mjs';
 import { tam } from '../render/bat.mjs';
@@ -586,6 +587,8 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
     // shortcut: đèn của đồ đứng trước Ingrid, Linh bị hụt đúng trong bóng người đó, khi nào thấy lỗ thì trừ hình món đó khỏi mặt nạ.
     giuNguoi(ctx, g, cong, biChe, nguoi.map((n) => n.hinh));
   }
+  const sp = ctx.render.sangPhong;
+  if (sp) veSangPhong(g, cam, sp, time - sp.luc, giamChuyenDong()); // khoang vừa sửa xong
   sauCanh?.();
 
   const [cx, cy] = tren(sangTranh(me).x, sangTranh(me).y);

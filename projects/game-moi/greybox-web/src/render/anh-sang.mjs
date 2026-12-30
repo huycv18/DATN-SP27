@@ -1,6 +1,8 @@
 // Khối sáng, khối tối, nguồn sáng và bóng đổ (GD-120, bản thử ba nơi). Bản đồ sáng vẽ ở cỡ nhỏ rồi nhân lên cảnh.
 // Hai lượt: bong() ngay sau khi vẽ sàn nên bóng chỉ nằm trên sàn, phu() sau khi vẽ xong cảnh và trước lớp Ánh sáng của tranh.
 // Số ở SceneLight.csv, LightSource.csv và LightFlicker.csv (tám kiểu đèn), nơi chưa có dòng thì vẽ như cũ. Tắt nhanh: ctx.render.anhSang = false (bảng F8).
+import { nocPhong } from '../tram/ve.mjs';
+import { cuaPhong, lucToi } from './sang-phong.mjs';
 import { SCREEN_W, SCREEN_H } from '../core/camera.mjs';
 import { createBongHinh } from './bong-hinh.mjs';
 import { hexToRgb } from './mau.mjs';
@@ -203,13 +205,14 @@ export function createAnhSang({ g, ctx, makeCanvas, itNhay }) {
       return [d.id, m.nhip && !duoc(d, r, m.nhip, time) ? { k: m.nghi } : m];
     }));
     const prof = cam ? profilesOf(ctx.data, ctx.params) : {};
-    const den = ds.flatMap((s) => s.den.map((d, i) => {
+    const quet = (id) => { const kh = id.split('-')[0], { dinh } = nocPhong(kh, kh); return [dinh, cuaPhong(dinh, nocPhong('HUB', 'HUB').dinh)]; };
+    const den = ds.flatMap((s) => s.den.map((d) => {
       const { k: song, chap = null } = song_.get(d.id);
       const troi = d.lop && s.neo && cam ? 1 - (prof[d.lop]?.Parallax ?? 1) : 0; // đèn gắn vào hình lớp sâu thì trôi cùng lớp đó
       const [x, z] = [d.x + (troi ? troi * (cam.x - s.neo.x) : 0), d.z + (troi ? troi * (cam.z - s.neo.z) : 0)];
       if (chap !== null && chapCu.get(d.id) !== chap) { chapCu.set(d.id, chap); if (s.phan > 0.5 && d.kieu !== 'FarFlash') for (let n = d.kieu === 'Flash' ? 3 : 1; n; n--) ctx.events?.emit('light:spark', { x, z, h: d.h }); } // dây đứt văng nhiều tia hơn bóng đèn chập
       // Vừa sửa xong: đèn bật lần lượt trong 1,5 giây, mỗi cái nháy một lần rồi đứng.
-      const bat = tt.sua?.id === s.id ? (time - tt.sua.luc) - (i / s.den.length) * 1.2 : 9;
+      const bat = tt.sua?.id === s.id ? (time - tt.sua.luc) - lucToi(...quet(s.id), x, z) : 9; // đèn gần cửa bật trước, đúng lúc vệt sáng đi tới
       const k = song * theoBoss(d) * (bat >= 0.3 ? 1 : bat <= 0 ? 0 : itNhay() ? bat / 0.3 : bat < 0.1 ? 0.7 : bat < 0.16 && duoc({ id: `${d.id}:bat` }, null, `${tt.sua.luc}:0`, time) ? 0.2 : 1);
       const am = d.kieu === 'Dying' && d.mau[0] > d.mau[2] ? (1 - song) * 0.4 : 0; // đèn ấm sắp tắt thì ngả đỏ sẫm
       return { ...d, noi: s.id, x, z, mau: am ? d.mau.map((v, j) => Math.round(lerp(v, [168, 82, 44][j], am))) : d.mau, manh: d.manh * s.phan * (1 + 0.15 * dem * (s.nang && d.kieu !== 'FarFlash' ? 1 : 0)), bong: d.bong * s.phan * Math.min(1, k), k, phan: s.phan };
