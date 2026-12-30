@@ -13,6 +13,7 @@ export const SANG_BINH = [484, 2, 115, 135, 1082, 328, 0, 0, 4];
 export const TAT = [[2, 2, 480, 244, 1210, 790, 0, 0, 0.5], [84, 372, 88, 68, 1038, 568, 0, 0, 0.5], [174, 372, 80, 68, 1856, 736, 0, 0, 0.5], [416, 372, 84, 40, 996, 750, 0, 0, 0.5], [502, 372, 36, 36, 1056, 608, 0, 0, 0.5], [540, 372, 64, 32, 1786, 774, 0, 0, 0.5], [548, 248, 212, 104, 1016, 690, 0, 0, 0.5]];
 export const CHO_TIA = [[1122, 397, 215], [1028, 454, 270], [1150, 424, 200], [1478, 418, 340], [1823, 436, 250], [1822, 470, 250], [1094, 520, 180], [1146, 800, 160]]; // x, y, hướng bắn (độ, chiều kim đồng hồ)
 const BINH = { x0: 1158, y0: 400, x1: 1466, y1: 776 }; // lòng bình
+const KINH = [[1226, 34, 0.24], [1418, 16, 0.18]]; // vệt phản chiếu trên mặt kính: tâm x, nửa rộng, độ sáng
 export const VUNG = [940, 240, 980, 700]; // x, y, rộng, cao trên tranh: bình, các đèn và chỗ tóe lửa
 const TRAN_DIEM = 4e6; // điểm ảnh tối đa, cho máy yếu
 /** Số điểm canvas trên một px tranh. cssW: bề ngang vùng VUNG đang hiện, px CSS. Không bao giờ dưới 1,5 lần cỡ CSS (máy 1x thì 1 lần). */
@@ -95,8 +96,24 @@ export function menuDong({ rung = Math.random, gio = globalThis.requestAnimation
         buom(BUOM_XA, 0, 0, tinh ? 0 : 0.17 * Math.sin(t * (7 + i) + i));
         g.restore();
       });
+      BUOM.forEach((con, i) => buom(con, tinh ? 0 : 5 * Math.sin(t * 0.6 + i * 2.1), tinh ? 0 : 8 * Math.sin(t * 0.9 + i * 2.4), tinh ? 0 : 0.15 * Math.sin(t * (3.2 + 0.5 * i) + i * 1.9)));
+      // Con vật ở trong bình: nước, khói và ánh kính của chính tranh nền phủ lên trên nó, càng gần đáy càng đục. Bọt và vệt kính vẽ sau nên nằm phía trước.
+      const nen = c.previousElementSibling;
+      if (nen?.naturalWidth) {
+        const [x, y, w, h] = [BINH.x0, BINH.y0, BINH.x1 - BINH.x0, BINH.y1 - BINH.y0];
+        g.globalCompositeOperation = 'source-atop';
+        g.globalAlpha = 0.36;
+        g.drawImage(nen, x, y, w, h, x, y, w, h);
+        g.globalAlpha = 1;
+      }
     }
     g.globalCompositeOperation = 'lighter';
+    for (const [x, w, a] of KINH) { // bầu dục dài, mờ dần cả bốn phía
+      g.save();
+      g.translate(x, (BINH.y0 + BINH.y1) / 2); g.scale(w, (BINH.y1 - BINH.y0) / 2);
+      quang(0, 0, 1, M.hat, a);
+      g.restore();
+    }
     hat.forEach((h, i) => {
       const vet = i % 3 === 0; // một phần ba là vệt năng lượng bốc lên, còn lại là bụi sáng
       const len = (h.y + (t * h.v * (vet ? 2 : 1)) / (BINH.y1 - BINH.y0)) % 1; // 0 đáy bình, 1 nắp
@@ -112,7 +129,6 @@ export function menuDong({ rung = Math.random, gio = globalThis.requestAnimation
     });
     g.globalCompositeOperation = 'source-over';
     if (coHinh) {
-      BUOM.forEach((con, i) => buom(con, tinh ? 0 : 5 * Math.sin(t * 0.6 + i * 2.1), tinh ? 0 : 8 * Math.sin(t * 0.9 + i * 2.4), tinh ? 0 : 0.15 * Math.sin(t * (3.2 + 0.5 * i) + i * 1.9)));
       if (!tinh) TAT.forEach((o, i) => dan(o, i ? Math.min(0.8, Math.max(0, lapLoe(i, t * 0.7) - 0.45) * 2.5) : 0.18 + 0.17 * lapLoe(1, t)));
     }
     g.globalCompositeOperation = 'lighter';
