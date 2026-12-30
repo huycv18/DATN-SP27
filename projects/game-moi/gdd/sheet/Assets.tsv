@@ -55,7 +55,7 @@ STT	Asset Name	Phiên bản	Priority	Link	Note
 54	Kit chunk Vành đai ngoài: vỏ tàu, thiên thạch, cáp, ống, mảnh nối giấu ranh chunk	MVP	Highest		Nguồn: map.md mục 7. Chunk là cách xếp kit, không vẽ tranh riêng. Ba khu Gần, Giữa, Xa đổi mật độ và tint, không vẽ thêm
 55	Kit nội thất Seed Station cho Station Cinder (hành lang, khoang ngủ đông, khoang máy, khoang lái)	MVP	High		Nguồn: map.md mục 7 và 2.10.1. Sau MVP dùng lại cho các xác Seed Station khác, đổi cách ghép, màu và mức hư hại
 56	Cửa và vật cản Cinder: cửa khóa nguồn, cửa khoang máy (đóng, rung, mở), vách sập có khe nhìn qua	MVP	High		Nguồn: map.md mục 7 và 2.10.1. Hai cửa chung khung, khác khóa và đèn
-57	Mốc cố định: Ember nhìn từ ngoài, Ember Mooring, bóng xác Station Cinder và đèn nháy	MVP	Highest		Nguồn: map.md mục 7 và 2.1. Ghép từ kit, chỉ vẽ thêm silhouette lớn
+57	Mốc cố định: Ember nhìn từ ngoài, Ember Doorstep, bóng xác Station Cinder và đèn nháy	MVP	Highest		Nguồn: map.md mục 7 và 2.1. Ghép từ kit, chỉ vẽ thêm silhouette lớn
 58	Hazard Mảnh trôi, Cáp chập, Ống xì kèm báo trước và chỉ báo mép màn hình	MVP	Highest		Nguồn: map.md mục 7 và 2.3. Mảnh trôi dùng mảnh của kit, điện dùng lại Arc Eel. Chỉ báo mép dùng chung với đòn từ ngoài màn
 59	Rạn vụn: tường mảnh vỡ dày chặn dải chưa mở	MVP	Medium		Nguồn: map.md mục 7. Xếp chồng mảnh của kit, khe chớp khi mở dải là Sau MVP
 60	Recovery Corridor: hai hàng đèn dẫn của trạm dọc rìa gần	MVP	Highest		Nguồn: map.md mục 7 và 2.5. Một đèn lặp dọc rìa, màu ấm của trạm, khác hẳn đèn xác tàu
@@ -68,13 +68,13 @@ STT	Asset Name	Phiên bản	Priority	Link	Note
 67	Kit thiên thạch 6 hình: 4 vật cản cỡ 1 đến 4 u, 1 vân quặng, 1 thiên thạch xa	MVP	High		Nguồn: do-sau-thi-giac.md mục 7. Lớp 0 và lớp 2 dùng lại hình lớp 1
 68	Sinh vật cảnh lớp sâu dùng lại sprite Driftlife	MVP	Low		Nguồn: do-sau-thi-giac.md mục 7. Không vẽ mới, tô bóng tối và làm nhòe. Sinh vật khổng lồ lớp 4 để Sau MVP
 69	Đọc hình khi có lớp sâu: viền slot nét đứt, vòng tầm bay dưới chân	MVP	High		Nguồn: nguoi-choi.md mục 7, do-sau-thi-giac.md mục 7. Vẽ bằng shader và vài hình đơn giản
-70	Trạm cụm module: trung tâm kết nối và 8 chức năng (Buồng ngủ đông, Cửa khí, Kho, Khoang neo, Xưởng, Khoang liên lạc và Shop, Cảng, Động cơ chính), mỗi phòng 2 trạng thái Hỏng và Hoạt động	MVP	Highest		Nguồn: tram-va-cang.md mục 7 và Bố cục trạm. Một bộ kit sàn, vách, cửa dùng chung cho các phòng, khác đồ đạc. Hỏng là cùng kit tối, lạnh, thêm mảnh vỡ. Kit dùng lại nội thất Seed Station khi được
-71	Đồ đạc trạm: kho, máy neo, bàn liên lạc và quầy Shop, buồng ngủ đông, cửa khí, cửa sổ nhìn ra bãi vỡ, vách bịt chỗ nối chưa mở	MVP	High		Nguồn: tram-va-cang.md mục Bố cục trạm và mục 7. Nền cửa sổ dùng lại kit ngoài không gian
+70	Trạm cụm module: trung tâm kết nối và 8 chức năng (Buồng ngủ đông, Cửa khí, Kho, Khoang hãm xoay, Xưởng, Khoang liên lạc và Shop, Cảng, Động cơ chính), mỗi phòng 2 trạng thái Hỏng và Hoạt động	MVP	Highest		Nguồn: tram-va-cang.md mục 7 và Bố cục trạm. Một bộ kit sàn, vách, cửa dùng chung cho các phòng, khác đồ đạc. Hỏng là cùng kit tối, lạnh, thêm mảnh vỡ. Kit dùng lại nội thất Seed Station khi được
+71	Đồ đạc trạm: kho, cụm vòi hãm, bàn liên lạc và quầy Shop, buồng ngủ đông, cửa khí, cửa sổ nhìn ra bãi vỡ, vách bịt chỗ nối chưa mở	MVP	High		Nguồn: tram-va-cang.md mục Bố cục trạm và mục 7. Nền cửa sổ dùng lại kit ngoài không gian
 72	Động cơ chính: 5 phần sáng dần (MVP bật phần đầu)	MVP	Medium		Nguồn: tram-va-cang.md mục 7. Vẽ một lần cả 5 phần, bật tắt bằng đèn
 73	Khoang sáng lại khi sửa xong: đèn bật từng dãy, người phụ trách đứng trong	MVP	Medium		Nguồn: tram-va-cang.md mục 7b, cot-truyen.md mục 7. Làm bằng ánh sáng và hiệu ứng, không vẽ trạng thái thứ ba
-74	Tàu Loose Bolt (tàu gom phế liệu của Tikko) và Tàu vội: vào, đậu, rời	MVP	High		Nguồn: tram-va-cang.md mục 7. Một thân mỗi tàu, Tàu vội có vài biến thể màu. Vào, đậu, rời làm bằng di chuyển và kẹp neo, dáng đọc được khi thu nhỏ
+74	Tàu Loose Bolt (tàu gom phế liệu của Tikko) và Tàu vội: vào, đậu, rời	MVP	High		Nguồn: tram-va-cang.md mục 7. Một thân mỗi tàu, Tàu vội có vài biến thể màu. Vào, đậu, rời làm bằng di chuyển và kẹp cập, dáng đọc được khi thu nhỏ
 75	Chân dung thương nhân Tikko và khách Tàu vội	MVP	High		Nguồn: ux-ui.md mục 7. Dùng lại biểu cảm của rig
-76	3 dock xếp chữ U: kẹp neo mở, đóng, kẹt có đèn đỏ và hình khóa	MVP	Highest		Nguồn: tram-va-cang.md mục 7 và Mở lại khóa neo. Vẽ một dock, xoay và lật cho ba vị trí. Trạng thái kẹt dùng cho việc Dock Reset
+76	3 dock xếp chữ U: kẹp cập mở, đóng, kẹt có đèn đỏ và hình khóa	MVP	Highest		Nguồn: tram-va-cang.md mục 7 và Mở lại khóa cập. Vẽ một dock, xoay và lật cho ba vị trí. Trạng thái kẹt dùng cho việc Dock Reset
 77	Fabricator (chờ đơn, đang chế, thiếu chỗ quầy, khay đầy, nóng, quá nhiệt) và quầy thành phẩm 3 chỗ	MVP	Highest		Nguồn: tram-va-cang.md mục 7 và Bố cục cảng. Một thân máy, đổi màu theo nhiệt, thêm biểu tượng cho từng lý do dừng, khói và hơi bằng hiệu ứng
 78	Hiệu ứng giao hàng: thành phẩm bay khỏi tay vào tàu, bong bóng đơn, vạch kiên nhẫn trên tàu, Tally và tip bay lên	MVP	Highest		Nguồn: tram-va-cang.md mục 7 và Giao hàng, ux-ui.md mục 2.11
 79	Giao sai: tàu lắc nhẹ, bong bóng nháy lại món đúng. Tàu rời chưa giao: bong bóng vỡ	MVP	Medium		Nguồn: tram-va-cang.md mục 7b
@@ -96,7 +96,7 @@ STT	Asset Name	Phiên bản	Priority	Link	Note
 95	Bộ glyph phím: bàn phím, Xbox, PlayStation	MVP	High		Nguồn: ux-ui.md mục 7
 96	Nút Bỏ qua cảnh luôn hiện ở góc	MVP	Medium		Nguồn: ux-ui.md mục 7
 97	Biểu tượng trạng thái mạng đồng đội (ổn, trễ, đang Giữ chỗ) và thông báo host thoát, lệch phiên bản	MVP	High		Nguồn: ky-thuat.md mục 7
-98	Cảnh truyện chương 1: Tỉnh dậy (buồng mở, hơi lạnh), Neo trạm, buồng về trạm, đánh thức người vớt, manh mối của Tikko, hạ Scrapmaw	MVP	Medium		Nguồn: cot-truyen.md mục 7. Dựng trong engine bằng kit trạm, rig và hộp thoại, không vẽ tranh cảnh
+98	Cảnh truyện chương 1: Tỉnh dậy (buồng mở, hơi lạnh), Hãm xoay trạm, buồng về trạm, đánh thức người vớt, manh mối của Tikko, hạ Scrapmaw	MVP	Medium		Nguồn: cot-truyen.md mục 7. Dựng trong engine bằng kit trạm, rig và hộp thoại, không vẽ tranh cảnh
 99	Vật manh mối (thẻ tên, bản tin, nhật ký, mảnh lõi dẫn đường): phát sáng nhẹ, dấu riêng dùng chung, mục Sổ tay	MVP	Medium		Nguồn: cot-truyen.md mục 7, map.md mục 2.10.1
 100	Cảnh tàu đầu tiên cập bến lệch và sóng của Lantern (đèn khoang liên lạc nhấp theo giọng)	MVP	Medium		Nguồn: cot-truyen.md mục 7. Dùng tàu Loose Bolt và phòng liên lạc có sẵn
 101	Hộp thoại truyện 2 dòng có tên và chân dung, dòng radio mép màn hình, lời bong bóng, Sổ tay 3 phần	MVP	High		Nguồn: cot-truyen.md mục 7. Màn cảnh truyện và Sổ tay ở ux-ui.md
@@ -126,7 +126,7 @@ STT	Asset Name	Phiên bản	Priority	Link	Note
 125	Cảnh cuộc bắt cóc ở Veyl Waypost (tàu của Ilsume bị áp mạn, kén thoát hiểm bị kéo đi, Maro lộ mặt qua radio) và cảnh Sevra gỡ mạng che khi kén về Ember	Sau MVP	Low		Nguồn: cot-truyen.md mục 7
 126	Cảnh vào Vành đai trong và Vùng trung tâm lần đầu (trạm đèn sáng, bóng cỗ máy lớn)	Sau MVP	Low		Nguồn: cot-truyen.md mục 7
 127	Cảnh Cryo Deck của Cradle và cảnh không có gì ở đó (khoang dẫn đường, chỗ Solace trống)	Sau MVP	Low		Nguồn: cot-truyen.md mục 7
-128	Cảnh rời neo và cảnh ngoài bãi vỡ (bầu trời sao sạch), màn hình tên game	Sau MVP	Low		Nguồn: cot-truyen.md mục 7
+128	Cảnh lên đường và cảnh ngoài bãi vỡ (bầu trời sao sạch), màn hình tên game	Sau MVP	Low		Nguồn: cot-truyen.md mục 7
 129	Sevra Ilvane trạng thái bỏ mạng (lớp phủ thứ hai trên rig của Ilsume, huy hiệu nhà Ilvane, 5 biểu cảm)	Sau MVP	Low		Nguồn: ho-so-nhan-vat.md mục 7
 130	Containment Gun: sprite cầm tay, icon, hiệu ứng	Sau MVP	Low		Nguồn: vat-pham.md mục 2.4, combat-driftlife.md mục 2.7
 131	Thuyền viên thuê trong cảng	Sau MVP	Low		Nguồn: tram-va-cang.md mục Thuyền viên thuê. Dùng lại rig nhân loại và rig Oru
