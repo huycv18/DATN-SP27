@@ -1,7 +1,7 @@
 // GD-208: cửa tròn dưới sàn bến và đèn dẫn.
 import { test, assert } from './khung.mjs';
 import { buocCua, cuaMoi, choCua } from '../src/player/cua-tron.mjs';
-import { denDan, denSang, LOP_BO } from '../src/render/cua-tron.mjs';
+import { denDan, denSang } from '../src/render/cua-tron.mjs';
 import { dauVe } from '../src/render/dau-ve.mjs';
 import { readFileSync } from 'node:fs';
 import { dungBang } from '../src/params/index.mjs';
@@ -75,12 +75,20 @@ test('đèn dẫn: cách 3 u, không đè lên cửa, sàn bến dùng đèn ch�
   assert.ok(denSang(D.z + 5.9, D.z, 0, 9, 6, true), 'giảm chuyển động thì sáng đều');
 });
 
-test('lớp bỏ đi có thật trong tranh bến, không còn hình phao trắng trong gói', () => {
-  const ten = Object.keys(doc('../anh/canh/BEN-EMBER.json').images);
-  for (const b of LOP_BO) assert.ok(ten.some((t) => t.includes(b)), b);
+test('hình kỹ đã ráp: lớp tranh bến phải tắt và đổi tìm theo tên đều có thật, mảnh cửa đủ, phao trắng rời bảng', () => {
+  const khong = (t) => t.replace(/\|\d+\|/, '|');
+  const goc = Object.keys(doc('../anh/canh/BEN-EMBER.json').images);
+  const tron = doc('../../../../art/C/45-cong-tram/xuat/tron.json');
+  for (const t of [...tron.bo, ...Object.keys(tron.thay)]) assert.ok(goc.some((g) => khong(g) === khong(t)), `tranh bến thiếu lớp ${t}`);
   const bang = doc('../anh/bang-anh.json');
+  const canh = bang.use['canh:wake'];
+  for (const t of tron.bo) assert.ok(!canh.some((n) => khong(n) === khong(t)), `còn lớp ${t}`);
+  assert.deepEqual(canh.map((n) => bang.images[n].file).filter((f) => f.startsWith('cua/')).sort(), Object.values(tron.thay).map((f) => `cua/${f}`).sort());
   assert.equal(bang.images['ENV-16_a'], undefined);
-  for (const k of ['cua:long', 'cua:vanh', 'cua:den', 'den:chim-sang', 'den:chim-tat', 'den:cap-sang', 'den:cap-tat']) assert.ok(bang.images[bang.use[k]?.[0]], k);
+  for (const k of [...Object.keys(tron.lop), 'canh']) assert.ok(bang.images[`cua:${k}`]?.px, k);
+  assert.deepEqual(bang.images['cua:canh'].dai, [tron.canh.cot, tron.canh.so]);
+  assert.deepEqual(bang.images['cua:canh'].px.map((v, i) => v / [4, 3][i]), tron.canh.khung);
+  for (const k of ['chim-sang', 'chim-tat', 'kep-sang', 'kep-tat']) assert.ok(bang.images[`den:${k}`], k);
 });
 
 test('người thử bay về trên map thật: bay ngang qua cửa không về, thả tay ở cửa thì về trạm, mỗi chỗ móc gọi một lần', async () => {

@@ -1,79 +1,273 @@
 {
  "images": {
-  "cua-long": {
-   "type": "sprite",
-   "file": "cua/cua-long.webp",
-   "pxPerU": 116,
-   "anchorUp": 143,
-   "nguon": "hình tạm, art/C/45-cong-tram/xuat_cua.py"
+  "cua:va": {
+   "type": "room",
+   "file": "cua/tron-va.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    62,
+    -152
+   ],
+   "room": "CUA-TRON"
   },
-  "cua-vanh": {
-   "type": "sprite",
-   "file": "cua/cua-vanh.webp",
-   "pxPerU": 116,
-   "anchorUp": 194,
-   "nguon": "hình tạm, art/C/45-cong-tram/xuat_cua.py"
+  "cua:gieng": {
+   "type": "room",
+   "file": "cua/tron-gieng.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    196.6,
+    141.2
+   ],
+   "room": "CUA-TRON"
   },
-  "cua-den": {
-   "type": "sprite",
-   "file": "cua/cua-den.webp",
-   "pxPerU": 116,
-   "anchorUp": 194,
-   "nguon": "hình tạm, art/C/45-cong-tram/xuat_cua.py"
+  "cua:vanh": {
+   "type": "room",
+   "file": "cua/tron-vanh.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    245.6,
+    179.2
+   ],
+   "room": "CUA-TRON"
   },
-  "den-chim-sang": {
+  "cua:den-1": {
+   "type": "room",
+   "file": "cua/tron-den-1.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    -119.4,
+    119.2
+   ],
+   "room": "CUA-TRON"
+  },
+  "cua:den-2": {
+   "type": "room",
+   "file": "cua/tron-den-2.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    37.6,
+    -1.8
+   ],
+   "room": "CUA-TRON"
+  },
+  "cua:den-3": {
+   "type": "room",
+   "file": "cua/tron-den-3.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    178.6,
+    -60.8
+   ],
+   "room": "CUA-TRON"
+  },
+  "cua:den-4": {
+   "type": "room",
+   "file": "cua/tron-den-4.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    222.6,
+    62.2
+   ],
+   "room": "CUA-TRON"
+  },
+  "cua:den-5": {
+   "type": "room",
+   "file": "cua/tron-den-5.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    221.6,
+    154.2
+   ],
+   "room": "CUA-TRON"
+  },
+  "cua:den-6": {
+   "type": "room",
+   "file": "cua/tron-den-6.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    197.6,
+    163.2
+   ],
+   "room": "CUA-TRON"
+  },
+  "cua:den-7": {
+   "type": "room",
+   "file": "cua/tron-den-7.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    42.6,
+    163.2
+   ],
+   "room": "CUA-TRON"
+  },
+  "cua:quang": {
+   "type": "room",
+   "file": "cua/tron-quang.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    356.6,
+    269.2
+   ],
+   "room": "CUA-TRON"
+  },
+  "cua:canh": {
+   "type": "room",
+   "file": "cua/tron-canh.webp",
+   "pxPerU": 108,
+   "at": [
+    0,
+    0
+   ],
+   "anchor": [
+    188.0,
+    133.0
+   ],
+   "room": "CUA-TRON",
+   "dai": [
+    4,
+    12
+   ]
+  },
+  "den:chim-sang": {
    "type": "sprite",
    "file": "cua/den-chim-sang.webp",
-   "pxPerU": 160,
-   "anchorUp": 57,
-   "nguon": "hình tạm, art/C/45-cong-tram/xuat_cua.py"
+   "pxPerU": 216,
+   "anchorUp": 77.5
   },
-  "den-chim-tat": {
+  "den:chim-tat": {
    "type": "sprite",
    "file": "cua/den-chim-tat.webp",
-   "pxPerU": 160,
-   "anchorUp": 57,
-   "nguon": "hình tạm, art/C/45-cong-tram/xuat_cua.py"
+   "pxPerU": 216,
+   "anchorUp": 77.5
   },
-  "den-cap-sang": {
+  "den:kep-sang": {
    "type": "sprite",
-   "file": "cua/den-cap-sang.webp",
-   "pxPerU": 160,
-   "anchorUp": 75,
-   "nguon": "hình tạm, art/C/45-cong-tram/xuat_cua.py"
+   "file": "cua/den-kep-sang.webp",
+   "pxPerU": 216,
+   "anchorUp": 58.9
   },
-  "den-cap-tat": {
+  "den:kep-tat": {
    "type": "sprite",
-   "file": "cua/den-cap-tat.webp",
-   "pxPerU": 160,
-   "anchorUp": 75,
-   "nguon": "hình tạm, art/C/45-cong-tram/xuat_cua.py"
+   "file": "cua/den-kep-tat.webp",
+   "pxPerU": 216,
+   "anchorUp": 58.9
   }
  },
  "use": {
-  "cua:long": [
-   "cua-long"
+  "cua:va": [
+   "cua:va"
+  ],
+  "cua:gieng": [
+   "cua:gieng"
   ],
   "cua:vanh": [
-   "cua-vanh"
+   "cua:vanh"
   ],
-  "cua:den": [
-   "cua-den"
+  "cua:den-1": [
+   "cua:den-1"
   ],
-  "corridor:buoy": [
-   "den-cap-sang"
+  "cua:den-2": [
+   "cua:den-2"
+  ],
+  "cua:den-3": [
+   "cua:den-3"
+  ],
+  "cua:den-4": [
+   "cua:den-4"
+  ],
+  "cua:den-5": [
+   "cua:den-5"
+  ],
+  "cua:den-6": [
+   "cua:den-6"
+  ],
+  "cua:den-7": [
+   "cua:den-7"
+  ],
+  "cua:quang": [
+   "cua:quang"
+  ],
+  "cua:canh": [
+   "cua:canh"
   ],
   "den:chim-sang": [
-   "den-chim-sang"
+   "den:chim-sang"
   ],
   "den:chim-tat": [
-   "den-chim-tat"
+   "den:chim-tat"
   ],
-  "den:cap-sang": [
-   "den-cap-sang"
+  "den:kep-sang": [
+   "den:kep-sang"
   ],
-  "den:cap-tat": [
-   "den-cap-tat"
+  "den:kep-tat": [
+   "den:kep-tat"
+  ],
+  "corridor:buoy": [
+   "den:kep-sang"
+  ]
+ },
+ "bo": [
+  "BEN-EMBER|L1|Trụ cửa khí nam [0,76x0,76 cao 1,3]",
+  "BEN-EMBER|sang|Đèn vòng đáp (chạy 2)",
+  "BEN-EMBER|san|Vòng đáp"
+ ],
+ "thay": {
+  "BEN-EMBER|sang|Đèn cửa khí": [
+   "cua/ben-041.webp"
+  ],
+  "BEN-EMBER|sang|Vòng LED cửa khí (chạy 2)": [
+   "cua/ben-042.webp",
+   "cua/ben-043.webp",
+   "cua/ben-044.webp",
+   "cua/ben-045.webp",
+   "cua/ben-046.webp"
+  ],
+  "BEN-EMBER|sang|Đèn mép sàn, đường nối": [
+   "cua/ben-047.webp"
   ]
  }
 }

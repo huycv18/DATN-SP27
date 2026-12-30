@@ -1,10 +1,7 @@
-// GD-208: cửa tròn dưới sàn bến và đèn dẫn (ban-giao/art/cong-va-chuyen-canh.md). Hình khai ở anh/khai-bao-cua.json, cánh, cáp và cột sáng vẽ bằng code.
+// GD-208: cửa tròn dưới sàn bến và đèn dẫn (ban-giao/art/cong-va-chuyen-canh.md). Hình khai ở anh/khai-bao-cua.json, cáp, hơi xì và cột sáng vẽ bằng code.
 import { PX_U, PX_H } from '../core/camera.mjs';
 import { glow } from './dem.mjs';
 import { veHinh } from './ngam.mjs';
-
-/** Lớp của tranh BEN-EMBER nhường chỗ cho cửa: vòng đáp xanh cùng đèn của nó, và trụ đèn mép dưới đè lên vành. Cảnh xuất lại không còn các lớp này thì khỏi khớp gì. */
-export const LOP_BO = ['|Vòng đáp', '|Đèn vòng đáp', '|Trụ cửa khí nam'];
 
 const LONG = 1.75; // bán kính lòng giếng, u, khớp hình cua-long
 const SAN_BEN = { z0: 31.6, z1: 41 }; // đoạn mép trong của hành lang nằm trên sàn bến, theo tranh BEN-EMBER
@@ -50,65 +47,35 @@ export function veDenDan(g, cam, ds, { time, zCua, tocDo, dot, giam, tim, trongK
   g.restore();
   for (const d of thay) {
     const sang = denSang(d.z, zCua, time, tocDo, dot, giam);
-    veHinh(g, cam, tim([`den:${d.san ? 'chim' : 'cap'}-${sang ? 'sang' : 'tat'}`]), d.x, d.z, 0, 0);
+    if (d.san) { // bóng tiếp đất của đèn chìm
+      const p = cam.toScreen(d.x, d.z);
+      g.fillStyle = 'rgba(18, 16, 40, 0.45)';
+      g.beginPath(); g.ellipse(p.x, p.y + 0.07 * k, 0.42 * k, 0.42 * k * cam.proj().squash, 0, 0, Math.PI * 2); g.fill();
+    }
+    veHinh(g, cam, tim([`den:${d.san ? 'chim' : 'kep'}-${sang ? 'sang' : 'tat'}`]), d.x, d.z, 0, 0);
     if (sang) glow(g, cam, d.x, d.z, 0.65, '#FFB43C');
   }
 }
 
-// Mười cánh màn trập trên mặt sàn tròn rồi ép dẹt. phan 0 khép kín, 1 xòe hết.
-function canhCua(g, q, r, dep, phan) {
-  if (phan >= 1) return;
-  const n = 10, a = r * 1.02 * phan + 0.5, xoay = phan * 1.05, xa = 4 * r;
-  const t = (i) => (2 * Math.PI * i) / n + xoay;
-  const dinh = (i) => { const goc = t(i) - Math.PI / n, d = a / Math.cos(Math.PI / n); return [d * Math.cos(goc), d * Math.sin(goc)]; };
-  const keo = ([x, y], i) => [x - Math.sin(t(i)) * xa, y + Math.cos(t(i)) * xa];
-  g.save();
-  g.translate(q.x, q.y);
-  g.scale(1, dep);
-  g.beginPath(); g.arc(0, 0, r, 0, Math.PI * 2); g.clip();
-  g.lineWidth = r * 0.022;
-  for (let i = 0; i < n; i++) {
-    const v = dinh(i), w = dinh(i + 1), den = 0.5 + 0.5 * Math.cos(t(i) - (215 * Math.PI) / 180);
-    g.fillStyle = `rgb(${92 + 66 * den}, ${84 + 64 * den}, ${122 + 56 * den})`;
-    g.strokeStyle = '#1B1838';
-    g.beginPath();
-    for (const [x, y] of [v, w, keo(w, i), keo(v, i - 1)]) g.lineTo(x, y);
-    g.closePath(); g.fill(); g.stroke();
-    // Vạch cam dọc mép cánh.
-    const [ux, uy] = [-Math.sin(t(i)), Math.cos(t(i))];
-    g.strokeStyle = '#F26B1D';
-    g.beginPath(); g.moveTo(w[0] + ux * r * 0.3 + uy * r * 0.1, w[1] + uy * r * 0.3 - ux * r * 0.1); g.lineTo(w[0] + ux * r * 0.55 + uy * r * 0.1, w[1] + uy * r * 0.55 - ux * r * 0.1); g.stroke();
-  }
-  g.strokeStyle = '#1B1838';
-  g.lineWidth = r * 0.05;
-  g.beginPath(); g.arc(0, 0, r - g.lineWidth / 2, 0, Math.PI * 2); g.stroke();
-  g.restore();
+/** Vẽ một mảnh của Art tại điểm màn q theo anchor px gốc của nó. khung: khung thứ mấy trong dải. */
+function manh(g, cam, q, e, khung = 0) {
+  if (!e) return;
+  const img = e.img;
+  if (!(img.width > 1)) return; // còn đang giải nén
+  const [cot, so] = e.dai ?? [1, 1], hang = Math.ceil(so / cot);
+  const k = (PX_U * cam.scale()) / e.pxPerU, [ax, ay] = e.room.anchor, [sw, sh] = [img.width / cot, img.height / hang];
+  g.drawImage(img, (khung % cot) * sw, Math.floor(khung / cot) * sh, sw, sh, q.x - ax * k, q.y - ay * k, (e.px[0] / cot) * k, (e.px[1] / hang) * k);
 }
 
-/** Lớp đèn của tranh bến cộng sau cùng, vạch sáng lối đi sẽ vắt qua miệng giếng: vẽ nó với vành cửa (2,2 u) khoét ra. */
-export function ngoaiCua(g, cam, cua, ve) {
-  if (!cua) return ve();
-  const q = cam.toScreen(cua.x, cua.z), r = 2.2 * PX_U * cam.scale();
-  g.save();
-  g.beginPath();
-  g.rect(0, 0, g.canvas.width * 8, g.canvas.height * 8); // thừa ra cho mọi cỡ khung
-  g.ellipse(q.x, q.y, r, r * cam.proj().squash, 0, 0, Math.PI * 2);
-  g.clip('evenodd');
-  ve();
-  g.restore();
-}
-
-/** Từ dưới lên: quầng, lòng và thành giếng, người đang chìm, cánh, vành, đèn vành, cột sáng. Người đứng hay bay ngang vẽ sau, ở lớp vật.
+/** Từ dưới lên: miếng vá sàn, lòng giếng, người đang chìm, cánh, vành, đèn vành, quầng, cột sáng. Người đứng hay bay ngang vẽ sau, ở lớp vật.
  *  cua: tâm; c: { phan, chim }; veNguoi: vẽ người ở chỗ đứng bình thường, hàm này dìm xuống và cắt theo mép gần của miệng giếng. */
 export function veCua(g, cam, cua, c, { time, giam, tim, veNguoi }) {
   const q = cam.toScreen(cua.x, cua.z), k = PX_U * cam.scale(), dep = cam.proj().squash, r = LONG * k, cao = 6.5 * PX_H * cam.scale();
   const W = g.canvas.width, H = g.canvas.height;
   if (q.x < -4 * k || q.x > W + 4 * k || q.y < -3 * k || q.y > H + cao) return;
-  g.save();
-  g.globalAlpha = 0.45 + 0.55 * c.phan;
-  glow(g, cam, cua.x, cua.z, 2.6, '#FFAA3C');
-  g.restore();
-  veHinh(g, cam, tim(['cua:long']), cua.x, cua.z, 0, 0);
+  const hinh = (ten) => tim([`cua:${ten}`], ['room']);
+  manh(g, cam, q, hinh('va'));
+  manh(g, cam, q, hinh('gieng'));
   if (c.chim > 0 && veNguoi) {
     g.save();
     g.beginPath(); g.moveTo(q.x - r, q.y - 10 * k); g.lineTo(q.x + r, q.y - 10 * k); g.lineTo(q.x + r, q.y); g.ellipse(q.x, q.y, r, r * dep, 0, 0, Math.PI); g.closePath(); g.clip();
@@ -116,34 +83,28 @@ export function veCua(g, cam, cua, c, { time, giam, tim, veNguoi }) {
     veNguoi();
     g.restore();
   }
-  canhCua(g, q, r, dep, c.phan);
-  veHinh(g, cam, tim(['cua:vanh']), cua.x, cua.z, 0, 0);
-  // Đèn vành: hai quãng sáng chạy vòng, một vòng 1,7 giây.
-  const den = tim(['cua:den']);
+  const canh = hinh('canh');
+  if (canh && c.phan < 1) manh(g, cam, q, canh, Math.round(c.phan * (canh.dai[1] - 1)));
+  manh(g, cam, q, hinh('vanh'));
   g.save();
-  if (!giam) {
-    g.globalAlpha = 0.35;
-    veHinh(g, cam, den, cua.x, cua.z, 0, 0);
-    g.globalAlpha = 1;
-    g.beginPath();
-    for (const lech of [0, Math.PI]) {
-      const goc = (time / 1.7) * Math.PI * 2 + lech;
-      g.moveTo(q.x, q.y);
-      for (let i = -3; i <= 3; i++) g.lineTo(q.x + 3 * k * Math.cos(goc + (i * Math.PI) / 12), q.y + 3 * k * dep * Math.sin(goc + (i * Math.PI) / 12));
-      g.closePath();
-    }
-    g.clip();
+  g.globalCompositeOperation = 'lighter';
+  // Bảy quãng đèn bật lệch nhau cho sáng chạy vòng, một vòng 1,7 giây. Giảm chuyển động thì sáng đều.
+  for (let i = 0; i < 7; i++) {
+    g.globalAlpha = giam ? 1 : 0.2 + 0.8 * Math.max(0, Math.cos(2 * Math.PI * (time / 1.7 - i / 7)));
+    manh(g, cam, q, hinh(`den-${i + 1}`));
   }
-  veHinh(g, cam, den, cua.x, cua.z, 0, 0);
+  g.globalAlpha = 0.45 + 0.55 * c.phan;
+  manh(g, cam, q, hinh('quang'));
+  g.globalAlpha = 1; // canvas giả của test không trả alpha theo restore
   g.restore();
   g.save();
   // Hơi xì ở mép lúc cánh đang chạy.
   if (!giam && c.phan > 0 && c.phan < 1) {
-    g.fillStyle = '#F3EFE6';
-    g.globalAlpha = 0.45 * Math.sin(Math.PI * c.phan);
+    g.globalAlpha = Math.sin(Math.PI * c.phan);
+    const xa = LONG * (1 + 0.25 * c.phan);
     for (let i = 0; i < 8; i++) {
-      const goc = (i * Math.PI) / 4 + 0.4, xa = r * (1 + 0.25 * c.phan);
-      g.beginPath(); g.arc(q.x + xa * Math.cos(goc), q.y + xa * dep * Math.sin(goc), k * (0.12 + 0.2 * c.phan), 0, Math.PI * 2); g.fill();
+      const goc = (i * Math.PI) / 4 + 0.4;
+      glow(g, cam, cua.x + xa * Math.cos(goc), cua.z + xa * Math.sin(goc), 0.35 + 0.35 * c.phan, '#F3EFE6');
     }
     g.globalAlpha = 1;
   }
