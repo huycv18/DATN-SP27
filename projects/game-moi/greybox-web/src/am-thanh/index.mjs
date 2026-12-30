@@ -496,6 +496,7 @@ export function createAmThanh(ctx, {
   }
 
   // GD-145: cửa và tiếng nền phòng, hộp xác nhận, bản thiết kế mới. Soi trạng thái mỗi khung, game không phải phát thêm sự kiện.
+  let cuaTron; // GD-208: cánh cửa tròn đang muốn mở hay khép, ở chuyến đang bay
   let phongCu; let cuaLuc = -99; let hopCu = false; let banVe = { g: null, so: 0 };
   function capTram() {
     const noi = noiO();
@@ -506,6 +507,9 @@ export function createAmThanh(ctx, {
       cuaLuc = gio;
     }
     phongCu = phong;
+    const moCua = noi === 'trip' ? ctx.cua?.mo : undefined;
+    if (cuaTron !== undefined && moCua !== undefined && moCua !== cuaTron) may.phat(moCua ? 'SFX_Room_Door_Open' : 'SFX_Room_Door_Close');
+    cuaTron = moCua;
     const o = noi === 'port' ? 'KH07' : phong;
     for (const [p, ten] of Object.entries(NEN_PHONG)) {
       const muc = ctx.game && p === o ? (dangNgu ? 0.3 : 1) : 0;

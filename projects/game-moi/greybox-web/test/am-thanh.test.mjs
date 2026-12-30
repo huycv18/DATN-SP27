@@ -907,3 +907,12 @@ test('GD-145 cửa khoang máy: đập cách nhau 6 giây trở lên, xa thì im
   ctx.boss = { state: 'p1' }; chay(20);
   assert.equal(lan, 1);
 });
+
+test('GD-208: cửa tròn kêu lúc bắt đầu mở và lúc bắt đầu khép ở chuyến đang bay, không kêu lúc mới vào chuyến', async () => {
+  const g = await game({ game: { where: 'trip', blueprints: [] }, cua: { mo: false } });
+  const cua = () => g.keu().filter((a) => a.startsWith('SFX_Room_Door'));
+  g.buoc(10); assert.deepEqual(cua(), []);
+  g.ctx.cua.mo = true; g.buoc(10); assert.deepEqual(cua(), ['SFX_Room_Door_Open']);
+  g.buoc(100); assert.deepEqual(cua(), []);
+  g.ctx.cua.mo = false; g.buoc(10); assert.deepEqual(cua(), ['SFX_Room_Door_Close']);
+});

@@ -99,7 +99,10 @@ CFG-02,ExtractionProfile,DoorRearmRange,,decimal,u,False,3,,decimal finite (sche
 CFG-02,ExtractionProfile,DoorMarkHideRange,,decimal,u,False,6,,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,GD-208; CFG-02,"Dấu chỉ đường về tắt khi còn cách cửa ngần này.",,6,True
 CFG-02,ExtractionProfile,DoorLeanRange,,decimal,u,False,8,,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,GD-208; CFG-02,"Màn chạm: đang về và còn trong tầm này thì khung nhích về phía cửa.",,8,True
 CFG-02,ExtractionProfile,DoorLeanOut,,decimal,u,False,9,,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,GD-208; CFG-02,"Ra khỏi thì trả khung.",,9,True
-CFG-02,ExtractionProfile,DoorLean,,decimal,u,False,2.2,,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,GD-208; CFG-02,"Tâm khung nhích lên ngần này.",,2.2,True
+CFG-02,ExtractionProfile,DoorLeanTop,,decimal,px,False,340,,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,GD-208; CFG-02,"Tâm giếng không cao hơn ngần này trên màn (px ảo - khung cao 1080).",,340,True
+CFG-02,ExtractionProfile,DoorLeanBottom,,decimal,px,False,460,,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,GD-208; CFG-02,"Tâm giếng cách đáy màn ít nhất ngần này.",,460,True
+CFG-02,ExtractionProfile,DoorFootTop,,decimal,px,False,360,,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,GD-208; CFG-02,"Lúc dời khung - chân người không cao hơn ngần này.",,360,True
+CFG-02,ExtractionProfile,DoorFootBottom,,decimal,px,False,366,,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,GD-208; CFG-02,"Chân người cách đáy màn ít nhất ngần này.",,366,True
 CFG-02,ExtractionProfile,DoorLeanSeconds,,decimal,s,False,0.6,,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,GD-208; CFG-02,"Nhích hết ngần này.",,0.6,True
 CFG-02,ExtractionProfile,GuideLampSpacing,,decimal,u,False,3,,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,GD-208; CFG-02,"Đèn dẫn cách nhau. Trước là phao cách 6.",,3,True
 CFG-02,ExtractionProfile,GuideWaveSpeed,,decimal,u/s,False,9,,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,GD-208; CFG-02,"Sóng sáng chạy về cửa.",,9,True

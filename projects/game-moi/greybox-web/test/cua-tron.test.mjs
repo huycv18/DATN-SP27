@@ -7,6 +7,8 @@ import { readFileSync } from 'node:fs';
 import { dungBang } from '../src/params/index.mjs';
 import { createWorld } from '../src/core/world.mjs';
 import * as game from '../src/game/index.mjs';
+import { datRong, RONG_CHUAN } from '../src/core/camera.mjs';
+import { datManCham } from '../src/data/cai-dat.mjs';
 
 const doc = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), 'utf8').replace(/^\uFEFF/, ''));
 const { so } = dungBang(doc('../../ban-giao/greybox-web/greybox-map.json'));
@@ -106,4 +108,65 @@ test('người thử bay về trên map thật: bay ngang qua cửa không về,
   for (let i = 0; i < 400 && ctx.player.x > D.x + 1; i++) w.step({ moveX: -1, moveZ: 0 });
   for (let i = 0; i < 120 && ctx.trip.state === 'flying'; i++) w.step({});
   assert.deepEqual([ctx.trip.state, ctx.trip.exitKind, ctx.game.where, dem.chim, dem.troi], ['extracted', 'corridor', 'station', 1, 1]);
+});
+
+const theThu = async () => {
+  const w = await createWorld(doc('../../ban-giao/greybox-web/greybox-map.json'));
+  assert.equal(game.choiMoi(w.ctx, { seed: 3, kho: game.khoBoNho() }).ok, true);
+  return w;
+};
+/** Đầu một chuyến, người đã rời cửa đủ xa để cửa nhận lại, rồi đặt tại (x, z). */
+const tuCho = (w, x, z) => {
+  if (w.ctx.game.where !== 'trip') assert.equal(game.xuatPhat(w.ctx).ok, true);
+  w.step({});
+  Object.assign(w.ctx.player, { x: 14, z: D.z, vx: 0, vz: 0 }); w.step({});
+  Object.assign(w.ctx.player, { x, z, vx: 0, vz: 0 });
+};
+
+test('đẩy hết cần vào cửa rồi thả tay: tám hướng, thả ở mọi quãng gần tâm đều về được', async () => {
+  const hut = [];
+  for (let h = 0; h < 8; h++) for (const tha of [1.2, 0.8, 0.4, 0.1]) {
+    const w = await theThu(), [dx, dz] = [Math.cos((h * Math.PI) / 4), Math.sin((h * Math.PI) / 4)];
+    tuCho(w, D.x + 5 * dx, D.z + 5 * dz);
+    const p = w.ctx.player, con = () => (p.x - D.x) * dx + (p.z - D.z) * dz;
+    for (let i = 0; i < 300 && con() > tha; i++) w.step({ moveX: -dx, moveZ: -dz });
+    let gan = Math.hypot(p.x - D.x, p.z - D.z);
+    for (let i = 0; i < 180 && w.ctx.trip.state === 'flying'; i++) w.step({});
+    if (w.ctx.trip.state === 'flying') hut.push(`hướng ${h * 45}° thả ${tha}: lúc thả cách ${gan.toFixed(2)}, dừng cách ${Math.hypot(p.x - D.x, p.z - D.z).toFixed(2)} u`);
+  }
+  assert.deepEqual(hut, []);
+});
+
+test('nút Về trạm không bị ngưỡng tốc độ chặn', async () => {
+  const w = await theThu();
+  tuCho(w, -3, D.z);
+  Object.assign(w.ctx.player, { vx: 0, vz: 5 });
+  w.step({ moveZ: 1, interact: true });
+  assert.deepEqual([w.ctx.trip.state, w.ctx.trip.exitKind], ['extracted', 'corridor']);
+});
+
+// Khung các ô HUD quanh cửa ở 750 x 260 (px CSS), đo từ DOM của bản chạy. Bố cục HUD đổi thì đo lại.
+const O_HUD = { oxy: [33, 6, 238, 45], met: [248, 7, 340, 43], binh: [354, 4, 402, 52], dung: [588, 8, 636, 56], map: [644, 5, 738, 72],
+  veTramIcon: [510, 60, 558, 108], dash: [530, 124, 594, 180], oDungCu: [226, 190, 458, 240], kg: [466, 176, 526, 236] };
+
+test('màn chạm 750 x 260: đứng cách tâm 3 u bốn phía, không ô nào đè quá một phần tư miệng giếng, người trong dải trống', async () => {
+  datManCham(true); datRong(Math.round((750 * 1080) / 260));
+  try {
+    for (const [ten, dx, dz] of [['bắc', 0, 3], ['nam', 0, -3], ['đông', 3, 0], ['tây', -3, 0]]) {
+      const w = await theThu();
+      tuCho(w, D.x + dx, D.z + dz);
+      for (let i = 0; i < 200; i++) w.step({});
+      const cam = w.ctx.camera, k = 260 / 1080, q = cam.toScreen(D.x, D.z), p = cam.toScreen(w.ctx.player.x, w.ctx.player.z);
+      const rx = 1.75 * 108 * cam.scale() * k, ry = rx * cam.proj().squash;
+      let n = 0, che = 0;
+      for (let i = -20; i <= 20; i++) for (let j = -20; j <= 20; j++) {
+        if (i * i + j * j > 400) continue;
+        const x = q.x * k + (i / 20) * rx, y = q.y * k + (j / 20) * ry;
+        n++;
+        if (Object.values(O_HUD).some(([a, b, c, d]) => x >= a && x <= c && y >= b && y <= d)) che++;
+      }
+      assert.ok(che / n <= 0.25, `phía ${ten}: che ${(che / n).toFixed(2)}, tâm giếng ${(q.x * k).toFixed(0)},${(q.y * k).toFixed(0)}`);
+      assert.ok(p.y >= 359 && p.y <= 715, `phía ${ten}: chân người y ${p.y.toFixed(0)}`);
+    }
+  } finally { datManCham(false); datRong(RONG_CHUAN); }
 });

@@ -2,6 +2,7 @@
 // Vòng bắt, vòng giữ và lời nhắc cạnh người vẽ trên canvas, không ở đây.
 //   moHinhHudUi(ctx, trang, giay, nho) -> mô hình | null   (null: không phải lúc bay)
 //   capNhatHud(ctx, trang, giay)        gọi mỗi khung hình từ src/tools/ve.mjs
+import { choCua } from '../player/cua-tron.mjs';
 import { el, hinhDungCu, phim } from './bo.mjs';
 import { hinhVat } from './hinh-vat.mjs';
 import { giamChuyenDong } from '../data/cai-dat.mjs';
@@ -72,6 +73,10 @@ export function moHinhHudUi(ctx, trang = {}, giay = 0, nho = {}) {
 
   const khu = tenKhu(ctx);
   if (khu !== nho.khu) { nho.khu = khu; nho.lucKhu = giay; }
+  // GD-208: quanh cửa tròn hay đang chìm thì thẻ khu chờ, khỏi đè miệng giếng.
+  const tamCua = ctx.player && choCua(ctx);
+  const veCua = !!tamCua && (ctx.cua?.chim > 0 || Math.hypot(ctx.player.x - tamCua.x, ctx.player.z - tamCua.z) <= ctx.params['ExtractionProfile.DoorLeanRange']);
+  if (veCua && giay - nho.lucKhu < GIAY_KHU) nho.lucKhu = giay;
   const tui = trongTui(ctx);
   if (nho.tui) {
     for (const [khoa, o] of Object.entries(tui)) {
@@ -123,7 +128,7 @@ export function moHinhHudUi(ctx, trang = {}, giay = 0, nho = {}) {
     baoLoi: h.choi?.baoLoi ?? null,
     nhan: trang.nhan && giay - trang.lucNhan < 2.5 ? trang.nhan : null,
     ria: h.ria ?? null,
-    khu: khu && giay - nho.lucKhu < GIAY_KHU ? khu : null,
+    khu: khu && !veCua && giay - nho.lucKhu < GIAY_KHU ? khu : null,
     nhat: nho.nhat.map((d) => `+${d.n} ${d.ten} (${so(d.kg)} kg)`),
     ketThuc: h.ketThuc && !h.choi ? h.ketThuc : null,
     banDo: !!trang.banDoMo,
