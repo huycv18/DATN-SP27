@@ -51,3 +51,22 @@ Ba dòng cuối cùng cỡ chữ và vùng bấm. Chữ Montserrat: Chơi tiếp
 - Phông Montserrat của game thay Space Grotesk.
 - Dòng phụ và ba mục dưới to hơn chút, giãn hơn để dễ bấm.
 - Hai góc phím bấm ở đáy phải dùng thanh phím sẵn có của game, chưa vẽ trong mẫu.
+
+## Lớp để làm động (GD-200)
+
+`python -B -X utf8 tach.py` cắt từ đúng tranh nền, không vẽ lại. Xem mẫu chuyển động: `xem-dong.webp`, tờ soi: `to-dong.png`.
+
+| File trong `xuat-dong/` | Cỡ | Là gì |
+|---|---|---|
+| `menu-nen.webp` | 1920 x 1080, 82 KB | Nền không còn Driftlife, thay file cùng tên |
+| `menu-nen-nhe.webp` | 1280 x 720, 35 KB | Như trên, cho điện thoại |
+| `menu-dong.webp` | 512 x 251, 34 KB | Atlas mọi lớp, máy tính và điện thoại dùng chung |
+| `vi-tri-dong.json` | 4 KB | Ô trong atlas, chỗ đặt, tâm xoay, điểm tóe lửa. Mọi số theo khung 1920 x 1080 |
+
+- Thứ tự vẽ: nền, `sang-binh`, con ở xa, khói và bụi, ba con gần, lớp tắt đèn, tia lửa. Cắt khói và bụi trong khung `binh`.
+- Mỗi con có ba mảnh, vẽ hai cánh trước rồi tới thân. Cánh xoay quanh `truc`, trong khoảng 10 độ. Hơn nữa thì hở gốc cánh.
+- Con ở xa dùng chung bộ `xa-*`, đặt ở hai chỗ trong mục `xa` (`to`: phóng, `lat`: lật ngang).
+- `sang-binh` cộng sáng (screen hoặc lighter), độ đậm 0 tới 0,3. `to` là 4 nghĩa là phóng gấp bốn khi đặt.
+- `tat-*` phủ thường. Độ đậm 0 là đèn sáng như tranh, 1 là tắt hẳn. Đèn đế nên dao động 0 tới 0,35, đèn thùng và màn hình thỉnh thoảng chớp.
+- Hai file nền phải vào game cùng lúc với atlas, vào trước thì bình trống.
+- Bật giảm chuyển động: vẽ ba con đứng yên ở `tai`, bỏ chớp và lửa.
