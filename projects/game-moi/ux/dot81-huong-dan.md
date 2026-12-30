@@ -46,7 +46,7 @@ Câu trong trận boss và T62, T63 giữ nguyên luật. Câu từ ngày 2 tr�
 
 ## Vì sao phải sửa neo, bán ở đâu
 
-Tiêu chí của gd-qa hỏi hai điều này, mà bỏ T12 thì không còn câu nào nói. Đề xuất ghi vào ô mục tiêu (không tính là câu hướng dẫn): "Sửa Khoang neo cho tàu ghé". Bán ở đâu thì cảnh tàu vào dock đã nói.
+Tiêu chí của gd-qa hỏi hai điều này, mà bỏ T12 thì không còn câu nào nói. Đề xuất ghi vào ô mục tiêu (không tính là câu hướng dẫn): "Sửa neo để trạm hết trôi". Bán ở đâu thì cảnh tàu vào dock đã nói.
 
 ## Ý 3: thứ tự T04 và T07 (vào bản 147)
 

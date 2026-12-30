@@ -167,7 +167,7 @@ Xét từ trên xuống, lấy dòng đầu đúng. Thay cho các câu dài tron
 | Tối, chưa giao đơn đầu, không còn việc | "Về buồng ngủ đông để qua ngày" | Buồng ngủ đông |
 | Tối, đã giao đơn đầu | "Tối: bán hàng, đi đêm hoặc đi ngủ" | Cảng |
 | Chiều, chỉ còn chờ tối để giao đơn đầu | "Ngủ một giấc ngắn chờ cảng mở" | Buồng ngủ đông |
-| Thiếu đồ sửa Khoang neo | "Ra Cửa khí kiếm đồ sửa Khoang neo" | Cửa khí |
+| Thiếu đồ sửa Khoang neo | "Ra cửa khí nhặt đồ về sửa neo" | Cửa khí |
 | Chưa cứu Ingrid | "Vào Cinder, kéo buồng Ingrid về" | Cửa khí |
 | Thiếu đồ sửa Xưởng | "Ra ngoài kiếm đồ sửa Xưởng" | Cửa khí |
 | Chưa có Bộ kích nguồn, đủ đồ chế | "Chế Bộ kích nguồn ở Xưởng" | Xưởng |

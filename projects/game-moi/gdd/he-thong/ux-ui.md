@@ -594,7 +594,7 @@ Ngày 1 còn 5 câu dạy và 3 câu cảnh báo, mỗi câu tối đa 6 từ, m
 | T63 | Oxy sắp hết. Về ngay! | như máy tính | 8 giây hoặc đã về |
 | T60 | Xa quá bị đẩy vào | như máy tính | 8 giây |
 
-Ô mục tiêu khi cần sửa neo ghi "Sửa Khoang neo cho tàu ghé". Đây là mục tiêu, không tính là câu hướng dẫn.
+Ô mục tiêu khi cần sửa neo ghi "Sửa neo để trạm hết trôi". Đây là mục tiêu, không tính là câu hướng dẫn.
 
 Bản 149: ba câu trả tạm của bản 148 đã gỡ. Trên máy tính ô kg và ô khoan nháy, demo.run hiện đúng một ô phím Shift (RB nếu cầm tay cầm) nháy ở thanh chỉ dẫn vì không có nút Chạy.
 

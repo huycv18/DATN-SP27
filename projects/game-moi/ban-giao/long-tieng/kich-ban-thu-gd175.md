@@ -1,4 +1,4 @@
-# Kịch bản thu giọng GD-175 (23 câu, chương 1)
+# Kịch bản thu giọng GD-175 (24 câu, chương 1)
 
 LOCKED, Lead duyệt lời 2026-12-29, sửa cùng ngày theo DECISIONS ede3bc7a ("Trả lại kiểu đùa nhé"). Thu bổ sung cho [kich-ban-thu.md](kich-ban-thu.md): năm giọng, cách thu và tên file giữ như mục 1 và 6 ở đó. Thu bằng công cụ giọng AI đang dùng.
 
@@ -34,6 +34,7 @@ LOCKED, Lead duyệt lời 2026-12-29, sửa cùng ngày theo DECISIONS ede3bc7a
 | 2 | VO_EMB_09 | Trạm Ember | Đang kết nối với tàu mẹ Cradle. | Đang kết nối / với tàu mẹ Cradle. | Trạm tự làm thủ tục | Đều, chờ đợi | Cradle | 2,5 | Có |
 | 3 | VO_EMB_10 | Trạm Ember | Không có tín hiệu. | Không có tín hiệu. | Không ai đáp | Y hệt giọng trên, không buồn. Sau câu này game im 2 giây | tín hiệu | 1,5 | Có |
 | 4 | VO_EMB_11 | Trạm Ember | Neo đã hỏng. Trạm đang trôi. | Neo đã hỏng. // Trạm đang trôi. | Giờ mới báo việc | Phẳng, rõ từng chữ | trôi | 2,5 | Có |
+| 4b | VO_EMB_14 | Trạm Ember | Việc cần làm ngay: sửa neo. Vật liệu ở ngoài cửa khí. | Việc cần làm ngay: // sửa neo. // Vật liệu ở ngoài cửa khí. | Nói ngay sau câu 4. Thêm 2026-12-30 (GD-207), thu bổ sung | Vẫn giọng thủ tục, rõ từng chữ | sửa neo, cửa khí | 4,0 | Có |
 
 ### 2. Ingrid và Linh tỉnh
 
