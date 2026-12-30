@@ -1,7 +1,6 @@
 // Icon vật phẩm cho mọi màn và cho đồ rơi trong cảnh. Bảng file lấy từ anh/bang-anh.json (icons), nạp một lần lúc mở trang.
 // shortcut: màn chỉ có tên hiển thị nên tra icon theo tên. Hai món trùng tên thì lẫn icon, lúc đó cho mô hình mang mã vật.
 import { ten_vip_1, ten_vip_2 } from '../data/thoai.mjs';
-import { mayManCham } from '../data/cai-dat.mjs';
 const MAU_SONG = { 'DL-G01': 'LIV-111', 'DL-G02': 'LIV-112', 'DL-G04': 'LIV-113', 'DL-G05': 'LIV-114' };
 const MAU_CHET = { 'DL-G01': 'SMP-111', 'DL-G02': 'SMP-112', 'DL-G04': 'SMP-113', 'DL-G05': 'SMP-114' };
 let file = {}; // mã -> đường dẫn
@@ -62,14 +61,15 @@ export function nenTranh(khoa, viTri) {
 }
 // Hình màn menu (GD-194) gọi thẳng theo đường dẫn như logo, không qua bảng hình nên gói nhẹ không phải khai thêm.
 const tepMenu = (ten) => `menu/menu-${ten}.webp`;
-export const tepNenMenu = () => tepMenu(mayManCham() ? 'nen-nhe' : 'nen');
+// Máy tính và điện thoại chung một nền 1920, bản 1280 kéo lên là vỡ (GD-203).
+export const tepNenMenu = () => tepMenu('nen');
 export function hinhMenu(ten, lop) {
   const e = document.createElement('img');
   Object.assign(e, { alt: '', className: lop, draggable: false, src: `anh/${tepMenu(ten)}` });
   return e;
 }
 /** Nền menu phủ cả màn: Home, Thế giới mới, Cách chơi, Cài đặt mở từ Home. */
-export const nenMenu = () => hinhMenu(mayManCham() ? 'nen-nhe' : 'nen', 'ui-nen-menu');
+export const nenMenu = () => hinhMenu('nen', 'ui-nen-menu');
 /** Cùng tranh đó để vẽ lên canvas (trình chiếu). Chưa tải xong thì null. */
 export function anhNenMenu() {
   if (typeof Image === 'undefined') return null;

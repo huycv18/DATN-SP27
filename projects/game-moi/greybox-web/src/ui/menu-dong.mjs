@@ -1,28 +1,40 @@
-// GD-200: chuyển động trên nền menu. Canvas 1920 x 1080 mang cùng class với ảnh nền nên trùng khít theo object-fit, mọi tọa độ là px của menu-nen.
+// GD-200: chuyển động trên nền menu. Canvas chỉ phủ vùng có chuyển động (VUNG), mọi tọa độ là px của menu-nen 1920 x 1080.
+// GD-203: điểm ảnh của canvas theo cỡ hiện thật trên máy, không phóng một canvas nhỏ lên cả màn.
 import { giamChuyenDong, mayCham, mayManCham } from '../data/cai-dat.mjs';
 import { hinhMenu } from './hinh-vat.mjs';
 import { SANG_MENU as M, pha } from './mau.mjs';
 
-// Chỗ cắt trong menu-dong.webp và chỗ đặt, chép từ art/C/40-menu-chinh/xuat-dong/vi-tri-dong.json: [ô x, y, rộng, cao, đặt x, y, tâm xoay x, y].
-export const BUOM = [{ than: [439, 2, 60, 67, 1345, 459, 1363, 496], trai: [2, 205, 59, 44, 1308, 463, 1363, 496], phai: [2, 139, 65, 64, 1359, 441, 1363, 496] }, { than: [361, 2, 76, 68, 1217, 562, 1250, 599], trai: [281, 139, 69, 57, 1185, 553, 1250, 599], phai: [195, 139, 84, 59, 1246, 549, 1250, 599] }, { than: [69, 139, 59, 63, 1348, 659, 1366, 693], trai: [63, 205, 58, 43, 1312, 662, 1366, 693], phai: [130, 139, 63, 62, 1362, 640, 1366, 693] }];
-export const BUOM_XA = { than: [123, 205, 44, 40, 1230.5, 577.5, 1250, 599], trai: [219, 205, 40, 34, 1214.5, 573, 1250, 599], phai: [169, 205, 48, 36, 1245, 571, 1250, 599] };
+// Chỗ cắt trong menu-dong.webp và chỗ đặt, chép từ art/C/40-menu-chinh/xuat-dong/vi-tri-dong.json: [ô x, y, rộng, cao, đặt x, y, tâm xoay x, y, phóng khi đặt].
+export const BUOM = [{ than: [752, 2, 118, 131, 1345.5, 460, 1363, 496, 0.5], trai: [762, 248, 112, 87, 1308.5, 463, 1363, 496, 0.5], phai: [2, 248, 127, 122, 1360.5, 441, 1363, 496, 0.5] }, { than: [601, 2, 149, 134, 1218, 562.5, 1250, 599, 0.5], trai: [415, 248, 131, 112, 1186, 553.5, 1250, 599, 0.5], phai: [256, 248, 157, 116, 1250.5, 549.5, 1250, 599, 0.5] }, { than: [872, 2, 117, 123, 1348, 659.5, 1366, 693, 0.5], trai: [876, 248, 111, 83, 1312.5, 662.5, 1366, 693, 0.5], phai: [131, 248, 123, 118, 1363, 640.5, 1366, 693, 0.5] }];
+export const BUOM_XA = { than: [2, 372, 80, 73, 1232.5, 579.2, 1250, 599, 0.5], trai: [342, 372, 72, 62, 1216.5, 574.8, 1250, 599, 0.5], phai: [256, 372, 84, 64, 1248.8, 572.8, 1250, 599, 0.5] };
 export const CHO_XA = [[1398, 588, 1, 0], [1234, 474, 0.75, 1]]; // x, y, phóng, lật
-export const SANG_BINH = [2, 2, 115, 135, 1082, 328, 0, 0, 4]; // hai số 0 giữ chỗ tâm xoay, số cuối là độ phóng
+export const SANG_BINH = [484, 2, 115, 135, 1082, 328, 0, 0, 4];
 // Lớp tắt đèn: [ô..., đặt x, y]. Đầu tiên là đèn đế, lập lòe liên tục. Các đèn sau thỉnh thoảng mới chớp.
-export const TAT = [[119, 2, 240, 122, 1210, 790], [261, 205, 44, 34, 1038, 568], [307, 205, 40, 34, 1856, 736], [349, 205, 42, 20, 996, 750], [393, 205, 18, 18, 1056, 608], [413, 205, 32, 16, 1786, 774], [352, 139, 106, 52, 1016, 690]];
+export const TAT = [[2, 2, 480, 244, 1210, 790, 0, 0, 0.5], [84, 372, 88, 68, 1038, 568, 0, 0, 0.5], [174, 372, 80, 68, 1856, 736, 0, 0, 0.5], [416, 372, 84, 40, 996, 750, 0, 0, 0.5], [502, 372, 36, 36, 1056, 608, 0, 0, 0.5], [540, 372, 64, 32, 1786, 774, 0, 0, 0.5], [548, 248, 212, 104, 1016, 690, 0, 0, 0.5]];
 export const CHO_TIA = [[1122, 397, 215], [1028, 454, 270], [1150, 424, 200], [1478, 418, 340], [1823, 436, 250], [1822, 470, 250], [1094, 520, 180], [1146, 800, 160]]; // x, y, hướng bắn (độ, chiều kim đồng hồ)
 const BINH = { x0: 1158, y0: 400, x1: 1466, y1: 776 }; // lòng bình
+export const VUNG = [940, 240, 980, 700]; // x, y, rộng, cao trên tranh: bình, các đèn và chỗ tóe lửa
+const TRAN_DIEM = 4e6; // điểm ảnh tối đa, cho máy yếu
+/** Số điểm canvas trên một px tranh. cssW: bề ngang vùng VUNG đang hiện, px CSS. Không bao giờ dưới 1,5 lần cỡ CSS (máy 1x thì 1 lần). */
+export const tiLeVe = (cssW, dpr) => Math.max((Math.min(dpr, 1.5) * cssW) / VUNG[2], Math.min((cssW * Math.min(dpr, 3)) / VUNG[2], Math.sqrt(TRAN_DIEM / (VUNG[2] * VUNG[3]))));
+/** Chỗ đặt canvas trong lớp của ảnh nền, theo đúng cover và object-position 100% 60% của .ui-nen-menu. */
+export function choDat(W, H) {
+  const k = Math.max(W / 1920, H / 1080);
+  const [x, y, w, h] = VUNG;
+  return [W - 1920 * k + x * k, (H - 1080 * k) * 0.6 + y * k, w * k, h * k];
+}
 export const giayToiTia = (r) => 4 + 5 * r; // 4 đến 9 giây
 /** Độ sáng đèn lúc t: ba sóng lệch nhịp nên không đều, đổi êm, không bao giờ tắt hẳn hay chớp. */
 export const lapLoe = (i, t) => (Math.sin(t * 2.3 + i * 1.7) + Math.sin(t * 3.9 + i * 4.1) + Math.sin(t * 7.1 + i * 2.9)) / 3;
 
 export function menuDong({ rung = Math.random, gio = globalThis.requestAnimationFrame } = {}) {
   const c = document.createElement('canvas');
-  c.className = 'ui-nen-menu dong';
+  c.className = 'ui-nen-dong dong';
   c.setAttribute?.('aria-hidden', 'true');
   const nho = mayManCham();
-  const ti = nho ? 0.5 : 1;
-  c.width = 1920 * ti; c.height = 1080 * ti;
+  let ti = 1;
+  let cu_ = '';
+  c.width = VUNG[2]; c.height = VUNG[3];
   const g = c.getContext?.('2d');
   if (!g) return c;
   const tinh = giamChuyenDong() || mayCham();
@@ -42,17 +54,33 @@ export function menuDong({ rung = Math.random, gio = globalThis.requestAnimation
     g.save();
     g.translate(dx, dy);
     for (const [manh, chieu] of [[con.trai, 1], [con.phai, -1], [con.than, 0]]) {
-      const [ox, oy, w, h, x, y, tx, ty] = manh;
+      const [ox, oy, w, h, x, y, tx, ty, to] = manh;
       g.save();
       g.translate(tx, ty); g.rotate(chieu * goc); g.translate(-tx, -ty);
-      g.drawImage(atlas, ox, oy, w, h, x, y, w, h);
+      g.drawImage(atlas, ox, oy, w, h, x, y, w * to, h * to);
       g.restore();
     }
     g.restore();
   };
+  // Đặt canvas trùng ảnh nền phía trước nó, tính lại khi đổi cỡ cửa sổ, xoay máy hay đổi mật độ. Trả true khi vừa đổi.
+  const dat = () => {
+    const n = c.previousElementSibling;
+    if (!n?.offsetWidth) return false;
+    const [x, y, w, h] = choDat(n.offsetWidth, n.offsetHeight);
+    const cssW = (w * n.getBoundingClientRect().width) / n.offsetWidth;
+    const dpr = globalThis.devicePixelRatio || 1;
+    const khoa = [n.offsetLeft, n.offsetTop, n.offsetWidth, n.offsetHeight, cssW, dpr].join();
+    if (khoa === cu_) return false;
+    cu_ = khoa;
+    Object.assign(c.style, { left: `${n.offsetLeft + x}px`, top: `${n.offsetTop + y}px`, width: `${w}px`, height: `${h}px` });
+    ti = tiLeVe(cssW, dpr);
+    c.width = Math.round(VUNG[2] * ti); c.height = Math.round(VUNG[3] * ti);
+    return true;
+  };
   const ve = (t, dt) => {
-    g.setTransform(ti, 0, 0, ti, 0, 0);
-    g.clearRect(0, 0, 1920, 1080);
+    g.setTransform(ti, 0, 0, ti, -VUNG[0] * ti, -VUNG[1] * ti);
+    g.imageSmoothingQuality = 'high';
+    g.clearRect(...VUNG);
     const coHinh = !!atlas.complete && !!atlas.naturalWidth;
     if (coHinh) {
       g.globalCompositeOperation = 'lighter';
@@ -114,14 +142,23 @@ export function menuDong({ rung = Math.random, gio = globalThis.requestAnimation
     g.globalCompositeOperation = 'source-over';
   };
   ve(0, 0);
-  if (tinh) atlas.decode?.().then(() => ve(0, 0), () => {});
-  if (tinh || !gio) return c;
+  if (tinh) {
+    // Đứng yên: vẽ lại khi có chỗ đặt, khi hình về và khi đổi cỡ.
+    const lai = () => { if (!c.isConnected) return globalThis.removeEventListener?.('resize', lai); dat(); ve(0, 0); };
+    const doiCo = () => (c.isConnected ? setTimeout(lai, 150) : globalThis.removeEventListener?.('resize', doiCo)); // lớp giao diện phóng lại xong mới đo
+    gio?.(lai);
+    atlas.decode?.().then(lai, () => {});
+    globalThis.addEventListener?.('resize', doiCo);
+    return c;
+  }
+  if (!gio) return c;
   const vong = (ms) => {
     if (!c.isConnected) return; // rời menu là vòng vẽ dừng hẳn
     cu ??= ms;
+    if (dat()) vong.t = -1; // vừa đổi cỡ thì canvas trống, vẽ ngay
     const t = (ms - cu) / 1000;
-    const dt = t - (vong.t ?? 0);
-    if (!nho || dt >= 0.03) { ve(t, Math.min(dt, 0.05)); vong.t = t; } // điện thoại 30 khung mỗi giây
+    const dt = Math.max(0, t - (vong.t ?? 0));
+    if (!nho || vong.t === -1 || dt >= 0.03) { ve(t, Math.min(dt, 0.05)); vong.t = t; } // điện thoại 30 khung mỗi giây
     gio(vong);
   };
   gio(vong);
