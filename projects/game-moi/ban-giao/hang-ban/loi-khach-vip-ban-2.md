@@ -1,6 +1,6 @@
 # Lời khách VIP, bản 2 theo cách nói (GD-198)
 
-PROPOSED, gd-story soạn, chờ Lead đọc. Chưa sửa khach-dac-biet.md, loi-khach-vip-dev.md hay code. Mạch cảnh, điều kiện, món, thưởng, số lượt và id giữ nguyên. "Giữ" nghĩa là không đổi chữ.
+ĐÃ DUYỆT (Lead 2026-12-30: "Oke triển đi"), gd-story soạn. Đã chép vào khach-dac-biet.md và loi-khach-vip-dev.md. Mạch cảnh, điều kiện, món, thưởng, số lượt và id giữ nguyên. "Giữ" nghĩa là không đổi chữ.
 
 | Ai | Cách nói |
 |---|---|

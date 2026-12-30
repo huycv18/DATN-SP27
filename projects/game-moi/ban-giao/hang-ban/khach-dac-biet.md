@@ -25,24 +25,24 @@ Cảnh lần đầu:
 
 | Ai | Lời |
 |---|---|
-| Elonko | Năm sau tới Solace! Năm ngoái cũng hẹn năm sau, vé vẫn xài được! |
+| Elonko | Ờ... hai tuần nữa tới Solace. Chắc vậy. Thôi, năm sau. |
 | Linh | Tàu ông vừa húc vô bến kìa. |
-| Elonko | Tàu tự lái đó! Nó tự tìm ra bến. Tìm hơi mạnh. |
-| Elonko | Đuôi cháy hả? Thành công ngoài dự kiến, lần thứ mười bảy! |
-| Elonko | Trạm này được. Elonko mua. Mua luôn đèn, luôn cái ghế cô đang ngồi. |
-| Elonko | Chưa bán hả? Vậy bán Elonko cái lõi đẩy mạnh nhất bãi. |
+| Elonko | Tự lái đó. An toàn chín mươi chín phẩy bảy. Nãy là phần còn lại. |
+| Elonko | Cháy đuôi hả? Không, đó là... dữ liệu. Mười bảy lần dữ liệu. |
+| Elonko | Trạm này... được. Elonko mua. Đùa thôi. Hê. ...Bao nhiêu? |
+| Elonko | Không bán? Ờ... vậy bán Elonko cái lõi đẩy mạnh nhất bãi. |
 | Ingrid | Ống xả lắp ngược. Đừng lắp thêm gì mạnh vào đó. |
 
 Cảnh nhận hàng:
 
 | Ai | Lời |
 |---|---|
-| Elonko | Mạnh chưa? Nói mạnh đi. Ở nhà ai cũng nói mạnh. |
-| Ingrid | Mạnh. Lắp vào ống ngược thì ông bay tới Solace thành từng miếng. |
-| Elonko | ...Chưa ai nói với Elonko chữ "ngược". |
+| Elonko | Mạnh cỡ nào? Ờ... nói phần trăm đi. Phần trăm bự vô. |
+| Ingrid | Trăm phần trăm. Ống ngược thì ông tới Solace thành trăm miếng. |
+| Elonko | Miếng nào tới cũng tính. ...Khoan. Ngược? Ai nói ngược? |
 | Ingrid | Lật lại. Siết bốn con ốc. Đừng dùng vé làm gioăng. |
-| Elonko | Nó chạy! Nó không nổ! Elonko hơi thất vọng. |
-| Elonko | Năm sau tới mỏ quặng gần đây. Năm sau thiệt. Cô nhắc Elonko nha. |
+| Elonko | Nó chạy. Nó... không nổ. Elonko hơi thất vọng. |
+| Elonko | Hai tuần nữa tới mỏ quặng gần đây. ...Năm sau. Cô nhắc Elonko nha. |
 
 Khi cảnh chạy qua loa trạm (tối không bán), đổi hai câu cần nhìn thấy: Linh "Trạm báo có tàu vừa húc vô bến.", Ingrid "Nghe tiếng là biết. Ống xả lắp ngược. Đừng lắp thêm gì mạnh."
 
@@ -50,28 +50,28 @@ Ghé khi trạm chưa có món (mỗi lần một câu):
 
 | Ai | Lời |
 |---|---|
-| Elonko | Chưa có? Tốt! Elonko cũng chưa sửa xong vụ nổ hôm qua. Năm sau sửa. |
-| Elonko | Elonko không giục. Elonko chỉ bán trước vé ngày giao hàng. |
-| Elonko | Bán trạm cho Elonko đi. Hai tuần là xong món. Chắc vậy. |
+| Elonko | Chưa có? Ổn. Elonko mới nổ xong, đang bận đọc dữ liệu. Hê. |
+| Elonko | Cái này Elonko làm hai ngày là xong. Hai ngày Elonko. ...Ờ, cả tháng. |
+| Elonko | Elonko không giục. Chỉ bán trước vé coi trạm giao hàng. Hê. |
 
 Ghé sau khi đã xong:
 
 | Ai | Lời |
 |---|---|
-| Elonko | Ba ngày không nổ! Khách tưởng Elonko nghỉ làm. |
-| Elonko | Elonko bật tự lái, nó đậu đúng bến luôn! ...Bến của người ta. |
-| Elonko | Elonko hỏi ống này lắp chiều nào. Elonko biết hỏi rồi đó! |
+| Elonko | Ba ngày không nổ. Thiếu dữ liệu trầm trọng. |
+| Elonko | Tự lái đậu đúng bến rồi! ...Bến người ta. Vậy là đúng tám chục phần trăm. |
+| Elonko | Elonko biết hỏi ống lắp chiều nào rồi. Tiến hoá đó. Hê hê. |
 
 Một dòng trong Sổ tay:
 
-> Elonko. Phóng 18 lần, thành công 18 lần. Tới nơi: năm sau.
+> Elonko. Nổ mười tám lần, được mười tám bộ dữ liệu.
 
 Nhịp trong cảnh nhận, trước câu "Nó chạy!" (món có đồ Trái Đất):
 
 | Ai | Lời |
 |---|---|
 | Linh | Người Trái Đất cũng từng nổ rất nhiều tên lửa rồi mới bay được. |
-| Elonko | Họ bán vé trước không? |
+| Elonko | Họ... có bán vé trước không? |
 | Linh | ...Có người bán. |
 | Elonko | Thầy! |
 
@@ -83,19 +83,19 @@ Cảnh lần đầu:
 
 | Ai | Lời |
 |---|---|
-| Trumbo | Trumbo tới rồi! Cuộc cập bến lớn nhất lịch sử. Ai cũng nói vậy. |
+| Trumbo | Trumbo tới! Cập bến to nhất. To. Nhiều người nói vậy. |
 | Linh | Ai đâu? Tối nay bến trống mà. |
-| Trumbo | Trống kỷ lục! Trạm nhỏ quá, sơn chữ TRUMBO lên là to liền. |
-| Trumbo | Trumbo cần thứ to nhất. To hơn cái to nhất hôm qua, cũng của Trumbo. |
+| Trumbo | Ai cũng gọi Trumbo than trạm này nhỏ. Nhỏ xíu. Ghi tên vô là to. |
+| Trumbo | Thằng Xì Khói toàn đồ bé. Buồn. Trumbo cần đồ to. To nhất. |
 | Ingrid | Một trăm tám mươi Tally. |
-| Trumbo | Một trăm tám mươi? Xúc phạm! Ba trăm sáu mươi! Trumbo thắng đậm! |
+| Trumbo | Một trăm tám mươi? Yếu. Ba trăm sáu mươi! Trumbo thắng. Thắng đậm. |
 
 Cảnh nhận hàng:
 
 | Ai | Lời |
 |---|---|
-| Trumbo | To thật! Không lọt cửa tàu luôn. Tuyệt! Tên nó là Trumbo. |
-| Trumbo | Trả gấp đôi. Giờ thì mấy người phải thích Trumbo gấp đôi. |
+| Trumbo | To thật. Không lọt cửa. Cửa dở. Bảng đẹp. Đẹp nhất. Tên là Trumbo. |
+| Trumbo | Trả gấp đôi. Vụ ngon. Người ta khóc luôn. Giờ thích Trumbo gấp đôi đi. |
 | Ingrid | Tiền thừa cầm về. Tôi không bán cái đó. |
 | Trumbo | Vậy... mấy người ghét Trumbo hả? |
 | Linh | Ghét thì ai nấu cho ông ăn? Ngồi xuống đi, canh nguội bây giờ. |
@@ -105,21 +105,21 @@ Ghé khi trạm chưa có món (mỗi lần một câu):
 
 | Ai | Lời |
 |---|---|
-| Trumbo | Chưa có? Trumbo chờ giỏi nhất, chưa ai chờ giỏi vậy. |
-| Trumbo | Trumbo sơn tên sẵn lên chỗ sẽ để nó rồi. Sơn lớn. Đừng chùi. |
-| Trumbo | Làm lâu cũng được. Trumbo tuyên bố trước: vụ này Trumbo thắng rồi. |
+| Trumbo | Chưa có? Trumbo chờ giỏi. Giỏi nhất. Ai cũng gọi hỏi bí quyết. |
+| Trumbo | Sơn tên chỗ để nó rồi. Sơn vàng. Vàng nhất. Cái sàn giờ đáng tiền. |
+| Trumbo | Làm lâu cũng được. Trumbo thắng rồi. Chờ lâu nhất cũng là thắng. |
 
 Ghé sau khi đã xong:
 
 | Ai | Lời |
 |---|---|
-| Trumbo | Trumbo khoe khắp bãi. Họ hỏi to cỡ nào. Trumbo nói: to hơn. |
-| Trumbo | Trumbo ghé vì làm ăn. Canh chín chưa? Làm ăn là phải có canh. |
+| Trumbo | Cả bãi nói cái bảng. Thằng Xì Khói khóc. Khóc to. Bảng to hơn. |
+| Trumbo | Ghé làm ăn. Tàu Trumbo mạ vàng. Đẹp lắm. Nói tới đâu? Canh chín chưa? |
 | Trumbo | Cái chén này Trumbo không đề tên đâu. ...Đề nhỏ thôi. |
 
 Một dòng trong Sổ tay:
 
-> Trumbo. Nhiều thứ to nhất. Thích một chén canh cỡ thường.
+> Trumbo. To nhất, thắng nhất. Thích chén canh cỡ thường.
 
 Dấu hiệu để tự hiểu: Elonko nhìn quanh chờ người khen trước khi tự cười. Trumbo hạ giọng khi không nói về tiền, và lần sau tới sớm hơn giờ hẹn.
 
