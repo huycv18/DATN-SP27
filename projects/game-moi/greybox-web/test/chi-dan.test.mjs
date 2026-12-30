@@ -3,7 +3,7 @@ import { test, assert, docJson } from './khung.mjs';
 import { readFileSync } from 'node:fs';
 import { CHU, CHU_CHAM, CHU_MAY, PHIM } from '../src/data/chi-dan.mjs';
 import { BUOC, createChiDan, vongSang } from '../src/tools/chi-dan.mjs';
-import { tachChu, veDich } from '../src/ui/chi-dan.mjs';
+import { taoThanh, tachChu, veDich } from '../src/ui/chi-dan.mjs';
 import { createCamera, datRong, RONG_CHUAN } from '../src/core/camera.mjs';
 
 const DAU_HIEU = ['tut.t02', 'tut.t03', 'tut.t04', 'tut.t07', 'tut.t11', 'tut.t38', 'tut.t12', 'tut.t21', 'tut.t31', 'tut.t61', 'tut.t64', 'tut.t65', 'demo.run'];
@@ -205,6 +205,61 @@ function gia(them = {}) {
     ...them,
   };
 }
+
+test('GD-189: T65 bay một lượt, giữ viền qua các màn rồi hết giờ đọc', () => {
+  const ctx = gia();
+  Object.assign(ctx.game, { where: 'station', milestones: { 'C1.8': 1 } });
+  const cd = createChiDan(ctx);
+  assert.equal(cd.goi('tram', 0).bayHinh, true);
+  for (const man of ['kho', 'bando', 'menu', 'khoang']) {
+    cd.goi(man, 0);
+    const mo = cd.goi('tram', 0);
+    assert.ok(co(mo, 'tut.t65'));
+    assert.equal(mo.bayHinh, false);
+  }
+  assert.ok(co(cd.goi('tram', 0.5), 'tut.t65'));
+  for (let t = 1; t < 8; t += 0.5) assert.ok(co(cd.goi('tram', t), 'tut.t65'));
+  assert.ok(!co(cd.goi('tram', 8), 'tut.t65'));
+  assert.equal(ctx.game.flags.daHoc['tut.t65'], 1);
+  ctx.game.flags = {};
+  cd.goi('sotay', 9);
+  assert.ok(!co(cd.goi('tram', 10), 'tut.t65'));
+});
+
+test('GD-189: dấu bay chỉ trên nút ban đầu, gỡ sau 1,2 giây hoặc khi hết bước', () => {
+  const goc = { dataset: {}, querySelectorAll: () => [nut] };
+  let nut = { dataset: {} };
+  const cu = globalThis.setTimeout;
+  const hoiMay = globalThis.matchMedia;
+  let tat;
+  globalThis.document = { createElement: () => ({ ownerDocument: { documentElement: goc }, setAttribute() {} }) };
+  globalThis.setTimeout = (f, ms) => { assert.equal(ms, 1200); tat = f; };
+  try {
+    const thanh = taoThanh();
+    const mo = { hieu: ['tut.t65'] };
+    thanh.capNhat({ ...mo, bayHinh: true });
+    const dau = nut;
+    assert.equal(dau.dataset.goiyBay, '1');
+    nut = { dataset: {} };
+    thanh.capNhat(mo);
+    assert.equal(nut.dataset.goiyBay, undefined);
+    tat();
+    assert.equal(dau.dataset.goiyBay, undefined);
+    assert.equal(goc.dataset.goiy, 'tut.t65');
+    thanh.capNhat({ ...mo, bayHinh: true });
+    thanh.capNhat(null);
+    assert.equal(nut.dataset.goiyBay, undefined);
+    assert.equal(goc.dataset.goiy, '');
+    globalThis.matchMedia = () => ({ matches: true });
+    thanh.capNhat({ ...mo, bayHinh: true });
+    assert.equal(nut.dataset.goiyBay, undefined);
+    assert.equal(goc.dataset.goiy, 'tut.t65');
+  } finally {
+    globalThis.matchMedia = hoiMay;
+    delete globalThis.document;
+    globalThis.setTimeout = cu;
+  }
+});
 
 test('chuyến đầu: vòng một, dừng trong vòng hai, nhặt, cầm khoan rồi khoan, học rồi không nhắc', () => {
   const ctx = gia();

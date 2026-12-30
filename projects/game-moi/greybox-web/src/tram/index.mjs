@@ -3,7 +3,7 @@
 import { createCamera, createFollow, SCREEN_W, SCREEN_H, RONG_CHUAN, le, soCham } from '../core/camera.mjs';
 import { param } from '../core/params.mjs';
 import { so } from '../trade/menu.mjs';
-import { vaoCangTam } from '../game/index.mjs';
+import { KHOANG, khoaMoc, vaoCangTam } from '../game/index.mjs';
 import { giamChuyenDong, mayManCham } from '../data/cai-dat.mjs';
 import { O, NX, NY, CO, GOC, SAN_HONG, SAN_DA_SUA, VONG, VAT } from './du-lieu.mjs';
 import { dangDong, viTriNPC, buocNPC, noiChuyen } from './npc.mjs';
@@ -383,6 +383,7 @@ function loiNhac(ctx, p, san) {
   let d = TAM;
   for (const id of MA) {
     const chu = chay(g, id) || (id === 'KH07' && vaoCangTam(ctx)) ? PHONG[id].chu : PHONG[id].sua;
+    if (chu === PHONG[id].sua && KHOANG[id]?.thieuMoc && khoaMoc(g, KHOANG[id])) continue;
     const v = xa(p.x, p.y, ...PHONG[id].e);
     if (chu && v <= d) { d = v; tot = { id, chu }; }
   }

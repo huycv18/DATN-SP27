@@ -2,6 +2,8 @@
 import { test, assert, gan, busGia } from './khung.mjs';
 import { readFile } from 'node:fs/promises';
 import * as tram from '../src/tram/index.mjs';
+import { KHOANG, khoaMoc } from '../src/game/index.mjs';
+import { nutNguCanh } from '../src/ui/cham.mjs';
 import { cotNPC, dichThoai, cheNguoi, yChan, tranhHud, tranhBang, neNguoi, nocPhong, KHOET } from '../src/tram/ve.mjs';
 import { datCaiDat } from '../src/data/cai-dat.mjs';
 import { VONG, O, NX, CO, GOC } from '../src/tram/du-lieu.mjs';
@@ -60,7 +62,8 @@ test('từ chỗ về trạm bật chạy thì tự tới cả tám phòng dư�
       ghi.push(`${id} ${giay.toFixed(2)}`);
       assert.ok(giay < 8.5, `${ten}, ${id}: ${giay} giây`);
       const { chu, sua } = tram.PHONG[id];
-      const viec = tram.chay(ctx.game, id) ? chu : sua;
+      const khoa = KHOANG[id] && khoaMoc(ctx.game, KHOANG[id]);
+      const viec = tram.chay(ctx.game, id) ? chu : khoa ? null : sua;
       if (viec) assert.deepEqual([ctx.tram.prompt?.id, ctx.tram.prompt?.chu], [id, viec], `${ten}, ${id}`);
       else assert.equal(ctx.tram.prompt, null, `${ten}, ${id}: phòng xong không còn việc`);
     }
@@ -87,7 +90,7 @@ test('bot bấm W A S D tới được cả tám phòng, bấm E mở đúng ph�
   const HUONG = Array.from({ length: 8 }, (_, i) => [Math.cos((i * Math.PI) / 4), Math.sin((i * Math.PI) / 4)]);
   const ghi = [];
   for (const id of PHONG) {
-    const ctx = tao();
+    const ctx = tao(game([], { 'C1.4': 1, 'C1.6': 1, 'C1.7': 1, 'C1.8': 1 }));
     veTram(ctx);
     tram.toiPhong(ctx, id);
     const diem = ctx.tram.duong.map(([x, y]) => tram.tuTranh(x, y));
@@ -187,6 +190,21 @@ test('bấm chuột vào phòng thì tự đi, bấm W A S D thì bỏ đường
   assert.equal(ctx.tram.dich, null);
   // Bấm đúng chỗ E của phòng nào cũng tới phòng đó, kể cả Cảng có chỗ E ngoài vòng tường.
   for (const id of PHONG) { buoc(ctx, bam(...tram.PHONG[id].e)); assert.equal(ctx.tram.tro, id); }
+});
+
+test('GD-189: thiếu mốc thì không nhắc, không có nút cam và E không mở phòng', () => {
+  for (const id of ['KH05', 'KH06', 'KH07', 'ENG1']) {
+    const ctx = tao();
+    diToi(ctx, id);
+    buoc(ctx, { interact: true });
+    assert.equal(ctx.tram.prompt, null, id);
+    assert.equal(nutNguCanh(ctx), null, id);
+    assert.deepEqual(ctx.mo, [], id);
+    ctx.game.milestones = { 'C1.4': 1, 'C1.6': 1, 'C1.7': 1, 'C1.8': 1 };
+    buoc(ctx, { interact: true });
+    assert.equal(nutNguCanh(ctx).chu, tram.PHONG[id].sua);
+    assert.deepEqual(ctx.mo, [id]);
+  }
 });
 
 test('cảng đã sửa: bấm E ở cửa mới vào, đi ngang không tự vào. Từ cảng về đứng ở cửa cảng', () => {

@@ -334,14 +334,13 @@ html[data-goiy~="demo.drill"] .ui-hud-o.nghi{opacity:1}
 html[data-goiy~="tut.t31"] .dt .oxy::after{box-shadow:0 0 0 2px var(--ui-chu),0 0 8px 4px var(--ui-hud-mat)}
 html[data-goiy~="tut.t65"] [data-khoa="Sổ tay"]{position:relative;outline:3px solid var(--ui-amber);outline-offset:2px}
 html[data-goiy~="tut.t65"] .dt .dt-tram button:nth-child(1){outline:3px solid var(--ui-amber);outline-offset:2px}
-html[data-goiy~="tut.t65"] [data-khoa="Sổ tay"]::after,
-html[data-goiy~="tut.t65"] .dt .dt-tram button:nth-child(1)::after{content:'';position:absolute;z-index:1;width:72px;height:72px;left:calc(50% - 36px);background:center/contain no-repeat var(--hinh-tikko);pointer-events:none;animation:var(--goiy-bay,ui-bay-hinh 2s ease-in infinite)}
+html[data-goiy~="tut.t65"] [data-goiy-bay="1"]::after{content:var(--goiy-bay,'');position:absolute;z-index:1;width:72px;height:72px;left:calc(50% - 36px);background:center/contain no-repeat var(--hinh-tikko);pointer-events:none;animation:ui-bay-hinh 1.2s ease-out forwards}
 html[data-goiy~="tut.t65"] [data-khoa="Sổ tay"]::after{top:calc(100% + 8px);--bay-tu:translate(-40vw,40vh)}
 html[data-goiy~="tut.t65"] .dt .dt-tram button:nth-child(1)::after{bottom:calc(100% + 8px);--bay-tu:translate(-30vw,-35vh)}
-@keyframes ui-bay-hinh{0%{transform:var(--bay-tu) scale(3);opacity:0}15%{opacity:1}75%{transform:none;opacity:1}100%{transform:translateY(0) scale(.5);opacity:0}}
+@keyframes ui-bay-hinh{0%{transform:var(--bay-tu) scale(2);opacity:0}10%{opacity:1}80%{transform:none;opacity:1}100%{transform:scale(.5);opacity:0}}
 html[data-goiy-tinh="1"]{--goiy-nhip:none;--goiy-bay:none}
 html[data-goiy~="tut.t68"] .ui-hud-met,html[data-goiy~="tut.t68"] .dt .met{outline:3px solid var(--ui-amber);outline-offset:2px;border-radius:12px}
-@media (prefers-reduced-motion:reduce){html[data-goiy] button,html[data-goiy] .dt-can{animation:none!important}}
+@media (prefers-reduced-motion:reduce){html[data-goiy]{--goiy-bay:none}html[data-goiy] button,html[data-goiy] .dt-can{animation:none!important}}
 /* Viền màn: chớp khi trúng đòn hay qua ngưỡng, bốn góc đứt ở 25%, khung sọc mảnh ở 10% */
 .ui-hud-vien{position:absolute;inset:0;border:12px solid var(--ui-hud-chu-y)}
 .ui-hud-vien.gap{border:0;background:repeating-linear-gradient(45deg,var(--ui-hud-mat) 0 22px,var(--ui-hud-lot) 22px 44px);

@@ -8,6 +8,7 @@ import { KHOA_CAI_DAT, napCaiDat, datCaiDat, coGiaoDien, giamChuyenDong } from '
 import { cssCoGiaoDien } from '../src/ui/man/cai-dat.mjs';
 import { createWorld } from '../src/core/world.mjs';
 import * as game from '../src/game/index.mjs';
+import { createChiDan } from '../src/tools/chi-dan.mjs';
 import * as buoiToi from '../src/ui/man/buoi-toi.mjs';
 import { stageOf } from '../src/trade/menu.mjs';
 import { mucTieu } from '../src/game/muc-tieu.mjs';
@@ -479,6 +480,47 @@ function man(ctx) {
   const lam = hanhDong(ctx, ui, viec);
   return { ui, xem, lam };
 }
+
+test('GD-189: bảng Cảng giữ lý do khóa, mở sửa khi thiếu hoặc đủ vật liệu', async () => {
+  const { ctx, g } = await moi();
+  const { xem, lam } = man(ctx);
+  const cang = () => xem().mo.o.find((o) => o.id === 'KH07');
+  assert.equal(cang().ghiChu, 'Cần cứu Linh');
+  lam.moPhong('KH07');
+  assert.equal(xem().loai, 'tram');
+  g.milestones['C1.6'] = 1;
+  assert.equal(cang().dau, 'hong');
+  lam.moPhong('KH07');
+  assert.equal(xem().mo.ok, false);
+  lam.dong();
+  for (const i of game.kiemSua(ctx, 'KH07').inputs) g.storage.items[i.itemId] = i.qty;
+  assert.equal(cang().dau, 'duoc');
+  lam.moPhong('KH07');
+  assert.equal(xem().mo.ok, true);
+});
+
+test('GD-189: tải lại sau khi bay, mở đóng Sổ tay ngay và đọc bản lưu cũ', async () => {
+  const { ctx, g, kho } = await moi();
+  g.milestones['C1.8'] = 1;
+  const goi = (c) => {
+    c.map = { scene: 'cinder' };
+    c.player = { x: 0, z: 0 };
+    return createChiDan(c).goi('tram', 0);
+  };
+  assert.equal(goi(ctx).bayHinh, true);
+  const sau = { ...ctx };
+  assert.ok(game.choiTiep(sau, { kho }).ok);
+  assert.equal(goi(sau).bayHinh, false);
+  assert.ok(goi(sau).hieu.includes('tut.t65'));
+  const { lam } = man(sau);
+  lam.soTay();
+  lam.soTay();
+  assert.equal(game.docBanLuu(kho.doc()).flags.daHoc['tut.t65'], 1);
+  delete sau.game.flags.daBayHinh;
+  game.ghiLuu(sau);
+  assert.ok(game.choiTiep(ctx, { kho }).ok);
+  assert.ok(!goi(ctx)?.hieu.includes('tut.t65'));
+});
 
 test('cửa khí: che màn trước rồi mới tính, bấm lặp không chạy hai chuyến, trượt thì vẫn mở lại', async () => {
   const { ctx, g } = await moi();

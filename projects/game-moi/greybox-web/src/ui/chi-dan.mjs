@@ -30,11 +30,25 @@ export function taoThanh() {
   e.setAttribute('role', 'status');
   e.hidden = true;
   let cu = '';
+  let nutBay = [];
+  let henTat;
+  const tatHinh = () => {
+    clearTimeout(henTat);
+    for (const nut of nutBay) delete nut.dataset.goiyBay;
+    nutBay = [];
+  };
   /** o: 'bay', 'tran' (đang đánh Scrapmaw), 'cang', 'tram' (đang đi trong trạm) hay 'man', để thanh không đè lên thứ khác trên màn. */
   e.capNhat = (mo, o, kieu) => {
     const goc = e.ownerDocument?.documentElement;
     if (goc) {
       Object.assign(goc.dataset, { goiy: [mo?.ma, ...(mo?.hieu ?? [])].filter(Boolean).join(' '), goiyO: mo?.phim?.slot ?? '', goiyTinh: giamChuyenDong() ? '1' : '' });
+      if (mo?.bayHinh && !goc.dataset.goiyTinh && !globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+        tatHinh();
+        // Gắn vào nút hiện tại để nút dựng lại không chạy lại hoạt hình.
+        nutBay = goc.querySelectorAll('[data-khoa="Sổ tay"], .dt .dt-tram button:nth-child(1)');
+        for (const nut of nutBay) nut.dataset.goiyBay = '1';
+        henTat = setTimeout(tatHinh, 1200);
+      } else if (nutBay.length && (goc.dataset.goiyTinh || !mo?.hieu?.includes('tut.t65'))) tatHinh();
       for (const k of ['oxy', 'mat']) goc.style?.setProperty(`--goiy-${k}`, mo?.phim?.[k] ?? 0); // đoạn Oxy vừa mất (tut.t31)
     }
     e.hidden = !mo?.ma;

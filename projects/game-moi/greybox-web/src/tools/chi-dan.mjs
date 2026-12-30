@@ -115,6 +115,13 @@ const CUA_TRAN = new Set(['tut.t63', 'tut.t14', 'tut.t39', 'tut.t19']); // hết
 // Bài của ngày đầu: ai đã giao đơn đầu (C1.8) thì đã làm qua, không nhắc lại.
 const NHAP_MON = new Set(['01', '02', '03', '04', '06', '07', '08', '09', '11', '12', '21', '23', '31', '38'].map((n) => `tut.t${n}`).concat('demo.run'));
 
+export function xongHinhTikko(ctx) {
+  const g = ctx.game;
+  if (!g.milestones?.['C1.8'] || g.flags.daHoc?.['tut.t65']) return;
+  (g.flags.daHoc ??= {})['tut.t65'] = 1;
+  game.ghiLuu(ctx);
+}
+
 /** Bộ nhớ của một lần mở trang. goi(manDangMo, giay, mayTinh) trả { ma, phim, canh, dich, nhay } hoặc null. giay là giờ thật, chạy cả khi đứng. */
 export function createChiDan(ctx) {
   let dem = {};
@@ -158,6 +165,7 @@ export function createChiDan(ctx) {
       if (van && g !== van) { chuyenMoi(); luc = {}; beam = 'idle'; vong = null; daKeu.clear(); }
       van = g;
       const hoc = (g.flags.daHoc ??= {});
+      if (manMo === 'sotay') xongHinhTikko(ctx);
       if (g.rooms.KH04 && !daNeo()) datCaiDat({ daNeo: true });
       if (vong?.map !== ctx.map) vong = { map: ctx.map, ds: ctx.map.scene === 'cinder' ? [] : vongSang(ctx.map) };
       const nay = ctx.gear?.beam?.state ?? 'idle';
@@ -185,15 +193,22 @@ export function createChiDan(ctx) {
         const ma = b.chu?.(s) ?? b.id;
         if (CHU[ma] || (mayTinh && CHU_MAY[ma])) { chon ??= b; continue; }
         luc[b.id] = (luc[b.id] ?? 0) + dt;
-        if (luc[b.id] >= (b.giay ?? b.bo ?? Infinity)) hoc[b.id] = 1;
-        else hieu.push({ b, ma });
+        if (luc[b.id] >= (b.giay ?? b.bo ?? Infinity)) {
+          if (b.id === 'tut.t65') xongHinhTikko(ctx);
+          else hoc[b.id] = 1;
+        } else hieu.push({ b, ma });
       }
       // Chuyến đầu lúc nào cũng có dấu hướng, kể cả khi không còn câu nào để nói (ma null: không vẽ thanh).
       const dau = s.map.chuyenDau && ngoai(s) ? dauChuyenDau(s) : null;
       const dichHieu = hieu.find((h) => h.b.dich);
+      const bayHinh = !g.flags.daBayHinh && hieu.some((h) => h.ma === 'tut.t65');
+      if (bayHinh) {
+        g.flags.daBayHinh = 1;
+        game.ghiLuu(ctx);
+      }
       const vongDich = (d) => (d ? { x: d.x, z: d.z, r: d.r ?? 1 } : null);
       const khongCau = (dau || hieu.length) && {
-        ma: null, canh: false, phim: Object.assign({}, ...hieu.map((h) => h.b.phim?.(s))), hieu: hieu.map((h) => h.ma),
+        ma: null, canh: false, bayHinh, phim: Object.assign({}, ...hieu.map((h) => h.b.phim?.(s))), hieu: hieu.map((h) => h.ma),
         dich: vongDich(dichHieu?.b.dich(s) ?? dau), nhay: !!dichHieu && !dichHieu.b.giay && luc[dichHieu.b.id] > GIAY_NHAY,
       } || null;
       // Câu cũ vừa tắt thì nghỉ một nhịp, cảnh báo thì chen ngay.
@@ -207,7 +222,7 @@ export function createChiDan(ctx) {
         return khongCau;
       }
       return {
-        ma: chon.chu?.(s) ?? chon.id, phim: { ...khongCau?.phim, ...chon.phim?.(s) }, canh: !!chon.canh, hieu: hieu.map((h) => h.ma),
+        ma: chon.chu?.(s) ?? chon.id, bayHinh, phim: { ...khongCau?.phim, ...chon.phim?.(s) }, canh: !!chon.canh, hieu: hieu.map((h) => h.ma),
         dich: chon.dich ? vongDich(chon.dich(s) ?? dau) : khongCau?.dich ?? null, nhay: chon.dich ? !chon.giay && luc[chon.id] > GIAY_NHAY : !!khongCau?.nhay,
       };
     },

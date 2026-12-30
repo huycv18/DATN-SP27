@@ -13,6 +13,7 @@ import * as manNeo from '../ui/man/neo.mjs';
 import { KET, THUA, CACH_CHAM, BAT_YEU } from '../data/chi-dan.mjs';
 import { batFizzo, congThucFizzo } from '../game/fizzo.mjs';
 import * as game from '../game/index.mjs';
+import { xongHinhTikko } from './chi-dan.mjs';
 import { mucTieu, khoangCanSua } from '../game/muc-tieu.mjs';
 import * as manMoDau from '../ui/man/mo-dau.mjs';
 import * as manCuaKhi from '../ui/man/cua-khi.mjs';
@@ -394,7 +395,10 @@ export function hanhDong(ctx, ui, viec) {
     ve();
     return r;
   };
-  const doi = (them) => { Object.assign(ui, them); ui.loi = null; ve(); };
+  const doi = (them) => {
+    if (them.phong === 'sotay') xongHinhTikko(ctx);
+    Object.assign(ui, them); ui.loi = null; ve();
+  };
   const xuong = (them) => doi({ xuong: { ...ui.xuong, ...them } });
   const dong = () => doi({ phong: null });
 
@@ -443,6 +447,7 @@ export function hanhDong(ctx, ui, viec) {
         viec.bao?.(id === 'KH04' ? 'Lối vào Station Cinder đã mở' : 'Đã lắp xong');
         return ve();
       }
+      if (KHOANG[id]?.thieuMoc && game.khoaMoc(g, KHOANG[id])) return;
       return doi({ phong: KHOANG[id] ? `khoang:${id}` : id });
     },
     soTay: () => doi({ phong: ui.phong === 'sotay' ? null : 'sotay' }),
