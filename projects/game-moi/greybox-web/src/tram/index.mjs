@@ -6,6 +6,7 @@ import { so } from '../trade/menu.mjs';
 import { KHOANG, khoaMoc, vaoCangTam } from '../game/index.mjs';
 import { giamChuyenDong, mayManCham } from '../data/cai-dat.mjs';
 import { O, NX, NY, CO, GOC, SAN_HONG, SAN_DA_SUA, VONG, VAT } from './du-lieu.mjs';
+import { mucTieu } from '../game/muc-tieu.mjs';
 import { dangDong, viTriNPC, buocNPC, noiChuyen } from './npc.mjs';
 
 export const PX_U_TRANH = 55;
@@ -312,6 +313,40 @@ function capNhatSan(ctx, st) {
   else Object.assign(ctx.tram, { duong: [], dich: null });
 }
 
+const TAM_VONG = 1.2; // u, nhắm một điểm phía trước chừng này để đi vòng
+const NHIP_VONG = 0.2; // giây giữa hai lần tìm đường vòng
+
+// Cần đẩy vào góc đồ, khung cửa hay hốc (GD-206): tìm đường ngắn tới điểm phía trước rồi đi theo. Đường vòng quá dài hay không tiến theo cần thì thôi.
+function diVong(ctx, st, mx, mz, quang) {
+  const t = ctx.tram;
+  const p = sangTranh(t);
+  // Đã bắt đầu vòng thì đi hết đoạn đó khi cần còn đẩy cùng hướng, không thì bước thẳng lại kéo người về hốc.
+  const cu = st.vong?.san === st.san && ctx.tick - st.vong.dung <= 2 && st.vong.mx * mx + st.vong.mz * mz > 0.9 ? st.vong : null;
+  if (!cu || (!cu.duong?.length && ctx.tick >= cu.han)) {
+    const truoc = sangTranh({ x: t.x + mx * TAM_VONG, z: t.z + mz * TAM_VONG });
+    const den = ganNhat(st.san, truoc.x, truoc.y);
+    const o = den && tuTranh(...den);
+    const duong = o && (o.x - t.x) * mx + (o.z - t.z) * mz > TAM_VONG / 3 ? timDuong(st.san, [p.x, p.y], den) : null;
+    let dai = 0;
+    let [ax, ay] = [p.x, p.y];
+    for (const [bx, by] of duong ?? []) { dai += xa(ax, ay, bx, by); [ax, ay] = [bx, by]; }
+    st.vong = { san: st.san, mx, mz, dung: ctx.tick, han: ctx.tick + NHIP_VONG * 50, duong: duong && dai <= 3 * TAM_VONG ? duong : null };
+  }
+  st.vong.dung = ctx.tick; // buông cần thì bỏ đường vòng cũ
+  const d = st.vong.duong;
+  while (d?.length && xa(p.x, p.y, ...d[0]) <= quang / 2) d.shift();
+  if (!d?.length) return false;
+  const q = tuTranh(...d[0]);
+  const xaQ = Math.hypot(q.x - t.x, q.z - t.z);
+  if (xaQ < 1e-6) return false;
+  const k = Math.min(quang, xaQ) / xaQ;
+  const toi = { x: t.x + (q.x - t.x) * k, z: t.z + (q.z - t.z) * k };
+  const r = sangTranh(toi);
+  if (!diDuoc(st.san, r.x, r.y)) return false;
+  Object.assign(t, toi);
+  return true;
+}
+
 function diTay(ctx, st, mx, mz, quang) {
   const t = ctx.tram;
   const thu = (dx, dz) => {
@@ -322,6 +357,7 @@ function diTay(ctx, st, mx, mz, quang) {
     return true;
   };
   const [dx, dz] = [mx * quang, mz * quang];
+  if (st.vong?.duong?.length && diVong(ctx, st, mx, mz, quang)) return;
   if (thu(dx, dz)) return;
   // Chạm mép: lấy hướng trống quanh chỗ định tới làm pháp tuyến rồi trượt dọc mép.
   let [nx, nz] = [0, 0];
@@ -331,12 +367,15 @@ function diTay(ctx, st, mx, mz, quang) {
     if (diDuoc(st.san, p.x, p.y)) { nx += c; nz += s; }
   }
   const dai = Math.hypot(nx, nz);
-  if (dai < 1e-6) return;
+  if (dai < 1e-6) return void diVong(ctx, st, mx, mz, quang);
   nx /= dai;
   nz /= dai;
   const vao = Math.min(0, dx * nx + dz * nz);
   const [tx, tz] = [dx - vao * nx, dz - vao * nz];
-  if (Math.hypot(tx, tz) < quang * 0.15) return; // đâm thẳng vào vách thì đứng lại, không rung
+  const truot = Math.hypot(tx, tz);
+  if (truot >= quang * 0.4 && thu(tx, tz)) return;
+  if (diVong(ctx, st, mx, mz, quang)) return; // trượt không nổi thì đi vòng qua góc
+  if (truot < quang * 0.15) return; // đâm thẳng vào vách thì đứng lại, không rung
   if (thu(tx, tz)) return;
   // Sàn chia ô vuông nên mép chéo là bậc thang: bước chéo bị chặn thì đi theo từng trục của ô. Thiếu bước này thì đi chậm bị kẹt ở bậc.
   const [p, q] = [sangTranh(t), sangTranh({ x: t.x + tx, z: t.z + tz })];
@@ -373,6 +412,38 @@ export function toiPhong(ctx, id) {
   return true;
 }
 
+// Vệt sáng dẫn tới chỗ E của đích (GD-206). t.vet = { id, san, duong: các điểm px tranh, điểm đầu là chỗ người lúc tìm đường }.
+const LECH_VET = 0.6; // u, lệch quá thì tìm lại đường
+const NHIP_VET = 0.3; // giây giữa hai lần xét đích và tìm đường
+const GIAY_SANG = 4; // vệt rõ lên bấy lâu khi chạm ô nhiệm vụ
+
+// Cách đoạn a-b bao xa (u), đo trên sàn: chiều dọc của tranh bị ép còn 0,707.
+function cachDoan(p, [ax, ay], [bx, by]) {
+  const [dx, dy] = [bx - ax, (by - ay) * Math.SQRT2];
+  const k = Math.max(0, Math.min(1, ((p.x - ax) * dx + (p.y - ay) * Math.SQRT2 * dy) / (dx * dx + dy * dy || 1)));
+  return xa(p.x, p.y, ax + (bx - ax) * k, ay + (by - ay) * k);
+}
+
+function vetDan(ctx, st, p, dt) {
+  const t = ctx.tram;
+  t.sang = Math.max(0, (t.sang ?? 0) - dt);
+  let lech = Infinity;
+  const d = t.vet?.duong;
+  if (d) {
+    let gan = 0;
+    for (let i = 0; i < d.length - 1; i++) { const v = cachDoan(p, d[i], d[i + 1]); if (v <= lech) { lech = v; gan = i; } }
+    d.splice(0, gan); // đoạn đã qua thì bỏ
+  }
+  st.cho -= dt;
+  if (st.cho > 0) return;
+  st.cho = NHIP_VET;
+  const id = mucTieu(ctx).dich;
+  if (!PHONG[id]) { t.vet = null; return; }
+  if (t.vet?.id === id && t.vet.san === st.san && lech <= LECH_VET) return;
+  const duong = timDuong(st.san, [p.x, p.y], ganNhat(st.san, ...PHONG[id].e));
+  t.vet = duong && { id, san: st.san, duong: [[p.x, p.y], ...duong] };
+}
+
 /** Chỗ đứng lúc này, px tranh. Chưa cứu thì null. */
 export const choNPC = (g, ma) => (g.milestones[NPC[ma].moc] ? NPC[ma][g.rooms[NPC[ma].kh] ? 'cho' : 'buong'] : null);
 
@@ -399,10 +470,11 @@ function loiNhac(ctx, p, san) {
 const states = new WeakMap();
 
 export function init(ctx) {
-  const st = { game: null, khoa: null, san: null, tu: null };
+  const st = { game: null, khoa: null, san: null, tu: null, cho: 0 };
   states.set(ctx, st);
   ctx.tram = null;
   ctx.events.on('trip:end', () => { st.tu = 'cuakhi'; });
+  ctx.events.on('tram:chiDuong', () => { if (ctx.tram) ctx.tram.sang = GIAY_SANG; });
   ctx.events.on('trade:start', () => { st.tu = 'KH07'; });
   // Tạm dừng hay mở màn trước bước đầu tiên thì phía sau vẫn phải là cảnh trạm.
   ctx.events.on('game:changed', () => { if (ctx.game?.where === 'station') vaoTramNeuCan(ctx, st); });
@@ -468,6 +540,7 @@ export function step(ctx, dt) {
   const p = sangTranh(t);
   t.phong = phongTai(p.x, p.y);
   cua(t, ctx, st, dt);
+  vetDan(ctx, st, p, dt);
   buocNPC(ctx, st, t, dt);
   t.prompt = loiNhac(ctx, p, st.san);
   if (input.interact && t.prompt) { noiChuyen(ctx, t.prompt.id); ctx.events.emit('tram:mo', { id: t.prompt.id }); }

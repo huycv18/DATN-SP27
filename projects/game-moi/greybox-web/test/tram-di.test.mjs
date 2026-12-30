@@ -2,6 +2,7 @@
 import { test, assert, gan, busGia } from './khung.mjs';
 import { readFile } from 'node:fs/promises';
 import * as tram from '../src/tram/index.mjs';
+import { mucTieu } from '../src/game/muc-tieu.mjs';
 import { KHOANG, khoaMoc } from '../src/game/index.mjs';
 import { nutNguCanh } from '../src/ui/cham.mjs';
 import { cotNPC, dichThoai, cheNguoi, yChan, tranhHud, tranhBang, neNguoi, nocPhong, KHOET } from '../src/tram/ve.mjs';
@@ -19,7 +20,7 @@ const { sangTranh } = tram;
 const [LX, LY] = [GOC[0] - 960, GOC[1] - 540];
 const tuTranh = (x, y) => tram.tuTranh(x + LX, y + LY);
 
-const game = (sua = [], moc = {}) => ({ where: 'station', rooms: Object.fromEntries(['KH04', 'KH05', 'KH06', 'KH07', 'ENG1'].map((r) => [r, sua.includes(r)])), milestones: moc });
+const game = (sua = [], moc = {}) => ({ where: 'station', storage: { items: {} }, rooms: Object.fromEntries(['KH04', 'KH05', 'KH06', 'KH07', 'ENG1'].map((r) => [r, sua.includes(r)])), milestones: moc });
 const DU = () => game(['KH04', 'KH05', 'KH06', 'KH07', 'ENG1'], { 'C1.4': 1, 'C1.6': 2 });
 // Bảng số với công tắc cửa tại chỗ (GD-146) đã tắt: trạm như bản 131.
 const TAT = { ...C1, so: { ...C1.so, StationMovement: { ...C1.so.StationMovement, c1: { ...C1.so.StationMovement.c1, DoorInPlace: 0 } } } };
@@ -538,21 +539,28 @@ test('GD-146: vẽ cả trạm không lỗi, phòng bên có mặt khi tới g�
   }
 });
 
-test('GD-146: dấu mục tiêu chỉ từng cửa, phòng khác thì kèm "Tới: <tên phòng>"', async () => {
+test('GD-206: vệt sáng trên sàn tới đúng chỗ E của đích, một dấu, không còn bảng "Tới:"', async () => {
   const { drawTram } = await import('../src/tram/ve.mjs');
   const ctx = tao(DU());
   ctx.render = { anhSang: false };
   veTram(ctx);
-  const o = PHONG.map((id) => ({ id, ten: `T-${id}`, mucTieu: id === 'cuakhi' }));
-  const ve = manGia(drawTram, ctx, o);
-  diToi(ctx, 'ngu');
   diToi(ctx, 'KH05');
-  assert.ok(ve().chu.includes('Tới: T-cuakhi'), 'đang ở Xưởng');
-  diToi(ctx, 'kho');
-  diToi(ctx, 'ngu');
-  Object.assign(ctx.tram, { phong: null, cua: { ...ctx.tram.cua, phong: null } });
-  const chu = ve().chu;
-  assert.ok(chu.includes('T-cuakhi') && !chu.some((t) => String(t).startsWith('Tới:')), 'ở Trung tâm: tên phòng đích ở cửa của nó');
+  buoc(ctx, {}, 30);
+  const { dich } = mucTieu(ctx);
+  const { id, duong } = ctx.tram.vet;
+  assert.equal(id, dich);
+  const cuoi = duong.at(-1), e = tram.PHONG[dich].e;
+  assert.ok(Math.hypot(cuoi[0] - e[0], cuoi[1] - e[1]) < 30, `cuối vệt ${cuoi} lệch chỗ E ${e}`);
+  const san = tram.taoSan(ctx.game);
+  for (let i = 1; i < duong.length; i++) for (let k = 0; k <= 1; k += 0.05) assert.ok(tram.diDuoc(san, duong[i - 1][0] + (duong[i][0] - duong[i - 1][0]) * k, duong[i - 1][1] + (duong[i][1] - duong[i - 1][1]) * k), `vệt xuyên vách ở đoạn ${i}`);
+  const chu = manGia(drawTram, ctx, PHONG.map((p) => ({ id: p, ten: `T-${p}`, mucTieu: p === dich })))().chu;
+  assert.equal(chu.filter((t) => t === '▼').length, 0, 'không còn mũi tên rơi');
+  assert.ok(chu.includes(`T-${dich}`), 'bảng tên phòng đích vẫn treo');
+  assert.ok(!chu.some((t) => String(t).startsWith('Tới:')));
+  ctx.events.emit('tram:chiDuong', {});
+  assert.ok(ctx.tram.sang > 0, 'chạm ô nhiệm vụ thì vệt rõ lên');
+  buoc(ctx, {}, 300);
+  assert.equal(ctx.tram.sang, 0);
 });
 
 test('GD-146: bấm bảng tên ghim ở mép màn thì đi tới phòng đó, cả khi công tắc tắt', async () => {
@@ -579,4 +587,51 @@ test('GD-146: công tắc bật trong bảng số, tắt đi thì trạm như b�
   diToi(ctx, 'KH05');
   buoc(ctx, {}, 60);
   assert.deepEqual([ctx.tram.phong, ctx.tram.cua, ctx.tram.cam.size], ['KH05', null, 5.1]);
+});
+
+test('GD-206: hốc cạnh Xưởng không giữ chân người: đẩy cần vào vẫn đi vòng ra được', () => {
+  const ctx = tao(DU());
+  veTram(ctx);
+  Object.assign(ctx.tram, tram.tuTranh(696, 462)); // chỗ máy đo kẹt 25 giây trên đường KH05 sang Buồng ngủ
+  const dau = { ...ctx.tram };
+  buoc(ctx, { moveX: -0.92, moveZ: 0.38 }, 100);
+  assert.ok(Math.hypot(ctx.tram.x - dau.x, ctx.tram.z - dau.z) > 1, `vẫn quanh ${Object.values(chan(ctx)).map(Math.round)}`);
+});
+
+// DOM vừa đủ cho HUD trạm: nhớ lớp và hàm nghe, còn lại nhận rồi bỏ qua.
+function nutGia() {
+  const lop = new Set(), nghe = {}, con = [];
+  const them = (...a) => con.push(...a);
+  const m = { nghe, con, style: { setProperty() {} }, dataset: {}, append: them, appendChild: them, replaceChildren: (...a) => { con.length = 0; them(...a); }, addEventListener: (k, f) => { nghe[k] = f; },
+    classList: { add: (c) => lop.add(c), remove: (c) => lop.delete(c), contains: (c) => lop.has(c), toggle: (c, b = !lop.has(c)) => { lop[b ? 'add' : 'delete'](c); return b; } } };
+  return new Proxy(m, { get: (o, k) => (k in o ? o[k] : k === 'ownerDocument' ? globalThis.document : k === 'then' ? undefined : () => nutGia()), set: (o, k, v) => { o[k] = v; return true; } });
+}
+
+test('GD-206 nối GD-205: chạm ô nhiệm vụ thì vệt tới đúng đích đó rõ lên', async () => {
+  const { capNhatTram } = await import('../src/tram/hud.mjs');
+  const cu = globalThis.document, cuWin = globalThis.window;
+  globalThis.window = Object.assign(nutGia(), { ResizeObserver: class { observe() {} }, addEventListener() {}, matchMedia: () => ({ matches: false, addEventListener() {} }) });
+  const tim = (e, hoi) => (hoi(e) ? e : (e?.con ?? []).flat(9).reduce((r, c) => r || (c && typeof c === 'object' ? tim(c, hoi) : null), null));
+  const goc = nutGia();
+  globalThis.document = { createElement: nutGia, createElementNS: nutGia, createTextNode: String, documentElement: nutGia(), head: goc, body: goc, getElementById: () => null, querySelector: () => null };
+  try {
+    const ctx = tao(DU());
+    let hud = null;
+    ctx.render = { canvas: Object.assign(nutGia(), { parentNode: goc, parentElement: goc }), addOverlay() {} };
+    veTram(ctx);
+    buoc(ctx, {}, 30);
+    const { dich } = mucTieu(ctx);
+    let phat = null;
+    ctx.events.on('tram:chiDuong', (e) => { phat = e.dich; });
+    const { append } = goc;
+    goc.append = (...a) => { hud ??= a[0]; append(...a); };
+    capNhatTram(ctx, { ngay: 1, pha: 'morning', tally: 0, loiLuu: null, nhiemVu: 'x', dich, thieu: [], baoMoc: null }, {});
+    const the = tim(goc, (e) => e?.nghe?.click && e.tabIndex === 0);
+    assert.ok(the, 'có ô nhiệm vụ để chạm');
+    assert.equal(ctx.tram.sang, 0);
+    the.blur = () => {};
+    the.nghe.click();
+    assert.deepEqual([phat, ctx.tram.vet.id], [dich, dich]);
+    assert.ok(ctx.tram.sang > 0, 'vệt rõ lên');
+  } finally { if (cu === undefined) delete globalThis.document; else globalThis.document = cu; if (cuWin === undefined) delete globalThis.window; else globalThis.window = cuWin; }
 });
