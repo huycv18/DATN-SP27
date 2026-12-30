@@ -30,10 +30,16 @@ VO = 4.0; TIA = [(rng.uniform(0, 2 * math.pi), rng.uniform(60, 420), rng.uniform
 BAY = [(k % len(MANH), rng.uniform(0, 2 * math.pi), rng.uniform(50, 230), rng.uniform(16, 60), rng.uniform(-90, 90)) for k in range(22)]
 # trạm con: lúc phóng, chỗ cửa trên thân (phần bề dài tàu, 0 là giữa), hướng, quãng bay, cỡ. Trạm gần tâm nổ thì vỡ khi sóng nổ chạm tới
 TRAM = []
-for k in range(36):
-    tr = rng.random() < .45; cho = float(rng.uniform(-.40, .40)); TRAM.append(dict(t=.45 + 3.2 * (k / 36) ** .85, cho=cho, dx=cho * float(rng.uniform(160, 420)) + float(rng.uniform(-40, 40)), dy=(-1 if tr else 1) * float(rng.uniform(70, 185)), co=float(rng.uniform(28, 66)), goc=float(rng.uniform(-20, 20)), sau=tr and rng.random() < .6))
+for k in range(60):
+    tr = rng.random() < .45; cho = float(rng.uniform(-.40, .40)); TRAM.append(dict(t=.45 + 3.2 * (k / 60) ** .8, cho=cho, dx=cho * float(rng.uniform(160, 420)) + float(rng.uniform(-40, 40)), dy=(-1 if tr else 1) * float(rng.uniform(70, 185)), co=float(rng.uniform(26, 58) if k % 5 else rng.uniform(70, 104)), goc=float(rng.uniform(-20, 20)), sau=tr and rng.random() < .6))
 NHO = EMBER.resize((260, round(260 * EMBER.height / EMBER.width)), Image.LANCZOS); SONG = 230.      # px mỗi giây
 def cho_tram(q, t, cx, cy, zoom): u = ra(t, q["t"], q["t"] + 3.4); return cx + (q["cho"] * 860 + q["dx"] * u) * zoom, cy + (q["dy"] * u) * zoom, q["co"] * (.25 + .75 * u) * zoom
+LAO = [(.75, .16, 1.22, .74, 330, -14), (1.35, -.12, -.24, .20, 300, 18), (1.9, .30, .80, 1.24, 390, 10), (2.35, -.26, -.20, .86, 430, -22), (2.9, .05, 1.26, .12, 360, 26), (3.3, -.02, .44, 1.30, 460, -8)]      # lúc phóng, chỗ cửa, đích x, y (phần khung), cỡ, xoay
+def quet_co(ban, day, g0):      # một mảng sáng nét cọ hình vòng cung, dày mỏng không đều, có khe hở
+    y, x = np.mgrid[:H * S // 2, :W * S // 2] * 2. / S; p, q = (x - g0[0]) / 1.5, y - g0[1]; r = np.hypot(p, q); g = np.arctan2(q, p); n = NHAM[(np.round((g + np.pi) / (2 * np.pi) * 719).astype(int)) % 720]; n2 = NHAM[(np.round((g + np.pi) / (2 * np.pi) * 719 * 3).astype(int) + 200) % 720]; soi = SOI[np.clip(((r - ban) * 1.4 + 200).astype(int), 0, 399), (np.round((g + np.pi) / (2 * np.pi) * 719)).astype(int) % 720]
+    d = day * (.45 + 1.1 * n); m = np.clip((ban + 6 * n2 - r) / 3 + 1, 0, 1) * np.clip(1 - (ban - r) / np.maximum(d, 1), 0, 1) ** .8 * (r < ban + 12); return m * np.clip((n - .22) * 5, .12, 1) * (.55 + .6 * soi)
+from scipy.ndimage import gaussian_filter as _gf, gaussian_filter1d as _g1
+NHAM = _g1(rng.normal(size=720), 16, mode="wrap"); NHAM = (NHAM - NHAM.min()) / np.ptp(NHAM); SOI = _gf(rng.normal(size=(400, 720)), (1.2, 16), mode="wrap"); SOI = np.clip((SOI - SOI.min()) / np.ptp(SOI) * 2 - .55, 0, 1)
 def khung(t):
     o = NEN.copy(); sau = max(0, t - VO); im = mem(t, VO + 2, VO + 3); no = ra(t, VO, VO + 1.4); troi = max(0, t - VO - 1.4)
     rg = (5 * mem(t, 2.9, VO) if t < VO else 26 * math.exp(-sau * 3.2)); X, Y = rg * math.sin(t * 61), rg * math.cos(t * 53); zoom = .86 + .03 * mem(t, 0, VO) - .13 * no - .012 * troi; cx, cy = W / 2 + X, 196 + Y
@@ -59,8 +65,8 @@ def khung(t):
             if u < .45: cong(o, Q_TRANG, x, y, k * 2.6, 1 - u / .45)
             for m in range(4): g = n * 1.7 + m * 1.57; w = ra(u, 0, 2.2); dat(o, f(TAM[(n + m) % len(TAM)]), x + (hx * 70 + math.cos(g) * 26) * w + 5 * u * hx, y + (hy * 46 + math.sin(g) * 20) * w, k * .42, g * 57 + 120 * w + 10 * u, max(0, 1 - max(0, u - 3) / 2.5))
         else: u = ra(t, cham, cham + 2.5); hx, hy = (x - cx) / max(20, r0), (y - cy) / max(20, r0); dat(o, f(NHO), x + hx * 120 * u, y + hy * 80 * u, k * (1 + .1 * u), q["goc"] * 2.6 + 70 * u + 6 * (t - cham))
-    if VO < t < VO + 2.2:      # vòng sóng nổ
-        R0 = sau * SONG; L = Image.new("RGBA", o.size); d = ImageDraw.Draw(L); mo = 1 - sau / 2.2; [d.ellipse(((cx - (R0 + e) * 1.5) * S, (cy - (R0 + e)) * S, (cx + (R0 + e) * 1.5) * S, (cy + (R0 + e)) * S), outline=(255, c, 120 + c // 4, round(190 * mo * m)), width=w) for e, w, c, m in ((0, 9, 200, .55), (-5, 3, 245, 1))]; o.alpha_composite(L.filter(ImageFilter.GaussianBlur(2)))
+    if VO < t < VO + 2.0:      # sóng nổ: mảng sáng nét cọ quét ra
+        mo = (1 - sau / 2.0) ** 1.2; m = quet_co(sau * SONG, 46 + 60 * min(1, sau), (cx, cy)); m = np.asarray(Image.fromarray((m.clip(0, 1) * 255).astype("uint8")).resize(o.size, Image.BICUBIC)).astype(float)[..., None] / 255 * mo; v = np.asarray(o.convert("RGB")).astype(float); o = Image.fromarray((255 - (255 - v) * (1 - np.array([255, 196, 128]) / 255 * m * .85)).clip(0, 255).astype("uint8")).convert("RGBA")
     e0 = ra(t, 2.6, VO + .5); e = ra(t, VO + .35, VO + 3.2)      # Ember: phóng ra sau cùng, sóng nổ hất văng về phía máy quay
     if t > 2.6: ex, ey = cx - 120 * zoom - 60 * e0 - 90 * e - 6 * troi, cy + 14 + 62 * e0 + 44 * e + 2 * troi; dat(o, EMBER, ex, ey, 16 + 58 * e0 + 150 * e + 6 * troi, -4 + 40 * e + 5 * troi, min(1, (t - 2.6) * 5))
     if 2.6 < t < 3.1: cong(o, Q_CAM, cx - 120 * zoom, cy + 8, 60, 1 - (t - 2.6) / .5)
@@ -70,6 +76,9 @@ def khung(t):
         for g, v, s in TIA:
             u = sau / s
             if u < 1: r0, r1 = v * ra(u, 0, 1) * 1.5, v * ra(max(0, u - .09), 0, 1) * 1.5; d.line([(cx + math.cos(g) * r1 * 1.5) * S, (cy + math.sin(g) * r1) * S, (cx + math.cos(g) * r0 * 1.5) * S, (cy + math.sin(g) * r0) * S], fill=(255, int(235 - 110 * u), int(190 - 150 * u)), width=max(1, round(5 * (1 - u))))
+    for t0, cho, dx, dy, co, xo in LAO:
+        u = (t - t0) / 1.5
+        if 0 < u < 1: v = u ** 2.3; k = 18 + co * v; x, y = cx + cho * 860 * zoom + (dx * W - cx - cho * 860 * zoom) * v, cy + 6 + (dy * H - cy) * v; u < .3 and cong(o, Q_CAM, cx + cho * 860 * zoom, cy + 6, 60, .9 * (1 - u / .3)); cong(o, Q_CAM, x - (dx * W - cx) * .05 * v, y - (dy * H - cy) * .06 * v, k * .7, .5); dat(o, NHO if k < 150 else EMBER, x, y, k, xo * (1 + 2 * v), min(1, u * 8), 0 if v < .45 else round(1 + 5 * (v - .45)))
     if VO + .35 < t < VO + 1.75: u = (t - VO - .35) / 1.4; dat(o, toi(MANH[0], .4), W * (1.3 - 1.7 * u), 330 + 90 * u, 420 + 200 * u, -60 * u, 1, 9)      # tấm vỏ văng sát ống kính
     dat(o, toi(MANH[-1], .32), W * .98 - 26 * troi, 420 - 5 * troi, 300, 12 + 3 * troi, mem(t, VO + 2, VO + 3), 5)
     a = np.asarray(o.convert("RGB")).astype(float); y = np.linspace(0, 1, H * S)[:, None, None]; a *= 1 - .92 * np.clip((y - .72) / .2, 0, 1); z = max(0, 1 - sau / .28) if t >= VO else 0; a += (255 - a) * z * .96; a *= mem(t, -.01, .35) * (1 - mem(t, DAI - .35, DAI)); return Image.fromarray(a.clip(0, 255).astype("uint8")).resize((W, H), Image.LANCZOS)
