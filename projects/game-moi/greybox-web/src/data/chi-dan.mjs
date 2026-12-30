@@ -29,7 +29,7 @@ export const CHU_CHAM = {
   'tut.t01': 'Đi tới vòng sáng',
   'tut.t16': 'Tới sát buồng ngủ rồi giữ Kéo',
   'tut.t08': 'Giữ Khoan tới khi vỡ',
-  'tut.t69': 'Giữ nút việc bơm Oxy trước khi ra',
+  'tut.t69': 'Giữ nút để bơm Oxy trước khi ra', // PROPOSED (GD-211, Art đề xuất, chờ gd-ux)
   'tut.ban': 'Kéo về phía phao',
   'tut.t13': 'Giữ cần phải tới đầy vòng',
   'tut.t14': 'Thấy báo đòn thì bấm Dash để né',

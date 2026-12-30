@@ -239,6 +239,20 @@ function dau(g, ten, x, y, co, thay) {
 
 // Trạm bơm (GD-211): hình rỗng cột, nước bằng code, rồi lớp kính. Số đặt theo art/C/45-cong-tram/xuat/bom.json, px của hình.
 const BOM_HINH = { co: [382, 381], neo: [95.7, 380.5], tam: 134.4, rx: 42.6, ry: 11.7, day: 192.7, tren: 72.7 };
+// Bóng mềm theo chân trạm, lệch 0,1 u vào phía trong phòng (Art). Ba lớp nở dần, chồng lại đậm khoảng 0,4.
+function bongBom(g, q) {
+  const [x0, z0, x1, z1] = CHAN_BOM;
+  g.save();
+  g.fillStyle = MAU_BOM.bong;
+  g.globalAlpha *= 0.16;
+  for (const n of [0.12, 0.04, -0.04]) {
+    g.beginPath();
+    [[x0 - n, z0 - n], [x1 + n, z0 - n], [x1 + n, z1 + n], [x0 - n, z1 + n]].forEach(([x, z], i) => g[i ? 'lineTo' : 'moveTo'](...q(x, z + 0.1)));
+    g.fill();
+  }
+  g.restore();
+}
+
 // neo: điểm màn của góc x0, z0 chân trạm. k: px màn cho 1 px hình.
 function veBom(g, [x, y], k, phan, time) {
   const [tram, kinh] = [anhMan('dau:bom-tram'), anhMan('dau:bom-kinh')];
@@ -515,7 +529,7 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
     anhSang?.bong(cam, noiSang, [...lop('L1').filter((d) => (d.a ?? 1) > 0.5 && d.entry.room.foot && !/^(Vách|Trụ|Ống vòng|Holo)/.test(d.entry.name.split('|').pop())).map((d) => vatCua(d.entry.room.foot, d.entry.room.h)), { ...vatTron(me.x, me.z, 0.2, 1), nguoi: true, khoa: 'player', hinh: ctx.render.bongHinh ? bongNguoi(hinhNguoi(ctx), cam, me) : null }, ...Object.keys(NPC).map((ma) => choNPC(ctx.game, ma)).filter((c) => c && hienO(phongTai(...c)) > 0.5).map((c) => { const q = tuTranh(...c); return vatTron(q.x, q.z, 0.2, 1); })], time);
   }
   const dich = cap ? mo?.o.find((o) => o.mucTieu && PHONG[o.id]) : null;
-  if (dich && t.vet?.id === dich.id && t.prompt?.id !== dich.id) veVet(g, t, tren, s, time);
+  if (dich && t.vet?.id === dich.id && t.prompt?.id !== dich.id && !(t.oBom && ctx.game.oxy != null)) veVet(g, t, tren, s, time);
 
   // Người đứng xa vẽ trước. Sau mỗi người vẽ lại các mảnh nằm trước người đó.
   const nguoi = [{ toi: true, p: sangTranh(me), ve: () => veNguoi(ctx, g, cam, me, time, { bo: 'tram', dung: true }) || cylinder(g, cam, me.x, me.z, 0.3, 1, MAU.chu) }];
@@ -545,6 +559,7 @@ export function drawTram(g, ctx, { time }, { mo = null, sauCanh = null, canh = (
   if (!tachLop || hienO('cuakhi')) {
     const p = sangTranh({ x: CHAN_BOM[0], z: CHAN_BOM[1] });
     nguoi.push({ vat: true, p: sangTranh({ x: (CHAN_BOM[0] + CHAN_BOM[2]) / 2, z: (CHAN_BOM[1] + CHAN_BOM[3]) / 2 }), ve() {
+      bongBom(g, (x, z) => { const q = sangTranh({ x, z }); return tren(q.x, q.y); });
       veBom(g, tren(p.x, p.y), (PX_U_TRANH * s) / 216, oxyPhan(ctx), time);
     } });
   }
