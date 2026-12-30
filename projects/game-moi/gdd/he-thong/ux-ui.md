@@ -216,7 +216,7 @@ Luật chơi của Oxy, ngạt, Cargo và Toolbelt nằm ở [nguoi-choi.md](ngu
 | HUD-19 | Minimap | Trên phải | Luôn | Vùng đã khám phá quanh người chơi, Recovery Corridor khi trong khung, đồng đội, Beacon và POI đã phát hiện, Landmark đã biết. Không đánh dấu tài nguyên hay sinh vật thường, không chỉ đường (LOCKED D-EXP-49). Bán kính và tỷ lệ TBD-10 | Hình riêng từng loại dấu |
 | HUD-07 | Đồng đội | Mép trái | Từ 2 người | Mỗi người một hàng: hình slot (▽ ○ □ ◇), tên, thanh Oxy nhỏ, tất cả theo màu slot, trạng thái: Ngạt kèm đồng hồ vòng, Đang được chia Oxy, Đã thoát, Đã chết, Giữ chỗ | Hình slot, chữ trạng thái |
 | HUD-06 | Chỉ báo ngoài màn | Mép màn | Khi nguồn ở ngoài khung hình | Đồng đội (hình slot, đang ngạt thêm biểu tượng ngạt), ping, đòn sắp đánh và hazard đang tới. Không có mũi tên mép màn về tài nguyên, lối thoát, Ember hay Beacon (LOCKED, Lead duyệt 2026-12-23). Hướng về khi Oxy từ 50% là HUD-23, ở cạnh người | Hình riêng từng loại |
-| HUD-23 | Dấu chỉ về | Cạnh người | Oxy từ 50%, ngoài không gian | Mũi chỉ về cửa Ember hoặc Beacon gần hơn, đổi ở 25% và 10% (mục "Dấu chỉ về") | Số mũi, hình đích |
+| HUD-23 | Dấu chỉ về | Cạnh người | Oxy từ 50%, ngoài không gian | Một mũi chỉ về cửa Ember hoặc Beacon gần hơn, đổi màu ở 25% và 10% (mục "Dấu chỉ về") | Nhịp nháy hoặc cỡ, hình đích |
 | HUD-20 | Phản hồi đang bắt | Quanh con vật đang giữ | Khi Plasma Tether đang bắt | Xem bảng trạng thái bên dưới. Không minigame tách rời, không thanh năng lượng (LOCKED D-EXP-15, D-EXP-20) | Nét liền, nét đứt, rung, chữ, âm |
 | HUD-09 | Thông báo nhặt | Phải | Khi nhặt | Tối đa 3 dòng, gộp loại, kèm kg cộng thêm. Không đủ kg thì hiện "Đầy kg" ngay trên vật | Chữ |
 | HUD-10 | Lời nhắc thao tác | Cạnh nhân vật | Khi có đích tương tác | Phím theo thiết bị và động từ ngắn. Node quá cứng so với dụng cụ hiện "Cần dụng cụ tốt hơn" (LOCKED D-EXP-12). Cửa khóa chìa hiện "Cần {tool} để mở" | Chữ, glyph phím |
@@ -274,13 +274,13 @@ Lead nới luật "không chỉ đường về". Vẫn LOCKED: không hiện Oxy
 | Việc | Luật |
 |---|---|
 | Hiện | Ngoài không gian, Oxy từ 50% trở xuống. Oxy hồi lên trên 50% thì tắt |
-| Chỉ tới | Đường thẳng tới cửa Ember (cửa tròn dưới sàn bến, hình đang phác), kèm hình cửa. Có Beacon đã phát hiện và gần hơn cửa (đo thẳng) thì chỉ Beacon, hình đổi theo (PROPOSED) |
-| Chỗ đặt | Một dấu nhọn quay quanh người mình, cách tâm 1,3 u, tối thiểu 40 px trên màn, hướng tính theo màn hình. Không nằm ở mép màn |
-| Màu và hình | 50%: kem, một mũi. 25%: vàng, hai mũi. 10%: đỏ, ba mũi, nhấp tối đa 3 lần mỗi giây cùng nhịp HUD-21. Số mũi đọc được không cần màu |
+| Chỉ tới | Đường thẳng tới cửa Ember (cửa tròn dưới sàn bến, hình đang phác), trong dấu là hình cửa. Có Beacon đã phát hiện và gần hơn cửa (đo thẳng) thì chỉ Beacon, trong dấu là hình Beacon |
+| Chỗ đặt | Một thẻ nhỏ có một mũi nhọn (tờ art-gd208-cong.png, Lead duyệt), quay quanh người mình theo hướng tính trên màn hình. Cách tâm người 70 px ở 750 x 260, đè HUD thì trượt vào gần người, không gần hơn 44 px. Không nằm ở mép màn |
+| Màu và nhịp | 50%: cam, nháy 1 lần mỗi giây. 25%: vàng, 2 lần. 10%: đỏ hồng, 3 lần. Hình giữ một, nhịp nhanh dần để đọc được không cần màu |
 | Tắt khi | Đích đang chỉ đã nằm trong khung hình, trong xác Cinder (đường thẳng xuyên tường, gồm trận Scrapmaw), đang ngạt hoặc hết Oxy, đang giữ bám (HUD-20) |
 | Co-op | Mỗi người chỉ thấy dấu theo Oxy của mình. Đồng đội vẫn theo HUD-06 |
-| Giảm chuyển động | Không nhấp |
-| Màn 750 x 260 | Dấu cỡ 22 px, bán kính 44 px quanh người ở giữa màn, không chạm thanh Oxy, Minimap hay Toolbelt. Trùng lời nhắc HUD-10 thì lời nhắc nằm trên |
+| Giảm chuyển động | Không nháy, dấu to dần theo mức: 100%, 115%, 130% |
+| Màn 750 x 260 | Dấu cỡ 44 px, không đè thanh Oxy, ô nhiệm vụ, Minimap, Toolbelt hay hai cần. Trùng lời nhắc HUD-10 thì lời nhắc nằm trên |
 | Bài dạy | Mũi tên bài dạy đang chỉ về cửa (T09) thì chỉ giữ một dấu. T62 nói luôn về dấu này |
 
 ### 2.6b Đọc hình khi có lớp sâu (LOCKED D-MAP-01)
