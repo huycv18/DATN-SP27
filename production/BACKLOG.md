@@ -199,3 +199,4 @@ Mã lớn nhất đã cấp: GD-129
 | GD-192 | game-moi | Tên web là "The Novent", bỏ đuôi "greybox web" (Lead) | Tech Lead giao Dev | Tab trình duyệt và tên khi thêm vào màn hình chính đều là The Novent | doing, vào bản 153 |  |
 | GD-193 | game-moi | Cài đặt, Điều khiển: thêm mục Cần điều khiển, chọn Theo tay hoặc Cố định (Lead) | Tech Lead giao Dev | Hai cần đúng kiểu đã chọn, đổi là ăn ngay, có test, Lead chơi | doing, vào bản 153 |  |
 | GD-194 | game-moi | Màn menu làm lại theo bản 6 của Thơ (Lead: "của Thơ đẹp hơn") | Art Lead xuất hình, rồi Dev dựng | Giống menu-v6 ở 1920x1080, bấm được và không cắt chữ ở 750x260, có ván lưu và chưa có ván lưu đều đúng, Lead xem | doing, vào bản 154 |  |
+| GD-195 | game-moi | Hai khách VIP nhại rõ hơn: Fizzo và Dobu (Lead: "nhại rõ hơn, làm cả hai") | gd-story lời, Art Lead hình, gd-quan món Dobu, rồi Dev | Lead đọc lời và xem hình cả hai, thấy ngay đang nhại ai mà không có tên hay mặt thật | doing |  |
