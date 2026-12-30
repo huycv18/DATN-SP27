@@ -1,0 +1,157 @@
+{
+ "ghi_chu": "GD-182. px của turnaround-linh-v6.png (1920 x 1080). Đơn vị u: cao 1,05 u tính tới đỉnh tai nghe. Cột trước của khăn, eo, cổ tay đo ở góc sau vì góc trước bị máy bảng và khăn che.",
+ "tranh": "chinh/turnaround-linh-v6.png",
+ "KHUNG": {
+  "tren": 0,
+  "lech": [
+   0,
+   0,
+   0
+  ],
+  "giua": [
+   426,
+   1172,
+   1558
+  ],
+  "dinh": 170,
+  "cao": 650
+ },
+ "uMoiPx": 0.001615,
+ "KHOP": {
+  "co": [
+   426,
+   250,
+   1180
+  ],
+  "vai": [
+   366,
+   290,
+   1180
+  ],
+  "khuyu": [
+   348,
+   385,
+   1181
+  ],
+  "coTay": [
+   338,
+   460,
+   1178
+  ],
+  "eo": [
+   426,
+   373,
+   1166
+  ],
+  "hong": [
+   405,
+   478,
+   1172
+  ],
+  "goi": [
+   406,
+   632,
+   1173
+  ],
+  "coChan": [
+   405,
+   782,
+   1174
+  ]
+ },
+ "rongU": {
+  "đầu, kể cả tai nghe": {
+   "truoc": 0.13,
+   "nghieng": 0.1
+  },
+  "khăn trùm vai": {
+   "truoc": 0.28,
+   "nghieng": 0.15
+  },
+  "chỗ rộng nhất, hai cổ tay": {
+   "truoc": 0.34
+  },
+  "gấu áo": {
+   "truoc": 0.31,
+   "nghieng": 0.24
+  },
+  "hai chân, ngang gối": {
+   "truoc": 0.12,
+   "nghieng": 0.07
+  },
+  "hai cổ chân": {
+   "truoc": 0.09,
+   "nghieng": 0.03
+  },
+  "eo, riêng thân": {
+   "truoc": 0.12
+  }
+ },
+ "chanVungToiDaDo": 32,
+ "mau": {
+  "Da": {
+   "sang": "#FEDBBB",
+   "bong": "#F9CDAB"
+  },
+  "Tóc": {
+   "sang": "#755F5A",
+   "bong": "#4C3E43"
+  },
+  "Áo khoác": {
+   "sang": "#EFE0D8",
+   "bong": "#E5D4CD"
+  },
+  "Quần": {
+   "sang": "#F1DFD5",
+   "bong": "#E5D1C9"
+  },
+  "Khăn, viền, tai nghe": {
+   "sang": "#C0A1CF",
+   "bong": "#B090C5"
+  },
+  "Sóng vàng": {
+   "sang": "#FDD79A",
+   "bong": "#D1A896"
+  },
+  "Sóng lục": {
+   "sang": "#B6CAB8",
+   "bong": "#909E9A"
+  },
+  "Đai": {
+   "sang": "#95878B",
+   "bong": "#796B77"
+  },
+  "Máy bảng": {
+   "sang": "#515567",
+   "bong": "#474C5D"
+  },
+  "Giày": {
+   "sang": "#9E7FAE",
+   "bong": "#7A6093"
+  }
+ },
+ "khanRoi": {
+  "truoc": [
+   458,
+   292,
+   499,
+   446
+  ],
+  "nghieng": [
+   1131,
+   292,
+   1164,
+   456
+  ]
+ },
+ "mayBang": {
+  "truoc": [
+   337,
+   417,
+   387,
+   497
+  ],
+  "rongU": 0.08,
+  "caoU": 0.13
+ }
+}
