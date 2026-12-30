@@ -87,12 +87,13 @@ export function createAmThanh(ctx, {
     }));
   }
   const CU_CHI = ['pointerdown', 'pointerup', 'keydown']; // ngón tay: trình duyệt chỉ cho mở tiếng ở pointerup
+  const tiep = () => ac.resume()?.catch(() => {}); // đang có cuộc gọi thì iPhone từ chối, cú chạm sau gọi lại
   const mo = () => {
-    if (ac) { if (ac.state === 'suspended' && !doc?.hidden) ac.resume(); return; }
+    if (ac) { if (ac.state !== 'running' && !doc?.hidden) tiep(); return; } // sau cuộc gọi Safari để 'interrupted' chứ không phải 'suspended'
     xongMo = moRa().catch((err) => console.warn(`Không mở được âm thanh: ${err.message}`));
   };
   for (const ten of CU_CHI) cuaSo?.addEventListener(ten, mo, true);
-  doc?.addEventListener('visibilitychange', () => { if (ac) ac[doc.hidden ? 'suspend' : 'resume'](); });
+  doc?.addEventListener('visibilitychange', () => { if (ac) { if (doc.hidden) ac.suspend(); else tiep(); } });
 
   // Nút của giao diện. Bấm bằng chuột, phím hay tay cầm đều ra sự kiện click.
   const nutCua = (e) => { const b = e.target?.closest?.('button'); return b && !b.disabled ? b : null; };

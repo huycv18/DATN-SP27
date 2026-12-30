@@ -229,7 +229,11 @@ test('chỉ mở sau lần bấm đầu tiên, và chỉ mở một lần. Ẩn 
   g.cuaSo.document.ban('visibilitychange');
   assert.equal(g.ac.state, 'suspended');
   g.cuaSo.document.hidden = false;
-  g.cuaSo.document.ban('visibilitychange');
+  g.ac.resume = async () => { throw new Error('đang có cuộc gọi'); };
+  g.cuaSo.document.ban('visibilitychange'); // bị từ chối thì không ném lỗi ra trang
+  g.ac.state = 'interrupted';
+  g.ac.resume = async () => { g.ac.state = 'running'; };
+  g.cuaSo.ban('pointerdown');
   assert.equal(g.ac.state, 'running');
 });
 
