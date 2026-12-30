@@ -617,7 +617,7 @@ Mốc phút theo sim người mới (P50 ở `tools/ket-qua/sim-chuong-1.md`: s�
 | 10 tới 11 | Khoang neo sáng, đường đi ngắn | Sửa | Vật liệu làm trạm sống lại | T12 | Sửa xong |
 | 11 tới 12 | Cảnh: trạm ngừng xoay, trời tối, một dock sáng, tàu nhỏ gọi | Xem | Phần thưởng đầu | Không chữ (cot-truyen.md) | |
 | 12 | Màn chuẩn bị, 1 Bộ vá vỏ chọn sẵn, nút Mở bán sáng | Mở bán | Nạp hàng | T21 | Mở bán |
-| 12 tới 14 | Tikko ở dock 2, bong bóng hình | Lấy thành phẩm, giao | Vòng bán hàng | T22, T23, T24 | Giao xong, thấy Tally |
+| 12 tới 14 | Tikko ở dock 3, bong bóng hình | Lấy thành phẩm, giao | Vòng bán hàng | T22, T23, T24 | Giao xong, thấy Tally |
 | 14 tới 15 | Báo cáo, Tikko chìa bình Oxy kèm đồng Tally rồi đưa tờ hình vẽ | Đọc, mua hoặc không, Tiếp tục | Có Tally, tiêu được ngay. Một điều chưa giải được | T64, T65 | Bấm Tiếp tục |
 | 15 tới 16 | Mục tiêu "Nghỉ ở Buồng ngủ đông", dấu hướng tới KH01 | Đi tới KH01, Ngủ | Một ngày | `lbl.goal_sleep` | Sang ngày 2 |
 | 16 tới 18 | Lối tới Cinder mở | Mở bản đồ, ra ngoài | Bản đồ | T32 | Mở 1 lần |
