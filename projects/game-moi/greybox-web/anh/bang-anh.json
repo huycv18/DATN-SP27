@@ -58,15 +58,6 @@
     "r": 3
    }
   },
-  "ENV-16_a": {
-   "type": "sprite",
-   "file": "ENV-16_a.webp",
-   "pxPerU": 216,
-   "anchorUp": 32,
-   "base": {
-    "r": 0.18
-   }
-  },
   "ENV-26_a": {
    "type": "sprite",
    "file": "ENV-26_a.webp",
@@ -744,6 +735,48 @@
    "file": "phao-vo.webp",
    "pxPerU": 216,
    "anchorUp": 144
+  },
+  "cua-long": {
+   "type": "sprite",
+   "file": "cua/cua-long.webp",
+   "pxPerU": 116,
+   "anchorUp": 143
+  },
+  "cua-vanh": {
+   "type": "sprite",
+   "file": "cua/cua-vanh.webp",
+   "pxPerU": 116,
+   "anchorUp": 194
+  },
+  "cua-den": {
+   "type": "sprite",
+   "file": "cua/cua-den.webp",
+   "pxPerU": 116,
+   "anchorUp": 194
+  },
+  "den-chim-sang": {
+   "type": "sprite",
+   "file": "cua/den-chim-sang.webp",
+   "pxPerU": 160,
+   "anchorUp": 57
+  },
+  "den-chim-tat": {
+   "type": "sprite",
+   "file": "cua/den-chim-tat.webp",
+   "pxPerU": 160,
+   "anchorUp": 57
+  },
+  "den-cap-sang": {
+   "type": "sprite",
+   "file": "cua/den-cap-sang.webp",
+   "pxPerU": 160,
+   "anchorUp": 75
+  },
+  "den-cap-tat": {
+   "type": "sprite",
+   "file": "cua/den-cap-tat.webp",
+   "pxPerU": 160,
+   "anchorUp": 75
   },
   "vong-chan-viet": {
    "type": "sprite",
@@ -34153,7 +34186,7 @@
    "ngach-10"
   ],
   "corridor:buoy": [
-   "ENV-16_a"
+   "den-cap-sang"
   ],
   "H02:end": [
    "ENV-29_a"
@@ -34290,6 +34323,27 @@
   ],
   "phao-vo": [
    "phao-vo"
+  ],
+  "cua:long": [
+   "cua-long"
+  ],
+  "cua:vanh": [
+   "cua-vanh"
+  ],
+  "cua:den": [
+   "cua-den"
+  ],
+  "den:chim-sang": [
+   "den-chim-sang"
+  ],
+  "den:chim-tat": [
+   "den-chim-tat"
+  ],
+  "den:cap-sang": [
+   "den-cap-sang"
+  ],
+  "den:cap-tat": [
+   "den-cap-tat"
   ],
   "vong-chan-viet": [
    "vong-chan-viet"

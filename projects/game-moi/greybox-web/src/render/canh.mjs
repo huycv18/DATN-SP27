@@ -9,6 +9,8 @@ import { sauNhat } from './khong-gian.mjs';
 import { nong } from './nong.mjs';
 import { dan } from './ghep-hinh.mjs';
 import { hang } from '../core/hang-cho.mjs';
+import { LOP_BO } from './cua-tron.mjs';
+import { choCua } from '../player/cua-tron.mjs';
 
 const SAU = ['L4', 'L3', 'L2'];
 
@@ -269,7 +271,8 @@ export function createCanh({ g, painter, ctx, calm, itNhay = calm, makeCanvas: t
     quanhCinder(images, P) { return this.cua('canh:cinder', images, P)?.nen ?? []; },
     cua(ten, images, P) {
       khoHinh = images;
-      const ds = images?.all?.(ten) ?? [];
+      let ds = images?.all?.(ten) ?? [];
+      if (ten === 'canh:wake' && choCua(ctx)) ds = ds.filter((e) => !LOP_BO.some((b) => e.name.includes(b))); // nhường chỗ cho cửa tròn (GD-208)
       if (!ds.length) return null;
       const khoa = `${ten}|${images.version}|${SCREEN_W}|${P.yawDeg}|${P.pitchDeg}`; // đổi tỉ lệ thì mảnh nối vào hay ra ngay
       if (nho?.khoa !== khoa) nho = { khoa, thay: new Set(ds.flatMap((e) => e.room.thay ?? [])), ...chiaLop(ds.map((entry) => ({ entry, box: khungHinh(entry, P) }))) };

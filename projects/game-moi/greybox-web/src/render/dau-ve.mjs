@@ -4,6 +4,7 @@ import { anhMan } from '../ui/hinh-vat.mjs';
 import { giamChuyenDong, mayManCham } from '../data/cai-dat.mjs';
 import { SCREEN_W, SCREEN_H } from '../core/camera.mjs';
 import { pxMay, oHud, vungAn } from './nhan.mjs';
+import { choCua } from '../player/cua-tron.mjs';
 
 /** Phần thuần: có hiện không, chỉ tới đâu, mức nào. Không xét khung hình, đó là việc của chỗ vẽ. */
 export function dauVe(ctx) {
@@ -13,8 +14,10 @@ export function dauVe(ctx) {
   if (!(ti <= 0.5 && ti > 0) || p.mode === 'suffocating') return null;
   if (['holding', 'slipping'].includes(ctx.gear?.beam.state)) return null; // đang giữ bám (HUD-20)
   const xa = (q) => Math.hypot(q.x - p.x, q.z - p.z);
-  let dich = map.spawn, moc = false;
+  const cua = choCua(ctx);
+  let dich = cua ?? map.spawn, moc = false;
   for (const b of map.beacons ?? []) if (b.active !== false && ctx.trip.beaconsFound.includes(b.id) && xa(b) < xa(dich)) { dich = b; moc = true; }
+  if (cua && !moc && xa(cua) <= ctx.params['ExtractionProfile.DoorMarkHideRange']) return null; // cửa đã ngay đây
   const bac = ti <= 0.1 ? 2 : ti <= 0.25 ? 1 : 0;
   return { x: dich.x, z: dich.z, moc, bac, muc: ['cam', 'vang', 'do'][bac] };
 }

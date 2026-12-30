@@ -25,6 +25,8 @@ import { createSights } from './moc-nhin.mjs';
 import { createSongSau, laHo, laTau } from './song-sau.mjs';
 import { createRng, hashSeed } from '../core/rng.mjs';
 import { createNgach, denNgach } from './ngach.mjs';
+import { veCua, veDenDan, denDan, denSang, ngoaiCua } from './cua-tron.mjs';
+import { choCua } from '../player/cua-tron.mjs';
 import { createHulls, mauNoc } from './than.mjs';
 import { anhMan } from '../ui/hinh-vat.mjs';
 import { createPhong, nutNeo } from './phong.mjs';
@@ -81,22 +83,8 @@ const crackState = (n) => {
 /** Bề ngang, bề dọc của một dòng GreyboxShape, u. */
 const coCua = (s) => (s.Shape === 'Circle' ? { w: s.Radius * 2, d: s.Radius * 2 } : { w: s.Size[0], d: s.Size[1] });
 
-// Phao hai mép Recovery Corridor, chừa lối ra cửa khí ở mép ngoài.
-function buoysOf(map) {
-  const c = map.corridor;
-  const out = [];
-  for (let z = c.minZ + 3; z < c.maxZ; z += 6) {
-    out.push({ id: `phao:t${z}`, x: c.minX + 0.4, z });
-    if (Math.abs(z - map.spawn.z) > 4) out.push({ id: `phao:d${z}`, x: c.maxX - 0.4, z });
-  }
-  return out;
-}
-
 // Chỗ đặt các vật trang trí của map có hình dáng.
 function decoOf(map, hazards, deco) {
-  if (map.corridor && map.rim?.vien) {
-    for (const b of buoysOf(map)) deco('corridor:buoy', b.id, b.x, b.z);
-  }
   denNgach(map).forEach((d, i) => deco('corridor:buoy', `ngach:${i}`, d.x, d.z));
   for (const p of map.pockets ?? []) {
     if (!p.open) continue;
@@ -704,6 +692,15 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     aimLine(cam, pl);
   }
 
+  // Đèn dẫn dọc hành lang (GD-208, thay phao trắng): chỗ đặt nhớ theo map.
+  let nhoDen = null;
+  function denCua(map) {
+    const cach = ctx.params['ExtractionProfile.GuideLampSpacing'];
+    if (nhoDen?.map !== map || nhoDen.cach !== cach) nhoDen = { map, cach, cua: choCua(ctx), ds: map.rim?.vien ? denDan(map, cach, choCua(ctx)) : [] };
+    return nhoDen;
+  }
+  const song = () => ({ tocDo: ctx.params['ExtractionProfile.GuideWaveSpeed'], dot: ctx.params['ExtractionProfile.GuideWaveGap'] });
+
   function floor(cam, map, time) {
     const c = map.corridor;
     if (c) {
@@ -720,10 +717,17 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         const sang = g.createLinearGradient(a.x, a.y, a.x + (n[0] / L) * w, a.y + (n[1] / L) * w);
         for (const [t, k] of [[0, 0], [0.5, 0.1], [1, 0]]) sang.addColorStop(t, `rgba(${MAU.corridorLight}, ${k})`);
         flat(g, cam, poly, sang);
-        if (map.rim?.vien) for (const p of buoysOf(map)) glow(g, cam, p.x, p.z, 1.3, MAU.buoy, 0.5 * anhSang.phao(p.id, time));
       }
       if (entry && imageMode() === 'vien') flat(g, cam, poly, null, '#FF00FF', 2);
     }
+    const { cua, ds } = denCua(map);
+    if (!cua) return;
+    const giam = giamChuyenDong();
+    const tim = (keys) => findImage(keys, { id: keys[0] });
+    const trongKhung = (x, z) => { const p = cam.toScreen(x, z); return p.x > -150 && p.y > -150 && p.x < SCREEN_W + 150 && p.y < SCREEN_H + 150; };
+    veDenDan(g, cam, ds, { time, zCua: cua.z, ...song(), giam, tim, trongKhung });
+    const pl = ctx.player;
+    if (ctx.cua) veCua(g, cam, cua, ctx.cua, { time, giam, tim, veNguoi: pl && (() => playerBody(cam, pl, time)) });
   }
 
   // Đèn trên vỏ Station Cinder: chỗ đặt theo khai-bao-A.json (chua_co_khoa) của Art. Ba đèn vách còn sáng, ba đèn chết.
@@ -1134,7 +1138,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
     const phao = ctx.gear?.phao;
     if (phao) add(around(phao.x, phao.z, phao.radius), 1, () => vePhao(g, cam, phao, time, findImage));
     let self = null;
-    if (pl) {
+    if (pl && !(ctx.cua?.chim > 0)) { // đang chìm hay trồi thì người vẽ ở lớp cửa (GD-208)
       const shape = shapeOf(ctx, 'Player');
       const r = pl.radius;
       casters.push({ id: 'player', x: pl.x, z: pl.z, width: r * 2, player: true, cao: ctx.render.nhanVat?.nhap ?? 0 });
@@ -1614,8 +1618,8 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
       veBong('TAU'); // sau sàn tranh: vẽ trước thì hành lang đè mất bóng
       // Ánh sáng và bóng đổ (GD-120): bóng nằm trên sàn nên vẽ trước mọi vật đứng.
       // Bản khối và bản tắt đèn thì không hỏi, để trình chiếu vẽ nhiều bản trong một khung không kéo nhau tắt sáng.
-      // Phao hành lang tự rọi một vũng ấm quanh nó, số của Art (ART-72).
-      if (noiSang?.nang) noiSang.den.push(...buoysOf(c.map).filter((b) => Math.hypot(b.x - cam.x, b.z - cam.z) < 16).map((b) => ({ id: b.id, x: b.x, z: b.z, h: 0.6, tam: 2.8, mau: [255, 206, 140], manh: 0.42, bong: 0, k: anhSang.phao(b.id, time), phan: 1 })));
+      // Đèn dẫn đang sáng rọi một vũng ấm quanh nó (trước là phao, ART-72).
+      if (noiSang?.nang && c.map) { const { cua, ds } = denCua(c.map); if (cua) noiSang.den.push(...ds.filter((b) => Math.hypot(b.x - cam.x, b.z - cam.z) < 16 && denSang(b.z, cua.z, time, song().tocDo, song().dot, giamChuyenDong())).map((b) => ({ id: b.id, x: b.x, z: b.z, h: 0.3, tam: 2.2, mau: [255, 206, 140], manh: 0.35, bong: 0, k: 1, phan: 1 }))); }
       if (noiSang && treoBang(ctx)) noiSang.den.push(DEN_BANG);
       if (noiSang) {
         const mon = [...(canhNay?.che ?? []), ...(canhNay?.khac ?? [])].filter((m) => m.entry.room.foot && !/PH-/.test(m.entry.name)).map((m) => vatCua(m.entry.room.foot, m.entry.room.h));
@@ -1648,7 +1652,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         }
         drawHazardFloor(g, cam, h, time, itNhay());
       }
-      if (pl && !view.trinhChieu) {
+      if (pl && !view.trinhChieu && !(ctx.cua?.chim > 0)) {
         const chan = findImage(['vong-chan-' + nhanVat()], {});
         if (chan) {
           const p = cam.toScreen(pl.x, pl.z, 0), k = (108 / 216) * cam.scale();
@@ -1684,7 +1688,7 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
         anhSang.phu(cam, noiSang, { phong: vach, mu: pl, phat: (canhNay?.khac ?? []).filter((m) => m.entry.room.lop === 'sang' && visible(m.box)), chan: (id) => canh.chanDen(id, canhNay.che, P), bien: noiSang.nang ? { id: 'BEN-EMBER', ...c.map.spawn } : null }, time);
         if (!phongNay) anhSang.vienXa(cam, noiSang);
       }
-      if (canhNay && !view.tatDen) giuNguoi(ctx, g, () => canh.sang(cam, canhNay.khac, P, time, canhNay.che), !pl || hidden.size > 0 || !!trum3);
+      if (canhNay && !view.tatDen) ngoaiCua(g, cam, c.map && denCua(c.map).cua, () => giuNguoi(ctx, g, () => canh.sang(cam, canhNay.khac, P, time, canhNay.che), !pl || hidden.size > 0 || !!trum3));
       for (const [x, z, h] of quangDen) glow(g, cam, x, z, 1.8, MAU.wreckLamp, h);
       const towed = pl && isCinder(c.map) ? ctx.tow?.pods.find((p) => p.id === ctx.tow.attachedId) : null;
       if (towed) drawRope(g, cam, pl, towed);

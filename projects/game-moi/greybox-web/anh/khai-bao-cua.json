@@ -1,0 +1,79 @@
+{
+ "images": {
+  "cua-long": {
+   "type": "sprite",
+   "file": "cua/cua-long.webp",
+   "pxPerU": 116,
+   "anchorUp": 143,
+   "nguon": "hình tạm, art/C/45-cong-tram/xuat_cua.py"
+  },
+  "cua-vanh": {
+   "type": "sprite",
+   "file": "cua/cua-vanh.webp",
+   "pxPerU": 116,
+   "anchorUp": 194,
+   "nguon": "hình tạm, art/C/45-cong-tram/xuat_cua.py"
+  },
+  "cua-den": {
+   "type": "sprite",
+   "file": "cua/cua-den.webp",
+   "pxPerU": 116,
+   "anchorUp": 194,
+   "nguon": "hình tạm, art/C/45-cong-tram/xuat_cua.py"
+  },
+  "den-chim-sang": {
+   "type": "sprite",
+   "file": "cua/den-chim-sang.webp",
+   "pxPerU": 160,
+   "anchorUp": 57,
+   "nguon": "hình tạm, art/C/45-cong-tram/xuat_cua.py"
+  },
+  "den-chim-tat": {
+   "type": "sprite",
+   "file": "cua/den-chim-tat.webp",
+   "pxPerU": 160,
+   "anchorUp": 57,
+   "nguon": "hình tạm, art/C/45-cong-tram/xuat_cua.py"
+  },
+  "den-cap-sang": {
+   "type": "sprite",
+   "file": "cua/den-cap-sang.webp",
+   "pxPerU": 160,
+   "anchorUp": 75,
+   "nguon": "hình tạm, art/C/45-cong-tram/xuat_cua.py"
+  },
+  "den-cap-tat": {
+   "type": "sprite",
+   "file": "cua/den-cap-tat.webp",
+   "pxPerU": 160,
+   "anchorUp": 75,
+   "nguon": "hình tạm, art/C/45-cong-tram/xuat_cua.py"
+  }
+ },
+ "use": {
+  "cua:long": [
+   "cua-long"
+  ],
+  "cua:vanh": [
+   "cua-vanh"
+  ],
+  "cua:den": [
+   "cua-den"
+  ],
+  "corridor:buoy": [
+   "den-cap-sang"
+  ],
+  "den:chim-sang": [
+   "den-chim-sang"
+  ],
+  "den:chim-tat": [
+   "den-chim-tat"
+  ],
+  "den:cap-sang": [
+   "den-cap-sang"
+  ],
+  "den:cap-tat": [
+   "den-cap-tat"
+  ]
+ }
+}

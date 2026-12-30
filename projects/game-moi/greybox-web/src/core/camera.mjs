@@ -109,7 +109,12 @@ export function truotNgam(camera, p, input, tam) {
 export function kepChan(cam, p, tren, duoi) {
   const y = cam.toScreen(p.x, p.z).y;
   const P = cam.proj();
-  const u = (kep(y, tren, SCREEN_H - duoi) - y) / (PX_U * P.sb * cam.scale()); // dọc theo W
+  nhichLen(cam, (kep(y, tren, SCREEN_H - duoi) - y) / (PX_U * P.sb * cam.scale()));
+}
+
+/** Dời tâm camera u đơn vị về phía trên màn (hướng W trên mặt đất). */
+export function nhichLen(cam, u) {
+  const P = cam.proj();
   cam.x += u * P.sa;
   cam.z += u * P.ca;
 }

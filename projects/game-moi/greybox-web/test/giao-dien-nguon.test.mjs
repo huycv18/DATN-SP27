@@ -8,7 +8,7 @@ const NGUON = ['src/ui/mau.mjs', 'src/ui/kieu.mjs', 'src/ui/bo.mjs'];
 // Công cụ đo và bảng F8: không phải giao diện của game.
 const CONG_CU = ['src/tools/bang.mjs', 'src/render/goc-nhin.mjs', 'src/metrics/'];
 // File vẽ vật trong cảnh: màu không tính, chữ trên màn vẫn phải lấy phông từ nguồn.
-const CANH = ['cinder', 'hazard', 'lop', 'mau', 'song', 'render', 'cang', 'dan', 'bui', 'dem'].map((t) => `src/render/${t}.mjs`);
+const CANH = ['cinder', 'hazard', 'lop', 'mau', 'song', 'render', 'cang', 'dan', 'bui', 'dem', 'cua-tron'].map((t) => `src/render/${t}.mjs`);
 
 // Nợ còn lại: số dòng viết thẳng của từng file. CHỈ ĐƯỢC GIẢM. Không thêm file, không tăng số.
 // Dọn bớt thì hạ số xuống đúng bằng số còn lại, về 0 thì xóa dòng.

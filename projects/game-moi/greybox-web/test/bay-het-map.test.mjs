@@ -49,14 +49,14 @@ test('3 seed: bay tới sát Rạn vụn ở phía nam, giữa, phía bắc rồ
   }
 });
 
-test('Hai trụ cửa khí: lòng 4 u, bay thẳng qua giữa không chạm, tì vào trụ từ 8 hướng vẫn trượt qua', async () => {
+test('Cửa khí còn một trụ (trụ mép dưới nhường chỗ cho cửa tròn): bay thẳng qua không chạm, tì vào trụ từ 8 hướng vẫn trượt qua', async () => {
   const w = await createWorld(DATA, { seed: 1 });
   const { ctx } = w;
   w.step({});
   ctx.events.emit('map:request', { layout: 'seed', seed: 1 });
   const tru = ctx.map.solids.filter((s) => s.id.startsWith('LM-AIRLOCK:')).sort((a, b) => a.z - b.z);
-  assert.equal(tru.length, 2);
-  assert.ok(Math.abs(tru[1].z - tru[1].d / 2 - (tru[0].z + tru[0].d / 2) - 4) < 1e-9, 'lòng phải đúng 4 u');
+  assert.equal(tru.length, 1);
+  assert.ok(tru[0].z - tru[0].d / 2 - CUA_KHI >= 2 - 1e-9, 'trụ còn lại đứng cách trục cửa khí 2 u');
   assert.ok(tru.every((t) => t.x - t.w / 2 >= ctx.map.corridor.maxX - 1e-9), 'trụ không được lấn vào Corridor');
   const bay = (x, z, moveX, moveZ, giay) => {
     ctx.events.emit('player:teleport', { x, z });

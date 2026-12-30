@@ -7,6 +7,7 @@ import { heSoHao } from './oxy.mjs';
 import { sweep, isNear, penetration, nearestFree } from './collision.mjs';
 import { approach, steer, clampLength } from './movement.mjs';
 import { updateInteract, checkHoldRange, cancelHold, inRect } from './interact.mjs';
+import { cuaMoi, troiLen } from './cua-tron.mjs';
 import { stripDistance } from '../hazard/phase.mjs'; // cùng phép xét dải với Dev 3
 import { resetTow, syncPods, dragPod } from './tow.mjs';
 import { lucRia, xoaRia } from '../map/ria.mjs';
@@ -24,6 +25,7 @@ function freshState() {
     hold: null, bottleLock: false, eLock: false, bottleHealed: 0, cargo: 0,
     shot: null, // phát vừa bắn trong bước này, gear chạy trước player
     hits: [], touching: new Set(), zone: null, inCorridor: false, leftCorridor: false, warned: new Set(), started: false,
+    cua: cuaMoi(),
   };
 }
 
@@ -41,6 +43,7 @@ function reset(ctx) {
     state: 'ready', steps: 0, time: 0, exitKind: null, beaconsFound: [], cachesUsed: [], nodesDone: [], cargoKg: 0,
   });
   state.inCorridor = inRect(ctx.map.corridor, spawn.x, spawn.z);
+  ctx.cua = state.cua;
   resetTow(ctx);
 }
 
@@ -394,6 +397,7 @@ export function step(ctx, dt) {
   if (trip.state === 'ready') {
     trip.state = 'flying';
     ctx.events.emit('trip:start', {});
+    troiLen(ctx);
   }
   if (trip.state !== 'flying') return;
 

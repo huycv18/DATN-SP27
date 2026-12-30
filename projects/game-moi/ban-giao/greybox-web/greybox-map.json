@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
-  "LayoutVersion": 24,
-  "LayoutHash": "72087a9c",
+  "LayoutVersion": 25,
+  "LayoutHash": "3f8d56da",
   "Meta": {
     "DocumentID": "GD-088",
     "Description": "Dữ liệu greybox web chương 1. Bảng trùng tên với config/FieldRegistry.csv dùng đúng trường ở đó. Khóa nằm trong ExtensionKeys chưa có trong FieldRegistry, nhãn PROPOSED.",
@@ -1370,8 +1370,7 @@
   "Landmark": [
     {"LandmarkID": "LM-CORRIDOR", "LayoutID": "ML-WAKE-Z1", "LandmarkType": "RecoveryCorridor", "Position": [-3,36], "PrefabID": null, "IsPermanent": true, "DiscoveryRadius": null, "UnlockConditionID": null},
     {"LandmarkID": "LM-AIRLOCK", "LayoutID": "ML-WAKE-Z1", "LandmarkType": "Station", "Position": [0,36], "PrefabID": null, "IsPermanent": true, "DiscoveryRadius": null, "UnlockConditionID": null, "Obstacles": [
-      {"ObstacleID": "P1", "Shape": "Box", "Center": [0.4,2.35], "Size": [0.8,0.7], "Radius": null, "RotationDeg": 0, "Height": 0.75, "Role": "Interior", "Kind": "Wreck"},
-      {"ObstacleID": "P2", "Shape": "Box", "Center": [0.4,-2.35], "Size": [0.8,0.7], "Radius": null, "RotationDeg": 0, "Height": 0.75, "Role": "Interior", "Kind": "Wreck"}
+      {"ObstacleID": "P1", "Shape": "Box", "Center": [0.4,2.35], "Size": [0.8,0.7], "Radius": null, "RotationDeg": 0, "Height": 0.75, "Role": "Interior", "Kind": "Wreck"}
     ]},
     {"LandmarkID": "LM-MOORING", "LayoutID": "ML-WAKE-Z1", "LandmarkType": "Station", "Position": [20,36], "PrefabID": null, "IsPermanent": true, "DiscoveryRadius": null, "UnlockConditionID": null},
     {"LandmarkID": "LM-CINDER", "LayoutID": "ML-WAKE-Z1", "LandmarkType": "Story", "Position": [100,56], "PrefabID": null, "IsPermanent": true, "DiscoveryRadius": null, "UnlockConditionID": "C1_2"}
@@ -1542,6 +1541,23 @@
   "ExtractionProfile": [
     {
       "ExtractionProfileID": "extract_c1",
+      "DoorX": 1.62,
+      "DoorZ": 34.56,
+      "DoorOpenRange": 7,
+      "DoorCloseRange": 9,
+      "DoorOpenSeconds": 0.6,
+      "DoorEnterRadius": 1.2,
+      "DoorEnterHold": 0.4,
+      "DoorEnterMaxSpeed": 3,
+      "DoorRearmRange": 3,
+      "DoorMarkHideRange": 6,
+      "DoorLeanRange": 8,
+      "DoorLeanOut": 9,
+      "DoorLean": 2.2,
+      "DoorLeanSeconds": 0.6,
+      "GuideLampSpacing": 3,
+      "GuideWaveSpeed": 9,
+      "GuideWaveGap": 6,
       "CorridorLayoutID": "ML-WAKE-Z1",
       "CorridorWidth": null,
       "RecallDiscoveryRadius": 30,
@@ -2978,6 +2994,7 @@
     {"Table": "OxyWarningProfile", "Fields": ["LowThreshold", "CriticalThreshold", "EmergencyThreshold"], "Status": "PROTOTYPE", "Source": "nguoi-choi.md 2.2"},
     {"Table": "OxygenCache", "Fields": ["RestoreAmount"], "Status": "PROTOTYPE", "Source": "nguoi-choi.md 3"},
     {"Table": "OxygenCache", "Fields": ["UseDuration", "UseLimitPerTrip"], "Status": "PROPOSED", "Source": "nguoi-choi.md 3"},
+    {"Table": "ExtractionProfile", "Fields": ["DoorX", "DoorZ", "DoorOpenRange", "DoorCloseRange", "DoorOpenSeconds", "DoorEnterRadius", "DoorEnterHold", "DoorEnterMaxSpeed", "DoorRearmRange", "DoorMarkHideRange", "DoorLeanRange", "DoorLeanOut", "DoorLean", "DoorLeanSeconds", "GuideLampSpacing", "GuideWaveSpeed", "GuideWaveGap"], "Status": "PROTOTYPE", "Source": "ban-giao/art/cong-va-chuyen-canh.md, GD-208"},
     {"Table": "ExtractionProfile", "Fields": ["RecallDiscoveryRadius", "RecallActivationRange", "RecallCancelRange", "RecallHoldDuration", "BeaconCount"], "Status": "REFERENCE", "Source": "map.md 3.7"},
     {"Table": "TowProfile", "Fields": ["AttachRange", "AttachDuration", "RopeLength", "SoloSpeedMultiplier", "TowOxyMultiplier", "ReceiptRadius"], "Status": "PROTOTYPE", "Source": "nguoi-choi.md 2.5"},
     {"Table": "LayerVisualProfile", "Fields": ["HeightRange", "Parallax", "Fog", "BrightnessCap", "Blur", "Saturation", "Outline", "MaxDriftSpeed", "PiecesPerScreen", "ReceivesShadow"], "Status": "PROTOTYPE", "Source": "config/VisualDepth.csv"},

@@ -1,7 +1,7 @@
 // createWorld: trình duyệt và bộ test dùng chung. Không đụng DOM, không fetch, không đồng hồ thật.
 import { createEvents } from './events.mjs';
 import { createRng } from './rng.mjs';
-import { createCamera, createFollow, truotNgam, truotVeTram, bienCamera, tranhMep, soCham, kepChan, createMuotDash, createCoEm, TRAN_CO } from './camera.mjs';
+import { createCamera, createFollow, truotNgam, truotVeTram, bienCamera, tranhMep, soCham, kepChan, createMuotDash, createCoEm, TRAN_CO, nhichLen } from './camera.mjs';
 import { createCanhPhim, giayToiThieu } from './canh-phim.mjs';
 import { noiMoi } from './noi-moi.mjs';
 import { BASE_SIZE, SCREEN_H } from './camera.mjs';
@@ -11,6 +11,7 @@ import { param } from './params.mjs';
 import { weaponStats } from '../gear/c1.mjs';
 import { STASIS, RIFLE } from '../gear/so-tam.mjs';
 import { giamChuyenDong } from '../data/cai-dat.mjs';
+import { choCua } from '../player/cua-tron.mjs';
 
 const PORT_CAMERA_SIZE = 6.5; // cảng giữ cỡ riêng, ba tàu phải vừa một màn
 
@@ -275,6 +276,8 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
       }
       follow.update(ctx.player.x, ctx.player.z, DT, truot, bienCamera(ctx.map));
       if (xaCo !== null) muotDash.them(camera, ctx.player, DT, soCham(ctx, 'DashSmooth'));
+      // GD-208, màn chạm: đang về gần cửa thì tâm khung nhích lên, hàng ô trên không che vành đèn.
+      if (xaCo !== null && ctx.cua?.nghieng && choCua(ctx)) nhichLen(camera, ctx.params['ExtractionProfile.DoorLean'] * ctx.cua.nghieng);
       // Người bị hạ thì trang bị ngừng cập nhật, luồng cũ còn nguyên: chỉ tính lúc còn đang bay.
       const tia = ctx.game && ctx.trip?.state === 'flying' && ctx.gear?.beam?.state !== 'idle' ? ctx.gear?.beam : null;
       const con = tia && ctx.creatures?.find((c) => c.id === tia.targetId);

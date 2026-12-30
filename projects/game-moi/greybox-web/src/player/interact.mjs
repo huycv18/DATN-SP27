@@ -5,6 +5,7 @@ import { scenePods } from './tow.mjs';
 import { clampLength } from './movement.mjs';
 import { containerReason, looseFits, dropFits, sceneDrops, pickDrop, handTarget, handRule } from '../gear/nguon.mjs';
 import { handCapture } from '../gear/index.mjs';
+import { buocCua, batDauChim } from './cua-tron.mjs';
 const KICH_NGUON = 'TOL-401'; // Bộ kích nguồn, chìa mở cửa có trụ (map.md, D1)
 const dist = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 const round2 = (v) => Math.round(v * 100) / 100;
@@ -138,6 +139,8 @@ export function updateInteract(ctx, state, p, dt, stunned) {
   ctx.player.prompt = promptFor(ctx, t);
 
   if (input.interact && t.corridor && !t.towing) return 'corridor';
+  // Cửa tròn (GD-208) về trạm y như nút: cùng kết quả, cùng exitKind.
+  if (buocCua(ctx, state.cua, dt, !t.towing && ctx.player.mode !== 'suffocating')) { batDauChim(ctx); return 'corridor'; }
   if (stunned) { cancelHold(ctx, state, 'stun'); return null; }
 
   // Đang kéo thì E là thả, buồng nằm lại chỗ đang ở.

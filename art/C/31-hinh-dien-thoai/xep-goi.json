@@ -12,7 +12,7 @@
   "tram-xuong": ["canh/KH04-*", "canh/KH05-*", "canh/KH06-*"],
   "tram-may": ["canh/KH13-*"],
   "tram-cang": ["canh/KH07-*", "tam-concept/E/*"],
-  "ben": ["canh/BEN-EMBER/*", "tam-concept/A/ENV-12*", "tam-concept/A/ENV-13*", "tam-concept/A/ENV-14*", "tam-concept/A/ENV-15*", "phao-*", "ngam-*", "vong-chan-*", "bat-*", "khai-thac-*"],
+  "ben": ["canh/BEN-EMBER/*", "tam-concept/A/ENV-12*", "tam-concept/A/ENV-13*", "tam-concept/A/ENV-14*", "tam-concept/A/ENV-15*", "phao-*", "cua/*", "ngam-*", "vong-chan-*", "bat-*", "khai-thac-*"],
   "ben-rong": ["canh/BEN-EMBER-rong/*"],
   "cinder-ngoai": ["canh/CINDER-NGOAI/*", "tam-concept/A/ENV-18*", "tam-concept/A/ENV-19*"],
   "cinder-1": ["canh/C1/*", "canh/C2/*"],
