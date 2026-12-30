@@ -526,6 +526,7 @@ button.ui-phim-day{cursor:pointer;min-height:48px}
 .ui-nen-menu{position:absolute;top:0;left:calc(-1 * var(--ria,0px));width:calc(100% + 2 * var(--ria,0px));height:100%;object-fit:cover;object-position:100% 60%;z-index:-1;pointer-events:none}
 .ui-mo-dau>h1.menu-logo{left:var(--x);top:calc(var(--u)*305);width:calc(var(--u)*560);margin:0}
 .menu-logo .logo{display:block;width:100%;height:auto}
+.ui-nen-dong{position:absolute;z-index:-1;pointer-events:none}
 .menu-net{position:absolute;left:calc(var(--x) - var(--u)*27);top:calc(var(--u)*364);width:calc(var(--u)*617);height:calc(var(--u)*50);pointer-events:none}
 .cot-menu{position:absolute;left:var(--x);top:calc(var(--u)*462);display:flex;flex-direction:column;align-items:flex-start;--kk:calc(var(--u)*var(--k))}
 .nut-menu{--giua:calc(var(--u)*29);position:relative;display:flex;align-items:center;width:calc(var(--u)*520);min-height:calc(var(--u)*58);padding:0;font:inherit;font-size:calc(var(--u)*31);font-weight:500;line-height:1.25;text-align:left;color:var(--ui-trang);background:none;border:0;cursor:pointer}
@@ -568,7 +569,7 @@ html.cham .ui-goc.dt-may :is(.ui-mo-dau,.ui-cai-dat){--k:.55}
 html.cham .ui-goc.dt-may .ui-mo-dau{--x:calc(max(var(--u)*76, env(safe-area-inset-left)*var(--px) + var(--u)*24) - var(--ria,0px))}
 html.cham .ui-goc.dt-may .ui-mo-dau>h1.menu-logo{top:calc(var(--u)*9);width:calc(var(--u)*190)}
 html.cham .ui-goc.dt-may .menu-net{left:calc(var(--x) - var(--u)*9);top:calc(var(--u)*25);width:calc(var(--u)*209);height:calc(var(--u)*19)}
-html.cham .ui-goc.dt-may .cot-menu{top:calc(var(--u)*42)}
+html.cham .ui-goc.dt-may .cot-menu{top:calc(var(--u)*39)}
 html.cham .ui-goc.dt-may .nut-menu{--giua:calc(var(--u)*20);min-height:calc(var(--u)*40)!important;font-size:calc(var(--u)*17)}
 html.cham .ui-goc.dt-may .nut-menu small{font-size:calc(var(--u)*13)}
 html.cham .ui-goc.dt-may .nut-menu.muc-dau{--giua:calc(var(--u)*20);min-height:calc(var(--u)*40)!important;font-size:calc(var(--u)*21);margin-bottom:0}
@@ -613,7 +614,7 @@ button.the-tiep{cursor:pointer}
 .the-nguoi .nguoi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;border-radius:16px;filter:brightness(.75);transition:filter .2s}
 .the-nguoi b{position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:calc(var(--ui-co-panel)*1.25)}
 .the-nguoi b i{font-style:normal}
-.the-nguoi[data-khoa=mei] b i{font-size:1.6em;line-height:0} /* ô vuông của chữ vẽ nhỏ hơn hẳn ba ký hiệu kia */
+.the-nguoi[data-khoa=mei] b i{font-size:1.9em;line-height:0} /* ô vuông của chữ vẽ nhỏ hơn hẳn ba ký hiệu kia */
 .the-nguoi::after{content:'';position:absolute;inset:-4px;z-index:-1;border-radius:20px;opacity:0}
 .the-nguoi.dang-chon{border:4px solid color-mix(in srgb,var(--mau) 25%,var(--ui-trang));transform:translateY(-14px);box-shadow:0 0 0 4px var(--mau),0 0 16px 6px var(--mau),0 0 36px 10px color-mix(in srgb,var(--mau) 50%,transparent);animation:neon-bat .2s ease-out}
 @keyframes neon-bat{0%{box-shadow:0 0 0 0 transparent;border-color:var(--ui-vien)}40%{box-shadow:0 0 0 4px var(--mau),0 0 4px 2px var(--mau),0 0 8px 2px transparent}100%{}}
