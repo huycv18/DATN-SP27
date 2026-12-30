@@ -179,7 +179,7 @@ Ví dụ: buổi tối bạn muốn bán, bạn bấm Giờ giao thương ở UI
 | UI-17 | Không có phòng hỏng đang đứng: màn không mở | Cảnh sửa ngắn | Vật liệu cần và đang có | "Không đủ vật liệu" | Đang sửa thì nút khóa, chỉ một người bấm được |
 | UI-18 | Chưa mở giai đoạn | Cảnh lắp | Ba điều còn thiếu | "Không đủ vật liệu" | Đã lắp hiện "Xong" |
 | UI-19 | Chưa có manh mối | Không | Mục tiêu và mốc | Không | Mục chương sau ẩn |
-| UI-38 | Chỉ còn Giờ giao thương và bỏ qua khi chưa mở đi đêm | Chờ đồng đội trả lời | Ba lựa chọn | Đồng đội bấm Không thì về lại lựa chọn | Khoang neo chưa sửa thì ô bán khóa. Neo xong mà KH06, KH07 chưa cùng chạy thì vẫn bán được ở Cảng tạm |
+| UI-38 | Chỉ còn Giờ giao thương và bỏ qua khi chưa mở đi đêm | Chờ đồng đội trả lời | Ba lựa chọn | Đồng đội bấm Không thì về lại lựa chọn | Khoang hãm xoay chưa sửa thì ô bán khóa. Sửa xong vòi hãm mà KH06, KH07 chưa cùng chạy thì vẫn bán được ở Cảng tạm |
 | UI-44 | Không có | "Đang lưu" | Ai đã Ready | "Lưu lỗi, thử lại" | Không |
 | UI-21 | "Chưa có mẫu" | Không | Mẫu và bản thiết kế | Không | "Hết bản thiết kế" |
 | UI-22 | "Chưa có mẫu" | Không | Ô nuôi | Không | Sau MVP |
@@ -232,7 +232,7 @@ Luật chơi của Oxy, ngạt, Cargo và Toolbelt nằm ở [nguoi-choi.md](ngu
 +----------------------------------------------------------------------+
 | HUD-21 Oxy thấp                                      HUD-19 [minimap] |
 | HUD-01 OXY [########......] 187/360   HUD-15 bình x2                  |
-| HUD-03 CARGO [######....] 18/30 kg    HUD-11 Vành đai ngoài          HUD-13 Sửa Khoang neo |
+| HUD-03 CARGO [######....] 18/30 kg    HUD-11 Vành đai ngoài          HUD-13 Sửa Khoang hãm xoay |
 | HUD-07 (o) An  [####.] 61                                HUD-09 +2 kg |
 |        (^) Bo  NGẠT (vòng)                                            |
 |                          (con vật + vòng bắt HUD-20)                  |
@@ -326,7 +326,7 @@ Luật Giờ giao thương ở [tram-va-cang.md](tram-va-cang.md), giá và Tall
 | HCH-04 | Menu còn lại | Trái | Mỗi loại: còn bao nhiêu suất nhận đơn trên số lượng đã chọn, giữ chỗ khi nhận đơn và trả lại khi đơn hủy (LOCKED D-TRADE-10). Hết thì chữ "Hết suất" | Số, chữ |
 | HCH-15 | Khoang chất thải | Cạnh khu bảo trì | Vạch đầy. Từ 70% (`Waste.WarningThreshold`, PROTOTYPE) đổi hình và chữ "Gần đầy", đầy thì tam giác trên khay, bảng máy ghi "Khay đầy" | Vạch, chữ |
 | HCH-16 | Nhiệt Fabricator | Cạnh máy | Vạch nhiệt của máy. Nóng thì máy chạy chậm và chữ "Máy nóng", quá nhiệt thì dừng và chữ "Quá nhiệt" | Vạch, chữ, khói |
-| HCH-17 | Trạng thái dock | Trên mỗi dock | Chỉ hiện khi dock chưa dùng được: "Dock n: chưa sửa", "Dock n: khóa neo kẹt". Có tàu hay trống thì nhìn là thấy, không ghi chữ. Chữ nằm dưới người chơi | Biểu tượng khóa |
+| HCH-17 | Trạng thái dock | Trên mỗi dock | Chỉ hiện khi dock chưa dùng được: "Dock n: chưa sửa", "Dock n: khóa cập kẹt". Có tàu hay trống thì nhìn là thấy, không ghi chữ. Chữ nằm dưới người chơi | Biểu tượng khóa |
 | HCH-11 | Lời nhắc thao tác | Cạnh nhân vật | "E Lấy", "E Giao", "Giữ E Nén", "Giữ E Làm mát", "Giữ E Reset", "R Từ chối" | Chữ, glyph |
 | HCH-09 | Tally của nhóm | Trên phải ở UI-10 | Số Tally chung | Số, đồng Tally |
 | HCH-10 | Sơ đồ trạm thu nhỏ | Góc phải ở UI-10 | Cụm module, phòng hỏng, người chơi | Hình phòng |
@@ -565,7 +565,7 @@ flowchart LR
 
 Không dùng ảnh nào làm mẫu: 20 ảnh UX V2, khung Figma cũ, `ux/wireframe-png` và ảnh trên Sheet đều là bản cũ (Lead 2026-12-23: "hãy dựng theo tài liệu md chứ đừng theo ảnh"). Nguồn dựng màn là bản chữ trong file này: luật ở 2.4 đến 2.7, bố cục ở 2.14 và `ban-giao/ui-concept/ux-tung-man.md`. Các mục lấy từ phần chữ của UX V2 vẫn giữ.
 
-Trạm (UI-10) theo D-C1-18: trung tâm kết nối ở giữa, quanh nó là Buồng ngủ đông, Kho, Xưởng, Cửa khí, Khoang neo, Khoang liên lạc và Shop, Động cơ chính. Cảng là khu riêng nối vào trung tâm. Tên tám chức năng và trạng thái hỏng, hoạt động đọc được từ cảnh và từ HCH-10. Camera và mặt bằng cuối theo concept Art, chưa chốt.
+Trạm (UI-10) theo D-C1-18: trung tâm kết nối ở giữa, quanh nó là Buồng ngủ đông, Kho, Xưởng, Cửa khí, Khoang hãm xoay, Khoang liên lạc và Shop, Động cơ chính. Cảng là khu riêng nối vào trung tâm. Tên tám chức năng và trạng thái hỏng, hoạt động đọc được từ cảnh và từ HCH-10. Camera và mặt bằng cuối theo concept Art, chưa chốt.
 
 ### 2.9 Input
 
@@ -605,7 +605,7 @@ Luật chung:
 3. Mỗi người chơi thấy bước của thao tác cá nhân một lần. Bước gắn với mốc thế giới (sửa phòng, phiên bán đầu) hiện cho mọi người đang online.
 4. Bước đã qua xem lại ở Sổ tay. Cài đặt tắt được gợi ý, trừ lời nhắc phím ở đích tương tác.
 5. Không bước nào đòi vật liệu người chơi chưa chắc có (chuong-1.md mục 7).
-6. Chuỗi mốc (GD-166, PROPOSED): tỉnh dậy, bay và nhặt, khoan, sửa neo, đơn đầu cho Tikko ngay tối ngày 1, Cinder và kéo buồng Ingrid, Xưởng, Bộ kích nguồn, Linh đọc hình vẽ, Khoang liên lạc và Cảng đủ ba dock. Khu boss mở khi có Linh và đơn đầu, van ở Shop, đi đêm khi có đơn đầu và Xưởng. Mốc định nghĩa ở [chuong-1.md](chuong-1.md) và [cot-truyen.md](cot-truyen.md).
+6. Chuỗi mốc (GD-166, PROPOSED): tỉnh dậy, bay và nhặt, khoan, sửa vòi hãm, đơn đầu cho Tikko ngay tối ngày 1, Cinder và kéo buồng Ingrid, Xưởng, Bộ kích nguồn, Linh đọc hình vẽ, Khoang liên lạc và Cảng đủ ba dock. Khu boss mở khi có Linh và đơn đầu, van ở Shop, đi đêm khi có đơn đầu và Xưởng. Mốc định nghĩa ở [chuong-1.md](chuong-1.md) và [cot-truyen.md](cot-truyen.md).
 7. Mỗi lúc một dòng. Hai bước cùng kích thì bước sau chờ bước trước tắt, cách 2 giây. Người chơi đã tự làm được việc nào thì không hiện dòng của việc đó. Cảnh báo Oxy (T62, T63) chen lên trước mọi dòng dạy.
 
 #### Bộ câu ngày 1 (GD-181, PROPOSED, vào bản 148)
@@ -625,7 +625,7 @@ Ngày 1 còn 5 câu dạy và 3 câu cảnh báo, mỗi câu tối đa 6 từ, m
 | T63 | Oxy sắp hết. Về ngay! | như máy tính | 8 giây hoặc đã về |
 | T60 | Xa quá bị đẩy vào | như máy tính | 8 giây |
 
-Ô mục tiêu khi cần sửa neo ghi "Sửa neo để trạm hết trôi". Đây là mục tiêu, không tính là câu hướng dẫn.
+Ô mục tiêu khi cần sửa vòi hãm ghi "Sửa vòi hãm cho trạm hết xoay". Đây là mục tiêu, không tính là câu hướng dẫn.
 
 Bản 149: ba câu trả tạm của bản 148 đã gỡ. Trên máy tính ô kg và ô khoan nháy, demo.run hiện đúng một ô phím Shift (RB nếu cầm tay cầm) nháy ở thanh chỉ dẫn vì không có nút Chạy.
 
@@ -640,7 +640,7 @@ Bỏ chữ, thay bằng dấu hiệu trong cảnh:
 | T11 | Ô kg nảy mỗi lần nhặt |
 | demo.drill | Ô khoan nhấp nháy khi đứng cạnh quặng |
 | T38 | Vòng giữ đầy dần quanh nút |
-| T12 | Nút Sửa sáng, mũi tên ở Khoang neo |
+| T12 | Nút Sửa sáng, mũi tên ở Khoang hãm xoay |
 | T21 | Nút Mở bán nhấp nháy |
 | T23, T24 | Gộp thành T23, vòng sáng chuyển từ quầy sang dock |
 | T31 | Thanh Oxy nháy đoạn vừa mất |
@@ -662,7 +662,7 @@ Ngày 2, con Driftmoth đầu tiên đứng yên để tập bắt (luật 45a �
 ```mermaid
 flowchart TD
   A["Tỉnh dậy: T30, T01, T02"] --> B["Chuyến đầu: T03 đến T11, T08, T38, T09"]
-  B --> C["Sửa neo: T12, T32"]
+  B --> C["Sửa vòi hãm: T12, T32"]
   C --> H["Đơn đầu tối ngày 1: T21 đến T24, T64, T65"]
   H --> D["Driftlife: T13, T19, T39, T14, T31"]
   H --> E["Cinder, Ingrid: T16, T29"]
@@ -673,23 +673,23 @@ flowchart TD
   D --> K["Công cụ mới: T49, T59, T50"]
 ```
 
-Phiên bán đầu (PROPOSED I-C1-06, GD-166): mở ngay tối ngày sửa xong khoang neo, ở Cảng chạy tạm một dock ([tram-va-cang.md](tram-va-cang.md) B12b). Một đơn Bộ vá vỏ CGO-101 chọn sẵn, Tikko không nói tiếng người, chỉ bong bóng hình. Tàu không rời khi người chơi chưa biết làm. Hết giờ thì tối sau Tikko quay lại, kho thiếu thì được cấp đủ 1 suất, người chơi không thể kẹt (LOCKED P-GDM-13). Giao xong: Tally đầu tiên, hình vẽ. Màn báo cáo mỗi tối, kể cả tối đầu, Tikko bán 1 bình Oxy giá 35 Tally. Từ tối ngày 2 là bán tạm (nhiều suất) tới khi KH06 và KH07 cùng Hoạt động.
+Phiên bán đầu (PROPOSED I-C1-06, GD-166): mở ngay tối ngày sửa xong khoang hãm xoay, ở Cảng chạy tạm một dock ([tram-va-cang.md](tram-va-cang.md) B12b). Một đơn Bộ vá vỏ CGO-101 chọn sẵn, Tikko không nói tiếng người, chỉ bong bóng hình. Tàu không rời khi người chơi chưa biết làm. Hết giờ thì tối sau Tikko quay lại, kho thiếu thì được cấp đủ 1 suất, người chơi không thể kẹt (LOCKED P-GDM-13). Giao xong: Tally đầu tiên, hình vẽ. Màn báo cáo mỗi tối, kể cả tối đầu, Tikko bán 1 bình Oxy giá 35 Tally. Từ tối ngày 2 là bán tạm (nhiều suất) tới khi KH06 và KH07 cùng Hoạt động.
 
 #### Kịch bản 20 phút đầu (GD-166, PROPOSED)
 
-Mốc phút theo sim người mới (P50 ở `tools/ket-qua/sim-chuong-1.md`: sửa neo 11, đơn đầu 14, cứu Ingrid 22. Người trung bình 9, 11, 18), phút giữa các mốc là chia ước tính, chưa chơi thật. Chuyến đầu theo [map.md](map.md) 2.4.1 và `config/chuong-1/FirstTripNode.csv`. Chữ ở mục 2.13, máy chạm dùng bản chữ theo nút chạm (`dien-thoai.md` mục 4).
+Mốc phút theo sim người mới (P50 ở `tools/ket-qua/sim-chuong-1.md`: sửa vòi hãm 11, đơn đầu 14, cứu Ingrid 22. Người trung bình 9, 11, 18), phút giữa các mốc là chia ước tính, chưa chơi thật. Chuyến đầu theo [map.md](map.md) 2.4.1 và `config/chuong-1/FirstTripNode.csv`. Chữ ở mục 2.13, máy chạm dùng bản chữ theo nút chạm (`dien-thoai.md` mục 4).
 
 | Phút | Thấy | Làm | Học | Chữ | Tắt khi |
 |---|---|---|---|---|---|
 | 0 tới 1 | Cảnh tỉnh dậy, trạm đang xoay | Xem hoặc bỏ qua | Bối cảnh | T30, T01 | Cảnh xong, tới điểm sáng |
-| 1 tới 3 | Điểm sáng ở Kho rồi Cửa khí, mục tiêu "Sửa Khoang neo" | Đi, mở Cửa khí, Sẵn sàng | Đi trong trạm, ra ngoài | T02, T03 | Rời trạm |
+| 1 tới 3 | Điểm sáng ở Kho rồi Cửa khí, mục tiêu "Sửa Khoang hãm xoay" | Đi, mở Cửa khí, Sẵn sàng | Đi trong trạm, ra ngoài | T02, T03 | Rời trạm |
 | 3 | Vòng sáng (12, 36). Phế liệu đầu nằm ngay trước nó | Bay, buông để dừng | Bay, thả tay là tự hãm | T04, nhặt món đầu là tắt. Cạnh phế liệu thì T07 đứng trước (GD-181) | Tới vòng |
 | 3 tới 5 | Ba phế liệu ở bến | Nhặt, mở túi | Nhặt tay, túi tính kg. 15 giây sau khi ra ngoài: Oxy | T07, T06, T11 | Nhặt 1 món, mở túi 1 lần |
-| 5 tới 6 | Bốn phế liệu vòng xuống nam (chỗ 4 đến 7), Driftmoth bay gần | Nhặt theo dấu hướng | Đi theo dấu | Không có dòng mới. Driftmoth để dạy sau khi sửa neo | |
+| 5 tới 6 | Bốn phế liệu vòng xuống nam (chỗ 4 đến 7), Driftmoth bay gần | Nhặt theo dấu hướng | Đi theo dấu | Không có dòng mới. Driftmoth để dạy sau khi sửa vòi hãm | |
 | 6 | Node khoan (chỗ 8) | Khoan | Khoan | T08 | Node vỡ |
 | 6 tới 8 | Phế liệu rồi hòm đầu (chỗ 9, 10) | Giữ để mở hòm | Container | T38 | Mở xong |
 | 8 tới 9 | Đủ đồ và đã mở hòm: dấu hướng chỉ hành lang, cạnh hòm thứ hai | Bay về | Lối về. Oxy còn 50% thì luôn chỉ về | T09 (hoặc T62) | Về tới trạm |
-| 10 tới 11 | Khoang neo sáng, đường đi ngắn | Sửa | Vật liệu làm trạm sống lại | T12 | Sửa xong |
+| 10 tới 11 | Khoang hãm xoay sáng, đường đi ngắn | Sửa | Vật liệu làm trạm sống lại | T12 | Sửa xong |
 | 11 tới 12 | Cảnh: trạm ngừng xoay, trời tối, một dock sáng, tàu nhỏ gọi | Xem | Phần thưởng đầu | Không chữ (cot-truyen.md) | |
 | 12 | Màn chuẩn bị, 1 Bộ vá vỏ chọn sẵn, nút Mở bán sáng | Mở bán | Nạp hàng | T21 | Mở bán |
 | 12 tới 14 | Tikko ở dock 3, bong bóng hình | Lấy thành phẩm, giao | Vòng bán hàng | T22, T23, T24 | Giao xong, thấy Tally |
@@ -701,7 +701,7 @@ Mốc phút theo sim người mới (P50 ở `tools/ket-qua/sim-chuong-1.md`: s�
 
 - Chuyến đầu thua hoặc về thiếu: chuyến sau cùng map, cùng đồ. Dòng đã làm được không hiện lại.
 - Đơn đầu hết giờ: tối sau Tikko quay lại, T21 đến T24 chỉ hiện cho việc chưa làm được.
-- Người chơi lại: máy đã từng sửa xong khoang neo thì ở cảnh đầu, cạnh Bỏ qua, có nút "Tắt gợi ý" (tắt đúng mục "Gợi ý cho người mới" ở Cài đặt).
+- Người chơi lại: máy đã từng sửa xong khoang hãm xoay thì ở cảnh đầu, cạnh Bỏ qua, có nút "Tắt gợi ý" (tắt đúng mục "Gợi ý cho người mới" ở Cài đặt).
 - Bản lưu cũ có Linh mà chưa bán đơn nào: phiên đầu dùng cảnh cũ, không T64, T65.
 
 Bảy hoạt động mở theo tình huống và mốc, không theo ngày hay Hạng cảng (LOCKED D-C1-04). Thứ tự (LOCKED D-GDD-04): Delivery, rồi Waste Disposal và Cooling, rồi Dock Reset, Recharging, Hull Repair và Diagnostics. Ở giai đoạn cuối, phiên đầu giới thiệu từng loại một.
@@ -710,7 +710,7 @@ Bảy hoạt động mở theo tình huống và mốc, không theo ngày hay H�
 |---|---|---|---|---|---|---|
 | T30 | Cảnh truyện bỏ qua được | Cảnh đầu tiên của người chơi | Nút Bỏ qua ở góc | Bấm Bỏ qua hoặc xem tiếp | Cảnh kết thúc | cot-truyen.md |
 | T01 | Mình điều khiển được, trạm đang hỏng | Sau cảnh tỉnh dậy, cả người vào sau | Chỉ Buồng ngủ đông, Cửa khí, Kho dùng được. Điểm sáng ở Kho | Đi tới điểm sáng | Tới điểm sáng | chuong-1.md mục 1 |
-| T02 | Luôn biết việc kế tiếp | Tới điểm sáng | Mục tiêu "Sửa Khoang neo" ở góc phải | Mở Sổ tay một lần, không bắt buộc | Sau 8 giây | cot-truyen.md |
+| T02 | Luôn biết việc kế tiếp | Tới điểm sáng | Mục tiêu "Sửa Khoang hãm xoay" ở góc phải | Mở Sổ tay một lần, không bắt buộc | Sau 8 giây | cot-truyen.md |
 | T03 | Ra ngoài là chọn đồ rồi cả nhóm sẵn sàng | Đứng ở Cửa khí lần đầu | Toolbelt có sẵn Plasma Tether và Mining Drill | Mở Cửa khí, bấm Ready | Rời trạm | D-EXP-65, D-C1-16 |
 | T04 | Bay trực tiếp, buông thì tự hãm và dừng | Ra ngoài lần đầu, hiện trước mọi dòng khác ngoài kia | Vùng gần lối thoát, vòng sáng cách 12 u, không hazard | Bay tới vòng | Tới vòng, hoặc nhặt món đầu | D-EXP-01 |
 | T06 | Oxy vừa là thời gian vừa là mạng | 15 giây sau khi ra ngoài | Thanh Oxy sáng viền | Chỉ nhìn | Sau 8 giây hoặc nhặt món đầu | K1 |
@@ -718,18 +718,18 @@ Bảy hoạt động mở theo tình huống và mốc, không theo ngày hay H�
 | T11 | Cargo tính bằng kg | Sau món thứ ba | Cargo có từ 2 loại | Mở Cargo | Mở Cargo một lần | D-EXP-41A |
 | T10 | Đầy thì bỏ bớt, không bị phạt | Lần đầu không nhặt được vì quá kg | Không dựng riêng | Mở Cargo, thả một món hoặc quay về | Thả 1 món hoặc sau 8 giây | D-EXP-02 |
 | T08 | Khoan để lấy khoáng | Lần đầu cạnh node quặng, đang cầm Mining Drill | Một node độ cứng thấp trên đường | Giữ nút dùng lên node tới khi vỡ, nhặt loot | Vỡ 1 node | D-EXP-11 |
-| T38 | Container cần giữ để mở | Lần đầu cạnh container thường | Một container có vật liệu sửa neo | Giữ Tương tác | Mở xong | D-EXP-10 |
-| T09 | Về ở hành lang thu hồi | Đủ vật liệu sửa neo và đã mở hòm đầu, hoặc Oxy chạm 50% | Recovery Corridor sáng trên Minimap | Bay vào vùng thoát, xác nhận | Về tới trạm | D-EXP-08, D-EXP-49 |
-| T12 | Mang vật liệu về làm trạm sống lại | Đứng ở Khoang neo đủ vật liệu | Vật liệu đủ hoặc thiếu từng loại | Xác nhận sửa, xem cảnh sửa | Sửa xong | K11 |
+| T38 | Container cần giữ để mở | Lần đầu cạnh container thường | Một container có vật liệu sửa vòi hãm | Giữ Tương tác | Mở xong | D-EXP-10 |
+| T09 | Về ở hành lang thu hồi | Đủ vật liệu sửa vòi hãm và đã mở hòm đầu, hoặc Oxy chạm 50% | Recovery Corridor sáng trên Minimap | Bay vào vùng thoát, xác nhận | Về tới trạm | D-EXP-08, D-EXP-49 |
+| T12 | Mang vật liệu về làm trạm sống lại | Đứng ở Khoang hãm xoay đủ vật liệu | Vật liệu đủ hoặc thiếu từng loại | Xác nhận sửa, xem cảnh sửa | Sửa xong | K11 |
 | T60 | Ra khỏi rìa thì bị đẩy vào | Bị dòng cuốn đẩy lần đầu | Không dựng riêng | Chỉ nhìn dòng "Xa quá bị dòng cuốn đẩy vào đấy." | Sau 8 giây | map.md 2.14, PROPOSED chờ người chơi thử |
 | T61 | Hốc có dấu hiệu là vào được | Thấy miệng ngách đang mở lần đầu | Không dựng riêng | Chỉ nhìn dòng "Hốc có đèn là bên trong có đồ." | Vào ngách hoặc sau 8 giây | map.md 2.14, PROPOSED chờ người chơi thử |
 | T62 | Nửa Oxy thì tính đường về | Oxy 50% lần đầu | Không dựng riêng | Chỉ nhìn dòng "Oxy còn nửa. Về lối này." và dấu HUD-23 | Sau 8 giây | D-EXP-05, PROPOSED chờ người chơi thử |
 | T63 | Còn một phần tư thì về | Oxy 25%, lần nào cũng hiện | Không dựng riêng | Chỉ nhìn dòng "Oxy sắp hết. Về ngay!" | Sau 8 giây hoặc đã về | D-EXP-05, PROPOSED chờ người chơi thử |
-| T32 | Bản đồ chỉ hiện thứ đã thấy | Chuyến sau khi sửa neo | Lối tới Cinder mở | Mở World Map | Mở 1 lần | D-EXP-49 |
+| T32 | Bản đồ chỉ hiện thứ đã thấy | Chuyến sau khi sửa vòi hãm | Lối tới Cinder mở | Mở World Map | Mở 1 lần | D-EXP-49 |
 | T67 | Ban ngày có hai chuyến | Ngày 2, buổi sáng, trong trạm, lần đầu có đủ hai chuyến ban ngày | Mũi tên chỉ vào đồng hồ buổi HTR-02 | Chỉ nhìn | Sau 8 giây hoặc khi rời trạm | R02-DAY, PROPOSED |
 | T68 | Càng xa trạm, Oxy hao càng nhanh | Lần đầu cách cửa khí quá 80 m, ngoài Cinder, từ bản 148 | Số mét (HUD-22) sáng viền | Chỉ nhìn | Sau 8 giây. Một lần mỗi bản lưu | nguoi-choi.md 2.2 ý 2b |
 | T69 | Bơm Oxy trước khi ra | Lần đầu về trạm mà bình chưa đầy | Chỗ bơm ở Cửa khí sáng viền | Giữ để bơm | Bơm đầy một lần. Một lần mỗi bản lưu | tram-va-cang T39 |
-| T13 | Tether gây sát thương và giữ con vật | Driftlife đầu tiên trong tầm, sau khi đã sửa neo | Một Driftmoth, hiền | Ngắm, giữ nút dùng | Bám trúng 1 lần | D-EXP-15, D-EXP-16 |
+| T13 | Tether gây sát thương và giữ con vật | Driftlife đầu tiên trong tầm, sau khi đã sửa vòi hãm | Một Driftmoth, hiền | Ngắm, giữ nút dùng | Bám trúng 1 lần | D-EXP-15, D-EXP-16 |
 | T19 | Bắt sống hơn bắn chết | Vòng bắt đầu đầy lần đầu | Cùng con hoặc con kế | Giữ tới khi đầy vòng | Bắt được 1 con, hoặc sau lần chết đầu | D-C1-14 |
 | T39 | Lệch thì còn kịp kéo lại | Lần lệch đầu tiên | Không dựng riêng | Bẻ ngắm theo con vật | Kéo lại được, hoặc thoát | D-EXP-20 |
 | T14 | Sáng báo đòn thì Dash | Đòn báo trước đầu tiên | Một đòn nhẹ, báo trước rõ | Dash ra khỏi vùng | Né được 1 đòn | D-EXP-23 |
@@ -742,7 +742,7 @@ Bảy hoạt động mở theo tình huống và mốc, không theo ngày hay H�
 | T17 | Xưởng biến vật liệu thành đồ ngay | Xưởng vừa hoạt động | Một công thức đủ vật liệu | Chọn công thức, bấm Chế | Chế xong 1 món | D-ST-04 |
 | T40 | Bộ kích nguồn mở cửa khóa | Chế được Bộ kích nguồn, tới cửa khóa trong Cinder | Cửa khóa chắn lối tới khu trong | Tương tác cửa, chìa không chiếm ô Toolbelt | Cửa mở | chuong-1.md mục 1 |
 | T41 | Dụng cụ cho từng loại vật liệu | Mua xong Thermal Cutter hoặc Salvage Cutter | Node băng và xác gắn cứng trên đường | Đổi ô Toolbelt, khai thác | Khai thác 1 lần | D-EXP-13 |
-| T21 | Chọn Menu, nạp đủ nguyên liệu | Mở UI-14 lần đầu (tối ngày sửa xong neo) | Cảng chạy tạm, 1 Bộ vá vỏ chọn sẵn, nút Mở bán sáng | Bấm Mở bán | Mở bán | D-TRADE-09, D-TRADE-11 |
+| T21 | Chọn Menu, nạp đủ nguyên liệu | Mở UI-14 lần đầu (tối ngày sửa xong khoang hãm xoay) | Cảng chạy tạm, 1 Bộ vá vỏ chọn sẵn, nút Mở bán sáng | Bấm Mở bán | Mở bán | D-TRADE-09, D-TRADE-11 |
 | T22 | Tàu đặt đơn, kiên nhẫn chạy từ lúc đó | Tàu đầu tiên vào dock | Bong bóng trên tàu | Chỉ nhìn | Sau 8 giây hoặc lấy hàng | D-TRADE-05 |
 | T23 | Máy tự chế, bạn lấy thành phẩm | Thành phẩm đầu tiên xong | Quầy thành phẩm sáng | Bấm Lấy | Lấy được | D-TRADE-01 |
 | T24 | Giao đúng loại cho tàu đang gọi | Cầm thành phẩm đầu | Dock của tàu sáng | Đi tới, bấm Giao | Giao xong, thấy Tally | D-TRADE-21 |
