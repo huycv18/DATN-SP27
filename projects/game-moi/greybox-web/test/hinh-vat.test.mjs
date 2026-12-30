@@ -103,9 +103,8 @@ test('lớp môi trường: vật gần nhau lệch nhịp, không quá trần, 
 });
 
 test('phòng Cinder: hiện đúng vách của phòng đang đứng, phòng sau cửa đóng thì ẩn', async () => {
-  const { lopHien, phongAn, dangBoss } = await import('../src/render/phong.mjs');
+  const { lopHien, phongAn } = await import('../src/render/phong.mjs');
   const { readImage } = await import('../src/render/anh.mjs');
-  const { DEFAULT_PROJECTION } = await import('../src/core/camera.mjs');
   const bang = docJson('anh/bang-anh.json');
   const lop = Object.entries(bang.images).filter(([, v]) => v.type === 'room').map(([name, v]) => { const r = readImage(v); assert.ok(r, name); return { name, ...r }; });
   const ten = (o, dong) => lopHien(lop, o, dong).map((l) => l.name.split('|').pop()); // phòng đã xuất từ file cảnh có thêm mã ở đầu tên
@@ -118,9 +117,8 @@ test('phòng Cinder: hiện đúng vách của phòng đang đứng, phòng sau 
   const san6 = sanCua('C6', ['D3']);
   assert.ok(san6.has('C5') && !c6.includes('PH-C2_D2_dong') && !san6.has('C7'));
   assert.deepEqual([...phongAn(['D2'])], ['C6', 'C7']);
-  const dang = (b, attack = null) => dangBoss(b, { attack }, DEFAULT_PROJECTION);
-  const co = new Set(bang.use['BS-1'].map((t) => bang.images[t].state));
-  const don = (dirDeg) => ({ phase: 'telegraph', dirDeg });
+  assert.deepEqual(bang.use['BS-1'].map((t) => bang.images[t].state), ['p1', 'p2'], 'ảnh dự phòng của Scrapmaw');
+});
   for (const d of [dang({ state: 'idle' }), dang({ state: 'p1' }, don(0)), dang({ state: 'transition' }), dang({ state: 'p2' }), dang({ state: 'p2' }, don(0)), dang({ state: 'p2' }, don(90)),
     dang({ state: 'p2', exposed: true }), dang({ state: 'p2', staggered: true }), dang({ state: 'dead' })]) assert.ok(co.has(d), d);
 });

@@ -18,7 +18,7 @@
   "cinder-1": ["canh/C1/*", "canh/C2/*"],
   "cinder-2": ["canh/C3/*", "canh/C5/*"],
   "cinder-3": ["canh/C6/*", "canh/C7/*"],
-  "boss": ["tam-concept/D/BS-1*", "tam-concept/D/CORE*", "sinh-vat/BS-1*"],
+  "boss": ["tam-concept/D/BS-1*", "tam-concept/D/CORE*"],
   "vat-sinh-vat": ["tam-concept/B/*", "tam-concept/C/*", "sinh-vat/*"],
   "ngoai-keel": ["canh/KEEL/*", "VL-keel*"],
   "ngoai-khu": ["canh/mon/*"],
