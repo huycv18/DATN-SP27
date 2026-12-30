@@ -163,6 +163,7 @@ html.cham .ui-chi-dan[data-o=tran]{top:calc((56px + env(safe-area-inset-top))*va
 .ui-so .gia-tri{min-width:64px;text-align:center;font-weight:700}
 
 .ui-hop-nen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--ui-nen-mo)}
+.ui-mo-dau>.ui-hop-nen{isolation:isolate;z-index:1}
 .ui-hop{position:relative;width:760px;display:flex;flex-direction:column;gap:24px;padding:44px;border-radius:20px}
 .ui-hop h2{font-size:var(--ui-co-panel)}
 .ui-hop .nut-hop{display:flex;justify-content:flex-end;align-items:flex-start;gap:16px}
@@ -547,28 +548,31 @@ button.ui-phim-day{cursor:pointer;min-height:48px}
 .ui-goc .nut-menu:focus::after{content:none}
 .nut-bay{position:fixed;right:24px;top:24px;padding:8px 20px;font:inherit;font-size:var(--ui-co-phu);color:var(--ui-menu-phu);background:none;border:2px solid currentColor;border-radius:12px;cursor:pointer}
 .nut-bay.dang-chon{color:var(--ui-menu-chon)}
+.da-thoat{position:absolute;top:0;bottom:0;left:calc(-1 * var(--ria,0px));right:calc(-1 * var(--ria,0px));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;background:var(--ui-menu-nen);color:var(--ui-trang);font-size:calc(var(--u)*30)}
+.da-thoat p{margin:0}
 html.cham .ui-goc.dt-may :is(.ui-mo-dau,.ui-cai-dat){--u:calc(var(--px)*1px);--k:.62}
 html.cham .ui-goc.dt-may .ui-mo-dau>h1.menu-logo{left:calc(var(--u)*44 + env(safe-area-inset-left)*var(--px) - var(--ria,0px));top:calc(var(--u)*62);width:calc(var(--u)*300)}
 html.cham .ui-goc.dt-may .menu-net{left:calc(var(--u)*29 + env(safe-area-inset-left)*var(--px) - var(--ria,0px));top:calc(var(--u)*95);width:calc(var(--u)*330);height:calc(var(--u)*31)}
-html.cham .ui-goc.dt-may .cot-menu{left:calc(var(--u)*44 + env(safe-area-inset-left)*var(--px) - var(--ria,0px));top:calc(var(--u)*116)}
-html.cham .ui-goc.dt-may .nut-menu{--giua:calc(var(--u)*24);width:calc(var(--u)*300);min-height:calc(var(--u)*48)!important;font-size:calc(var(--u)*19)}
+html.cham .ui-goc.dt-may .cot-menu{left:calc(var(--u)*44 + env(safe-area-inset-left)*var(--px) - var(--ria,0px));top:calc(var(--u)*112)}
+html.cham .ui-goc.dt-may .nut-menu{--giua:calc(var(--u)*23);width:calc(var(--u)*300);min-height:calc(var(--u)*46)!important;font-size:calc(var(--u)*19)}
 html.cham .ui-goc.dt-may .nut-menu small{font-size:calc(var(--u)*15)}
-html.cham .ui-goc.dt-may .nut-menu.muc-dau{--giua:calc(var(--u)*26);min-height:calc(var(--u)*66)!important;font-size:calc(var(--u)*25)}
+html.cham .ui-goc.dt-may .nut-menu.muc-dau{--giua:calc(var(--u)*26);min-height:calc(var(--u)*62)!important;font-size:calc(var(--u)*25)}
 html.cham .ui-goc.dt-may .nut-menu.muc-dau b{line-height:calc(var(--u)*52)}
 html.cham .ui-goc.dt-may .nut-menu.muc-dau small{margin:calc(var(--u)*-5) 0 0;line-height:calc(var(--u)*18)}
 html.cham .ui-goc.dt-may .nut-bay{right:calc(env(safe-area-inset-right) + 12px);top:8px;font-size:14px}
-/* Màn thấp (750x260): bốn dòng 48 px vẫn đứng trên vạch Home. */
+/* Màn thấp (750x260): năm dòng (44 và 39 px, GD-200) vẫn đứng trên vạch Home. */
 @media (max-height:360px){
 html.cham .ui-goc.dt-may :is(.ui-mo-dau,.ui-cai-dat){--k:.55}
-html.cham .ui-goc.dt-may .ui-mo-dau>h1.menu-logo{top:calc(var(--u)*9);width:calc(var(--u)*210)}
-html.cham .ui-goc.dt-may .menu-net{left:calc(var(--u)*33 + env(safe-area-inset-left)*var(--px) - var(--ria,0px));top:calc(var(--u)*28);width:calc(var(--u)*231);height:calc(var(--u)*27)}
-html.cham .ui-goc.dt-may .cot-menu{top:calc(var(--u)*46)}
+html.cham .ui-goc.dt-may .ui-mo-dau>h1.menu-logo{top:calc(var(--u)*5);width:calc(var(--u)*210)}
+html.cham .ui-goc.dt-may .menu-net{left:calc(var(--u)*33 + env(safe-area-inset-left)*var(--px) - var(--ria,0px));top:calc(var(--u)*22);width:calc(var(--u)*231);height:calc(var(--u)*21)}
+html.cham .ui-goc.dt-may .cot-menu{top:calc(var(--u)*39)}
 html.cham .ui-goc.dt-may .nut-menu .vet{top:calc(var(--giua) - var(--kk)*32);height:calc(var(--kk)*66)} /* vệt không chạm nét phấn */
-html.cham .ui-goc.dt-may .nut-menu{font-size:calc(var(--u)*18)}
+html.cham .ui-goc.dt-may .nut-menu{--giua:calc(var(--u)*19.5);min-height:calc(var(--u)*39)!important;font-size:calc(var(--u)*18)}
 html.cham .ui-goc.dt-may .nut-menu small{font-size:calc(var(--u)*14)}
-html.cham .ui-goc.dt-may .nut-menu.muc-dau{--giua:calc(var(--u)*15);min-height:calc(var(--u)*48)!important;font-size:calc(var(--u)*23)}
+html.cham .ui-goc.dt-may .nut-menu.muc-dau{--giua:calc(var(--u)*14);min-height:calc(var(--u)*44)!important;font-size:calc(var(--u)*22)}
 html.cham .ui-goc.dt-may .nut-menu.muc-dau b{line-height:calc(var(--u)*30)}
-html.cham .ui-goc.dt-may .nut-menu.muc-dau small{margin:calc(var(--u)*3) 0 0;line-height:calc(var(--u)*16)}
+html.cham .ui-goc.dt-may .nut-menu.muc-dau .gach{top:calc(50% + .2em);height:calc(var(--u)*12)}
+html.cham .ui-goc.dt-may .nut-menu.muc-dau small{margin:0;line-height:calc(var(--u)*14)}
 }
 /* GD-196: Thế giới mới và Cách chơi trên điện thoại, cỡ theo px thật. Neo đỉnh và đáy nên đủ chỗ ở mọi chiều cao. */
 html.cham .ui-goc.dt-may .ui-mo-dau>h1:not(.menu-logo){top:calc(var(--u)*4);left:0;width:100%;text-align:center;line-height:1.5;font-size:calc(var(--u)*18)}
@@ -739,9 +743,9 @@ html .ui-goc .ui-man-lop .ui-cb.gon .ui-cb-khoa .dau{width:calc(20px*var(--px));
 /* Bong bóng hướng dẫn đứng bên trái, chừa nút Quay lại. */
 html .ui-goc.dt-may:has(.ui-cb.gon)>.ui-chi-dan{left:calc(max(32px,env(safe-area-inset-left))*var(--px));transform:none;bottom:calc(10px*var(--px));max-width:calc(100% - (max(32px,env(safe-area-inset-left)) + max(32px,env(safe-area-inset-right)) + 385px)*var(--px));white-space:normal;text-align:center} /* 385: cột Sẽ nạp và nút Quay lại */
 /* Hộp "Mở bán?" trên điện thoại: chữ theo px thật, không theo khung 1920. */
-html .ui-goc.dt-may:has(.ui-cb.gon) .ui-hop{width:calc(360px*var(--px));gap:calc(8px*var(--px));padding:calc(14px*var(--px));font-size:calc(14px*var(--px))}
-html .ui-goc.dt-may:has(.ui-cb.gon) .ui-hop h2{font-size:calc(17px*var(--px))}
-html .ui-goc.dt-may:has(.ui-cb.gon) .ui-hop .ui-nut{min-width:calc(120px*var(--px));min-height:calc(48px*var(--px));font-size:calc(14px*var(--px))}
+html .ui-goc.dt-may:is(:has(.ui-cb.gon),:has(.ui-mo-dau)) .ui-hop{width:calc(360px*var(--px));gap:calc(8px*var(--px));padding:calc(14px*var(--px));font-size:calc(14px*var(--px))}
+html .ui-goc.dt-may:is(:has(.ui-cb.gon),:has(.ui-mo-dau)) .ui-hop h2{font-size:calc(17px*var(--px))}
+html .ui-goc.dt-may:is(:has(.ui-cb.gon),:has(.ui-mo-dau)) .ui-hop .ui-nut{min-width:calc(120px*var(--px));min-height:calc(48px*var(--px));font-size:calc(14px*var(--px))}
 
 /* HUD cảng */
 .ui-cang-menu{position:absolute;left:96px;bottom:54px;padding:14px 16px}
