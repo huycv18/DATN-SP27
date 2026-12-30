@@ -419,17 +419,17 @@
    "chop": 3,
    "mon": 22
   },
-  "BEN-EMBER|sang|022|Đèn Cụm H Tời và cáp neo": {
+  "BEN-EMBER|sang|022|Đèn cụm h bình khí và vòi hãm": {
    "type": "room",
-   "file": "canh/BEN-EMBER/44d86bdb66d5.webp",
+   "file": "canh/BEN-EMBER/9551559b098e.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    2485.23,
-    2825
+    2523.23,
+    2659
    ],
    "room": "BEN-EMBER",
    "lop": "sang",
@@ -742,17 +742,17 @@
    "lop": "sang",
    "mon": 33
   },
-  "BEN-EMBER|sang|040|Đèn cọc neo": {
+  "BEN-EMBER|sang|040|Đèn mép bến nam": {
    "type": "room",
-   "file": "canh/BEN-EMBER/ceb4bf84ac9d.webp",
+   "file": "canh/BEN-EMBER/b1575e62c9eb.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    2439.23,
-    2939
+    1654.23,
+    2264
    ],
    "room": "BEN-EMBER",
    "lop": "sang",
@@ -1242,76 +1242,6 @@
    ],
    "h": 1.3
   },
-  "BEN-EMBER|L1|061|Cọc neo bắc [2,2x0,9 cao 1]": {
-   "type": "room",
-   "file": "canh/BEN-EMBER/8baeb9e14d59.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    2453.23,
-    2966
-   ],
-   "room": "BEN-EMBER",
-   "lop": "L1",
-   "mon": 45,
-   "foot": [
-    [
-     9.8,
-     41.02
-    ],
-    [
-     12,
-     41.02
-    ],
-    [
-     12,
-     41.92
-    ],
-    [
-     9.8,
-     41.92
-    ]
-   ],
-   "h": 1
-  },
-  "BEN-EMBER|L1|062|Cọc neo nam [2,2x0,9 cao 1]": {
-   "type": "room",
-   "file": "canh/BEN-EMBER/f9c2f6130306.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    1613.23,
-    2372
-   ],
-   "room": "BEN-EMBER",
-   "lop": "L1",
-   "mon": 46,
-   "foot": [
-    [
-     9.8,
-     30.02
-    ],
-    [
-     12,
-     30.02
-    ],
-    [
-     12,
-     30.92
-    ],
-    [
-     9.8,
-     30.92
-    ]
-   ],
-   "h": 1
-  },
   "BEN-EMBER|san|063|Khoang trạm sau 1": {
    "type": "room",
    "file": "canh/BEN-EMBER/1260b453b93f.webp",
@@ -1392,17 +1322,17 @@
    "lop": "san",
    "mon": 51
   },
-  "BEN-EMBER|san|068|Tay đỡ cọc neo nam": {
+  "BEN-EMBER|san|068|Mép bến nam": {
    "type": "room",
-   "file": "canh/BEN-EMBER/fe84989e511a.webp",
+   "file": "canh/BEN-EMBER/36b3d5b5fe0b.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    1607.23,
-    2262
+    1664.23,
+    2382
    ],
    "room": "BEN-EMBER",
    "lop": "san",
@@ -1632,33 +1562,17 @@
    "lop": "san",
    "mon": 59
   },
-  "BEN-EMBER|san|083|Cụm H Tời và cáp neo": {
+  "BEN-EMBER|san|083|Cụm H Bình khí và vòi hãm": {
    "type": "room",
-   "file": "canh/BEN-EMBER/cd5eb6603f50.webp",
+   "file": "canh/BEN-EMBER/ffe525f561e3.webp",
    "pxPerU": 108,
    "at": [
     0,
     0
    ],
    "anchor": [
-    2520.23,
-    2831
-   ],
-   "room": "BEN-EMBER",
-   "lop": "san",
-   "mon": 60
-  },
-  "BEN-EMBER|san|084|Cụm H Tời và cáp neo": {
-   "type": "room",
-   "file": "canh/BEN-EMBER/46bde7ffe273.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    2505.23,
-    2670
+    2527.23,
+    2978
    ],
    "room": "BEN-EMBER",
    "lop": "san",
@@ -1711,22 +1625,6 @@
    "room": "BEN-EMBER",
    "lop": "san",
    "mon": 63
-  },
-  "BEN-EMBER|san|088|Tay đỡ cọc neo bắc": {
-   "type": "room",
-   "file": "canh/BEN-EMBER/e9a0e3a4fc8c.webp",
-   "pxPerU": 108,
-   "at": [
-    0,
-    0
-   ],
-   "anchor": [
-    2428.23,
-    2846
-   ],
-   "room": "BEN-EMBER",
-   "lop": "san",
-   "mon": 64
   },
   "BEN-EMBER|san|089|Vỏ trạm phía nam": {
    "type": "room",
@@ -2156,12 +2054,10 @@
    "BEN-EMBER|san|091|Vỏ trạm phía nam",
    "BEN-EMBER|san|090|Vỏ trạm phía nam",
    "BEN-EMBER|san|089|Vỏ trạm phía nam",
-   "BEN-EMBER|san|088|Tay đỡ cọc neo bắc",
    "BEN-EMBER|san|087|Sàn bến",
    "BEN-EMBER|san|086|Vòng đáp",
    "BEN-EMBER|san|085|Đường nối",
-   "BEN-EMBER|san|084|Cụm H Tời và cáp neo",
-   "BEN-EMBER|san|083|Cụm H Tời và cáp neo",
+   "BEN-EMBER|san|083|Cụm H Bình khí và vòi hãm",
    "BEN-EMBER|san|082|Cụm G Vách điện và màn",
    "BEN-EMBER|san|081|Cụm G Vách điện và màn",
    "BEN-EMBER|san|080|Cụm A Hàng chờ",
@@ -2176,14 +2072,12 @@
    "BEN-EMBER|san|071|Cụm C Băng và cổng quét",
    "BEN-EMBER|san|070|Cụm D Thang nâng",
    "BEN-EMBER|san|069|Cụm D Thang nâng",
-   "BEN-EMBER|san|068|Tay đỡ cọc neo nam",
+   "BEN-EMBER|san|068|Mép bến nam",
    "BEN-EMBER|san|067|Ngưỡng cửa khí",
    "BEN-EMBER|san|066|Khoang trạm sau 4",
    "BEN-EMBER|san|065|Khoang trạm sau 3",
    "BEN-EMBER|san|064|Khoang trạm Cửa khí",
    "BEN-EMBER|san|063|Khoang trạm sau 1",
-   "BEN-EMBER|L1|062|Cọc neo nam [2,2x0,9 cao 1]",
-   "BEN-EMBER|L1|061|Cọc neo bắc [2,2x0,9 cao 1]",
    "BEN-EMBER|L1|060|Trụ cửa khí nam [0,76x0,76 cao 1,3]",
    "BEN-EMBER|L1|059|Trụ cửa khí bắc [0,76x0,76 cao 1,3]",
    "BEN-EMBER|L1|058|Thang nâng, khung trên [1,9x1,85 cao 0,9]",
@@ -2204,7 +2098,7 @@
    "BEN-EMBER|sang|043|Vòng LED cửa khí (chạy 2)",
    "BEN-EMBER|sang|042|Vòng LED cửa khí (chạy 2)",
    "BEN-EMBER|sang|041|Đèn cửa khí",
-   "BEN-EMBER|sang|040|Đèn cọc neo",
+   "BEN-EMBER|sang|040|Đèn mép bến nam",
    "BEN-EMBER|sang|039|Cửa sổ trạm",
    "BEN-EMBER|sang|038|Đèn Cụm A Hàng chờ",
    "BEN-EMBER|sang|037|Đèn Cụm B Cẩu dỡ hàng",
@@ -2222,7 +2116,7 @@
    "BEN-EMBER|sang|025|Màn điều khiển (chạy 3)",
    "BEN-EMBER|sang|024|Màn điều khiển (chạy 3)",
    "BEN-EMBER|sang|023|Đèn Cụm G Vách điện và màn",
-   "BEN-EMBER|sang|022|Đèn Cụm H Tời và cáp neo",
+   "BEN-EMBER|sang|022|Đèn cụm h bình khí và vòi hãm",
    "BEN-EMBER|sang|021|Đèn cẩu (chớp 3)",
    "BEN-EMBER|sang|020|Đèn tháp 1 (chớp 4)",
    "BEN-EMBER|sang|019|Đèn tháp 2 (chớp 5)",
