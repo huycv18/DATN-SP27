@@ -12,22 +12,30 @@ CON = {"1": ((1300, 430, 130, 110), (1363, 496), (0, 106)), "2": ((1178, 538, 15
 BINH = (1158, 400, 1466, 776)      # lòng kính, cắt hình trong khung này
 tron = lambda r: (lambda y, x: x * x + y * y <= r * r)(*np.mgrid[-r:r + 1, -r:r + 1])
 
-def tach(k):      # -> {than, canh-trai, canh-phai: (ảnh RGBA cỡ khung)}, mặt nạ cả con
-    (x, y, w, h), (cx, cy), _ = CON[k]; c = np.asarray(G.crop((x, y, x + w, y + h)).resize((w * 4, h * 4), Image.LANCZOS)).astype(int); cx, cy = (cx - x) * 4, (cy - y) * 4
-    def vung(m, diem): L, _ = nd.label(m); return L == L[diem[1], diem[0]]
-    sang = c.mean(2) > 118; bong = nd.binary_dilation(nd.binary_fill_holes(vung(nd.binary_opening(c[..., 0] > 150, tron(4)), (cx, cy))), tron(6)); L, n = nd.label(sang & ~bong); s = np.bincount(L.ravel()); ph = []; yy, xx = np.mgrid[:h * 4, :w * 4]
+def tach(k):      # -> {than, canh-trai, canh-phai: ảnh RGBA gấp đôi khung}, mặt nạ cả con ở cỡ khung. Dựng lại từng mảng ở cỡ gấp 8: mép mảng làm mượt, nét viền một màu mực, màu trong mảng lấy từ tranh (GD-203)
+    (x, y, w, h), (cx, cy), _ = CON[k]; Z = 8; c = np.asarray(G.crop((x, y, x + w, y + h)).resize((w * Z, h * Z), Image.LANCZOS)).astype(float); cx, cy = (cx - x) * Z, (cy - y) * Z; yy, xx = np.mgrid[:h * Z, :w * Z]
+    muot = lambda m, r=5: nd.gaussian_filter(m.astype(float), r) > .5; no = lambda m, r: nd.distance_transform_edt(~m) <= r
+    L, _ = nd.label(nd.binary_erosion(c[..., 0] > 150, iterations=8)); bong = nd.binary_fill_holes(no(L == L[cy, cx], 8)); bong = muot(bong, 4)      # nùm bông
+    sang = (c.mean(2) > 118) & ~no(bong, 7); L, n = nd.label(sang); s = np.bincount(L.ravel()); ph = []
     for i in range(1, n + 1):
-        m = L == i; my, mx = nd.center_of_mass(m); mat = c[m][:, 0].mean() > 150      # mắt cánh trắng nằm trong cánh rồi
-        if s[i] > 600 and not mat and not (my > cy + 60 and c[m][:, 0].mean() < 60): ph.append((s[i], mx, m))      # bỏ vệt sáng dưới đuôi
-    ph.sort(key=lambda t: -t[0]); hai = sorted(ph[:2], key=lambda t: t[1]); no = lambda m: nd.binary_dilation(nd.binary_fill_holes(m), tron(9)); ca = no(np.any([p[2] for p in ph], 0) | bong); canh = [no(p[2]) for p in hai]
-    than = ca & (bong | ~(canh[0] | canh[1])); r = {}
-    than |= nd.binary_dilation(np.any([p[2] for p in ph[2:]], 0), tron(8)) & ca      # nét viền chung thuộc về thân
-    for ten, m, sau in (("than", than, None), ("canh-trai", canh[0], xx < cx + 14), ("canh-phai", canh[1], xx > cx - 14)):
-        mau = c
-        if sau is not None:      # kéo gốc cánh vào dưới nùm bông để xoay không hở
-            lay = m & ~bong; i = nd.distance_transform_edt(~nd.binary_erosion(hai[ten == "canh-phai"][2], tron(3)), return_indices=True)[1]; them = nd.binary_erosion(bong, tron(5)) & sau & (abs(yy - cy) < 34); mau = np.where((them | (m & bong))[..., None], c[i[0], i[1]], c); m = lay | them | (m & bong & sau)
-        o = np.dstack([mau, m * 255]).clip(0, 255).astype("uint8"); r[ten] = Image.fromarray(o, "RGBA").convert("RGBa").resize((w, h), Image.BOX).convert("RGBA")
-    return r, nd.binary_dilation(ca, tron(12))[::4, ::4]
+        if s[i] < 2400: continue
+        m = L == i; my, mx = nd.center_of_mass(m); do = c[m][:, 0].mean()
+        if do > 150 or (my > cy + 120 and do < 60): continue      # đốm trắng trong mắt cánh, vệt sáng dưới đuôi
+        ph.append((s[i], mx, m))
+    ph.sort(key=lambda t: -t[0]); hai = [p[2] for p in sorted(ph[:2], key=lambda t: t[1])]; phu = [p[2] for p in ph[2:]]; MUC = np.array([4., 34, 46])
+    def to(m, xoi=5, r=5.):      # màu trong mảng: trung bình có trọng số của phần lõi, không lẫn nét viền
+        l = nd.distance_transform_edt(m) > xoi; l = l if l.sum() > m.sum() * .25 else m & (c.mean(2) > np.percentile(c[m].mean(1), 55)); t = nd.gaussian_filter(l.astype(float), r); o = np.dstack([nd.gaussian_filter(c[..., i] * l, r) / np.maximum(t, 1e-6) for i in range(3)]); i = nd.distance_transform_edt(t < .02, return_indices=True)[1]; return o[i[0], i[1]]
+    def ve(o, m, mau): t = np.clip(nd.gaussian_filter(m.astype(float), 1.6), 0, 1)[..., None]; return o * (1 - t) + mau * t
+    def canh(m):
+        day = muot(nd.binary_fill_holes(m)); vong = nd.binary_fill_holes(m) & ~m; L, n = nd.label(vong); s = np.bincount(L.ravel()); s[0] = 0; vong = muot(L == s.argmax(), 6); trong = nd.binary_fill_holes(vong); tr = muot(trong & (c[..., 0] > 118), 5); vong = trong & ~tr; o = np.broadcast_to(MUC, c.shape).copy()
+        goc = no(bong, 2) & (abs(yy - cy) < 68) & ((xx < cx + 28) if m is hai[0] else (xx > cx - 28)) & no(day, 70); g = to(m & ~no(trong, 3)); o = ve(o, ~no(~no(day | goc, 10), 10), g)      # khép khe giữa cánh và gốc cánh
+        o = ve(o, trong, to(vong, 6, 7)); return ve(o, tr, to(tr, 6, 6)), no(day, 14) & ~(bong & ~goc) | goc
+    o = np.broadcast_to(MUC, c.shape).copy(); than = np.zeros(bong.shape, bool)
+    for m in phu: d = muot(m, 3 if m.sum() < 7000 else 5); o = ve(o, d, to(m, 3, 4)); than |= no(d, 14)
+    o = ve(o, no(bong, 8), MUC); o = ve(o, bong, to(bong, 5, 4)); than |= no(bong, 8); r = {}
+    for ten, mau, m in (("canh-trai", *canh(hai[0])), ("canh-phai", *canh(hai[1])), ("than", o, than)):
+        t = np.clip(nd.gaussian_filter(m.astype(float), 1.6), 0, 1) * 255; r[ten] = Image.fromarray(np.dstack([mau, t]).clip(0, 255).astype("uint8"), "RGBA").convert("RGBa").resize((w * 2, h * 2), Image.BOX).convert("RGBA")
+    ca = than | no(hai[0], 18) | no(hai[1], 18); return r, no(ca, 24)[::Z, ::Z]
 
 def va(a, k, m, B):      # ghép nền chỗ khác trong bình (ảnh B) vào, san cho liền ở mép. B là mảng 0 thì chỉ san màu
     (x, y, w, h), _, (dx, dy) = CON[k]; M = np.zeros(A.shape[:2], bool); M[y:y + h, x:x + w] = m
@@ -37,11 +45,11 @@ def va(a, k, m, B):      # ghép nền chỗ khác trong bình (ảnh B) vào, s
     N = len(ys); K = sparse.csr_matrix((V + [4.] * N, (H + list(range(N)), C + list(range(N)))), shape=(N, N)); o = a.copy(); o[ys, xs] = (nguon + np.column_stack([spsolve(K, b[:, i]) for i in range(3)])).clip(0, 255); return o
 
 def tat(hop, kieu):      # miếng phủ làm đèn tắt: alpha 0 là sáng như tranh, 1 là tắt
-    x0, y0, x1, y1 = hop; c = A[y0:y1, x0:x1]; L = c.mean(2, keepdims=True)
+    x0, y0, x1, y1 = (v * 2 for v in hop); c = np.asarray(G.crop(hop).resize((x1 - x0, y1 - y0), Image.LANCZOS)).astype(float); L = c.mean(2, keepdims=True)
     if kieu == "cam": m = np.clip((c[..., 0] - c[..., 2] * 1.05 - 6) / 34, 0, 1); mau = L * .34 * np.array([.95, .95, 1.25])
     elif kieu == "xanh": m = np.clip((c[..., 1] - 62) / 50, 0, 1); mau = np.full(c.shape, (12., 38, 52))
-    else: q = Image.new("L", ((x1 - x0) * 4, (y1 - y0) * 4)); ImageDraw.Draw(q).polygon([((a - x0) * 4, (b - y0) * 4) for a, b in kieu], fill=255); m = np.asarray(q.resize((x1 - x0, y1 - y0), Image.BOX)) / 255; mau = c * .28 + (2, 6, 12)
-    m = nd.gaussian_filter(m, .6); vien = nd.distance_transform_cdt(np.pad(np.ones(m.shape), 1))[1:-1, 1:-1]; m *= np.clip(vien / 5, 0, 1); return Image.fromarray(np.dstack([mau, m * 255]).clip(0, 255).astype("uint8"), "RGBA")
+    else: q = Image.new("L", ((x1 - x0) * 4, (y1 - y0) * 4)); ImageDraw.Draw(q).polygon([((a * 2 - x0) * 4, (b * 2 - y0) * 4) for a, b in kieu], fill=255); m = np.asarray(q.resize((x1 - x0, y1 - y0), Image.BOX)) / 255; mau = c * .28 + (2, 6, 12)
+    m = nd.gaussian_filter(m, 1.2); vien = nd.distance_transform_cdt(np.pad(np.ones(m.shape), 1))[1:-1, 1:-1]; m *= np.clip(vien / 10, 0, 1); return Image.fromarray(np.dstack([mau, m * 255]).clip(0, 255).astype("uint8"), "RGBA")
 TAT = {"tat-de": ((1210, 790, 1450, 912), "cam"), "tat-den-trai": ((1038, 568, 1082, 602), "cam"), "tat-den-phai": ((1856, 736, 1896, 770), "cam"), "tat-xanh-trai": ((996, 750, 1038, 770), "xanh"), "tat-xanh-cot": ((1056, 608, 1074, 626), "xanh"), "tat-xanh-phai": ((1786, 774, 1818, 790), "xanh"), "tat-man-hinh": ((1016, 690, 1122, 742), ((1021, 695), (1094, 697), (1117, 737), (1043, 737)))}
 # chỗ tóe lửa: điểm trên khung 1920, huong là góc bắn (0 sang phải, 90 lên trên)
 LUA = [("dây vào nắp bình", 1122, 397, 215), ("dây võng", 1028, 454, 270), ("mép trái nắp bình", 1150, 424, 200), ("mép phải nắp bình", 1478, 418, 340), ("ngã ba vết nứt", 1823, 436, 250), ("chân vết nứt", 1822, 470, 250), ("khớp ống sau cột", 1094, 520, 180), ("mép đế trái", 1146, 800, 160)]
@@ -54,23 +62,23 @@ if __name__ == "__main__":
     for k in CON: a = va(a, k, L[k][1], B)
     for k, ((x, y, _, _), tam, _) in CON.items():
         r = L[k][0]
-        for t, i in r.items(): b = i.getchannel("A").point(lambda v: 255 * (v > 6)).getbbox(); X[f"con{k}-{t}"] = (i.crop(b), (x + b[0], y + b[1]), tam)
+        for t, i in r.items(): b = i.getchannel("A").point(lambda v: 255 * (v > 6)).getbbox(); X[f"con{k}-{t}"] = (i.crop(b), (x + b[0] / 2, y + b[1] / 2), tam)
     for t in ("than", "canh-trai", "canh-phai"):      # con ở xa: con 2 thu nhỏ, mờ, ngả màu nước trong bình
-        i, g, tam = X[f"con2-{t}"]; o = Image.new("RGBA", (i.width + 12, i.height + 12)); o.paste(i, (6, 6)); o = o.convert("RGBa").resize((round(o.width * .5), round(o.height * .5)), Image.LANCZOS).filter(ImageFilter.GaussianBlur(.7)).convert("RGBA"); p = np.asarray(o).astype(float); p[..., :3] = p[..., :3] * .5 + np.array([8, 122, 124]) * .5; p[..., 3] *= .8
-        X[f"xa-{t}"] = (Image.fromarray(p.astype("uint8"), "RGBA"), (tam[0] + (g[0] - 6 - tam[0]) * .5, tam[1] + (g[1] - 6 - tam[1]) * .5), tam)
+        i, g, tam = X[f"con2-{t}"]; o = Image.new("RGBA", (i.width + 12, i.height + 12)); o.paste(i, (6, 6)); o = o.convert("RGBa").resize((round(o.width * .5), round(o.height * .5)), Image.LANCZOS).filter(ImageFilter.GaussianBlur(1)).convert("RGBA"); p = np.asarray(o).astype(float); p[..., :3] = p[..., :3] * .5 + np.array([8, 122, 124]) * .5; p[..., 3] *= .8
+        X[f"xa-{t}"] = (Image.fromarray(p.astype("uint8"), "RGBA"), (tam[0] + (g[0] - 3 - tam[0]) * .5, tam[1] + (g[1] - 3 - tam[1]) * .5), tam)
     for t, (hop, kieu) in TAT.items(): X[t] = (tat(hop, kieu), hop[:2], None)
     q = Image.new("L", (460, 540)); ImageDraw.Draw(q).rectangle((76, 72, 384, 448), fill=255); q = np.asarray(q.filter(ImageFilter.GaussianBlur(24))) / 255 * (.55 + .45 * np.linspace(0, 1, 540)[:, None]); X["sang-binh"] = (Image.fromarray(np.dstack([np.full(q.shape, v) for v in (46, 236, 212)] + [q * 255]).astype("uint8"), "RGBA").resize((115, 135), Image.LANCZOS), (1082, 328), None)
     # nền
-    nen = min_nen(Image.fromarray(a.round().astype("uint8"))); nen.save(RA / "menu-nen.webp", quality=92, method=6); nen.resize((1280, 720), Image.LANCZOS).save(RA / "menu-nen-nhe.webp", quality=88, method=6)
+    nen = min_nen(Image.fromarray(a.round().astype("uint8"))); nen.save(RA / "menu-nen.webp", quality=92, method=6); (RA / "menu-nen-nhe.webp").unlink(missing_ok=True)      # điện thoại dùng chung nền 1920, bản 1280 vỡ ở màn 3x
     # atlas: xếp hàng theo chiều cao, hở 2 px
-    W, x, y, cao, cho = 512, 2, 2, 0, {}
+    W, x, y, cao, cho = 1024, 2, 2, 0, {}
     for t in sorted(X, key=lambda t: -X[t][0].height):
         i = X[t][0]
         if x + i.width + 2 > W: x, y, cao = 2, y + cao + 2, 0
         cho[t] = (x, y); x += i.width + 2; cao = max(cao, i.height)
     T = Image.new("RGBA", (W, y + cao + 2)); [T.paste(X[t][0], p) for t, p in cho.items()]; T.save(RA / "menu-dong.webp", quality=95, alpha_quality=100, method=6, use_sharp_yuv=True)
-    J = dict(ghi_chu="GD-200. Mọi số theo khung 1920 x 1080. o: ô trong menu-dong.webp [x, y, rộng, cao]. tai: góc trái trên khi đặt lên nền. truc: tâm xoay cánh. to: phóng khi đặt (không ghi là 1).", atlas=list(T.size), binh=list(BINH),
-             hinh={t: dict(o=[*cho[t], *X[t][0].size], tai=[round(float(v), 1) for v in X[t][1]], **({"truc": list(X[t][2])} if X[t][2] else {}), **({"to": 4} if t == "sang-binh" else {})) for t in X},
+    J = dict(ghi_chu="GD-200. Mọi số theo khung 1920 x 1080. o: ô trong menu-dong.webp [x, y, rộng, cao]. tai: góc trái trên khi đặt lên nền. truc: tâm xoay cánh. to: phóng khi đặt, .5 là hình vẽ gấp đôi (GD-203).", atlas=list(T.size), binh=list(BINH),
+             hinh={t: dict(o=[*cho[t], *X[t][0].size], tai=[round(float(v), 1) for v in X[t][1]], **({"truc": list(X[t][2])} if X[t][2] else {}), to=4 if t == "sang-binh" else .5) for t in X},
              xa=[dict(tai=[1398, 588], to=1), dict(tai=[1234, 474], to=.75, lat=True)], lua=[dict(ten=t, tai=[x, y], huong=h) for t, x, y, h in LUA])
     (RA / "vi-tri-dong.json").write_text(json.dumps(J, ensure_ascii=False, indent=1) + "\n", "utf8", newline="\n")
     # kiểm: dựng lại từ đúng file đã xuất, đứng yên phải giống tranh gốc
@@ -87,7 +95,7 @@ if __name__ == "__main__":
         else: o.alpha_composite(i, p) if p[0] >= 0 else None
     def canh(o, ten, g, **k): dat(o, f"{ten}-canh-trai", -g, **k); dat(o, f"{ten}-canh-phai", g, **k); dat(o, f"{ten}-than", **k)
     dung = N.convert("RGBA"); [canh(dung, f"con{k}", 0) for k in "123"]; rong = Image.new("RGBA", N.size); [canh(rong, f"con{k}", 0) for k in "123"]; con = np.asarray(rong)[..., 3] > 250
-    e = np.abs(np.asarray(dung.convert("RGB")).astype(float) - A).mean(2)[con]; print("lệch của ba con khi đứng yên so với tranh gốc: trung bình", round(e.mean(), 2), "p99", round(np.percentile(e, 99), 1)); assert e.mean() < 9
+    e = np.abs(np.asarray(dung.convert("RGB")).astype(float) - A).mean(2)[con]; print("lệch của ba con khi đứng yên so với tranh gốc: trung bình", round(e.mean(), 2), "p99", round(np.percentile(e, 99), 1)); assert e.mean() < 12
     ks = []
     for n in range(36):
         t = n / 36 * 2 * math.pi; o = N.convert("RGBA"); dat(o, "sang-binh", mo=.16 + .12 * math.sin(t))
