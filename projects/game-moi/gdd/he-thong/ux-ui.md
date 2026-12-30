@@ -1055,7 +1055,7 @@ Mỗi key một dòng. Giới hạn là số ký tự tối đa của chuỗi g�
 | set.fullscreen | Chế độ màn hình | 16 | UI-51 |
 | set.fullscreen.note | Toàn màn hình thì ẩn thanh của trình duyệt. | 90 | UI-51 |
 | set.fullscreen.denied | Chỗ đang mở game chưa cho toàn màn hình. Mở link bằng Chrome hoặc Edge rồi bấm lại. | 90 | UI-51 |
-| set.fullscreen.ios_link | Trong Safari, mở menu của ô địa chỉ rồi chọn Ẩn thanh công cụ. | 70 | UI-51 |
+| set.fullscreen.ios_link | iPhone không cho trang web mở toàn màn hình. | 70 | UI-51 |
 | set.fullscreen.ios_app | Bấm Chia sẻ, chọn Thêm vào Màn hình chính, rồi mở game từ đó. | 70 | UI-51 |
 | set.fullscreen.unsupported | Chỗ đang mở game không cho toàn màn hình. Mở link bằng Chrome hoặc Edge. | 90 | UI-51 |
 | set.brightness | Độ sáng | 12 | UI-51 |
@@ -1159,6 +1159,8 @@ Mỗi key một dòng. Giới hạn là số ký tự tối đa của chuỗi g�
 | tut.t20 | Bay tới bạn hoặc vùng thoát | 40 | T20 |
 | tut.t52 | Giữ {share} chia Oxy cho bạn | 40 | T52 |
 | tut.t57 | {move} đổi người đang theo dõi | 40 | T57 |
+
+set.fullscreen.ios_app: nhãn menu "Chia sẻ", "Thêm vào Màn hình chính" chờ thử trên iPhone thật (cả Chrome lẫn Safari).
 
 ### 2.14 Bố cục màn và hình giao diện
 
