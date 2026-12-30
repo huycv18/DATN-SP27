@@ -54,13 +54,12 @@ Ba dòng cuối cùng cỡ chữ và vùng bấm. Chữ Montserrat: Chơi tiếp
 
 ## Lớp để làm động (GD-200)
 
-`python -B -X utf8 tach.py` cắt từ đúng tranh nền, không vẽ lại. Xem mẫu chuyển động: `xem-dong.webp`, tờ soi: `to-dong.png`.
+`python -B -X utf8 tach.py` cắt từ đúng tranh nền. Từ GD-203 lớp Driftlife và lớp tắt đèn làm ở cỡ gấp đôi: mép mảng và nét viền dựng lại bằng code, dáng và màu lấy từ tranh. So nét ở mật độ máy thật: `to-net-doi.png` (bản 158, bản mới trên điện thoại 3x, bản mới trên màn 2560). Xem mẫu chuyển động: `xem-dong.webp`, tờ soi: `to-dong.png`.
 
 | File trong `xuat-dong/` | Cỡ | Là gì |
 |---|---|---|
-| `menu-nen.webp` | 1920 x 1080, 82 KB | Nền không còn Driftlife, thay file cùng tên |
-| `menu-nen-nhe.webp` | 1280 x 720, 35 KB | Như trên, cho điện thoại |
-| `menu-dong.webp` | 512 x 251, 34 KB | Atlas mọi lớp, máy tính và điện thoại dùng chung |
+| `menu-nen.webp` | 1920 x 1080, 82 KB | Nền không còn Driftlife, máy tính và điện thoại dùng chung. Tranh của Thơ chỉ có cỡ này, không có nguồn lớn hơn |
+| `menu-dong.webp` | 1024 x 447, 79 KB | Atlas mọi lớp, máy tính và điện thoại dùng chung |
 | `vi-tri-dong.json` | 4 KB | Ô trong atlas, chỗ đặt, tâm xoay, điểm tóe lửa. Mọi số theo khung 1920 x 1080 |
 
 - Thứ tự vẽ: nền, `sang-binh`, con ở xa, khói và bụi, ba con gần, lớp tắt đèn, tia lửa. Cắt khói và bụi trong khung `binh`.
@@ -68,5 +67,7 @@ Ba dòng cuối cùng cỡ chữ và vùng bấm. Chữ Montserrat: Chơi tiếp
 - Con ở xa dùng chung bộ `xa-*`, đặt ở hai chỗ trong mục `xa` (`to`: phóng, `lat`: lật ngang).
 - `sang-binh` cộng sáng (screen hoặc lighter), độ đậm 0 tới 0,3. `to` là 4 nghĩa là phóng gấp bốn khi đặt.
 - `tat-*` phủ thường. Độ đậm 0 là đèn sáng như tranh, 1 là tắt hẳn. Đèn đế nên dao động 0 tới 0,35, đèn thùng và màn hình thỉnh thoảng chớp.
-- Hai file nền phải vào game cùng lúc với atlas, vào trước thì bình trống.
+- Hình trong atlas vẽ gấp đôi: `to` là 0,5, tức đặt lên nền với nửa số điểm ảnh của ô. `tai` và `truc` vẫn theo khung 1920.
+- Canvas phải vẽ đúng mật độ điểm ảnh của máy, vẽ nửa cỡ rồi kéo lên thì vẫn vỡ.
+- Nền phải vào game cùng lúc với atlas, vào trước thì bình trống.
 - Bật giảm chuyển động: vẽ ba con đứng yên ở `tai`, bỏ chớp và lửa.
