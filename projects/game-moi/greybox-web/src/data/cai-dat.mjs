@@ -57,6 +57,9 @@ export const datMayCham = (v) => { cham = v; };
 export const datTuNhe = (v) => { tuNhe = v; };
 export const datManCham = (v) => { manCham = v; };
 export const mayManCham = () => manCham; // cho nhánh chỉ có trên điện thoại, quyết một lần lúc mở trang
+let leTai = 0; // lề tai thỏ bên trái, px khung 1080
+export const datLeTai = (v) => { leTai = v; };
+export const leTaiTho = () => leTai;
 export const tuChonMuc = () => hien.chatTay;
 export const chatLuong = () => ((cham || tuNhe || manCham) && !hien.chatTay ? 'nhe' : hien.chatLuong);
 export const mucBui = () => CHAT_LUONG[chatLuong()].bui; // Cân bằng là 1

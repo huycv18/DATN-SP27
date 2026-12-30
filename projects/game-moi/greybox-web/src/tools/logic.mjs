@@ -2,7 +2,7 @@
 // LOCKED (D-EXP-49, D-EXP-05): bản đồ không hiện node, Driftlife, đường đi; không chỗ nào hiện "Oxy cần để về".
 // Bản đồ chỉ vẽ từ vatTrenBanDo(), HUD chỉ vẽ từ moHinhHud(): muốn thêm thứ gì lên màn thì phải qua hai hàm này.
 
-import { giamChuyenDong, mayManCham } from '../data/cai-dat.mjs';
+import { giamChuyenDong, mayManCham, leTaiTho } from '../data/cai-dat.mjs';
 import { SCREEN_W, le } from '../core/camera.mjs';
 import { TEN_PHA, TRANG_BI } from '../game/index.mjs';
 import { mucTieu } from '../game/muc-tieu.mjs';
@@ -162,10 +162,11 @@ export function khungBanDo(ctx, id) {
 // Màn chạm: tranh to hết chiều cao màn, chừa cột Oxy và nút bên phải (GD-158).
 function khungTranh() {
   if (!mayManCham()) return { ...KHUNG_TRANH, x: KHUNG_TRANH.x + le() };
-  const cho = le() + 1514; // từ mép trái màn (chừa 16 px) tới cột Oxy ở 1546 của khung giữa
+  const trai = Math.max(16, leTaiTho()); // né tai thỏ (GD-187)
+  const cho = le() + 1530 - trai; // từ lề trái tới cột Oxy ở 1546 của khung giữa, chừa 16
   const f = Math.min(1064 / KHUNG_TRANH.h, cho / KHUNG_TRANH.w);
   const [w, h] = [KHUNG_TRANH.w * f, KHUNG_TRANH.h * f];
-  return { x: 16 + (cho - w) / 2, y: (1080 - h) / 2, w, h, tiLe: KHUNG_TRANH.tiLe.map((v) => v * f), tam: KHUNG_TRANH.tam };
+  return { x: trai + (cho - w) / 2, y: (1080 - h) / 2, w, h, tiLe: KHUNG_TRANH.tiLe.map((v) => v * f), tam: KHUNG_TRANH.tam };
 }
 
 /** Tâm của World Map, u. Map có hình thì theo tranh của Art, không thì giữa vùng sương. */

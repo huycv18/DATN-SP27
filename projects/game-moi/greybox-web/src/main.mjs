@@ -13,13 +13,13 @@ import { createNhip } from './core/nhip-khung.mjs';
 import { createNoiSuy } from './core/noi-suy.mjs';
 import { nong } from './render/nong.mjs';
 import { taoHinh2D } from './nhan-vat/hinh-2d.mjs';
-import { NHAN_VAT, nhanVat, giamChuyenDong, datCaiDat, datMayCham, mayCham, datTuNhe, datManCham, napCaiDat, dieuKhienCham, tuChonMuc, chatLuong, tocDo, giuHayBam, mucAm } from './data/cai-dat.mjs';
+import { NHAN_VAT, nhanVat, giamChuyenDong, datCaiDat, datMayCham, mayCham, datTuNhe, datManCham, datLeTai, napCaiDat, dieuKhienCham, tuChonMuc, chatLuong, tocDo, giuHayBam, mucAm } from './data/cai-dat.mjs';
 import { createAmThanh } from './am-thanh/index.mjs';
 import { napHinhVat, napHinhMan, srcMan } from './ui/hinh-vat.mjs';
 import { lopChung } from './ui/lop.mjs';
 import { createLopPhim } from './ui/phim.mjs';
 import { apKhung } from './ui/khung.mjs';
-import { taoCham, laManCham } from './ui/cham.mjs';
+import { taoCham, laManCham, leTrai, chanVuotLui } from './ui/cham.mjs';
 import { hutCua, HUT_TAY } from './gear/hut.mjs';
 import { nameOf } from './render/nhan.mjs';
 import { LOAI } from './game/so-tam.mjs';
@@ -319,7 +319,10 @@ async function main() {
   let netNay = 1;
   const datNet = (net) => { netNay = net; const w = Math.round(SCREEN_W * net); if (canvas.width !== w) { canvas.width = w; canvas.height = Math.round(SCREEN_H * net); } };
   // GD-152: xoay máy, đổi cỡ cửa sổ, vào ra toàn màn hình hay đổi tỉ lệ ở Cài đặt đều đi qua đây.
-  window.addEventListener('resize', () => { apKhung(window); datNet(netNay); });
+  const doLe = () => { if (laCham) datLeTai((leTrai(document) * SCREEN_W) / (canvas.getBoundingClientRect().width || window.innerWidth)); };
+  doLe();
+  if (laCham) chanVuotLui(document);
+  window.addEventListener('resize', () => { apKhung(window); datNet(netNay); doLe(); });
   datNet(1);
   // Điện thoại đứng ở 1440 (nấc 1), máy đang đo khỏe hơn điện thoại thật nhiều (GD-151).
   const tuHa = createTuHa(({ net, nhe }) => { datTuNhe(nhe); datNet(net); }, mayCham() ? { cac: NAC_CPU, dau: 1 } : laCham ? { dau: 1, san: 1 } : undefined);

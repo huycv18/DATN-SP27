@@ -54,11 +54,10 @@ export function moHinhBang(ctx) {
   const { ship } = t.docks[t.board] ?? {};
   const dv = ship?.service;
   if (dv?.kind !== 'diag') return null;
-  const don = t.orders.find((o) => o.id === ship.orderId);
   const n = Math.floor(t.time * SO_TAM.dichVu.nhipTinHieu);
   const tinh = giamChuyenDong() || giamNhapNhay();
   return {
-    giay: `${Math.max(0, Math.ceil((don ?? dv).patience))} giây`, cho: dv.wait > 0,
+    cho: dv.wait > 0, // không ghi số giây, khách còn chờ bao lâu xem ở vạch trên thẻ (GD-190)
     o: Array.from({ length: SO_TAM.dichVu.soModule }, (_, i) => {
       const la = i + 1 === dv.loi;
       return { la, sang: tinh || (la ? DUT_NHIP[n % DUT_NHIP.length] === 1 : (n + i) % 2 === 0), sai: dv.wait > 0 && dv.sai === i + 1 };
@@ -136,7 +135,6 @@ const songCua = (i, la) => `M${Array.from({ length: 41 }, (_, k) => {
 }).join('L')}`;
 // Sáu nút giữ nguyên phần tử, chỉ đổi lớp: vẽ lại theo nhịp nhấp thì cú bấm chuột bị mất.
 function taoBang(chon) {
-  const giay = el('b');
   const dong = el('div', 'dong');
   const o = Array.from({ length: SO_TAM.dichVu.soModule }, (_, i) => {
     const song = el('span', 'song');
@@ -147,11 +145,10 @@ function taoBang(chon) {
     b.addEventListener('click', () => chon(i + 1));
     return { b, song, la: null };
   });
-  const goc = el('div', 'ui-tam ui-cang-bang', [el('div', 'dau-bang', [el('span', null, 'Module nào có tín hiệu lạ?'), giay]), el('div', 'luoi', o.map((x) => x.b)), dong]);
+  const goc = el('div', 'ui-tam ui-cang-bang', [el('div', 'dau-bang', [el('span', null, 'Module nào có tín hiệu lạ?')]), el('div', 'luoi', o.map((x) => x.b)), dong]);
   goc.capNhat = (mo) => {
     goc.hidden = !mo;
     if (!mo) return;
-    chu(giay, mo.giay);
     chu(dong, mo.cho ? 'Chưa đúng, thử lại' : theoNut('Bấm 1 đến 6 hoặc bấm chuột. Esc để thôi', 'Chạm module để chọn, đi ra để thôi'));
     dong.classList.toggle('ui-chu-nguy', mo.cho);
     mo.o.forEach((m, i) => {
@@ -252,7 +249,7 @@ const GOC = {
 export const mau = {
   'Chờ tàu': { ...GOC, goiY: 'Chờ tàu đầu tiên' },
   'Hướng dẫn': { ...GOC, menu: [{ ten: 'Hàng phế liệu', con: 'Hết suất', het: true }], goiY: 'Fabricator tự chế theo đơn. Chờ hàng ra quầy' },
-  'Bảng chẩn đoán': { ...GOC, goiY: CACH_LAM.diag, bang: { giay: '18 giây', cho: true, o: [0, 1, 2, 3, 4, 5].map((i) => ({ la: i === 4, sang: i !== 4, sai: i === 1 })) } },
+  'Bảng chẩn đoán': { ...GOC, goiY: CACH_LAM.diag, bang: { cho: true, o: [0, 1, 2, 3, 4, 5].map((i) => ({ la: i === 4, sang: i !== 4, sai: i === 1 })) } },
   'Cuối phiên, đủ thứ': {
     gio: 'Còn 0:08', gap: true, ngung: 'Ngừng nhận tàu', tally: 'Tally 1284', cong: '+262 Tally', cho: 'Tàu chờ ngoài: 3',
     menu: [{ ten: 'Hàng nước tinh khiết', con: '12/20', het: false }, { ten: 'Hàng đồ Trái Đất', con: 'Hết suất', het: true },

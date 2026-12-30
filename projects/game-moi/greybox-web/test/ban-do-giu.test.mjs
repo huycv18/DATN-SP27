@@ -4,7 +4,7 @@ import { createWorld } from '../src/core/world.mjs';
 import * as game from '../src/game/index.mjs';
 import * as tools from '../src/tools/index.mjs';
 import { taoSuong, nenSuong, giaiSuong, daMo, khungBanDo, phongNgon, TRON_MAP } from '../src/tools/logic.mjs';
-import { datManCham } from '../src/data/cai-dat.mjs';
+import { datManCham, datLeTai } from '../src/data/cai-dat.mjs';
 import { datRong } from '../src/core/camera.mjs';
 
 const DATA = { ...docJson('../ban-giao/greybox-web/greybox-map.json'), MapShape: docJson('../ban-giao/greybox-web/map-dang-a.json') };
@@ -205,4 +205,18 @@ test('màn chạm: hai ngón chụm quanh điểm giữa, một ngón kéo, ch�
   ngon('pointerdown', 5, 5, 5); // ngoài khung: không nhận
   ngon('pointermove', 5, 500, 500);
   assert.deepEqual(dich(), TRON_MAP);
+});
+
+test('GD-187: World Map trên màn chạm né lề tai thỏ', async () => {
+  const a = await trang(game.khoBoNho());
+  game.choiMoi(a.ctx, { seed: 5, kho: game.khoBoNho() });
+  datManCham(true);
+  try {
+    for (const [w, h] of [[844, 390], [750, 260]]) {
+      datRong((w * 1080) / h);
+      datLeTai((47 * 1080) / h);
+      const m = khungBanDo(a.ctx, 'world_map');
+      assert.ok(m.x >= (47 * 1080) / h - 0.001, `${w}: mép trái ${m.x}`);
+    }
+  } finally { datLeTai(0); datManCham(false); datRong(1920); }
 });

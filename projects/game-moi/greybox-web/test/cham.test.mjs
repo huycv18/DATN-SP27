@@ -8,7 +8,7 @@ import { createInput, docCanBay, theoMan, moveVector } from '../src/core/input.m
 import { createCamera } from '../src/core/camera.mjs';
 import { napC1 } from '../src/data/chuong-1.mjs';
 import { dung as dungCaiDat } from '../src/ui/man/cai-dat.mjs';
-import { taoCham, laManCham, vungCham, keoCan, diTu, phaiTu, nutNguCanh } from '../src/ui/cham.mjs';
+import { chanVuotLui, MEP_LUI, taoCham, laManCham, vungCham, keoCan, diTu, phaiTu, nutNguCanh } from '../src/ui/cham.mjs';
 import { hutHuong, chonDich, hutCua, HUT_TAY } from '../src/gear/hut.mjs';
 
 const gui = (cua, loai, them = {}) => cua.dispatchEvent(Object.assign(new Event(loai), them));
@@ -661,3 +661,18 @@ test('GD-187: màn 750 x 260 (iPhone ngang trong Safari), thẻ mục tiêu né 
   assert.ok(tren('nap-dung') >= 0);
   assert.ok(tren('khung-dung') + so(dung, /\.khung-dung\{[^}]*height:(\d+)px/) <= h - 21);
 });
+
+test('GD-187: chạm sát mép trái thì chặn vuốt lùi trang, nút và chạm trong màn vẫn như cũ', () => {
+  let lam; let chon;
+  chanVuotLui({ addEventListener: (ten, f, o) => { assert.equal(ten, 'touchstart'); lam = f; chon = o; } });
+  assert.equal(chon.passive, false);
+  const chan = (x, nut) => {
+    let da = false;
+    lam({ changedTouches: [{ clientX: x }], target: { closest: () => nut ?? null }, preventDefault: () => { da = true; } });
+    return da;
+  };
+  assert.equal(chan(5), true);
+  assert.equal(chan(5, {}), false);
+  assert.equal(chan(MEP_LUI), false);
+});
+

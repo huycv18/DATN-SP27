@@ -285,6 +285,24 @@ html.cham .ui-goc:has(.ui-bao-cao) .ui-chi-dan{left:calc(50% + 90px*var(--px));t
 `;
 
 /** Dựng lớp chạm. Trả { capNhat(giay) } gọi mỗi khung hình. menu(): mã màn đang mở hoặc null. */
+/** Lề tai thỏ bên trái, px CSS. JS không đọc thẳng được env() nên đo qua một thẻ tạm. */
+export function leTrai(doc) {
+  const e = doc.createElement('div');
+  e.style.cssText = 'position:fixed;visibility:hidden;padding-left:env(safe-area-inset-left)';
+  doc.body.append(e);
+  const v = parseFloat(doc.defaultView.getComputedStyle(e).paddingLeft) || 0;
+  e.remove();
+  return v;
+}
+
+/** Vuốt từ mép trái trên iPhone là lùi trang: nuốt cú chạm sát mép. Cần lái nghe pointer nên vẫn ăn, nút cần click thì chừa ra. */
+export const MEP_LUI = 24;
+export function chanVuotLui(doc) {
+  doc.addEventListener('touchstart', (e) => {
+    if ([...e.changedTouches].some((t) => t.clientX < MEP_LUI) && !e.target.closest?.('button,a,input,select,label,[role=button],[data-khoa],.ui-the-muc-tieu,.dt-muc')) e.preventDefault();
+  }, { passive: false });
+}
+
 export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua.document }) {
   doc.head.append(el('style', null, KIEU));
   // Toàn màn hình thử một lần ở cú chạm đầu. iPhone và trang nhúng không cho thì thôi.
