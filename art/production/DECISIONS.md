@@ -147,3 +147,4 @@
 | 2026-12-30 | Lead: "Làm cổng ở tròn đặt dưới đất ấy" (GDM chuyển) | Bỏ cổng đứng về trạm, đổi sang cửa tròn nằm phẳng trên sàn bến. Phác lượt 2 chờ duyệt |
 | 2026-12-30 | Lead: "Duyệt" (GDM chuyển) | Mười chỗ nét nháp ở `C/44-net-nhap/to-net-nhap.png` và dấu chỉ hướng về trạm ba màu. Vẽ kỹ theo đúng tờ đề xuất |
 | 2026-12-30 | Lead chê phao hành lang ENV-16: "cái này là cái gì mà xấu kinh" (GDM chuyển) | Bỏ ENV-16, thay bằng đèn chìm trên sàn và đèn kẹp cáp ngoài không gian. Phác chờ duyệt |
+| 2026-12-30 | Lead xem phác phim lượt 3: "Tệ quá", tàu mẹ phải "kiểu như đĩa bay", Ember đồng bộ màu với tàu mẹ, bỏ neo (GDM chuyển) | Bỏ phác phim lượt 3. Vẽ ba dáng Cradle và Ember mới ở `C/48-tau-me-dia/`, chờ Lead chọn rồi mới phác tám cảnh |

@@ -1,5 +1,7 @@
 # Phim mở đầu (GD-207)
 
+**BỎ bản phác lượt 3** (Lead 2026-12-30: "Tệ quá"). Làm lại theo `projects/game-moi/briefs/dot88-phim-mo-dau-va-bo-neo.md`, chốt dáng tàu mẹ ở `C/48-tau-me-dia/` trước.
+
 Kịch bản: `projects/game-moi/ban-giao/playtest-161/mo-dau.md`, mục "Bản phim". Bảng phác: `to-bang.png`. Thử chuyển động cảnh tàu mẹ vỡ: `canh5-thu.webp`. Đang ở bản phác lượt 3, chờ Lead duyệt mới vẽ kỹ và tách lớp.
 
 ## Đổi khi vẽ kỹ (GDM 2026-12-30)
