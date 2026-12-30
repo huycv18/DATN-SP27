@@ -49,6 +49,8 @@ Art Lead soạn 2026-12-30. Lượt 2: Lead bỏ cổng đứng, "Làm cổng �
 
 Ảnh phác: `art/C/45-cong-tram/to-bom.png`, thử chuyển động: `bom-thu.webp`.
 
+**Hình tạm để ráp (2026-12-30, Lead chưa duyệt phác):** `art/C/45-cong-tram/xuat/bom-tram.webp` cột rỗng, cần đang gạt lên, và `bom-kinh.webp` vệt sáng cùng vạch chia, phủ trước nước. Số đặt ở `bom.json`. Người đứng ở (3,6; 3,2) theo Dev 2, vì (3,0; 2,9) là vách. Bản cuối đưa ống lên mặt trên hoặc cạnh trái, vì vách thấp phía trước che mất cuộn ống.
+
 - **Chỗ đặt:** góc phải dưới của Cửa khí, thay hai bình khí, hộp máy và cuộn dây đang có, nối vào ống trên vách. Trạm bơm to hơn đồ cũ, gd-world và Dev kiểm lại lối đi và vật cản.
 - **Cột kính cao gần bằng người**, năm vạch chia. Mức trong cột là Oxy trong bình của người chơi, dâng từ cạn tới đầy trong 2 giây. Màu xanh Oxy, giống thanh Oxy lúc bay.
 - **Giữ nút:** ống nối từ trạm vào bộ đồ, rung nhẹ, cần bơm gạt xuống, bọt khí nổi lên. Thả tay thì mức đứng yên, bấm lại đi tiếp từ đó.
