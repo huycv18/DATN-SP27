@@ -57,7 +57,7 @@ Cỡ 962 x 325 là vùng chơi trên máy Lead. Lề giả định trái phải 
 | Toolbelt | x 379 tới 583, y 281 | |
 
 - **Túi đồ rời góc trái sang ngón phải.** Ở góc trái thì mở túi phải nhấc ngón đang bay. Nút là hình túi có mức đầy dâng theo kg, số "14/30" cỡ 14, kg làm tròn xuống (30/30 chỉ hiện khi đầy thật), số lẻ xem trong túi. Đầy thì viền vàng và dấu ▲.
-- Dash là hình, chữ 14 ở dưới hình, trong cùng nút 64 x 56. Ở trạm, nút Chạy đứng cùng cột với Dash (R-156), trên thanh nút của trạm.
+- Dash là hình, chữ 14 ở dưới hình, trong cùng nút 64 x 56. Ở trạm, nút Chạy đứng cùng cột với Dash (R-156), trên thanh nút của trạm, giữ để chạy (GD-205).
 - Nút bình Oxy là hình bình và số bình còn (ví dụ 2), không ghi chữ "Bình".
 - Cần: đang nghỉ mờ, đang giữ thì viền sáng.
 - Đọc trên nền sáng (cảnh phủ kín hai bên, GD-152): mọi chữ và hình HUD nằm trên tấm nền đặc từ 85% (navy `#1B2050`), viền sáng 2 px và viền tối ngoài 1 px (`#0C0F2C`). Không đặt chữ thẳng lên cảnh, kể cả mục tiêu và cảnh báo. Cần đang nghỉ mờ 45% nhưng viền tối giữ 100%. Chữ `#EAF1FF` trên nền này, dưới là trắng, còn tương phản khoảng 8:1 (tính).
@@ -133,7 +133,7 @@ Chung: đầu màn 48 px (tên, Tally, Đóng 48 x 48), thân cuộn dọc, nút
 | Khoang (sửa) | tên, mở được gì, ba nhóm có/thiếu, nút Sửa | tranh khoang to | thân cuộn |
 | Cảng | góc trên trái: món đang có (icon 40 và số). Giữa trên: giờ. Góc trên phải: Tally, Tạm dừng. Thẻ gọi món trên tàu chữ 14 | khung menu to, gợi ý phím | không cuộn |
 | Túi đồ lúc bay | xem mục 3b | | |
-| Bản đồ | tràn màn, kéo một ngón, chụm hai ngón, ba nút + − Trọn, nút Đóng | chú giải luôn mở (gom vào nút Chú giải) | không |
+| Bản đồ | tràn màn, kéo một ngón, chụm hai ngón, ba nút + − Trọn, nút X góc phải trên (GD-205) | chú giải luôn mở (gom vào nút Chú giải) | không |
 | Sổ tay | xem mục 3e | | |
 | Thoại | dải đáy cao 132, chân dung 96, tên, câu. Chạm dải là Tiếp. Bỏ qua ở góc trên phải | che tối toàn màn đậm | câu dài thì cuộn |
 | Tạm dừng | Tiếp tục, Sổ tay, Cài đặt, Về màn mở đầu, một cột giữa 260 x 48 | dòng phím | không |
