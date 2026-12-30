@@ -1,6 +1,6 @@
 # Icon bản web (GD-191)
 
-Ba phương án 1024 px, chờ Lead chọn. Ảnh so: `so-icon.png`. Chọn xong mới xuất 512, 180, 32 vào `greybox-web/artifact/rieng/`.
+Lead chọn **B, chữ N** ngày 2026-12-30. Bản 512, 180, 32 px nằm ở `greybox-web/artifact/rieng/`, thu thẳng từ `icon-b.png`. Ảnh so ba phương án: `so-icon.png`.
 
 | Phương án | Ý | Nguồn |
 |---|---|---|
