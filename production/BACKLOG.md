@@ -215,5 +215,5 @@ Mã lớn nhất đã cấp: GD-129
 | GD-208 | game-moi | Playtest 6, 7: chuyển cảnh ra vào trạm, cổng về trạm mở ra đón | Art Lead, rồi Dev | Người mới tự về được trạm không cần hỏi | doing |  |
 | GD-209 | game-moi | Playtest 9: dạy bắn lúc cầm súng lần đầu | gd-combat, rồi Dev | Bắn trúng vật thử trong 20 giây không cần đọc chữ | doing |  |
 | GD-210 | game-moi | Playtest 10: bỏ nét nháp (vòng tròn dưới chân, vạch phẳng) | Art Lead, rồi Dev | Lead xem ảnh trước và sau | doing |  |
-| GD-211 | game-moi | Playtest 8: bơm Oxy bằng tay ở Cửa khí, sau nâng cấp tự động | gd-character luật, rồi Dev | Chạm T39 LOCKED | chờ Lead |  |
+| GD-211 | game-moi | Playtest 8: bơm Oxy bằng tay ở Cửa khí, sau nâng cấp tự động | gd-character luật, rồi Dev | Người mới về trạm thấy bình cạn, tự bơm đầy, không ai kẹt vì quên bơm | doing |  |
 | Lỗi (Dev 2, 2026-12-30) | game-moi | Hình bến hiện dần tới khoảng 18 giây khi gọi thẳng hàm xuất phát. Bài đo này bỏ qua bước nạp trước lúc đứng gần Cửa khí (src/tram/ve.mjs, cap.nap), nên chưa chắc người chơi gặp | Tech Lead giao | Đi bộ qua Cửa khí trong bản mới, ra là bến đủ hình | Chưa kiểm |
