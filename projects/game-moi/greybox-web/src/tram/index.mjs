@@ -313,7 +313,39 @@ function capNhatSan(ctx, st) {
   else Object.assign(ctx.tram, { duong: [], dich: null });
 }
 
-const LECH_GOC = 0.04; // u, mỗi nấc dò ngang khi vướng góc, tối đa 8 nấc
+const TAM_VONG = 1.2; // u, nhắm một điểm phía trước chừng này để đi vòng
+const NHIP_VONG = 0.2; // giây giữa hai lần tìm đường vòng
+
+// Cần đẩy vào góc đồ, khung cửa hay hốc (GD-206): tìm đường ngắn tới điểm phía trước rồi đi theo. Đường vòng quá dài hay không tiến theo cần thì thôi.
+function diVong(ctx, st, mx, mz, quang) {
+  const t = ctx.tram;
+  const p = sangTranh(t);
+  // Đã bắt đầu vòng thì đi hết đoạn đó khi cần còn đẩy cùng hướng, không thì bước thẳng lại kéo người về hốc.
+  const cu = st.vong?.san === st.san && ctx.tick - st.vong.dung <= 2 && st.vong.mx * mx + st.vong.mz * mz > 0.9 ? st.vong : null;
+  if (!cu || (!cu.duong?.length && ctx.tick >= cu.han)) {
+    const truoc = sangTranh({ x: t.x + mx * TAM_VONG, z: t.z + mz * TAM_VONG });
+    const den = ganNhat(st.san, truoc.x, truoc.y);
+    const o = den && tuTranh(...den);
+    const duong = o && (o.x - t.x) * mx + (o.z - t.z) * mz > TAM_VONG / 3 ? timDuong(st.san, [p.x, p.y], den) : null;
+    let dai = 0;
+    let [ax, ay] = [p.x, p.y];
+    for (const [bx, by] of duong ?? []) { dai += xa(ax, ay, bx, by); [ax, ay] = [bx, by]; }
+    st.vong = { san: st.san, mx, mz, dung: ctx.tick, han: ctx.tick + NHIP_VONG * 50, duong: duong && dai <= 3 * TAM_VONG ? duong : null };
+  }
+  st.vong.dung = ctx.tick; // buông cần thì bỏ đường vòng cũ
+  const d = st.vong.duong;
+  while (d?.length && xa(p.x, p.y, ...d[0]) <= quang / 2) d.shift();
+  if (!d?.length) return false;
+  const q = tuTranh(...d[0]);
+  const xaQ = Math.hypot(q.x - t.x, q.z - t.z);
+  if (xaQ < 1e-6) return false;
+  const k = Math.min(quang, xaQ) / xaQ;
+  const toi = { x: t.x + (q.x - t.x) * k, z: t.z + (q.z - t.z) * k };
+  const r = sangTranh(toi);
+  if (!diDuoc(st.san, r.x, r.y)) return false;
+  Object.assign(t, toi);
+  return true;
+}
 
 function diTay(ctx, st, mx, mz, quang) {
   const t = ctx.tram;
@@ -325,6 +357,7 @@ function diTay(ctx, st, mx, mz, quang) {
     return true;
   };
   const [dx, dz] = [mx * quang, mz * quang];
+  if (st.vong?.duong?.length && diVong(ctx, st, mx, mz, quang)) return;
   if (thu(dx, dz)) return;
   // Chạm mép: lấy hướng trống quanh chỗ định tới làm pháp tuyến rồi trượt dọc mép.
   let [nx, nz] = [0, 0];
@@ -334,23 +367,15 @@ function diTay(ctx, st, mx, mz, quang) {
     if (diDuoc(st.san, p.x, p.y)) { nx += c; nz += s; }
   }
   const dai = Math.hypot(nx, nz);
-  const lach = () => {
-    // Vướng góc đồ, khung cửa hay bậc răng cưa của mép sàn (GD-206): lệch ngang một chút mà phía trước thoáng thì nhích ngang qua. Vách phẳng thì lệch đâu cũng vướng, người đứng yên.
-    const trong = (x, z) => { const p = sangTranh({ x, z }); return diDuoc(st.san, p.x, p.y); };
-    for (let k = 1; k <= 8; k++) {
-      for (const ben of [1, -1]) {
-        const [nx, nz] = [-mz * ben, mx * ben];
-        const [x, z] = [t.x + nx * k * LECH_GOC, t.z + nz * k * LECH_GOC];
-        if (trong(x, z) && trong(x + mx * 0.1, z + mz * 0.1) && thu(nx * quang, nz * quang)) return;
-      }
-    }
-  };
-  if (dai < 1e-6) return lach();
+  if (dai < 1e-6) return void diVong(ctx, st, mx, mz, quang);
   nx /= dai;
   nz /= dai;
   const vao = Math.min(0, dx * nx + dz * nz);
   const [tx, tz] = [dx - vao * nx, dz - vao * nz];
-  if (Math.hypot(tx, tz) < quang * 0.15) return lach(); // đâm thẳng vào vách thì đứng lại, không rung
+  const truot = Math.hypot(tx, tz);
+  if (truot >= quang * 0.4 && thu(tx, tz)) return;
+  if (diVong(ctx, st, mx, mz, quang)) return; // trượt không nổi thì đi vòng qua góc
+  if (truot < quang * 0.15) return; // đâm thẳng vào vách thì đứng lại, không rung
   if (thu(tx, tz)) return;
   // Sàn chia ô vuông nên mép chéo là bậc thang: bước chéo bị chặn thì đi theo từng trục của ô. Thiếu bước này thì đi chậm bị kẹt ở bậc.
   const [p, q] = [sangTranh(t), sangTranh({ x: t.x + tx, z: t.z + tz })];
@@ -359,7 +384,6 @@ function diTay(ctx, st, mx, mz, quang) {
     if (Math.hypot(ax - p.x, ay - p.y) > 0.05 && thu(o.x - t.x, o.z - t.z)) return;
   }
   for (const day of [0.02, 0.05]) if (thu(tx + nx * day, tz + nz * day)) return;
-  lach();
 }
 
 export function diTheoDuong(t, quang) {

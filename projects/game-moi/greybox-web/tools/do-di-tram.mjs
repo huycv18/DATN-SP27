@@ -71,6 +71,8 @@ function doCap(ctx, san, dau, dich, toi, r, o) {
   const t = ctx.tram;
   const duong = [dau, ...(tram.timDuong(san, dau, dich) ?? [dich])].map((p) => tram.tuTranh(...p));
   Object.assign(t, duong[0]);
+  const cuoi = duong.at(-1);
+  let den = false;
   let lan = 0, buoc = 0, lau = 0, cho = '';
   const lien = [];
   for (let i = 0; i < 30 / DT; i++) {
@@ -94,9 +96,10 @@ function doCap(ctx, san, dau, dich, toi, r, o) {
         cho = `${Math.round(x)},${Math.round(y)}`;
       }
     }
-    if (t.prompt?.id === toi) break;
+    // Tới nơi còn tính theo chỗ đứng: ở chỗ E, lời nhắc có thể mang mã phòng bên cạnh hay mã người.
+    if (t.prompt?.id === toi || Math.hypot(t.x - cuoi.x, t.z - cuoi.z) < 0.35) { den = true; break; }
   }
-  return { den: t.prompt?.id === toi, lan, buoc, cho };
+  return { den, lan, buoc, cho };
 }
 
 const giay = (buoc) => (buoc * DT).toFixed(2);

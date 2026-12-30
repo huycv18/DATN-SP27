@@ -554,7 +554,8 @@ test('GD-206: vệt sáng trên sàn tới đúng chỗ E của đích, một d�
   const san = tram.taoSan(ctx.game);
   for (let i = 1; i < duong.length; i++) for (let k = 0; k <= 1; k += 0.05) assert.ok(tram.diDuoc(san, duong[i - 1][0] + (duong[i][0] - duong[i - 1][0]) * k, duong[i - 1][1] + (duong[i][1] - duong[i - 1][1]) * k), `vệt xuyên vách ở đoạn ${i}`);
   const chu = manGia(drawTram, ctx, PHONG.map((p) => ({ id: p, ten: `T-${p}`, mucTieu: p === dich })))().chu;
-  assert.equal(chu.filter((t) => t === '▼').length, 1);
+  assert.equal(chu.filter((t) => t === '▼').length, 0, 'không còn mũi tên rơi');
+  assert.ok(chu.includes(`T-${dich}`), 'bảng tên phòng đích vẫn treo');
   assert.ok(!chu.some((t) => String(t).startsWith('Tới:')));
   ctx.events.emit('tram:chiDuong', {});
   assert.ok(ctx.tram.sang > 0, 'chạm ô nhiệm vụ thì vệt rõ lên');
@@ -562,10 +563,10 @@ test('GD-206: vệt sáng trên sàn tới đúng chỗ E của đích, một d�
   assert.equal(ctx.tram.sang, 0);
 });
 
-test('GD-146: công tắc tắt thì bấm bảng tên ghim ở mép màn đi tới phòng đó (cửa liền mạch không còn bảng này, GD-206)', async () => {
+test('GD-146: bấm bảng tên ghim ở mép màn thì đi tới phòng đó, cả khi công tắc tắt', async () => {
   const { drawTram } = await import('../src/tram/ve.mjs');
   const o = PHONG.map((id) => ({ id, ten: `T-${id}`, mucTieu: id === 'KH04' }));
-  for (const c1 of [TAT]) {
+  for (const c1 of [C1, TAT]) {
     const ctx = tao(DU(), 5.7, c1);
     ctx.render = { anhSang: false };
     veTram(ctx); // đứng ở Cửa khí, Khoang neo ở ngoài khung
@@ -586,4 +587,13 @@ test('GD-146: công tắc bật trong bảng số, tắt đi thì trạm như b�
   diToi(ctx, 'KH05');
   buoc(ctx, {}, 60);
   assert.deepEqual([ctx.tram.phong, ctx.tram.cua, ctx.tram.cam.size], ['KH05', null, 5.1]);
+});
+
+test('GD-206: hốc cạnh Xưởng không giữ chân người: đẩy cần vào vẫn đi vòng ra được', () => {
+  const ctx = tao(DU());
+  veTram(ctx);
+  Object.assign(ctx.tram, tram.tuTranh(696, 462)); // chỗ máy đo kẹt 25 giây trên đường KH05 sang Buồng ngủ
+  const dau = { ...ctx.tram };
+  buoc(ctx, { moveX: -0.92, moveZ: 0.38 }, 100);
+  assert.ok(Math.hypot(ctx.tram.x - dau.x, ctx.tram.z - dau.z) > 1, `vẫn quanh ${Object.values(chan(ctx)).map(Math.round)}`);
 });

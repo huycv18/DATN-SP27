@@ -1,6 +1,18 @@
 {
  "ghiChu": "w, h là cỡ hiện ở 1080p, file gấp đôi (trừ ba hình sương nền và cụm). Neo ở tâm hình, trừ khi có `neo`",
  "images": {
+  "chi-vet": {
+   "file": "ui/dau/chi-vet.webp",
+   "w": 100,
+   "h": 52,
+   "dung": "Một vệt chỉ đường trên sàn trạm (GD-206), art/C/43-chi-duong"
+  },
+  "chi-dich": {
+   "file": "ui/dau/chi-dich.webp",
+   "w": 184,
+   "h": 184,
+   "dung": "Bốn góc ngàm ở chỗ đứng cuối đường"
+  },
   "tram-hong": {
    "file": "ui/dau/tram-hong.webp",
    "w": 48,

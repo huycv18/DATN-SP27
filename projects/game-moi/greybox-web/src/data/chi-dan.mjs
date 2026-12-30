@@ -3,7 +3,7 @@
 export const CHU = {
   'tut.t67': 'Hôm nay bay được 2 chuyến trước khi tối',
   'tut.t68': 'Càng xa trạm, Oxy hao càng nhanh.',
-  'tut.t01': '{move} tới vòng sáng',
+  'tut.t01': '{move} theo vệt sáng', // PROPOSED (GD-206)
   'tut.t08': 'Giữ {tool} tới khi vỡ',
   'tut.t09': 'Bay về hành lang sáng',
   'tut.t16': 'Giữ {interact} để kéo buồng ngủ',
@@ -24,7 +24,7 @@ export const CHU = {
 };
 // Màn chạm: ghép "tên nút + việc" đọc không ra câu nói, hoặc chỉ vào thứ không có trên màn, thì viết riêng.
 export const CHU_CHAM = {
-  'tut.t01': 'Đi tới vòng sáng',
+  'tut.t01': 'Đi theo vệt sáng', // PROPOSED (GD-206)
   'tut.t16': 'Tới sát buồng ngủ rồi giữ Kéo',
   'tut.t08': 'Giữ Khoan tới khi vỡ',
   'tut.t13': 'Giữ cần phải tới đầy vòng',

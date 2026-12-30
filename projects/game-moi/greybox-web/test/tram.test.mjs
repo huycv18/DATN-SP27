@@ -325,7 +325,7 @@ test('mục tiêu ở trạm theo giờ trong ngày: tối chưa có việc thì
   const { ctx, g } = await moi();
   const la = (cau, dich) => { const k = mucTieu(ctx); assert.deepEqual([k.cau, k.dich], [cau, dich]); };
   const du = (id) => { for (const i of game.kiemSua(ctx, id).inputs) g.storage.items[i.itemId] = i.qty; };
-  la('Ra Cửa khí kiếm đồ sửa Khoang neo', 'cuakhi');
+  la('Ra cửa khí nhặt đồ về sửa neo', 'cuakhi');
   ctx.boss = { state: 'transition' };
   assert.equal(mucTieu(ctx).viec, 'Dụ nó húc tường rồi bắn lõi', 'lúc chuyển pha đã nói việc của pha 2');
   ctx.boss = null;
