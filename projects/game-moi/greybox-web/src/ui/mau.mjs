@@ -76,5 +76,5 @@ export const bienCss = () => [
 ].join(';');
 
 // Ánh sáng chuyển động trên menu (GD-200), dạng 'r,g,b' để pha độ trong.
-export const SANG_MENU = { hat: '150,255,220', tiaQuang: '150,220,255', tia: '200,240,255' };
+export const SANG_MENU = { hat: '127,245,224', tiaQuang: '150,220,255', tia: '191,233,255' };
 export const pha = (mau, a) => `rgba(${mau},${a})`;

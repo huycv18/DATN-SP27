@@ -7,7 +7,7 @@ import { SANG_MENU as M, pha } from './mau.mjs';
 export const BUOM = [{ than: [439, 2, 60, 67, 1345, 459, 1363, 496], trai: [2, 205, 59, 44, 1308, 463, 1363, 496], phai: [2, 139, 65, 64, 1359, 441, 1363, 496] }, { than: [361, 2, 76, 68, 1217, 562, 1250, 599], trai: [281, 139, 69, 57, 1185, 553, 1250, 599], phai: [195, 139, 84, 59, 1246, 549, 1250, 599] }, { than: [69, 139, 59, 63, 1348, 659, 1366, 693], trai: [63, 205, 58, 43, 1312, 662, 1366, 693], phai: [130, 139, 63, 62, 1362, 640, 1366, 693] }];
 export const BUOM_XA = { than: [123, 205, 44, 40, 1230.5, 577.5, 1250, 599], trai: [219, 205, 40, 34, 1214.5, 573, 1250, 599], phai: [169, 205, 48, 36, 1245, 571, 1250, 599] };
 export const CHO_XA = [[1398, 588, 1, 0], [1234, 474, 0.75, 1]]; // x, y, phóng, lật
-const SANG_BINH = [2, 2, 115, 135, 1082, 328, 4];
+export const SANG_BINH = [2, 2, 115, 135, 1082, 328, 0, 0, 4]; // hai số 0 giữ chỗ tâm xoay, số cuối là độ phóng
 // Lớp tắt đèn: [ô..., đặt x, y]. Đầu tiên là đèn đế, lập lòe liên tục. Các đèn sau thỉnh thoảng mới chớp.
 export const TAT = [[119, 2, 240, 122, 1210, 790], [261, 205, 44, 34, 1038, 568], [307, 205, 40, 34, 1856, 736], [349, 205, 42, 20, 996, 750], [393, 205, 18, 18, 1056, 608], [413, 205, 32, 16, 1786, 774], [352, 139, 106, 52, 1016, 690]];
 export const CHO_TIA = [[1122, 397, 215], [1028, 454, 270], [1150, 424, 200], [1478, 418, 340], [1823, 436, 250], [1822, 470, 250], [1094, 520, 180], [1146, 800, 160]]; // x, y, hướng bắn (độ, chiều kim đồng hồ)
@@ -69,11 +69,19 @@ export function menuDong({ rung = Math.random, gio = globalThis.requestAnimation
       });
     }
     g.globalCompositeOperation = 'lighter';
-    for (const h of hat) {
-      const len = (h.y + (t * h.v) / (BINH.y1 - BINH.y0)) % 1; // 0 đáy bình, 1 nắp
-      const x = BINH.x0 + 14 + h.x * (BINH.x1 - BINH.x0 - 28) + 9 * Math.sin(t * 1.3 + h.p);
-      quang(x, BINH.y1 - len * (BINH.y1 - BINH.y0), h.r * 4, M.hat, 0.75 * Math.sin(Math.PI * len));
-    }
+    hat.forEach((h, i) => {
+      const vet = i % 3 === 0; // một phần ba là vệt năng lượng bốc lên, còn lại là bụi sáng
+      const len = (h.y + (t * h.v * (vet ? 2 : 1)) / (BINH.y1 - BINH.y0)) % 1; // 0 đáy bình, 1 nắp
+      const x = BINH.x0 + 14 + h.x * (BINH.x1 - BINH.x0 - 28) + (vet ? 3 : 9) * Math.sin(t * 1.3 + h.p);
+      const y = BINH.y1 - len * (BINH.y1 - BINH.y0);
+      if (!vet) { quang(x, y, h.r * 1.8, M.hat, 0.75 * Math.sin(Math.PI * len)); return; }
+      if (len >= 0.6) return;
+      const dai = 30 + 40 * h.p / 6.3;
+      const duoi = Math.min(BINH.y1, y + dai);
+      const q = g.createLinearGradient(x, y, x, duoi);
+      q.addColorStop(0, pha(M.hat, 0)); q.addColorStop(1, pha(M.hat, 0.35 * Math.min(1, len * 10, (0.6 - len) * 5)));
+      g.fillStyle = q; g.fillRect(x, y, h.r > 2.5 ? 3 : 2, duoi - y);
+    });
     g.globalCompositeOperation = 'source-over';
     if (coHinh) {
       BUOM.forEach((con, i) => buom(con, tinh ? 0 : 5 * Math.sin(t * 0.6 + i * 2.1), tinh ? 0 : 8 * Math.sin(t * 0.9 + i * 2.4), tinh ? 0 : 0.15 * Math.sin(t * (3.2 + 0.5 * i) + i * 1.9)));
@@ -83,15 +91,25 @@ export function menuDong({ rung = Math.random, gio = globalThis.requestAnimation
     if (t >= hen) {
       hen = t + giayToiTia(rung());
       const [x, y, huong] = CHO_TIA[Math.floor(rung() * CHO_TIA.length) % CHO_TIA.length];
-      tia = Array.from({ length: nho ? 7 : 14 }, () => { const a = ((huong + 70 * (rung() - 0.5)) * Math.PI) / 180; const v = 90 + 260 * rung(); return { x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 80, con: 0.25 + 0.3 * rung(), tuoi: 0, goc: [x, y] }; });
+      const goc = (huong * Math.PI) / 180;
+      const dai = (25 + 15 * rung()) / 3;
+      const khuc = [1, -1, 1].map((b) => [dai * (Math.cos(goc) - 0.6 * b * Math.sin(goc)), -dai * (Math.sin(goc) + 0.6 * b * Math.cos(goc))]);
+      tia = Array.from({ length: nho ? 7 : 14 }, () => { const a = ((huong + 70 * (rung() - 0.5)) * Math.PI) / 180; const v = 90 + 260 * rung(); return { x, y, vx: Math.cos(a) * v, vy: -Math.sin(a) * v - 80, con: 0.25 + 0.3 * rung(), tuoi: 0, goc: [x, y], khuc }; });
     }
     tia = tia.filter((p) => (p.tuoi += dt) < p.con);
     if (tia.length) quang(...tia[0].goc, 70, M.tiaQuang, 0.45 * Math.max(0, 1 - tia[0].tuoi / tia[0].con));
     g.lineCap = 'round';
     for (const p of tia) {
       p.vy += 600 * dt; p.x += p.vx * dt; p.y += p.vy * dt;
-      g.strokeStyle = pha(M.tia, 1 - p.tuoi / p.con); g.lineWidth = 2.5;
+      g.strokeStyle = pha(M.tia, 1 - p.tuoi / p.con); g.lineWidth = 1.5;
       g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(p.x - p.vx * 0.03, p.y - p.vy * 0.03); g.stroke();
+    }
+    if (tia.length && tia[0].tuoi < 0.09) { // tia gấp khúc ở gốc cho ra tia điện
+      let [x, y] = tia[0].goc;
+      g.strokeStyle = pha(M.tia, 0.9); g.lineWidth = 1.5;
+      g.beginPath(); g.moveTo(x, y);
+      for (const [nx, ny] of tia[0].khuc) { x += nx; y += ny; g.lineTo(x, y); }
+      g.stroke();
     }
     g.globalCompositeOperation = 'source-over';
   };
