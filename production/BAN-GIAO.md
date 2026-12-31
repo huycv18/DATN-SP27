@@ -30,7 +30,7 @@ Phiên nào đọc file này cũng làm tiếp được ngay, kể cả ở tài
 - Phiên bán của bot dài thêm 1 giây vì tàu lành đậu lại, một seed mất 3 dịch vụ và 46 Tally. Số mẫu trong `ScriptedSessionTests` đã ghi lại.
 - U-301 đạt: Việt 3D che khuất đúng với tranh 2D. Ảnh ở `C:/Users/AHy/the-novent-luu-tru/anh-unity/u301/`. Dựng lại mẫu: menu Novent > Art > Build 3D Characters (trial), kết quả nằm trong submodule asset. Công tắc về 2D: Novent > Art > 3D Characters In Game.
 - U-302 còn phần hai: lò xo đồ treo, ghim bàn chân, ngạt, răng cưa ở viền. Màn chọn nhân vật mới có Việt và Niamh, thêm Jonas và Mei ở U-206.
-- Đang chạy: không Dev Claude nào. Dev 3 và Dev 4 nghỉ tới 05:50 (hạn mức làm mới), rồi một người nhận U-115. Codex không commit: Tech Lead soát, sinh .meta, test rồi commit. Chờ soát: U-208, rồi U-207 của Codex. Codex đang làm U-206 ở `F:/wt/u206`, nền `7b3a8cb`.
+- Đang chạy: không Dev Claude nào. Dev 3 và Dev 4 nghỉ tới 05:50 (hạn mức làm mới), rồi một người nhận U-115. Codex không commit: Tech Lead soát, sinh .meta, test rồi commit. Chờ soát: U-208, rồi U-207 của Codex. Sau đó là U-206. Codex 82%, nghỉ viết mã tới lần làm mới sau.
 - Gộp U-208 (Elonko, Trumbo, `F:/wt/u208`, nền `f449258`, chưa commit) sau 05:50. GDM đã đối chiếu luật với web, chưa ai chạy EditMode. Khi gộp:
   - Cùng sửa với U-203: `StoryService.cs`, `Dialogue.csv`, `content.csv`, `storage.csv`, `PortStage.cs`. Cùng sửa với U-113: `SaveService.cs`, bản lưu lên từ 2 thành 3, nên chạy lại test bản lưu cũ và bản mới hơn.
   - `HasBlockingVipScenes` dựa vào cảnh đơn đầu đang chờ khi chưa có Linh, mà U-203 thôi xếp cảnh đó: kiểm lại ca này.
@@ -42,6 +42,11 @@ Phiên nào đọc file này cũng làm tiếp được ngay, kể cả ở tài
   - Chạy Novent > UI > Rebuild Prefabs, trước đó xem nó có ghi đè chỗ chỉnh tay không. Có thì chỉ dựng lại HUD Cảng.
   - Chụp cạnh ảnh web 71, 72, 73: thẻ cạnh dock, chữ trên sàn, ống đo, cỡ chữ 125%.
   - Rồi làm bong bóng Tikko, hình trong Sổ tay, nối `TempPort`.
+- Gộp U-206 (menu động, bốn nhân vật, `F:/wt/u206`, nền `7b3a8cb`, chưa commit) sau U-207. Chưa ai chạy EditMode hay nhìn trong Play Mode. Mỗi gói U-208, U-207, U-206 một lượt test riêng. Khi gộp:
+  - U-206 và U-208 cùng nâng bản lưu từ 2 lên 3: gộp thành một lần nâng, phiên bản 3, một bước đổi cho cả hai.
+  - Gói tin vào phòng co-op thêm trường nhân vật: chạy lại PlayMode mạng. Khách vào muộn làm host gửi lại danh sách cho mọi khách, xem khách đang chơi có bị dựng lại phiên không.
+  - Jonas, Mei: U-302 phần một báo đủ bốn người, Codex báo thiếu prefab trong Visual Catalog. Kiểm, thiếu thì nối luôn.
+  - Trong Editor: nhập 9 hình theo `AssetManifest.csv`, chạy Rebuild Visual Catalog, chụp cạnh ảnh web 02, 11, 03, 04, đo tốc độ khung ở menu.
 - Bản lưu (U-113): đổi cách bộ sinh map rải đồ thì tăng `MapDaySaveData.CurrentGenerator`, không thì danh sách đã lấy trong ngày chỉ sai chỗ. File lưu của bản game mới hơn không bị ghi đè.
 - Nợ của U-104: host chưa nhận Oxy còn lại của khách khi về, chưa tự kiểm khách có đứng ở chỗ bơm không, cả hai để U-404. Hình trạm bơm và vạch mức trên nút giữ đã có, chưa có bọt nước và bóng dưới chân bơm. Ảnh Play Mode: `C:/Users/AHy/the-novent-luu-tru/anh-unity/u104-u109/`.
 - `Novent > UI > Rebuild Prefabs` đảo mã nội bộ mọi prefab nên diff thô không đọc được. Lần 2027-01-01 đã so theo từng thuộc tính: không đè chỗ gán tay nào. Prefab nào không đổi nội dung thì `git checkout` trả lại.
