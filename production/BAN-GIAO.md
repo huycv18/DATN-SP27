@@ -25,7 +25,7 @@ Phiên nào đọc file này cũng làm tiếp được ngay, kể cả ở tài
 - Đề Dev: `projects/game-moi/briefs/unity-dot-1-dev.md`. Mỗi gói một worktree `F:/wt/<việc>`, chỉ Tech Lead ra lệnh cho Editor.
 - Soát một nhánh: đọc diff, so mã web 164, `git merge` ở `F:/The-Novent`, rồi `bash projects/game-moi/tools/unity/chay-test.sh edit`, đổi luật thì thêm `bot`, đổi mạng thì thêm `play`. Trượt thì lùi việc gộp, không để nhánh chung đỏ.
 - Dev kiểm biên dịch không cần Unity: `tools/unity/bien-dich.py F:/wt/<việc>`. Số và map: `tools/xuat-unity.mjs`, `--kiem` để xem còn lệch gì.
-- Bẫy: đổi CSV mà chưa nạp lại mã thì test đạt giả. Chạy PlayMode bị ngắt thì Unity để lại `EditorSettings.asset` bị đổi, đừng commit. Khoảng 1.470 file `.meta` và `Mobile_RPAsset.asset` do Unity tự sửa, không commit, không hoàn tác.
+- Bẫy: đổi CSV mà chưa nạp lại mã thì test đạt giả. Chạy PlayMode làm đổi `EditorSettings.asset`, `chay-test.sh play` tự trả lại. Khoảng 1.470 file `.meta` và `Mobile_RPAsset.asset` do Unity tự sửa, không commit, không hoàn tác.
 - Nợ kỹ thuật và bảng nào đi với gói nào: `production/reports/2026-12-31-unity-u005-no-ky-thuat.md`. Co-op: `projects/game-moi/unity-co-op.md`.
 - Chưa kiểm: chơi tay, hai bản game riêng, Relay.
 

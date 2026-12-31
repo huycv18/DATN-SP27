@@ -25,3 +25,5 @@ for t in r.get('results',[]):
   if t['state'].startswith('Fail'): print('TRUOT',t['fullName'],'\n  ',(t['message'] or '')[:600])
   elif t.get('output') and 'Autoplay' in t['fullName']: print([l for l in t['output'].splitlines() if l.startswith('Seed')])
 P
+# Bộ chạy test PlayMode để lại tùy chọn Enter Play Mode bị đổi, trả về mặc định của dự án.
+if grep -q PlayMode <<<"$1"; then python "$D/mcp.py" execute_code '{"action":"execute","code":"UnityEditor.EditorSettings.enterPlayModeOptions = UnityEditor.EnterPlayModeOptions.None; UnityEditor.AssetDatabase.SaveAssets(); return 0;"}' >/dev/null; fi
