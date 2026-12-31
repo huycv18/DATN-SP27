@@ -20,7 +20,7 @@ const no = (ds) => ds.map((x) => ({ ...x, no: true }));
 export const CANH_TIENG = {
   1: {
     nhac: [
-      doan(TU_MO, NOI.o + NOI.dai, [[0, 6]], { vao: 1.2, ra: NOI.dai }),
+      doan(TU_MO, NOI.o + NOI.dai, [[0, 8.5]], { vao: 1.2, ra: NOI.dai }),
       doan(NOI.moi, 24, [[0, -12], [3, -9], [7, -5], [13, -2], [24, -2]], { o: NOI.o, vao: NOI.dai, ra: 2 }),
     ],
     canh: [l('doorClose_000', -24, { o: 3.6, cao: 0.6, vang: 0.5, lp: 2500 }), l('thrusterFire_000', -36, { o: 3.9, dai: 1.3, ra: 1.0, hp: 3000 })],
@@ -33,7 +33,7 @@ export const CANH_TIENG = {
   },
   4: { canh: no([l('lowFrequency_explosion_000', -14, { o: 1.1, cao: 0.6, vang: 0.7 }), l('explosionCrunch_004', -17, { o: 1.12, cao: 0.75, vang: 0.9 }), l('impactMetal_000', -20, { o: 1.22, cao: 0.55, vang: 1.2 }), tao('u', -36, { o: 1.7, dai: 3.3, vao: 0.6, ra: 2.2 })]) },
   // Đoạn cuối bài chạy liền: cello thưa, rồi tới nốt dài đúng lúc cảnh 8 và tắt dần vào game.
-  5: { nhac: [doan(244.78, 32, [[0, 3.5]], { vao: 2.5, ra: 4 })], canh: [l('impactMetal_003', -26, { o: 0.4, cao: 0.35, vang: 1.0, lp: 1500 })] },
+  5: { nhac: [doan(244.78, 32, [[0, 3.5], [12.6, 3.5], [14.2, -2.5], [16.8, -2.5], [18.4, 3.5]], { vao: 2.5, ra: 4 })], canh: [l('impactMetal_003', -26, { o: 0.4, cao: 0.35, vang: 1.0, lp: 1500 })] },
   6: { canh: [l('thrusterFire_000', -26, { o: 0.35, dai: 4.2, diem: SAC, lp: 3500 }), l('doorClose_002', -26, { o: 4.6, cao: 1.6 })] },
   7: { canh: [l('impactMetal_003', -24, { o: 3.8, cao: 1.1, vang: 0.8 })] },
   8: {
