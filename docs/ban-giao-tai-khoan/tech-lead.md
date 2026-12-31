@@ -84,7 +84,7 @@ Lượt nào gọi thẳng `xuatPhat` thì bỏ qua cảnh ra cửa. Hai lượt
 
 ## 4. Đang dở
 
-**Bản 164 đã cắt xong ngày 2026-12-31** (GD-221: màn tải phủ kín màn, tranh mới). Gốc gói `8c6428c2`, trên `main` là `d0b0343d` cộng `d9190519`. GDM đăng, xem dòng mới nhất trong `projects/game-moi/DECISIONS.md`. Lên rồi thì chép `goi/thu-164.html` trong thư mục lưu trữ đè file HTML ở Desktop. Bản 163 trước đó có phim mở đầu, gốc gói `906fbaff`.
+**Bản 164 đã lên hai link ngày 2026-12-31** (GD-221: màn tải phủ kín màn, tranh mới). Gốc gói `8c6428c2`, trên `main` là `d0b0343d` cộng `d9190519`. File HTML ở Desktop đã thay bằng bản 164. Bản 163 trước đó có phim mở đầu, gốc gói `906fbaff`.
 
 **Nhánh:** mọi nhánh Dev đã vào `main`. Còn `gd207-mo-dau` (`8f70b54a`, khung phim cũ, bỏ được) và `luu/main-cu-2026-12-24` (bản lưu cũ, giữ). Không Dev nào còn việc chạy, mọi worktree sạch.
 
@@ -95,7 +95,7 @@ Lượt nào gọi thẳng `xuatPhat` thì bỏ qua cảnh ra cửa. Hai lượt
 | Việc | Ghi chú |
 |---|---|
 | GD-220, gộp bớt file trong gói | 164 có 499 file, trần 512. Chỉ cần làm khi thêm nhiều hình |
-| Màn 16:10 còn hai dải đen mỏng ở cả game | Khung game thấp nhất là 16:9 (`src/ui/khung.mjs`), nới ra phải soát lại bố cục mọi màn |
+| GD-222, màn 16:10 còn hai dải đen mỏng ở cả game | Khung game thấp nhất là 16:9 (`src/ui/khung.mjs`), nới ra phải soát lại bố cục mọi màn |
 | GD-219, chỗ xem lại phim mở đầu | Phim chỉ chiếu khi tạo thế giới mới |
 | Nút Bỏ qua chưa ăn trong 0,4 giây đầu cảnh 1 | Màn chờ còn đang mờ dần |
 | Hình `canh/mon` thấy từ bến chưa vào gói bến | Mạng 3G về trạm sớm còn chờ khoảng 22 giây |
