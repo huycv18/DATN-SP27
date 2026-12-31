@@ -86,3 +86,5 @@ Kết quả U-301 trong Editor: dựng không lỗi, EditMode 1383 đạt. Cỡ,
 4. Kính mũ trong thấy mặt, như ảnh `so-voi-game.png`.
 5. Cầm dụng cụ khi bay: chân vẫn bay, chỉ thân trên cầm và bắn.
 6. Lò xo, ghim bàn chân, ngạt, răng cưa ở viền: để phần hai.
+
+Bổ sung cho mục 3: phòng ngả cam là lỗi chung ở `LightMap`, đã sửa ở nhánh chung `fix/room-light-tint`. Gộp `feat/web-164-port` vào rồi mới chỉnh sáng cho người. Xong thì bỏ hẳn đường vẽ 2D của Việt, không để hai người chồng lên nhau.
