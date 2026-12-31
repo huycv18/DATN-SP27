@@ -167,12 +167,14 @@ Số từng hazard ở mục 3.5. Tất cả chờ greybox (TBD-09).
 5. Vật liệu bắt buộc để sửa Khoang hãm xoay và Xưởng phải lấy được bằng tay, Mining Drill hoặc container (LOCKED D-C1-16). Vì vậy khu Gần và Giữa luôn được bảo đảm ít nhất 8 SLV-102 và 10 SLV-104 cho cả ngày, tính chung hai khu (PROPOSED, `MinCount`). Mức này đủ cho bất kỳ một khoang bắt buộc nào sửa trọn trong ngày. Đo 1500 ngày, chỉ một ngày phải bù một hòm. Ít nhất có 13 SLV-102 và 10 SLV-104. Đếm và bù sau khi đã dời phần thưởng vào ngách. Bộ sinh thấy thiếu thì đổi node khác cùng khu, không thêm node. Không còn node nào đổi được thì dời một node dư sang chunk còn trống trong hai khu, tổng số node giữ nguyên. Số đo ở mục 8.
 6. Loài có chỗ bám riêng chỉ sinh ở marker có đúng tag đó, ví dụ Arc Eel cần xác có điện hoặc cạnh Cáp chập. Tag do gd-combat cấp (REFERENCE). Máy chọn loài theo tỷ lệ của khu trước, rồi mới tìm marker có tag hợp. Làm ngược lại thì Arc Eel chiếm 24% ở khu Giữa thay vì 8%, vì marker xác có điện chỉ nhận một loài (PROPOSED).
 7. Thứ quý đi cùng rủi ro: chunk Reward Area luôn có ít nhất một hazard hoặc một loài tấn công ở gần (REFERENCE). Khi chọn chunk để bật hazard, máy chỉ bốc trong các chunk có marker SP-H dùng được, tức còn chỗ đặt cách Beacon ít nhất 8 u, tính tới mép vùng gây hại hoặc vùng đẩy. Với Mảnh trôi là mép của cả đường trôi. Chunk Reward Area được chọn trước. Hazard của cụm mốc luôn bật và không tính vào tỷ lệ chunk có hazard (PROPOSED).
-8. Mảnh vỡ trôi SLV-101, thứ nhặt bằng tay, chiếm tối đa 25% marker tài nguyên của một chunk để người chơi còn lý do dùng dụng cụ (REFERENCE). Ember Doorstep là ngoại lệ: luôn có 6 SLV-101 và 1 nhóm Driftmoth cho người mới có việc làm ngay. Node khai thác đứng thành cụm 2 đến 3 node trong 4 u (REFERENCE).
+8. Mảnh vỡ trôi SLV-101, thứ nhặt bằng tay, chiếm tối đa 25% marker tài nguyên của một chunk để người chơi còn lý do dùng dụng cụ (REFERENCE). Ember Doorstep là ngoại lệ: luôn có 6 SLV-101 cho người mới có việc làm ngay. Node khai thác đứng thành cụm 2 đến 3 node trong 4 u (REFERENCE).
 9. Cụm mốc lớn có nội dung cố định theo `config/chuong-1/SpawnEntry.csv`. Không nhân hệ số khu và không rải thêm (PROPOSED).
 10. Không con Driftlife nào sinh trong vật cản hay cách vật cản dưới 1 u tính từ mép thân. Marker sát vật cản thì dời sang chỗ thoáng trong 4 u, giữ tag (PROPOSED, `SpawnRules.CreatureObstacleClearance`).
 11. Rải dọc đường bay chính trước: cứ 20 u một chỗ, chưa có nhóm nào gần thì đặt một nhóm lệch đường 3 đến 6,5 u. Số nhóm lấy từ phần của khu, không thêm. Phần còn lại đặt ở marker, ưu tiên chỗ xa các nhóm đã có (PROPOSED, `CreatureRouteSpacing`, `CreatureRouteFillRatio`, `CreatureRouteOffset`, `CreatureSpreadCandidates`).
-12. Quanh trạm: một nhóm Driftmoth luôn ở 12 đến 16 u trước cửa khí, để vừa bay ra là thấy. Loài tấn công cách cửa khí ít nhất 40 u (PROPOSED, `EmberCreatureDistance`, `AttackerMinDistanceFromEmber`).
-13. Càng gần trạm càng ít Driftlife (Lead 2026-12-29, GD-177, số PROPOSED ở `SpawnRules`). Trong 40 u quanh cửa khí chỉ có tối đa hai nhóm Driftmoth, mỗi nhóm không quá 6 con, không loài nào khác. Từ 40 u trở ra tới hết khu Gần, số nhóm tăng dần theo đường thẳng: ở 40 u gần như không có, ở 95 u còn một nửa, tới 150 u thì đủ như cũ. Đặt đủ Driftlife rồi mới bớt, nên khu Giữa, khu Xa, quặng và hòm không đổi. Ban đêm cùng cách. Nhóm Driftmoth trước cửa khí ở ý 12 luôn giữ, để có con mà học bắt.
+12. Nhóm bến: một nhóm Driftmoth luôn ở 44 đến 48 u quanh cửa khí, lệch không quá 40 độ so với hướng đông, là hướng người mới đi tiếp. Nhóm này không bị bớt theo ý 13, để người chơi sau khi sửa Khoang hãm xoay có con mà học bắt ([combat-driftlife.md](combat-driftlife.md) luật 45a). Loài tấn công cách cửa khí ít nhất 40 u (PROPOSED, `EmberCreatureDistance`, `AttackerMinDistanceFromEmber`).
+13. Quanh điểm xuất phát không có Driftlife (LOCKED, Lead 2026-12-31, GD-215, thay mức tối đa hai nhóm của GD-177). Trong 40 u quanh cửa khí không có con nào, loài nào cũng vậy, ngày và đêm. Con ở ngoài cũng không bơi vào: vòng 40 u chặn Driftlife như ranh Recovery Corridor, kể cả khi đang đuổi hay đang chạy trốn. Con đang bị Tether giữ thì được kéo qua. Đàn hình ở lớp sâu (`do-sau-thi-giac.md`) không sinh khi người chơi cách cửa khí dưới 40 u (PROPOSED). Từ 40 u trở ra tới hết khu Gần, số nhóm tăng dần theo đường thẳng: ở 40 u gần như không có, ở 95 u còn một nửa, tới 150 u thì đủ như cũ (số PROPOSED ở `SpawnRules`). Đặt đủ Driftlife rồi mới bớt, nên khu Giữa, khu Xa, quặng và hòm không đổi.
+    - Vừa ra không thấy con nào: góc xa nhất của khung hình cách người chơi 13 u trên máy tính 16:9, 19 u trên màn rộng 3:1, 14 u trên điện thoại. 40 u còn dư ít nhất 21 u.
+    - Chuyến đầu đi xa nhất 31 u (2.4.1) nên không gặp Driftlife. Bài bắt dạy sau đó, ở nhóm bến của ý 12.
 
 Khác biệt giữa các ngày phải đến từ loại nội dung và vị trí. Không tăng mật độ chỉ để kéo dài chuyến: Oxy và Cargo thay nhau làm giới hạn tùy hoạt động (LOCKED D-EXP-67).
 
@@ -201,7 +203,7 @@ Một chuyến ngắn, có dẫn, nhặt đồ trên đường là đủ sửa K
 
 4. **Nhặt sót vẫn đủ.** Bỏ sót 3 trong 11 chỗ nhặt, kể cả 3 chỗ xấu nhất, vẫn còn 10 RES-101, 4 RES-102, 1 RES-104. Đây là trần cho giá sửa Khoang hãm xoay, giá hiện tại 6, 4, 1. Node khoan chỉ để học khoan, giá sửa vòi hãm không được cần RES-103.
 5. **Dấu hướng** chỉ tới chỗ chưa nhặt kế tiếp. Đủ đồ sửa vòi hãm và đã mở hòm đầu (chỗ 10) thì chuyển sang chỉ Recovery Corridor, kể cả khi còn chỗ chưa nhặt. Với giá hiện tại, tới chỗ 7 đã có thể đủ đồ, nên phải chờ hòm đầu để không bỏ qua bài khoan và bài mở hòm. Người chơi muốn về sớm thì vẫn về được. Chưa đủ mà đã hết đường thì chỉ về chỗ sót gần nhất. Oxy còn 50% thì luôn chỉ đường về.
-6. **An toàn.** Không loài tấn công trong 40 u quanh đường, không hazard trong 14 u. Driftmoth của bến vẫn ở đó.
+6. **An toàn.** Không loài tấn công trong 40 u quanh đường, không hazard trong 14 u. Không có Driftlife nào trên đường này (mục 2.4 ý 13).
 7. **Vật khác của map giữ nguyên.** Vật của map nằm trùng chỗ trong bảng thì bảng thay vào, không thêm món thứ hai.
 
 Ví dụ: giá sửa vòi hãm là 6 RES-101. Người mới quên cả năm món RES-101 ở bến và không mở hòm đầu, nên mở xong hòm thứ hai còn thiếu 2, dấu hướng quay lại hòm đầu. Mở xong thì đủ, dấu chuyển sang hành lang ngay bên cạnh.
@@ -696,7 +698,7 @@ Trong Vành đai ngoài, hai tỷ lệ SP-R và SP-D nhân thêm một hệ số
 | Giữa (`Mid`) | 0,8 | 20% | 55,2% | 30% |
 | Xa (`Far`) | 1,05 | 26,25% | 72,45% | 40% |
 
-Tên trường thật có đuôi Near, Mid, Far, ví dụ `DensityMultiplierNear`. Hệ số chỉ áp cho chunk động, không áp cho Ember Doorstep và cụm mốc. Ember Doorstep luôn giữ 6 SLV-101 và 1 nhóm Driftmoth. Riêng Driftlife ở khu Gần còn bớt thêm theo quãng cách trạm (mục 2.4 ý 13). Khi chơi 2 người, hệ số co-op ở mục 3.8 nhân thêm vào. Khu Gần và Giữa thưa hơn khu Xa để trả công cho quãng về dài. Khu Gần tối đa 1 đàn Sting Krill mỗi chunk. Mật độ tăng ở đợt 26 theo lời Lead "tăng mật độ và số lượng sinh vật hay tài nguyên" (PROTOTYPE). SP-D tăng lần nữa ở GD-125, tỷ lệ gốc 0,44 thành 0,69, vì Lead chơi thử thấy "Mật độ và số lượng quái cực ít và rất thấp" (PROPOSED). Tài nguyên giữ nguyên.
+Tên trường thật có đuôi Near, Mid, Far, ví dụ `DensityMultiplierNear`. Hệ số chỉ áp cho chunk động, không áp cho Ember Doorstep và cụm mốc. Ember Doorstep luôn giữ 6 SLV-101. Driftlife không vào trong 40 u quanh cửa khí, ngoài đó ở khu Gần còn bớt theo quãng cách trạm (mục 2.4 ý 12, 13). Khi chơi 2 người, hệ số co-op ở mục 3.8 nhân thêm vào. Khu Gần và Giữa thưa hơn khu Xa để trả công cho quãng về dài. Khu Gần tối đa 1 đàn Sting Krill mỗi chunk. Mật độ tăng ở đợt 26 theo lời Lead "tăng mật độ và số lượng sinh vật hay tài nguyên" (PROTOTYPE). SP-D tăng lần nữa ở GD-125, tỷ lệ gốc 0,44 thành 0,69, vì Lead chơi thử thấy "Mật độ và số lượng quái cực ít và rất thấp" (PROPOSED). Tài nguyên giữ nguyên.
 
 **Thêm Quặng ở khu Gần và Giữa: đang tắt** (GDM 2026-12-30, GD-183, thay mức 0,25 của ngày 29/12). Giữ luật và mã để thử lại sau khi có người chơi thật. Khi hệ số trên 0: rải xong mọi thứ và bù đủ `MinCount` rồi, mỗi khu thêm số node SLV-102 bằng số SLV-102 đang có trong khu nhân `OreBonus`, phần lẻ bốc ngẫu nhiên. Đếm cả node của cụm mốc và ngách.
 
@@ -1007,7 +1009,7 @@ PROTOTYPE I-C1-01, chốt ở TBD-07 và TBD-C1-02. 1 u là 1 đơn vị Unity. 
 |---|---|---|
 | Station Ember (vỏ ngoài) | x từ -40 đến -6, y từ 14 đến 47 | Vừa cụm khoang MVP rộng 34 x 33 u. Nằm ngoài vùng chơi, chỉ để nhìn. Người chơi xuất phát ở (0, 36) (PROPOSED) |
 | Recovery Corridor | Dải ngay phía tây x = 0, y từ -48 đến 144 | Bề rộng TBD-07. Phần trước Ember là khoảng trước cửa khí. Greybox thử 6 u, x từ -6 đến 0 |
-| Ember Doorstep | x từ 0 đến 40, y từ 24 đến 48 | Cố định, bốn phía mở. 6 SP-R phế liệu và 1 SP-D Driftmoth luôn có, không hazard, không loài tấn công. Hai máy của bến nhô lên mặt bay nên chặn người: thân cẩu tròn bán kính 0,6 u ở (6,1, 31,9), dãy tủ 3,35 x 0,9 u ở (5,225, 40,45) (PROPOSED) |
+| Ember Doorstep | x từ 0 đến 40, y từ 24 đến 48 | Cố định, bốn phía mở. 6 SP-R phế liệu luôn có, không Driftlife, không hazard. Hai máy của bến nhô lên mặt bay nên chặn người: thân cẩu tròn bán kính 0,6 u ở (6,1, 31,9), dãy tủ 3,35 x 0,9 u ở (5,225, 40,45) (PROPOSED) |
 | Lối vào Station Cinder | x từ 80 đến 120, y từ 48 đến 72 | Cố định. Vỏ xác 32 x 16 u, cửa ở cạnh nam, rộng 4 u (PROPOSED). Mở phía tây, đông, nam. Phía bắc đóng, sau đó còn ba hàng chunk |
 | Rạn vụn | x từ 480 đến 488, y từ -48 đến 144 | Va chạm cứng, có khe khi sang chương 2 |
 | Rìa bắc và nam | y = 144 và y = -48 | Va chạm vô hình sau lớp mảnh vỡ dày |
@@ -1396,7 +1398,9 @@ Trước GD-125, hàng đầu chỉ 0 đến 2%. Hai hàng dưới là trường
 | Khung có quái ở Giữa | 78% | 78% | 78% | 78% |
 | Khung có quái ở Xa | 81% | 81% | 81% | 81% |
 
-Số con theo quãng cách cửa khí, ban ngày, để thấy tăng dần chứ không bật lên ở ranh khu:
+GD-215 (2026-12-31) thay hàng "trong 40 u": còn 0 nhóm. Đo thử 150 map ban ngày với số mới: 0 nhóm trong 40 u, 150 map đều có nhóm bến ở 44 đến 48 u, Driftmoth gần nhất 42,7 đến 48 u, bộ kiểm map 0 lỗi (PROPOSED, chưa ráp vào game). Các số khác của bảng là số của GD-177.
+
+Số con theo quãng cách cửa khí của GD-177, ban ngày, để thấy tăng dần chứ không bật lên ở ranh khu:
 
 | Quãng (u) | 0 đến 40 | 40 đến 60 | 60 đến 80 | 80 đến 100 | 100 đến 120 | 120 đến 140 | 140 đến 160 |
 |---|---|---|---|---|---|---|---|
@@ -1512,3 +1516,4 @@ Nguồn: D-EXP-49, 51, 56, 58, 59, 62, 65. Không cửa, công tắc hay boss n�
 | 2026-12-30 | Thay số sim 8.1 bằng số trên map thật của game, đo lại 8.2, chuyển bảng nội dung map và vật liệu vào 8.1 | gd-economy cho sim đọc map thật (`d1667c8a`, GD-183) | gd-world |
 | 2026-12-30 | Tắt phần thêm Quặng ở 3.6, mục 8.1 và 8.2 dùng số không thêm Quặng | GDM bỏ +25% khỏi bản 149 (GD-183) | gd-world |
 | 2026-12-31 | Cửa khí đổi thành cửa tròn dưới sàn bến (2.11), bỏ trụ phía nam và hai cọc neo. Đèn dẫn vàng cách 3 u thay phao trắng ENV-16 (mục 7) | Lead duyệt cửa tròn (GD-208) | gd-world |
+| 2026-12-31 | GD-215: trong 40 u quanh cửa khí không còn Driftlife, nhóm bến dời ra 44 đến 48 u (2.4 ý 12, 13) | Lead: "Tôi bảo bỏ đám sinh vật ngay đoạn xuất phát rồi mà" | gd-world |
