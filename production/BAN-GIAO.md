@@ -24,29 +24,19 @@ Phiên nào đọc file này cũng làm tiếp được ngay, kể cả ở tài
 
 ## Tech Lead
 
-- Nhánh chung `feat/web-164-port` ở `7b3a8cb`: EditMode 1615 đạt, PlayMode 4 đạt, hai ca chơi bằng phím đạt, 0 trượt, bot 6/6 và ca hết Oxy đạt. Đã có U-102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 112b, 113, 114, 203, 205, 210, U-401, 10 file của U-101, bốn cảnh vẽ mới của U-307, U-301, U-302 trừ phần hai (bốn người 3D trong game thật). Chưa push. Submodule asset trỏ tới nhánh `feat/web-164-paintings` chỉ có trên máy này: khi được push thì đẩy submodule trước.
-- Bot hết chương sau U-203: seed 1 tới 6 ở ngày 7, 8, 7, 7, 8, 7. Sau U-110 là 7, 8, 7, 7, 8, 8. Trước U-110 là 6, 6, 6, 7, 6, 6. Oxy thấp nhất 50, hạ Scrapmaw 72 giây. Tally và Oxy từng ngày: `production/reports/2027-01-01-unity-bot-u110.md`. GDM đã so với sim, giữ nguyên số. Bảng còn lệch web 164: VfxProfile (U-306).
+- Nhánh chung `feat/web-164-port` ở `a03f92f`: EditMode 1696 đạt, PlayMode 4 đạt, hai ca chơi bằng phím đạt, 0 trượt, bot 6/6 và ca hết Oxy đạt. Đã có U-102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 112b, 113, 114, 203, 205, 206, 207, 208, 210, U-401, 10 file của U-101, bốn cảnh vẽ mới của U-307, U-301, U-302 trừ phần hai (bốn người 3D trong game thật). Chưa push. Submodule asset trỏ tới nhánh `feat/web-164-paintings` chỉ có trên máy này: khi được push thì đẩy submodule trước.
+- Bot hết chương sau U-208 (và U-203): seed 1 tới 6 ở ngày 7, 8, 7, 7, 8, 7. Sau U-110 là 7, 8, 7, 7, 8, 8. Trước U-110 là 6, 6, 6, 7, 6, 6. Oxy thấp nhất 50, hạ Scrapmaw 72 giây. Tally và Oxy từng ngày: `production/reports/2027-01-01-unity-bot-u110.md`. GDM đã so với sim, giữ nguyên số. Bảng còn lệch web 164: VfxProfile (U-306).
 - U-112b đã gộp: nhiều phòng cùng hiện trên tranh, nóc mờ theo từng cửa như web. Điểm cửa là số tính từ web 164, nằm ở `RoomSpotPlan.Door` và `StationLayout.asset`: đổi bố cục trạm thì phải đổi theo. Hai phòng cùng mở tốn 24,8 MB tranh. Tranh phòng xa chưa nhả, để U-502 làm cùng lúc đo tốc độ khung. Đứng sâu trong phòng thì Trung tâm đóng và lộ vài mảnh nối ở mép tranh, web 164 cũng vậy. Ảnh: `anh-unity/u112b/`.
 - Phiên bán của bot dài thêm 1 giây vì tàu lành đậu lại, một seed mất 3 dịch vụ và 46 Tally. Số mẫu trong `ScriptedSessionTests` đã ghi lại.
 - U-301 đạt: Việt 3D che khuất đúng với tranh 2D. Ảnh ở `C:/Users/AHy/the-novent-luu-tru/anh-unity/u301/`. Dựng lại mẫu: menu Novent > Art > Build 3D Characters (trial), kết quả nằm trong submodule asset. Công tắc về 2D: Novent > Art > 3D Characters In Game.
 - U-302 còn phần hai: lò xo đồ treo, ghim bàn chân, ngạt, răng cưa ở viền. Màn chọn nhân vật mới có Việt và Niamh, thêm Jonas và Mei ở U-206.
-- Đang chạy: không Dev Claude nào. Dev 3 và Dev 4 nghỉ tới 05:50 (hạn mức làm mới), rồi một người nhận U-115. Codex không commit: Tech Lead soát, sinh .meta, test rồi commit. Chờ soát: U-208, rồi U-207 của Codex. Sau đó là U-206. Codex 82%, nghỉ viết mã tới lần làm mới sau.
-- Gộp U-208 (Elonko, Trumbo, `F:/wt/u208`, nền `f449258`, chưa commit) sau 05:50. GDM đã đối chiếu luật với web, chưa ai chạy EditMode. Khi gộp:
-  - Cùng sửa với U-203: `StoryService.cs`, `Dialogue.csv`, `content.csv`, `storage.csv`, `PortStage.cs`. Cùng sửa với U-113: `SaveService.cs`, bản lưu lên từ 2 thành 3, nên chạy lại test bản lưu cũ và bản mới hơn.
-  - `HasBlockingVipScenes` dựa vào cảnh đơn đầu đang chờ khi chưa có Linh, mà U-203 thôi xếp cảnh đó: kiểm lại ca này.
-  - `WorkshopService` trừ vật liệu muộn hơn: thử chế một món thường và một trang bị.
-  - Trong Editor: gắn `VipShipSlots` ở Cảng, `VipTradeNet` lên prefab World State, nhập 13 hình theo `bang-dich.csv`. 43 giọng ở `projects/game-moi/am-thanh/goc/giong` chưa có dòng trong bảng đó.
-- Gộp U-207 (màn Cảng, `F:/wt/u207`, nền `f449258`, chưa commit) sau U-208. Chưa ai chạy EditMode hay nhìn trong Play Mode. Gộp khô với `7b3a8cb` đụng `ui.csv`, `DockView.cs`. Khi gộp:
-  - Sửa `UI/Theme/ThemedText.cs`: chỉ đổi "Tally" thành đồng xu khi đứng cạnh số hoặc sau "đủ" (web `ui/hinh-vat.mjs` dòng 126), mẫu `(?<=(?:\d|đủ) )Tally\b|\bTally(?= \d)`. Thêm ca "Kiếm Tally để mua Van tiết lưu" vào test `FormatTally`.
-  - Chép `TALLY.webp` theo `bang-dich.csv`, tạo TMP Sprite Asset có mục TALLY, gán vào `UiTheme`.
-  - Chạy Novent > UI > Rebuild Prefabs, trước đó xem nó có ghi đè chỗ chỉnh tay không. Có thì chỉ dựng lại HUD Cảng.
-  - Chụp cạnh ảnh web 71, 72, 73: thẻ cạnh dock, chữ trên sàn, ống đo, cỡ chữ 125%.
-  - Rồi làm bong bóng Tikko, hình trong Sổ tay, nối `TempPort`.
-- Gộp U-206 (menu động, bốn nhân vật, `F:/wt/u206`, nền `7b3a8cb`, chưa commit) sau U-207. Chưa ai chạy EditMode hay nhìn trong Play Mode. Mỗi gói U-208, U-207, U-206 một lượt test riêng. Khi gộp:
-  - U-206 và U-208 cùng nâng bản lưu từ 2 lên 3: gộp thành một lần nâng, phiên bản 3, một bước đổi cho cả hai.
-  - Gói tin vào phòng co-op thêm trường nhân vật: chạy lại PlayMode mạng. Khách vào muộn làm host gửi lại danh sách cho mọi khách, xem khách đang chơi có bị dựng lại phiên không.
-  - Jonas, Mei: U-302 phần một báo đủ bốn người, Codex báo thiếu prefab trong Visual Catalog. Kiểm, thiếu thì nối luôn.
-  - Trong Editor: nhập 9 hình theo `AssetManifest.csv`, chạy Rebuild Visual Catalog, chụp cạnh ảnh web 02, 11, 03, 04, đo tốc độ khung ở menu.
+- Đang chạy: U-115 (Dev 3) và U-202 (Dev 4) đã viết xong, đang test chung ở nhánh thử `thu/u115` trong `F:/The-Novent`. Codex 82%, nghỉ viết mã tới lần làm mới sau, không commit: Tech Lead soát, sinh .meta, test rồi commit.
+- Đã gộp U-208, U-207, U-206. Còn nợ của ba gói:
+  - U-208: cảnh tàu Elonko, Trumbo lúc nói chuyện ở trạm, cảnh Elonko bay thử, nhập 43 giọng (`projects/game-moi/am-thanh/goc/giong`). Biển TRUMBO ngoài bến chưa nhìn trong game.
+  - U-207: chưa so ảnh web 71, 73 và cỡ chữ 125%. Dòng nhắc ở phiên hướng dẫn đè nhãn "Ô cất". Hình vẽ của Tikko trong Sổ tay chưa nhìn trên màn hình. Nút mua bình Oxy ở báo cáo chưa bấm thử.
+  - U-206: menu có thêm "Thế giới đã lưu" và "Tham gia" so với web, vì web không có co-op. Màn Thế giới mới không đặt tên, không chọn online: mở phòng từ "Thế giới đã lưu".
+- Đọc bản lưu: `JsonUtility` trả chuỗi null thành chuỗi rỗng. So bằng `string.IsNullOrEmpty`, đừng so `!= null` (U-208 từng làm người chơi không ngủ được).
+- Graphic tự viết cho giao diện phải có `[RequireComponent(typeof(CanvasRenderer))]`, thiếu là không vẽ mà không báo lỗi. Font Montserrat không có ▽ ◇ □ ▸: vẽ bằng `MenuSign`.
 - Bản lưu (U-113): đổi cách bộ sinh map rải đồ thì tăng `MapDaySaveData.CurrentGenerator`, không thì danh sách đã lấy trong ngày chỉ sai chỗ. File lưu của bản game mới hơn không bị ghi đè.
 - Nợ của U-104: host chưa nhận Oxy còn lại của khách khi về, chưa tự kiểm khách có đứng ở chỗ bơm không, cả hai để U-404. Hình trạm bơm và vạch mức trên nút giữ đã có, chưa có bọt nước và bóng dưới chân bơm. Ảnh Play Mode: `C:/Users/AHy/the-novent-luu-tru/anh-unity/u104-u109/`.
 - `Novent > UI > Rebuild Prefabs` đảo mã nội bộ mọi prefab nên diff thô không đọc được. Lần 2027-01-01 đã so theo từng thuộc tính: không đè chỗ gán tay nào. Prefab nào không đổi nội dung thì `git checkout` trả lại.
@@ -54,8 +44,7 @@ Phiên nào đọc file này cũng làm tiếp được ngay, kể cả ở tài
 - Unity để 1 worker nhập hình, 0 dự phòng (đặt 2027-01-01 để đỡ RAM, trước là 3 và 2). Cài đặt riêng của máy.
 - Lượt chơi bằng phím: `chay-test.sh phim`, khoảng 6 phút (đi bộ trong trạm chạy nhanh gấp 3, bay và bán giữ tốc độ thật). Ca `FirstDay`: từ menu, bay, sửa Khoang hãm xoay, bán cho Tikko, ngủ. Ca `LaterDays`: về menu giữa ngày rồi mở lại, hết Oxy rồi ra lại. Ảnh ở `F:/The-Novent/Logs/KeyPlay`. Nó cất bản lưu của máy sang `saves-before-key-play` rồi trả lại: thấy thư mục đó còn sót thì đừng xóa, chạy lại test là nó tự trả.
 - U-105 còn nợ: sương bản đồ (U-115), dấu quặng và hộp trên bản đồ, khách co-op chưa nhận seed và danh sách đã lấy của host.
-- Nối vào Unity ở gói gần nhất chạm Trade: bảng `TempPort` hàng `c1` trong `ThamSoDon.csv` (SessionDuration 180, DockNumber 3 đếm từ 1, RepairedShipStay 1, hai số bong bóng). Unity đang để cứng ở `TradeSettings.TemporaryDuration`, `SessionState.TemporaryDock`, `OrderDesk.RepairedStaySeconds`. Codex đang làm U-207 (màn Cảng, nhãn "Cần cứu Linh") ở `F:/wt/u207`: nối sau khi gộp gói đó. Lúc soát thì bấm thử nút mua bình Oxy ở báo cáo. Còn của U-203, làm cùng lúc đó: bong bóng hình của Tikko (G51b, hai số bong bóng), hình vẽ trong Sổ tay. Thẻ Dock 3 còn khung trống lúc tàu rời đi, U-207 sửa.
-- Tiếp theo: Dev 3 nhận U-115 sau 05:50, rồi U-202, U-204. U-307 còn: hình khác nhập theo gói, 50 hình cũ của bốn cảnh không ai dùng nhưng chưa xóa (chờ Lead), cửa tròn ở bến là U-202, trụ kính nam ở bến mất khi chép `BeltShape`.
+- Tiếp theo: gộp U-115 và U-202, rồi U-204. U-307 còn: hình khác nhập theo gói, 50 hình cũ của bốn cảnh không ai dùng nhưng chưa xóa (chờ Lead), cửa tròn ở bến là U-202, trụ kính nam ở bến mất khi chép `BeltShape`.
 - Đề Dev: `projects/game-moi/briefs/unity-dot-1-dev.md`. Mỗi gói một worktree `F:/wt/<việc>`, chỉ Tech Lead ra lệnh cho Editor.
 - Soát một nhánh: đọc diff, so mã web 164, `git merge` ở `F:/The-Novent`, rồi `bash projects/game-moi/tools/unity/chay-test.sh edit`, đổi luật thì thêm `bot`, đổi mạng thì thêm `play`. Trượt thì lùi việc gộp, không để nhánh chung đỏ.
 - Dev kiểm biên dịch không cần Unity: `tools/unity/bien-dich.py F:/wt/<việc>`. Số và map: `tools/xuat-unity.mjs`, `--kiem` để xem còn lệch gì.
