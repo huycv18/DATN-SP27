@@ -12,9 +12,9 @@ Phiên nào đọc file này cũng làm tiếp được ngay, kể cả ở tài
 - Remote Control chỉ bật ở GDM, Tech Lead, Art Lead. Lead dùng điện thoại.
 - Đã nhận: U-006, U-005, một phần U-101, U-007 phần ảnh (tag `web-164`, chỉ có trên máy này), bảng kê U-307, GLB Việt.
 - 22:45, Claude 72%, đang tiết kiệm: không Dev Claude nào chạy. Bốn nhân vật 3D đã vào nhánh chung. Nhánh chung `35bb025`, submodule asset ở nhánh local `feat/web-164-paintings`. Đã gộp U-102, 103, 106, 107, 108, 301, 401, phần Việt của U-302, bốn cảnh U-307.
-- 2027-01-01 03:00. Nhánh chung `feat/web-164-port` (`109ada3`, chưa push) có thêm U-210, U-205, U-205b, U-105, U-112b. EditMode 1563 đạt, PlayMode 4, lượt phím giả lập đi hết ngày 1 đạt, bot 6/6 lần cuối ở U-105 (theo Tech Lead).
-- Dev 3 đang làm U-110. Dev 4 làm U-113, rồi U-115 nếu Claude còn dưới 70%.
-- Codex: U-203, U-208 bị model tiết kiệm bỏ dở, đã xếp lại, tự chạy sau 03:49. Từ 70% hạn mức Codex chỉ nhận việc đọc. Hàng chờ nghỉ khi RAM trống dưới 800 MB.
+- 2027-01-01 04:00. Nhánh chung `feat/web-164-port` (`f449258`, chưa push) có thêm U-210, U-205, U-205b, U-105, U-112b, U-110. EditMode 1572 đạt, PlayMode 4, lượt phím hai ca đạt, bot 6/6, chương xong ngày 7 tới 8 (theo Tech Lead). Sim cho lối chơi chỉ mua van cũng ra 7 tới 8 ngày nên không sửa số.
+- Claude quá 70%, đang tiết kiệm: Dev 4 làm nốt U-113, Dev 3 nghỉ tới 05:50 rồi nhận U-115. Codex chạy lần lượt U-203, U-208, U-207 trong `F:/wt/`.
+- Codex: U-203, U-208 bị model tiết kiệm bỏ dở, đã xếp lại, U-203 chạy lại từ 03:49. Từ 70% hạn mức Codex chỉ nhận việc đọc. Hàng chờ nghỉ khi RAM trống dưới 800 MB.
 - Lead chưa chơi tay được, thử bằng máy (kế hoạch mục 9, Nợ chơi tay).
 - Đề: `projects/game-moi/briefs/unity-dot-2.md`. Mã và GDD web 164 để tra: `the-novent-luu-tru/web-164-ma`.
 - Chờ Lead: cho xóa 50 hình cũ của bốn cảnh trong submodule asset (không ai dùng) hay để lại.

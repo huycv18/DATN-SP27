@@ -79,7 +79,7 @@ Cỡ: S là một việc gọn, M là vài file trong một module, L là chạm
 | U-107 | Bỏ neo: "Khoang neo" thành "Khoang hãm xoay", "bộ hãm". **Đã gộp 2026-12-31**, hình còn vẽ mỏ neo đi cùng U-307 | GD-212, 218 | Station, Story, chữ | M |
 | U-108 | **Đã gộp 2026-12-31**, kèm G8 và G44b. Bảy món hàng mới và công thức, màn chuẩn bị hiện đủ nguyên liệu từng món (G11b) | GD-183 | Trade, Workshop | M |
 | U-109 | **Đã gộp 2027-01-01.** Nâng cấp tốn Tally cộng vật liệu, nâng dụng cụ | GD-142 | Workshop, Equipment | M |
-| U-110 | Chuyến đầu đủ đồ sửa, tối ngày 1 bán cho Tikko, cảng chạy tạm nhận tàu ở dock 3 (G51, G80) | GD-166, 186 | Expedition, Trade, Story | M |
+| U-110 | **Đã gộp 2027-01-01**, bong bóng hình của Tikko (G51b) đi với U-203. Chuyến đầu đủ đồ sửa, tối ngày 1 bán cho Tikko, cảng chạy tạm nhận tàu ở dock 3 (G51, G80) | GD-166, 186 | Expedition, Trade, Story | M |
 | U-111 | **Luật đã gộp 2026-12-31**, bot hạ trong 72 giây (cũ 39 tới 50), chưa ai xem trong Play Mode, phần camera chưa làm. Luật Scrapmaw mới: đổi nhịp theo neo, lao vào vách mới lộ lõi, phase 2 to hơn, camera trận lùi khung 5,7 ra 6 và lệch tối đa 4 u về phía boss | GD-147, 148, 164, 167 | Creatures | L |
 | U-112 | **Đi, chạy, bảng tên cửa đã gộp 2027-01-01.** Tách đi bộ và chạy trong trạm, cửa mở tại chỗ | GD-146, 161 | Player, StationViews | M |
 | U-112b | **Đã gộp 2027-01-01.** Cửa mở tại chỗ ở phòng có tranh: ghép tranh nhiều phòng, cắt theo nóc, hết đường nối lộ ra khi đứng ở buồng ngủ. Mẫu: web `tram/ve.mjs` dòng 445 tới 545 | GD-146 | StationViews | M |
@@ -106,7 +106,7 @@ Không mang G14b (đổi hàng cũ trong bản lưu web): bản Unity chưa có 
 | U-205 | **Đã gộp 2027-01-01**, còn góc vàng ở 25% phải nét đứt và nháy, vạch ngắm cho tay cầm. HUD buổi trong ngày, quãng cách tới trạm, dấu về trạm, kim neon, hình cảnh báo Oxy ở 50%, 25%, 10% (HUD-21) | GD-178, 179, 210, 213 | M |
 | U-205b | **Đã gộp 2027-01-01.** Sửa năm chỗ HUD lệch web: bốn góc nét đứt nháy ở 25%, nền cho chữ "Oxy thấp", ô dụng cụ chưa chọn, bỏ vòng cam chỗ tương tác, thẻ tên phòng đúng font | GD-210 | S |
 | U-206 | Menu chính động, poster bốn nhân vật, thẻ chọn neon, chọn được cả bốn người (Unity mới có Việt và Niamh), nối dấu Jonas và Mei trên bản đồ | GD-194, 200, 201, 202 | M |
-| U-207 | Ô tiền dùng đồng Tally, hàng dễ phân biệt | GD-180, 199 | S |
+| U-207 | Màn Cảng giờ giao thương giống web 164: thẻ đơn cạnh dock, bảng menu và Fabricator, ống đo, chữ trên sàn đọc được. Ô tiền dùng đồng Tally, hàng dễ phân biệt | GD-180, 199 | M |
 | U-208 | Hai khách Elonko và Trumbo | GD-195, 198 | M |
 | U-209 | Kín màn ở 16:9, 16:10 và 21:9 | GD-152, 222 | M |
 | U-210 | **Đã gộp 2027-01-01**, cỡ chữ 125% mới xem ở Xưởng và Cửa khí. Bốn chỗ đổi cách hiện: Cargo dạng danh sách cuộn, cỡ chữ 90 tới 125%, đơn tàu và thẻ dịch vụ chỉ có vạch không ghi giây (HCH-06, 18), dock chỉ ghi chữ khi chưa dùng được (HCH-17) | `ux-ui.md` | S |
