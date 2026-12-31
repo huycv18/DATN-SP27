@@ -38,7 +38,7 @@ export const mau = {
   'Mục tiêu': {
     muc: [muc('muctieu', 'Mục tiêu', true), muc('cachchoi', 'Cách chơi')],
     ds: [{ id: 'nay', ten: 'Mục tiêu hiện tại', xong: false, chon: true }, { id: 'a', ten: 'Tỉnh dậy', xong: true, chon: false }],
-    noiDung: ['Lấy Mảnh vỏ Cradle, Dây cáp, Bo mạch về sửa Khoang neo'],
+    noiDung: ['Lấy Mảnh vỏ Cradle, Dây cáp, Bo mạch về sửa Khoang hãm xoay'],
   },
   'Cách chơi': {
     muc: [muc('muctieu', 'Mục tiêu'), muc('cachchoi', 'Cách chơi', true), muc('congthuc', 'Công thức')],

@@ -337,20 +337,11 @@ function veBanDo(g, ctx, trang, id, tam, p = TRON_MAP) {
       g.fillStyle = mau;
       g.beginPath(); g.arc(t.x, t.y, 5, 0, Math.PI * 2); g.fill();
     } else if (v.loai === 'EmberMooring') {
-      // Có hình thì dấu nhà ở đúng Station Ember, không thì mỏ neo ở Ember Mooring.
-      if (nen && dat(g, 'dau:map-nha', chuyen(ctx.map.spawn?.x ?? 0, ctx.map.spawn?.z ?? 36), id === 'minimap' ? 36 : 48)) continue;
-      const t = chuyen(v.x, v.z);
-      g.strokeStyle = mau;
-      g.lineWidth = 2.5;
-      g.beginPath();
-      g.arc(t.x, t.y - 6, 2.5, 0, Math.PI * 2);
-      g.moveTo(t.x, t.y - 3.5);
-      g.lineTo(t.x, t.y + 8);
-      g.moveTo(t.x - 5, t.y);
-      g.lineTo(t.x + 5, t.y);
-      g.moveTo(t.x + 7, t.y + 2);
-      g.arc(t.x, t.y + 2, 7, 0, Math.PI);
-      g.stroke();
+      // Trên tranh thì dấu nhà ở đúng Station Ember, không thì ở Ember Doorstep.
+      const t = nen ? chuyen(ctx.map.spawn?.x ?? 0, ctx.map.spawn?.z ?? 36) : chuyen(v.x, v.z);
+      if (dat(g, 'dau:map-nha', t, id === 'minimap' ? 36 : 48)) continue;
+      g.fillStyle = mau;
+      g.beginPath(); g.arc(t.x, t.y, 8, 0, Math.PI * 2); g.fill();
     } else if (v.loai === 'CinderEntrance') {
       const t = chuyen(v.x, v.z);
       if (dat(g, 'dau:map-cua', t, id === 'minimap' ? 36 : 48)) continue;

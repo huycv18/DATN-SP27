@@ -172,7 +172,7 @@ test('cảnh cảng: đủ chỗ làm việc, thẻ đơn có tên tàu, tên m�
   for (const s of ['Fabricator', 'Quầy', 'Làm mát', 'Ô cất: 0']) assert.ok(chu.includes(s), `${s}: ${chu.join(' | ')}`);
   assert.ok(!chu.some((s) => /^Dock \d: (trống|có tàu|đang)/.test(s)), 'dock dùng được thì không ghi trạng thái');
   t.docks[1].needsReset = true;
-  assert.ok(chuTrenCanh(ctx).some((r) => r.s === '▲ Dock 2: khóa neo kẹt'));
+  assert.ok(chuTrenCanh(ctx).some((r) => r.s === '▲ Dock 2: khóa cập kẹt'));
   t.docks[1].needsReset = false;
   // Chữ về máy gom vào một bảng ngoài sàn, lý do kẹt chỉ ghi một lần.
   Object.assign(t, { waste: 100 }).fab.blocked = ['khay chất thải đầy'];

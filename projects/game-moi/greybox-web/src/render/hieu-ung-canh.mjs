@@ -51,7 +51,7 @@ export function createHieuUngCanh(ctx, vfx) {
       const [o, vao] = [{ x, z, h: 0.35 }, { x: x - rx, z: z - rz, h: 0.35 }];
       if (s.state === 'docking') { // hãm: phụt về phía dock
         if (denNhip(`tau:${s.id}`, 0.12, ctx.trade.time)) for (const ben of [-0.5, 0.5]) vfx.phat('ship:retro', null, null, { x: x - rx * 0.5 + rz * ben, z: z - rz * 0.5 + rx * ben, h: 0.3 }, { x: vao.x + rz * ben, z: vao.z + rx * ben, h: 0.3 });
-      } else if (cu?.id === s.id && cu.state === 'docking') { // kẹp neo đóng hai bên
+      } else if (cu?.id === s.id && cu.state === 'docking') { // kẹp cập đóng hai bên
         for (const ben of [-1, 1]) vfx.phat('ship:docked', null, 'Clamp', { x: x + rz * ben * 0.4, z: z + rx * ben * 0.4, h: 0.3 }, { x: x + rz * ben * 1.1, z: z + rx * ben * 1.1, h: 0.3 });
         vfx.phat('ship:docked', null, 'Settle', vao, o);
       } else if (cu?.id === s.id && cu.state !== s.state && s.state === 'undocking') vfx.phat('ship:leave', null, null, o, vao);

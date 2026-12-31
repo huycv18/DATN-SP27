@@ -126,7 +126,7 @@ export function moHinhVat(ctx) {
   });
   const dock = t.docks.map((d, i) => ({
     i, ket: d.needsReset,
-    chu: d.closed || d.needsReset ? `Dock ${i + 1}: ${d.closed ? 'chưa sửa' : 'khóa neo kẹt'}` : null, // chỉ ghi khi dock chưa dùng được, còn lại nhìn tàu là biết
+    chu: d.closed || d.needsReset ? `Dock ${i + 1}: ${d.closed ? 'chưa sửa' : 'khóa cập kẹt'}` : null, // chỉ ghi khi dock chưa dùng được, còn lại nhìn tàu là biết
   }));
 
   const hang = hangDoiMay(t);
@@ -158,7 +158,7 @@ export function moHinhVat(ctx) {
   const tienDo = t.hold && t.hold.type === p?.type ? Math.min(1, t.hold.progress) : 0;
   const the = p?.type === 'cool' ? { cho: 'cooling', ten: 'Làm mát máy', ti: t.heat / maxNhiet, ghi: `Nhiệt ${Math.round(t.heat)}/${maxNhiet}`, dang: !!t.hold }
     : p?.type === 'dispose' ? { cho: 'waste', ten: 'Nén chất thải', ti: tienDo, ghi: 'Thả ra là làm lại', dang: !!t.hold }
-      : p?.type === 'reset' ? { cho: 'dock', i: p.i, ten: 'Mở khóa neo', ti: tienDo, ghi: 'Thả ra là làm lại', dang: !!t.hold } : null;
+      : p?.type === 'reset' ? { cho: 'dock', i: p.i, ten: 'Mở khóa cập', ti: tienDo, ghi: 'Thả ra là làm lại', dang: !!t.hold } : null;
 
   return {
     tau: tauCua, dock, may, nhiet, thai, nhac, the,

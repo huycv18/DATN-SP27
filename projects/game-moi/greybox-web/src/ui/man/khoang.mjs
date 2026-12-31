@@ -30,8 +30,12 @@ export function dung(mo, lam = {}) {
 const vl = (ten, co, can) => ({ ten, co, can });
 export const mau = {
   'Đủ vật liệu': {
-    ten: 'Khoang neo', moKhiXong: 'Lối vào Station Cinder', viec: 'Sửa', ok: true, lyDo: null,
+    ten: 'Khoang hãm xoay', moKhiXong: 'Lối vào Station Cinder', viec: 'Sửa', ok: true, lyDo: null,
     nhom: [{ ten: null, ds: [vl('Mảnh vỏ Cradle', 14, 14), vl('Dây cáp đứt', 6, 6), vl('Bo mạch hỏng', 1, 1)] }],
+  },
+  'Còn thiếu vật liệu': {
+    id: 'KH04', ten: 'Khoang hãm xoay', moKhiXong: 'Lối vào Station Cinder', viec: 'Sửa', ok: false, lyDo: 'Không đủ vật liệu',
+    nhom: [{ ten: null, ds: [vl('Mảnh vỏ Cradle', 0, 6), vl('Dây cáp đứt', 0, 4), vl('Bo mạch cháy', 0, 1)] }],
   },
   'Động cơ, còn thiếu': {
     ten: 'Động cơ giai đoạn 1', moKhiXong: 'Đóng chương 1', viec: 'Lắp giai đoạn', ok: false, lyDo: 'Không đủ vật liệu',

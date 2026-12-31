@@ -82,18 +82,7 @@ function ve(g, { B, bong, hinh, L, phong }, t) {
       const s = gt(l.phong, t), o = bong.o.indexOf(l.oBong), [dx, dy] = bong.duoi, { rong, cao, net: n } = bong;
       if (s > 0.05) g.drawImage(hinh[l.hinh], 0, o * cao * n, rong * n, cao * n, gt(l.x, t) - dx * s, gt(l.y, t) - dy * s, rong * s, cao * s);
     } else if (l.hinh) g.drawImage(hinh[l.hinh], gt(l.x, t), 0);
-    else if (l.ten === 'cap') { // dây lặp theo chiều dài từ điểm tu tới chuôi móng
-      if (t <= l.tuGiay) continue;
-      const m = L.mong, goc = m.xoay * Math.PI / 180, [cx, cy] = m.chuoi, [ax, ay] = l.tu;
-      const bx = gt(m.x, t) + Math.cos(goc) * cx - Math.sin(goc) * cy, by = gt(m.y, t) + Math.sin(goc) * cx + Math.cos(goc) * cy;
-      const [sx, sy, sw, sh] = B.tam.o[l.o], buoc = sw / net, dai = Math.hypot(bx - ax, by - ay) + 6;
-      g.save(); g.translate((ax + bx) / 2, (ay + by) / 2); g.rotate(Math.atan2(by - ay, bx - ax));
-      for (let d = 0; d < dai; d += buoc) {
-        const doan = Math.min(buoc, dai - d);
-        g.drawImage(tam, sx, sy, sw * doan / buoc, sh, d - dai / 2, -sh / net / 2, doan, sh / net);
-      }
-      g.restore();
-    } else if (l.ten === 'denBao') l.x.forEach((lx, i) => mon(l.o[l.bat[i] && t >= l.tuGiay ? 1 : 0], lx, l.y));
+    else if (l.ten === 'denBao') l.x.forEach((lx, i) => mon(l.o[l.bat[i] && t >= l.tuGiay ? 1 : 0], lx, l.y));
     else if (l.o) { // phong: cỡ quanh tâm hình (tàu lớn dần từ đốm sáng)
       const co = gt(l.phong ?? 1, t);
       if (co >= 0.02) mon(l.o, gt(l.x, t), gt(l.y, t) + (l.nhun ? l.nhun[0] * Math.sin(2 * Math.PI * t / l.nhun[1]) : 0), l.xoay, co);
@@ -113,9 +102,12 @@ export function dung(mo, lam = {}) {
   const cv = el('canvas');
   Object.assign(cv.style, { position: 'absolute', inset: '0', width: '100%', height: '100%' });
   let cuoi = giamChuyenDong(), bamRoi = false; // cuoi: đang ở khung cuối
-  const bam = () => { if (cuoi || bamRoi) lam.tiepCanh?.(); else bamRoi = true; }; // hình không về thì bấm hai lần vẫn đóng được
+  const bam = () => { if (cuoi || bamRoi) lam.tiepCanh?.(); else { bamRoi = true; hien(); } }; // hình không về thì bấm hai lần vẫn đóng được
   const tiep = laFocus(nut({ chu: 'Tiếp', phim: 'E', phimTat: true, chinh: true, lam: bam, khoa: 'tiep' }));
   tiep.dataset.space = '1';
+  const hien = () => { tiep.style.visibility = ''; };
+  // Trên điện thoại nút che vòi hãm, nên chờ trạm đứng yên mới hiện (Art, GD-212). Chạm chỗ nào cũng vẫn bỏ qua được.
+  if (laDtMay() && !cuoi) tiep.style.visibility = 'hidden';
   Object.assign(tiep.style, { position: 'absolute', right: '48px', bottom: '48px' });
   const e = el('div', 'ui-neo', [cv, tiep]);
   if (laDtMay()) { e.classList.add('dt-anh'); napManhDt(); } // nút Tiếp cùng khung dt-nut-* với các nút điện thoại
@@ -132,12 +124,13 @@ export function dung(mo, lam = {}) {
       tu ??= luc;
       const t = cuoi || bamRoi ? bo.B.dai : (luc - tu) / 1000; // hết phim thì tàu vẫn nhún theo t
       ve(g, bo, t);
+      if (t >= bo.L.xa.x.at(-1)[0]) hien();
       cuoi ||= t >= bo.B.dai;
       requestAnimationFrame(khung);
     };
     requestAnimationFrame(khung);
-  }).catch((loi) => { cuoi = true; console.warn(`cảnh neo thiếu hình: ${loi.message}`); });
+  }).catch((loi) => { cuoi = true; hien(); console.warn(`cảnh C1.2 thiếu hình: ${loi.message}`); });
   return e;
 }
 
-export const mau = { 'Tối ngày sửa neo': {} };
+export const mau = { 'Tối ngày sửa vòi hãm': {} };

@@ -101,6 +101,6 @@ export function dung(mo, lam = {}) {
 }
 
 export const mau = {
-  'Một người': { buong: [true, false, false, false], radio: [{ ten: 'Trạm Ember', cau: 'Buồng ngủ đông đã mở. Chào mừng trở lại.' }, { ten: 'Trạm Ember', cau: 'Neo đã hỏng. Trạm đang trôi.' }] },
+  'Một người': { buong: [true, false, false, false], radio: [{ ten: 'Trạm Ember', cau: 'Buồng ngủ đông đã mở. Chào mừng trở lại.' }, { ten: 'Trạm Ember', cau: 'Vòi hãm hỏng. Trạm đang xoay.' }] },
   'Bốn người': { buong: [true, true, true, true], radio: [] },
 };

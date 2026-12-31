@@ -47,7 +47,7 @@ export function napCaiDat(storage) {
 export const coGiaoDien = () => hien.coGiaoDien;
 export const nhanVat = () => hien.nhanVat; // chỉ đổi hình, va chạm và chỉ số như nhau
 export const goiY = () => hien.goiY; // chỉ dẫn người mới
-export const daNeo = () => hien.daNeo; // máy này từng sửa xong Khoang neo: cảnh đầu mời tắt gợi ý
+export const daNeo = () => hien.daNeo; // máy này từng sửa xong Khoang hãm xoay: cảnh đầu mời tắt gợi ý
 export const bangCheat = () => hien.bangCheat; // GD-159
 export const doSang = () => hien.doSang; // độ sáng cảnh, 40 đến 100
 /** Hệ số nhân sáng của cảnh. */

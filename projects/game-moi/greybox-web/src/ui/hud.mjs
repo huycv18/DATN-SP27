@@ -319,7 +319,7 @@ export function capNhatHud(ctx, trang, giay) {
 // Dữ liệu giả cho xem-ui.html.
 const GOC = {
   met: '120 m', oxy: 287, oxyMax: 360, muc: 0, canhBao: null, nhay: 0, haoNhanh: false, binh: null, hoi: null, kg: 0, kgMax: 30, day: false,
-  thieuDash: false, dong: [], ngay: 'Ngày 2, sáng', mucTieu: 'Sửa Khoang neo', baoLoi: null, nhan: null, ria: { chu: 'Rìa: mở (F4)', canhBao: null },
+  thieuDash: false, dong: [], ngay: 'Ngày 2, sáng', mucTieu: 'Sửa Khoang hãm xoay', baoLoi: null, nhan: null, ria: { chu: 'Rìa: mở (F4)', canhBao: null },
   khu: null, nhat: [], ketThuc: null, banDo: false, canh: { y: 266 }, moCargo: true, moTen: true, moMucTieu: true, nghi: false,
   o: [
     { so: 1, ten: 'Plasma Tether', dung: true, dan: null }, { so: 2, ten: 'Drill', dung: false, dan: null },
