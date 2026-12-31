@@ -21,4 +21,11 @@ Chưa ghi.
 
 ## Art Lead
 
-Chưa ghi.
+- Xong đợt 1 Unity (commit `cf48914b`): ảnh mẫu, bảng kê hình, GLB Việt. Đang chờ việc mới từ GDM.
+- U-007: 142 ảnh web 164 ở `C:/Users/AHy/the-novent-luu-tru/mau-web-164/`, đọc `README.md` ở đó. Chưa có clip, chưa gắn tag bản 164 (`d9190519`).
+- U-307: `projects/game-moi/ban-giao/unity/hinh-130-164.md` và `.csv`. Chạy lại bằng `projects/game-moi/tools/ke-hinh-unity.py`. Chưa đưa hình nào vào Unity.
+- U-301: `C:/Users/AHy/the-novent-luu-tru/glb-viet-164/`, đọc `DOC-TRUOC-U301.md`. Chưa mở trong Unity. Ba người còn lại xuất được bằng cùng bộ script.
+- Tech Lead cần sửa `Tools/Art/export_paintings.py` (The-Novent) trước khi cắt cảnh 164, ba chỗ ghi trong `hinh-130-164.md`.
+- Vẽ bằng GPT: `art/tools/xem/ve-gpt.sh`. Cách làm, bẫy, file không được commit: `docs/ban-giao-tai-khoan/art-lead.md`.
+- Chờ Lead: mặt Maro, có cho vẽ lại ENV-26, 27, 29, 31 không.
+- Dưới Art Lead có tám phiên Art và phiên GPT, đều đang chờ, chưa giao việc.
