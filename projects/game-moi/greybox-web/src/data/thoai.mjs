@@ -14,11 +14,11 @@ const c = (ma, ten, cau) => ({ ma, ten, cau, mat: MAT[ma] });
 export const GHI_CHU_TIKKO = 'Linh dịch: trong xác Cinder có con vật quấn quanh lõi sáng. Tàu Oru gọi nó là Con Ôm Sáng.';
 export const CANH = {
   'UI-05': [ // giay: độ dài bản thu, phụ đề đi theo. lang: khoảng im sau câu, đã nằm trong bản thu
-    { ...c('VO_EMB_08', 'Trạm Ember', 'Buồng ngủ đông đã mở. Chào mừng trở lại.'), giay: 2.7 },
+    { ...c('VO_EMB_08', 'Trạm Ember', 'Bạn tỉnh rồi. Tốt quá.'), giay: 2.0 },
     { ...c('VO_EMB_09', 'Trạm Ember', 'Đang kết nối với tàu mẹ Cradle.'), giay: 2.4 },
     { ...c('VO_EMB_10', 'Trạm Ember', 'Không có tín hiệu.'), giay: 3.3, lang: 2 },
-    { ...c('VO_EMB_15', 'Trạm Ember', 'Vòi hãm hỏng. Trạm đang xoay.'), giay: 2.4 },
-    { ...c('VO_EMB_16', 'Trạm Ember', 'Việc cần làm ngay: sửa vòi hãm. Đồ ở ngoài cửa khí.'), giay: 4 },
+    { ...c('VO_EMB_15', 'Trạm Ember', 'Bộ hãm không phản hồi.'), giay: 1.2 },
+    { ...c('VO_EMB_16', 'Trạm Ember', 'Việc cần làm ngay: sửa bộ hãm. Đồ ở ngoài cửa khí.'), giay: 4.0 },
   ],
   'C1.2': [], // cảnh không chữ, dựng ở ui/man/neo.mjs
   'C1.4': [

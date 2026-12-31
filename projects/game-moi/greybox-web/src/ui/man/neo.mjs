@@ -106,7 +106,7 @@ export function dung(mo, lam = {}) {
   const tiep = laFocus(nut({ chu: 'Tiếp', phim: 'E', phimTat: true, chinh: true, lam: bam, khoa: 'tiep' }));
   tiep.dataset.space = '1';
   const hien = () => { tiep.style.visibility = ''; };
-  // Trên điện thoại nút che vòi hãm, nên chờ trạm đứng yên mới hiện (Art, GD-212). Chạm chỗ nào cũng vẫn bỏ qua được.
+  // Trên điện thoại nút che bộ hãm, nên chờ trạm đứng yên mới hiện (Art, GD-212). Chạm chỗ nào cũng vẫn bỏ qua được.
   if (laDtMay() && !cuoi) tiep.style.visibility = 'hidden';
   Object.assign(tiep.style, { position: 'absolute', right: '48px', bottom: '48px' });
   const e = el('div', 'ui-neo', [cv, tiep]);
@@ -133,4 +133,4 @@ export function dung(mo, lam = {}) {
   return e;
 }
 
-export const mau = { 'Tối ngày sửa vòi hãm': {} };
+export const mau = { 'Tối ngày sửa bộ hãm': {} };

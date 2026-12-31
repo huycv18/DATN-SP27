@@ -273,7 +273,7 @@ flowchart TD
 | Mốc | Tên | Điều kiện | Nơi | Mở gì |
 |---|---|---|---|---|
 | C1.1 | Tỉnh dậy | Bắt đầu thế giới | Ember, buồng ngủ đông KH01 | Cửa khí, Vành đai ngoài. Trang bị đầu: Plasma Tether và Mining Drill (LOCKED D-C1-16) |
-| C1.2 | Hãm xoay | Khoang hãm xoay KH04 Hoạt động | Ember | Trạm ngừng xoay, tàu ghé được. Lối vào N1, khu Ingrid (LOCKED D-C1-05). Sửa vòi hãm tốn cả buổi chiều, xong là tối: Tikko cập một cửa cập và Giờ giao thương hướng dẫn mở (chưa cần Linh, chưa cần sửa Cảng) |
+| C1.2 | Hãm xoay | Khoang hãm xoay KH04 Hoạt động | Ember | Trạm ngừng xoay, tàu ghé được. Lối vào N1, khu Ingrid (LOCKED D-C1-05). Sửa bộ hãm tốn cả buổi chiều, xong là tối: Tikko cập một cửa cập và Giờ giao thương hướng dẫn mở (chưa cần Linh, chưa cần sửa Cảng) |
 | C1.8 | Đơn đầu tiên | Giao thành công đơn hướng dẫn cho Tikko | Ember, cảng chạy tạm một dock | Tally đầu tiên, hình vẽ của Tikko, tối nào cũng bán tạm được một dock. Night Expedition khi có thêm C1.5 (LOCKED D-C1-07). Van vào danh mục Shop, mua được khi có Shop (LOCKED D-C1-03) |
 | C1.3 | Một trạm khác | Tới lối vào N1 | N1 | Vật truyện của N1 hiện ra |
 | C1.4 | Người đầu tiên | Buồng của Ingrid về tới Ember | Ember | Ingrid tỉnh ngay trong ngày và giao quest sửa Xưởng KH05 (LOCKED D-ST-05) |
@@ -302,7 +302,7 @@ Kiểu chơi mới và cách truyện đưa vào:
 
 ##### Tối ngày 1: Tikko ghé, chưa ai dịch `MVP`
 
-Sửa vòi hãm xong, cảnh chạy liền một mạch, không chữ: vòi phụt đều một loạt, bãi vỡ ngoài cửa sổ chậm dần rồi đứng yên, trời tối, đèn dock bật sáng (một dock, hai dock còn tối), một con tàu nhỏ ở ngoài xa đổi hướng về phía đèn trạm, trờ tới và gọi bằng tiếng líu ríu kèm bong bóng hình. Trạm ghi âm lại tiếng Tikko. Không bắt bay thêm chuyến, không bắt ngủ. Chỉ áp cho ngày sửa vòi hãm.
+Sửa bộ hãm xong, cảnh chạy liền một mạch, không chữ: vòi phụt đều một loạt, bãi vỡ ngoài cửa sổ chậm dần rồi đứng yên, trời tối, đèn dock bật sáng (một dock, hai dock còn tối), một con tàu nhỏ ở ngoài xa đổi hướng về phía đèn trạm, trờ tới và gọi bằng tiếng líu ríu kèm bong bóng hình. Trạm ghi âm lại tiếng Tikko. Không bắt bay thêm chuyến, không bắt ngủ. Chỉ áp cho ngày sửa bộ hãm.
 
 Trước C1.6, Tikko không nói tiếng người: không phát câu có giọng (VO_TIK_C18_0, VO_TIK_04 đến VO_TIK_10), không hiện câu chữ, chỉ có bong bóng hình. Tiếng líu ríu không lời thì được. Tàu TA02 (dân Oru vãng lai) ở các tối bán tạm theo cùng luật. Người chơi một mình, không ai giải thích hộ.
 
@@ -341,11 +341,11 @@ Cảnh đóng (cảnh của C1.9, pha Tối hoặc điểm nghỉ kế tiếp): 
 
 | Thứ tự | Cảnh | Mã | Người nói | Câu | Tiếng Anh | Kênh |
 |---|---|---|---|---|---|---|
-| 1 | UI-05, cảnh tỉnh dậy | VO_EMB_08 | Trạm Ember | Buồng ngủ đông đã mở. Chào mừng trở lại. | Cryopod open. Welcome back. | Radio |
+| 1 | UI-05, cảnh tỉnh dậy | VO_EMB_08 | Trạm Ember | Bạn tỉnh rồi. Tốt quá. | You're awake. Good. | Radio |
 | 2 | UI-05, cảnh tỉnh dậy | VO_EMB_09 | Trạm Ember | Đang kết nối với tàu mẹ Cradle. | Connecting to the Cradle. | Radio |
 | 3 | UI-05, sau đó im một nhịp | VO_EMB_10 | Trạm Ember | Không có tín hiệu. | No signal. | Radio |
-| 4 | UI-05, cảnh tỉnh dậy | VO_EMB_15 | Trạm Ember | Vòi hãm hỏng. Trạm đang xoay. | Braking jets failed. Station spinning. | Radio |
-| 4b | UI-05, cảnh tỉnh dậy | VO_EMB_16 | Trạm Ember | Việc cần làm ngay: sửa vòi hãm. Đồ ở ngoài cửa khí. | First job: repair the braking jets. Parts are outside the airlock. | Radio |
+| 4 | UI-05, cảnh tỉnh dậy | VO_EMB_15 | Trạm Ember | Bộ hãm không phản hồi. | Brakes not responding. | Radio |
+| 4b | UI-05, cảnh tỉnh dậy | VO_EMB_16 | Trạm Ember | Việc cần làm ngay: sửa bộ hãm. Đồ ở ngoài cửa khí. | First job: repair the braking jets. Parts are outside the airlock. | Radio |
 | 5 | C1.4, Ingrid tỉnh | VO_ING_01 | Ingrid | Thôi, cảm ơn để sau đi, đưa tôi cái cờ lê cái đã. | Don't thank me. Hand me the wrench. | Hộp thoại |
 | 6 | C1.4, giao quest Xưởng | VO_ING_13 | Ingrid | Vỏ thủng. Dây đứt. Máy nằm im cả. Được, vẫn cứu được. | Hull holed. Cables cut. Every machine dead. Right, it can be saved. | Hộp thoại |
 | 7 | C1.4, nộp vật liệu KH05 | VO_ING_07 | Ingrid | Trời ạ, bo mạch gì mà cháy quá nửa rồi. Thôi thôi, đưa hết đây. | This board's more than half burnt. Fine. Give me all of it. | Hộp thoại |
@@ -381,9 +381,9 @@ Mã mốc cũ giữ nguyên nghĩa. C1.10 thêm vào nhưng không bắt buộc,
 | Bản lưu đang ở | Xử lý |
 |---|---|
 | Đã bán đơn (có C1.8) | Giữ nguyên. Đã có cả C1.6 thì ghi C1.10 xong, không phát cảnh |
-| Đã sửa vòi hãm, chưa bán, Linh chưa về | Tối kế tiếp Tikko ghé, theo mạch mới |
+| Đã sửa bộ hãm, chưa bán, Linh chưa về | Tối kế tiếp Tikko ghé, theo mạch mới |
 | Linh đã về, chưa bán | Tối kế tiếp mở phiên hướng dẫn, dùng cảnh cũ (nhánh ở mục Linh đọc hình vẽ) |
-| Chưa sửa vòi hãm | Theo mạch mới |
+| Chưa sửa bộ hãm | Theo mạch mới |
 
 #### Chương 2 - Không cô độc `Sau MVP`
 
@@ -685,7 +685,7 @@ Hành vi ở cảng của từng loại tàu do gd-quan giữ.
 | 1, 2 | intro.k1 | Trái Đất đã cạn. Bạn ngủ, chờ một quê nhà mới. | Earth is spent. You sleep, waiting for a new home. | 5 |
 | 3 | intro.k2 | Rồi tàu mẹ gặp nạn. | Then the mothership met disaster. | 2 |
 | 5 | intro.k3 | Trạm Ember của bạn thoát được, nhưng mất lái. | Your station Ember got away, but with no helm. | 4 |
-| 8 | intro.k4 | Vòi hãm hỏng. Ra ngoài tìm đồ sửa, trạm mới hết xoay. | The braking jets are broken. Find parts to stop the spin. | 4,5 |
+| 8 | intro.k4 | Bộ hãm hỏng. Ra ngoài tìm đồ sửa, trạm mới hết xoay. | The braking jets are broken. Find parts to stop the spin. | 4,5 |
 
 ### 2.7 Cảnh tỉnh dậy, người vào sau, người rời phiên `MVP`
 
@@ -721,7 +721,7 @@ Người rời phiên (C2):
 - Kết mở ở chỗ hành trình tới đó để cho phần sau (log GDM dòng 92).
 - Lời hứa "tới nơi thì dựng khác đi" nằm ở cảnh kết (log GDM dòng 91).
 
-Cảnh lên đường (C5.7): động cơ chính chạy. Mỗi người vớt đứng ở khoang của mình. Vòi hãm tắt. Lantern rời theo. Một phần The Raft rời theo, Elias đứng lại ở cửa khí nhìn Wren lên xuồng. Vòng phong tỏa đã tan: tàu của thương nhân The Veyl quay lại, đứng thành hàng nhìn Ember đi. Tàu của The Kindling tỏa vào bãi vỡ, dò những buồng ngủ đông còn chạy.
+Cảnh lên đường (C5.7): động cơ chính chạy. Mỗi người vớt đứng ở khoang của mình. Bộ hãm tắt. Lantern rời theo. Một phần The Raft rời theo, Elias đứng lại ở cửa khí nhìn Wren lên xuồng. Vòng phong tỏa đã tan: tàu của thương nhân The Veyl quay lại, đứng thành hàng nhìn Ember đi. Tàu của The Kindling tỏa vào bãi vỡ, dò những buồng ngủ đông còn chạy.
 
 Cảnh ngoài bãi vỡ (C5.8), dài không quá số câu của một cảnh dài:
 1. Ember ra khỏi Glass Nebula. Lần đầu trong game màn hình có một bầu trời sao sạch, không mảnh vỡ.
@@ -880,7 +880,7 @@ Nơi phải đổi cùng lúc khi đổi truyện: [chuong-1.md](chuong-1.md), [
 | Sự kiện | Hình | Âm | Text | Ưu tiên |
 |---|---|---|---|---|
 | Tỉnh dậy (C1.1) | Buồng mở, hơi lạnh, buồng bên cạnh tắt đèn, bãi vỡ xoay ngoài cửa sổ | Báo động yếu, tiếng buồng xả khí | Dòng radio tự động của trạm | `MVP` |
-| Hãm xoay (C1.2) | Bãi vỡ ngoài cửa sổ ngừng xoay, đèn trạm sáng thêm | Tiếng vòi hãm phụt đều một loạt rồi tắt | Không | `MVP` |
+| Hãm xoay (C1.2) | Bãi vỡ ngoài cửa sổ ngừng xoay, đèn trạm sáng thêm | Tiếng vòi phụt của bộ hãm xì đều một loạt rồi tắt | Không | `MVP` |
 | Buồng ngủ đông còn chạy trong map nhánh | Đèn buồng nhịp chậm, khác hẳn buồng tắt | Nhịp bíp đều | Không | `MVP` |
 | Buồng về tới trạm (C1.4, C1.6, C2.6) | Buồng đặt cạnh buồng ngủ đông của trạm, đèn đổi màu | Tiếng khóa buồng | Cảnh 3 câu | `MVP` |
 | Đánh thức người vớt | Cùng ngày, điểm nghỉ lúc vừa về trạm: buồng mở trong trạm, nhân vật bước ra | Như C1.1, ấm hơn | Cảnh 3 câu | `MVP` |
@@ -900,7 +900,7 @@ Nơi phải đổi cùng lúc khi đổi truyện: [chuong-1.md](chuong-1.md), [
 | Không có gì ở đó (C4.6) | Màn hình khoang dẫn đường: chỗ lẽ ra có Solace là một khoảng trống. Sevra kể chuyện đảo chính bằng lời, không có cảnh hồi tưởng | Tiếng hộp ghi rè rồi tắt | Cảnh 8 câu, dòng mục tiêu trong Sổ tay đổi | `Sau MVP` |
 | Hộ tống (C5.1) | Kén của Sevra có đèn tín hiệu riêng, khác buồng ngủ đông | Tiếng thở của cô qua sóng | Lời radio một dòng | `Sau MVP` |
 | Tọa độ thật (C5.6) | Màn hình khoang dẫn đường: một điểm sáng lên trên bản đồ thật | Nhạc chủ đề vào khẽ | Cảnh 3 câu | `Sau MVP` |
-| Lên đường (C5.7) | Vòi hãm tắt, hàng tàu The Veyl đứng nhìn | Động cơ chính | Cảnh 8 câu | `Sau MVP` |
+| Lên đường (C5.7) | Bộ hãm tắt, hàng tàu The Veyl đứng nhìn | Động cơ chính | Cảnh 8 câu | `Sau MVP` |
 | Ngoài bãi vỡ (C5.8) | Bầu trời sao sạch, lần đầu trong game không có mảnh vỡ | Nhạc chủ đề đủ bài | Cảnh 8 câu, màn hình tên | `Sau MVP` |
 
 - Yêu cầu cho gd-ux: hộp thoại 2 dòng có tên và chân dung người nói, dòng radio ở mép màn hình, lời bong bóng trên đầu nhân vật, Sổ tay có ba phần (mục tiêu, mốc đã xong, vật manh mối), dấu báo có cảnh chờ ở nhân vật.
@@ -1200,8 +1200,8 @@ Chữ hoa trong cột cách đọc chỉ phần nhấn. Cột này dùng nội b
 | Mã | Dòng | Loại |
 |---|---|---|
 | SO_C1_1_TT | Tỉnh dậy trên Ember. Trạm đang xoay giữa bãi vỡ. | Tóm tắt |
-| SO_C1_2_MT | Ra ngoài gom vật liệu, sửa vòi hãm. | Mục tiêu |
-| SO_C1_2_TT | Vòi hãm chạy lại. Ember đứng yên rồi. | Tóm tắt |
+| SO_C1_2_MT | Ra ngoài gom vật liệu, sửa bộ hãm. | Mục tiêu |
+| SO_C1_2_TT | Bộ hãm chạy lại. Ember đứng yên rồi. | Tóm tắt |
 | SO_C1_3_MT | Tới xác trạm gần đó: Station Cinder. | Mục tiêu |
 | SO_C1_3_TT | Tìm thấy Station Cinder, một trạm con đã vỡ. | Tóm tắt |
 | SO_C1_4_MT | Kéo buồng còn sáng đèn ở Cinder về Ember. | Mục tiêu |

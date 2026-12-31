@@ -20,6 +20,11 @@ export function createMay(ac, { ngau = Math.random } = {}) {
   const tong = nut(chan, 0);
   const nen = nut(tong); // mọi thứ trừ giọng nói, hạ xuống khi có người nói
   const duong = { nhac: nut(nen), hieuUng: nut(nen), canhBao: nut(nen), giong: nut(tong) };
+  // Nhạc phim (GD-207) theo thanh Nhạc nhưng không qua 'nen': tự nhường giọng bằng đường cong (phim-nhac.mjs), khỏi hạ hai lần.
+  const thanhPhim = nut(tong);
+  const locPhim = ac.createBiquadFilter?.();
+  locPhim?.connect(thanhPhim);
+  duong.nhacPhim = nut(locPhim ?? thanhPhim);
 
   const kho = new Map(); // tên âm -> [{ ten, dem, tu, toi }]
   let tieng = []; // đang kêu: { ten, uu, luc, lap, nguon, g }
@@ -66,7 +71,8 @@ export function createMay(ac, { ngau = Math.random } = {}) {
   function datMuc(moi) {
     const m = { ...MUC_MAC_DINH, ...moi };
     ve(tong.gain, he(m.tong) * BU_TONG, 0.02);
-    for (const [ten, g] of Object.entries(duong)) ve(g.gain, he(m[ten]), 0.02);
+    for (const [ten, g] of Object.entries(duong)) if (ten !== 'nhacPhim') ve(g.gain, he(m[ten]), 0.02);
+    ve(thanhPhim.gain, he(m.nhac), 0.02);
   }
   datMuc({});
 
@@ -89,7 +95,7 @@ export function createMay(ac, { ngau = Math.random } = {}) {
       }));
     },
     co: (ten) => kho.has(ten),
-    ngat: (ten) => { for (const t of tieng.filter((t) => t.ten === ten)) tat(t, 0.03); },
+    ngat: (ten, mo = 0.03, sau = 0) => { for (const t of tieng.filter((t) => t.ten === ten)) if (sau) { bo(t); t.nguon.stop(ac.currentTime + sau); } else tat(t, mo); }, // sau: để nguyên tiếng, chỉ hẹn giờ dừng
     /** Phát một tiếng. ban: số thứ tự hay danh sách để bốc ngẫu nhiên, bỏ trống thì bốc mọi bản. muc, cao: nhân thêm. */
     phat(ten, { ban, muc = 1, cao = 1, thay, tre = 0, phia = 0 } = {}) { // tre: giây, hoãn tiếng cho khỏi chồng đầu. phia: -1 trái tới 1 phải
       const a = AM[ten];
@@ -156,7 +162,7 @@ export function createMay(ac, { ngau = Math.random } = {}) {
     soTieng: () => tieng.length,
     dangKeu: () => tieng.map((t) => t.ten),
     /** Đường của nhạc nền (GD-140), thanh Nhạc trong Cài đặt chỉnh ở đây. */
-    ac, duongNhac: duong.nhac,
+    ac, duongNhac: duong.nhac, nhacPhim: { muc: duong.nhacPhim.gain, loc: locPhim?.frequency },
     /** Nút cuối cùng, để trang nghe thử gắn máy đo. */
     ngoRa: chan,
   };

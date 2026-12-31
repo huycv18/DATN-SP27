@@ -47,7 +47,7 @@ Sim 23/12/2026 trên bộ số chương 1, một người trung bình: giao 20 �
 | KH01 | Buồng ngủ đông và khu hồi sức | Ngủ sang ngày, lưu. Nơi người được cứu tỉnh lại | Có sẵn | Hoạt động | 1 | MVP |
 | KH02 | Cửa khí | Xuất phát và về, bơm Oxy bằng tay (T39) | Có sẵn | Hoạt động | 1 | MVP |
 | KH03 | Kho | Chỗ chứa chung, tìm và lọc đồ | Có sẵn | Hoạt động | 1 | MVP |
-| KH04 | Khoang hãm xoay | Sửa vòi hãm cho Ember hết xoay, việc sửa đầu tiên | Có sẵn | Hỏng | 1 | MVP |
+| KH04 | Khoang hãm xoay | Sửa bộ hãm cho Ember hết xoay, việc sửa đầu tiên | Có sẵn | Hỏng | 1 | MVP |
 | KH05 | Xưởng | Tinh chế, chế, nâng cấp | Kỹ sư | Hỏng | 1 | MVP |
 | KH06 | Khoang liên lạc | Shop, liên lạc, phát lời gọi để có thêm tàu tới cảng | Thông dịch viên | Hỏng | 1 | MVP |
 | KH07 | Cảng | Chuẩn bị menu và mở Giờ giao thương. Có Fabricator, khu bảo trì, 3 dock | Thông dịch viên | Hỏng. Chạy tạm một dock từ lúc KH04 xong (B12b) | 1 | MVP |

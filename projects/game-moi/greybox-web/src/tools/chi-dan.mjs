@@ -196,7 +196,7 @@ export function createChiDan(ctx) {
         if (!((!tran || CUA_TRAN.has(b.id)) && (!b.sau || hoc[b.sau]) && b.khi(s))) continue;
         const ma = b.chu?.(s) ?? b.id;
         if (CHU[ma] || (mayTinh && CHU_MAY[ma])) { chon ??= b; continue; }
-        luc[b.id] = (luc[b.id] ?? 0) + dt;
+        if (b.id !== 'tut.t65' || !chon) luc[b.id] = (luc[b.id] ?? 0) + dt; // viền Sổ tay ẩn khi có câu thì chưa tính giờ
         if (luc[b.id] >= (b.giay ?? b.bo ?? Infinity)) {
           if (b.id === 'tut.t65') xongHinhTikko(ctx);
           else hoc[b.id] = 1;

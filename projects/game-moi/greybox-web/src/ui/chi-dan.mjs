@@ -54,6 +54,7 @@ export function taoThanh() {
       for (const k of ['oxy', 'mat']) goc.style?.setProperty(`--goiy-${k}`, mo?.phim?.[k] ?? 0); // đoạn Oxy vừa mất (tut.t31)
     }
     e.hidden = !mo?.ma;
+    if (goc) goc.dataset.goiyCau = ''; // đang có câu thì viền Sổ tay chờ (câu thường nói về nút khác)
     if (!mo?.ma) { cu = ''; return; }
     e.dataset.o = o;
     e.classList.toggle('canh', mo.canh);
@@ -63,6 +64,7 @@ export function taoThanh() {
     const dungCham = !laMayTinh(kieu, trang);
     const phimO = phimTheo(mo.phim, kieu, manCham);
     if (mo.ma === 'tut.t01' && dungCham) e.hidden = true; // GD-205: màn chạm đã có ô nhiệm vụ và vệt sáng nói thay
+    if (goc && !e.hidden) goc.dataset.goiyCau = '1';
     const s = JSON.stringify([mo.ma, phimO, dungCham]);
     if (s === cu) return;
     cu = s;

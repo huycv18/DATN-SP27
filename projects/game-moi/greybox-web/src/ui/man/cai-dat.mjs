@@ -1,5 +1,6 @@
 // UI-51 Cài đặt bản 3 (ux-tung-man.md U2.17): bốn trang, một cột ở giữa màn, một câu giải thích cho dòng đang chọn.
 // Mọi mục đổi thẳng ở đây và tự lưu theo máy. Bản web chưa đổi phím được. Nhạc chưa có nên chưa hiện thanh kéo.
+import { BAT, GHI_CONG } from '../../data/phim-mo-dau.mjs';
 import { el, thanhDay, phimDay, phim, dongChinh, nutX } from '../bo.mjs';
 import { bienCss, CO } from '../mau.mjs';
 import { nenMenu } from '../hinh-vat.mjs';
@@ -9,6 +10,10 @@ import { phimTach, veLai, laFocus } from './chung.mjs';
 import { laDtMay, dungCaiDat } from '../man-dt.mjs';
 
 export const id = 'cai-dat';
+
+// Nhạc phim mở đầu dùng giấy phép CC BY: bật phim thì phải có dòng ghi công (trang Âm thanh).
+let coPhim = BAT;
+export const datPhim = (bat) => { coPhim = bat; };
 
 // Cỡ giao diện phóng chữ và nút. Lề, vị trí và canvas giữ nguyên, nên không màn nào lệch chỗ.
 const PHONG_TO = /^--ui-co-(ten|panel|chu|phu|nho-nhat|nut)$/;
@@ -95,7 +100,7 @@ export function dung(mo, lam = {}) {
   if (laDtMay()) { // màn chạm (GD-154): cùng mục và cùng phép đổi, không có bảng phím
     const goc = dungCaiDat({
       muc: muc.map((m) => (m.id === 'giu' ? { ...m, ds: m.ds.map(([k, v]) => [k, v.replace('phím', 'nút')]) } : m)),
-      trang: n, cacTrang: TRANG.map((t) => t.ten), nen, he: coGiaoDien,
+      trang: n, cacTrang: TRANG.map((t) => t.ten), nen, he: coGiaoDien, ghiCong: n === 1 && coPhim ? GHI_CONG : null,
     }, { trang: (i) => { trang = i; veLai(goc, dung({}, lam)); }, doi: sangNen, dong: lam.dongCaiDat });
     return goc;
   }
@@ -139,6 +144,7 @@ export function dung(mo, lam = {}) {
       })),
       el('section', 'khung', [hang, TRANG[n].bangPhim && el('div', 'bang-hai-cot', phimTach().map(([p, viec]) => el('div', null, [phim(p), el('span', null, viec)])))]),
       giai,
+      n === 1 && coPhim && el('p', 'giai', GHI_CONG),
     ]),
     thanhDay([
       el('span', 'nhom-phim', [phimDay({ phim: 'Q', lam: () => doiTrang(n - 1) }), phimDay({ phim: 'E', chu: 'Đổi trang', lam: () => doiTrang(n + 1) })]),

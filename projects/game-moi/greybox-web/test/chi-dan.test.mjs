@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { CHU, CHU_CHAM, CHU_MAY, PHIM } from '../src/data/chi-dan.mjs';
 import { BUOC, createChiDan, vongSang } from '../src/tools/chi-dan.mjs';
 import { taoThanh, tachChu, veDich } from '../src/ui/chi-dan.mjs';
+import { KIEU } from '../src/ui/kieu.mjs';
 import { createCamera, datRong, RONG_CHUAN } from '../src/core/camera.mjs';
 
 const DAU_HIEU = ['tut.t02', 'tut.t03', 'tut.t04', 'tut.t07', 'tut.t11', 'tut.t38', 'tut.t12', 'tut.t21', 'tut.t31', 'tut.t61', 'tut.t64', 'tut.t65', 'demo.run'];
@@ -224,6 +225,32 @@ test('GD-189: T65 bay một lượt, giữ viền qua các màn rồi hết gi�
   ctx.game.flags = {};
   cd.goi('sotay', 9);
   assert.ok(!co(cd.goi('tram', 10), 'tut.t65'));
+});
+
+test('viền Sổ tay chờ câu chỉ dẫn tắt, giờ đọc của viền cũng chờ', () => {
+  const ctx = gia();
+  Object.assign(ctx.game, { where: 'station', day: 3, phase: 'morning', milestones: { 'C1.8': 1 } });
+  const cd = createChiDan(ctx);
+  let t = 0;
+  let mo = cd.goi('tram', t);
+  assert.equal(mo.ma, 'tut.t32'); // "Chạm nút Bản đồ"
+  assert.equal(mo.bayHinh, true); // tờ hình vẫn bay ngay
+  while (mo?.ma && t < 40) mo = cd.goi('tram', (t += 0.5));
+  assert.ok(!mo.ma && co(mo, 'tut.t65'), 'câu tắt thì viền còn đó để hiện');
+  assert.equal(ctx.game.flags.daHoc['tut.t65'], undefined);
+
+  const goc = { dataset: {}, classList: { contains: () => false }, querySelectorAll: () => [] };
+  globalThis.document = { createElement: () => ({ ownerDocument: { documentElement: goc }, dataset: {}, classList: { toggle() {} }, setAttribute() {}, replaceChildren() {}, append() {} }), createTextNode: (x) => x };
+  try {
+    const thanh = taoThanh();
+    thanh.capNhat({ ma: 'tut.t32', hieu: ['tut.t65'], phim: {} }, 'tram');
+    assert.equal(goc.dataset.goiyCau, '1');
+    thanh.capNhat({ ma: null, hieu: ['tut.t65'], phim: {} }, 'tram');
+    assert.equal(goc.dataset.goiyCau, '');
+  } finally {
+    delete globalThis.document;
+  }
+  assert.match(KIEU, /:not\(\[data-goiy-cau="1"\]\) \[data-khoa="Sổ tay"\],\s*html[^{]*\.dt-tram button:nth-child\(1\)\{outline:/);
 });
 
 test('GD-189: dấu bay chỉ trên nút ban đầu, gỡ sau 1,2 giây hoặc khi hết bước', () => {
