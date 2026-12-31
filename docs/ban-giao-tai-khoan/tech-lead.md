@@ -56,17 +56,17 @@ Script ở `projects/game-moi/greybox-web/tools/ban/`. Đặt `BAN_TAM` là thư
 
 ```bash
 export BAN_TAM=C:/<thư mục tạm>
-bash $B/cat.sh 164 163 "<lời báo 1>|<lời báo 2>" <mã commit đủ> > $BAN_TAM/cat164-ra.txt 2>&1
+bash $B/cat.sh 165 164 "<lời báo 1>|<lời báo 2>" <mã commit đủ> > $BAN_TAM/cat165-ra.txt 2>&1
 ```
 
 Đã chạy thử trọn quy trình bằng đúng bộ script này ngày 2026-12-31 trên `main` ở `b3d4f170` (chưa có các nhánh trên): 1038 test đạt, selftest 36 đạt, mọi lượt chơi thử đạt, 465 file.
 
-Script tự làm: chép cây sạch từ commit, chạy test và selftest, gom gói, quét lộ thông tin, dựng `web164/DATN-SP27/choi` và `thu-164.html`, chơi thử hơn mười lượt trên gói. Xong khi dòng cuối bắt đầu bằng `{"diaChi"` và cả file không có `RỚT`, `HẾT GIỜ`, `DỪNG`.
+Script tự làm: chép cây sạch từ commit, chạy test và selftest, gom gói, quét lộ thông tin, dựng `web165/DATN-SP27/choi` và `thu-165.html`, chơi thử hơn mười lượt trên gói. Xong khi dòng cuối bắt đầu bằng `{"diaChi"` và cả file không có `RỚT`, `HẾT GIỜ`, `DỪNG`.
 
-5. **Đo tốc độ khung** so với bản trước: `"$N" $B/khung161.mjs projects/game-moi/tools/am-thanh/edge.mjs $BAN_TAM/gom-163 $BAN_TAM/gom-164`.
-6. **Ghi lời báo:** chép `$BAN_TAM/bt-164.json` đè `greybox-web/artifact/ban-tin.json`, commit "Bản 164: lời báo bản mới".
+5. **Đo tốc độ khung** so với bản trước: `"$N" $B/khung161.mjs projects/game-moi/tools/am-thanh/edge.mjs $BAN_TAM/gom-164 $BAN_TAM/gom-165`.
+6. **Ghi lời báo:** chép `$BAN_TAM/bt-165.json` đè `greybox-web/artifact/ban-tin.json`, commit "Bản 165: lời báo bản mới".
 7. **Báo GDM "xong hết"** gồm: mã commit gốc gói, mã cây (dòng `cây` trong file ra), giờ gom, số test, số file (trần 512), danh sách thêm, sửa, xóa so với bản trước, đường dẫn gói `choi/`.
-8. GDM đăng và báo đã lên thì chép `thu-164.html` đè file HTML trong thư mục `The Novent Demo` trên Desktop, `cmp` để chắc trùng.
+8. GDM đăng và báo đã lên thì chép `thu-165.html` đè file HTML trong thư mục `The Novent Demo` trên Desktop, `cmp` để chắc trùng.
 
 | Script | Kiểm gì |
 |---|---|
@@ -77,29 +77,31 @@ Script tự làm: chép cây sạch từ commit, chạy test và selftest, gom g
 | `moi160`, `bom161` | Người chơi mới, Oxy cạn rồi về trạm bơm |
 | `k157`, `rieng`, `am-html` | Menu và giọng, gói `choi/`, tiếng trong bản một file |
 | `moi163` | Xem trọn phim rồi đi tới trạm, Bỏ qua, mạng chậm, bản lưu cũ |
+| `tai164` | Màn tải ở năm cỡ, đổi cỡ lúc đang tải, lúc chưa có hình. Chạy tay khi sửa `#tai` |
 | `dv161`, `ghep-anh.py` | Chụp dấu chỉ về theo từng hướng, ghép nhiều ảnh thành một tờ |
 
 Lượt nào gọi thẳng `xuatPhat` thì bỏ qua cảnh ra cửa. Hai lượt `moi160` và `bom161` bấm nút thật, đã bắt được lỗi kẹt ở Cửa khí của bản 162, đừng bỏ.
 
 ## 4. Đang dở
 
-**Bản 163 đã lên hai link ngày 2026-12-31** (phim mở đầu, bộ hãm, viền Sổ tay). Gốc gói `906fbaff`, trên `main` là `108f81c5` cộng `c47d6f6d`. File HTML ở Desktop đã thay bằng bản 163.
+**Bản 164 đã cắt xong ngày 2026-12-31** (GD-221: màn tải phủ kín màn, tranh mới). Gốc gói `8c6428c2`, trên `main` là `d0b0343d` cộng `d9190519`. GDM đăng, xem dòng mới nhất trong `projects/game-moi/DECISIONS.md`. Lên rồi thì chép `goi/thu-164.html` trong thư mục lưu trữ đè file HTML ở Desktop. Bản 163 trước đó có phim mở đầu, gốc gói `906fbaff`.
 
 **Nhánh:** mọi nhánh Dev đã vào `main`. Còn `gd207-mo-dau` (`8f70b54a`, khung phim cũ, bỏ được) và `luu/main-cu-2026-12-24` (bản lưu cũ, giữ). Không Dev nào còn việc chạy, mọi worktree sạch.
 
 **Không có câu hỏi nào đang chờ Lead** ngoài việc thử trên iPhone thật và nghe tiếng trong game.
 
-**Việc cho bản 164, chưa giao ai:**
+**Việc cho bản 165, chưa giao ai:**
 
 | Việc | Ghi chú |
 |---|---|
-| GD-220, gộp bớt file trong gói | 163 có 504 file, trần 512. Làm trước khi thêm hình |
+| GD-220, gộp bớt file trong gói | 164 có 499 file, trần 512. Chỉ cần làm khi thêm nhiều hình |
+| Màn 16:10 còn hai dải đen mỏng ở cả game | Khung game thấp nhất là 16:9 (`src/ui/khung.mjs`), nới ra phải soát lại bố cục mọi màn |
 | GD-219, chỗ xem lại phim mở đầu | Phim chỉ chiếu khi tạo thế giới mới |
 | Nút Bỏ qua chưa ăn trong 0,4 giây đầu cảnh 1 | Màn chờ còn đang mờ dần |
 | Hình `canh/mon` thấy từ bến chưa vào gói bến | Mạng 3G về trạm sớm còn chờ khoảng 22 giây |
 | Nhãn "Về trạm", "Nhặt" trên canvas trùng nút lớn ở điện thoại | Nhỏ |
 
-**File ngoài repo** (gói 162 và 163 để so, nhạc gốc, mẫu giọng, video duyệt): thư mục `the-novent-luu-tru/tech-lead` trong thư mục người dùng trên máy, danh sách ở `DANH-SACH.md` trong đó. Cắt bản 164 thì chép `goi/gom-163` vào `BAN_TAM` trước.
+**File ngoài repo** (gói 162 tới 164 để so, nhạc gốc, mẫu giọng, video duyệt): thư mục `the-novent-luu-tru/tech-lead` trong thư mục người dùng trên máy, danh sách ở `DANH-SACH.md` trong đó. Cắt bản 165 thì chép `goi/gom-164` vào `BAN_TAM` trước.
 
 ## 5. Bẫy đã gặp
 
@@ -119,3 +121,4 @@ Lượt nào gọi thẳng `xuatPhat` thì bỏ qua cảnh ra cửa. Hai lượt
 - Màn đang mở làm `ctx.debug.paused` bật. Cảnh nào chạy bằng mô phỏng thì phải chạy tiếp khi cờ này bật, nếu không sẽ đứng hình.
 - Hình trong gói điện thoại nhỏ hơn hình gốc. Cắt khung từ dải hình thì lấy `img.width`, không gõ cứng cỡ gốc.
 - Test đọc file ngoài `projects/game-moi` thì thêm đường dẫn đó vào lệnh `git archive` ở `cong-toi.sh` và `goi-nhanh.sh`.
+- `index.html` cũng bị cổng soi màu viết thẳng: màu mới khai ở dòng `:root`. Đổi file này thì chạy trọn bộ test trước khi cắt.
