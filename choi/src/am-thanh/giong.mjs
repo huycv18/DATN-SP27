@@ -2,7 +2,7 @@ export const NHOM={oxyThap:['VO_EMB_03','VO_EMB_04','VO_EMB_05'],oxyCan:['VO_EMB
 function doc(ma,canh,nhom,cach){thoi();const am=kho.get(ma);if(!am||cam())return;const cau=dang={canh,nhom};giai(am)
 .then((dem)=>{if(dang===cau)cau.tat=may().noi(dem,cach);})
 .catch((err)=>{console.warn(`Giọng ${ma} không mở được: ${err.message}`);if(dang===cau)dang=null;});}
-return{nap(){dangTai??=Promise.resolve().then(layGoi)
+return{dangDoc:ban,nap(){dangTai??=Promise.resolve().then(layGoi)
 .then((g)=>{kho=new Map(g.am.map((a)=>[a.ten,a.file[0].am]));})
 .catch((err)=>console.warn(`Không có giọng đọc: ${err.message}`));return dangTai;},canh(ds){const khoa=ds.join(' ');if(khoa!==khoaCanh){if(!kho&&khoa)return;khoaCanh=khoa;if(dang?.canh)thoi();hang=[...ds];}
 if(hang.length&&!(dang?.canh&&ban()))doc(hang.shift(),true);},ghe(ma){if(!kho||khoaCanh||ban())return false;doc(ma,false,'ghe',{muc:MUC_GHE,ha:false});return true;},ngan(nhom){if(!kho||khoaCanh)return false;const luc=gio();if(luc -(lucNhom.get(nhom)??-Infinity)<CACH_NHOM)return false;if(ban()&&!(nhom==='oxyCan'&&dang.nhom!=='oxyCan'))return false;const chon=NHOM[nhom].filter((ma)=>ma!==banCuoi.get(nhom));const ma=chon[Math.floor(ngau()*chon.length)];lucNhom.set(nhom,luc);banCuoi.set(nhom,ma);doc(ma,false,nhom);return true;},};}
