@@ -111,7 +111,7 @@ Không mang G14b (đổi hàng cũ trong bản lưu web): bản Unity chưa có 
 | U-304 | Scrapmaw 3D hai phase, rời tổ, chết | GD-163, 167, 169 | L |
 | U-305 | Driftlife chuyển động mượt | GD-149, 162 | M |
 | U-306 | Bóng theo dáng thật, chớp trúng đòn, hiệu ứng, nền và mép màn tối dần theo quãng cách trạm | GD-143, 165, 173, 179 | M |
-| U-307 | Tranh mới và tranh đổi từ 130 tới 164: đưa sang 207, thay 20, gỡ 38 | `ban-giao/unity/hinh-130-164.csv` | M |
+| U-307 | Tranh mới và tranh đổi từ 130 tới 164: đưa sang 207, thay 20, gỡ 38. **Phần Art xong 2026-12-31**, hình xếp sẵn ở `the-novent-luu-tru/hinh-unity-164`, Tech Lead nhập theo từng gói | `ban-giao/unity/hinh-130-164.csv` | M |
 | U-308 | Tiếng, giọng, nhạc mới | GD-145, 153, 198, 207 | M |
 | U-309 | Kịch bản camera, chỉ lấy phần PC | GD-184 | S |
 
