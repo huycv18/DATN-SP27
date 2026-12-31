@@ -1,5 +1,7 @@
 # Lời kể phim mở đầu, ba bản theo nghiên cứu (GD-207)
 
+**KHÔNG DÙNG.** Lead chốt lời theo nháp của mình 2026-12-31, lời đúng ở `phim-ban-2.md`, mục "Sáu câu kể". Giữ để tra.
+
 PROPOSED, gd-story 2026-12-31, theo luật ở `nghien-cuu-mo-dau.md`. Chưa đổi `strings.tsv`. Bản trước nghiên cứu để so: `loi-ke-phim-3-ban.md`.
 
 **Nghiêng về bản A.** `/` nghỉ 0,5 giây, `//` nghỉ 1 giây. Cảnh 4 và 7 không lời.
