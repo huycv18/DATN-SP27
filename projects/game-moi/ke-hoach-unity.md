@@ -101,7 +101,7 @@ Không mang G14b (đổi hàng cũ trong bản lưu web): bản Unity chưa có 
 |---|---|---|---|
 | U-201 | Phim mở đầu tám cảnh, phụ đề tách lớp, bỏ qua, xem lại | GD-207, 219 | L |
 | U-202 | Màn tải tranh C, chuyển cảnh ra vào trạm, cửa tròn | GD-208, 216, 221 | M |
-| U-203 | Toàn bộ lời thoại và chữ mới | GD-175, 218 | M |
+| U-203 | **Đã gộp 2027-01-01**, còn bong bóng hình Tikko, hình vẽ trong Sổ tay, nối bảng TempPort (làm sau U-207). Toàn bộ lời thoại và chữ mới | GD-175, 218 | M |
 | U-204 | Ô nhiệm vụ có danh sách vật liệu, vệt sáng chỉ đường, dạy bắn, bớt câu hướng dẫn, nút Bản đồ và các nút đầu màn nền kem như web | GD-181, 205, 206, 209 | L |
 | U-205 | **Đã gộp 2027-01-01**, còn góc vàng ở 25% phải nét đứt và nháy, vạch ngắm cho tay cầm. HUD buổi trong ngày, quãng cách tới trạm, dấu về trạm, kim neon, hình cảnh báo Oxy ở 50%, 25%, 10% (HUD-21) | GD-178, 179, 210, 213 | M |
 | U-205b | **Đã gộp 2027-01-01.** Sửa năm chỗ HUD lệch web: bốn góc nét đứt nháy ở 25%, nền cho chữ "Oxy thấp", ô dụng cụ chưa chọn, bỏ vòng cam chỗ tương tác, thẻ tên phòng đúng font | GD-210 | S |
