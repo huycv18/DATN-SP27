@@ -1,6 +1,8 @@
-// moi163.mjs <gói> <ảnh ra> <edge.mjs> <750|1920> <xem|boqua|luu162|caidat> [thư mục greybox-web bản 162]
+// moi163.mjs <gói> <ảnh ra> <edge.mjs> <750|1920> <xem|boqua|luu162|caidat|tungcanh|mangcham> [thư mục greybox-web bản 162]
 // Đi đường người mới trên GÓI bằng chuột, chạm, phím thật (DevTools Input): thế giới mới, phim, tỉnh dậy, Cửa khí, Sẵn sàng, ra ngoài, về trạm.
 // boqua: bấm Bỏ qua ở cảnh 2. luu162: tạo ván bằng bản 162 rồi mở bằng gói này, phim không được chiếu.
+// tungcanh: tám ván mới, mỗi ván tới cảnh n rồi Bỏ qua; cuối cùng tải lại và Chơi tiếp, không được thấy phim.
+// mangcham: bóp mạng 4 Mbps, trễ 300 ms; mỗi cảnh chỉ hiện khi mọi hình của nó đã về.
 // caidat: mở Cài đặt từ Home, trang Âm thanh, soi dòng ghi công nhạc ở cuối trang.
 import { createServer } from 'node:http'; import { readFileSync, existsSync, writeFileSync, mkdirSync } from 'node:fs'; import { join, extname, resolve } from 'node:path'; import { pathToFileURL } from 'node:url';
 const [, , G, RA, EDGE, Ws, CHE, CU] = process.argv;
@@ -14,7 +16,7 @@ const may = createServer((q, s) => { const p = decodeURIComponent(q.url.split('?
 await new Promise((r) => { may.listen(0, '127.0.0.1', r); });
 let rot = 0; const ghi = (d, t, x = '') => { if (!d) rot++; console.log(d ? 'ĐẠT' : 'RỚT', co, t, x); };
 const e = await moEdge(W, H, ['--autoplay-policy=no-user-gesture-required']);
-const het = setTimeout(() => { console.log('HẾT GIỜ', co); e.dong(); process.exit(2); }, 270000);
+const het = setTimeout(() => { console.log('HẾT GIỜ', co); e.dong(); process.exit(2); }, 450000);
 const anh = async (n) => writeFileSync(join(ra, `${co}-${n}.png`), await e.chup());
 const js = (x) => e.chay(x);
 const cham = async (type, x, y) => e.lenh('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
@@ -54,8 +56,51 @@ try {
   await e.lenh('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: dt ? 3 : 1, mobile: dt });
   if (dt) await e.lenh('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
   await e.lenh('Page.addScriptToEvaluateOnNewDocument', { source: "window.__loi=[];addEventListener('error',(e)=>{if(e.message)__loi.push(e.message)});addEventListener('unhandledrejection',(e)=>__loi.push(String(e.reason)))" });
+  if (CHE === 'mangcham') await e.lenh('Page.addScriptToEvaluateOnNewDocument', { source: "window.__anh=[];window.Image=class extends Image{constructor(...a){super(...a);__anh.push(this)}}" });
   await mo();
-  if (CHE === 'caidat') {
+  if (CHE === 'tungcanh') {
+    const goc0 = `http://127.0.0.1:${may.address().port}`;
+    const batDau = async () => {
+      await e.toi('about:blank'); await e.lenh('Storage.clearDataForOrigin', { origin: goc0, storageTypes: 'all' }); await mo();
+      await bam('/Bắt đầu/', 900); await bam('/^(Enter)?\\s*Bắt đầu$/', 300);
+    };
+    const canhNay = () => js("+(document.querySelector('.ui-phim')?.dataset.canh??0)");
+    for (let n = 1; n <= 8; n++) {
+      await batDau();
+      for (let i = 0; i < 100 && (await canhNay()) < n; i++) { if ((await canhNay()) >= 1) await bamDiem(W / 2, H / 2); await e.ngu(450); }
+      const o = await canhNay(), t1 = Date.now(); let nutBo = null; // màn chờ còn mờ dần thì nút chưa bấm được
+      while (!nutBo && Date.now() - t1 < 4000) nutBo = (await bam('/Bỏ qua/', 1500)) ?? (await e.ngu(150), null);
+      const tre = Date.now() - t1 - 1500;
+      const dong_ = !(await coPhim()), vao = await vaoTram(), loi = await js('__loi');
+      ghi(o === n && !!nutBo && dong_ && vao && !loi.length, `Bỏ qua ở cảnh ${n}`, JSON.stringify({ o, nutBo, tre, dong: dong_, vao, loi }).slice(0, 200));
+    }
+    await e.ngu(2000); await mo();
+    ghi(!!(await bam('/Tiếp tục|Chơi tiếp/', 1500)), 'tải lại có nút chơi tiếp');
+    let thay_ = false; for (let i = 0; i < 12; i++) { thay_ ||= await coPhim(); await e.ngu(400); }
+    ghi(!thay_ && !!(await js('!!greybox.ctx.game')), 'vào ván cũ không thấy phim'); await anh('van-cu');
+  } else if (CHE === 'mangcham') {
+    const { CANH } = await import(pathToFileURL(join(goi, 'src/render/phim-ve.mjs')).href);
+    const dau = (u) => `${u.length}:${u.slice(-60)}`, chuKy = {}; // tên hình phim -> dấu của data URL trong gói
+    for (let k = 1; k <= 8; k++) for (const [ten, u] of Object.entries(JSON.parse(readFileSync(join(goi, `anh/phim-${k}.json`), 'utf8')))) chuKy[ten] = dau(u);
+    await bam('/Bắt đầu/', 900);
+    await e.lenh('Network.enable'); await e.lenh('Network.emulateNetworkConditions', { offline: false, latency: 300, downloadThroughput: 500000, uploadThroughput: 500000 });
+    await bam('/^(Enter)?\\s*Bắt đầu$/', 300);
+    const t0 = Date.now(), thayCanh = new Set(); let cho1 = false;
+    for (let i = 0; i < 60 && !(await coPhim()); i++) await e.ngu(200);
+    while (await coPhim() && Date.now() - t0 < 150000) {
+      const [n, da] = await js("[+(document.querySelector('.ui-phim')?.dataset.canh??0), __anh.filter((i)=>i.src.startsWith('data:')&&i.complete&&i.naturalWidth).map((i)=>i.src.length+':'+i.src.slice(-60))]");
+      if (!n && !cho1) { cho1 = true; await anh('cho-canh-1'); }
+      if (n && !thayCanh.has(n)) {
+        thayCanh.add(n);
+        const co_ = new Set(da), thieu = CANH[n].anh.filter((ten) => !co_.has(chuKy[ten]));
+        ghi(!thieu.length, `cảnh ${n} hiện khi hình đã về đủ`, `${CANH[n].anh.length} hình của cảnh, thiếu ${thieu.length} ${thieu.join(' ')}, giây ${((Date.now() - t0) / 1000).toFixed(1)}`);
+        await anh(`cham-${n}`);
+      }
+      await e.ngu(200);
+    }
+    ghi(thayCanh.size === 8, 'mạng chậm vẫn xem đủ 8 cảnh', `${thayCanh.size} cảnh, ${((Date.now() - t0) / 1000).toFixed(0)} giây`);
+    const loi = await js('__loi'); ghi(!loi.length, 'lỗi trang', JSON.stringify(loi).slice(0, 300));
+  } else if (CHE === 'caidat') {
     ghi(!!(await bam('/Cài đặt/', 1500)), 'mở Cài đặt'); ghi(!!(await bam('/^Âm thanh/', 1200)), 'trang Âm thanh');
     const co = await js(`(()=>{const x=[...document.querySelectorAll('.ghi-cong, p.giai')].find((x)=>x.textContent.startsWith("'The Great Sea'"));if(!x)return false;x.scrollIntoView({block:'end'});const r=x.getBoundingClientRect();return r.width>0&&r.bottom<=innerHeight+1&&!x.parentElement.lastElementChild.isSameNode(x)?'không ở cuối':true})()`);
     await e.ngu(500); ghi(co === true, 'dòng ghi công ở cuối trang', String(co)); await anh('ghi-cong');
