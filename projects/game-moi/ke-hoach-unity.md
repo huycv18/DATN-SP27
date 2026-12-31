@@ -74,7 +74,7 @@ Cỡ: S là một việc gọn, M là vài file trong một module, L là chạm
 | U-102 | **Đã gộp 2026-12-31.** Oxy 360 và 480, hao nhanh hơn khi đi xa | GD-179 | Player | M |
 | U-103 | **Đã gộp 2026-12-31.** Bỏ phanh, thả tay là tự hãm | GD-172 | Player, Input | M |
 | U-104 | **Đã gộp 2027-01-01**, có hình trạm bơm và mức trên nút giữ. Bơm Oxy bằng tay ở Cửa khí | GD-211 | Station, Player | M |
-| U-105 | Map theo ngày: một map cả ngày, đồ đã lấy thì hết, vùng đã mở giữ qua ngày | GD-158, 170, 176 | Expedition, Map | L |
+| U-105 | **Đã gộp 2027-01-01**, sương tách sang U-115. Map theo ngày: một map cả ngày, đồ đã lấy thì hết, vùng đã mở giữ qua ngày | GD-158, 170, 176 | Expedition, Map | L |
 | U-106 | **Đã gộp 2026-12-31.** Quanh trạm 40 u không có Driftlife | GD-177, 215 | Map, Creatures | S |
 | U-107 | Bỏ neo: "Khoang neo" thành "Khoang hãm xoay", "bộ hãm". **Đã gộp 2026-12-31**, hình còn vẽ mỏ neo đi cùng U-307 | GD-212, 218 | Station, Story, chữ | M |
 | U-108 | **Đã gộp 2026-12-31**, kèm G8 và G44b. Bảy món hàng mới và công thức, màn chuẩn bị hiện đủ nguyên liệu từng món (G11b) | GD-183 | Trade, Workshop | M |
@@ -84,7 +84,7 @@ Cỡ: S là một việc gọn, M là vài file trong một module, L là chạm
 | U-112 | **Đi, chạy, bảng tên cửa đã gộp 2027-01-01.** Tách đi bộ và chạy trong trạm, cửa mở tại chỗ | GD-146, 161 | Player, StationViews | M |
 | U-112b | Cửa mở tại chỗ ở phòng có tranh: ghép tranh nhiều phòng, cắt theo nóc, hết đường nối lộ ra khi đứng ở buồng ngủ. Mẫu: web `tram/ve.mjs` dòng 445 tới 545 | GD-146 | StationViews | M |
 | U-114 | **Đã gộp 2027-01-01.** Đón tàu theo món: chọn tàu hợp món (G20b), giao đúng thì tàu lành rồi mới rời (G34b) | GD-183 | Trade, TradeViews | M |
-| U-115 | Sương trên bản đồ: chỉ mở chỗ đã bay tới, ô đã mở giữ mãi trong ván, sáng như nhau, co-op dùng chung. Unity đang vẽ cả map. Mẫu: web `tools/index.mjs`, tìm `suong`, `moO` | GD-170 | Map, UI/Map, Core/Save | M |
+| U-115 | Sương trên bản đồ: chỉ mở chỗ đã bay tới, ô đã mở giữ mãi trong ván, sáng như nhau, co-op dùng chung. Kèm dấu quặng và hộp trên bản đồ. Unity đang vẽ cả map. Mẫu: web `tools/index.mjs`, tìm `suong`, `moO` | GD-170 | Map, UI/Map, Core/Save | M |
 | U-113 | Tăng phiên bản bản lưu, bản cũ thì báo rõ. Bản lưu map trong ngày kèm phiên bản bộ sinh map (web: `BAN_GAME`) | Đổi dữ liệu ở U-105, U-109 | Core/Save | S |
 
 Không mang G14b (đổi hàng cũ trong bản lưu web): bản Unity chưa có người chơi ngoài phòng nên không có bản lưu cũ cần giữ. Bốn nhánh chuyển bản lưu cũ ở `cot-truyen.md` mục 2.5 cũng vậy.
@@ -104,6 +104,7 @@ Không mang G14b (đổi hàng cũ trong bản lưu web): bản Unity chưa có 
 | U-203 | Toàn bộ lời thoại và chữ mới | GD-175, 218 | M |
 | U-204 | Ô nhiệm vụ, vệt sáng chỉ đường, dạy bắn, bớt câu hướng dẫn | GD-181, 205, 206, 209 | L |
 | U-205 | **Đã gộp 2027-01-01**, còn góc vàng ở 25% phải nét đứt và nháy, vạch ngắm cho tay cầm. HUD buổi trong ngày, quãng cách tới trạm, dấu về trạm, kim neon, hình cảnh báo Oxy ở 50%, 25%, 10% (HUD-21) | GD-178, 179, 210, 213 | M |
+| U-205b | Sửa năm chỗ HUD lệch web: bốn góc nét đứt nháy ở 25%, nền cho chữ "Oxy thấp", ô dụng cụ chưa chọn, bỏ vòng cam chỗ tương tác, thẻ tên phòng đúng font | GD-210 | S |
 | U-206 | Menu chính động, poster bốn nhân vật, thẻ chọn neon, chọn được cả bốn người (Unity mới có Việt và Niamh), nối dấu Jonas và Mei trên bản đồ | GD-194, 200, 201, 202 | M |
 | U-207 | Ô tiền dùng đồng Tally, hàng dễ phân biệt | GD-180, 199 | S |
 | U-208 | Hai khách Elonko và Trumbo | GD-195, 198 | M |
