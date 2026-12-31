@@ -70,12 +70,29 @@ async function tron(lop, dai, kenh) {
   const m = await ac.startRendering(), L = m.getChannelData(0), R = m.getChannelData(1);
   return kenh === 2 ? [L, R] : [L.map((v, i) => (v + R[i]) / 2)];
 }
+// Nhạc san về một mức, mọi to nhỏ của phim do phim-nhac.mjs quyết. Chậm (3 giây) trước, rồi ghìm một nửa các cú nảy 0,4 giây.
+function san(ds) {
+  const b = sr / 20, so = Math.ceil(ds[0].length / b);
+  for (const [rong, ti] of [[60, 1], [8, 0.85], [6, 0.6]]) {
+    const q = new Float64Array(so);
+    for (let k = 0; k < so; k++) for (const d of ds) for (let i = k * b; i < Math.min(d.length, (k + 1) * b); i++) q[k] += d[i] * d[i] / (b * ds.length);
+    const g = Array.from({ length: so }, (_, k) => {
+      let s = 0, n = 0;
+      for (let j = Math.max(0, k - rong / 2); j <= Math.min(so - 1, k + rong / 2); j++) { s += q[j]; n++; }
+      return Math.max(-10, Math.min(12, ti * (-20 - 10 * Math.log10(s / n + 1e-12))));
+    });
+    for (const d of ds) for (let i = 0; i < d.length; i++) { const x = i / b - 0.5, k = Math.max(0, Math.min(so - 1, Math.floor(x))), m = Math.max(0, Math.min(1, x - k)); d[i] *= 10 ** ((g[k] * (1 - m) + g[Math.min(so - 1, k + 1)] * m) / 20); }
+  }
+}
 window.clip = async (lop, dai, kenh) => {
   const ds = await tron(lop, dai, kenh);
+  if (lop[0].nhac) san(ds);
+  const mem = (x) => { const k = Math.max(0, Math.min(1, x)); return k * k * (3 - 2 * k); };
+  const ra = lop[0].nhac ? 0.05 : 0.5;
   const n = ds[0].length, out = new Int16Array(n * kenh);
   let dinh = 0;
   for (let i = 0; i < n; i++) for (let c = 0; c < kenh; c++) {
-    const v = ds[c][i] * Math.min(1, (n - i) / (0.05 * sr)); dinh = Math.max(dinh, Math.abs(v));
+    const v = ds[c][i] * mem(i / (0.02 * sr)) * mem((n - i) / (ra * sr)); dinh = Math.max(dinh, Math.abs(v));
     out[i * kenh + c] = Math.max(-32768, Math.min(32767, Math.round(v * 32767)));
   }
   const u = new Uint8Array(out.buffer); let s = ''; for (let i = 0; i < u.length; i += 32766) s += btoa(String.fromCharCode(...u.subarray(i, i + 32766)));
