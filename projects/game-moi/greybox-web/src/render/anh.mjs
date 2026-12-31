@@ -139,10 +139,13 @@ export function createImageStore({ load: taiFile, noi = null, warn = (text) => c
             return out;
           }));
         }
-        next.set(name, muon({ name, ...row, img: parts.file, ...(row.type !== 'room' && parts), cells }));
+        const e = muon({ name, ...row, img: parts.file, ...(row.type !== 'room' && parts), cells });
+        next.set(name, e);
+        if (lan && nay === luot) { images.set(name, e); version++; }
       }));
       const tat = Object.entries(table?.images ?? {});
       if (!images.size) { use = table?.use ?? {}; dangVe = new Set(tat.map(([ten]) => ten)); }
+      let lan = false; // mở trang: hình nào về thì dùng ngay, khỏi đợi cả bảng (GD-216)
       const dung = () => {
         images = new Map(next);
         use = table?.use ?? {};
@@ -156,6 +159,7 @@ export function createImageStore({ load: taiFile, noi = null, warn = (text) => c
         await nap(biet);
         if (nay !== luot) return;
         dung();
+        lan = true;
       }
       // Nạp lại lúc đang chơi thì chờ đủ rồi mới đổi, để cảnh không chớp.
       const con = tat.filter((d) => !biet.includes(d));

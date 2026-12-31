@@ -3,7 +3,7 @@ import { createWorld, MODULE_ORDER } from './core/world.mjs';
 import { createStepper, advanceSim, DT } from './core/loop.mjs';
 import { createCamera, SCREEN_W, SCREEN_H, PX_X, PX_Y, soCham } from './core/camera.mjs';
 import { createInput, createBamGiu } from './core/input.mjs';
-import { taoGoiNho } from './render/goi-nho.mjs';
+import { createHangGoi, taoGoiNho } from './render/goi-nho.mjs';
 import { createRenderer } from './render/render.mjs';
 import { createImageStore, IMAGE_MODES, MODE_NAMES } from './render/anh.mjs';
 import { createViewControl, mountViewPanel } from './render/goc-nhin.mjs';
@@ -101,29 +101,32 @@ async function main() {
   // Ảnh thử trong anh/. Ảnh nạp xong lúc nào thì thay khối lúc đó.
   // Artifact chỉ chứa 512 file, nên bản đóng gói (artifact/gom.mjs) dồn hình của mỗi cảnh vào một file json. Máy chủ Demo đọc thẳng từng hình.
   const GOI_CANH = false;
-  const goi = new Map();
   let moCong;
   let coiCong = true; // còn che kín bởi splash. Home cũng che kín: vẽ cảnh bên dưới thì hình của nó đẩy hình trạm vừa tải ra khỏi kho
   const cong = new Promise((xong) => { moCong = xong; }); // Home và trạm tải trước, hình của bến và Cinder đợi sau (GD-134)
-  const layGoi = (ten) => {
-    if (!goi.has(ten)) goi.set(ten, getJson(`anh/${ten}.json`).catch((err) => { goi.delete(ten); throw err; }));
-    return goi.get(ten);
-  };
+  let dangCho = false; // màn chờ lúc ra vào đang che (GD-216)
+  let benXong = Promise.resolve(); // gói bến và đá quanh bến, gán lúc Home đủ hình
+  let moHinhRoi;
+  const chuyenDau = new Promise((xong) => { moHinhRoi = xong; }); // ra chuyến trước khi cổng mở
+  // Gói bến trước: chỗ ra ngoài đầu tiên. ngoai-khu là đá và vật quanh bến, thiếu nó thì ra rồi vẫn chờ.
+  const hangGoi = createHangGoi({ uuTien: ['nho/ben', 'nho/ngoai-khu', 'canh/BEN-EMBER', 'canh/mon'], sau: ['nho/tranh-man', 'nho/nguoi-tram'], dung: () => dangCho });
+  const layGoi = (ten, nen) => hangGoi.lay(ten, nen);
   // Điện thoại đọc bộ hình nhẹ, ?hinh=nho ép thử trên máy tính. Bản không gói kèm bộ này (máy chủ Demo) thì dùng hình thường.
   const nho = taoGoiNho(laCham || query.get('hinh') === 'nho' ? await fetch('anh/nho/goi.json').then((r) => (r.ok ? r.json() : null)).catch(() => null) : null, layGoi);
-  const noiHinh = async (file) => {
-    if (!/^canh\/(KH01|HUB)-/.test(file)) await cong;
-    const gon = nho.lay(file);
+  const noiHinh = async (file, nen = false) => {
+    // Hình đang được vẽ lúc đã vào chơi thì không chờ cổng.
+    if ((nen || !ctx.game) && !/^canh\/(KH01|HUB)-/.test(file)) await Promise.race([cong, chuyenDau]);
+    const gon = nho.lay(file, nen);
     if (gon) return gon;
     const [, canh, ten] = (GOI_CANH && /^canh\/([\w-]+)\/(.+)$/.exec(file)) || [];
     if (!canh) return `anh/${file.split('/').map(encodeURIComponent).join('/')}`;
-    return (await layGoi(`canh/${canh}`))[ten];
+    return (await layGoi(`canh/${canh}`, nen))[ten];
   };
   const images = createImageStore({
     noi: noiHinh,
     // Chờ sự kiện load, không dùng img.decode(): ở tab nền decode không bao giờ xong.
     load: async (file) => {
-      const src = await noiHinh(file);
+      const src = await noiHinh(file, true); // hình nạp theo bảng là nạp nền, hình cảnh đi đường noi
       const tai = () => new Promise((resolve, reject) => {
         const img = new Image();
         img.onload = () => resolve(img);
@@ -166,7 +169,7 @@ async function main() {
   // Scrapmaw 3D (GD-169). Không có card đồ họa, nạp hỏng hay vẽ hỏng thì trùm vẽ bằng ảnh dự phòng chụp từ mẫu này.
   const hong3D = (err) => { ctx.render.trum3D = null; console.warn(`Scrapmaw 3D hỏng, dùng ảnh dự phòng: ${err.message}`); };
   const napTrum3D = () => (mayCham() ? null : import('./trum-3d/noi.mjs').then((m) => m.noiTrum3D({ ctx, makeCanvas, khiHong: hong3D })).then((t) => { ctx.render.trum3D = t; }).catch(hong3D));
-  const taiNguoi = (ten) => nho.lay(`nhan-vat/${ten}.webp`)?.then((src) => new Promise((xong, hong) => { const i = new Image(); i.onload = () => xong(i); i.onerror = () => hong(new Error(ten)); i.src = src; })) ?? taiAnh(ten);
+  const taiNguoi = (ten) => nho.lay(`nhan-vat/${ten}.webp`, !ten.startsWith(nhanVat()))?.then((src) => new Promise((xong, hong) => { const i = new Image(); i.onload = () => xong(i); i.onerror = () => hong(new Error(ten)); i.src = src; })) ?? taiAnh(ten);
   const thuLai = (ten) => taiNguoi(ten).catch(() => new Promise((xong) => { setTimeout(xong, 1500); }).then(() => taiNguoi(ten)));
   // Vào chơi thì chỉ chờ bảng hình và một tấm hình của người đang chọn, thư viện 3D và phần còn lại nạp phía sau Home. Trình chiếu vào thẳng cảnh nên chờ đủ hơn.
   let phien = null;
@@ -211,7 +214,8 @@ async function main() {
     return;
   }
   if (che === 'choi') choNghi(window);
-  const amThanh = createAmThanh(ctx, { mucAm, truoc: cong, truocHome: quaHome });
+  const amThanh = createAmThanh(ctx, { mucAm, truoc: cong.then(() => benXong), truocHome: quaHome,
+    layGiong: () => quaHome.then(() => benXong).then(() => fetch('am-thanh/bo-giong.json')).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }) });
 
   // Phím C: chỉnh góc nhìn. 3 ô lưu nằm ở localStorage của trình duyệt.
   let storage = null;
@@ -289,8 +293,7 @@ async function main() {
   const GIU_CHUOT = ['TOL-601', 'TOL-604']; // Plasma Tether và Mining Drill phải giữ chuột
   // Nhớ trạng thái trước bước cuối để vẽ nội suy.
   let prev = null;
-  const manCho = khongHome || !mauCho ? () => false : createManCho({ mau: mauCho, con: (tu) => nong.dangCho(tu) + (ctx.render.stats.cho ? 1 : 0) });
-  let dangCho = false;
+  const manCho = khongHome || !mauCho ? () => false : createManCho({ mau: mauCho, con: (tu) => nong.dangCho(tu) + (ctx.render.stats.cho ? 1 : 0), phan: (tu) => hangGoi.tienDo(tu) });
   let khungCho = 0; // số khung đã che
   const snapshot = () => ({
     cam: { x: ctx.camera.x, z: ctx.camera.z, size: ctx.camera.size },
@@ -359,6 +362,7 @@ async function main() {
       // Đặt trước khi vẽ: lỗi vẽ không được giữ màn chờ mãi. Về bằng cửa tròn, còn chiếu bến thì chưa đổi nơi.
       dangCho = !cc.tat && manCho(cc.conNgoai() ? 'trip' : ctx.game?.where, now);
       khungCho = dangCho ? khungCho + 1 : 0;
+      if (khungCho === 1) moHinhRoi(); // đi ngay: hình rời của bến không đợi phần sau Home (GD-216)
       const t = stepper.alpha();
       const { size, yawDeg, pitchDeg, dragging } = ctx.camera;
       const cho = lerp(prev?.cam, ctx.camera, t);
@@ -401,20 +405,24 @@ async function main() {
     const toiDa = (p) => Promise.race([p, new Promise((r) => { setTimeout(r, 4000); })]);
     if (!khongHome && !laCham) await toiDa(ctx.render.nguoi2d?.napDu(['tram']).catch((err) => console.warn(err.message))); // người kia, kẻo chọn sang rồi vào chơi mà chưa có hình
     moQuaHome();
+    // Đứng ở trạm là nạp sẵn chỗ sẽ ra: gói bến trước, rồi đá và vật quanh bến (GD-216).
+    // Giọng, tiếng và người 3D cũng đợi hai gói này: trên 3G chúng giành gần nửa đường truyền.
+    if (GOI_CANH && !khongHome) benXong = Promise.allSettled((nho.co ? ['nho/ben', 'nho/ngoai-khu'] : ['canh/BEN-EMBER', 'canh/mon']).map((g) => layGoi(g, true)));
     // Phần ngoài vách của trạm về đủ rồi mới tới bến và Cinder, để bấm vào chơi ngay không phải chờ. Quá 4 giây thì thôi.
     const hub = khongHome ? [] : images.all(`tram:${canhDau()[1]}`).filter((e) => e.room.lop === 'ngoai');
     for (let i = 0; i < 80 && hub.map((e) => nong.cho(e.tho)).some(Boolean); i++) await new Promise((r) => { setTimeout(r, 50); });
     coiCong = false;
     if (khongHome) return;
     // Từng thứ một theo lúc người chơi cần, mỗi thứ chờ tối đa 4 giây: người 3D, bến là chỗ ra ngoài đầu tiên, rồi mới mở cổng cho phần còn lại. Gói cảnh chỉ tải sẵn, chưa giải nén.
+    await benXong; // người 2D đứng thay trong lúc này
     if (!mayCham()) await toiDa(nguoi3d ??= dung3D());
     const duNguoi = ctx.render.nguoi2d?.napDu(undefined, laCham ? [nhanVat()] : undefined).catch((err) => console.warn(err.message)); // máy có card thì đây là hình dự phòng
     if (GOI_CANH) await toiDa(layGoi(nho.co ? 'nho/ben' : 'canh/BEN-EMBER').catch(() => {}));
     moCong();
-    if (nho.co) for (const g of ['nho/nguoi-tram', 'nho/tranh-man']) layGoi(g).catch(() => {}); // chân dung và tranh màn, mở màn nào cũng có ngay
+    if (GOI_CANH) layGoi(nho.co ? 'nho/ngoai-khu' : 'canh/mon', true).catch(() => {}); // đá và vật quanh bến, ngay sau gói bến
+    if (nho.co) for (const g of ['nho/nguoi-tram', 'nho/tranh-man']) layGoi(g, true).catch(() => {}); // chân dung và tranh màn, mở màn nào cũng có ngay
     await Promise.all([loading, duNguoi]);
     await toiDa(napTrum3D()); // trùm nằm cuối Chương 1, nạp sau hình của các khu
-    if (GOI_CANH) layGoi(nho.co ? 'nho/ngoai-khu' : 'canh/mon').catch(() => {}); // gói to nhất, sau cùng
   });
   splash.xong(() => document.querySelectorAll('.ui-mo-dau img')).catch(console.error);
   // Để xem số đo từ console.

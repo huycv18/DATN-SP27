@@ -2,6 +2,7 @@ import { test, assert } from './khung.mjs';
 import { createManCho, IT_NHAT, YEN, CHAM, HAN } from '../src/render/man-cho.mjs';
 import { createNong } from '../src/render/nong.mjs';
 import { createImageStore } from '../src/render/anh.mjs';
+import { createHangGoi } from '../src/render/goi-nho.mjs';
 
 function moi(con) {
   const lop = new Set(), ds = new Set();
@@ -81,4 +82,52 @@ test('mạng chậm: hết 20 giây hiện nút Vào luôn, bấm là vào', () 
   assert.ok(man('trip', 100 + CHAM) && !cham.hidden && nut.textContent === 'Vào luôn');
   nut.onclick();
   assert.equal(man('trip', 200 + CHAM), false);
+});
+
+test('hàng gói: nền tải từng gói theo ưu tiên, gói cần ngay chen lên, màn chờ che thì nền đứng', async () => {
+  const goi = [], tra = {};
+  let che = false;
+  const hang = createHangGoi({ uuTien: ['ben'], dung: () => che, goi: (u) => new Promise((xong) => { goi.push(u.slice(4, -5)); tra[u.slice(4, -5)] = () => xong({ ok: true, json: async () => u }); }) });
+  const doi = () => new Promise((r) => { setTimeout(r, 5); });
+  hang.lay('a', true);
+  assert.equal(hang.tienDo(), null, 'gói nền thường không tính vào thanh');
+  hang.lay('ben', true);
+  await doi();
+  assert.deepEqual(goi, ['ben']);
+  che = true;
+  hang.lay('c'); // cần ngay
+  assert.deepEqual(goi, ['ben', 'c']);
+  assert.ok(hang.tienDo() === 0);
+  tra.ben(); tra.c();
+  await doi();
+  assert.equal(goi.length, 2, 'đang che thì nền đứng');
+  che = false;
+  await new Promise((r) => { setTimeout(r, 350); });
+  assert.deepEqual(goi, ['ben', 'c', 'a']);
+  tra.a();
+});
+
+test('thanh theo byte: nhích theo phần gói đã về', async () => {
+  let gui;
+  const body = new ReadableStream({ start: (c) => { gui = c; } });
+  const hang = createHangGoi({ goi: async () => ({ ok: true, body, headers: new Map([['content-length', '7']]) }) });
+  const hua = hang.lay('ben');
+  const doi = () => new Promise((r) => { setTimeout(r, 5); });
+  gui.enqueue(new TextEncoder().encode('{"a"'));
+  await doi();
+  assert.equal(hang.tienDo(), 4 / 7);
+  gui.enqueue(new TextEncoder().encode(':1}'));
+  gui.close();
+  assert.deepEqual(await hua, { a: 1 });
+});
+
+test('mở trang: hình nào về thì tìm được ngay, không đợi cả bảng', async () => {
+  let xongCham;
+  const phong = { type: 'room', file: 'p.webp', px: [10, 10], room: { id: 'X', lop: 'vach' } };
+  const kho = createImageStore({ load: (f) => (f === 'cham.webp' ? new Promise((x) => { xongCham = x; }) : Promise.resolve({ width: 10, height: 10 })) });
+  const hua = kho.load({ images: { phong, nhanh: { type: 'sprite', file: 'nhanh.webp' }, cham: { type: 'sprite', file: 'cham.webp' } }, use: { r: ['nhanh'] } }, { canNgay: () => false });
+  await new Promise((r) => { setTimeout(r, 5); });
+  assert.equal(kho.find(['r'])?.name, 'nhanh');
+  xongCham({ width: 1, height: 1 });
+  await hua;
 });

@@ -8,8 +8,8 @@ export const CHAM = 20000; // ms, hiện dòng mạng chậm của splash kèm n
 export const HAN = 180000; // ms, quá thì tự cho vào, hình về sau thay dần. Đo 3G đi ngay: gói bến về sau khoảng 2 phút
 const MO = 400; // ms, khớp transition của #tai trong index.html
 
-/** mau: bản sao #tai chụp lúc mở trang. con(tu): số việc còn chờ của những gì được xin từ lúc tu. khung(noi, nay) gọi mỗi khung hình, trả true khi đang che. */
-export function createManCho({ mau, con, goc = globalThis.document?.body, cua = globalThis.window, han = HAN }) {
+/** mau: bản sao #tai chụp lúc mở trang. con(tu): số việc còn chờ của những gì được xin từ lúc tu. phan(tu): phần byte gói đã về. khung(noi, nay) gọi mỗi khung hình, trả true khi đang che. */
+export function createManCho({ mau, con, phan = () => null, goc = globalThis.document?.body, cua = globalThis.window, han = HAN }) {
   let truoc, tu = null, yen = null, dinh = 0, cao = 0, hen = null, bo = false;
   const tim = (lop) => mau.querySelector(lop);
   const giuPhim = (e) => {
@@ -53,7 +53,9 @@ export function createManCho({ mau, con, goc = globalThis.document?.body, cua = 
     if (tu === null) return false;
     const n = con(tu);
     dinh = Math.max(dinh, n);
-    ve(Math.min(0.99, dinh ? 1 - n / dinh : (nay - tu) / IT_NHAT));
+    // Đang tải gói thì thanh theo byte thật, phần còn lại của thanh dành cho giải nén.
+    const byte = phan(tu);
+    ve(byte > 0 && byte < 1 ? 0.9 * byte : Math.min(0.99, dinh ? 1 - n / dinh : (nay - tu) / IT_NHAT));
     yen = n ? null : yen ?? nay;
     if (nay - tu >= CHAM && tim('.cham')) tim('.cham').hidden = false;
     if (bo || nay - tu >= han || (nay - tu >= IT_NHAT && yen !== null && nay - yen >= YEN)) mo();
