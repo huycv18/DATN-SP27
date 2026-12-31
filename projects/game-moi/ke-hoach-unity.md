@@ -95,7 +95,7 @@ Không mang G14b (đổi hàng cũ trong bản lưu web): bản Unity chưa có 
 | U-203 | Toàn bộ lời thoại và chữ mới | GD-175, 218 | M |
 | U-204 | Ô nhiệm vụ, vệt sáng chỉ đường, dạy bắn, bớt câu hướng dẫn | GD-181, 205, 206, 209 | L |
 | U-205 | HUD buổi trong ngày, quãng cách tới trạm, dấu về trạm, kim neon, hình cảnh báo Oxy ở 50%, 25%, 10% (HUD-21) | GD-178, 179, 210, 213 | M |
-| U-206 | Menu chính động, poster bốn nhân vật, thẻ chọn neon | GD-194, 200, 201, 202 | M |
+| U-206, chọn được cả bốn người (Unity mới có Việt và Niamh) | Menu chính động, poster bốn nhân vật, thẻ chọn neon | GD-194, 200, 201, 202 | M |
 | U-207 | Ô tiền dùng đồng Tally, hàng dễ phân biệt | GD-180, 199 | S |
 | U-208 | Hai khách Elonko và Trumbo | GD-195, 198 | M |
 | U-209 | Kín màn ở 16:9, 16:10 và 21:9 | GD-152, 222 | M |
@@ -108,7 +108,7 @@ Không mang G14b (đổi hàng cũ trong bản lưu web): bản Unity chưa có 
 | Mã | Việc | Nguồn | Cỡ |
 |---|---|---|---|
 | U-301 | **Mẫu thử:** một nhân vật 3D có xương trong Unity, che khuất đúng với hình 2D. **Đạt 2026-12-31**, xuất GLB từ mã web dùng được, không phải dựng lại model | GD-150 | M |
-| U-302 | **Việt xong 2026-12-31, còn Jonas, Mei, Niamh.** Bốn nhân vật chính và động tác bay, đi, chạy, cầm dụng cụ | GD-144, 150, 168, 217 | L |
+| U-302 | **Phần một xong 2026-12-31: cả bốn người, hai bộ đồ. Phần hai còn lò xo đồ treo, ghim bàn chân, dáng ngạt, răng cưa ở viền.** Bốn nhân vật chính và động tác bay, đi, chạy, cầm dụng cụ | GD-144, 150, 168, 217 | L |
 | U-303 | Ingrid và Linh 3D, đi lại và làm việc | GD-182 | M |
 | U-304 | Scrapmaw 3D hai phase, rời tổ, chết | GD-163, 167, 169 | L |
 | U-305 | Driftlife chuyển động mượt | GD-149, 162 | M |
