@@ -2,7 +2,7 @@
 
 Lead mở app Claude ở tài khoản mới, tab Code, chọn thư mục repo này, nhánh `main`, rồi dán vào phiên đầu tiên:
 
-> Bạn là GDM của The Novent. Đọc `production/TIEP-TUC.md` rồi làm theo `production/MO-LAI-PHIEN.md`. Mở phiên Tech Lead và Art Lead, tiếp tục việc đang dở.
+> Bạn là GDM của The Novent. Kiểm nhánh `main`, `git pull`, rồi đọc `production/TIEP-TUC.md` và làm đúng `production/MO-LAI-PHIEN.md`: đổi tên phiên này thành GDM, mở phiên Tech Lead và Art Lead, kiểm đủ skill và đồ nghề theo bảng, bật Ponytail full và chế độ tiết kiệm token. Giữ nguyên cách làm, quyền và gu tôi đã cho ở tài khoản cũ. Xong báo tôi ngắn: phiên nào đã mở, skill hay kết nối nào còn thiếu, việc nào chạy tiếp, việc nào chờ tôi.
 
 Câu đó là lời Lead cho mở phiên. Bản hướng dẫn cũ (17 phiên mở sẵn, nhánh `claude-g15`) đã bỏ: mở nhiều phiên chờ sẵn chỉ tốn token.
 
@@ -46,7 +46,7 @@ Lead (Huy, theo dõi bằng điện thoại)
 
 | Thứ | Ở đâu | Sang tài khoản mới |
 |---|---|---|
-| Skill của phòng | `.claude/skills/`, danh sách ở `README.md` trong đó | Có sẵn theo repo, gồm cả `gpt-bridge`, `vietnamese-hmr`, `tach-nen-icon` |
+| Skill của phòng | `.claude/skills/`, danh sách ở `README.md` trong đó | Có sẵn theo repo, bảng kiểm ở mục dưới |
 | Vai agent | `.claude/agents/` | Có sẵn theo repo |
 | Ponytail | Plugin cài trên máy, nguồn github.com/dietrichgebert/ponytail | Cùng máy thì thường còn. Mất thì cài lại plugin, gõ `/ponytail full` |
 | Codex (GPT vẽ và code) | App Codex trên máy, đăng nhập ChatGPT riêng | Không phụ thuộc tài khoản Claude. Kiểm: `bash .claude/skills/gpt-bridge/scripts/find-codex.sh --check` |
@@ -58,6 +58,25 @@ Lead (Huy, theo dõi bằng điện thoại)
 | Link Claude của game (Artifact) | Thuộc tài khoản cũ | Không cập nhật được từ tài khoản mới. Dùng trang GitHub làm link chính, cần thì tạo Artifact mới |
 
 Quyền chạy lệnh, hộp xin phép và chế độ tự động là do Lead đặt ở app, phiên không tự đổi.
+
+## Kiểm đủ skill
+
+Đếm trong mọi phiên cũ của dự án, tổ chức đã thật sự dùng những skill này. Thiếu cái nào thì báo Lead ngay lúc mở.
+
+| Skill | Dùng để | Nằm ở | Ai dùng |
+|---|---|---|---|
+| `gpt-bridge` | Gọi GPT vẽ, sửa ảnh, hỏi góp ý qua Codex | Repo | Art Lead, GDM |
+| `vietnamese-hmr` | Viết và soát tiếng Việt, tiếng Anh | Repo | Mọi phiên |
+| `gdd-review`, `gdd-sheet-sync` | Soát GDD, dán và đối chiếu Google Sheet | Repo | gd-qa, vai giữ tab |
+| `iartgame`, `tach-nen-icon` | Khung phòng Art, tách nền | Repo | Art Lead |
+| `gd-department`, `kickoff-game`, `gdd-v1`, `gdd-v05`, `playtest`, `retro`, `level-forge` | Vận hành phòng, `gdd-v05` và `level-forge` không dùng cho game này | Repo | GDM |
+| `ahy-ux-ui-game` | UX, UI game PC | `~/.claude/skills` trên máy, chép 2026-12-31 | gd-ux, Art Lead |
+| `istudio` | Bộ máy studio, Lead chọn không dựng, giữ để tra | `~/.claude/skills` trên máy, chép 2026-12-31 | GDM |
+| `ponytail` | Làm gọn code, đang bật mức full | Plugin trên máy `~/.claude/plugins` | Mọi phiên code |
+| `computer-use`, điều khiển trình duyệt | Thao tác app và web trên máy | Có sẵn của app Claude | GDM, khi Lead cho |
+
+Các plugin khác của tài khoản cũ (Unity, Meshy, Spine, Figma và những cái chưa dùng) cất đủ ở `~/claude-skill-du-phong/` trên máy, mỗi thư mục một plugin. Cần cái nào thì cài lại plugin ở tài khoản mới, hoặc chép thư mục `skills/<tên>` của nó vào `~/.claude/skills/`. Không chép hết vào vì mỗi skill đều tốn token mỗi phiên. Không đưa thư mục này lên repo công khai.
+
 
 ## Chỉ có trên máy này, không có trên GitHub
 
