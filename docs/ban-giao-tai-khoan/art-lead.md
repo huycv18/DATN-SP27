@@ -85,7 +85,17 @@ File cảnh PhotoCraft (`file-craft/PhotoCraft/canh/*.pcraft`, 1,7 GB) nằm ngo
 | ENV-26, 27, 29, 31 | Beacon, hòm Oxy, đầu cáp chập, miệng ống xì. Chờ Lead cho vẽ lại, chưa bắt đầu | Quy cách: `projects/game-moi/ban-giao/art/object-nen-va-map.md` |
 | Maro | Chờ trả lời: duyệt mặt mới hay giữ mặt cũ | `art/production/BACKLOG.md` |
 | Linh 3D | Cười còn ngượng, không gấp | như trên |
-| D2 (patch `xuat_nho.py`), ART-84 | Chờ Tech Lead và Dev 6, không tự commit | như trên |
+| D2 (patch `xuat_nho.py`), ART-84 | Chờ Tech Lead và Dev 6, không tự commit | Patch: `C:/Users/AHy/the-novent-luu-tru/art/ghi-chu-tech-lead/art-d2/` |
+
+Chốt lúc 2026-12-31, trước khi đổi tài khoản: phần Art không còn việc nào đang làm dở, việc trong bảng đều chờ ráp hoặc chờ Lead.
+
+Kho ngoài git: `C:/Users/AHy/the-novent-luu-tru/art/`. Không chép vào repo vì có ảnh tham chiếu và tranh gốc.
+
+| Thư mục | Là gì |
+|---|---|
+| `gpt-boss` | Đề GPT, ảnh tham chiếu, ảnh ra của mọi lượt vẽ. Bản chép của `C:/Users/Public/gpt-boss`, mất bản kia thì lấy lại từ đây |
+| `ghi-chu-tech-lead` | Hình, tờ trình, patch D2 và phim thử đã gửi Tech Lead |
+| `script-nhap` | Script chụp, soi, ghép dùng một lần. `chup-bom.mjs` chụp trạm bơm trong game với hình thay thử |
 
 ## 5. File chưa commit (có từ 12-25, 12-26, không phải của đợt này)
 
