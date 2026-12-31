@@ -157,3 +157,31 @@ Worktree `F:/wt/u113`, nhánh `feat/u113-ban-luu`, cắt từ `feat/web-164-port
 5. Bản lưu số 1 và số 2 đều phải mở được. Lấy một bản lưu số 1 thật làm mẫu test: `F:/The-Novent` không giữ bản nào, dựng từ mã ở commit `35bb025`.
 
 Dev 3 vừa xong U-110 (chưa gộp) có chạm `ExpeditionService` và phiên bán: đừng sửa hai chỗ đó. Không chạy Unity, không sửa `.meta`, `.prefab`, `.unity`, `.asset`. Tự kiểm bằng `projects/game-moi/tools/unity/bien-dich.py`. Commit vào nhánh của mình, không push, không gộp. Xong thì gửi báo cáo bằng tin nhắn sang Tech Lead.
+
+## Dev 3: U-115
+
+Worktree `F:/wt/u115`, nhánh `feat/u115-suong-ban-do`, cắt từ `feat/web-164-port` ở `7b3a8cb`. Mục tiêu: bản đồ chỉ mở chỗ đội đã bay tới, và có dấu quặng, hộp như web.
+
+1. Mẫu: `web-164-ma/.../greybox-web/src/tools/index.mjs` dòng 51 tới 210 (`suongMoi`, `moSuong`, `moO`) và `src/tools/ve.mjs`. Luật: GD-158, GD-170 trong `DECISIONS.md`. Mã Unity: `UI/Map` (`MapMemory`, `MapView`, `MapSigns`, `MinimapPart`), `Gameplay/Map/TripMap.cs`.
+2. Ô mở theo `NavigationProfile.RevealRadius` quanh từng người trong đội. Đã mở thì mở mãi trong ván, qua chuyến, qua ngày, qua thua chuyến và mở lại game, sáng như nhau. Thế giới mới bắt đầu phủ kín.
+3. Địa hình hiện ở ô đã mở. Container, quặng, Beacon, Driftlife phải tới gần mới có dấu. Dấu mất khi đồ đã lấy, làm đúng cách của web.
+4. Vành đai và Cinder có sương riêng, như `suongCanh` của web. Kiểm web có che trong Cinder không, đừng đoán.
+5. Co-op dùng chung một lớp sương, host giữ. Khách vào muộn nhận đủ phần đã mở. Gói tin chỉ gửi ô mới, không gửi cả lưới mỗi nhịp.
+6. Lưu cùng thế giới, dạng gọn (bit). Phần sương **không** nằm trong `MapDaySaveData`, vì phần đó bỏ theo ngày. Không đổi `SaveService.CurrentVersion`: U-208 và U-206 đang nâng. Bản lưu thiếu phần sương thì mở như chưa khám phá.
+7. Vẽ sương không cấp phát mỗi khung, chỉ sửa texture khi có ô mới.
+8. Test: mở ô, giữ qua ngày, lưu rồi đọc lại, bản lưu thiếu phần sương, dấu quặng và hộp trước và sau khi tới gần.
+
+U-206 đang chờ gộp cũng sửa `MapView`, `MapMarker`, `WorldMapPanel`: sửa ba file đó ít nhất có thể. Tech Lead báo khi U-206 vào nhánh chung, lúc đó kéo về rồi mới giao. Theo Luật chung ở đầu file.
+
+## Dev 4: U-202
+
+Worktree `F:/wt/u202`, nhánh `feat/u202-chuyen-canh`, cắt từ `feat/web-164-port` ở `7b3a8cb`. Mục tiêu: màn tải tranh C, chuyển cảnh ra vào trạm và cửa tròn ở bến, như web 164. Ba commit riêng.
+
+1. Mẫu: `greybox-web/src/splash.mjs`, `src/player/cua-tron.mjs`, `src/render/cua-tron.mjs`, `src/render/chuyen-canh.mjs`. Thiết kế: `projects/game-moi/ban-giao/art/cong-va-chuyen-canh.md`. Quyết định: GD-208, GD-216, GD-221.
+2. Màn tải: tranh phủ kín mọi tỉ lệ từ 4:3 tới 3:1, không viền đen. Ba hình ở `bang-dich.csv` dòng 138 tới 140. Dùng `UI/Menu/LoadingPanel.cs` đang có, không dựng màn thứ hai. Lỗi kết nối vẫn phải hiện và bấm về được.
+3. Chuyển cảnh: đi ra và về trạm, đúng nhịp giây của web. Không giữ người chơi lâu hơn lúc nạp cảnh xong cộng phần hoạt cảnh. Tùy chọn giảm chuyển động thì dùng bản ngắn như web. Co-op: mỗi máy tự diễn, không chặn host.
+4. Cửa tròn: nằm dưới sàn bến, mở khi người chơi tới gần, chui xuống để về trạm. Điểm tương tác về trạm giữ luật đang có, chỉ đổi chỗ và hình theo web. Đèn dẫn chìm dưới sàn thay phao ENV-16.
+5. Hình vẽ bằng mã ở web thì vẽ bằng mã ở Unity, theo cách `Gameplay/TripViews` đang làm. Cần gắn vào prefab hay scene thì ghi trong báo cáo.
+6. Test EditMode cho luật (tầm mở cửa, mốc giây, bản giảm chuyển động).
+
+Không sửa `UI/Menu` ngoài `LoadingPanel.cs`, không sửa `UI/Map`: U-206 và U-115 đang giữ. Không sửa `Gameplay/TradeViews`: U-207 đang giữ. Theo Luật chung ở đầu file.
