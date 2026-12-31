@@ -1,6 +1,8 @@
 // GD-207: phim mở đầu. Đồng hồ, tải lỗi không kẹt, cờ tắt, bản lưu cũ không thấy, gói đăng.
 import { existsSync } from 'node:fs';
 import { test, assert } from './khung.mjs';
+import { createTiengPhim } from '../src/am-thanh/phim.mjs';
+import { AM } from '../src/am-thanh/bang.mjs';
 import { BAT, BAN, CAU, CHU, CO_GIONG, GOI_GIONG, TIENG } from '../src/data/phim-mo-dau.mjs';
 import { mayPhim, CHONG_DUP, HAN_CHO, HAN_GIU } from '../src/ui/phim-mo-dau.mjs';
 import { CANH } from '../src/render/phim-ve.mjs';
@@ -13,10 +15,15 @@ test('tám cảnh 43 giây, hình và giọng có đủ file, tiếng có trong 
   assert.equal(Object.values(CANH).reduce((a, c) => a + c.giay, 0), 43);
   for (const c of Object.values(CANH)) for (const ten of c.anh) assert.ok(existsSync(new URL(`../anh/phim/${ten}.webp`, import.meta.url)), ten);
   const goi = (f) => JSON.parse(readFileSync(new URL(`../am-thanh/${f}`, import.meta.url))).am.map((a) => a.ten);
+  const ten = new Set(Object.values(TIENG).flat().map(([, id]) => id));
   for (const ban of ['A', 'B']) {
-    const co = new Set(goi(`phim-am-${ban}.json`));
-    for (const ds of Object.values(TIENG)) for (const [, id] of ds) assert.ok(co.has(id), `${ban} ${id}`);
+    for (const id of goi(`phim-am-${ban}.json`)) assert.ok(ten.has(id) && AM[id], `${ban} ${id}: có trong gói mà phim không gọi`);
+    for (const n of [1, 2, 3, 4, 5, 6, 7, 8]) assert.ok(goi(`phim-am-${ban}.json`).includes(`SFX_Phim_${n}`), `${ban} cảnh ${n} thiếu tiếng chính`);
   }
+  const goiLa = [];
+  const bo = createTiengPhim({ co: () => true, lap: (t, m) => goiLa.push(`${m ? '+' : '-'}${t}`), phat: () => true, ngat: (t) => goiLa.push(`x${t}`) });
+  for (const id of ['MUS_Phim_2', 'SFX_Phim_2', 'MUS_Phim_3', 'SFX_Phim_3', 'CAT']) bo.keu(id);
+  assert.deepEqual(goiLa, ['+MUS_Phim_2', '-MUS_Phim_2', '+MUS_Phim_3', '-MUS_Phim_3', 'xSFX_Phim_2', 'xSFX_Phim_3']);
   assert.ok(['A', 'B'].includes(BAN));
   assert.equal(CO_GIONG, false); // lời kể đang viết lại
   for (const [nn, chu] of Object.entries(CHU)) {

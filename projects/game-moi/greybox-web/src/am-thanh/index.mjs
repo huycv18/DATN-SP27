@@ -1,6 +1,7 @@
 // Nối âm thanh vào game: nghe sự kiện sẵn có, đọc ctx mỗi khung vẽ. Không đổi mô phỏng, không nằm trong MODULE_ORDER.
 // main.mjs: const amThanh = createAmThanh(ctx, { mucAm }); rồi gọi amThanh.cap() mỗi khung.
 import { createMay } from './may.mjs';
+import { createTiengPhim } from './phim.mjs';
 import { BAN as BAN_PHIM, GOI_GIONG, NGON_NGU } from '../data/phim-mo-dau.mjs';
 import { createGiong } from './giong.mjs';
 import { createNhac, SO as SO_NHAC } from './nhac.mjs';
@@ -129,15 +130,15 @@ export function createAmThanh(ctx, {
     may: () => may, gio: () => ac.currentTime, layGoi: layGiongPhim, ngau, cam: () => mucAm().giong === 0,
     giai: async (b64) => ac.decodeAudioData(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)).buffer),
   });
-  const tiengPhim = new Set();
-  let goiPhim = null; let luotPhim = 0; // tiếng xin trước khi gói về thì phát khi về, đã cắt thì thôi
-  const ngatPhim = () => { luotPhim += 1; for (const id of tiengPhim) may?.ngat(id, 0.25); tiengPhim.clear(); };
+  let boPhim = null; let goiPhim = null; let luotPhim = 0; // tiếng xin trước khi gói về thì phát khi về, đã cắt thì thôi
+  const ngatPhim = () => { luotPhim += 1; boPhim?.keu(null); };
   ctx.events.on('phim:tieng', ({ ma }) => {
     if (!ma) return ngatPhim();
     if (!may) return;
+    boPhim ??= createTiengPhim(may);
     const luot = luotPhim;
     goiPhim ??= tai(Promise.resolve(), layAmPhim).then((g) => g && may.nap(g));
-    goiPhim.then(() => { if (luot === luotPhim) { tiengPhim.add(ma); may.phat(ma); } });
+    goiPhim.then(() => { if (luot === luotPhim) boPhim.keu(ma); });
   });
   ctx.events.on('phim:giong', ({ ma }) => { if (may) giongPhim.nap().then(() => giongPhim.canh(ma ? [ma] : [])); });
   ctx.events.on('phim:het', () => { ngatPhim(); if (may) giongPhim.nap().then(() => giongPhim.canh([])); });

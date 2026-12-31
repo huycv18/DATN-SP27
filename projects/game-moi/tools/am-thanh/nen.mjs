@@ -120,7 +120,7 @@ async function so(ten, lap, le, chu) {
 }`;
 
 const bang = PHIM_AM
-  ? readdirSync(NGUON).filter((f) => f.endsWith('.wav')).sort().map((f) => ({ ten: f.slice(0, -4), lap: false, file: [{ ten: f.slice(0, -4) }] }))
+  ? readdirSync(NGUON).filter((f) => f.endsWith('.wav')).sort().map((f) => ({ ten: f.slice(0, -4), lap: /^(MUS|NEN)_/.test(f), file: [{ ten: f.slice(0, -4) }] })) // nhạc và tiếng nền lặp
   : GIONG || PHIM
   ? readdirSync(NGUON).filter((f) => /^(VO_\w+|intro\.k\d)\.wav$/.test(f)).sort().map((f) => ({ ten: f.slice(0, -4), lap: false, file: [{ ten: f.slice(0, -4) }] }))
   : JSON.parse(readFileSync(new URL('danh-sach.json', NHAC ? NGUON : GOC), 'utf8'));
