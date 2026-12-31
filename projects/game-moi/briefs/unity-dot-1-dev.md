@@ -111,3 +111,22 @@ Worktree `F:/wt/u105`, nhánh `feat/u105-map-ngay`, cắt từ `feat/web-164-por
 7. Test EditMode: ba buổi cùng map, ngủ thì đổi, lấy rồi về thì hết, lấy rồi thua thì còn, lưu và mở lại giữa ngày, bản lưu cũ, sương giữ qua ngày. Bot `Tests/Autoplay` đang dựa vào map mới mỗi chuyến: sửa cách chọn chỗ đào của bot nếu cần, không sửa số cân bằng.
 
 Không đụng: di chuyển trong trạm và cửa (U-112, Codex đang làm), bốn chỗ giao diện của U-210. Không chạy Unity, không sửa `.meta`, `.prefab`, `.unity`, `.asset`. Tự kiểm bằng `projects/game-moi/tools/unity/bien-dich.py`. Commit vào nhánh của mình, không push, không gộp. Xong báo Tech Lead: luật đã làm, file chính, test cũ nào đã sửa và vì sao, phần cần làm trong Editor, phần chưa kiểm.
+
+## Dev 4: U-112b
+
+Worktree `F:/wt/u112b`, nhánh `feat/u112b-noc-tranh`, cắt từ `feat/web-164-port` ở `e5f7a46`. Mục tiêu: phòng có tranh cũng mở đóng nóc tại chỗ như web 164, không đổi cả màn khi qua cửa.
+
+Đích là ảnh `C:/Users/AHy/the-novent-luu-tru/mau-web-164/man/14_Tram_BuongNguDong_Hong.png`: đứng ở buồng ngủ gần cửa vẫn thấy Trung tâm mở, không có đường nối giữa hai tranh.
+
+1. Hiện trạng: U-112 đã có `StationDoors` (ngưỡng mở đóng, độ hiện từng phòng qua `ShareOf`, bảng tên). Phần tranh vẫn đổi cả tấm trong `Shared/Stage/Paintings/PaintedRoomStage.cs`, có ghi `shortcut:` ở `StationRoomViews.cs`. Bản đầu của U-112 tắt hết tranh khi bật `DoorInPlace`, cả trạm thành khối xám mà test vẫn đạt: đừng lặp lại.
+2. Mẫu: `web-164-ma/projects/game-moi/greybox-web/src/tram/ve.mjs` dòng 57 tới 110 và 440 tới 545 (trong `C:/Users/AHy/the-novent-luu-tru/`), độ hiện `cap` tính ở `tram/index.mjs` quanh dòng 212 tới 300. Chỉ lấy phần PC, bỏ phần điện thoại.
+3. Luật ghép của web, giữ đúng thứ tự: phòng sau vẽ trước, Trung tâm ở giữa, phòng trước vẽ đè. Phòng bên chỉ góp sàn, vật đứng, đèn, không góp lớp ngoài vách. Trung tâm đang đóng thì lớp ngoài của phòng đang đứng lót dưới cùng, đậm gấp đôi phần đã đóng. Vách nam mờ theo lập phương độ hiện. Phòng vừa sửa xong mờ từ tranh hỏng sang tranh lành.
+4. Unity xếp trước sau bằng `sortingOrder` (`DrawOrder`, `PaintedView.SetRank`, `OrderOfStanding`) và độ sâu, không vẽ theo thứ tự như canvas. Nhiều `PaintedView` cùng hiện thì sàn, vật đứng, đèn của chúng không được tranh thứ tự nhau. `MostPieces` và khoảng của `DrawOrder` có đủ cho bốn phòng không thì phải tính, ghi vào báo cáo.
+5. Đèn và bóng (`StationLight`, `StationRoomViews.AddCasters`, `Hides`) đang chỉ lấy phòng đang đứng: theo web, phòng đang mở cũng góp đèn và bóng theo độ hiện. Trạm bơm Oxy (`OxygenPumpView`) hiện theo độ hiện của KH02, không theo phòng đang đứng.
+6. NPC ở phòng đang mở thì thấy, phòng đóng thì ẩn.
+7. Test: phòng có tranh thì tranh phải còn bật khi `DoorInPlace` là 1. Đứng gần cửa thì hai tranh cùng bật. Quay lại giữa chừng thì độ hiện đảo chiều từ chỗ đang có. Test phải trượt trên mã cũ, ghi lại lần trượt đó.
+8. Bộ nhớ: tranh nạp trước theo `DoorPreloadDistance`, phòng ở xa thì nhả nếu thư viện tranh cho phép. Viết sẵn một lệnh hay log để tôi đo bộ nhớ tranh khi hai phòng cùng mở.
+
+Không đụng: `ExpeditionService`, map, bản lưu (Dev 3 làm U-105), `HudPanel` và các phần HUD (U-205), nút và màn của U-203, U-208 (Codex). Không chạy Unity, không sửa `.meta`, `.prefab`, `.unity`, `.asset`. Submodule tranh không có trong worktree, đọc dữ liệu ở `F:/The-Novent/Assets/NoventAssets/Paintings/` (chỉ đọc). Tự kiểm bằng `projects/game-moi/tools/unity/bien-dich.py`. Commit vào nhánh của mình, không push, không gộp.
+
+Nghiệm thu do tôi chụp: cùng chỗ đứng với ảnh đích, một ảnh giữa cửa, một ảnh quay lại lúc nóc đang mờ. Báo cáo ghi tọa độ nên đứng cho ba ảnh này.
