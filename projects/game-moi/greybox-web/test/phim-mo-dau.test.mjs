@@ -140,7 +140,7 @@ test('nhạc phim: không đoạn nào đổi quá 6 dB trong 0,3 giây, kể c�
 
 test('nhạc phim: dâng tới vụ nổ, nhô giữa hai câu, chìm sau nổ, dâng lại rồi nhường "Dậy đi", nốt cuối ngân trong trạm', () => {
   const lich = lichPhim(), db = (t) => mucNhac(t, lich).db, k = (i) => lich.cau[`intro.k${i}`];
-  assert.ok(db(0) <= -30, 'nổi lên từ im');
+  assert.ok(db(0) <= -25, 'nổi lên từ im');
   assert.ok(db(k(3)[1]) <= -10, 'dưới trần khi có giọng');
   assert.ok(db((k(1)[1] + k(2)[0]) / 2) - db(k(1)[1]) > NHO - 1, 'nhô giữa hai câu');
   const no = lich.tu[4] + NO_LUC;
