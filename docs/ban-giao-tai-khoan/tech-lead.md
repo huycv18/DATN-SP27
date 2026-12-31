@@ -97,7 +97,9 @@ Bản 161 đang ở hai link. Bản 162 chưa cắt, chờ Lead cho ghép. Câu 
 | `gd212-hinh` | `11da1133` | Bỏ neo: chữ và hình (GD-212), gồm `gd212-chu`. 1033 test đạt | Không |
 | `gd212-giong` | `846d641b` | Chỉ một sửa ở công cụ đọc `doc_vieneu.py`, không có file tiếng. Không vào 162, đi cùng phim qua `gd207-giong` | Không |
 | `gd207-mo-dau` | `8f70b54a` | Khung chiếu phim cũ, hình tạm | Bỏ khi `gd207-phim` xong |
-| `gd207-phim` | `9d573c11` | Phim mở đầu tám cảnh cho bản 163, tắt sau một cờ, tách từ `gd216-loading`. 1061 test đạt. Bật thử: `?phim=1` rồi tạo thế giới mới, hoặc gom gói với `--phim` | Lead chê tiếng bản đầu: Dev 1 phối lại hai bản từ nguồn CC0 theo `ban-giao/playtest-161/nghien-cuu-mo-dau.md`, Dev 4 làm bốn mẫu giọng người dẫn ở nhánh `gd207-giong`. Lời mới sáu câu đã chốt trong DECISIONS. Chưa thử tay cầm. Hình `neo-xa.webp` chép sau khi ghép `gd212-hinh` |
+| `gd207-phim` | `3c6eabe3` | Phim mở đầu tám cảnh cho bản 163, tắt sau một cờ. Đủ sáu câu giọng, phụ đề theo chiều cao màn, hai bản nhạc A và B. 1061 test đạt. Bật thử: `?phim=1` rồi tạo thế giới mới. Đổi bản nhạc ở `BAN` trong `src/data/phim-mo-dau.mjs` | Lead chọn A hay B. Còi, ù tai, giai điệu còn là tiếng tự tạo, link thay ở `am-thanh/goc/cc0/NGUON.md`. Hình `neo-xa.webp` chép sau khi ghép `gd212-hinh`. Chưa thử tay cầm |
+| `gd207-giong` | `7c74ef5d` | Sáu câu lời phim (đã có trong `gd207-phim`) và ba câu Ember mới cho GD-218 | Trường `giay` trong `src/data/thoai.mjs`: VO_EMB_08 2,0, VO_EMB_15 1,2, VO_EMB_16 4,0. Chưa ai nghe |
+| `gd218-bo-ham` | `656ded28` | Đổi "vòi hãm" thành "bộ hãm" trong tài liệu, strings, thoại. Bản 163 | Gộp cùng `gd207-giong`. Bỏ phần intro.k cũ, lấy sáu câu ở `gd207-phim` |
 
 Các nhánh `gd...` khác đã vào `main` hết.
 
