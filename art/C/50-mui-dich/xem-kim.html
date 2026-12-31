@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#0D0826;overflow:hidden}</style><canvas></canvas><script type="module">
+import { veKim } from './kim.mjs'; // ghép lên ba nền cũ, ảnh nền lấy từ ?nen=<thư mục>; ve(t) vẽ một khung
+const N = new URLSearchParams(location.search).get('nen'), c = document.querySelector('canvas'), g = c.getContext('2d'), M = 3, O = [['SLV-103', 1125, 352, 6], ['SLV-102', 978, 455, -8], ['cam', 1168, 372, -14]], A = await Promise.all(O.map(async ([n]) => { const i = new Image(); i.src = `${N}/${n}.png`; await i.decode(); return i; }));
+c.width = 1576; c.height = 580;
+window.khung = (t) => { g.fillStyle = '#2A2750'; g.fillRect(0, 0, 1576, 580); O.forEach(([, x, y, d], k) => { const r = d * Math.PI / 180, X = k * 528; g.save(); g.beginPath(); g.rect(X, 0, 520, 330); g.clip(); g.drawImage(A[k], X + 260 - x - 80, 165 - y); veKim(g, X + 180 + Math.cos(r) * 42 * M, 165 + Math.sin(r) * 42 * M, Math.cos(r), Math.sin(r), M, t); g.restore(); });
+  for (let k = 0; k < 8; k++) { const r = k * Math.PI / 4; veKim(g, 100 + k * 197, 460, Math.cos(r), Math.sin(r), M, t); } return 1; }; window.san = 1; khung(0.6);
+</script>

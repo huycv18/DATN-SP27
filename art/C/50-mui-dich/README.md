@@ -2,6 +2,16 @@
 
 Lead 2026-12-31: "Mũi tên tam giác cam cam vẫn phèn quá sửa lại đi tôi ko chú ý được" (GDM chuyển). **GDM chọn kiểu A (2026-12-31), đã xuất hình cho Dev.** Lead chưa xem.
 
+
+**Bản đang dùng: `kim.mjs`, kim bằng ánh sáng, thay kiểu A.** Lead xem kiểu A trong game: "cái mũi tên la bàn làm bé thôi mà làm bằng kiểu năng lượng sáng Neon đi đừng làm bằng icon nó bị thô" (GDM chuyển). Chờ GDM soi rồi mới đưa Dev.
+
+- `veKim(g, X, Y, ux, uy, s, time, yen, bep)`: vẽ bằng canvas, không cần hình. Dài 30 px ở màn 750 x 260. `s` lấy như dấu về trạm (`pxMay()`), `bep` là `cam.proj().squash`. Tâm cách người 42 px, tránh HUD bằng `choDau`, cạnh 32.
+- Phần đứng yên vẽ một lần rồi giữ lại, mỗi khung chỉ dán một hình, một quầng sáng và bốn hạt, không dùng làm mờ nên nhẹ.
+- Nhịp 1,2 giây: sáng chạy từ đuôi ra mũi, tới mũi thì nhấp và nhích ra 2 px. Giảm chuyển động thì đứng yên.
+- `to-kim.webp`: ba nền cũ và tám hướng. `kim-dong.webp`: lúc chuyển động. `xem-kim.html`: trang ghép.
+
+## Kiểu A và ba kiểu đầu, đã thay
+
 | File | Là gì |
 |---|---|
 | `to-mui.webp` | Mũi tên đang có và ba kiểu A, B, C trên nền tối, sáng, nhiều cam. Cắt từ ảnh game 750 x 260 mật độ 3, cỡ thật. Hàng cuối đặt cạnh dấu về trạm |
