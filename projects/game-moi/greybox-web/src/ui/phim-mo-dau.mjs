@@ -45,7 +45,7 @@ export function mayPhim(sanSang, giu = () => false) {
   };
 }
 
-/** lam: { xongPhim, tiengPhim(id|null), giongPhim(ma|null), dangNoi(), choPhim(so), chePhim() }. */
+/** lam: { xongPhim, nhipPhim(cảnh, giây trong cảnh), tiengPhim(id|null), giongPhim(ma|null), dangNoi(), choPhim(so), chePhim() }. */
 export function dung(mo, lam = {}) {
   const anh = new Map(); // tên -> { hinh, ok: undefined đang tải, true, false lỗi }
   const tai = (n) => {
@@ -62,6 +62,7 @@ export function dung(mo, lam = {}) {
   const cua = (n) => CANH[n].anh.map((ten) => anh.get(ten)?.ok);
   const sanSang = (n) => { tai(n); const ds = cua(n); return ds.includes(false) ? null : ds.every(Boolean); };
   let tCau = 0; // giây câu hiện tại đã đứng trên màn
+  let tCanh = 0; // giây thật đã ở cảnh này, kể cả lúc giữ khung chờ giọng
   const chuCua = (ma) => CHU[NGON_NGU][ma] ?? '';
   const may = mayPhim(sanSang, (n) => !!CAU[n] && CAU[n + 1] !== CAU[n] && (!!lam.dangNoi?.() || tCau < (TRE[n] ?? 0) + chuCua(CAU[n]).length / KY_TU_GIAY));
   const lay = (ten) => { const o = anh.get(ten); return o?.ok ? o.hinh : null; };
@@ -112,6 +113,8 @@ export function dung(mo, lam = {}) {
     tCau += dt;
     may.buoc(dt);
     if (may.het) return xong();
+    tCanh = may.n === n ? tCanh + dt : 0;
+    lam.nhipPhim?.(may.n, tCanh);
     if (sanSang(may.n) !== true) return;
     if (may.n + 1 <= SO_CANH) tai(may.n + 1);
     const r = canvas.getBoundingClientRect(), ti = Math.min(3, globalThis.devicePixelRatio || 1);

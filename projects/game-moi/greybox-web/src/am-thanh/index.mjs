@@ -128,13 +128,14 @@ export function createAmThanh(ctx, {
   let boPhim = null; let goiPhim = null; let luotPhim = 0; // tiếng xin trước khi gói về thì phát khi về, đã cắt thì thôi
   const ngatPhim = (ma) => { if (ma) luotPhim += 1; boPhim?.keu(ma); };
   ctx.events.on('phim:tieng', ({ ma }) => {
-    if (!ma || ma === 'CAT') return ngatPhim(ma);
+    if (!ma) return ngatPhim(ma);
     if (!may) return;
     boPhim ??= createTiengPhim(may);
     const luot = luotPhim;
     goiPhim ??= tai(Promise.resolve(), layAmPhim).then((g) => g && may.nap(g));
     goiPhim.then(() => { if (luot === luotPhim) boPhim.keu(ma); });
   });
+  ctx.events.on('phim:nhip', ({ n, t }) => boPhim?.nhip(n, t));
   ctx.events.on('phim:giong', ({ ma }) => { cauPhim = ma; if (ma) giong.nap(); });
   ctx.events.on('phim:het', () => { ngatPhim('HET'); cauPhim = null; });
   const noiO = () => ctx.game?.where ?? 'trip';

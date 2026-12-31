@@ -26,6 +26,8 @@ export const TRE = { 1: 1, 8: 1 };
 export const KY_TU_GIAY = 15; // tốc độ đọc phụ đề khi không có giọng
 
 // Tiếng phim: gói am-thanh/phim-am.json, trộn từ tools/am-thanh/phim-lop.mjs. Nhạc bản quyền CC BY, bắt buộc ghi công (GHI_CONG).
+// Giây của từng câu trong bo-giong.json (test soi khớp), nhạc dựa vào đó để hạ trước khi giọng kêu.
+export const GIONG_DAI = { 'intro.k1': 3.34, 'intro.k2': 5.76, 'intro.k3': 6.78, 'intro.k4': 5.23, 'intro.k5': 7.84, 'intro.k6': 4.4 };
 export const GHI_CONG = "'The Great Sea' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au";
-/** [giây trong cảnh, tiếng]. 'CAT': cắt sạch mọi tiếng. Nhạc hai clip: cảnh 1 tới 3, rồi cảnh 5 tới hết. */
-export const TIENG = { 1: [[0, 'MUS_Phim_1'], [0, 'SFX_Phim_1']], 2: [], 3: [[0, 'SFX_Phim_3']], 4: [[0, 'CAT'], [0, 'SFX_Phim_4']], 5: [[0, 'MUS_Phim_5'], [0, 'SFX_Phim_5']], 6: [[0, 'SFX_Phim_6']], 7: [[0, 'SFX_Phim_7']], 8: [[0, 'SFX_Phim_8']] };
+/** [giây trong cảnh, tiếng]. Nhạc hai clip: cảnh 1 tới 4 (chìm sau nổ), rồi cảnh 5 tới hết. */
+export const TIENG = { 1: [[0, 'MUS_Phim_1'], [0, 'SFX_Phim_1']], 2: [], 3: [[0, 'SFX_Phim_3']], 4: [[0, 'SFX_Phim_4']], 5: [[0, 'MUS_Phim_5'], [0, 'SFX_Phim_5']], 6: [[0, 'SFX_Phim_6']], 7: [[0, 'SFX_Phim_7']], 8: [[0, 'SFX_Phim_8']] };

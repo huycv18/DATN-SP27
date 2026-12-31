@@ -420,6 +420,7 @@ export function hanhDong(ctx, ui, viec) {
     choiMoi: () => lam(() => { const r = viec.choiMoi(); if (r.ok) viec.boGiu?.(); return r; }, () => { ui.canhMo = true; ui.phimMo = !!viec.coPhim; if (ui.phimMo) ctx.phimMoDau = { dang: true, cho: 0 }; }), // thế giới mới mở bằng phim (GD-207) rồi tới cảnh tỉnh dậy
     xongPhim: () => { ctx.phimMoDau = null; ctx.events.emit('phim:het'); if (ui.phimMo) doi({ phimMo: false }); },
     tiengPhim: (ma) => ctx.events.emit('phim:tieng', { ma }),
+    nhipPhim: (n, t) => ctx.events.emit('phim:nhip', { n, t }),
     giongPhim: (ma) => ctx.events.emit('phim:giong', { ma }),
     dangNoi: () => !!ctx.phimMoDau?.noi,
     choPhim: (so) => { if (ctx.phimMoDau) ctx.phimMoDau.cho = so; },

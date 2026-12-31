@@ -376,7 +376,7 @@ export function dungCaiDat({ muc, trang, cacTrang, nen, he, ghiCong }, lam = {})
     h.capNhat = capNhat;
     return { m, h, chon, capNhat };
   });
-  const cuon = el('div', 'cuon', [ghiCong && el('div', 'hang ghi-cong', [el('span', null, ghiCong)]), ...hang.map((x) => x.h)]); // đầu danh sách: thấy đủ cả dòng mà không phải vuốt
+  const cuon = el('div', 'cuon', [...hang.map((x) => x.h), ghiCong && el('div', 'hang ghi-cong', [el('span', null, ghiCong)])]);
   cuon.dataset.cuon = `cai-dat:${trang}`;
   const md = nutM('vai md', 've-md', 'Về mặc định', () => { dang.m.dat(dang.m.md); lam.doi?.(); for (const x of hang) x.capNhat?.(); });
   goiCaiDat = goc([
