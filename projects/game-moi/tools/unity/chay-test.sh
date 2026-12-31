@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 # Nạp lại, chờ biên dịch, chạy test trong Unity Editor đang mở, in tổng và lỗi. Chỉ Tech Lead dùng.
 #   chay-test.sh edit | play | phim | bot ["1 4"]
-#   phim: chơi ngày đầu từ menu bằng phím và chuột giả lập, ảnh ở F:/The-Novent/Logs/KeyPlay
+#   phim: chơi từ menu bằng phím và chuột giả lập: ngày đầu có sửa phòng và bán hàng, rồi ca mở lại giữa ngày và ca thua chuyến, ảnh ở F:/The-Novent/Logs/KeyPlay
 #   bot: chơi hết chương 1, 6 seed hoặc các seed nêu ra
 D=$(cd "$(dirname "$0")" && pwd); KQ=$(mktemp)
 N=Novent.Tests.Gameplay.Autoplay.ChapterAutoplayTests
 case "$1" in
   edit) set -- '{"mode":"EditMode","include_failed_tests":true}' ;;
   play) set -- '{"mode":"PlayMode","include_failed_tests":true,"init_timeout":120000}' ;;
-  phim) set -- '{"mode":"PlayMode","include_failed_tests":true,"init_timeout":120000,"test_names":["Novent.Tests.Play.KeyPlayTests.FirstDay_FromTheMenu_ReachesTheNextMorning"]}' ;;
+  phim) set -- '{"mode":"PlayMode","include_failed_tests":true,"init_timeout":120000,"test_names":["Novent.Tests.Play.KeyPlayTests.FirstDay_FromTheMenu_RepairsSellsAndSleeps","Novent.Tests.Play.KeyPlayTests.LaterDays_ReloadedAndLost_KeepWhatTheyShould"]}' ;;
   bot) L=$(for i in ${2:-1 2 3 4 5 6}; do printf '"%s.Chapter_PlayedFromTheFirstDay_ReachesTheEnd(%s)",' $N $i; done)
     set -- "{\"mode\":\"EditMode\",\"include_details\":true,\"include_failed_tests\":true,\"test_names\":[$L\"$N.Trip_OxygenRunsOut_KeepsOneThingAndTheDayGoesOn\"]}" true ;;
   *) echo "edit | play | phim | bot"; exit 2 ;;
