@@ -437,10 +437,10 @@ test('dấu hướng chuyến đầu: chỗ kế tiếp, đủ đồ nhưng chư
 });
 
 test('mũi tên cạnh người chỉ hiện khi đích ngoài khung hay dưới ô HUD, đích ở mép không làm nháy, 16:9 và 3:1', () => {
-  let to = 0; // mũi tên là hình tô duy nhất, vòng sáng chỉ có nét
-  const g = new Proxy({}, { get: (_, k) => () => { if (k === 'fill') to += 1; }, set: () => true });
+  let to = 0; // kim là hình duy nhất được dán: đế rồi mặt
+  const g = new Proxy({}, { get: (_, k) => () => { if (k === 'drawImage') to += 0.5; }, set: () => true });
   let luc = 0;
-  const co = (cam, dich, hud) => { luc += 1; to = 0; veDich(g, cam, { x: 0, z: 0 }, { r: 1, ...dich }, false, luc, true, hud); return to === 1; };
+  const co = (cam, dich, hud) => { luc += 1; to = 0; veDich(g, cam, { x: 0, z: 0 }, { r: 1, ...dich }, false, luc, true, hud, 0, null, [1, 1]); return to === 1; };
   try {
     for (const rong of [1920, 3240]) {
       datRong(rong);
@@ -451,7 +451,7 @@ test('mũi tên cạnh người chỉ hiện khi đích ngoài khung hay dưới
       const p = cam.toScreen(3, 3);
       assert.equal(co(cam, { x: 3, z: 3 }, [{ l: p.x - 50, r: p.x + 50, t: p.y - 50, b: p.y + 50 }]), true, 'dưới ô HUD');
       assert.equal(co(cam, { x: 3, z: 3 }), false);
-      const nhip = Array.from({ length: 20 }, (_, i) => { to = 0; veDich(g, cam, { x: 0, z: 0 }, { r: 1, x: mep + (i % 4 ? -0.02 : 0.02), z: -mep }, false, luc + 1 + i / 50, true); return to; });
+      const nhip = Array.from({ length: 20 }, (_, i) => { to = 0; veDich(g, cam, { x: 0, z: 0 }, { r: 1, x: mep + (i % 4 ? -0.02 : 0.02), z: -mep }, false, luc + 1 + i / 50, true, [], 0, null, [1, 1]); return to; });
       luc += 2;
       assert.ok(nhip.every((n) => n === 1), nhip.join(''));
     }

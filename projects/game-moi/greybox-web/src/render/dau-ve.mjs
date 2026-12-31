@@ -19,12 +19,12 @@ export function dauVe(ctx) {
   return { x: dich.x, z: dich.z, moc, bac, muc: ['cam', 'vang', 'do'][bac] };
 }
 
-/** Chỗ đặt: cách tâm người 70 px (750x260), đè HUD hay ra ngoài màn thì trượt vào, không gần hơn 44 px.
+/** Chỗ đặt: cách tâm người dau px, mặc định 70 (750x260), đè HUD hay ra ngoài màn thì trượt vào, không gần hơn 44 px.
  * Câu chỉ dẫn rộng ngay dưới người thì trượt vào vẫn đè: dời thẻ sang bên, tối đa 120 độ, mũi vẫn chỉ đúng hướng. */
-export function choDau(tam, goc, s, canh, vung, hud) {
+export function choDau(tam, goc, s, canh, vung, hud, dau = 70) {
   const o = (g, r) => ({ x: tam.x + Math.cos(g) * r * s, y: tam.y + Math.sin(g) * r * s });
   // Gần người trước. Trạm ở thẳng phía dưới thì hai bên gần đều vướng câu chỉ dẫn, lúc đó mới dời xa tới 130 px.
-  for (const [xa, gan] of [[70, 44], [130, 72]]) for (const lech of [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6, 7, -7, 8, -8]) {
+  for (const [xa, gan] of [[dau, 44], [130, 72]]) for (const lech of [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6, 7, -7, 8, -8]) {
     for (let r = xa; r >= gan; r -= 2) {
       const c = o(goc + lech * Math.PI / 12, gan === 72 ? xa + gan - r : r), l = c.x - canh / 2, t = c.y - canh / 2;
       const mx = c.x + Math.cos(goc) * canh, my = c.y + Math.sin(goc) * canh; // đầu mũi thò ra khỏi thẻ, cũng không được chui xuống dưới lời nhắc
@@ -34,8 +34,13 @@ export function choDau(tam, goc, s, canh, vung, hud) {
   return o(goc, 44); // không còn chỗ trống: lời nhắc nằm trên
 }
 
+let oDau = null;
+/** Ô dấu về trạm chiếm ở khung này, px khung. Không hiện thì null. Kim chỉ đích vẽ sau nên tránh ô này. */
+export const oDauVe = () => oDau;
+
 /** Lớp vẽ thêm (ctx.render.addOverlay). */
 export function veDauVe(g, ctx, view) {
+  oDau = null;
   const d = ctx && dauVe(ctx);
   if (!d) return;
   const cam = view.camera, pl = ctx.player;
@@ -49,6 +54,7 @@ export function veDauVe(g, ctx, view) {
   const goc = Math.atan2(dich.y - chan.y, dich.x - chan.x);
   const c = choDau(tam, goc, mayManCham() ? pxMay() : 1.6, 44 * s, vungAn(), oHud(g.canvas));
   g.globalAlpha = giam ? 1 : 0.65 + 0.35 * Math.cos(view.time * Math.PI * 2 * (d.bac + 1));
+  oDau = { l: c.x - 47 * s, t: c.y - 47 * s, r: c.x + 47 * s, b: c.y + 47 * s };
   g.translate(c.x, c.y);
   g.save();
   g.rotate(goc);

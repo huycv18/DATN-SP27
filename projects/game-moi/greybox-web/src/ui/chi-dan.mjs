@@ -1,10 +1,12 @@
 // Thanh chỉ dẫn ở đáy màn và vòng sáng ở đích (demo-d4.md mục 2). Mô hình: src/tools/chi-dan.mjs.
 import { el } from './bo.mjs';
-import { giamChuyenDong } from '../data/cai-dat.mjs';
+import { giamChuyenDong, mayManCham } from '../data/cai-dat.mjs';
 import { CHU, CHU_CHAM, CHU_MAY, PHIM, PHIM_CHAM, PHIM_TAY } from '../data/chi-dan.mjs';
 import { MAU } from './mau.mjs';
 import { SCREEN_W, SCREEN_H } from '../core/camera.mjs';
-import { thayTrenMan } from '../render/nhan.mjs';
+import { thayTrenMan, pxMay, vungAn } from '../render/nhan.mjs';
+import { choDau, oDauVe } from '../render/dau-ve.mjs';
+import { anhMan } from './hinh-vat.mjs';
 
 /** Tách '{move} để bay' thành [{ phim }, 'chữ']. cham: lấy câu viết riêng cho màn chạm nếu có. */
 export function tachChu(ma, rieng = {}, cham = false) {
@@ -69,10 +71,10 @@ export function taoThanh() {
   return e;
 }
 
-const GIU_MUI = 0.25; // giây giữ mũi tên sau khi đích lọt vào màn, để đích thập thò ở mép không làm nháy
+const GIU_MUI = 0.25; // giây giữ kim sau khi đích lọt vào màn, để đích thập thò ở mép không làm nháy
 let khuatLuc = -Infinity;
-/** Vòng sáng ở đích. Đích ở ngoài khung hay nằm dưới ô HUD thì thêm mũi tên cạnh người. hud: các ô ở render/nhan.mjs oHud. */
-export function veDich(g, cam, pl, dich, nhay, time, yen, hud = [], netPx = 0, hinh = null) {
+/** Vòng sáng ở đích. Đích ở ngoài khung hay nằm dưới ô HUD thì thêm kim chỉ hướng cạnh người (GD-213). hud: các ô ở render/nhan.mjs oHud. */
+export function veDich(g, cam, pl, dich, nhay, time, yen, hud = [], netPx = 0, hinh = null, kim = [anhMan('kim-de'), anhMan('kim-mat')]) {
   const nhip = yen ? 0.5 : 0.5 + 0.5 * Math.sin(time * (nhay ? 9 : 3));
   const p = cam.toScreen(dich.x, dich.z, 0);
   const r = dich.r * 108 * cam.scale() * (1 + 0.06 * nhip);
@@ -97,18 +99,23 @@ export function veDich(g, cam, pl, dich, nhay, time, yen, hud = [], netPx = 0, h
   const [dx, dy] = [p.x - a.x, p.y - a.y];
   const L = Math.hypot(dx, dy);
   if (!thayTrenMan(p, SCREEN_W, SCREEN_H, hud)) khuatLuc = time;
-  if (L && time >= khuatLuc && time - khuatLuc < GIU_MUI) {
-    const [ux, uy] = [dx / L, dy / L];
-    // Lời nhắc của người nằm ngay dưới chân: đích ở phía dưới thì đẩy mũi tên xuống dưới lời nhắc.
-    const xa = Math.min(L * 0.6, (uy > 0.6 && pl.prompt ? 215 : 130) * cam.scale()); // đích khuất ngay cạnh thì mũi tên không vượt qua đích
-    const q = { x: a.x + ux * xa, y: a.y + uy * xa };
-    g.fillStyle = MAU.amber;
-    g.beginPath();
-    g.moveTo(q.x + ux * 20, q.y + uy * 20);
-    g.lineTo(q.x - ux * 8 - uy * 14, q.y - uy * 8 + ux * 14);
-    g.lineTo(q.x - ux * 8 + uy * 14, q.y - uy * 8 - ux * 14);
-    g.closePath();
-    g.fill();
+  if (L && time >= khuatLuc && time - khuatLuc < GIU_MUI && kim[0] && kim[1]) {
+    const s = mayManCham() ? pxMay() : 1.6; // px khung cho 1 px ở 750x260, như dấu về trạm
+    const k = cam.scale(), b = cam.proj().squash;
+    const tranh = [...hud, oDauVe()].filter(Boolean);
+    if (pl.prompt) tranh.push({ l: a.x - 120 * k, t: a.y + 60 * k, r: a.x + 120 * k, b: a.y + 190 * k }); // lời nhắc của người nằm ngay dưới chân
+    const c = choDau(cam.toScreen(pl.x, pl.z, 0.6), Math.atan2(dy, dx), s, 50 * s, vungAn(), tranh, 50);
+    const giat = yen ? 0 : 5 * Math.sin(((time / 1.2) % 1) * Math.PI) ** 6; // giật ra phía đích 5 px rồi về
+    g.globalAlpha = 1;
+    kim.forEach((lop, i) => {
+      g.save();
+      g.translate(c.x, c.y - (i ? 2.4 * s : 0)); // mặt kim nhấc khỏi đế
+      g.scale(1, b);
+      g.rotate(Math.atan2(dy / b, dx));
+      if (dx < 0) g.scale(1, -1); // mặt sáng luôn ngửa lên
+      g.drawImage(lop, (giat - 40) * s, -40 * s, 80 * s, 80 * s);
+      g.restore();
+    });
   }
   g.globalAlpha = 1;
 }
