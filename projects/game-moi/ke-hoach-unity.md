@@ -104,7 +104,7 @@ Không mang G14b (đổi hàng cũ trong bản lưu web): bản Unity chưa có 
 | U-203 | Toàn bộ lời thoại và chữ mới | GD-175, 218 | M |
 | U-204 | Ô nhiệm vụ, vệt sáng chỉ đường, dạy bắn, bớt câu hướng dẫn | GD-181, 205, 206, 209 | L |
 | U-205 | **Đã gộp 2027-01-01**, còn góc vàng ở 25% phải nét đứt và nháy, vạch ngắm cho tay cầm. HUD buổi trong ngày, quãng cách tới trạm, dấu về trạm, kim neon, hình cảnh báo Oxy ở 50%, 25%, 10% (HUD-21) | GD-178, 179, 210, 213 | M |
-| U-205b | Sửa năm chỗ HUD lệch web: bốn góc nét đứt nháy ở 25%, nền cho chữ "Oxy thấp", ô dụng cụ chưa chọn, bỏ vòng cam chỗ tương tác, thẻ tên phòng đúng font | GD-210 | S |
+| U-205b | **Đã gộp 2027-01-01.** Sửa năm chỗ HUD lệch web: bốn góc nét đứt nháy ở 25%, nền cho chữ "Oxy thấp", ô dụng cụ chưa chọn, bỏ vòng cam chỗ tương tác, thẻ tên phòng đúng font | GD-210 | S |
 | U-206 | Menu chính động, poster bốn nhân vật, thẻ chọn neon, chọn được cả bốn người (Unity mới có Việt và Niamh), nối dấu Jonas và Mei trên bản đồ | GD-194, 200, 201, 202 | M |
 | U-207 | Ô tiền dùng đồng Tally, hàng dễ phân biệt | GD-180, 199 | S |
 | U-208 | Hai khách Elonko và Trumbo | GD-195, 198 | M |
