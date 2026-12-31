@@ -11,7 +11,7 @@ Phiên nào đọc file này cũng làm tiếp được ngay, kể cả ở tài
 - Lead cho chạy hết các chặng không cần duyệt. Vẫn hỏi Lead: push hay PR vào The-Novent, đổi luật LOCKED, xóa dữ liệu, tiêu tiền. Không phiên nào bấm hộp xin quyền thay Lead.
 - Remote Control chỉ bật ở GDM, Tech Lead, Art Lead. Lead dùng điện thoại.
 - Đã nhận: U-006, U-005, một phần U-101, U-007 phần ảnh (tag `web-164`, chỉ có trên máy này), bảng kê U-307, GLB Việt.
-- 22:25: nhánh chung `b294763`, submodule asset ở nhánh local `feat/web-164-paintings`. Đã gộp U-102, 103, 106, 107, 108, 401 và bốn cảnh U-307. Dev 1 làm U-301. Codex lần lượt U-111 (`F:/wt/u111`), sửa U-401 (`F:/wt/u401s`), U-114 (`F:/wt/u114`): xong thì đọc `hang-cho/xong/`, rồi Tech Lead soát, chạy test, gộp. U-105 để sau 00:50.
+- 22:25: nhánh chung `b294763`, submodule asset ở nhánh local `feat/web-164-paintings`. Đã gộp U-102, 103, 106, 107, 108, 401 và bốn cảnh U-307. U-301 đạt (nhánh chung `7fc0c40`), Dev 1 làm U-302 phần một. Art Lead xuất GLB Jonas, Mei, Niamh. Codex lần lượt U-111 (`F:/wt/u111`), sửa U-401 (`F:/wt/u401s`), U-114 (`F:/wt/u114`): xong thì đọc `hang-cho/xong/`, rồi Tech Lead soát, chạy test, gộp. U-105 để sau 00:50.
 - Đề: `projects/game-moi/briefs/unity-dot-2.md`. Mã và GDD web 164 để tra: `the-novent-luu-tru/web-164-ma`.
 - Chờ Lead: cho xóa 50 hình cũ của bốn cảnh trong submodule asset (không ai dùng) hay để lại.
 - Bảng luật đổi 130 tới 164 do Gemini lập (`hang-cho/xong/20-gemini-chenh-1` tới `-3`): đã soát hết, phần thiếu đã vào kế hoạch (U-114, U-210, thêm ý ở U-108, 110, 111, 205, 306).
