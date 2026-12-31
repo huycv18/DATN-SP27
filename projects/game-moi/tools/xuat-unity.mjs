@@ -3,6 +3,7 @@
 //   node projects/game-moi/tools/xuat-unity.mjs --kiem [Bảng ...]     so, không ghi. Lệch thì thoát 1
 //   node projects/game-moi/tools/xuat-unity.mjs [Bảng ...]            ghi. Không nêu bảng thì ghi hết
 //   --gop            chỉ cho ThamSoDon: giữ thêm dòng Unity đang có mà nguồn đã bỏ, dùng khi gói luật mới chưa vào. --kiem vẫn báo lệch
+//   --use <Use>      chỉ cho Ingredient: chỉ chép các dòng có Use đó (Trade), dòng khác giữ nguyên. --kiem vẫn so theo phần được chép
 //   --tu <commit>    đọc nguồn ở commit đó (web 130 là fe513986)
 //   --den <thư mục>  worktree của The-Novent, mặc định F:/The-Novent
 // Tên bảng là tên file bỏ đuôi: UpgradeLevel, BeltAndCinder, content.
@@ -43,6 +44,18 @@ export function gopThamSo(cu, moi) {
   return moi + cu.split('\n').filter((d) => d && !co.has(khoa(d))).map((d) => d + '\n').join('');
 }
 
+/** Ingredient: chỉ thay các dòng có Use đã chọn, dòng khác giữ như Unity đang có. */
+export function gopTheoUse(cu, moi, use) {
+  const dong = (t) => t.split('\n').filter(Boolean);
+  const thuoc = (d) => d.split(',', 2)[1] === use;
+  const [dau, ...than] = dong(cu);
+  const thay = dong(moi).slice(1).filter(thuoc);
+  const i = than.findIndex(thuoc);
+  const giu = than.filter((d) => !thuoc(d));
+  giu.splice(i < 0 ? giu.length : i, 0, ...thay);
+  return [dau, ...giu].join('\n') + '\n';
+}
+
 /** Mọi file phải có bên Unity: [tên, đường dẫn trong Content, nội dung]. */
 export function dung(den, tu) {
   const git = (...a) => execFileSync('git', ['-C', GOC, ...a], { encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'pipe'] });
@@ -62,11 +75,13 @@ export function dung(den, tu) {
 function chay(doiSo) {
   const lay = (co) => { const i = doiSo.indexOf(co); return i < 0 ? undefined : doiSo.splice(i, 2)[1]; };
   const tu = lay('--tu');
+  const use = lay('--use');
   const den = join(lay('--den') ?? 'F:/The-Novent', 'Assets/_Project/Content');
   const kiem = doiSo.includes('--kiem');
   const gop = doiSo.includes('--gop');
   const chon = doiSo.filter((x) => x !== '--kiem' && x !== '--gop');
   if (gop && chon.join() !== 'ThamSoDon') throw new Error('--gop chỉ dùng với một bảng ThamSoDon');
+  if (use && chon.join() !== 'Ingredient') throw new Error('--use chỉ dùng với một bảng Ingredient');
   if (!existsSync(den)) throw new Error(`Không thấy ${den}`);
   const tatCa = dung(den, tu);
   const la = chon.filter((c) => !tatCa.some(([t]) => t === c));
@@ -76,7 +91,7 @@ function chay(doiSo) {
     if (chon.length && !chon.includes(ten)) continue;
     const f = join(den, p);
     const cu = existsSync(f) ? readFileSync(f, 'utf8') : null;
-    const moi = gop && cu !== null ? gopThamSo(lf(cu), goc) : goc;
+    const moi = cu === null ? goc : gop ? gopThamSo(lf(cu), goc) : use ? gopTheoUse(lf(cu), goc, use) : goc;
     if (cu !== null && giong(p, lf(cu), moi)) continue;
     lech++;
     const [a, b] = [new Set((cu === null ? '' : lf(cu)).split('\n')), new Set(moi.split('\n'))];
