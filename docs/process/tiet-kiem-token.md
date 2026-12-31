@@ -21,7 +21,7 @@ Lead 2026-12-31: "Giảm lượng tiêu token trên Claude chuyển sang tận d
 |---|---|
 | Claude | Nói với Lead, chốt luật, chia việc, lỗi khó, soát kết quả bằng diff và test, ghép nhánh, cắt bản, đưa lên link |
 | Codex (GPT) | 1. Vẽ và sửa ảnh. 2. Còn lượt thì: viết test, đổi chữ hàng loạt, sửa code đã rõ file và rõ cách làm, đọc log dài rồi tóm tắt |
-| Gemini | Chưa có trên máy. Có rồi thì nhận: đọc tài liệu dài, soát GDD chéo tab, soát chữ, nhận xét ảnh chụp game |
+| Gemini | Có từ 2026-12-31 (Antigravity CLI, gói Starter, chưa rõ hạn mức). Đọc tài liệu dài, soát GDD chéo file, soát chữ. Nhận xét ảnh thì chưa thử |
 
 1. **Ảnh và chữ của Codex chung một hạn mức.** Hết lượt thì dừng cả hai, nên việc ảnh đang chặn Lead đi trước. Đo thật: một việc code cỡ GD-215 tốn khoảng 40% hạn mức Codex, nên chỉ giao code khi không còn ảnh chờ vẽ, và chỉ việc nhỏ trong một hai file.
 2. **Đề cho Codex phải tự đứng được:** file nào, đổi gì, test nào phải đạt, cấm đụng gì. Ghi rõ "bạn là thợ sửa code, không phải GDM, không commit, không push", vì `AGENTS.md` là bản cũ và viết cho vai GDM.
@@ -30,3 +30,4 @@ Lead 2026-12-31: "Giảm lượng tiêu token trên Claude chuyển sang tận d
 5. **Không gửi đi:** khóa, email, tranh gốc của artist, thứ không nằm trong repo công khai, trừ ảnh do GPT vẽ và ảnh chụp game.
 6. **Tối đa 2 Dev Claude cùng lúc** (thay số 3 ở trên) tới khi hạn mức tuần làm mới.
 7. **Ảnh trình Lead chỉ gửi một nơi:** Art Lead soi rồi báo GDM tên file, GDM gửi Lead. Art Lead không gửi trùng.
+8. **Chạy Gemini:** chép file cần soát vào một thư mục nháp, đứng trong đó, `P=$(ls -d "$HOME"/AppData/Local/Microsoft/WinGet/Packages/Google.Anti*/agy.exe)`, rồi `"$P" --mode plan --sandbox --print-timeout 140s -p "<đề>" </dev/null`. Đã thử một file, 31 giây. Chỉ cho đọc, không cho sửa file dự án, không tắt hỏi quyền. Mỗi lần gọi là một việc lẻ do Claude giao, không chạy lặp tự động. Kết quả là gợi ý, Claude kiểm lại trước khi sửa.
