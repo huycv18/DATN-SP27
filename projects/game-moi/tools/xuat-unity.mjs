@@ -2,6 +2,7 @@
 // Chép số, map và chữ từ kho thiết kế sang The-Novent, hoặc chỉ so (U-006, GD-223).
 //   node projects/game-moi/tools/xuat-unity.mjs --kiem [Bảng ...]     so, không ghi. Lệch thì thoát 1
 //   node projects/game-moi/tools/xuat-unity.mjs [Bảng ...]            ghi. Không nêu bảng thì ghi hết
+//   --gop            chỉ cho ThamSoDon: giữ thêm dòng Unity đang có mà nguồn đã bỏ, dùng khi gói luật mới chưa vào. --kiem vẫn báo lệch
 //   --tu <commit>    đọc nguồn ở commit đó (web 130 là fe513986)
 //   --den <thư mục>  worktree của The-Novent, mặc định F:/The-Novent
 // Tên bảng là tên file bỏ đuôi: UpgradeLevel, BeltAndCinder, content.
@@ -35,6 +36,13 @@ export function ghepChu(cu, itemCsv, strings) {
 /** Map so theo giá trị: file Hào chép xuống dòng khác bản gốc. */
 export const giong = (p, a, b) => a === b || (p.endsWith('.json') && isDeepStrictEqual(JSON.parse(a), JSON.parse(b)));
 
+/** ThamSoDon mới cộng các dòng cũ có khóa Table,RowID,Field không còn ở bản mới. */
+export function gopThamSo(cu, moi) {
+  const khoa = (d) => d.split(',', 3).join();
+  const co = new Set(moi.split('\n').map(khoa));
+  return moi + cu.split('\n').filter((d) => d && !co.has(khoa(d))).map((d) => d + '\n').join('');
+}
+
 /** Mọi file phải có bên Unity: [tên, đường dẫn trong Content, nội dung]. */
 export function dung(den, tu) {
   const git = (...a) => execFileSync('git', ['-C', GOC, ...a], { encoding: 'utf8', maxBuffer: 1 << 26, stdio: ['ignore', 'pipe', 'pipe'] });
@@ -56,16 +64,19 @@ function chay(doiSo) {
   const tu = lay('--tu');
   const den = join(lay('--den') ?? 'F:/The-Novent', 'Assets/_Project/Content');
   const kiem = doiSo.includes('--kiem');
-  const chon = doiSo.filter((x) => x !== '--kiem');
+  const gop = doiSo.includes('--gop');
+  const chon = doiSo.filter((x) => x !== '--kiem' && x !== '--gop');
+  if (gop && chon.join() !== 'ThamSoDon') throw new Error('--gop chỉ dùng với một bảng ThamSoDon');
   if (!existsSync(den)) throw new Error(`Không thấy ${den}`);
   const tatCa = dung(den, tu);
   const la = chon.filter((c) => !tatCa.some(([t]) => t === c));
   if (la.length) throw new Error(`Không có bảng: ${la.join(', ')}`);
   let lech = 0;
-  for (const [ten, p, moi] of tatCa) {
+  for (const [ten, p, goc] of tatCa) {
     if (chon.length && !chon.includes(ten)) continue;
     const f = join(den, p);
     const cu = existsSync(f) ? readFileSync(f, 'utf8') : null;
+    const moi = gop && cu !== null ? gopThamSo(lf(cu), goc) : goc;
     if (cu !== null && giong(p, lf(cu), moi)) continue;
     lech++;
     const [a, b] = [new Set((cu === null ? '' : lf(cu)).split('\n')), new Set(moi.split('\n'))];
