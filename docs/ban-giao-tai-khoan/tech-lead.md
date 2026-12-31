@@ -59,7 +59,7 @@ export BAN_TAM=C:/<thư mục tạm>
 bash $B/cat.sh 162 161 "<lời báo 1>|<lời báo 2>" <mã commit đủ> > $BAN_TAM/cat162-ra.txt 2>&1
 ```
 
-Đã chạy thử trọn quy trình bằng đúng bộ script này ngày 2026-12-31 trên `main` ở `b3d4f170` (chưa có bốn nhánh): 1038 test đạt, selftest 36 đạt, mọi lượt chơi thử đạt, 465 file.
+Đã chạy thử trọn quy trình bằng đúng bộ script này ngày 2026-12-31 trên `main` ở `b3d4f170` (chưa có các nhánh trên): 1038 test đạt, selftest 36 đạt, mọi lượt chơi thử đạt, 465 file.
 
 Script tự làm: chép cây sạch từ commit, chạy test và selftest, gom gói, quét lộ thông tin, dựng `web162/DATN-SP27/choi` và `thu-162.html`, chơi thử hơn mười lượt trên gói. Xong khi dòng cuối bắt đầu bằng `{"diaChi"` và cả file không có `RỚT`, `HẾT GIỜ`, `DỪNG`.
 
@@ -84,7 +84,7 @@ Các lượt chơi viết cho bản 161. Bản 162 có cửa tròn, chuyển c�
 
 Bản 161 đang ở hai link. Bản 162 chưa cắt, chờ Lead cho ghép. Câu đang hỏi Lead, nguyên văn:
 
-> Bạn có đồng ý cho tôi ghép bốn nhánh `gd216-nap-truoc`, `gd217-xoay-nguoi`, `gd212-hinh` và `gd212-giong` vào `main` trên máy này, không push, để ra bản 162 không? Nhắn "Ghép đi" hoặc "Khoan đã".
+> Bạn có đồng ý cho tôi ghép ba nhánh `gd216-nap-truoc`, `gd217-xoay-nguoi` và `gd212-hinh` vào `main` trên máy này, không push, để ra bản 162 không? Nhắn "Ghép đi" hoặc "Khoan đã".
 
 **Các nhánh dưới đây đã đẩy lên GitHub ngày 2026-12-31 để lưu, chưa ghép.** Tên worktree xem bằng `git worktree list`.
 
@@ -95,15 +95,15 @@ Bản 161 đang ở hai link. Bản 162 chưa cắt, chờ Lead cho ghép. Câu 
 | `gd216-nap-truoc` | `91f35aa1` | Gồm `gd216-loading`, thêm tải gói bến trước: mạng 3G đi ra ngay còn chờ 35 giây (trước 165). 1058 test đạt. Đây là nhánh ghép cho 162 | Giọng, tiếng và người 3D tải sau hình bến khi mạng chậm. Hình `canh/mon` thấy từ bến chưa vào gói bến. Chưa thử máy thật |
 | `gd217-xoay-nguoi` | `01646dd3` | Hết vắt chéo chân trong trạm, tách từ `gd208-chuyen-canh`. 1059 test đạt | Chưa ai xem chạy liền |
 | `gd212-hinh` | `11da1133` | Bỏ neo: chữ và hình (GD-212), gồm `gd212-chu`. 1033 test đạt | Không |
-| `gd212-giong` | `846d641b` | Giọng intro.k1 tới k4, chưa đóng gói | Không |
+| `gd212-giong` | `846d641b` | Chỉ một sửa ở công cụ đọc `doc_vieneu.py`, không có file tiếng. Không vào 162, đi cùng phim qua `gd207-giong` | Không |
 | `gd207-mo-dau` | `8f70b54a` | Khung chiếu phim cũ, hình tạm | Bỏ khi `gd207-phim` xong |
-| `gd207-phim` | `9d573c11` | Phim mở đầu tám cảnh cho bản 163, tắt sau một cờ, tách từ `gd216-loading`. 1061 test đạt. Bật thử: `?phim=1` rồi tạo thế giới mới, hoặc gom gói với `--phim` | Đủ tiếng, chưa ai nghe bằng tai. Chưa thử tay cầm. Hình `neo-xa.webp` chép sau khi ghép `gd212-hinh` |
+| `gd207-phim` | `9d573c11` | Phim mở đầu tám cảnh cho bản 163, tắt sau một cờ, tách từ `gd216-loading`. 1061 test đạt. Bật thử: `?phim=1` rồi tạo thế giới mới, hoặc gom gói với `--phim` | Lead chê tiếng bản đầu: Dev 1 phối lại hai bản từ nguồn CC0 theo `ban-giao/playtest-161/nghien-cuu-mo-dau.md`, Dev 4 làm bốn mẫu giọng người dẫn ở nhánh `gd207-giong`. Lời mới sáu câu đã chốt trong DECISIONS. Chưa thử tay cầm. Hình `neo-xa.webp` chép sau khi ghép `gd212-hinh` |
 
 Các nhánh `gd...` khác đã vào `main` hết.
 
 **Đã ở `main`, chờ vào 162:** GD-162 (HUD điện thoại, bảng tên khu một dòng), GD-213 (kim chỉ hướng neon), GD-214 (bỏ vòng chân), GD-215 (không còn Driftlife trong 40 u quanh cửa).
 
-**Sau khi Lead cho ghép:** ghép theo thứ tự `gd212-hinh`, `gd216-nap-truoc`, `gd217-xoay-nguoi`, `gd212-giong`. Dựng lại bảng hình, hình `BEN-EMBER-rong` (`python -B -X utf8 art/C/20-boi-canh/keo_ben.py`), bộ hình nhẹ và wiki. GDM cần ảnh 750x260 mật độ 3: cửa đóng, đang mở, người chìm, KH04 trước và sau khi sửa. Chữ, hình, giọng bỏ neo phải cùng một bản. Phim không vào 162.
+**Sau khi Lead cho ghép:** ghép theo thứ tự `gd212-hinh`, `gd216-nap-truoc`, `gd217-xoay-nguoi`. Dựng lại bảng hình, hình `BEN-EMBER-rong` (`python -B -X utf8 art/C/20-boi-canh/keo_ben.py`), bộ hình nhẹ và wiki. GDM cần ảnh 750x260 mật độ 3: cửa đóng, đang mở, người chìm, KH04 trước và sau khi sửa. Chữ, hình, giọng bỏ neo phải cùng một bản. Phim không vào 162.
 
 **Bản 163:** phim mở đầu. Yêu cầu của Lead: không có chữ trong hình, phụ đề và giọng chọn theo khóa và ngôn ngữ, câu dài thì giữ cảnh thêm. GDM trình Lead bản chạy thử trước khi bật. Kèm hai hình tàu mẹ mới: `art/C/48-tau-me-dia/ngu-dong-xa.webp` đè `anh/splash/`, `art/C/49-bo-neo/xuat/neo-xa.webp` đè `anh/ui/tranh/`.
 
