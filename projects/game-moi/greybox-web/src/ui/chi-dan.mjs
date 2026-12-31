@@ -6,7 +6,7 @@ import { MAU } from './mau.mjs';
 import { SCREEN_W, SCREEN_H } from '../core/camera.mjs';
 import { thayTrenMan, pxMay, vungAn } from '../render/nhan.mjs';
 import { choDau, oDauVe } from '../render/dau-ve.mjs';
-import { anhMan } from './hinh-vat.mjs';
+import { veKim } from './kim.mjs';
 
 /** Tách '{move} để bay' thành [{ phim }, 'chữ']. cham: lấy câu viết riêng cho màn chạm nếu có. */
 export function tachChu(ma, rieng = {}, cham = false) {
@@ -74,7 +74,7 @@ export function taoThanh() {
 const GIU_MUI = 0.25; // giây giữ kim sau khi đích lọt vào màn, để đích thập thò ở mép không làm nháy
 let khuatLuc = -Infinity;
 /** Vòng sáng ở đích. Đích ở ngoài khung hay nằm dưới ô HUD thì thêm kim chỉ hướng cạnh người (GD-213). hud: các ô ở render/nhan.mjs oHud. */
-export function veDich(g, cam, pl, dich, nhay, time, yen, hud = [], netPx = 0, hinh = null, kim = [anhMan('kim-de'), anhMan('kim-mat')]) {
+export function veDich(g, cam, pl, dich, nhay, time, yen, hud = [], netPx = 0, hinh = null, kim = veKim) {
   const nhip = yen ? 0.5 : 0.5 + 0.5 * Math.sin(time * (nhay ? 9 : 3));
   const p = cam.toScreen(dich.x, dich.z, 0);
   const r = dich.r * 108 * cam.scale() * (1 + 0.06 * nhip);
@@ -99,23 +99,14 @@ export function veDich(g, cam, pl, dich, nhay, time, yen, hud = [], netPx = 0, h
   const [dx, dy] = [p.x - a.x, p.y - a.y];
   const L = Math.hypot(dx, dy);
   if (!thayTrenMan(p, SCREEN_W, SCREEN_H, hud)) khuatLuc = time;
-  if (L && time >= khuatLuc && time - khuatLuc < GIU_MUI && kim[0] && kim[1]) {
+  if (L && time >= khuatLuc && time - khuatLuc < GIU_MUI) {
     const s = mayManCham() ? pxMay() : 1.6; // px khung cho 1 px ở 750x260, như dấu về trạm
-    const k = cam.scale(), b = cam.proj().squash;
+    const k = cam.scale();
     const tranh = [...hud, oDauVe()].filter(Boolean);
     if (pl.prompt) tranh.push({ l: a.x - 120 * k, t: a.y + 60 * k, r: a.x + 120 * k, b: a.y + 190 * k }); // lời nhắc của người nằm ngay dưới chân
-    const c = choDau(cam.toScreen(pl.x, pl.z, 0.6), Math.atan2(dy, dx), s, 50 * s, vungAn(), tranh, 50);
-    const giat = yen ? 0 : 5 * Math.sin(((time / 1.2) % 1) * Math.PI) ** 6; // giật ra phía đích 5 px rồi về
+    const c = choDau(cam.toScreen(pl.x, pl.z, 0.6), Math.atan2(dy, dx), s, 32 * s, vungAn(), tranh, 42);
     g.globalAlpha = 1;
-    kim.forEach((lop, i) => {
-      g.save();
-      g.translate(c.x, c.y - (i ? 2.4 * s : 0)); // mặt kim nhấc khỏi đế
-      g.scale(1, b);
-      g.rotate(Math.atan2(dy / b, dx));
-      if (dx < 0) g.scale(1, -1); // mặt sáng luôn ngửa lên
-      g.drawImage(lop, (giat - 40) * s, -40 * s, 80 * s, 80 * s);
-      g.restore();
-    });
+    kim(g, c.x, c.y, dx / L, dy / L, s, time, yen, cam.proj().squash);
   }
   g.globalAlpha = 1;
 }
