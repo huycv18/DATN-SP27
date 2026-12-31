@@ -60,3 +60,18 @@ Worktree `F:/wt/u108`, nhánh `feat/u108-hang-moi`, cắt từ `feat/web-164-por
 2. Đổi mọi chỗ đang gắn mã hàng cũ (`CGO-102`, `103`, `104`, `109`, `113`, `151` tới `154`): `GameRule`, chữ, hình, bot, test. Hàng nay có công thức hai nguyên liệu, kiểm luật nạp máy, trừ kho và mất nguyên liệu khi không dùng.
 3. Mẫu: `greybox-web/src/trade`, tìm commit bằng `git log --grep=GD-183`. Hình món hàng thiếu thì liệt kê mã, không vẽ.
 4. Bot chơi hết chương phụ thuộc hàng để bán, nên báo rõ chỗ nào trong bot đã sửa.
+
+## Tình trạng, 2026-12-31 khuya
+
+U-102, U-103, U-106, U-108 đã gộp. Nhánh chung `b294763`: EditMode 1371 đạt, 0 trượt, bot 6/6. Bot hết chương ở ngày 5 tới 7, trước U-108 là 4 tới 5: bot giữ Quặng cho giá sửa phòng cũ nên bỏ trống vài tối. Đo lại sau U-110, chưa sửa số.
+
+## Dev 1: U-301
+
+Worktree `F:/wt/u301`, nhánh `feat/u301-viet-3d`. Mục tiêu: trả lời được model 3D của bản web có dùng được trong Unity không, trước khi xuất ba người còn lại.
+
+1. Đọc `C:/Users/AHy/the-novent-luu-tru/glb-viet-164/DOC-TRUOC-U301.md` rồi `doc-truoc.md` cùng chỗ. Gói đọc GLB (glTFast 6.21.0) đã có sẵn trong dự án, không cài thêm.
+2. Trong Unity nhân vật đang vẽ bằng `Gameplay/Visuals/Character/SheetCharacter.cs`, lấy qua `VisualCatalog`. Viết bộ hiển thị 3D thay vào cùng chỗ, code bên ngoài không phải đổi: clip theo trạng thái (đứng, đi, chạy, trôi, bay, Dash, cầm và dùng dụng cụ), dụng cụ gắn ở `toolSocket`, thân trên xoay theo hướng mặt sau khi clip chạy (GD-217).
+3. Che khuất với tranh 2D là câu hỏi chính. Đọc cách `Shared/Stage` và shader `Novent/Painting` xếp trước sau, rồi chọn cách để người đứng sau vật thì khuất, đứng trước thì che. Ghi cách chọn và lý do vào báo cáo.
+4. Shader: tô bóng hai mức và viền ngoài, theo công thức cuối `doc-truoc.md`. Kính mũ, lò xo, ghim bàn chân để U-302.
+5. Mọi việc trong Editor gom vào một menu `Novent/Art/Build Viet 3D (trial)` tự tạo prefab, controller, vật liệu, và một cảnh thử ở `Scenes/Dev/` có vài vật 2D. Tech Lead chép GLB vào `Assets/NoventAssets/Characters/Viet/`, chạy menu, chụp và gửi ảnh lại. **Chưa thay nhân vật trong game thật.**
+6. Dừng sớm nếu thấy GLB không dùng được: báo ngay kèm lý do, không cố sửa model.

@@ -18,10 +18,10 @@ Phiên nào đọc file này cũng làm tiếp được ngay, kể cả ở tài
 
 ## Tech Lead
 
-- Nhánh chung `feat/web-164-port` ở `3d3ae8e`: EditMode 1350 đạt, 0 trượt. Đã có U-107, U-401, 10 file của U-101 và bốn cảnh vẽ mới của U-307. Bot 6/6 ở `9c1e018`, trước khi nhập hình. Chưa push. Submodule asset trỏ tới nhánh `feat/web-164-paintings` chỉ có trên máy này: khi được push thì đẩy submodule trước.
-- U-102, U-103 (`feat/u102-oxy-ham`, `36b2efc`): đã soát, chưa gộp. Gộp trước U-106 thì 14 ca `MapBuilderGoldenTests` trượt.
-- Đang chạy: Dev 3 làm U-106 (`F:/wt/u106`, cắt từ u102), Dev 5 làm U-108 (`F:/wt/u108`). Codex làm U-111 (`F:/wt/u111`), GDM giao và đọc báo cáo trước.
-- Tiếp theo: gộp U-102, 103, 106 cùng lúc. Dev nào xong trước thì giao Dev 1 làm U-301. Sau đó U-105, U-114. U-307 còn: hình khác nhập theo gói, 50 hình cũ của bốn cảnh không ai dùng nhưng chưa xóa (chờ Lead), cửa tròn ở bến là U-202, trụ kính nam ở bến mất khi chép `BeltShape`.
+- Nhánh chung `feat/web-164-port` ở `b294763`: EditMode 1371 đạt, 0 trượt, bot 6/6. Đã có U-102, 103, 106, 107, 108, U-401, 10 file của U-101, bốn cảnh vẽ mới của U-307. Chưa push. Submodule asset trỏ tới nhánh `feat/web-164-paintings` chỉ có trên máy này: khi được push thì đẩy submodule trước.
+- Bot hết chương ở ngày 5 tới 7, trước U-108 là 4 tới 5, vì bot giữ Quặng cho giá sửa phòng cũ nên bỏ trống vài tối. Đo lại sau U-110, chưa sửa số.
+- Đang chạy: Dev 1 làm U-301 (`F:/wt/u301`). Hàng chờ Codex: U-111 (`u111`, GDM đọc báo cáo trước), U-401 sửa ba lỗi (`u401s`), U-114 (`u114`, file 60). Codex không commit: Tech Lead soát, sinh .meta, test rồi commit.
+- Tiếp theo: U-105 cho Dev 3 (cỡ L, mở sau khi khung 5 giờ làm mới), rồi U-110, U-109, U-104, U-112. U-307 còn: hình khác nhập theo gói, 50 hình cũ của bốn cảnh không ai dùng nhưng chưa xóa (chờ Lead), cửa tròn ở bến là U-202, trụ kính nam ở bến mất khi chép `BeltShape`.
 - Đề Dev: `projects/game-moi/briefs/unity-dot-1-dev.md`. Mỗi gói một worktree `F:/wt/<việc>`, chỉ Tech Lead ra lệnh cho Editor.
 - Soát một nhánh: đọc diff, so mã web 164, `git merge` ở `F:/The-Novent`, rồi `bash projects/game-moi/tools/unity/chay-test.sh edit`, đổi luật thì thêm `bot`, đổi mạng thì thêm `play`. Trượt thì lùi việc gộp, không để nhánh chung đỏ.
 - Dev kiểm biên dịch không cần Unity: `tools/unity/bien-dich.py F:/wt/<việc>`. Số và map: `tools/xuat-unity.mjs`, `--kiem` để xem còn lệch gì.
