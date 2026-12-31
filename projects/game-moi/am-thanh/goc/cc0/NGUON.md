@@ -2,9 +2,9 @@
 
 File ở thư mục này không vào repo (`am-thanh/goc` bị bỏ qua), chỉ file này được commit. Clip đã trộn nằm ở `greybox-web/am-thanh/phim-am-A.json`, `phim-am-B.json`. Lớp nào ở cảnh nào: `tools/am-thanh/phim-lop.mjs`.
 
-opengameart.org trả 403 cho trình đọc tự động, nên tác giả và giấy phép của nhạc lấy từ kết quả tìm kiếm web ngày 2026-12-31, chưa ai mở trang để đối chiếu.
+Giấy phép: ngày 2026-12-31 GDM đọc mục License trên trang gốc của cả sáu gói (năm gói OpenGameArt và Sci-Fi Sounds của Kenney), đều ghi CC0. Tên tác giả của nhạc lấy từ kết quả tìm kiếm, chưa đối chiếu trên trang.
 
-| File | Tên gói | Tác giả | Giấy phép | Link | Lấy thông tin từ |
+| File | Tên gói | Tác giả | Giấy phép | Link | Tên tác giả lấy từ |
 |---|---|---|---|---|---|
 | dark-intro.ogg | Dark Intro | Nikke | CC0 | https://opengameart.org/content/dark-intro | Kết quả tìm kiếm |
 | space-graveyard.mp3 | Space Graveyard - Ambient Track | TinyWorlds | CC0 | https://opengameart.org/content/space-graveyard-ambient-track | Kết quả tìm kiếm (file credits của OpenGameArt) |
@@ -12,7 +12,7 @@ opengameart.org trả 403 cho trình đọc tự động, nên tác giả và gi
 | airy_0, sector_0, urgent_2, title_1, pulse_0, transmission_2.ogg | Dark Sci-Fi Audio Pack | SRG774 | CC0 | https://opengameart.org/content/dark-sci-fi-audio-pack | Kết quả tìm kiếm |
 | Các file còn lại | Sci-Fi Sounds 1.0 | Kenney | CC0 | https://www.kenney.nl | `Kenney-License.txt` kèm gói |
 
-Gói `50-sfx` không dùng: chưa xác định được tác giả và giấy phép.
+Gói `50-sfx` (50 CC0 Sci-Fi SFX) là CC0 nhưng không dùng, vì chưa rõ tác giả.
 
 ## Tiếng còn thiếu, chờ Lead cho tải
 
