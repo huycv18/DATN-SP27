@@ -4,7 +4,7 @@ Lead 2026-12-30: "tàu mẹ tôi muốn nó kiểu như đĩa bay nó giống m�
 
 | File | Là gì |
 |---|---|
-| `goc/p3-2-game.webp` | **Hình chuẩn tàu mẹ.** P3-2 vẽ lại theo nét và màu của game, dáng giữ y bản Lead chốt ở `goc/p3-2.webp`. Mọi cảnh có tàu theo hình này |
+| `goc/p3-2-game.webp` | **Hình chuẩn tàu mẹ.** P3-2 vẽ lại theo nét và màu của game, dáng giữ y bản Lead chốt ở `goc/p3-2.webp`. Mũi và đầu cánh dưới đã kéo về bằng bản gốc bằng `thu_mui.py`, lệch không quá 2 px. Mọi cảnh có tàu theo hình này |
 | `goc/p3-2-roi.webp`, `goc/p3-2-vo.webp` | Tàu nguyên và tàu vỡ (hai cánh lìa khỏi sống lưng) trên nền phẳng `#9DB39A`, tách bằng `lay` trong `to_trinh.py`. Luồng lửa vẽ riêng khi dựng phim |
 | `to-p3.webp` | Lead chọn P3-2. P3 gốc và hai mức rút ngắn mũi, đầu cánh, đuôi, phiến đẩy: P3-1 khoảng 15%, P3-2 khoảng 30% (Art đề xuất). Đầu nào cũng còn vuốt thon, chỉ hết như kim. Thân, độ dẹt, góc nhìn, đèn thành phố giữ nguyên. Lửa đổi từ xanh sang cam ấm vì xanh ngọc là màu Driftlife. Còn là kiểu tranh sơn, chọn xong mới chuyển sang nét và màu của game. Tranh ở `goc/p3-1.webp`, `goc/p3-2.webp`. Ba bản bo tròn P3a tới P3c đã bỏ |
 | `to-p.webp` | P1 tới P4, GPT tự thiết kế từ đề ngắn, không khung, không ảnh mẫu. P5 tới P8 dừng giữa chừng theo lời GDM. `to_p.py` ghép cả hai tờ |
