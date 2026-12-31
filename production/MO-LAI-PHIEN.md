@@ -63,5 +63,5 @@ Quyền chạy lệnh, hộp xin phép và chế độ tự động là do Lead 
 
 - Tranh gốc của artist và hình làm từ tranh đó: danh sách ở `art/.gitignore`. Đổi máy thì chép tay `art/C/05-nhan-vat/`, `art/C/06-moi-truong/art-29/`, `art/C/12-poster/`.
 - File cảnh PhotoCraft trong `file-craft/` (1,7 GB) và ảnh thô ở `art/C/20-boi-canh/` (2,2 GB). Đổi máy thì chép tay.
-- Nhánh đang làm chưa ghép vào `main`: xem bảng nhánh trong `docs/ban-giao-tai-khoan/tech-lead.md`. Cùng máy thì còn nguyên trong `.git`.
+- Tám nhánh dở của bản 162 và phim đã đẩy lên GitHub 2026-12-31 (Lead: "Đẩy nhánh"), chưa ghép vào `main`. Bảng ở `docs/ban-giao-tai-khoan/tech-lead.md`. Commit sau giờ đó thì chỉ có trên máy.
 - Khóa ElevenLabs nếu có là do Lead tự đặt trên máy, không nằm trong repo.

@@ -84,7 +84,7 @@ Bản 161 đang ở hai link. Bản 162 chưa cắt, chờ Lead cho ghép. Câu 
 
 > Bạn có đồng ý cho tôi ghép bốn nhánh `gd216-nap-truoc`, `gd217-xoay-nguoi`, `gd212-hinh` và `gd212-giong` vào `main` trên máy này, không push, để ra bản 162 không? Nhắn "Ghép đi" hoặc "Khoan đã".
 
-**Các nhánh dưới đây chỉ nằm trên máy này, chưa push.** Tên worktree xem bằng `git worktree list`.
+**Các nhánh dưới đây đã đẩy lên GitHub ngày 2026-12-31 để lưu, chưa ghép.** Tên worktree xem bằng `git worktree list`.
 
 | Nhánh | Commit | Làm gì | Còn thiếu |
 |---|---|---|---|
