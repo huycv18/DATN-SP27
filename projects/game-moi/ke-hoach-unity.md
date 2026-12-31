@@ -66,7 +66,7 @@ Cỡ: S là một việc gọn, M là vài file trong một module, L là chạm
 | U-101 | Đưa 12 bảng lệch và 2 bảng thiếu sang (`PlayerBehavior` chỉ sim đọc, không mang). **Đã sang phần chép ngay được**, còn 9 file đi cùng gói luật | `config/chuong-1` | Content | M |
 | U-102 | **Đã gộp 2026-12-31.** Oxy 360 và 480, hao nhanh hơn khi đi xa | GD-179 | Player | M |
 | U-103 | **Đã gộp 2026-12-31.** Bỏ phanh, thả tay là tự hãm | GD-172 | Player, Input | M |
-| U-104 | **Đã gộp 2027-01-01**, còn thiếu hình trạm bơm (Art có sẵn) và nút giữ chưa hiện mức đang bơm. Bơm Oxy bằng tay ở Cửa khí | GD-211 | Station, Player | M |
+| U-104 | **Đã gộp 2027-01-01**, có hình trạm bơm và mức trên nút giữ. Bơm Oxy bằng tay ở Cửa khí | GD-211 | Station, Player | M |
 | U-105 | Map theo ngày: một map cả ngày, đồ đã lấy thì hết, vùng đã mở giữ qua ngày | GD-158, 170, 176 | Expedition, Map | L |
 | U-106 | **Đã gộp 2026-12-31.** Quanh trạm 40 u không có Driftlife | GD-177, 215 | Map, Creatures | S |
 | U-107 | Bỏ neo: "Khoang neo" thành "Khoang hãm xoay", "bộ hãm". **Đã gộp 2026-12-31**, hình còn vẽ mỏ neo đi cùng U-307 | GD-212, 218 | Station, Story, chữ | M |
@@ -100,7 +100,7 @@ Không mang G14b (đổi hàng cũ trong bản lưu web): bản Unity chưa có 
 | U-207 | Ô tiền dùng đồng Tally, hàng dễ phân biệt | GD-180, 199 | S |
 | U-208 | Hai khách Elonko và Trumbo | GD-195, 198 | M |
 | U-209 | Kín màn ở 16:9, 16:10 và 21:9 | GD-152, 222 | M |
-| U-210 | Bốn chỗ đổi cách hiện: Cargo dạng danh sách cuộn, cỡ chữ 90 tới 125%, đơn tàu và thẻ dịch vụ chỉ có vạch không ghi giây (HCH-06, 18), dock chỉ ghi chữ khi chưa dùng được (HCH-17) | `ux-ui.md` | S |
+| U-210 | **Đã gộp 2027-01-01**, cỡ chữ 125% mới xem ở Xưởng và Cửa khí. Bốn chỗ đổi cách hiện: Cargo dạng danh sách cuộn, cỡ chữ 90 tới 125%, đơn tàu và thẻ dịch vụ chỉ có vạch không ghi giây (HCH-06, 18), dock chỉ ghi chữ khi chưa dùng được (HCH-17) | `ux-ui.md` | S |
 
 **Cổng 2:** Lead chơi ngày đầu trên bản Unity và duyệt.
 
@@ -131,7 +131,7 @@ Phần nền (U-401 tới U-403) chạy **song song từ chặng 1**, không đ�
 | U-401 | Máy khách gửi được yêu cầu tới host, có mã giao dịch chống làm hai lần. **Đã gộp 2026-12-31**, chưa thử hai bản game riêng và Relay. Thiết kế và lỗi đã soát `unity-co-op.md` | L |
 | U-402 | Chỗ người chơi 1 tới 4, giữ 15 giây khi rớt mạng | M |
 | U-403 | Hai người thấy nhau bay và đi trong trạm | M |
-| U-404 | Cùng map, node, Driftlife, đồ rơi. Host nhận Oxy còn lại của khách khi về trạm và tự kiểm khách đứng đúng chỗ bơm (dư từ U-104) | L |
+| U-404 | Cùng map, node, Driftlife, đồ rơi. Host nhận Oxy còn lại của khách khi về trạm và tự kiểm khách đứng đúng chỗ bơm (dư từ U-104). Khách nhận seed map ngày và danh sách đồ đã lấy (dư từ U-105) | L |
 | U-405 | Kho, chế, nâng cấp, sửa khoang, dụng cụ theo từng người | L |
 | U-406 | Ngạt, chia Oxy, cùng kéo buồng ngủ đông | M |
 | U-407 | Cảng hai người, Scrapmaw hai người | L |
