@@ -13,3 +13,14 @@ opengameart.org trả 403 cho trình đọc tự động, nên tác giả và gi
 | Các file còn lại | Sci-Fi Sounds 1.0 | Kenney | CC0 | https://www.kenney.nl | `Kenney-License.txt` kèm gói |
 
 Gói `50-sfx` không dùng: chưa xác định được tác giả và giấy phép.
+
+## Tiếng còn thiếu, chờ Lead cho tải
+
+Giấy phép đọc trên trang freesound ngày 2026-12-31, chưa tải, chưa nghe. Tải freesound cần đăng nhập.
+
+| Thiếu | Cảnh | Đang thay bằng | Link (CC0) | Dung lượng |
+|---|---|---|---|---|
+| Còi báo động | 3 | Chỉ có nhạc dồn | https://freesound.org/s/420661/ , https://freesound.org/s/420650/ , https://freesound.org/s/350508/ | 2,6 MB, 4,1 MB, 4,8 MB (Kinoton, tổng hợp bằng dao động) |
+| Ù tai sau nổ | 4 | Đuôi vang của vụ nổ | https://freesound.org/s/210533/ | 8,2 MB (mới xác nhận được một) |
+| Bước chân sàn kim loại | 8 | Hai tiếng gõ kim loại nhỏ | https://freesound.org/s/398937/ | 3,5 MB (mới xác nhận được một) |
+| Khí phụt, nắp kén | 1, 8 | Lửa đẩy lọc cao, tiếng cửa đổi cao độ | https://freesound.org/s/234782/ , https://freesound.org/s/457294/ | 254 KB, 1,5 MB |
