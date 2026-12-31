@@ -1,46 +1,83 @@
 # Mở lại tổ chức ở tài khoản Claude mới
 
-Lead mở app Claude ở tài khoản mới, tab Code, chọn thư mục repo này, nhánh `main`, rồi dán vào phiên đầu tiên:
+Lead mở app Claude ở tài khoản mới, tab Code, chọn thư mục repo này, nhánh `main`, rồi dán ba câu, mỗi câu vào đúng phiên của nó. Chờ phiên trước báo xong mới dán câu sau.
 
-> Bạn là GDM của The Novent. Kiểm nhánh `main`, `git pull`, rồi đọc `production/TIEP-TUC.md` và làm đúng `production/MO-LAI-PHIEN.md`: đổi tên phiên này thành GDM, mở phiên Tech Lead và Art Lead, kiểm đủ skill và đồ nghề theo bảng, bật Ponytail full và chế độ tiết kiệm token. Giữ nguyên cách làm, quyền và gu tôi đã cho ở tài khoản cũ. Xong báo tôi ngắn: phiên nào đã mở, skill hay kết nối nào còn thiếu, việc nào chạy tiếp, việc nào chờ tôi.
+**Câu 1, dán vào phiên đầu tiên:**
 
-Câu đó là lời Lead cho mở phiên. Bản hướng dẫn cũ (17 phiên mở sẵn, nhánh `claude-g15`) đã bỏ: mở nhiều phiên chờ sẵn chỉ tốn token.
+> Bạn là GDM của The Novent. Kiểm nhánh `main`, `git pull`, rồi đọc `production/TIEP-TUC.md` và làm đúng `production/MO-LAI-PHIEN.md`: đổi tên phiên này thành GDM, mở đủ các phiên của nhóm GDM trong cây tổ chức gồm Tech Lead, Art Lead, chín vai gd-*, Dev 6 và GPT, kiểm đủ skill và đồ nghề theo bảng, bật Ponytail full và chế độ tiết kiệm token. Giữ nguyên cách làm, quyền và gu tôi đã cho ở tài khoản cũ. Xong báo tôi ngắn: phiên nào đã mở, skill hay kết nối nào còn thiếu, việc nào chờ tôi.
 
-## GDM làm, theo thứ tự
+**Câu 2, dán vào phiên Tech Lead:**
 
-1. Kiểm nhánh `main`, đổi tên phiên này thành `GDM`. Đọc `production/TIEP-TUC.md` và các file nó trỏ tới.
-2. Mở **Tech Lead** và **Art Lead** bằng `start_session`: `initiation: "user_asked"`, `context: "fresh"`, `use_worktree: false`, model Opus, effort medium, câu mở ở dưới.
-3. Gửi mỗi Lead mã phiên GDM và mã phiên của Lead kia. Từ đó gọi nhau bằng mã `local_...`, không bằng tên hiển thị.
-4. Dev và vai gd-* **chỉ mở khi có việc**. Dev do Tech Lead mở. Vai gd-* do GDM mở, việc nhỏ thì gọi Agent cùng tên thay vì mở phiên.
-5. Kiểm đồ nghề ở mục cuối, cái nào thiếu thì báo Lead một lượt.
-6. Báo Lead ngắn: phiên nào đã mở, việc nào chạy tiếp, việc nào chờ Lead.
+> Mở đủ năm phiên Dev 1 tới Dev 5 theo cây tổ chức trong `production/MO-LAI-PHIEN.md`, mỗi phiên trả lời Sẵn sàng rồi chờ. Xong báo tôi.
 
-Câu mở phiên:
+**Câu 3, dán vào phiên Art Lead:**
 
-> Bạn là {tên} của dự án The Novent. Cấp trên: {cấp trên}. Đọc {file} và `docs/process/tiet-kiem-token.md`, rồi trả lời "Sẵn sàng" kèm ba việc nên làm trước. Chưa làm gì thêm cho tới khi có việc.
+> Mở đủ tám phiên Art theo cây tổ chức trong `production/MO-LAI-PHIEN.md`, mỗi phiên trả lời Sẵn sàng rồi chờ. Xong báo tôi.
 
-## Sơ đồ đang chạy
+Vì sao ba câu: phiên con chỉ nằm dưới phiên đã mở nó, và app không cho mở phiên khi lệnh đến từ một phiên khác, nên Tech Lead và Art Lead cần nghe thẳng Lead. Ba câu trên là lời Lead cho mở phiên.
+
+## Cây tổ chức
+
+Lead chốt 2026-12-31, kèm ảnh thanh bên của tài khoản cũ: "chuẩn bị bàn giao và tôi muốn có cấu hình tổ chức như vậy". 27 phiên, đúng tên, đúng cấp.
 
 ```
-Lead (Huy, theo dõi bằng điện thoại)
-  GDM            quản lý, viết đề, soi kết quả, ghi quyết định, đưa bản lên link
-    Tech Lead    chia Dev, soát code, chạy test, cắt bản
-      Dev 1..5   mỗi người một mảng, một nhánh
-    Art Lead     gọi GPT vẽ, tự soi, xuất hình cho Dev
-    gd-*         10 vai thiết kế, mỗi vai giữ một hệ thống và tab Sheet
+GDM
+  gd-story, gd-world, gd-ux, gd-tech, gd-quan, gd-character, gd-combat, gd-qa, gd-economy
+Tech Lead
+  Dev 1, Dev 4, Dev 2, Dev 3, Dev 5
+Art Lead
+  tám phiên Art
+Dev 6
+GPT
 ```
 
-| Phiên | name | Model, effort | Cấp trên | Đọc trước |
+| Tên phiên (title) | name | Ai mở | Model | Đọc khi nhận việc |
 |---|---|---|---|---|
-| GDM | gdm | Opus, medium | Lead | `CLAUDE.md`, `production/TIEP-TUC.md` |
-| Tech Lead | tech-lead | Opus, medium | GDM | `docs/ban-giao-tai-khoan/tech-lead.md`, `projects/game-moi/greybox-web/README.md`, `KIEN-TRUC.md` |
-| Art Lead | art-lead | Opus, medium | GDM | `docs/ban-giao-tai-khoan/art-lead.md`, `art/CLAUDE.md` |
-| Dev 1 - Nền, camera, vẽ | dev-1-nen | Sonnet, medium | Tech Lead | `greybox-web/KIEN-TRUC.md`, phần của mình trong `tech-lead.md` |
-| Dev 2 - Bay, Oxy, lối về | dev-2-bay-oxy | Sonnet, medium | Tech Lead | như trên, thêm `GIAO-DIEN.md` |
-| Dev 3 - Map và hazard | dev-3-map-hazard | Sonnet, medium | Tech Lead | như Dev 1 |
-| Dev 4 - Công cụ, số đo, test, giọng | dev-4-cong-cu-test | Sonnet, medium | Tech Lead | như Dev 2 |
-| Dev 5 - Cảng, giờ giao thương, menu | dev-5-cang | Sonnet, medium | Tech Lead | như Dev 2 |
-| gd-<vai> | gd-<vai> | theo bảng ở `CLAUDE.md` | GDM | `.claude/agents/gd-<vai>.md` |
+| GDM | gdm | Lead | Opus | `CLAUDE.md`, `production/TIEP-TUC.md` |
+| gd-story | gd-story | GDM | Sonnet | `.claude/agents/gd-story.md` |
+| gd-world | gd-world | GDM | Sonnet | `.claude/agents/gd-world.md` |
+| gd-ux | gd-ux | GDM | Sonnet | `.claude/agents/gd-ux.md` |
+| gd-tech | gd-tech | GDM | Sonnet | `.claude/agents/gd-tech.md` |
+| gd-quan | gd-quan | GDM | Sonnet | `.claude/agents/gd-quan.md` |
+| gd-character | gd-character | GDM | Sonnet | `.claude/agents/gd-character.md` |
+| gd-combat | gd-combat | GDM | Sonnet | `.claude/agents/gd-combat.md` |
+| gd-qa | gd-qa | GDM | Sonnet | `.claude/agents/gd-qa.md` |
+| gd-economy | gd-economy | GDM | Sonnet | `.claude/agents/gd-economy.md` |
+| Tech Lead | tech-lead | GDM, rồi tách ra cấp ngoài | Opus | `docs/ban-giao-tai-khoan/tech-lead.md`, `projects/game-moi/greybox-web/README.md`, `KIEN-TRUC.md` |
+| Dev 1 - Nền, camera, vẽ (greybox) | dev-1-nen | Tech Lead | Sonnet | `projects/game-moi/greybox-web/KIEN-TRUC.md` |
+| Dev 2 - Bay, Oxy, lối về (greybox) | dev-2-bay-oxy | Tech Lead | Sonnet | như Dev 1, thêm `GIAO-DIEN.md` |
+| Dev 3 - Map và hazard (greybox) | dev-3-map-hazard | Tech Lead | Sonnet | như Dev 1 |
+| Dev 4 - Công cụ, số đo, test (greybox) | dev-4-cong-cu-test | Tech Lead | Sonnet | như Dev 2 |
+| Dev 5 - Cảng, giờ giao thương (greybox) | dev-5-cang | Tech Lead | Sonnet | như Dev 2 |
+| Art Lead | art-lead | GDM, rồi tách ra cấp ngoài | Opus | `docs/ban-giao-tai-khoan/art-lead.md`, `art/CLAUDE.md` |
+| Art - 6 trang bị, bóng đen (ART-01) | art-trang-bi | Art Lead | Sonnet | `art/projects/the-novent/brief-art-01-trang-bi.md` |
+| Art - Scrapmaw phác (ART-02) | art-scrapmaw | Art Lead | Sonnet | `art/projects/the-novent/brief-art-02-scrapmaw.md` |
+| Art - Kit bãi vỡ, lớp sâu (ART-03) | art-bai-vo | Art Lead | Sonnet | `art/projects/the-novent/brief-art-34-lam-thu-map-nen.md` |
+| Art - Việt đồ trạm và EVA (ART-18, 20) | art-viet | Art Lead | Sonnet | `art/C/15-style-citizen-sleeper/style-chung.md` |
+| Art - Cảnh thử style (ART-15) | art-canh-mau | Art Lead | Sonnet | `art/projects/the-novent/style-nhan-vat.md` |
+| Art - Niamh EVA và chân dung (ART-19) | art-niamh-eva | Art Lead | Sonnet | `art/projects/the-novent/brief-art-24-niamh-eva-dung.md` |
+| Art - Niamh hoàn thiện (ART-16) | art-niamh | Art Lead | Sonnet | `art/C/15-style-citizen-sleeper/style-chung.md` |
+| Art - Poster The Novent 40x60 (ART-30) | art-poster | Art Lead | Sonnet | `art/projects/the-novent/brief-art-30-poster.md` |
+| Dev 6 - Gói nhẹ, mở nhanh (GD-135) | dev-6-goi | GDM, rồi tách ra cấp ngoài | Sonnet | như Dev 1, cấp trên là Tech Lead |
+| GPT | gpt | GDM, rồi tách ra cấp ngoài | Sonnet | `.claude/skills/gpt-bridge/SKILL.md`, chỉ dùng khi được giao gen ảnh |
+
+`gd-items` không có phiên: việc vật phẩm thì GDM gọi Agent `gd-items`. Mã ART và GD trong tên là việc cũ đã xong, giữ tên cho giống, không phải việc phải làm.
+
+## Cách mở, theo thứ tự
+
+1. GDM: kiểm nhánh `main`, đổi tên phiên thành `GDM`, đọc `production/TIEP-TUC.md`.
+2. Mở bằng `start_session`: `initiation: "user_asked"`, `context: "fresh"`, `use_worktree: false`, `effort: "medium"`, `title`, `name`, `model` theo bảng. Mỗi lần tối đa 4 phiên, chờ cả 4 trả lời rồi mở tiếp: máy 16 GB RAM.
+3. GDM mở Tech Lead và Art Lead trước. Hai phiên này đọc bàn giao của mình rồi báo ba việc nên làm. Sau đó tới chín vai gd-*, Dev 6, GPT.
+4. GDM gọi `detach_session` cho Tech Lead, Art Lead, Dev 6, GPT để ra cấp ngoài như cây trên. **Không tách chín vai gd**. Tách xong thì app không tự báo khi bốn phiên đó làm xong, nên họ phải nhắn GDM bằng mã phiên.
+5. GDM gửi Tech Lead và Art Lead: mã phiên GDM, mã phiên của nhau, mã Dev 6 và GPT. Từ đó gọi nhau bằng mã `local_...`, không bằng tên. Rồi nhắc Lead dán câu 2 và câu 3.
+6. App từ chối mở phiên nào thì ghi lại và báo Lead, không thử cách khác.
+7. Kiểm lại bằng `list_sessions`: đủ 27, đúng tên. Kiểm đồ nghề ở mục dưới, thiếu gì báo một lượt.
+
+Câu mở cho phiên con (gd-*, Dev, Art, GPT):
+
+> Bạn là {tên phiên} của dự án The Novent. Cấp trên: {cấp trên}, mã phiên {mã}. Khi có việc mới đọc: {đọc khi nhận việc} và `docs/process/tiet-kiem-token.md`. Giờ chỉ trả lời "Sẵn sàng" rồi chờ, không đọc file, không làm gì khác.
+
+Phiên chờ không tốn thêm token, chỉ tốn lúc mở và lúc nhận việc. Luật chạy vẫn giữ: tối đa 2 Dev Claude cùng lúc.
 
 ## Đồ nghề cần nối lại
 

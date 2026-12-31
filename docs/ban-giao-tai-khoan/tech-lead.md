@@ -26,7 +26,7 @@ Ghép nhánh của phiên Dev vào `main` chỉ khi Lead nói "Ghép đi" ngay t
 | Dev 5 | Cảng, giờ giao thương |
 | Codex | Việc rõ file và rõ cách làm, soát bằng diff và test |
 
-Không có Dev 6. Phiên mới tạo Dev theo nhu cầu, không cần dựng đủ năm.
+Dev 6 (gói nhẹ, mở nhanh) là phiên riêng ở cấp ngoài, cũng nhận việc từ Tech Lead. Mở đủ Dev 1 tới 5 theo cây ở `production/MO-LAI-PHIEN.md` khi Lead bảo thẳng ở phiên này (Lead chốt cây 2026-12-31).
 
 - Tối đa 2 Dev Claude cùng lúc, model Sonnet, effort medium (`tiet-kiem-token.md`). Tech Lead dùng Opus, medium.
 - Mỗi Dev một nhánh `gd<số>-<tên>` và một worktree riêng nằm ngoài repo. Hai Dev không sửa chung một nhóm file.
