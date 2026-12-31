@@ -18,23 +18,22 @@ const GOC = new URL('../../am-thanh/', import.meta.url);
 const RA = new URL('../../greybox-web/am-thanh/', import.meta.url);
 const LE = 0.25;
 const BIT = { 1: 72000, 2: 80000 }; // theo số kênh
-const BIT_GIONG = 48000; // câu nén từ GD-198, giọng cũ còn 72000 từ trước
+const BIT_GIONG = 48000; // câu nén từ GD-198, giọng cũ còn 72000 từ trước. Câu kể phim intro.* 32000 để gói dưới 3 MB
 const HOME = ['SFX_UI_Click'];
 const NGOAI = /^(SFX_(Thrust|Brake|Dash|Oxy|Player|Mine|Tether|Capture|Stasis|Rifle|Door_Unlock|Door_Thumping|Ammo|Tool|Container|Item|Beacon|Recall|Corridor|Hazard|Cryo|Pod_Pulse|Story|Enemy|Anchor|Boss|Core|Stun|Zone|Bag|Expedition)|AMB_(Helmet|Void|Cinder|Core|Corridor))/;
 const GIONG = process.argv[2] === 'giong';
 const CHI_MOI = process.argv[2] === 'moi'; // giữ nguyên byte các file đã có trong gói, chỉ nén file mới
 const NHAC = process.argv[2] === 'nhac';
-const PHIM = process.argv[2] === 'phim'; // câu kể phim mở đầu (GD-207): gói riêng, tắt phim thì không đăng
 const PHIM_AM = process.argv[2] === 'phimam'; // nhạc và tiếng riêng của phim, phim-cc0.mjs trộn: nen.mjs phimam A|B
 const BAN_PHIM = PHIM_AM ? process.argv[3] : '';
 if (PHIM_AM && !BAN_PHIM) throw new Error('Thiếu tên bản: phimam A hay phimam B');
-const NGUON = new URL(PHIM_AM ? `goc/phim-${BAN_PHIM}/` : PHIM ? 'goc/phim-giong/' : GIONG ? 'goc/giong/' : NHAC ? 'goc/nhac/' : 'goc/', GOC);
-const TEN_RA = PHIM_AM ? `phim-am-${BAN_PHIM}.json` : PHIM ? 'phim-giong.json' : GIONG ? 'bo-giong.json' : NHAC ? 'nhac.json' : 'bo-am.json';
+const NGUON = new URL(PHIM_AM ? `goc/phim-${BAN_PHIM}/` : GIONG ? 'goc/giong/' : NHAC ? 'goc/nhac/' : 'goc/', GOC);
+const TEN_RA = PHIM_AM ? `phim-am-${BAN_PHIM}.json` : GIONG ? 'bo-giong.json' : NHAC ? 'nhac.json' : 'bo-am.json';
 const NOI_RA = NHAC ? new URL('goc/', GOC) : RA;
 // Gói giọng: 3 MB từ GD-198 (thêm 43 câu khách VIP mà không nén lại giọng cũ), gói tải sau khi vào game.
-const TRAN = PHIM_AM ? 2e6 : PHIM ? 1e6 : GIONG ? 3e6 : NHAC ? 16e6 : 4e6; // byte, mỗi gói
+const TRAN = PHIM_AM ? 2e6 : GIONG ? 3e6 : NHAC ? 16e6 : 4e6; // byte, mỗi gói
 const BIT_RIENG = { AMB_Room_Storage: 40000 }; // ở 32000 mối nối vòng bị bậc
-const LANG_DAU = PHIM_AM ? 1e9 : GIONG || PHIM ? 300 : 10; // ms, giọng đọc được lấy hơi trước khi nói
+const LANG_DAU = PHIM_AM ? 1e9 : GIONG ? 300 : 10; // ms, giọng đọc được lấy hơi trước khi nói
 
 // ---- Vỏ Ogg ----
 const BANG = Uint32Array.from({ length: 256 }, (_, i) => { let c = i << 24; for (let k = 0; k < 8; k++) c = c & 0x80000000 ? (c << 1) ^ 0x04c11db7 : c << 1; return c >>> 0; });
@@ -121,7 +120,7 @@ async function so(ten, lap, le, chu) {
 
 const bang = PHIM_AM
   ? readdirSync(NGUON).filter((f) => f.endsWith('.wav')).sort().map((f) => ({ ten: f.slice(0, -4), lap: /^(MUS|NEN)_/.test(f), file: [{ ten: f.slice(0, -4) }] })) // nhạc và tiếng nền lặp
-  : GIONG || PHIM
+  : GIONG
   ? readdirSync(NGUON).filter((f) => /^(VO_\w+|intro\.k\d)\.wav$/.test(f)).sort().map((f) => ({ ten: f.slice(0, -4), lap: false, file: [{ ten: f.slice(0, -4) }] }))
   : JSON.parse(readFileSync(new URL('danh-sach.json', NHAC ? NGUON : GOC), 'utf8'));
 const LAI = new Set(GIONG ? process.argv[3]?.split(',') : []);
@@ -144,7 +143,7 @@ try {
       const co = cu.get(f.ten);
       if (co) { tong += Math.floor(co.am.length * 0.75); Object.assign(f, { dai: co.dai, am: co.am }); continue; }
       const kenh = readFileSync(new URL(`${f.ten}.wav`, NGUON)).readUInt16LE(22);
-      const g = await edge.chay(`nen(${JSON.stringify(f.ten)}, ${a.lap}, ${le}, ${BIT_RIENG[a.ten] ?? (GIONG || PHIM ? BIT_GIONG : a.ten.startsWith('AMB_Room_') ? 32000 : BIT[kenh])})`);
+      const g = await edge.chay(`nen(${JSON.stringify(f.ten)}, ${a.lap}, ${le}, ${BIT_RIENG[a.ten] ?? (GIONG ? (a.ten.startsWith('intro.') ? 32000 : BIT_GIONG) : a.ten.startsWith('AMB_Room_') ? 32000 : BIT[kenh])})`);
       const ogg = dongOgg(Buffer.from(g.dau, 'base64'), g.goi.map((b) => Buffer.from(b, 'base64')), 960, g.n);
       const noi = ogg.toString('base64');
       const k = await edge.chay(`so(${JSON.stringify(f.ten)}, ${a.lap}, ${le}, ${JSON.stringify(noi)})`);

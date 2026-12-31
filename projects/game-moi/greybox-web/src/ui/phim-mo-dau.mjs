@@ -2,7 +2,7 @@
 import { el, nut } from './bo.mjs';
 import { urlHinh } from './hinh-vat.mjs';
 import { giamChuyenDong } from '../data/cai-dat.mjs';
-import { CAU, CHU, CO_GIONG, KY_TU_GIAY, NGON_NGU, TIENG, TRE } from '../data/phim-mo-dau.mjs';
+import { CAU, CHU, CO_PHU_DE, KY_TU_GIAY, NGON_NGU, TIENG, TRE } from '../data/phim-mo-dau.mjs';
 import { CANH, ve } from '../render/phim-ve.mjs';
 import { laDtMay } from './man-dt.mjs';
 import { napManhDt } from './manh-dt.mjs';
@@ -77,7 +77,9 @@ export function dung(mo, lam = {}) {
   Object.assign(goc.style, { position: 'absolute', inset: '0', pointerEvents: 'auto', isolation: 'isolate', overflow: 'hidden', background: 'var(--ui-nen)' });
   goc.style.setProperty('left', '0', 'important'); // phủ cả khung rộng, không theo hộp 16:9 ở giữa
   Object.assign(canvas.style, { position: 'absolute', inset: '0', width: '100%', height: '100%' });
-  Object.assign(chu.style, { position: 'absolute', left: '50%', transform: 'translateX(-50%)', bottom: 'calc(max(4px, env(safe-area-inset-bottom)) * var(--px, 1))', width: 'max-content', maxWidth: '90%', margin: '0', padding: 'calc(2px * var(--px, 1)) calc(12px * var(--px, 1))', borderRadius: 'calc(8px * var(--px, 1))', background: 'color-mix(in srgb, var(--ui-muc) 82%, transparent)', textAlign: 'center', textWrap: 'balance', color: 'var(--ui-trang)', fontSize: 'calc(16px * var(--px, 1))', lineHeight: '1.3', textShadow: [[-1, -1], [1, -1], [-1, 1], [1, 1], [0, 2]].map(([x, y]) => `${x}px ${y}px 1px var(--ui-muc)`).join() });
+  // Lớp giao diện bị thu phóng theo khung 1920, --px đổi một px màn thật ra px của khung. Mọi số của dòng theo em nên đi cùng cỡ chữ.
+  const px = 'var(--px, 1)', le = (canh) => `env(safe-area-inset-${canh}) * ${px}`;
+  Object.assign(chu.style, { position: 'absolute', left: '50%', transform: 'translateX(-50%)', margin: '0', fontSize: `calc(${CO_PHU_DE} * ${px})`, lineHeight: '1.3', bottom: `calc(max(0.4em, ${le('bottom')}) + 0.15em)`, width: 'max-content', maxWidth: `min(40em, calc(100% - 2em - 2 * max(${le('left')}, ${le('right')})))`, textAlign: 'center', textWrap: 'balance', color: 'var(--ui-trang)', textShadow: [...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([x, y]) => `${x * 0.05}em ${y * 0.05}em 0.05em var(--ui-muc)`), '0 0.1em 0.25em var(--ui-muc)', '0 0 0.6em var(--ui-muc)', '0 0 1em var(--ui-muc)'].join() });
   Object.assign(boQua.style, { position: 'absolute', top: 'calc(max(8px, env(safe-area-inset-top)) * var(--px, 1))', right: 'calc(max(16px, env(safe-area-inset-right)) * var(--px, 1))', minWidth: 'calc(88px * var(--px, 1))', minHeight: 'calc(48px * var(--px, 1))', zIndex: '1' });
   chu.hidden = true;
 
@@ -128,13 +130,13 @@ export function dung(mo, lam = {}) {
         chu.hidden = true;
         chu.textContent = chuCua(ma);
         cauCho = ma ? (TRE[may.n] ?? 0) : null;
-        if (!ma && CO_GIONG) lam.giongPhim?.(null);
+        if (!ma) lam.giongPhim?.(null);
       }
     }
     if (cauCho !== null && tCau >= cauCho) {
       cauCho = null;
       chu.hidden = false;
-      if (CO_GIONG) lam.giongPhim?.(cauCu);
+      lam.giongPhim?.(cauCu);
     }
     for (const [luot, id] of TIENG[may.n] ?? []) if (luot > mocCu && luot <= may.t) lam.tiengPhim?.(id);
     mocCu = may.t;

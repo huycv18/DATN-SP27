@@ -2,7 +2,7 @@
 // main.mjs: const amThanh = createAmThanh(ctx, { mucAm }); rồi gọi amThanh.cap() mỗi khung.
 import { createMay } from './may.mjs';
 import { createTiengPhim } from './phim.mjs';
-import { BAN as BAN_PHIM, CO_GIONG, GOI_GIONG, NGON_NGU } from '../data/phim-mo-dau.mjs';
+import { BAN as BAN_PHIM } from '../data/phim-mo-dau.mjs';
 import { createGiong } from './giong.mjs';
 import { createNhac, SO as SO_NHAC } from './nhac.mjs';
 import { khuTai } from '../map/vien.mjs';
@@ -58,7 +58,6 @@ export function createAmThanh(ctx, {
   layGoiNgoai = () => fetch('am-thanh/bo-ngoai.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
   layGiong = () => fetch('am-thanh/bo-giong.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
   layAmPhim = () => fetch(`am-thanh/phim-am-${BAN_PHIM}.json`).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
-  layGiongPhim = () => fetch(GOI_GIONG[NGON_NGU]).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
   ngau = Math.random,
   taoNhac = (m) => createNhac({ ac: m.ac, dich: m.duongNhac, ngau }),
   truoc = Promise.resolve(), // xong thì mới tải, để file âm 3 MB không giành đường với hình Home
@@ -126,10 +125,7 @@ export function createAmThanh(ctx, {
   });
 
   // Phim mở đầu (GD-207): câu kể ở gói riêng, chỉ tải khi chiếu. ma null là im.
-  const giongPhim = createGiong({
-    may: () => may, gio: () => ac.currentTime, layGoi: layGiongPhim, ngau, cam: () => mucAm().giong === 0,
-    giai: async (b64) => ac.decodeAudioData(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)).buffer),
-  });
+  let cauPhim = null; // câu kể phim đang cần đọc: đi đường câu cảnh của giọng chính
   let boPhim = null; let goiPhim = null; let luotPhim = 0; // tiếng xin trước khi gói về thì phát khi về, đã cắt thì thôi
   const ngatPhim = () => { luotPhim += 1; boPhim?.keu(null); };
   ctx.events.on('phim:tieng', ({ ma }) => {
@@ -140,8 +136,8 @@ export function createAmThanh(ctx, {
     goiPhim ??= tai(Promise.resolve(), layAmPhim).then((g) => g && may.nap(g));
     goiPhim.then(() => { if (luot === luotPhim) boPhim.keu(ma); });
   });
-  ctx.events.on('phim:giong', ({ ma }) => { if (may) giongPhim.nap().then(() => giongPhim.canh(ma ? [ma] : [])); });
-  ctx.events.on('phim:het', () => { ngatPhim(); if (may && CO_GIONG) giongPhim.nap().then(() => giongPhim.canh([])); });
+  ctx.events.on('phim:giong', ({ ma }) => { cauPhim = ma; if (ma) giong.nap(); });
+  ctx.events.on('phim:het', () => { ngatPhim(); cauPhim = null; });
   const noiO = () => ctx.game?.where ?? 'trip';
   const dangBay = () => noiO() === 'trip' && ctx.trip?.state === 'flying';
   const nghe = (ten, fn) => ctx.events.on(ten, (d) => { if (may && dangBay()) fn(d ?? {}); });
@@ -570,8 +566,8 @@ export function createAmThanh(ctx, {
       coNgoai = true;
       tai(truoc, layGoiNgoai).then((g) => g && may.nap(g));
     }
-    if (ctx.phimMoDau) ctx.phimMoDau.noi = giongPhim.dangDoc();
-    giong.canh(cauDangHien()); // trước capCang: câu trong cảnh được ưu tiên
+    if (ctx.phimMoDau) ctx.phimMoDau.noi = giong.dangDoc();
+    giong.canh(ctx.phimMoDau ? (cauPhim ? [cauPhim] : []) : cauDangHien()); // trước capCang: câu trong cảnh được ưu tiên
     capCang();
     capBuoc();
     capBen();

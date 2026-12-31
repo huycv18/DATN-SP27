@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import { test, assert } from './khung.mjs';
 import { createTiengPhim } from '../src/am-thanh/phim.mjs';
 import { AM } from '../src/am-thanh/bang.mjs';
-import { BAT, BAN, CAU, CHU, CO_GIONG, GOI_GIONG, TIENG } from '../src/data/phim-mo-dau.mjs';
+import { BAT, BAN, CAU, CHU, TIENG } from '../src/data/phim-mo-dau.mjs';
 import { mayPhim, CHONG_DUP, HAN_CHO, HAN_GIU } from '../src/ui/phim-mo-dau.mjs';
 import { CANH } from '../src/render/phim-ve.mjs';
 import { moHinhTram } from '../src/tools/tram.mjs';
@@ -25,10 +25,9 @@ test('tám cảnh 43 giây, hình và giọng có đủ file, tiếng có trong 
   for (const id of ['MUS_Phim_2', 'SFX_Phim_2', 'MUS_Phim_3', 'SFX_Phim_3', 'CAT']) bo.keu(id);
   assert.deepEqual(goiLa, ['+MUS_Phim_2', '-MUS_Phim_2', '+MUS_Phim_3', '-MUS_Phim_3', 'xSFX_Phim_2', 'xSFX_Phim_3']);
   assert.ok(['A', 'B'].includes(BAN));
-  assert.equal(CO_GIONG, false); // lời kể đang viết lại
+  const giong = new Set(goi('bo-giong.json'));
   for (const [nn, chu] of Object.entries(CHU)) {
-    const giong = CO_GIONG ? goi(GOI_GIONG[nn].replace('am-thanh/', '')) : null; // chưa thu giọng thì chỉ kiểm phụ đề
-    for (const ma of Object.values(CAU)) assert.ok(chu[ma] && (!giong || giong.includes(ma)), `${nn} ${ma}`);
+    for (const ma of Object.values(CAU)) assert.ok(chu[ma] && giong.has(ma), `${nn} ${ma}`);
   }
 });
 

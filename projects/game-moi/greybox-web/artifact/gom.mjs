@@ -94,11 +94,15 @@ for (const p of code) {
 // three.js chỉ bỏ chú thích và khoảng trắng, giấy phép MIT giữ ở đầu mỗi file
 for (const p of readdirSync(join(WEB, 'thu-vien')).filter((t) => t.endsWith('.js'))) ghi(`thu-vien/${p}`, rutGon(doc(WEB, 'thu-vien', p)));
 ghi('modules.json', JSON.stringify([...MODULE_ORDER.filter((n) => code.includes(`src/${n}/index.mjs`)), 'tools']));
-for (const p of readdirSync(join(WEB, 'am-thanh')).filter((t) => /^bo-.+\.json$/.test(t))) ghi(`am-thanh/${p}`, doc(WEB, 'am-thanh', p));
-// Phim mở đầu (GD-207): cờ tắt thì gói không có hình và giọng phim. --phim: đóng bản chạy thử có bật phim.
+// Phim mở đầu (GD-207): cờ tắt thì gói không có hình, tiếng và giọng phim. --phim: đóng bản chạy thử có bật phim.
 const phim = await import('../src/data/phim-mo-dau.mjs');
 const coPhim = phim.BAT || process.argv.includes('--phim');
-if (coPhim) for (const p of [`phim-am-${phim.BAN}.json`, ...(phim.CO_GIONG ? ['phim-giong.json'] : [])]) ghi(`am-thanh/${p}`, doc(WEB, 'am-thanh', p));
+if (coPhim) ghi(`am-thanh/phim-am-${phim.BAN}.json`, doc(WEB, 'am-thanh', `phim-am-${phim.BAN}.json`));
+for (const p of readdirSync(join(WEB, 'am-thanh')).filter((t) => /^bo-.+\.json$/.test(t))) {
+  let chu = doc(WEB, 'am-thanh', p);
+  if (p === 'bo-giong.json' && !coPhim) { const g = JSON.parse(chu); g.am = g.am.filter((a) => !a.ten.startsWith('intro.')); chu = JSON.stringify(g); } // lời kể phim chỉ đi cùng phim
+  ghi(`am-thanh/${p}`, chu);
+}
 
 // Dữ liệu
 for (const t of ['greybox-map', 'map-dang-a']) ghi(`du-lieu/${t}.json`, JSON.stringify(JSON.parse(doc(GAME, `ban-giao/greybox-web/${t}.json`))));

@@ -40,7 +40,8 @@ function acGia() {
 }
 const MA_CANH = [...new Set([...Object.values(CANH).flat(), ...Object.values(BONG_BONG)].map((d) => d.ma))];
 const MA_VIP = [...new Set([...Object.values(CANH_FIZZO).flat().map((d) => d.ma), ...['fizzo', 'dobu'].flatMap((id) => [0, 1, 2].flatMap((i) => [maGheVip(id, false, i), maGheVip(id, true, i)]))])];
-const MA_GIONG = [...MA_CANH, ...Object.values(NHOM).flat(), ...MA_VIP];
+const MA_PHIM = [1, 2, 3, 4, 5, 6].map((n) => `intro.k${n}`); // lời kể phim mở đầu (GD-207)
+const MA_GIONG = [...MA_CANH, ...Object.values(NHOM).flat(), ...MA_VIP, ...MA_PHIM];
 const giongGia = { am: MA_GIONG.map((ten) => ({ ten, file: [{ am: btoa(ten) }] })) }; // giải nén giả trả lại đúng mã
 const xaHang = () => new Promise((xong) => setImmediate(xong));
 const goiGia = { le: 0.25, am: GOI.am.map((a) => ({ ...a, file: a.file.map((f) => ({ ...f, am: '' })) })) };
@@ -491,13 +492,13 @@ test('nút giao diện: bấm, xác nhận, quay lại, rê chuột. Nút tắt 
 });
 
 // ---- Giọng đọc (GD-128) ----
-test('gói giọng: mỗi mã trong thoai.mjs và mỗi câu ngắn đều có tiếng đủ 92 câu, dưới 3 MB', () => {
+test('gói giọng: mỗi mã trong thoai.mjs và mỗi câu ngắn đều có tiếng đủ 98 câu, dưới 3 MB', () => {
   const goi = docJson('am-thanh/bo-giong.json');
   assert.equal(MA_CANH.length, 29);
   assert.equal(MA_VIP.length, 43);
   assert.deepEqual(goi.am.map((a) => a.ten).sort(), [...MA_GIONG].sort());
   assert.ok(JSON.stringify(goi).length < 3e6); // GD-198: nâng từ 1,5 MB để giữ nguyên giọng cũ, gói tải sau khi vào game
-  const cu = goi.am.filter((a) => ![...MA_VIP, 'VO_EMB_15', 'VO_EMB_16'].includes(a.ten)).map((a) => a.file[0].am).join('');
+  const cu = goi.am.filter((a) => ![...MA_VIP, ...MA_PHIM, 'VO_EMB_15', 'VO_EMB_16'].includes(a.ten)).map((a) => a.file[0].am).join('');
   assert.equal(createHash('sha256').update(cu).digest('hex').slice(0, 16), '680343b2201e1ad1', 'giọng cũ Lead đã chọn, không nén lại (GD-212 bỏ VO_EMB_11)');
   for (const a of goi.am) assert.ok(a.file[0].dai > 0.3 && a.file[0].am.startsWith('T2dnU'), `${a.ten} phải là Ogg`);
 });
