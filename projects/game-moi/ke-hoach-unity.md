@@ -49,10 +49,10 @@ Cỡ: S là một việc gọn, M là vài file trong một module, L là chạm
 
 | Mã | Việc | Cỡ | Xong khi |
 |---|---|---|---|
-| U-001 | Mở `F:\The-Novent` ở nhánh của Hào, nền tảng Windows | S | Console 0 lỗi |
-| U-002 | Chạy trọn EditMode và bot 6 seed trên máy này | S | Có số đạt, trượt thật, ghi vào báo cáo |
+| U-001 | Mở `F:\The-Novent` ở nhánh của Hào, nền tảng Windows | S | Console 0 lỗi. **Xong 2026-12-31** |
+| U-002 | Chạy trọn EditMode và bot 6 seed trên máy này | S | Có số đạt, trượt thật, ghi vào báo cáo. **Xong 2026-12-31**, `production/reports/2026-12-31-unity-so-do-goc.md` |
 | U-003 | Lead và GDM chơi trọn chương 1 bản Unity | S | Danh sách lỗi và chỗ khác cảm giác |
-| U-004 | Tạo nhánh chung `feat/web-164-port` từ nhánh của Hào, kéo đủ submodule asset | S | Mở lên có tranh và tiếng, không thiếu file |
+| U-004 | Tạo nhánh chung `feat/web-164-port` từ nhánh của Hào, kéo đủ submodule asset | S | Mở lên có tranh và tiếng, không thiếu file. **Xong 2026-12-31**, chưa xem tay trong Play Mode |
 | U-005 | Dọn nợ kỹ thuật Hào ghi ở `plans/2026-12-25-graybox-chapter1.md`, mục Còn lại | M | Từng dòng có kết luận: sửa ngay, để chặng 4, hoặc bỏ |
 | U-006 | Script xuất số và chữ từ `config`, `strings` sang Unity, kèm phép so tự động | M | Chạy lại ở số web 130 thì ra đúng file Hào đang có. Sáu bảng chỉ có ở Unity có nguồn rõ |
 | U-007 | Đóng băng bản web: gắn tag bản 164, chụp bộ ảnh và clip mẫu mọi màn | S | Có thư mục mẫu để so ở mọi chặng sau |
