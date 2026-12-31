@@ -82,7 +82,7 @@ Cỡ: S là một việc gọn, M là vài file trong một module, L là chạm
 | U-110 | Chuyến đầu đủ đồ sửa, tối ngày 1 bán cho Tikko, cảng chạy tạm nhận tàu ở dock 3 (G51, G80) | GD-166, 186 | Expedition, Trade, Story | M |
 | U-111 | **Luật đã gộp 2026-12-31**, bot hạ trong 72 giây (cũ 39 tới 50), chưa ai xem trong Play Mode, phần camera chưa làm. Luật Scrapmaw mới: đổi nhịp theo neo, lao vào vách mới lộ lõi, phase 2 to hơn, camera trận lùi khung 5,7 ra 6 và lệch tối đa 4 u về phía boss | GD-147, 148, 164, 167 | Creatures | L |
 | U-112 | **Đi, chạy, bảng tên cửa đã gộp 2027-01-01.** Tách đi bộ và chạy trong trạm, cửa mở tại chỗ | GD-146, 161 | Player, StationViews | M |
-| U-112b | Cửa mở tại chỗ ở phòng có tranh: ghép tranh nhiều phòng, cắt theo nóc, hết đường nối lộ ra khi đứng ở buồng ngủ. Mẫu: web `tram/ve.mjs` dòng 445 tới 545 | GD-146 | StationViews | M |
+| U-112b | **Đã gộp 2027-01-01.** Cửa mở tại chỗ ở phòng có tranh: ghép tranh nhiều phòng, cắt theo nóc, hết đường nối lộ ra khi đứng ở buồng ngủ. Mẫu: web `tram/ve.mjs` dòng 445 tới 545 | GD-146 | StationViews | M |
 | U-114 | **Đã gộp 2027-01-01.** Đón tàu theo món: chọn tàu hợp món (G20b), giao đúng thì tàu lành rồi mới rời (G34b) | GD-183 | Trade, TradeViews | M |
 | U-115 | Sương trên bản đồ: chỉ mở chỗ đã bay tới, ô đã mở giữ mãi trong ván, sáng như nhau, co-op dùng chung. Kèm dấu quặng và hộp trên bản đồ. Unity đang vẽ cả map. Mẫu: web `tools/index.mjs`, tìm `suong`, `moO` | GD-170 | Map, UI/Map, Core/Save | M |
 | U-113 | Tăng phiên bản bản lưu, bản cũ thì báo rõ. Bản lưu map trong ngày kèm phiên bản bộ sinh map (web: `BAN_GAME`) | Đổi dữ liệu ở U-105, U-109 | Core/Save | S |
@@ -102,7 +102,7 @@ Không mang G14b (đổi hàng cũ trong bản lưu web): bản Unity chưa có 
 | U-201 | Phim mở đầu tám cảnh, phụ đề tách lớp, bỏ qua, xem lại | GD-207, 219 | L |
 | U-202 | Màn tải tranh C, chuyển cảnh ra vào trạm, cửa tròn | GD-208, 216, 221 | M |
 | U-203 | Toàn bộ lời thoại và chữ mới | GD-175, 218 | M |
-| U-204 | Ô nhiệm vụ, vệt sáng chỉ đường, dạy bắn, bớt câu hướng dẫn | GD-181, 205, 206, 209 | L |
+| U-204 | Ô nhiệm vụ có danh sách vật liệu, vệt sáng chỉ đường, dạy bắn, bớt câu hướng dẫn, nút Bản đồ và các nút đầu màn nền kem như web | GD-181, 205, 206, 209 | L |
 | U-205 | **Đã gộp 2027-01-01**, còn góc vàng ở 25% phải nét đứt và nháy, vạch ngắm cho tay cầm. HUD buổi trong ngày, quãng cách tới trạm, dấu về trạm, kim neon, hình cảnh báo Oxy ở 50%, 25%, 10% (HUD-21) | GD-178, 179, 210, 213 | M |
 | U-205b | **Đã gộp 2027-01-01.** Sửa năm chỗ HUD lệch web: bốn góc nét đứt nháy ở 25%, nền cho chữ "Oxy thấp", ô dụng cụ chưa chọn, bỏ vòng cam chỗ tương tác, thẻ tên phòng đúng font | GD-210 | S |
 | U-206 | Menu chính động, poster bốn nhân vật, thẻ chọn neon, chọn được cả bốn người (Unity mới có Việt và Niamh), nối dấu Jonas và Mei trên bản đồ | GD-194, 200, 201, 202 | M |
@@ -153,7 +153,7 @@ Phần nền (U-401 tới U-403) chạy **song song từ chặng 1**, không đ�
 | Mã | Việc | Xong khi |
 |---|---|---|
 | U-501 | Bản build Windows chạy trên máy không cài Unity | Chơi hết chương, log không lỗi |
-| U-502 | Tốc độ khung | Đạt mức Lead chốt ở máy yếu nhất của nhóm |
+| U-502 | Tốc độ khung, nhả tranh phòng ở xa khỏi bộ nhớ | Đạt mức Lead chốt ở máy yếu nhất của nhóm |
 | U-503 | Chấm theo tab MVP Criteria Checklist | gd-qa ĐẠT từng dòng |
 | U-504 | Playtest người mới, một người và hai người | Tự đi hết ngày đầu |
 | U-505 | Soát nguồn và giấy phép của nhạc, giọng, font, hình | Có danh sách ghi công đủ |
