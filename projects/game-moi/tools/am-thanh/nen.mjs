@@ -25,14 +25,16 @@ const GIONG = process.argv[2] === 'giong';
 const CHI_MOI = process.argv[2] === 'moi'; // giữ nguyên byte các file đã có trong gói, chỉ nén file mới
 const NHAC = process.argv[2] === 'nhac';
 const PHIM = process.argv[2] === 'phim'; // câu kể phim mở đầu (GD-207): gói riêng, tắt phim thì không đăng
-const PHIM_AM = process.argv[2] === 'phimam'; // nhạc và tiếng riêng của phim, phim.py tạo
-const NGUON = new URL(PHIM_AM ? 'goc/phim/' : PHIM ? 'goc/phim-giong/' : GIONG ? 'goc/giong/' : NHAC ? 'goc/nhac/' : 'goc/', GOC);
-const TEN_RA = PHIM_AM ? 'phim-am.json' : PHIM ? 'phim-giong.json' : GIONG ? 'bo-giong.json' : NHAC ? 'nhac.json' : 'bo-am.json';
+const PHIM_AM = process.argv[2] === 'phimam'; // nhạc và tiếng riêng của phim, phim-cc0.mjs trộn: nen.mjs phimam A|B
+const BAN_PHIM = PHIM_AM ? process.argv[3] : '';
+if (PHIM_AM && !BAN_PHIM) throw new Error('Thiếu tên bản: phimam A hay phimam B');
+const NGUON = new URL(PHIM_AM ? `goc/phim-${BAN_PHIM}/` : PHIM ? 'goc/phim-giong/' : GIONG ? 'goc/giong/' : NHAC ? 'goc/nhac/' : 'goc/', GOC);
+const TEN_RA = PHIM_AM ? `phim-am-${BAN_PHIM}.json` : PHIM ? 'phim-giong.json' : GIONG ? 'bo-giong.json' : NHAC ? 'nhac.json' : 'bo-am.json';
 const NOI_RA = NHAC ? new URL('goc/', GOC) : RA;
 // Gói giọng: 3 MB từ GD-198 (thêm 43 câu khách VIP mà không nén lại giọng cũ), gói tải sau khi vào game.
-const TRAN = PHIM || PHIM_AM ? 1e6 : GIONG ? 3e6 : NHAC ? 16e6 : 4e6; // byte, mỗi gói
+const TRAN = PHIM_AM ? 2e6 : PHIM ? 1e6 : GIONG ? 3e6 : NHAC ? 16e6 : 4e6; // byte, mỗi gói
 const BIT_RIENG = { AMB_Room_Storage: 40000 }; // ở 32000 mối nối vòng bị bậc
-const LANG_DAU = PHIM_AM ? 400 : GIONG || PHIM ? 300 : 10; // ms, giọng đọc được lấy hơi trước khi nói
+const LANG_DAU = PHIM_AM ? 1e9 : GIONG || PHIM ? 300 : 10; // ms, giọng đọc được lấy hơi trước khi nói
 
 // ---- Vỏ Ogg ----
 const BANG = Uint32Array.from({ length: 256 }, (_, i) => { let c = i << 24; for (let k = 0; k < 8; k++) c = c & 0x80000000 ? (c << 1) ^ 0x04c11db7 : c << 1; return c >>> 0; });
@@ -98,7 +100,9 @@ async function so(ten, lap, le, chu) {
   const r = await ac.decodeAudioData(Uint8Array.from(atob(chu), (c) => c.charCodeAt(0)).buffer);
   const a = goc[0], b = r.getChannelData(0);
   let tot = -1, tre = 0;
-  const N = Math.min(24000, a.length), i0 = lap ? 24000 : 0;
+  const N = Math.min(24000, a.length);
+  let i0 = lap ? 24000 : 0;
+  if (!lap && a.subarray(0, N).every((v) => Math.abs(v) < 0.003)) { let m = 0; for (let i = 1; i < a.length; i++) if (Math.abs(a[i]) > Math.abs(a[m])) m = i; i0 = Math.max(0, Math.min(a.length - N, m - N / 2)); } // đầu file lặng (clip phim mờ vào): so quanh chỗ to nhất
   for (let t = -400; t <= 400; t += 1) {
     let ab = 0, aa = 0, bb = 0;
     for (let i = i0; i < i0 + N; i += 3) { const x = a[i] ?? 0, y = b[i + t] ?? 0; ab += x * y; aa += x * x; bb += y * y; }
