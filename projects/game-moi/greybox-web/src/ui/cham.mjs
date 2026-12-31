@@ -284,9 +284,9 @@ html.cham .ui-goc.dt-may .ui-man-lop .ui-bao-cao{padding-bottom:calc(max(6px,env
 .ui-goc.dt-may .ui-the-muc-tieu .cach .hinh{gap:calc(6px*var(--px))}
 /* Màn rất thấp (GD-187, iPhone ngang trong Safari còn 750 x 260): nút việc dâng tới sát đỉnh, thẻ mục tiêu ở trạm đứng bên trái ô Tally và nút đó. */
 @media (max-height:300px){
-/* Lúc bay trên máy thấp: chỗ cũ của nút việc che bản đồ nhỏ và nút Tạm dừng, nút sang trái nút Tạm dừng, trên Dash 16 px. Thẻ báo nhường chỗ (GD-162). */
+/* Lúc bay trên máy thấp: chỗ cũ của nút việc che bản đồ nhỏ và nút Tạm dừng, nút sang trái nút Tạm dừng, trên Dash 16 px. Thẻ báo lên mép trên, giữa quãng cách và Tạm dừng (GD-162). */
 .dt.o-bay button.viec{right:calc(var(--mr) + 160px);bottom:calc(var(--mb) + 136px)}
-.dt.o-bay .dt-bao{left:calc(100% - var(--mr) - 424px);width:128px}
+.dt.o-bay .dt-bao{left:calc(var(--ml) + 318px);right:calc(var(--mr) + 133px);top:calc(var(--t) + 11px);width:auto}
 .ui-goc.dt-may .ui-the-muc-tieu{top:calc(6px*var(--px));right:calc((max(32px,env(safe-area-inset-right)) + 140px)*var(--px));width:calc(290px*var(--px))}
 /* Báo cáo phiên: câu chỉ dẫn lùi sang trái nút Tiếp tục. */
 html.cham .ui-goc:has(.ui-bao-cao) .ui-chi-dan{left:calc(50% + 90px*var(--px));transform:translateX(-100%);bottom:calc((env(safe-area-inset-bottom) + 6px)*var(--px))}
