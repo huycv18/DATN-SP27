@@ -1,6 +1,6 @@
 # Phim mở đầu (GD-207)
 
-**Bản phác 2, chờ Lead duyệt:** `to-phim-2.webp`, tám cảnh theo `projects/game-moi/ban-giao/playtest-161/phim-ban-2.md`, tranh ở `goc/b2-1.webp` tới `b2-8.webp`, `to_phim_2.py` ghép tờ. Tàu mẹ theo `C/48-tau-me-dia/goc/d2-chuan.webp`. Cảnh 4 nhìn từ xa theo lời Lead 2026-12-31: "Thu nhỏ nhỏ xuống chút để thấy vụ nổ lớn này từ xa chứ đang hơi gần". Mới là khung tĩnh, chưa tách lớp, chưa thử chuyển động. Khi vẽ lại: cảnh 2, 3, 4 đổi sang tàu mẹ Lead chọn trong loạt P3 (cảnh 2 dùng lúc cánh bung ra), cảnh 5 cho xác tàu mẹ rõ hơn, cảnh 7 sáng hơn để đọc được trên điện thoại (GDM 2026-12-31).
+**Bản phác 2, chờ Lead duyệt:** `to-phim-2.webp`, tám cảnh theo `projects/game-moi/ban-giao/playtest-161/phim-ban-2.md`, tranh ở `goc/b2-1.webp` tới `b2-8.webp`, `to_phim_2.py` ghép tờ. Tàu mẹ theo `C/48-tau-me-dia/goc/p3-2-game.webp` (Lead chốt P3-2). Cảnh 4 nhìn từ xa theo lời Lead 2026-12-31: "Thu nhỏ nhỏ xuống chút để thấy vụ nổ lớn này từ xa chứ đang hơi gần". Mới là khung tĩnh, chưa tách lớp, chưa thử chuyển động.
 
 **BỎ bản phác lượt 3** (Lead 2026-12-30: "Tệ quá"). Làm lại theo `projects/game-moi/briefs/dot88-phim-mo-dau-va-bo-neo.md`, chốt dáng tàu mẹ ở `C/48-tau-me-dia/` trước.
 
