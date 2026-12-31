@@ -23,18 +23,20 @@ Phiên nào đọc file này cũng làm tiếp được ngay, kể cả ở tài
 
 ## Tech Lead
 
-- Nhánh chung `feat/web-164-port` ở `2400af6`: EditMode 1423 đạt, PlayMode 4 đạt, 0 trượt. Bot 6/6 ở `a1599cc`, trước ba chỗ sửa U-401. Đã có U-102, 103, 106, 107, 108, 111, U-401, 10 file của U-101, bốn cảnh vẽ mới của U-307, U-301, U-302 trừ phần hai (bốn người 3D trong game thật). Chưa push. Submodule asset trỏ tới nhánh `feat/web-164-paintings` chỉ có trên máy này: khi được push thì đẩy submodule trước.
-- Bot hết chương ở ngày 5 tới 7, bản trước U-108 là 4 tới 5, vì bot giữ Quặng cho giá sửa phòng cũ. Hạ Scrapmaw 72 giây, bản cũ 39 tới 50. Đo lại sau U-110, chưa sửa số.
+- Nhánh chung `feat/web-164-port` ở `8aa1a10`: EditMode 1479 đạt, PlayMode 4 đạt, 0 trượt, bot 6/6 và ca hết Oxy đạt. Đã có U-102, 103, 104, 106, 107, 108, 109, 111, 114, U-401, 10 file của U-101, bốn cảnh vẽ mới của U-307, U-301, U-302 trừ phần hai (bốn người 3D trong game thật). Chưa push. Submodule asset trỏ tới nhánh `feat/web-164-paintings` chỉ có trên máy này: khi được push thì đẩy submodule trước.
+- Bot hết chương ở ngày 6 (năm seed) và 7 (một seed) sau U-109, trước đó 5 tới 7, trước U-108 là 4 tới 5. Hạ Scrapmaw 72 giây. Đo lại sau U-105 và U-110, chưa sửa số. Bảng còn lệch web 164: Ingredient (U-110), VfxProfile (U-306), BeltShape (U-105).
+- Phiên bán của bot dài thêm 1 giây vì tàu lành đậu lại, một seed mất 3 dịch vụ và 46 Tally. Số mẫu trong `ScriptedSessionTests` đã ghi lại.
 - U-301 đạt: Việt 3D che khuất đúng với tranh 2D. Ảnh ở `C:/Users/AHy/the-novent-luu-tru/anh-unity/u301/`. Dựng lại mẫu: menu Novent > Art > Build 3D Characters (trial), kết quả nằm trong submodule asset. Công tắc về 2D: Novent > Art > 3D Characters In Game.
 - U-302 còn phần hai: lò xo đồ treo, ghim bàn chân, ngạt, răng cưa ở viền. Màn chọn nhân vật mới có Việt và Niamh, thêm Jonas và Mei ở U-206.
-- Đang chạy: không Dev Claude nào. Ba lỗi U-401 Codex sửa đã gộp. Codex đang làm U-114, rồi U-109, U-104. Codex không commit: Tech Lead soát, sinh .meta, test rồi commit.
-- Tiếp theo: U-105 cho Dev 3 (cỡ L, mở sau 00:50 ngày 2027-01-01, lúc khung 5 giờ làm mới. 22:44 đã dùng 72%), rồi U-110, U-112. U-307 còn: hình khác nhập theo gói, 50 hình cũ của bốn cảnh không ai dùng nhưng chưa xóa (chờ Lead), cửa tròn ở bến là U-202, trụ kính nam ở bến mất khi chép `BeltShape`.
+- Đang chạy: Dev 3 làm U-105 ở `F:/wt/u105`, cắt từ `8aa1a10`. Codex không commit: Tech Lead soát, sinh .meta, test rồi commit. Chờ soát: U-112 (`F:/wt/u112`), rồi U-210.
+- Nợ của U-104: host chưa nhận Oxy còn lại của khách khi về, chưa tự kiểm khách có đứng ở chỗ bơm không, chưa có hình trạm bơm, nút giữ ở Cửa khí chưa hiện mức đang bơm. Hai mục đầu để U-404 trở đi. Ảnh Play Mode: `C:/Users/AHy/the-novent-luu-tru/anh-unity/u104-u109/`.
+- Tiếp theo: soát U-112, U-105, rồi U-110, U-113. U-307 còn: hình khác nhập theo gói, 50 hình cũ của bốn cảnh không ai dùng nhưng chưa xóa (chờ Lead), cửa tròn ở bến là U-202, trụ kính nam ở bến mất khi chép `BeltShape`.
 - Đề Dev: `projects/game-moi/briefs/unity-dot-1-dev.md`. Mỗi gói một worktree `F:/wt/<việc>`, chỉ Tech Lead ra lệnh cho Editor.
 - Soát một nhánh: đọc diff, so mã web 164, `git merge` ở `F:/The-Novent`, rồi `bash projects/game-moi/tools/unity/chay-test.sh edit`, đổi luật thì thêm `bot`, đổi mạng thì thêm `play`. Trượt thì lùi việc gộp, không để nhánh chung đỏ.
 - Dev kiểm biên dịch không cần Unity: `tools/unity/bien-dich.py F:/wt/<việc>`. Số và map: `tools/xuat-unity.mjs`, `--kiem` để xem còn lệch gì.
 - Bẫy: `chay-test.sh` dừng khi Unity chưa dịch xong mã mới, đừng bỏ chốt đó: chạy trên mã cũ thì test đạt giả. Chạy PlayMode làm đổi `EditorSettings.asset`, `chay-test.sh play` tự trả lại. Khoảng 1.470 file `.meta` và `Mobile_RPAsset.asset` do Unity tự sửa, không commit, không hoàn tác. Hai file font `Montserrat-* SDF.asset` cũng vậy, Play Mode làm đổi.
 - Nợ kỹ thuật và bảng nào đi với gói nào: `production/reports/2026-12-31-unity-u005-no-ky-thuat.md`. Co-op: `projects/game-moi/unity-co-op.md`.
-- Chưa kiểm: chơi tay, hai bản game riêng, Relay. U-113 phải lo đổi hàng cũ trong bản lưu sang món mới (web: doiHangCu, G14b), U-108 chưa làm.
+- Chưa kiểm: chơi tay, hai bản game riêng (nhất là bơm Oxy đồng thời và khách mua dụng cụ), Relay, phiên bán mới trong Play Mode. U-113 phải lo đổi hàng cũ trong bản lưu sang món mới (web: doiHangCu, G14b). Bản lưu số 1 mở được ở số 2, bình coi là đầy.
 
 ## Art Lead
 
