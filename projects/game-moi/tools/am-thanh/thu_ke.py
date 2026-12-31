@@ -1,6 +1,7 @@
 """Bốn mẫu giọng người dẫn chuyện phim mở đầu để Lead chọn (GD-207), hai nam hai nữ. Chỉ giọng có sẵn của VieNeu, không gọi mạng, không phát ra loa.
 
     C:/Users/AHy/VieNeu-TTS/venv/Scripts/python.exe projects/game-moi/tools/am-thanh/thu_ke.py <thư mục ra> [k6]
+    ... thu_ke.py <thư mục có mau-4.wav, k6.wav> phim am-thanh/goc/giong
 
 Ra mau-1..4 và bon-mau (đọc "Mẫu một" tới "Mẫu bốn" trước mỗi mẫu), mỗi thứ một .wav và một .mp3, kèm bảng số đo.
 """
@@ -57,10 +58,10 @@ def am(x):
     return loc(x, 'lowpass', 8000, 1)
 
 
-def mau(may, so, ten, giong, dich, cung, tho, uot, nhiet):
+def mau(may, so, ten, giong, dich, cung, tho, uot, nhiet, cau_doc=CAU, nghi_sau=NGHI):
     r = np.random.default_rng(so)
     cau, toc = [], []
-    for chu in CAU:
+    for chu in cau_doc:
         x = doc(may, chu, giong, nhiet)
         tieng = len(chu.split())
         if tieng > 2:  # câu cụt không kéo, kéo là méo
@@ -70,7 +71,7 @@ def mau(may, so, ten, giong, dich, cung, tho, uot, nhiet):
         cau.append(x)
         toc.append(tieng / (len(x) / SR))
     y = [np.zeros(int(.4 * SR)), cau[0]]
-    for nghi, x in zip(NGHI, cau[1:]):
+    for nghi, x in zip(nghi_sau, cau[1:]):
         hoi = hoi_tho(r, tho)
         y += [np.zeros(int(nghi * SR) - len(hoi)), hoi, np.zeros(int(.08 * SR)), x]
     y = am(np.concatenate(y + [np.zeros(int(.9 * SR))]))
@@ -121,6 +122,32 @@ def k6(may, ra):
           f'RMS {20 * np.log10(np.sqrt(np.mean(x ** 2))):.1f} | đỉnh {20 * np.log10(np.abs(x).max()):.1f} | lặng {lang(x)} |')
 
 
+def phim(may, nguon, ra):
+    """Bản thật intro.k1 tới k6 (Lead chọn mẫu 4). k1 tới k3 cắt từ đúng mau-4.wav đã nghe, k6 lấy bản đã thu."""
+    x = sf.read(nguon / 'mau-4.wav')[0]
+    co = np.flatnonzero(maximum_filter1d(np.abs(x), SR // 50) > np.abs(x).max() * .05)
+    khe = np.diff(co)
+    hai = sorted(np.argsort(khe)[-2:])  # hai khoảng lặng dài nhất là hai chỗ chuyển câu
+    dau = [co[0]] + [co[i + 1] - int(.25 * SR) for i in hai]  # chừa đuôi hơi hít vào, gói giọng cho lặng đầu tối đa 300 ms
+    cuoi = [co[i] + int(.35 * SR) for i in hai] + [co[-1] + int(.4 * SR)]
+    cau = {f'intro.k{n}': x[a:b].copy() for n, (a, b) in enumerate(zip(dau, cuoi), 1)}
+    for so, loi, nghi in [(4, ['Sau vụ nổ, chỉ còn lại những mảnh vỡ và xác trạm ngổn ngang.'], []),
+                          (5, ['Dư chấn đã phá hỏng động cơ và bộ hãm.', 'Trạm Ember cứ thế xoay mãi giữa không gian.'], [.9])]:
+        y = mau(may, so, *MAU[3], cau_doc=loi, nghi_sau=nghi)[0]
+        to = np.flatnonzero(maximum_filter1d(np.abs(y), SR // 50) > np.abs(y).max() * .02)
+        cau[f'intro.k{so}'] = y[max(to[0] - SR // 20, 0):to[-1] + int(.4 * SR)]
+    cau['intro.k6'] = sf.read(nguon / 'k6.wav')[0]
+    ra.mkdir(parents=True, exist_ok=True)
+    print('| Câu | Giây | LUFS | Đỉnh dBFS |')
+    for ten, y in cau.items():
+        y = ham(y * 10 ** ((-19 - do_noi(y)) / 20), 10 ** (-2.5 / 20))  # chừa đỉnh cho Opus
+        n = SR // 100
+        y[:n] *= np.linspace(0, 1, n)
+        y[-n:] *= np.linspace(1, 0, n)
+        g.ghi_wav(ra / f'{ten}.wav', y)
+        print(f'| {ten} | {len(y) / SR:.2f} | {do_noi(y):.1f} | {20 * np.log10(np.abs(y).max()):.1f} |', flush=True)
+
+
 def main(ra):
     from vieneu import Vieneu
     may = Vieneu()
@@ -141,7 +168,10 @@ def main(ra):
 
 if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8')
-    if sys.argv[2:] == ['k6']:
+    if sys.argv[2:3] == ['phim']:  # <thư mục loi-chot> phim <thư mục ra>
+        from vieneu import Vieneu
+        phim(Vieneu(), Path(sys.argv[1]), Path(sys.argv[3]))
+    elif sys.argv[2:] == ['k6']:
         from vieneu import Vieneu
         ra = Path(sys.argv[1])
         ra.mkdir(parents=True, exist_ok=True)
