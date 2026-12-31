@@ -13,10 +13,8 @@ const UX = (ma) => `ux-ui.md ${ma}`;
 const M = [];
 const nhom = (ten, mo, hang) => hang.forEach((h, i) => M.push({ nhom: ten, mo, dau: i === 0, ten: h[0], man: h[1], ma: h[2], gdd: h[3], phim: h[4], vao: h[5], tuy: h[6] ?? {} }));
 
-for (const [cu, rnd, ten, chu] of [[null, 0, 'xac-tau', 'XacTau'], ['xac-tau', 0, 'ngu-dong', 'NguDong'], ['ngu-dong', 0.99, 'nhin-tren', 'NhinTren']]) {
-  nhom(`splash-${ten}`, { url: '', truoc: `localStorage.clear();${cu ? `localStorage.setItem('novent.splash','${cu}');` : ''}`, rnd, splash: true }, [
-    [`Loading_${chu}`, 'Splash và loading', 'src/splash.mjs, index.html', 'DECISIONS GD-134', 'Tự hiện khi mở trang', async () => {}, { splash: true }]]);
-}
+nhom('splash', { url: '', truoc: 'localStorage.clear();', splash: true }, [
+  ['Loading', 'Splash và loading', 'src/splash.mjs, index.html', 'DECISIONS GD-221', 'Tự hiện khi mở trang', async () => {}, { splash: true }]]);
 const home = 'src/ui/man/mo-dau.mjs';
 const caiDat = 'src/ui/man/cai-dat.mjs';
 nhom('home', { url: '' }, [

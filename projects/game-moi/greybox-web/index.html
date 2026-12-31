@@ -16,59 +16,37 @@
   html.cham, html.cham body { touch-action: none; overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
   html.cham #khung { height: 100dvh; }
   html.cham #man { width: min(100vw, calc(100dvh * var(--ti, 1.7777778))); height: min(100dvh, calc(100vw / var(--ti, 1.7777778))); }
-  html.cham #tai .khung { width: min(100vw, calc(100dvh * 16 / 9)); height: min(100dvh, calc(100vw * 9 / 16)); }
   #loi { position: fixed; left: 8px; bottom: 8px; padding: 4px 10px; background: var(--loi); font-size: 13px; z-index: 50; pointer-events: none; }
   #loi[hidden] { display: none; }
-  /* Màn splash (GD-134): cùng khung 16:9 với #man, cỡ tính theo phần trăm chiều rộng khung (cqw). */
-  #tai { position: fixed; inset: 0; z-index: 45; display: grid; place-items: center; background: var(--den); transition: opacity .4s; }
+  /* Màn tải (GD-221): tranh phủ kín cửa sổ ở mọi cỡ, neo giữa vì trạm Ember nằm giữa tranh. Chữ, logo và thanh đặt theo khung nhìn thật, chừa vùng an toàn, không theo tranh.
+     --u: một phần trăm bề ngang của khung 16:9 vừa trong cửa sổ, để chữ không phình trên màn rộng. Màu nền là màu giữa tranh, hình chưa về cũng không nháy. */
+  #tai { position: fixed; inset: 0; z-index: 45; overflow: hidden; container-type: size; background: #0C0719; transition: opacity .4s; }
   #tai.mo { opacity: 0; }
-  #tai .khung { position: relative; overflow: hidden; container-type: size; width: min(100vw, calc(100vh * 16 / 9)); height: min(100vh, calc(100vw * 9 / 16)); }
+  #tai .tranh { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+  #tai .khung { --u: min(1cqw, 1.7777778cqh); position: absolute; inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
   #tai .khung > * { position: absolute; }
-  /* Bản mờ vừa khung, ba lớp nét 2000x1160 dư 40 px mỗi mép để trôi không hở (ART-80). */
-  #tai .tranh { left: -2.0833%; top: -3.7037%; width: 104.1667%; height: 107.4074%; }
-  #tai .tranh.mo { left: 0; top: 0; width: 100%; height: 100%; }
-  /* Lớp giữa là chỗ đứng của cảnh nên đứng yên */
-  #tai .xa, #tai .gan { animation: splash-troi 5s ease-in-out infinite alternate; }
-  #tai .xa { animation-duration: 7s; animation-delay: -3s; }
-  @keyframes splash-troi { from { transform: translateY(-.4%); } to { transform: translateY(.4%); } }
-  #tai.tinh .tranh { animation: none; }
-  @media (prefers-reduced-motion: reduce) { #tai .tranh { animation: none; } }
-  /* Số theo khung 1920x1080, mẫu art/C/26-splash/mau-c-loading.png */
-  #tai .logo { left: 29.1667%; top: 5.1852%; width: 41.6667%; }
-  #tai .thanh { left: 34.375%; top: 86.1111%; width: 31.25%; height: .7292cqw; box-sizing: border-box; padding: .0521cqw; border: .1042cqw solid var(--vien); border-radius: .3646cqw; background: var(--lot); }
-  #tai .thanh i { display: block; width: 0; height: 100%; border-radius: .2083cqw; background: var(--cam); transition: width .2s; }
-  #tai p { margin: 0; color: var(--nga); font-size: max(11px, 1.3542cqw); font-weight: 500; white-space: nowrap; transform: translateY(-50%); }
-  #tai .so { left: 66.7708%; top: 86.7593%; }
-  #tai .meo, #tai .cham { left: 0; right: 0; top: 91.4815%; text-align: center; }
-  #tai .cham { top: 95.9259%; }
-  #tai button { font: inherit; margin-left: 1cqw; padding: .2cqw 1.2cqw; border: .1042cqw solid var(--vien); border-radius: .4167cqw; background: var(--lot); color: inherit; cursor: pointer; }
+  #tai .logo { left: 50%; top: 5.1852%; width: calc(41.6667 * var(--u)); transform: translateX(-50%); }
+  #tai .thanh { left: 50%; top: min(86.1111%, 100% - 44px); width: calc(31.25 * var(--u)); height: calc(.7292 * var(--u)); transform: translateX(-50%); box-sizing: border-box; padding: calc(.0521 * var(--u)); border: calc(.1042 * var(--u)) solid var(--vien); border-radius: calc(.3646 * var(--u)); background: var(--lot); }
+  #tai .thanh i { display: block; width: 0; height: 100%; border-radius: calc(.2083 * var(--u)); background: var(--cam); transition: width .2s; }
+  #tai p { margin: 0; color: var(--nga); font-size: max(11px, calc(1.3542 * var(--u))); font-weight: 500; white-space: nowrap; transform: translateY(-50%); }
+  #tai .so { left: calc(50% + 16.7708 * var(--u)); top: min(86.7593%, 100% - 42px); }
+  #tai .meo, #tai .cham { left: 0; right: 0; top: min(91.4815%, 100% - 27px); text-align: center; }
+  #tai .cham { top: min(95.9259%, 100% - 11px); } /* màn thấp: ba dòng cách nhau đủ một dòng chữ 11 px */
+  #tai button { font: inherit; margin-left: var(--u); padding: calc(.2 * var(--u)) calc(1.2 * var(--u)); border: calc(.1042 * var(--u)) solid var(--vien); border-radius: calc(.4167 * var(--u)); background: var(--lot); color: inherit; cursor: pointer; }
   #tai [hidden] { display: none; }
 </style>
 <script>
-// Tranh splash, mỗi dòng một tranh: tên, bản mờ, lớp xa, giữa, gần. Dòng đầu là tranh của lần mở đầu tiên, sau đó lấy ngẫu nhiên, không trùng lần trước.
-// Chỉ tranh được chọn mới tải. gom.mjs và mot-file.mjs đọc các đường dẫn ở đây.
-const TRANH = [
-  ['xac-tau', 'anh/splash/xac-tau-mo.webp', 'anh/splash/xac-tau-xa.webp', 'anh/splash/xac-tau-giua.webp', 'anh/splash/xac-tau-gan.webp'],
-  ['ngu-dong', 'anh/splash/ngu-dong-mo.webp', 'anh/splash/ngu-dong-xa.webp', 'anh/splash/ngu-dong-giua.webp', 'anh/splash/ngu-dong-gan.webp'],
-  ['nhin-tren', 'anh/splash/nhin-tren-mo.webp', 'anh/splash/nhin-tren-xa.webp', 'anh/splash/nhin-tren-giua.webp', 'anh/splash/nhin-tren-gan.webp'],
-];
-globalThis.NOVENT_TRANH = (() => {
-  const boc = (ds) => ds[Math.floor(Math.random() * ds.length)];
-  let t;
-  try {
-    const cu = localStorage.getItem('novent.splash');
-    t = cu === null ? TRANH[0] : boc(TRANH.filter((d) => d[0] !== cu)) ?? TRANH[0];
-    localStorage.setItem('novent.splash', t[0]);
-  } catch { t ??= boc(TRANH); } // trình duyệt chặn bộ nhớ thì chỉ ngẫu nhiên
-  for (const f of t.slice(2)) Object.assign(new Image(), { fetchPriority: 'high', src: f }); // tải trước cả mã
-  return t;
-})();
+// Tranh màn tải: bản mờ, bản nét, bản nhẹ cho máy chạm. Chỉ tải một trong hai bản sau. gom.mjs và mot-file.mjs đọc các đường dẫn ở đây.
+const TRANH = ['anh/splash/tai-mo.webp', 'anh/splash/tai.webp', 'anh/splash/tai-nhe.webp'];
+globalThis.NOVENT_TRANH = [TRANH[0], TRANH[matchMedia('(hover: none) and (pointer: coarse)').matches ? 2 : 1]];
+Object.assign(new Image(), { fetchPriority: 'high', src: NOVENT_TRANH[1] }); // tải trước cả mã
 </script>
 </head>
 <body>
 <div id="khung"><canvas id="man" width="1920" height="1080"></canvas></div>
-<div id="tai"><div class="khung">
-<script>document.currentScript.replaceWith(...['mo', 'xa', 'giua', 'gan'].map((lop, i) => Object.assign(new Image(), { className: `tranh ${lop}`, alt: '', src: NOVENT_TRANH[i + 1] })));</script>
+<div id="tai">
+<script>document.currentScript.replaceWith(...NOVENT_TRANH.map((src) => Object.assign(new Image(), { className: 'tranh', alt: '', src })));</script>
+<div class="khung">
 <img class="logo" src="anh/the-novent-logo.png" alt="The Novent" fetchpriority="high">
 <p class="meo">Shift lướt nhanh, thả tay là dừng</p>
 <script>if (matchMedia('(hover: none) and (pointer: coarse)').matches) document.currentScript.previousElementSibling.textContent = 'Chạm Dash để lướt, thả cần để dừng';</script>

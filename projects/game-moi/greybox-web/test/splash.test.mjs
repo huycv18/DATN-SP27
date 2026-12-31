@@ -78,14 +78,16 @@ test('mẹo và chữ khớp strings.tsv, index.html đủ chỗ cho thanh', () 
   for (const chu of [MEO.UI_TIP_01, MEO_CHAM.UI_TIP_01, chuoi.UI_SPLASH_CHAM, chuoi.UI_SPLASH_LAI, 'class="meo"', 'class="thanh"', 'class="so"', 'class="cham"']) assert.ok(html.includes(chu), chu);
 });
 
-test('mở 20 lần: lần đầu là tranh đầu danh sách, không lần nào trùng lần trước, chỉ tải tranh được chọn', () => {
-  const ma = /<script>\r?\n([\s\S]*?const TRANH = )\[[\s\S]*?\n\];([\s\S]*?)<\/script>/.exec(doc('../index.html'));
-  const chay = (kho) => { const tai = []; const g = {}; class Image { set src(f) { tai.push(f); } } new Function('localStorage', 'Image', 'globalThis', `${ma[1]}['a', 'b', 'c'].map((k) => [k, k + 'mo', k + 1, k + 2, k + 3]);${ma[2]}`)(kho, Image, g); return { ten: g.NOVENT_TRANH[0], tai }; };
-  let nho = null;
-  const kho = { getItem: () => nho, setItem: (_, v) => { nho = v; } };
-  const ra = Array.from({ length: 20 }, () => chay(kho));
-  assert.equal(ra[0].ten, 'a');
-  ra.forEach(({ ten, tai }, i) => { assert.deepEqual(tai, [ten + 1, ten + 2, ten + 3]); if (i) assert.notEqual(ten, ra[i - 1].ten); });
-  const chan = { getItem() { throw new Error('chặn'); }, setItem() { throw new Error('chặn'); } };
-  assert.ok(['a', 'b', 'c'].includes(chay(chan).ten));
+test('màn tải phủ kín cửa sổ, chỉ tải một tranh nét, máy chạm lấy bản nhẹ (GD-221)', () => {
+  const html = doc('../index.html');
+  assert.match(html, /#tai \.tranh \{[^}]*inset: 0;[^}]*object-fit: cover/);
+  assert.doesNotMatch(html, /#tai \.khung \{[^}]*16 \/ 9/, 'khung không được khóa 16:9, sẽ hở viền đen');
+  const ma = /<script>\r?\n(\/\/ Tranh màn tải[\s\S]*?)<\/script>/.exec(html)[1];
+  for (const [cham, f] of [[false, 'tai.webp'], [true, 'tai-nhe.webp']]) {
+    const tai = []; const g = {};
+    class Image { set src(v) { tai.push(v); } }
+    new Function('globalThis', 'matchMedia', 'Image', `let NOVENT_TRANH; ${ma.replace('globalThis.NOVENT_TRANH =', 'NOVENT_TRANH = globalThis.NOVENT_TRANH =')}`)(g, () => ({ matches: cham }), Image);
+    assert.deepEqual(tai, [`anh/splash/${f}`]);
+    assert.deepEqual(g.NOVENT_TRANH, ['anh/splash/tai-mo.webp', `anh/splash/${f}`]);
+  }
 });

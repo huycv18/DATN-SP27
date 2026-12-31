@@ -165,9 +165,9 @@ if (coNho > 0) {
   for (const [k, g] of Object.entries(nho.goi)) ghi(`anh/nho/${k}.json`, JSON.stringify(g));
 } else console.warn('Không có --nho: điện thoại sẽ đọc hình của bản PC.');
 
-// Tranh splash theo danh sách TRANH trong index.html. Bản mờ nhúng thẳng để có ngay ở khung đầu, lớp nét chép kèm.
+// Tranh màn tải theo danh sách TRANH trong index.html, thêm lớp cũ mà cảnh C1.2 (neo-canh.json) còn mượn. Bản mờ nhúng thẳng để có ngay ở khung đầu, lớp nét chép kèm.
 const vo = doc(WEB, 'index.html').replace(/'anh\/(splash\/[\w-]+-mo\.webp)'/g, (_, f) => `'${nhung(f)}'`);
-const lopSplash = [...vo.matchAll(/'(anh\/splash\/[\w-]+\.webp)'/g)].map(([, f]) => f);
+const lopSplash = [...new Set([...vo.matchAll(/'(anh\/splash\/[\w-]+\.webp)'/g)].map(([, f]) => f).concat(JSON.parse(doc(WEB, 'anh/ui/tranh/neo-canh.json')).lop.filter((l) => l.hinh?.startsWith('splash/')).map((l) => `anh/${l.hinh}`)))];
 if (!lopSplash.length) throw new Error('index.html không còn danh sách tranh splash');
 for (const p of lopSplash) {
   mkdirSync(join(ra, 'anh/splash'), { recursive: true });
