@@ -197,6 +197,11 @@ export function doMem(T, s, m, { dy, dv, quay, dt, nhe }) {
 /** Độ dài một bước đôi (u) của người này ở tốc độ v, cho hình 2D dự phòng. */
 export const saiXuong = (id, v, so) => sai(v, so, NET[id].nhip).dai;
 
+// GD-217: hông và chân theo hướng đi, thân trên vặn theo hướng mặt. Lead: đi mà xoay người thì chân vắt chéo.
+const VAN_TOI_DA = 80 * DO; // thân trên vặn khỏi hông tối đa
+const XOAY_HONG = { di: 12, dung: 8 }; // rad/s, hông quay theo; đứng yên chậm hơn để hai chân kịp bước
+const CHAN_HEP = 0.5; // bàn chân không vào gần đường giữa quá phần này của nửa bề rộng đứng
+
 export function createDongTac(T, dien = null) {
   const V3 = () => new T.Vector3();
   const [A, B, C, D] = [V3(), V3(), V3(), V3()];
@@ -209,6 +214,7 @@ export function createDongTac(T, dien = null) {
   let cu = null;
   let cuY = null;
   let conQuay = 0;
+  let [than, vanThan] = [null, 0]; // hướng của hông và chân, thân trên đang vặn khỏi đó
   let [pha, manh, chay, dung, gio, vuaCham] = [0, 0, 0, 0, 0, 0];
 
   const quat = (x, y, z, q) => q.setFromEuler(e.set(x, y, z, 'YXZ'));
@@ -259,10 +265,28 @@ export function createDongTac(T, dien = null) {
       const v = Math.hypot(pl.vx ?? 0, pl.vz ?? 0);
       const di = v > 0.12;
       const [px, pz, vx, vz] = [pl.x / cao, -pl.z / cao, (pl.vx ?? 0) / cao, -(pl.vz ?? 0) / cao]; // trục Z của game ngược với three.js
-      const mat = d.goc;
-      const [fx, fz] = [Math.sin(mat), Math.cos(mat)];
+      const mat = d.goc; // hướng mặt: thân trên, đầu
       const ds = cu ? Math.hypot(pl.x - cu.x, pl.z - cu.z) : 0;
       const nhay = !cu || ds > 1; // vừa hiện ra hay nhảy chỗ
+      const nhin = pl.nhinX === undefined ? mat : Math.atan2(pl.nhinX, -pl.nhinZ);
+      const con = kep(gan(nhin - mat), -1.3, 1.3); // còn phải quay chừng này
+      conQuay = nhay ? con : conQuay + kep(con - conQuay, -20 * dt, 20 * dt); // đổi hướng nhìn lúc chân sắp chạm thì chỗ đặt không lật sang bên kia trong một khung
+      const dichThan = di ? Math.atan2(pl.vx, -pl.vz) : mat + conQuay;
+      const buocXoay = XOAY_HONG[di ? 'di' : 'dung'] * dt;
+      let thanMoi = nhay || than === null ? dichThan : than + kep(gan(dichThan - than), -buocXoay, buocXoay);
+      // Đứng yên: hông chờ chân. Xoay tiếp mà một chân trụ sang bên kia thì nhấc chân đó trước, không lê nó trên sàn.
+      if (!di && !nhay && than !== null) for (const [ten, , ben] of BEN) {
+        const [c, kia] = [chan[ten], chan[ten === 'P' ? 'T' : 'P']];
+        if (!c?.tru) continue;
+        const sang = (c.co.x * Math.cos(thanMoi) - c.co.z * Math.sin(thanMoi)) * ben;
+        if (sang >= Math.abs(n[ten].hong.x) * k.rongDung * CHAN_HEP) continue;
+        thanMoi = than;
+        if (kia?.tru && !kia.qua) c.qua = true;
+      }
+      than = thanMoi;
+      const vanDich = kep(gan(mat - than), -VAN_TOI_DA, VAN_TOI_DA); // quay đầu gấp thì đích lật từ +80 sang -80 độ, thân đi qua từng khung
+      vanThan = nhay ? vanDich : vanThan + kep(vanDich - vanThan, -buocXoay, buocXoay);
+      const [fx, fz] = [Math.sin(than), Math.cos(than)]; // trước mặt của chân
       const nhanh = kep((v - so.toc) / (TOC_CANG - so.toc), 0, 1);
       const G = DANG[id] ?? DANG.viet;
       const P = (t) => tron(tron(G[0][t], G[1][t], chay), G[2][t], nhanh);
@@ -317,7 +341,7 @@ export function createDongTac(T, dien = null) {
       const lech = -k.lac * lac * sin1 * (1 - chay * 0.5) + kX + donSang;
       const toi = Math.sin(chui - kChui) * cho.hong[1] + kZ;
       const nghiengHong = -lacH * lac * sin1 - nghieng * 0.6 - donSang * 1.6;
-      const matHong = mat + k.hong * DO * lac * song(0) - van * 0.35;
+      const matHong = than + k.hong * DO * lac * song(0) - van * 0.35;
       // Nằm: ngả cả gốc ra sau quanh gót, dời về giữa. Chân vẫn giải như đang đứng.
       x.goc.quaternion.setFromAxisAngle(A.set(fz, 0, -fx), (-kNam * Math.PI) / 2);
       x.goc.position.set(fx * 0.5 * kNam, 0.1 * kNam, fz * 0.5 * kNam);
@@ -329,10 +353,7 @@ export function createDongTac(T, dien = null) {
       vuaCham = 0;
       const dai = (cham * h.dai) / cao;
       const [hx, hz] = v > 0.05 ? [pl.vx / v, -pl.vz / v] : [fx, fz];
-      const nhin = pl.nhinX === undefined ? mat : Math.atan2(pl.nhinX, -pl.nhinZ);
-      const con = kep(gan(nhin - mat), -1.3, 1.3); // còn phải quay chừng này
-      conQuay = nhay ? con : conQuay + kep(con - conQuay, -20 * dt, 20 * dt); // đổi hướng nhìn lúc chân sắp chạm thì chỗ đặt không lật sang bên kia trong một khung
-      const matChan = mat + (di ? 0 : conQuay);
+      const matChan = than;
       const viTri = {};
       let thieu = 0; // hông phải hạ thêm bao nhiêu để chân trụ còn với tới
       for (const [ten, lechP, ben] of BEN) {
@@ -353,7 +374,7 @@ export function createDongTac(T, dien = null) {
         if (c.tru) {
           const saiYaw = Math.abs(gan(yaw - c.yaw));
           const xa = Math.hypot(rx - ngang[0], rz - ngang[1]);
-          if (di ? p >= cham || xa > 0.31 || c.qua : (xa > 0.045 || saiYaw > 0.5) && kia?.tru !== false) {
+          if (di ? p >= cham || xa > 0.31 || c.qua : ((xa > 0.045 || saiYaw > 0.5) && kia?.tru !== false) || c.qua) {
             Object.assign(c, { tru: false, tu: c.co.clone(), tuYaw: c.yaw, tuG: c.g, dui0: c.dui ?? 0, goi0: Math.PI - (c.goi ?? Math.PI), /* c.goi là góc trong */ nhac: di ? Math.min(p, 0.9) : 0, giay: 0, theoGiay: !di, dai: di ? 1 : tron(0.17, 0.13, kep(saiYaw, 0, 1)) });
           }
         }
@@ -426,6 +447,16 @@ export function createDongTac(T, dien = null) {
           c.co.z += tz * them;
           c.co.y = Math.max(tron(c.co.y, hong.y - nc.l1 * Math.cos(dui) - nc.l2 * Math.cos(dui - gap), c.fk), cho[`banChan${ten}`][1]);
         }
+        // Hông đang quay mà chân còn ghim chỗ cũ thì kéo bàn chân về đúng phía của nó.
+        const [ux, uz] = [Math.cos(matHong), -Math.sin(matHong)];
+        const sang = ((c.co.x - H.position.x) * ux + (c.co.z - H.position.z) * uz) * ben;
+        const thieuSang = Math.abs(nc.hong.x) * (di ? k.rong : k.rongDung) * CHAN_HEP - sang;
+        if (thieuSang > 0) {
+          c.co.x += ux * ben * thieuSang; c.co.z += uz * ben * thieuSang;
+          const kia = viTri[ten === 'P' ? 'T' : 'P'];
+          // Chân trụ bị kéo thì khung sau nhấc lên bước. Đang đi mà chân kia trên không thì thành cú nhảy xoay người, đứng yên thì chờ để luôn còn một chân trên sàn.
+          if (c.tru && (di || (kia.tru && !kia.qua))) c.qua = true;
+        }
         const toiCo = c.co.clone().sub(hong);
         const L = toiCo.length();
         const gian = kep(L / ((nc.l1 + nc.l2) * 0.9985), 1, 1.05); // duỗi hết thì giãn tối đa 5%, mắt không thấy
@@ -458,7 +489,7 @@ export function createDongTac(T, dien = null) {
       const gapLung = lun * Math.cos(TAU * (buoc - 0.2 - treP * 2));
       const thang = -chui * 0.1;
       const cuiM = lo(s('cui'), tay * 0.02, 3.5, 0.8, dt) + kLung;
-      const xoayP = (vai * song(0.02) - k.hong * DO * lac * song(0)) / 3;
+      const xoayP = (vai * song(0.02) - k.hong * DO * lac * song(0) + vanThan) / 3;
       const roll = (lacH * lac * sin1 + nghieng * 0.35 + donSang * 1.6) / 2;
       quat(nguc * 0.3 + gapLung * 0.4 + thang + cuiM * 0.4, xoayP * 0.7 + van * 0.35, roll, x.song1.quaternion);
       quat(nguc * 0.35 + gapLung * 0.4 + cuiM * 0.35 - tho * 0.006, xoayP + van * 0.5 + kVan * 0.5, roll + (nghieng2 - nghieng) * 0.4, x.song2.quaternion);
@@ -526,7 +557,8 @@ export function createDongTac(T, dien = null) {
         const w = em(bam);
         for (const [ten, , ben] of BEN) {
           const vaiX = m.khop[`vai${ten}`];
-          const dich = V3().set(fx * tz + fz * ben * tx, ty + nhunThung / cao, fz * tz - fx * ben * tx);
+          const [nx, nz] = [Math.sin(than + vanThan), Math.cos(than + vanThan)]; // thùng ở trước ngực, không trước chân
+          const dich = V3().set(nx * tz + nz * ben * tx, ty + nhunThung / cao, nz * tz - nx * ben * tx);
           datTay(m, ten, vaiX.parent.worldToLocal(m.goc.localToWorld(dich)), V3().set(ben * 0.8, -0.8, -0.5), w);
         }
       }
