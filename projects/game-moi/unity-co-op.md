@@ -24,3 +24,16 @@ Ngày 2026-12-31, Tech Lead. Mã ở The-Novent: `Scripts/Net/RequestRelay.cs`, 
 - Đã kiểm: host và máy khách trong một tiến trình, nối qua cổng mạng thật trên máy. Bốn test: chạy một lần ở host dưới tên máy khách, host tự gửi, trùng số thứ tự, rời phiên.
 - Chưa kiểm: hai bản game riêng, qua Relay, và một hành động thật trong game từ máy khách. Phần lớn trạng thái chưa đồng bộ về máy khách, nên máy khách chưa chơi được. Đó là việc của U-403 tới U-407.
 - Vào lại sau khi rớt mạng thì NGO cấp mã người chơi mới và số thứ tự đếm lại từ đầu. U-402 gắn chỗ ngồi thì phải chuyển số này theo chỗ ngồi.
+
+## Lỗi do Codex soát ra (2026-12-31), GDM chia
+
+Game co-op giữa bạn bè, không chống gian lận. Chỉ sửa chỗ làm sai khi chơi bình thường hoặc làm host hỏng. Bản đầy đủ: `hang-cho/xong/30-codex-soat-u401/tra-loi.md`.
+
+| Lỗi | Xử lý ở |
+|---|---|
+| Host đọc chuỗi trước khi kiểm độ dài. Hai người cùng bấm bỏ qua buổi thì nhảy hai buổi. Số thứ tự của người đã rời không được xóa | Sửa ngay, nhánh `feat/u401-sua` (Codex) |
+| Host chưa biết vị trí máy khách (chưa ai gọi `AddRemote`), nên nhặt đồ, cửa, cache, pod, bắt Driftlife, về trạm của khách đều bị bỏ | U-403, làm trước mọi gói sau |
+| Yêu cầu gửi sát lúc rớt mạng có thể mất, hoặc chạy nhầm ở máy khách dưới danh tính chơi một mình | U-402: khóa gửi trong lúc nối và lúc rời |
+| Người rời lúc đang sạc hay làm mát vẫn giữ chỗ. Cảng cho qua kiểm tầm với người ở máy khác. Số lượng hàng quá lớn làm tràn phép tính | U-407 |
+| Sát thương, choáng, giữ, vị trí thả pod, mở cửa, hết Oxy lấy thẳng theo lời máy khách | U-404, U-406: host tự kiểm tầm và tự tra số khi viết lại phần đó |
+| Lệnh cheat chạy được từ máy khách | Để nguyên, chỉ có ở bản dev, tiện thử co-op |
