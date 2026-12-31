@@ -130,3 +130,18 @@ Worktree `F:/wt/u112b`, nhánh `feat/u112b-noc-tranh`, cắt từ `feat/web-164-
 Không đụng: `ExpeditionService`, map, bản lưu (Dev 3 làm U-105), `HudPanel` và các phần HUD (U-205), nút và màn của U-203, U-208 (Codex). Không chạy Unity, không sửa `.meta`, `.prefab`, `.unity`, `.asset`. Submodule tranh không có trong worktree, đọc dữ liệu ở `F:/The-Novent/Assets/NoventAssets/Paintings/` (chỉ đọc). Tự kiểm bằng `projects/game-moi/tools/unity/bien-dich.py`. Commit vào nhánh của mình, không push, không gộp.
 
 Nghiệm thu do tôi chụp: cùng chỗ đứng với ảnh đích, một ảnh giữa cửa, một ảnh quay lại lúc nóc đang mờ. Báo cáo ghi tọa độ nên đứng cho ba ảnh này.
+
+## Dev 3: U-110
+
+Worktree `F:/wt/u110`, nhánh `feat/u110-gia`, cắt từ `feat/web-164-port` ở `2c1526a`. Mục tiêu: ngày 1 chơi như web 164. Một chuyến là đủ đồ sửa khoang hãm xoay, tối đó bán ngay cho Tikko, các tối sau cảng chạy tạm một dock cho tới khi đủ KH06 và KH07.
+
+1. Luật: `projects/game-moi/gdd/he-thong/tram-va-cang.md` ý B12b, T9b, T40, G1, G49, G51, G51b, G75, mục từ dòng 696 (G80 tới G86), và `chuong-1.md` dòng 46, 145. DECISIONS tìm `GD-166`, `GD-186`. Mẫu là web 164: `web-164-ma/.../greybox-web/src/trade/index.mjs` (`st.hong`, `cangHong`), `game/index.mjs`, `trade/so-tam.mjs`. Lệch nhau thì web 164 thắng, ghi vào báo cáo.
+2. Số: chép phần còn lại của `Ingredient` bằng `xuat-unity.mjs`, đích là worktree của bạn. Sau đó `--kiem` chỉ còn lệch `VfxProfile`. Bảng `FirstTripNode` đã có trong Unity, chưa mã nào đọc: gói này đọc nó. Số trong `so-tam.mjs` chưa có ở bảng nào thì báo tôi tên và giá trị để đưa vào bảng gốc, đừng tự sửa CSV.
+3. Sửa xong KH04 thì chuyển thẳng sang buổi Tối, bất kể đang Sáng hay Chiều. Phiên hướng dẫn mở ngay tối đó, chưa cần Linh và chưa cần sửa cảng.
+4. Phiên bán tạm: chỉ dock 3, chỉ giao hàng, chỉ Bộ vá vỏ, tối đa 3 suất, tàu nối nhau khi dock trống, bán hết thì đóng, trần 180 giây. Tàu đầu mỗi tối là TA01, sau là TA02. Không tính Uy tín, báo cáo bỏ hàng Dịch vụ và Uy tín. U-210 đã làm luật dock 3 cho phiên hướng dẫn (`SessionState`, `Dock.IsClosed`): dùng lại, không viết đường thứ hai. U-114 chọn tàu theo món chỉ áp cho phiên thường.
+5. Đơn hướng dẫn hết giờ thì đặt lại đúng đơn đó, tàu không rời. Đi đêm mở theo T40.
+6. Lời thoại và bong bóng hình của Tikko thuộc U-203 (Codex): chỉ phát sự kiện hoặc để sẵn chỗ gọi, không viết chữ.
+7. Bot `Tests/Autoplay` đang bán theo lối cũ: sửa để tối ngày 1 bán và các tối sau bán tạm. Không sửa số cân bằng. Ghi số ngày xong chương của 6 seed trước và sau.
+8. Test EditMode cho từng luật ở ý 3, 4, 5, và ca bản lưu đang ở giữa chương mà cảng chưa sửa.
+
+Không đụng: vẽ trạm (Dev 4 làm U-112b), HUD và prefab UI (tôi đang sửa), lời thoại, thẻ giao diện của U-203 và U-208. Không chạy Unity, không sửa `.meta`, `.prefab`, `.unity`, `.asset`. Tự kiểm bằng `projects/game-moi/tools/unity/bien-dich.py`. Commit vào nhánh của mình, không push, không gộp. Màn nào cần thêm ô hay nút thì ghi vào báo cáo để tôi dựng.
