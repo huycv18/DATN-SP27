@@ -1,4 +1,4 @@
-"""Hình bơm Oxy cho GD-211, bản sơn lại theo phòng 12-31 (chờ Lead duyệt). python -B -X utf8 cat_bom.py -> xuat/bom-tram.webp, bom-kinh.webp, bom.json. 216 px bằng 1 u, chân x 3,5 tới 5,4, z 2,1 tới 2,7."""
+"""Hình bơm Oxy cho GD-211, bản sơn lại theo phòng 12-31 (Lead duyệt 12-31). python -B -X utf8 cat_bom.py -> xuat/bom-tram.webp, bom-kinh.webp, bom.json. 216 px bằng 1 u, chân x 3,5 tới 5,4, z 2,1 tới 2,7."""
 import json, pathlib, sys
 import numpy as np
 from PIL import Image

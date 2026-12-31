@@ -81,7 +81,7 @@ File cảnh PhotoCraft (`file-craft/PhotoCraft/canh/*.pcraft`, 1,7 GB) nằm ngo
 | Ảnh ngủ đông | Lead duyệt. Chờ Tech Lead chép đè `anh/splash/ngu-dong-xa.webp` ở bản 163 | `art/C/48-tau-me-dia/ngu-dong-xa.webp` |
 | Lớp xa C1.2 | Như trên, chép đè `anh/ui/tranh/neo-xa.webp` | `art/C/49-bo-neo/xuat/neo-xa.webp` |
 | Kim neon (GD-213) | Giao Tech Lead, chưa soi trong game. Chưa thử lúc hiện cùng dấu về trạm | `art/C/50-mui-dich/kim.mjs` |
-| Trạm bơm Oxy | Lead chê sáng và lệch phòng 12-31, đã sơn lại (`to-bom-2.webp`), chờ Lead duyệt. Còn phải vẽ: cần gạt xuống, ống trên móc và ống nối vào người. Giữ cỡ và neo trong `bom.json` | `art/C/45-cong-tram/xuat/bom-tram.webp`, `cat_bom.py` |
+| Trạm bơm Oxy | Lead chê sáng và lệch phòng 12-31, đã sơn lại (`to-bom-2.webp`), Lead duyệt 12-31, đã giao Tech Lead ráp, ráp xong thì soi trong game. Còn phải vẽ: cần gạt xuống, ống trên móc và ống nối vào người. Giữ cỡ và neo trong `bom.json` | `art/C/45-cong-tram/xuat/bom-tram.webp`, `cat_bom.py` |
 | ENV-26, 27, 29, 31 | Beacon, hòm Oxy, đầu cáp chập, miệng ống xì. Chờ Lead cho vẽ lại, chưa bắt đầu | Quy cách: `projects/game-moi/ban-giao/art/object-nen-va-map.md` |
 | Maro | Chờ trả lời: duyệt mặt mới hay giữ mặt cũ | `art/production/BACKLOG.md` |
 | Linh 3D | Cười còn ngượng, không gấp | như trên |
