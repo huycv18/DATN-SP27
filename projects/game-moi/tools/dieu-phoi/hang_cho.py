@@ -114,7 +114,7 @@ def chay_viec(f, ai, d, ghi, de):
     return "het" if re.search(r"hit your usage limit|quota (exceeded|exhausted)|exceeded your .{0,20}quota|RESOURCE_EXHAUSTED", moi, re.I) or (da_dung(ai) or 0) >= DUNG else "hong"
 
 
-def viec(ai):
+def viec(ai, chi_doc=False):
     for f in sorted((KHO / "cho").glob("*.md")):
         try:
             v = doc_de(f.read_text("utf-8"))
@@ -122,7 +122,7 @@ def viec(ai):
             (KHO / "hong" / (f.stem + ".ly-do.txt")).write_text(str(e), "utf-8")
             shutil.move(f, KHO / "hong" / f.name)
             continue
-        if v[0] == ai:
+        if v[0] == ai and not (chi_doc and v[2]):
             return f, v
     return None
 
@@ -135,6 +135,10 @@ def mot_luot(ai):
     muc = da_dung(ai)
     if muc is None or muc >= DUNG or ram() < RAM_MB:
         return False
+    if muc >= TIET:  # model tiết kiệm bỏ dở cả hai việc viết mã ngày 2027-01-01, nên việc ghi file đợi hạn mức mới
+        x = viec(ai, chi_doc=True)
+        if not x:
+            return False
     f, v = x
     try:
         kq = chay_viec(f, *v)

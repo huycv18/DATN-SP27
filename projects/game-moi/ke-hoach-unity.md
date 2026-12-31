@@ -84,7 +84,8 @@ Cỡ: S là một việc gọn, M là vài file trong một module, L là chạm
 | U-112 | **Đi, chạy, bảng tên cửa đã gộp 2027-01-01.** Tách đi bộ và chạy trong trạm, cửa mở tại chỗ | GD-146, 161 | Player, StationViews | M |
 | U-112b | Cửa mở tại chỗ ở phòng có tranh: ghép tranh nhiều phòng, cắt theo nóc, hết đường nối lộ ra khi đứng ở buồng ngủ. Mẫu: web `tram/ve.mjs` dòng 445 tới 545 | GD-146 | StationViews | M |
 | U-114 | **Đã gộp 2027-01-01.** Đón tàu theo món: chọn tàu hợp món (G20b), giao đúng thì tàu lành rồi mới rời (G34b) | GD-183 | Trade, TradeViews | M |
-| U-113 | Tăng phiên bản bản lưu, bản cũ thì báo rõ | Đổi dữ liệu ở U-105, U-109 | Core/Save | S |
+| U-115 | Sương trên bản đồ: chỉ mở chỗ đã bay tới, ô đã mở giữ mãi trong ván, sáng như nhau, co-op dùng chung. Unity đang vẽ cả map. Mẫu: web `tools/index.mjs`, tìm `suong`, `moO` | GD-170 | Map, UI/Map, Core/Save | M |
+| U-113 | Tăng phiên bản bản lưu, bản cũ thì báo rõ. Bản lưu map trong ngày kèm phiên bản bộ sinh map (web: `BAN_GAME`) | Đổi dữ liệu ở U-105, U-109 | Core/Save | S |
 
 Không mang G14b (đổi hàng cũ trong bản lưu web): bản Unity chưa có người chơi ngoài phòng nên không có bản lưu cũ cần giữ. Bốn nhánh chuyển bản lưu cũ ở `cot-truyen.md` mục 2.5 cũng vậy.
 
