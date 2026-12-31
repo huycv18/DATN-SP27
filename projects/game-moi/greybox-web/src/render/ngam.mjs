@@ -7,7 +7,7 @@ import { PX_U } from '../core/camera.mjs';
 const itNhay = () => giamChuyenDong() || giamNhapNhay();
 
 // Hình của Art (art/C/46-phao-tap): tâm thân là điểm neo, cao 0,55 u. Mặt bia luôn quay về người xem.
-function veHinh(g, cam, hinh, x, z, cao, nghieng, to = 1) {
+export function veHinh(g, cam, hinh, x, z, cao, nghieng, to = 1) {
   if (!hinh) return;
   const k = (PX_U * cam.scale() / hinh.pxPerU) * to;
   const q = cam.toScreen(x, z, cao);

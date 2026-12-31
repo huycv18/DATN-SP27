@@ -56,7 +56,7 @@ const hop = (id, x, z, w, d, rotDeg = 0) => ({ id, shape: 'box', x, z, w, d, rot
 
 test('chờ hình giữ nguyên Oxy và giờ bay, mở màn thì chạy tiếp một bước', () => {
   const main = readFileSync(new URL('../src/main.mjs', import.meta.url), 'utf8');
-  assert.ok(main.includes('advanceSim(stepper, seconds, ctx.debug?.paused || ctx.render.stats.cho, docInput)'));
+  assert.ok(main.includes('advanceSim(stepper, seconds, dung || ctx.render.stats.cho, docInput)'));
   const ctx = tao();
   const phu = createPhuNap();
   let buoc = 0;

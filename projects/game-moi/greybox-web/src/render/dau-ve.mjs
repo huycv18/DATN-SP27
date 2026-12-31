@@ -4,6 +4,7 @@ import { anhMan } from '../ui/hinh-vat.mjs';
 import { giamChuyenDong, mayManCham } from '../data/cai-dat.mjs';
 import { SCREEN_W, SCREEN_H } from '../core/camera.mjs';
 import { pxMay, oHud, vungAn } from './nhan.mjs';
+import { choCua } from '../player/cua-tron.mjs';
 
 /** Phần thuần: có hiện không, chỉ tới đâu, mức nào. Không xét khung hình, đó là việc của chỗ vẽ. */
 export function dauVe(ctx) {
@@ -13,8 +14,10 @@ export function dauVe(ctx) {
   if (!(ti <= 0.5 && ti > 0) || p.mode === 'suffocating') return null;
   if (['holding', 'slipping'].includes(ctx.gear?.beam.state)) return null; // đang giữ bám (HUD-20)
   const xa = (q) => Math.hypot(q.x - p.x, q.z - p.z);
-  let dich = map.spawn, moc = false;
+  const cua = choCua(ctx);
+  let dich = cua ?? map.spawn, moc = false;
   for (const b of map.beacons ?? []) if (b.active !== false && ctx.trip.beaconsFound.includes(b.id) && xa(b) < xa(dich)) { dich = b; moc = true; }
+  if (cua && !moc && xa(cua) <= ctx.params['ExtractionProfile.DoorMarkHideRange']) return null; // cửa đã ngay đây
   const bac = ti <= 0.1 ? 2 : ti <= 0.25 ? 1 : 0;
   return { x: dich.x, z: dich.z, moc, bac, muc: ['cam', 'vang', 'do'][bac] };
 }
@@ -53,7 +56,7 @@ export function veDauVe(g, ctx, view) {
   const chan = cam.toScreen(pl.x, pl.z, 0), tam = cam.toScreen(pl.x, pl.z, 0.6);
   const goc = Math.atan2(dich.y - chan.y, dich.x - chan.x);
   const c = choDau(tam, goc, mayManCham() ? pxMay() : 1.6, 44 * s, vungAn(), oHud(g.canvas));
-  g.globalAlpha = giam ? 1 : 0.65 + 0.35 * Math.cos(view.time * Math.PI * 2 * (d.bac + 1));
+  g.globalAlpha = giam ? 1 : 0.8 + 0.2 * Math.cos(view.time * Math.PI * 2 * (d.bac + 1)); // đáy 0,6 để dấu không chìm vào cảnh (HUD-23)
   oDau = { l: c.x - 47 * s, t: c.y - 47 * s, r: c.x + 47 * s, b: c.y + 47 * s };
   g.translate(c.x, c.y);
   g.save();

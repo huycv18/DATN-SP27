@@ -1,7 +1,7 @@
 // createWorld: trình duyệt và bộ test dùng chung. Không đụng DOM, không fetch, không đồng hồ thật.
 import { createEvents } from './events.mjs';
 import { createRng } from './rng.mjs';
-import { createCamera, createFollow, truotNgam, truotVeTram, bienCamera, tranhMep, soCham, kepChan, createMuotDash, createCoEm, TRAN_CO } from './camera.mjs';
+import { createCamera, createFollow, truotNgam, truotVeTram, bienCamera, tranhMep, soCham, kepChan, createMuotDash, createCoEm, TRAN_CO, nhinCua } from './camera.mjs';
 import { createCanhPhim, giayToiThieu } from './canh-phim.mjs';
 import { noiMoi } from './noi-moi.mjs';
 import { BASE_SIZE, SCREEN_H } from './camera.mjs';
@@ -11,6 +11,7 @@ import { param } from './params.mjs';
 import { weaponStats } from '../gear/c1.mjs';
 import { STASIS, RIFLE } from '../gear/so-tam.mjs';
 import { giamChuyenDong } from '../data/cai-dat.mjs';
+import { choCua } from '../player/cua-tron.mjs';
 
 const PORT_CAMERA_SIZE = 6.5; // cảng giữ cỡ riêng, ba tàu phải vừa một màn
 
@@ -214,12 +215,24 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
       if ((ctx.game?.where ?? 'trip') === 'trip' && ctx.player && (phim.dang() !== 'P3' || ctx.boss?.state === 'dead')) { buocPhim(); return ctx; }
       phim.xoa();
     }
+    // GD-208: cảnh ra vào. Đứng mô phỏng lúc còn chiếu cảnh, bấm mới thì bỏ qua.
+    const cc = ctx.chuyenCanh;
+    if (cc?.dang()) {
+      if (ctx.input.dash || ctx.input.interact || ctx.input.fire || ctx.input.decline) cc.boQua();
+      if (cc.dung()) {
+        cc.buoc(DT);
+        if (jumped) { jumped = false; gong.xoa(); phim.huyVe(); snapToPlayer(); }
+        return ctx;
+      }
+      if (cc.khoa()) Object.assign(ctx.input, emptyInput());
+    }
     applyCameraParams();
     const where = ctx.game?.where ?? 'trip';
     const runs = RUNS[where] ?? RUNS.trip;
     for (const name of MODULE_ORDER) {
       if (runs(name) && mods[name]?.step) mods[name].step(ctx, DT);
     }
+    cc?.buoc(DT); // sau các module: cánh cửa dưới chân theo cảnh, không theo luật cửa
     const trum = ctx.map?.scene === 'cinder' ? ctx.boss?.state ?? null : null;
     const vuaHa = trum === 'dead' && ['p1', 'transition', 'p2'].includes(trumTruoc);
     trumTruoc = trum;
@@ -275,6 +288,9 @@ export async function createWorld(data, { seed = 0, modules } = {}) {
       }
       follow.update(ctx.player.x, ctx.player.z, DT, truot, bienCamera(ctx.map));
       if (xaCo !== null) muotDash.them(camera, ctx.player, DT, soCham(ctx, 'DashSmooth'));
+      // GD-208, màn chạm: đang về gần cửa thì khung dời về phía cửa, ô trên và ô dưới không che miệng giếng.
+      const cua = xaCo !== null && ctx.cua?.nghieng ? choCua(ctx) : null;
+      if (cua) nhinCua(camera, cua, ctx.player, (ten) => ctx.params[`ExtractionProfile.${ten}`], ctx.cua.nghieng);
       // Người bị hạ thì trang bị ngừng cập nhật, luồng cũ còn nguyên: chỉ tính lúc còn đang bay.
       const tia = ctx.game && ctx.trip?.state === 'flying' && ctx.gear?.beam?.state !== 'idle' ? ctx.gear?.beam : null;
       const con = tia && ctx.creatures?.find((c) => c.id === tia.targetId);

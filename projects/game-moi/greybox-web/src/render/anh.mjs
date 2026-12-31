@@ -49,6 +49,7 @@ export function readImage(raw) {
     edge: raw.edge ?? null,
     state: raw.state ?? null,
     asIs: raw.asIs === true, // lớp sâu không lọc màu thêm
+    dai: Array.isArray(raw.dai) ? raw.dai : null, // dải khung trên một ảnh: [số cột, số khung]
     ...(khop && { khop }),
   };
   const diem = (p) => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite);
@@ -101,9 +102,11 @@ export function createImageStore({ load: taiFile, noi = null, warn = (text) => c
       const next = new Map();
       const kho = new Map(); // nhiều chỗ đặt cùng một file thì dùng chung một hình
       const load = (file) => { if (!kho.has(file)) kho.set(file, taiFile(file)); return kho.get(file); };
+      // Kho riêng: bản gói gộp hai hình giống hệt về một file, dòng không ghi cỡ mà nhận bản hoãn tải thì drawImage ném lỗi (GD-216).
+      const hoan = new Map();
       const deDanh = (file, [width, height]) => { // cùng file thì cùng một hình gốc
-        if (!kho.has(file)) kho.set(file, { width, height, tai: async () => (noi ? noi(file) : (await taiFile(file)).src) });
-        return kho.get(file);
+        if (!hoan.has(file)) hoan.set(file, { width, height, tai: async () => (noi ? noi(file) : (await taiFile(file)).src) });
+        return hoan.get(file);
       };
       const nap = (ds) => Promise.all(ds.map(async ([name, raw]) => {
         const row = readImage(raw);
@@ -136,10 +139,13 @@ export function createImageStore({ load: taiFile, noi = null, warn = (text) => c
             return out;
           }));
         }
-        next.set(name, muon({ name, ...row, img: parts.file, ...(row.type !== 'room' && parts), cells }));
+        const e = muon({ name, ...row, img: parts.file, ...(row.type !== 'room' && parts), cells });
+        next.set(name, e);
+        if (lan && nay === luot) { images.set(name, e); version++; }
       }));
       const tat = Object.entries(table?.images ?? {});
       if (!images.size) { use = table?.use ?? {}; dangVe = new Set(tat.map(([ten]) => ten)); }
+      let lan = false; // mở trang: hình nào về thì dùng ngay, khỏi đợi cả bảng (GD-216)
       const dung = () => {
         images = new Map(next);
         use = table?.use ?? {};
@@ -153,6 +159,7 @@ export function createImageStore({ load: taiFile, noi = null, warn = (text) => c
         await nap(biet);
         if (nay !== luot) return;
         dung();
+        lan = true;
       }
       // Nạp lại lúc đang chơi thì chờ đủ rồi mới đổi, để cảnh không chớp.
       const con = tat.filter((d) => !biet.includes(d));

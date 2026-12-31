@@ -242,6 +242,11 @@ ${Object.entries(HINH_TRAM).map(([ten, d], i) => `.dt-tram button:nth-child(${i 
 .dt-muc::after{content:'';position:absolute;left:6px;top:9px;width:18px;height:18px;background:var(--huy-hieu-can-sua) center/contain no-repeat}
 .dt-muc span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .dt-muc.mo span{display:block} /* chạm thì bung đủ câu */
+.cua-gan .dt-muc:not(.mo){padding-right:0} /* GD-208: sát cửa tròn thì ô nhiệm vụ còn icon, chạm thì bung */
+.cua-gan .dt-muc:not(.mo) span{width:0;visibility:hidden}
+.dt.cua-gan button.viec.ve{width:48px;height:48px} /* GD-208: nút Về trạm còn icon nhà, khỏi đè miệng giếng */
+.dt.cua-gan .viec.ve span{display:none}
+.dt.cua-gan .viec.ve .dt-ic{left:9px;top:9px}
 /* Hàng thứ hai dưới HUD đỉnh (hàng đầu đã kín Oxy, số mét, bình, nút dừng), giữa màn ở 54% và không lấn thẻ mục tiêu bên trái. */
 .dt-bao{position:absolute;left:max(calc(var(--ml) + 20px + min(340px,40vw)),calc(54% - min(12vw,180px)));top:calc(var(--t) + 64px);width:min(24vw,360px);display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
 .dt-bao div{position:relative;z-index:0;padding:3px 10px}
@@ -558,7 +563,7 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
         const [dx, dz] = [viec.node.x - ctx.player.x, viec.node.z - ctx.player.z];
         nutE.ngam = { x: dx * Math.cos(yaw) - dz * Math.sin(yaw), y: dx * Math.sin(yaw) + dz * Math.cos(yaw) };
       }
-      an_(nutViec, !viec);
+      an_(nutViec, !viec || ctx.cua?.chim > 0); // GD-208: đang chìm thì không còn gì để bấm
       if (viec) {
         nutViec.classList.toggle('khoa', viec.viec === 'khoa');
         // GD-205: còn việc trong ngày thì Ngủ là nút phụ, người mới khỏi bấm nhầm. Sáng cam khi tới lúc ngủ.
@@ -574,6 +579,8 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
           chu(viecChu, chuViec);
           nutViec.replaceChildren(...(ic ? [ic, viecChu] : [viecChu]));
           nutViec.classList.toggle('co-hinh', !!ic);
+          nutViec.classList.toggle('ve', hinh?.manh === 'dt-h-ve');
+          nutViec.setAttribute('aria-label', chuViec);
           nutViec.classList.toggle('dai', chuViec.length > (ic ? 7 : 12)); // 16 px không vừa một dòng thì 14 px hai dòng
         }
       }
@@ -581,6 +588,7 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
       an_(tuChoi, !dock);
       lop.classList.toggle('o-cang', o === 'port');
       lop.classList.toggle('o-bay', o === 'trip');
+      lop.classList.toggle('cua-gan', o === 'trip' && !!ctx.cua?.gan); // GD-208: sát cửa tròn thì ô nhiệm vụ còn icon
       for (const e of [can.phai, dash]) an_(e, !bay);
 
       const mo = bay ? moHinhHudUi(ctx, {}, giay, nho) : null;

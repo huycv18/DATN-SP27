@@ -14,7 +14,7 @@ const pictures = {}; // hình cho màn giao diện: 'KH05:broken', 'ingrid:vui'
 const images = { 'ENV-01_b': { type: 'sprite', file: 'ENV-01_b.png' } };
 const use = { sky: ['ENV-01_b'], 'AN-EMBER:V1:trim': [], 'AN-EMBER:V2:trim': [] };
 const icons = {};
-for (const p of ['khai-bao-D1.json', 'khai-bao-L2.json', 'khai-bao-troi.json', 'khai-bao-phao.json', 'khai-bao-net.json', 'tam-concept/A/khai-bao-A.json', 'tam-concept/B/khai-bao-B.json', 'tam-concept/C/khai-bao-C.json',
+for (const p of ['khai-bao-D1.json', 'khai-bao-L2.json', 'khai-bao-troi.json', 'khai-bao-phao.json', 'khai-bao-cua.json', 'khai-bao-net.json', 'khai-bao-chuyen-canh.json', 'tam-concept/A/khai-bao-A.json', 'tam-concept/B/khai-bao-B.json', 'tam-concept/C/khai-bao-C.json',
   'tam-concept/D/khai-bao-D.json', 'tam-concept/D/khai-bao-D-scrapmaw.json', 'tam-concept/D/khai-bao-D-buong.json', 'tam-concept/D/khai-bao-D-ember.json', 'tam-concept/chan-dung/khai-bao-chan-dung.json',
   'tam-concept/E/45/khai-bao-E.json', 'tam-concept/E/khai-bao-NPC.json', 'tam-concept/nen/khai-bao-nen.json',
   ...(existsSync(join(ANH, 'canh')) ? readdirSync(join(ANH, 'canh')).filter((t) => t.endsWith('.json')).sort().map((t) => `canh/${t}`) : []),
@@ -32,6 +32,23 @@ for (const p of ['khai-bao-D1.json', 'khai-bao-L2.json', 'khai-bao-troi.json', '
     else throw new Error(`${p}: ${ten} loại lạ ${o.type}`);
   }
   for (const [k, l] of Object.entries(d.use ?? {})) if (l.every((t) => images[t])) use[k] = k.startsWith('canh:') ? [...(use[k] ?? []), ...l] : l; // nhiều chỗ ngoài trời cùng góp vào một cảnh
+}
+// Khai báo được bỏ hay đổi hình một lớp tranh cảnh, gọi theo tên không kèm số vì số đổi mỗi lần Art xuất lại (GD-208). Không thấy đủ lớp là lỗi.
+const loiLop = [];
+if (existsSync(join(ANH, 'khai-bao-cua.json'))) {
+  const { bo = [], thay = {} } = doc('khai-bao-cua.json');
+  const lop = (ten) => Object.keys(images).filter((t) => t.replace(/\|\d+\|/, '|') === ten).sort();
+  for (const ten of bo) {
+    const ds = lop(ten);
+    if (!ds.length) loiLop.push(`không thấy lớp phải bỏ: ${ten}`);
+    for (const t of ds) delete images[t];
+    for (const k in use) use[k] = use[k].filter((t) => !ds.includes(t));
+  }
+  for (const [ten, files] of Object.entries(thay)) {
+    const ds = lop(ten);
+    if (ds.length !== files.length) loiLop.push(`lớp phải đổi ${ten}: cần ${files.length}, thấy ${ds.length}`);
+    else ds.forEach((t, i) => { images[t] = { ...images[t], file: files[i] }; });
+  }
 }
 // Điểm khai thác: khóa là mã nội dung, các trạng thái cùng một khóa.
 for (const ten of Object.keys(images)) {
@@ -94,7 +111,7 @@ function coHinh(p) {
 }
 for (const o of Object.values(images)) if (o.type === 'room' && existsSync(join(ANH, o.file))) o.px = coHinh(join(ANH, o.file));
 
-const loi = [];
+const loi = [...loiLop];
 const file = new Set([...Object.values(icons), ...Object.values(pictures), ...Object.values(bang.giaoDien)]);
 for (const o of Object.values(images)) for (const f of [o.file, o.top, o.side, ...(o.cells ?? []).flatMap((c) => [c.top, c.side])]) if (f) file.add(f);
 let tong = 0;

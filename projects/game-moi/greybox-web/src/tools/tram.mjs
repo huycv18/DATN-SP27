@@ -480,7 +480,9 @@ export function hanhDong(ctx, ui, viec) {
     xuatPhat() {
       if (ui.dangMo) return null;
       const di = () => lam(() => game.xuatPhat(ctx), () => { ui.phong = null; });
-      if (!viec.cheMo || !game.kiemXuatPhat(ctx).ok) return di();
+      if (!game.kiemXuatPhat(ctx).ok) return di();
+      if (ctx.chuyenCanh && !ctx.chuyenCanh.tat) return ctx.chuyenCanh.ra(() => { di(); ve(); }); // cảnh ra ngoài che lúc dựng map (GD-208)
+      if (!viec.cheMo) return di();
       ui.dangMo = true;
       return viec.cheMo('Đang mở cửa khí', di).finally(() => { ui.dangMo = false; ve(); });
     },

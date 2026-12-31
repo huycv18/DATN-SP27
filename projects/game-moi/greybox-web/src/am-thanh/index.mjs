@@ -135,6 +135,8 @@ export function createAmThanh(ctx, {
   nghe('gear:shot', ({ id, hitId }) => { // bắn chỗ không ăn: vỏ đang khép, xúc tu bằng súng khác Tether (GD-165)
     if ((hitId === 'BS-1' && !ctx.boss?.exposed) || (hitId?.startsWith?.('BS-1:') && id !== 'TOL-601')) may.phat('SFX_Boss_Armor_Clank');
   });
+  nghe('canh:tieng', ({ id }) => may.phat(id)); // cảnh ra vào (GD-208)
+  nghe('canh:ngat', () => ['SFX_Pod_Lock', 'SFX_Airlock_Breath', 'SFX_Return_Station'].forEach((id) => may.ngat(id)));
   nghe('door:open', ({ by }) => { if (by === 'socket') may.phat('SFX_Door_Unlock'); });
   nghe('boss:down', () => may.phat('SFX_Core_Break'));
   nghe('boss:vach', () => may.phat('SFX_Door_Thumping', { muc: 1 })); // đâm vách: mượn tiếng nện cửa (GD-164)
@@ -217,7 +219,7 @@ export function createAmThanh(ctx, {
     if (hangTruoc !== null && ctx.game?.hangCaoNhat > hangTruoc) may?.phat('SFX_Port_Rank_Up', { tre: 1.5 }); // sau tiếng chuông tổng kết
     hangTruoc = null;
   });
-  ctx.events.on('game:launch', () => may?.phat('SFX_Airlock_Cycle'));
+  ctx.events.on('game:launch', () => { if (!ctx.chuyenCanh?.dang()) may?.phat('SFX_Airlock_Cycle'); }); // có cảnh thì tiếng đi theo mốc của cảnh
   let dangNgu = false; // nắp buồng ngủ đông đang đóng: tiếng trạm nhỏ lại
   ctx.events.on('game:sleep', ({ mo }) => { dangNgu = !mo; may?.phat(mo ? 'SFX_Airlock_Breath' : 'SFX_Day_End', { muc: mo ? 0.7 : 1 }); });
   ctx.events.on('trade:start', () => may?.phat('SFX_Session_Start'));
@@ -496,6 +498,7 @@ export function createAmThanh(ctx, {
   }
 
   // GD-145: cửa và tiếng nền phòng, hộp xác nhận, bản thiết kế mới. Soi trạng thái mỗi khung, game không phải phát thêm sự kiện.
+  let cuaTron; // GD-208: cánh cửa tròn đang muốn mở hay khép, ở chuyến đang bay
   let phongCu; let cuaLuc = -99; let hopCu = false; let banVe = { g: null, so: 0 };
   function capTram() {
     const noi = noiO();
@@ -506,6 +509,9 @@ export function createAmThanh(ctx, {
       cuaLuc = gio;
     }
     phongCu = phong;
+    const moCua = noi === 'trip' ? ctx.cua?.mo : undefined;
+    if (cuaTron !== undefined && moCua !== undefined && moCua !== cuaTron) may.phat(moCua ? 'SFX_Room_Door_Open' : 'SFX_Room_Door_Close');
+    cuaTron = moCua;
     const o = noi === 'port' ? 'KH07' : phong;
     for (const [p, ten] of Object.entries(NEN_PHONG)) {
       const muc = ctx.game && p === o ? (dangNgu ? 0.3 : 1) : 0;

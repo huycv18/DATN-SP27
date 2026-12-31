@@ -1,0 +1,86 @@
+{
+ "images": {
+  "khi-sau": {
+   "type": "sprite",
+   "file": "khi/khi-sau.webp",
+   "pxPerU": 108,
+   "anchorUp": 0,
+   "nguon": "art/C/45-cong-tram/cat_khi.py"
+  },
+  "khi-truoc": {
+   "type": "sprite",
+   "file": "khi/khi-truoc.webp",
+   "pxPerU": 108,
+   "anchorUp": 0,
+   "nguon": "art/C/45-cong-tram/cat_khi.py"
+  },
+  "khi-den": {
+   "type": "sprite",
+   "file": "khi/khi-den.webp",
+   "pxPerU": 108,
+   "anchorUp": 0,
+   "nguon": "art/C/45-cong-tram/cat_khi.py"
+  },
+  "khi-cam": {
+   "type": "sprite",
+   "file": "khi/khi-cam.webp",
+   "pxPerU": 108,
+   "anchorUp": 0,
+   "nguon": "art/C/45-cong-tram/cat_khi.py"
+  },
+  "khi-hoi-1": {
+   "type": "sprite",
+   "file": "khi/khi-hoi-1.webp",
+   "pxPerU": 108,
+   "anchorUp": 0,
+   "nguon": "art/C/45-cong-tram/cat_khi.py"
+  },
+  "khi-hoi-2": {
+   "type": "sprite",
+   "file": "khi/khi-hoi-2.webp",
+   "pxPerU": 108,
+   "anchorUp": 0,
+   "nguon": "art/C/45-cong-tram/cat_khi.py"
+  },
+  "khi-hoi-3": {
+   "type": "sprite",
+   "file": "khi/khi-hoi-3.webp",
+   "pxPerU": 108,
+   "anchorUp": 0,
+   "nguon": "art/C/45-cong-tram/cat_khi.py"
+  },
+  "khi-nap": {
+   "type": "sprite",
+   "file": "khi/khi-nap.webp",
+   "pxPerU": 108,
+   "anchorUp": 0,
+   "nguon": "art/C/45-cong-tram/cat_tron.py (tron-canh)"
+  }
+ },
+ "use": {
+  "khi:sau": [
+   "khi-sau"
+  ],
+  "khi:truoc": [
+   "khi-truoc"
+  ],
+  "khi:den": [
+   "khi-den"
+  ],
+  "khi:cam": [
+   "khi-cam"
+  ],
+  "khi:hoi-1": [
+   "khi-hoi-1"
+  ],
+  "khi:hoi-2": [
+   "khi-hoi-2"
+  ],
+  "khi:hoi-3": [
+   "khi-hoi-3"
+  ],
+  "khi:nap": [
+   "khi-nap"
+  ]
+ }
+}

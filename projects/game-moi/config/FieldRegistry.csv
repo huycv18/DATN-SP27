@@ -87,6 +87,26 @@ CFG-02,ExtractionProfile,RecallOxyDrain,,bool,—,True,true,true,—,REFERENCE,T
 CFG-02,ExtractionProfile,InterruptOnDamage,,bool,—,True,true,bool,—,REFERENCE,True,NONE,NONE,,D-EXP-08/45/58/59; 06 §2; CFG-02,Hủy khi trúng đòn.,,true,True
 CFG-02,ExtractionProfile,InterruptOnRelease,,bool,—,True,true,bool,—,REFERENCE,True,NONE,NONE,,D-EXP-08/45/58/59; 06 §2; CFG-02,Hủy thả phím.,,true,True
 CFG-02,ExtractionProfile,BeaconCount,,int,điểm,True,3,>=0,integer,REFERENCE,True,NONE,NONE,,D-EXP-08/45/58/59; 06 §2; CFG-02,Baseline Outer Belt.,,3,True
+CFG-02,ExtractionProfile,DoorX,,decimal,u,False,1.62,,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,GD-208; CFG-02,"Tâm cửa tròn, giữa vòng đáp cũ.",,1.62,True
+CFG-02,ExtractionProfile,DoorZ,,decimal,u,False,34.56,,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,GD-208; CFG-02,"Như trên.",,34.56,True
+CFG-02,ExtractionProfile,DoorOpenRange,,decimal,u,False,7,,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,GD-208; CFG-02,"Vào trong thì cánh mở.",,7,True
+CFG-02,ExtractionProfile,DoorCloseRange,,decimal,u,False,9,,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,GD-208; CFG-02,"Ra khỏi thì khép.",,9,True
+CFG-02,ExtractionProfile,DoorOpenSeconds,,decimal,s,False,0.6,,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,GD-208; CFG-02,"Cánh mở hay khép.",,0.6,True
+CFG-02,ExtractionProfile,DoorEnterRadius,,decimal,u,False,1.2,,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,GD-208; CFG-02,"Ở trong vòng này thì tính giờ về trạm.",,1.2,True
+CFG-02,ExtractionProfile,DoorEnterHold,,decimal,s,False,0.4,,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,GD-208; CFG-02,"Ở quá ngần này thì về trạm.",,0.4,True
+CFG-02,ExtractionProfile,DoorEnterMaxSpeed,,decimal,u/s,False,3,,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,GD-208; CFG-02,"Chỉ tính giờ khi bay chậm hơn: bay ngang hết tốc 4,8 u/s qua tâm mất 0,5 giây, không có ngưỡng này thì bị hút.",,3,True
+CFG-02,ExtractionProfile,DoorRearmRange,,decimal,u,False,3,,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,GD-208; CFG-02,"Đầu chuyến cửa chưa nhận cho tới khi người xa quá ngần này.",,3,True
+CFG-02,ExtractionProfile,DoorMarkHideRange,,decimal,u,False,6,,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,GD-208; CFG-02,"Dấu chỉ đường về tắt khi còn cách cửa ngần này.",,6,True
+CFG-02,ExtractionProfile,DoorLeanRange,,decimal,u,False,8,,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,GD-208; CFG-02,"Màn chạm: đang về và còn trong tầm này thì khung nhích về phía cửa.",,8,True
+CFG-02,ExtractionProfile,DoorLeanOut,,decimal,u,False,9,,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,GD-208; CFG-02,"Ra khỏi thì trả khung.",,9,True
+CFG-02,ExtractionProfile,DoorLeanTop,,decimal,px,False,340,,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,GD-208; CFG-02,"Tâm giếng không cao hơn ngần này trên màn (px ảo - khung cao 1080).",,340,True
+CFG-02,ExtractionProfile,DoorLeanBottom,,decimal,px,False,460,,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,GD-208; CFG-02,"Tâm giếng cách đáy màn ít nhất ngần này.",,460,True
+CFG-02,ExtractionProfile,DoorFootTop,,decimal,px,False,360,,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,GD-208; CFG-02,"Lúc dời khung - chân người không cao hơn ngần này.",,360,True
+CFG-02,ExtractionProfile,DoorFootBottom,,decimal,px,False,366,,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,GD-208; CFG-02,"Chân người cách đáy màn ít nhất ngần này.",,366,True
+CFG-02,ExtractionProfile,DoorLeanSeconds,,decimal,s,False,0.6,,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,GD-208; CFG-02,"Nhích hết ngần này.",,0.6,True
+CFG-02,ExtractionProfile,GuideLampSpacing,,decimal,u,False,3,,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,GD-208; CFG-02,"Đèn dẫn cách nhau. Trước là phao cách 6.",,3,True
+CFG-02,ExtractionProfile,GuideWaveSpeed,,decimal,u/s,False,9,,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,GD-208; CFG-02,"Sóng sáng chạy về cửa.",,9,True
+CFG-02,ExtractionProfile,GuideWaveGap,,decimal,u,False,6,,decimal finite (schema sets precision),PROTOTYPE,True,NONE,NONE,,GD-208; CFG-02,"Các đợt sáng cách nhau.",,6,True
 CFG-02,ExtractionProfile,BeaconReusable,,bool,—,True,true,bool,—,REFERENCE,True,NONE,NONE,,D-EXP-08/45/58/59; 06 §2; CFG-02,Mỗi người kích riêng.,,true,True
 CFG-02,ExtractionProfile,ReturnTransitionDuration,,decimal,s,True,,>=0,decimal finite (schema sets precision),TBD,True,NONE,NONE,,D-EXP-08/45/58/59; 06 §2; CFG-02,Animation chuyển cảnh.,,,False
 CFG-02,ExtractionProfile,SeparateExitAllowed,,bool,—,True,true,true,—,LOCKED,False,NONE,NONE,,D-EXP-58,Mỗi player có thể chọn lối khác.,,true,True

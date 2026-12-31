@@ -109,7 +109,22 @@ export function truotNgam(camera, p, input, tam) {
 export function kepChan(cam, p, tren, duoi) {
   const y = cam.toScreen(p.x, p.z).y;
   const P = cam.proj();
-  const u = (kep(y, tren, SCREEN_H - duoi) - y) / (PX_U * P.sb * cam.scale()); // dọc theo W
+  nhichLen(cam, (kep(y, tren, SCREEN_H - duoi) - y) / (PX_U * P.sb * cam.scale()));
+}
+
+/** Màn chạm (GD-208): dời tâm về phía cửa cho tâm giếng nằm giữa hai hàng ô, người vẫn trong dải trống. k: 0 đến 1, đã nhích bao nhiêu. */
+export function nhinCua(cam, cua, p, so, k) {
+  const { x, z } = cam, P = cam.proj();
+  const y = cam.toScreen(cua.x, cua.z).y;
+  nhichLen(cam, (kep(y, so('DoorLeanTop'), SCREEN_H - so('DoorLeanBottom')) - y) / (PX_U * P.sb * cam.scale()));
+  kepChan(cam, p, so('DoorFootTop'), so('DoorFootBottom'));
+  cam.x = x + (cam.x - x) * k;
+  cam.z = z + (cam.z - z) * k;
+}
+
+/** Dời tâm camera u đơn vị về phía trên màn (hướng W trên mặt đất). */
+export function nhichLen(cam, u) {
+  const P = cam.proj();
   cam.x += u * P.sa;
   cam.z += u * P.ca;
 }
