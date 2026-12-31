@@ -56,17 +56,17 @@ Script ở `projects/game-moi/greybox-web/tools/ban/`. Đặt `BAN_TAM` là thư
 
 ```bash
 export BAN_TAM=C:/<thư mục tạm>
-bash $B/cat.sh 162 161 "<lời báo 1>|<lời báo 2>" <mã commit đủ> > $BAN_TAM/cat162-ra.txt 2>&1
+bash $B/cat.sh 164 163 "<lời báo 1>|<lời báo 2>" <mã commit đủ> > $BAN_TAM/cat164-ra.txt 2>&1
 ```
 
 Đã chạy thử trọn quy trình bằng đúng bộ script này ngày 2026-12-31 trên `main` ở `b3d4f170` (chưa có các nhánh trên): 1038 test đạt, selftest 36 đạt, mọi lượt chơi thử đạt, 465 file.
 
-Script tự làm: chép cây sạch từ commit, chạy test và selftest, gom gói, quét lộ thông tin, dựng `web162/DATN-SP27/choi` và `thu-162.html`, chơi thử hơn mười lượt trên gói. Xong khi dòng cuối bắt đầu bằng `{"diaChi"` và cả file không có `RỚT`, `HẾT GIỜ`, `DỪNG`.
+Script tự làm: chép cây sạch từ commit, chạy test và selftest, gom gói, quét lộ thông tin, dựng `web164/DATN-SP27/choi` và `thu-164.html`, chơi thử hơn mười lượt trên gói. Xong khi dòng cuối bắt đầu bằng `{"diaChi"` và cả file không có `RỚT`, `HẾT GIỜ`, `DỪNG`.
 
-5. **Đo tốc độ khung** so với bản trước: `"$N" $B/khung161.mjs projects/game-moi/tools/am-thanh/edge.mjs $BAN_TAM/gom-161 $BAN_TAM/gom-162`.
-6. **Ghi lời báo:** chép `$BAN_TAM/bt-162.json` đè `greybox-web/artifact/ban-tin.json`, commit "Bản 162: lời báo bản mới".
+5. **Đo tốc độ khung** so với bản trước: `"$N" $B/khung161.mjs projects/game-moi/tools/am-thanh/edge.mjs $BAN_TAM/gom-163 $BAN_TAM/gom-164`.
+6. **Ghi lời báo:** chép `$BAN_TAM/bt-164.json` đè `greybox-web/artifact/ban-tin.json`, commit "Bản 164: lời báo bản mới".
 7. **Báo GDM "xong hết"** gồm: mã commit gốc gói, mã cây (dòng `cây` trong file ra), giờ gom, số test, số file (trần 512), danh sách thêm, sửa, xóa so với bản trước, đường dẫn gói `choi/`.
-8. GDM đăng và báo đã lên thì chép `thu-162.html` đè file HTML trong thư mục `The Novent Demo` trên Desktop, `cmp` để chắc trùng.
+8. GDM đăng và báo đã lên thì chép `thu-164.html` đè file HTML trong thư mục `The Novent Demo` trên Desktop, `cmp` để chắc trùng.
 
 | Script | Kiểm gì |
 |---|---|
@@ -76,26 +76,30 @@ Script tự làm: chép cây sạch từ commit, chạy test và selftest, gom g
 | `vip-goi`, `tien-goi` | Khách VIP, tiền bay về ví |
 | `moi160`, `bom161` | Người chơi mới, Oxy cạn rồi về trạm bơm |
 | `k157`, `rieng`, `am-html` | Menu và giọng, gói `choi/`, tiếng trong bản một file |
+| `moi163` | Xem trọn phim rồi đi tới trạm, Bỏ qua, mạng chậm, bản lưu cũ |
 | `dv161`, `ghep-anh.py` | Chụp dấu chỉ về theo từng hướng, ghép nhiều ảnh thành một tờ |
 
 Lượt nào gọi thẳng `xuatPhat` thì bỏ qua cảnh ra cửa. Hai lượt `moi160` và `bom161` bấm nút thật, đã bắt được lỗi kẹt ở Cửa khí của bản 162, đừng bỏ.
 
 ## 4. Đang dở
 
-**Bản 162 đã lên hai link ngày 2026-12-31.** Gốc gói `99b487cf`, trên `main` là `a5f9c49c` cộng `8cb0d2d1`. HTML ở Desktop đã thay. Các nhánh `gd208`, `gd212-chu`, `gd212-hinh`, `gd216`, `gd217` đã vào `main`.
+**Bản 163 đã cắt xong ngày 2026-12-31** (phim mở đầu, bộ hãm, viền Sổ tay). Gốc gói `906fbaff`, trên `main` là `108f81c5` cộng `c47d6f6d`. GDM đăng, xem dòng mới nhất trong `projects/game-moi/DECISIONS.md` để biết đã lên chưa. Lên rồi thì chép `thu-163.html` đè file HTML ở Desktop.
 
-**Bản 163:** Lead đã duyệt phim (bản nhạc E). Dev 1 đang ghép thử trên nhánh `gd163`, tách từ `main`. Ghép thật vào `main` phải hỏi Lead trong phiên Tech Lead, một câu gộp.
+**Nhánh:** mọi nhánh Dev đã vào `main`. Còn `gd207-mo-dau` (`8f70b54a`, khung phim cũ, bỏ được) và `luu/main-cu-2026-12-24` (bản lưu cũ, giữ). Không Dev nào còn việc chạy, mọi worktree sạch.
 
-| Nhánh | Commit | Làm gì |
-|---|---|---|
-| `gd163` | xem `git log` | Nhánh ghép thử, gồm ba nhánh dưới, bật cờ phim, viền Sổ tay chờ câu chỉ dẫn tắt |
-| `gd207-phim` | `f4814a9e` | Phim mở đầu tám cảnh, sáu câu kể, nhạc The Great Sea (CC BY 4.0, phải có dòng ghi công trong Cài đặt, trang Âm thanh) |
-| `gd207-giong` | `7c74ef5d` | Ba câu Ember thu lại. `giay` trong `src/data/thoai.mjs`: VO_EMB_08 2,0, VO_EMB_15 1,2, VO_EMB_16 4,0 |
-| `gd218-bo-ham` | `656ded28` | Đổi "vòi hãm" thành "bộ hãm" |
+**Không có câu hỏi nào đang chờ Lead** ngoài việc thử trên iPhone thật và nghe tiếng trong game.
 
-Bỏ được khi 163 xong: `gd207-mo-dau`, `gd212-giong`.
+**Việc cho bản 164, chưa giao ai:**
 
-**Chờ Lead:** thử trên iPhone thật, nghe tiếng bằng tai.
+| Việc | Ghi chú |
+|---|---|
+| Gộp bớt file trong gói | 163 có 504 file, trần 512. Làm trước khi thêm hình |
+| Chỗ xem lại phim mở đầu | Phim chỉ chiếu khi tạo thế giới mới |
+| Nút Bỏ qua chưa ăn trong 0,4 giây đầu cảnh 1 | Màn chờ còn đang mờ dần |
+| Hình `canh/mon` thấy từ bến chưa vào gói bến | Mạng 3G về trạm sớm còn chờ khoảng 22 giây |
+| Nhãn "Về trạm", "Nhặt" trên canvas trùng nút lớn ở điện thoại | Nhỏ |
+
+**File ngoài repo** (gói 162 và 163 để so, nhạc gốc, mẫu giọng, video duyệt): thư mục `the-novent-luu-tru/tech-lead` trong thư mục người dùng trên máy, danh sách ở `DANH-SACH.md` trong đó. Cắt bản 164 thì chép `goi/gom-163` vào `BAN_TAM` trước.
 
 ## 5. Bẫy đã gặp
 
