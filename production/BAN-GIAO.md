@@ -12,9 +12,10 @@ Phiên nào đọc file này cũng làm tiếp được ngay, kể cả ở tài
 - Remote Control chỉ bật ở GDM, Tech Lead, Art Lead. Lead dùng điện thoại.
 - Đã nhận: U-006, U-005, một phần U-101, U-007 phần ảnh (tag `web-164`, chỉ có trên máy này), bảng kê U-307, GLB Việt.
 - 22:45, Claude 72%, đang tiết kiệm: không Dev Claude nào chạy. Bốn nhân vật 3D đã vào nhánh chung. Nhánh chung `35bb025`, submodule asset ở nhánh local `feat/web-164-paintings`. Đã gộp U-102, 103, 106, 107, 108, 301, 401, phần Việt của U-302, bốn cảnh U-307.
-- 2027-01-01 02:00. Nhánh chung `feat/web-164-port` (`e5f7a46`, chưa push) đã có U-111, ba lỗi U-401, U-114, U-109, U-104, U-112 (trừ cửa mở tại chỗ), U-210. EditMode 1512 đạt, PlayMode 4, bot 6/6 cộng ca hết Oxy, chương xong ngày 6 tới 7 (theo Tech Lead).
-- Chờ Tech Lead soát và gộp: U-105 (`feat/u105-map-ngay` `8af60c6`, đã commit, cần .meta), rồi U-205 (`F:/wt/u205`, chưa commit, còn dựng HUD trong Editor).
-- Dev 4 sẽ làm U-112b (cửa mở tại chỗ). Codex còn U-203, U-208, mỗi gói `F:/wt/<mã>`, không commit. Hàng chờ tự nghỉ khi RAM trống dưới 800 MB, hai AssetImportWorker của Unity ăn khoảng 3 GB. Sau U-105 là U-110 (luật dock 3 đã có trong U-210), U-113.
+- 2027-01-01 02:15. Nhánh chung `feat/web-164-port` (`77fd540`, chưa push) có thêm U-210, U-205. EditMode 1547 đạt, PlayMode 4, bot 6/6 lần cuối ở U-210 (theo Tech Lead).
+- Chờ Tech Lead gộp: U-105 (`feat/u105-map-ngay` `8af60c6`, đã commit, cần .meta). Dev 4 đang làm U-112b.
+- Codex: U-203, U-208 bị model tiết kiệm bỏ dở, đã xếp lại, tự chạy sau 03:49. Từ 70% hạn mức Codex chỉ nhận việc đọc. Hàng chờ nghỉ khi RAM trống dưới 800 MB.
+- Lead chưa chơi tay được, thử bằng máy (kế hoạch mục 9, Nợ chơi tay). Sau U-105 là U-110, U-113, U-115.
 - Đề: `projects/game-moi/briefs/unity-dot-2.md`. Mã và GDD web 164 để tra: `the-novent-luu-tru/web-164-ma`.
 - Chờ Lead: cho xóa 50 hình cũ của bốn cảnh trong submodule asset (không ai dùng) hay để lại.
 - Bảng luật đổi 130 tới 164 do Gemini lập (`hang-cho/xong/20-gemini-chenh-1` tới `-3`): đã soát hết, phần thiếu đã vào kế hoạch (U-114, U-210, thêm ý ở U-108, 110, 111, 205, 306).
