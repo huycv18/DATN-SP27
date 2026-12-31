@@ -38,7 +38,7 @@ Phiên nào đọc file này cũng làm tiếp được ngay, kể cả ở tài
 - U-307: 227 hình xếp sẵn ở `C:/Users/AHy/the-novent-luu-tru/hinh-unity-164/`, đọc `README.md`. Chưa nhập vào Unity, Tech Lead nhập theo gói. Script cắt cảnh đã sửa ở nhánh `feat/u307-hinh` (`F:/wt/u307`), chờ Tech Lead gộp.
 - Bảng kê: `projects/game-moi/ban-giao/unity/hinh-130-164.md` và `.csv`. Script: `tools/ke-hinh-unity.py`, `tools/xep-hinh-unity.py`.
 - U-007: 142 ảnh web 164 ở `C:/Users/AHy/the-novent-luu-tru/mau-web-164/`. Chưa có clip, quay khi có gói cần so.
-- U-301: GLB Việt ở `C:/Users/AHy/the-novent-luu-tru/glb-viet-164/`, đọc `DOC-TRUOC-U301.md`. Ba người còn lại chờ U-301 đạt rồi mới xuất.
+- U-301, U-302: GLB cả bốn người, mỗi người hai bộ đồ, ở `C:/Users/AHy/the-novent-luu-tru/glb-<viet, niamh, jonas, mei>-164/`, đọc file `DOC-TRUOC-*`. Dụng cụ chỉ có ở thư mục Việt. Ba người sau chưa mở trong Unity.
 - Vẽ bằng GPT: `art/tools/xem/ve-gpt.sh`. Cách làm, bẫy, file không được commit: `docs/ban-giao-tai-khoan/art-lead.md`.
 - Chờ Lead: mặt Maro, có cho vẽ lại ENV-26, 27, 29, 31 không.
 - Tám phiên Art và phiên GPT dưới Art Lead đều đang chờ, chưa giao việc.
