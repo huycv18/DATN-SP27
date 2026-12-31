@@ -18,7 +18,16 @@ Phiên nào đọc file này cũng làm tiếp được ngay, kể cả ở tài
 
 ## Tech Lead
 
-Chưa ghi.
+- Nhánh chung `feat/web-164-port` ở `9c1e018`: EditMode 1350 đạt, 0 trượt, bot 6/6. Đã có U-107, U-401 và 10 file của U-101. Chưa push.
+- U-102, U-103 (`feat/u102-oxy-ham`, `36b2efc`): đã soát, chưa gộp. Gộp trước U-106 thì 14 ca `MapBuilderGoldenTests` trượt.
+- Đang chạy: Dev 3 làm U-106 (`F:/wt/u106`, cắt từ u102), Dev 5 làm U-108 (`F:/wt/u108`). Codex làm U-111 (`F:/wt/u111`), GDM giao và đọc báo cáo trước.
+- Tiếp theo: gộp U-102, 103, 106 cùng lúc, rồi `feat/u307-hinh` (nhánh này đã có sẵn U-102, 103). Dev nào xong trước thì giao Dev 1 làm U-301. Sau đó U-105, U-114.
+- Đề Dev: `projects/game-moi/briefs/unity-dot-1-dev.md`. Mỗi gói một worktree `F:/wt/<việc>`, chỉ Tech Lead ra lệnh cho Editor.
+- Soát một nhánh: đọc diff, so mã web 164, `git merge` ở `F:/The-Novent`, rồi `bash projects/game-moi/tools/unity/chay-test.sh edit`, đổi luật thì thêm `bot`, đổi mạng thì thêm `play`. Trượt thì lùi việc gộp, không để nhánh chung đỏ.
+- Dev kiểm biên dịch không cần Unity: `tools/unity/bien-dich.py F:/wt/<việc>`. Số và map: `tools/xuat-unity.mjs`, `--kiem` để xem còn lệch gì.
+- Bẫy: đổi CSV mà chưa nạp lại mã thì test đạt giả. Chạy PlayMode bị ngắt thì Unity để lại `EditorSettings.asset` bị đổi, đừng commit. Khoảng 1.470 file `.meta` và `Mobile_RPAsset.asset` do Unity tự sửa, không commit, không hoàn tác.
+- Nợ kỹ thuật và bảng nào đi với gói nào: `production/reports/2026-12-31-unity-u005-no-ky-thuat.md`. Co-op: `projects/game-moi/unity-co-op.md`.
+- Chưa kiểm: chơi tay, hai bản game riêng, Relay.
 
 ## Art Lead
 
