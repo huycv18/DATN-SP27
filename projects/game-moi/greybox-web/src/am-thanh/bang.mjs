@@ -9,8 +9,8 @@ export const MUC_MAC_DINH = Object.freeze({ tong: 80, nhac: 70, hieuUng: 80, can
 
 export const AM = {
   // Phim mở đầu (GD-207), gói phim-am.json. Nhạc theo thanh Nhạc và nằm dưới câu kể.
-  MUS_Phim_1: { nhom: 'nhac', muc: 0.6, uu: 10, giuCao: true },
-  MUS_Phim_2: { nhom: 'nhac', muc: 0.6, uu: 10, giuCao: true },
+  MUS_Phim_1: { nhom: 'nhac', muc: 0.9, uu: 10, giuCao: true },
+  MUS_Phim_2: { nhom: 'nhac', muc: 0.9, uu: 10, giuCao: true },
   SFX_Phim_U_Tai: { nhom: 'hieuUng', muc: 0.8, uu: 9, giuCao: true },
   SFX_Phim_Day_Sac: { nhom: 'hieuUng', muc: 0.8, uu: 8, giuCao: true },
   SFX_Phim_Gio: { nhom: 'hieuUng', muc: 0.9, uu: 8, giuCao: true },
