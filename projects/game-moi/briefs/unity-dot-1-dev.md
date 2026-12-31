@@ -97,3 +97,17 @@ U-302 phần một đạt và đã gộp (`35bb025`): Việt 3D chạy ở trạ
 2. Dụng cụ dùng chung một bộ, không chép bốn lần, nếu GLB dụng cụ giống nhau.
 3. Người nào thiếu clip mà người khác có thì báo, không tự chế.
 4. Chưa làm phần hai (lò xo, ghim chân, ngạt, răng cưa viền). Hạn mức Claude đã qua 70%, làm gọn, xong thì dừng.
+
+## Dev 3: U-105
+
+Worktree `F:/wt/u105`, nhánh `feat/u105-map-ngay`, cắt từ `feat/web-164-port` ở `8aa1a10` (đã có U-104, U-109, U-114). Mục tiêu: một map dùng cả ngày, đồ đã lấy thì hết tới cuối ngày, vùng đã mở trên bản đồ giữ mãi trong ván.
+
+1. Luật: `projects/game-moi/gdd/he-thong/map.md` từ dòng 297 (GD-176) và mục 6.1, `ky-thuat.md` mục 50 (GD-170), DECISIONS dòng 1139, 1158, 1162. Mẫu là web 164: commit `f7063a0f`, `3fe660b4`, `98564ac0`, code ở `C:/Users/AHy/the-novent-luu-tru/web-164-ma/projects/game-moi/greybox-web/src`. Lệch nhau thì web 164 thắng, ghi vào báo cáo.
+2. Seed theo ngày: `SeedStrategy` trong `BeltAndCinder.json` đã là `WorldDay` mà Unity vẫn chọn theo số chuyến (`ExpeditionService`, `FirstTripSeed`). Sáng, chiều, đêm cùng một map. Đàn đêm bốc khác đàn ngày bằng luồng riêng, quặng và mốc giữ nguyên chỗ (`map/ghep-dang.mjs:358`).
+3. Đồ đã lấy chỉ tính khi về được trạm. Thua hay bỏ chuyến thì đồ còn nguyên chỗ. Ngủ qua ngày thì làm mới. Danh sách này nằm trong bản lưu.
+4. Bản lưu: U-104 vừa nâng `SaveService.CurrentVersion` lên 2. Trường mới mà thiếu thì coi như chưa lấy gì, bản cũ vẫn mở được. Chưa có bản nào phát hành ở số 2 nên không nâng thêm, trừ khi hình dạng cũ không đọc nổi.
+5. Co-op: host giữ danh sách đã lấy và seed, khách nhận theo. Đừng thêm `NetworkBehaviour` mới nếu đường yêu cầu và dữ liệu sẵn có đủ dùng, cần thì ghi rõ phần tôi phải gắn trong Editor.
+6. `BeltShape` còn lệch: chép bằng `node projects/game-moi/tools/xuat-unity.mjs`, đích là worktree của bạn, rồi ghi lại map mẫu bằng `projects/game-moi/tools/unity/ghi-map-mau.mjs`. Không sửa số bằng tay.
+7. Test EditMode: ba buổi cùng map, ngủ thì đổi, lấy rồi về thì hết, lấy rồi thua thì còn, lưu và mở lại giữa ngày, bản lưu cũ, sương giữ qua ngày. Bot `Tests/Autoplay` đang dựa vào map mới mỗi chuyến: sửa cách chọn chỗ đào của bot nếu cần, không sửa số cân bằng.
+
+Không đụng: di chuyển trong trạm và cửa (U-112, Codex đang làm), bốn chỗ giao diện của U-210. Không chạy Unity, không sửa `.meta`, `.prefab`, `.unity`, `.asset`. Tự kiểm bằng `projects/game-moi/tools/unity/bien-dich.py`. Commit vào nhánh của mình, không push, không gộp. Xong báo Tech Lead: luật đã làm, file chính, test cũ nào đã sửa và vì sao, phần cần làm trong Editor, phần chưa kiểm.
