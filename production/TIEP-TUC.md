@@ -1,55 +1,52 @@
-# Tiếp tục công việc ở phiên hoặc tài khoản khác
+# Tiếp tục công việc ở tài khoản hoặc phiên khác
 
-Cập nhật 2026-12-23 08:55. Muốn mở lại toàn bộ phiên thì dùng prompt ở `production/MO-LAI-PHIEN.md`. Mọi quyết định đã nằm trong file, không cần kể lại.
+Cập nhật 2026-12-31. Lead đổi tài khoản Claude, muốn tổ chức chạy y như cũ. Cách mở lại phiên: `production/MO-LAI-PHIEN.md`.
 
-## Đọc theo thứ tự
-1. `production/DECISIONS.md`, mục cuối: luật làm việc gọn.
-2. `projects/game-moi/DECISIONS.md`, các mục ngày 2026-12-23.
-3. `production/BACKLOG.md`, GD-095 đến GD-107.
+## GDM đọc theo thứ tự
+
+1. `CLAUDE.md`: vai GDM, bảng vai, thẩm quyền.
+2. `docs/knowledge/95-cach-lead-lam-viec.md`, mục 0: Lead nói chuyện thế nào, đã cho quyền gì, gu hình.
+3. `docs/process/tiet-kiem-token.md`: đang bật. Có cách chia việc cho Codex và Gemini, lệnh chạy.
+4. `docs/ban-giao-tai-khoan/tech-lead.md` mục 4 và `art-lead.md` mục 4: việc đang dở.
+5. `projects/game-moi/DECISIONS.md`, các mục từ 2026-12-29 trở đi.
+6. `projects/game-moi/greybox-web/tools/dua-len/README.md` khi sắp đưa bản lên.
+7. `production/BACKLOG.md`, từ GD-162 trở đi. Nhiều dòng cũ còn ghi `doing` dù đã xong, tin DECISIONS hơn.
 
 ## Đang đứng ở đâu
 
 | Mảng | Trạng thái | Bước tiếp |
 |---|---|---|
-| Greybox web | Máy chơi đi hết chương 1, HUD mới đã vào, 404 test đạt theo báo cáo của Tech Lead | Lead chơi thử, đếm số Driftlife bắt được mỗi chuyến, báo số khoảng bay F8 |
-| UI FigCraft | Đợt 1 xong: `projects/game-moi/ban-giao/figcraft/` | Lead duyệt, rồi làm trạm, cửa khí, Fabricator, cảng, co-op, menu |
-| Nhân vật | Từ 2026-12-24 theo cặp mới trên main: `art/C/05-nhan-vat/style-citizen-sleeper/`, cách vẽ `art/C/15-style-citizen-sleeper/style-chung.md`. Cặp 2026-12-23 (`art-35`) là bản cũ | Bản 3D đã vào greybox web 2026-12-24 (phím N đổi người). Art sửa Concept Art v2 theo `projects/game-moi/ban-giao/art/sua-concept-art-v2-dot-1.md` |
-| Asset map, background, poster | Có khung thử `art/C/06-moi-truong/art-34/ghep-thu.png` | Lead duyệt khung thử, rồi làm hàng loạt. File giao phải tách lớp, sửa được |
-| Logo | Lead chốt: `projects/game-moi/ban-giao/logo/the-novent-logo-lead.png` | Tách nền, gắn màn mở đầu |
-| Thoại 5 cảnh chương 1 | 11 câu PROPOSED trong `cot-truyen.md` | Lead đọc |
-| Google Sheet | Chưa dán các sửa đổi ngày 23/12 | Gom một lượt, xin Lead trước |
+| Bản đang chơi | 161, cây `33077b0b`. Link chính: https://huycv18.github.io/DATN-SP27/choi/ . Link Claude thuộc tài khoản cũ | - |
+| Bản 162 | Bỏ neo cả game, cửa tròn, chuyển cảnh và loading ra vào trạm, hết vắt chéo chân, kim neon, bỏ vòng chân, không Driftlife trong 40 u quanh cửa. Code xong, nằm ở bốn nhánh trên máy | **Chờ Lead nhắn "Ghép đi" trong phiên Tech Lead.** Rồi Tech Lead ghép, cắt bản, GDM soi ảnh và đưa lên |
+| Bản 163 | Phim mở đầu tám cảnh (Lead duyệt hình và chuyển động), ảnh phòng ngủ đông và lớp xa có tàu mẹ P3-2 (Lead duyệt) | Dev ráp phim ở nhánh `gd207-phim`, thêm tiếng và giọng, gửi Lead xem bản chạy thử trước khi bật |
+| Thiết kế | GDD, config, strings đã đổi theo bỏ neo và GD-215, validate 0 lỗi | Dán Google Sheet các tab đã đổi, **xin Lead trước** |
 
-## Ba vai cần mở lại
-GDM (đọc file này), Tech Lead (đọc `projects/game-moi/greybox-web/README.md`, `GIAO-DIEN.md`), Art Lead (đọc `art/CLAUDE.md`, `art/production/tinh-hinh-du-an.md`). Phiên con chỉ mở khi có việc.
+## Chờ Lead trả lời
 
-## Mã phiên cũ trên máy này
+1. "Ghép đi" cho bản 162 (phiên Tech Lead mới phải hỏi lại, vì lời Lead phải nói thẳng ở phiên đó).
+2. Vẽ kỹ trạm bơm Oxy (đang hình tạm), vẽ lại bốn món kiểu cũ ENV-26, 27, 29, 31.
+3. Thử trên iPhone thật: bản 161 hoặc 162, phim, mức hình Cân bằng (GD-204). Nghe giọng Elonko, Trumbo, VO_EMB_15, VO_EMB_16.
+4. Cho người chơi hôm 30/12 thử lại sau các sửa.
+5. Wiki: đổi ảnh Scrapmaw, đăng lại wiki.
+6. Ràng buộc "Bán đứt" trong `CLAUDE.md` so với lời Lead "không có bán game này đâu", chưa sửa.
 
-| Phiên | Mã | |
-|---|---|---|
-| Art - 6 trang bị, bóng đen (ART-01) | `159225ec-de04-431f-9c20-536ad6818ed5` |  |
-| Art - Cảnh thử style (ART-15) | `d4498021-9975-42a7-9c6e-fc452d13db65` |  |
-| Art - Kit bãi vỡ, lớp sâu (ART-03) | `4362888d-10cb-480e-b08d-630649107296` |  |
-| Art - Niamh EVA và chân dung (ART-19) | `6caf63bb-5e08-454c-af3b-9cc03e7afc48` |  |
-| Art - Niamh hoàn thiện (ART-16) | `67eb6654-c99f-4dbe-a513-65f663b0ea5a` |  |
-| Art - Poster The Novent 40x60 (ART-30) | `06857629-0115-4901-8cf2-2749588733e2` |  |
-| Art - Scrapmaw phác (ART-02) | `8941fa4b-88f8-46a6-aad8-391f998f52ec` |  |
-| Art - Việt đồ trạm và EVA (ART-18, 20) | `9f7e02f0-f369-46e4-b926-3db1fd93548f` |  |
-| Art Lead | `0370cafc-d613-4ca0-9685-0112fdd3333f` |  |
-| Dev 1 - Nền, camera, vẽ (greybox) | `7d3bbab5-424b-4e59-86fc-d220fd3d4909` |  |
-| Dev 2 - Bay, Oxy, lối về (greybox) | `a695b4e4-c885-47dd-a32c-352395d4184b` |  |
-| Dev 3 - Map và hazard (greybox) | `525f41f6-52dd-42a7-a769-ef9bd1bb9827` |  |
-| Dev 4 - Công cụ, số đo, test (greybox) | `5127f110-c756-4f56-886e-28169fdf1cf4` |  |
-| Dev 5 - Cảng, giờ giao thương (greybox) | `9edf8d5a-5f86-42e1-9dc3-2a4327c03304` |  |
-| GDM | `752153ab-fa52-4783-999a-e3ce7fd28d77` |  |
-| GPT | `2dd43108-7038-426a-9c29-2d356ee86e42` |  |
-| Tech Lead | `44dd1214-332a-44c6-b8f0-81695c7079b8` |  |
-| gd-character | `e9b78363-b8ac-416c-aa17-542a97fa7878` | đã lưu trữ |
-| gd-combat | `afe80f45-b573-4bfd-90c9-dfd0e8dd4936` | đã lưu trữ |
-| gd-economy | `90c5170d-dc32-4f88-af4c-b4956823dc28` | đã lưu trữ |
-| gd-items | `6c409ef8-4883-4379-991b-7519319f38df` | đã lưu trữ |
-| gd-qa | `5b6a5f7b-f4b9-4efb-bd88-ff7d1e58af2c` |  |
-| gd-quan | `e49aafa9-1bfb-46ea-997b-5f895bf6f55f` | đã lưu trữ |
-| gd-story | `302ef674-79ca-4fc8-9b38-1bf70608b86e` |  |
-| gd-tech | `9661745d-fd3f-481b-a094-9fffbe3d8070` |  |
-| gd-ux | `e2710472-d26f-4b3a-92e7-7bd6681955b5` |  |
-| gd-world | `86414804-fc1e-4c97-842a-d1059acc1827` |  |
+## Để sau, chưa làm
+
+Bản đồ nhỏ trong trạm, tự nhắm khi bắn (chờ người chơi thấy khó), kéo tàu trôi, GD-089, co-op boss, giọng NOI_*, GD-117, gd-economy chạy lại `xuat-map-sim` sau GD-215, hai mốc sim LOCKED chưa đạt (GD-179, GD-183). Nhánh `luu/main-cu-2026-12-24` chỉ xóa khi Lead nói.
+
+## Nhịp một việc, làm y như cũ
+
+1. Lead nhắn. GDM ghi lời nguyên văn vào `projects/game-moi/DECISIONS.md`, tạo dòng `GD-###` ở BACKLOG (mã lớn nhất đã cấp: GD-217).
+2. GDM viết đề ngắn cho đúng người: lời Lead, chẩn đoán của GDM ghi rõ là của GDM, điều phải đạt, giới hạn, báo gì khi xong.
+3. Hình: Art Lead vẽ, tự soi, báo tên file. GDM soi, chê cụ thể hoặc gửi Lead kèm một đề xuất và chữ để Lead nhắn lại.
+4. Code: Tech Lead giao Dev hoặc Codex, soát, test, chụp trước và sau. GDM soi ảnh.
+5. Lead duyệt thì ghi LOCKED. Số chưa chơi thử ghi PROTOTYPE, GDM tự chọn ghi PROPOSED.
+6. Gom đủ việc mới cắt bản. "Xong hết" thì GDM đưa lên và báo Lead một tin ngắn.
+
+## Bẫy của GDM
+
+- Hai thư mục cùng tên "Tài liệu" khác mã Unicode. Ghi file bằng shell, đường dẫn tương đối, gốc từ `git rev-parse --show-toplevel`. Công cụ Write với đường dẫn gõ tay từng ghi lạc.
+- Commit theo đường dẫn từng file, không `git add -A`: cây làm việc có hơn 2 GB ảnh thô không được commit.
+- Phiên khác có thể đang commit cùng lúc trên `main`. Xem `git log` trước khi kết luận.
+- Dòng ghi tên ở commit theo cấu hình của tài khoản đang dùng.
+- Repo công khai: không khóa, email, tranh gốc artist, ảnh tham khảo.

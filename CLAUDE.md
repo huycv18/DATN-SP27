@@ -43,6 +43,7 @@ Vì là dự án Unity: việc cần Unity Editor làm ở phiên cục bộ ho�
 - 2026-11-25: Tách nhánh `art` từ `main` (Lead: "tách 1 nhánh art ra cho t"), worktree `D:\DATN-SP27-art`. Theo luật chung của bảng nhánh.
 - 2026-11-25: Lead: "tự động commit và push". Phiên `claude-cty` tự commit khi qua cổng máy và tự push nhánh `claude-cty`. Không áp cho `main` và nhánh khác.
 - 2026-11-27: Lead làm rõ hai repo: DATN-SP27 phục vụ việc GDD, The-Novent (`huyhao27/The-Novent`) là repo code game, sản phẩm sau này. Unity project đã có ở The-Novent, thay giả định "chưa tạo Unity project" ngày 2026-11-19. Bảng ở mục Hai repo của dự án.
+- 2026-12-31: Lead đổi tài khoản Claude, muốn tổ chức chạy như cũ. Mọi thứ cần để mở lại nằm ở `production/TIEP-TUC.md`, `production/MO-LAI-PHIEN.md`, `docs/ban-giao-tai-khoan/`. Bản nào đạt hết thì GDM tự đưa lên link và đẩy `main` qua cổng máy (Lead: "xong từ cứ tự đẩy lên ko cần hỏi").
 - 2026-12-24: Lead: "đẩy hết vào main để main mới nhất. Bạn chuyển qua Main để làm luôn". Các phiên trên Laptop Ahy G15 làm thẳng trên `main`, thôi dùng `claude-g15`. Push `main` vẫn chờ Lead bảo từng lần.
 
 ## Nhánh theo máy
@@ -114,6 +115,8 @@ Một số skill của phòng rút từ dự án Puzzle mobile. Tri thức và p
 
 Mỗi vai tối đa một phiên, mở ở gốc repo, dùng chung cho mọi việc của vai đó. GDM giao việc bằng tin nhắn sang phiên vai
 (dòng đầu brief ghi slug `game-moi`), vai trả `## Báo cáo cho GDM`. Việc nhỏ GDM gọi subagent cùng tên thay vì nhắn phiên.
+
+Từ 2026-12-23 có thêm **Tech Lead** (chia Dev 1 tới 5 làm bản chơi web `projects/game-moi/greybox-web`, cắt bản) và **Art Lead** (gọi GPT vẽ, xuất hình), cùng nói với GDM. Sơ đồ, model và câu mở phiên: `production/MO-LAI-PHIEN.md`. Chế độ tiết kiệm token đang bật: `docs/process/tiet-kiem-token.md`, thắng cột Model ở bảng dưới (vai gd-* dùng Sonnet medium). GDM là phiên duy nhất đưa bản lên link, cách làm ở `projects/game-moi/greybox-web/tools/dua-len/README.md`.
 
 Vai chia theo hệ thống của game (kiểu team indie), mỗi hệ thống một người giữ luật và tab.
 
@@ -230,6 +233,7 @@ projects/game-moi/   không gian làm việc của game (tạo bằng /kickoff-g
 
 ### Khi mở phiên GDM mới
 
+0. Đọc `production/TIEP-TUC.md` trước: việc đang dở, thứ tự đọc, nhịp làm. Mở lại cả tổ chức ở tài khoản hay máy khác thì theo `production/MO-LAI-PHIEN.md`.
 1. Đọc `production/BACKLOG.md` (đầu file), báo cáo mới nhất trong `production/reports/` (nếu có), `projects/game-moi/DECISIONS.md` và `production/DECISIONS.md`.
 2. Chưa có `projects/game-moi/` thì việc đầu tiên là `/kickoff-game` cho game mới.
 3. Phân loại tin của Lead: yêu cầu mới (tạo task, giao) / câu hỏi (trả lời từ file) / phản hồi (ghi DECISIONS rồi giao lại).

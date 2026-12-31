@@ -1,53 +1,66 @@
-# Mở lại toàn bộ phiên
+# Mở lại tổ chức ở tài khoản Claude mới
 
-Dùng khi mở dự án ở tài khoản mới. Lead dán prompt này vào phiên đầu tiên, mở ở thư mục repo, nhánh `claude-g15`:
+Lead mở app Claude ở tài khoản mới, tab Code, chọn thư mục repo này, nhánh `main`, rồi dán vào phiên đầu tiên:
 
-> Bạn là GDM của The Novent. Đọc `production/TIEP-TUC.md` rồi làm theo `production/MO-LAI-PHIEN.md`: mở lại toàn bộ phiên trong bảng ngay, mỗi phiên chờ lệnh, chưa làm việc gì. Xong báo tôi danh sách phiên và 3 việc nên làm trước.
+> Bạn là GDM của The Novent. Đọc `production/TIEP-TUC.md` rồi làm theo `production/MO-LAI-PHIEN.md`. Mở phiên Tech Lead và Art Lead, tiếp tục việc đang dở.
 
-## GDM làm
+Câu đó là lời Lead cho mở phiên. Bản hướng dẫn cũ (17 phiên mở sẵn, nhánh `claude-g15`) đã bỏ: mở nhiều phiên chờ sẵn chỉ tốn token.
 
-1. Kiểm nhánh là `claude-g15`. Đổi tên phiên này thành `GDM`.
-2. Lead đã bảo mở, nên gọi `start_session` cho từng dòng ở bảng: `initiation: "user_asked"`, `context: "fresh"`, `use_worktree: false`, `title` và `name` theo bảng. Phiên con dùng model Sonnet, Tech Lead và Art Lead để trống model. Mở theo thứ tự: hai Lead, rồi Dev, Art, gd.
-3. Câu lệnh mở phiên cho mọi dòng, thay phần trong ngoặc nhọn:
+## GDM làm, theo thứ tự
 
-   > Bạn là {tên phiên} của dự án The Novent. Cấp trên: {cấp trên}. Khi có việc mới đọc: {đọc khi nhận việc}. Giờ chỉ trả lời "Sẵn sàng" rồi chờ, không đọc file, không làm gì khác. Luật chung: `production/DECISIONS.md` mục "Làm việc gọn để tiết kiệm token".
+1. Kiểm nhánh `main`, đổi tên phiên này thành `GDM`. Đọc `production/TIEP-TUC.md` và các file nó trỏ tới.
+2. Mở **Tech Lead** và **Art Lead** bằng `start_session`: `initiation: "user_asked"`, `context: "fresh"`, `use_worktree: false`, model Opus, effort medium, câu mở ở dưới.
+3. Gửi mỗi Lead mã phiên GDM và mã phiên của Lead kia. Từ đó gọi nhau bằng mã `local_...`, không bằng tên hiển thị.
+4. Dev và vai gd-* **chỉ mở khi có việc**. Dev do Tech Lead mở. Vai gd-* do GDM mở, việc nhỏ thì gọi Agent cùng tên thay vì mở phiên.
+5. Kiểm đồ nghề ở mục cuối, cái nào thiếu thì báo Lead một lượt.
+6. Báo Lead ngắn: phiên nào đã mở, việc nào chạy tiếp, việc nào chờ Lead.
 
-4. Mở đủ rồi thì gửi Tech Lead và Art Lead mỗi bên một tin, kèm mã phiên của các phiên con thuộc họ và mã phiên GDM.
-5. Có công cụ thanh bên thì xếp ba nhóm: GDM, Tech Lead, Art Lead.
-6. Phiên nào bị app từ chối mở thì ghi lại và báo Lead, không thử cách khác.
-7. Mở xong vẫn giữ luật: tối đa 2 phiên con chạy cùng lúc.
+Câu mở phiên:
 
-## Bảng phiên
+> Bạn là {tên} của dự án The Novent. Cấp trên: {cấp trên}. Đọc {file} và `docs/process/tiet-kiem-token.md`, rồi trả lời "Sẵn sàng" kèm ba việc nên làm trước. Chưa làm gì thêm cho tới khi có việc.
 
-| Tên phiên | name | Cấp trên | Đọc khi nhận việc |
-|---|---|---|---|
-| Tech Lead | tech-lead | Lead, GDM | `projects/game-moi/greybox-web/README.md`, `KIEN-TRUC.md`, `GIAO-DIEN.md` |
-| Art Lead | art-lead | Lead | `art/CLAUDE.md`, `art/production/tinh-hinh-du-an.md`, `art/production/BACKLOG.md` |
-| Dev 1 - Nền, camera, vẽ (greybox) | dev-1-nen | Tech Lead | `projects/game-moi/greybox-web/KIEN-TRUC.md` |
-| Dev 2 - Bay, Oxy, lối về (greybox) | dev-2-bay-oxy | Tech Lead | như Dev 1, thêm `GIAO-DIEN.md` |
-| Dev 3 - Map và hazard (greybox) | dev-3-map-hazard | Tech Lead | như Dev 1 |
-| Dev 4 - Công cụ, số đo, test (greybox) | dev-4-cong-cu-test | Tech Lead | như Dev 1, thêm `GIAO-DIEN.md` |
-| Dev 5 - Cảng, giờ giao thương (greybox) | dev-5-cang | Tech Lead | như Dev 1, thêm `GIAO-DIEN.md` |
-| GPT | gpt | Tech Lead, Art Lead | Chỉ dùng khi Lead bảo gen ảnh |
-| Art - Việt | art-viet | Art Lead | `art/C/15-style-citizen-sleeper/style-chung.md`, theo cặp mới 2026-12-24 |
-| Art - Cảnh thử style | art-canh-mau | Art Lead | `art/projects/the-novent/style-nhan-vat.md` |
-| Art - Kit bãi vỡ, lớp sâu | art-bai-vo | Art Lead | `art/projects/the-novent/brief-art-34-lam-thu-map-nen.md`, đang dở |
-| Art - Trang bị | art-trang-bi | Art Lead | `art/projects/the-novent/brief-art-01-trang-bi.md` |
-| Art - Niamh | art-niamh | Art Lead | `art/C/15-style-citizen-sleeper/style-chung.md`, theo cặp mới 2026-12-24 |
-| Art - Niamh EVA và chân dung | art-niamh-eva | Art Lead | `art/projects/the-novent/brief-art-24-niamh-eva-dung.md` |
-| Art - Poster | art-poster | Art Lead | `art/projects/the-novent/brief-art-30-poster.md`, chờ duyệt khung thử map |
-| Art - Scrapmaw | art-scrapmaw | Art Lead | `art/projects/the-novent/brief-art-02-scrapmaw.md` |
-| gd-qa | gd-qa | GDM | `.claude/agents/gd-qa.md` |
-| gd-ux | gd-ux | GDM | `.claude/agents/gd-ux.md` |
-| gd-story | gd-story | GDM | `.claude/agents/gd-story.md` |
-| gd-world | gd-world | GDM | `.claude/agents/gd-world.md` |
-| gd-tech | gd-tech | GDM | `.claude/agents/gd-tech.md` |
+## Sơ đồ đang chạy
 
-gd-character, gd-combat, gd-items, gd-quan, gd-economy đã lưu trữ, chỉ mở khi có việc.
+```
+Lead (Huy, theo dõi bằng điện thoại)
+  GDM            quản lý, viết đề, soi kết quả, ghi quyết định, đưa bản lên link
+    Tech Lead    chia Dev, soát code, chạy test, cắt bản
+      Dev 1..5   mỗi người một mảng, một nhánh
+    Art Lead     gọi GPT vẽ, tự soi, xuất hình cho Dev
+    gd-*         10 vai thiết kế, mỗi vai giữ một hệ thống và tab Sheet
+```
 
-## Lead tự làm ở tài khoản mới
-- Nối lại Google Sheets, Figma và các kết nối khác. PhotoCraft, VectorCraft, FigCraft cài trên máy nên thường vẫn dùng được, thử một lần cho chắc.
-- Artifact cũ thuộc tài khoản cũ. Tech Lead đăng bản mới theo `greybox-web/README.md` và gửi link mới.
+| Phiên | name | Model, effort | Cấp trên | Đọc trước |
+|---|---|---|---|---|
+| GDM | gdm | Opus, medium | Lead | `CLAUDE.md`, `production/TIEP-TUC.md` |
+| Tech Lead | tech-lead | Opus, medium | GDM | `docs/ban-giao-tai-khoan/tech-lead.md`, `projects/game-moi/greybox-web/README.md`, `KIEN-TRUC.md` |
+| Art Lead | art-lead | Opus, medium | GDM | `docs/ban-giao-tai-khoan/art-lead.md`, `art/CLAUDE.md` |
+| Dev 1 - Nền, camera, vẽ | dev-1-nen | Sonnet, medium | Tech Lead | `greybox-web/KIEN-TRUC.md`, phần của mình trong `tech-lead.md` |
+| Dev 2 - Bay, Oxy, lối về | dev-2-bay-oxy | Sonnet, medium | Tech Lead | như trên, thêm `GIAO-DIEN.md` |
+| Dev 3 - Map và hazard | dev-3-map-hazard | Sonnet, medium | Tech Lead | như Dev 1 |
+| Dev 4 - Công cụ, số đo, test, giọng | dev-4-cong-cu-test | Sonnet, medium | Tech Lead | như Dev 2 |
+| Dev 5 - Cảng, giờ giao thương, menu | dev-5-cang | Sonnet, medium | Tech Lead | như Dev 2 |
+| gd-<vai> | gd-<vai> | theo bảng ở `CLAUDE.md` | GDM | `.claude/agents/gd-<vai>.md` |
+
+## Đồ nghề cần nối lại
+
+| Thứ | Ở đâu | Sang tài khoản mới |
+|---|---|---|
+| Skill của phòng | `.claude/skills/`, danh sách ở `README.md` trong đó | Có sẵn theo repo, gồm cả `gpt-bridge`, `vietnamese-hmr`, `tach-nen-icon` |
+| Vai agent | `.claude/agents/` | Có sẵn theo repo |
+| Ponytail | Plugin cài trên máy, nguồn github.com/dietrichgebert/ponytail | Cùng máy thì thường còn. Mất thì cài lại plugin, gõ `/ponytail full` |
+| Codex (GPT vẽ và code) | App Codex trên máy, đăng nhập ChatGPT riêng | Không phụ thuộc tài khoản Claude. Kiểm: `bash .claude/skills/gpt-bridge/scripts/find-codex.sh --check` |
+| Gemini | Antigravity CLI trên máy | Không phụ thuộc tài khoản Claude. Kiểm: `agy login --status` |
+| GitHub | Git trên máy | Không phụ thuộc tài khoản Claude |
+| Google Sheets, Drive, Figma | Connector của tài khoản Claude | **Lead nối lại** trong phần Connectors. GDD Sheet cần Google Sheets |
+| Claude in Chrome | Tiện ích trình duyệt | Lead đăng nhập lại bằng tài khoản mới |
+| Remote Control | Cài đặt app Claude | Lead bật lại để theo dõi bằng điện thoại |
+| Link Claude của game (Artifact) | Thuộc tài khoản cũ | Không cập nhật được từ tài khoản mới. Dùng trang GitHub làm link chính, cần thì tạo Artifact mới |
+
+Quyền chạy lệnh, hộp xin phép và chế độ tự động là do Lead đặt ở app, phiên không tự đổi.
 
 ## Chỉ có trên máy này, không có trên GitHub
-Tranh gốc của artist và hình làm từ tranh đó (danh sách ở `art/.gitignore`). Đổi máy thì phải chép tay thư mục `art/C/05-nhan-vat/`, `art/C/06-moi-truong/art-29/`, `art/C/12-poster/`.
+
+- Tranh gốc của artist và hình làm từ tranh đó: danh sách ở `art/.gitignore`. Đổi máy thì chép tay `art/C/05-nhan-vat/`, `art/C/06-moi-truong/art-29/`, `art/C/12-poster/`.
+- Nhánh đang làm chưa ghép vào `main`: xem bảng nhánh trong `docs/ban-giao-tai-khoan/tech-lead.md`. Cùng máy thì còn nguyên trong `.git`.
+- Khóa ElevenLabs nếu có là do Lead tự đặt trên máy, không nằm trong repo.
