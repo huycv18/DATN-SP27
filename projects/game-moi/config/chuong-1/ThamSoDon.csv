@@ -184,3 +184,16 @@ ExtractionProfile,extract_c1,DoorLeanSeconds,0.6,PROTOTYPE,Nhích hết ngần n
 ExtractionProfile,extract_c1,GuideLampSpacing,3,PROTOTYPE,Đèn dẫn cách nhau. Trước là phao cách 6 (GD-208)
 ExtractionProfile,extract_c1,GuideWaveSpeed,9,PROTOTYPE,Sóng sáng chạy về cửa (GD-208)
 ExtractionProfile,extract_c1,GuideWaveGap,6,PROTOTYPE,Các đợt sáng cách nhau (GD-208)
+BossDefinition,BS-1,NestRadius,1.8,PROPOSED,Web 164 so-tam.mjs
+BossDefinition,BS-1,AnchorInset,0.5,PROPOSED,Web 164 so-tam.mjs
+BossDefinition,BS-1,ChaseStopDistance,3.6,PROPOSED,Web 164 so-tam.mjs
+BossDefinition,BS-1,FirstDischargeDelay,8,PROPOSED,Web 164 so-tam.mjs
+BossDefinition,BS-1,FirstAttackDelay,1,PROPOSED,Web 164 boss.mjs
+BossDefinition,BS-1,PillarClearance,0.1,PROPOSED,Web 164 boss.mjs
+BossDefinition,BS-1,NestExitClearance,0.2,PROPOSED,Web 164 boss.mjs
+BossDefinition,BS-1,WallInset,0.2,PROPOSED,Web 164 boss.mjs
+BossDefinition,BS-1,ContactProbe,0.05,PROPOSED,Web 164 boss.mjs
+BossDefinition,BS-1,ContactSkin,0.01,PROPOSED,Web 164 boss.mjs
+BossDefinition,BS-1,DoorReaims,2,PROPOSED,Web 164 boss.mjs
+BossDefinition,BS-1,DoorFrameInset,0.7,PROPOSED,Web 164 boss.mjs
+StationMovement,c1,JogDelaySeconds,1,PROPOSED,Giữ hướng chừng này giây thì bắt đầu chạy nhẹ. Đổi hướng quá 90 độ thì về đi bộ (GD-119)
