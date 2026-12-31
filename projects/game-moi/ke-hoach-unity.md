@@ -45,6 +45,13 @@ Vì vậy đây là việc **đưa phần chênh 130 tới 164 sang, cộng co-o
 
 Cỡ: S là một việc gọn, M là vài file trong một module, L là chạm nhiều module. Chưa ghi ngày vì chưa có số đo tốc độ làm Unity của nhóm. Đo ở chặng 0 và 1 rồi mới đặt mốc.
 
+**Lead chưa chơi tay được (Lead 2027-01-01).** Chỗ nào ở các cổng ghi Lead chơi hay Lead duyệt thì GDM cho thử bằng máy rồi làm tiếp, không dừng chờ:
+
+- Bot chơi hết chương 6 seed và ca hết Oxy.
+- Chạy game trong Play Mode, giả lập phím như người chơi, đi hết các việc của gói, chụp ảnh đặt cạnh ảnh 164.
+- Co-op: hai bản game trên cùng một máy, có ca rút mạng.
+- Cảm giác bay, độ khó boss và người mới có hiểu không thì máy không đo được. Ghi vào mục "Nợ chơi tay" ở cuối file, không ghi là đã đạt.
+
 ### Chặng 0. Dựng nền chung
 
 | Mã | Việc | Cỡ | Xong khi |
@@ -205,3 +212,17 @@ Tối đa 2 Dev Claude chạy cùng lúc theo chế độ tiết kiệm token. V
 1. Mốc MVP mới, sau khi có số đo ở chặng 0.
 
 Đã chốt 2026-12-31: phòng làm hết phần code, trên nền nhánh của Hào.
+
+## 9. Nợ chơi tay
+
+Người thật phải thử trước khi coi Unity thay được bản web. Máy đã thử không có nghĩa là các dòng này đạt.
+
+| Việc | Từ gói |
+|---|---|
+| Cảm giác bay khi thả tay tự hãm, nhịp thiếu Oxy | U-102, U-103 |
+| Trận Scrapmaw khó hay dễ, đọc được đòn không | U-111 |
+| Đi, chạy bằng Shift và tay cầm thật, qua cửa | U-112, U-112b |
+| Giữ nút bơm Oxy có thấy phiền không | U-104 |
+| Phiên bán theo món, thẻ chỉ có vạch có đủ rõ không | U-114, U-210 |
+| Người mới tự đi hết ngày đầu | U-504 |
+| Hai máy thật qua mạng | U-401 trở đi |
