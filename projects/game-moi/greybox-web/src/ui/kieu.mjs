@@ -343,8 +343,9 @@ html[data-goiy~="tut.t31"] .ui-hud-cot::after{content:'';position:absolute;left:
 html[data-goiy~="tut.t31"] .dt .oxy::after{content:'';position:absolute;top:24.6px;height:8px;left:calc(44px + var(--goiy-oxy)*140px);width:calc(var(--goiy-mat)*140px);background:var(--ui-hud-mat);animation:var(--goiy-nhip,ui-nhip .5s infinite)}
 html[data-goiy~="demo.drill"] .ui-hud-o.nghi{opacity:1}
 html[data-goiy~="tut.t31"] .dt .oxy::after{box-shadow:0 0 0 2px var(--ui-chu),0 0 8px 4px var(--ui-hud-mat)}
-html[data-goiy~="tut.t65"] [data-khoa="Sổ tay"]{position:relative;outline:3px solid var(--ui-amber);outline-offset:2px}
-html[data-goiy~="tut.t65"] .dt .dt-tram button:nth-child(1){outline:3px solid var(--ui-amber);outline-offset:2px}
+html[data-goiy~="tut.t65"] [data-khoa="Sổ tay"]{position:relative}
+html[data-goiy~="tut.t65"]:not([data-goiy-cau="1"]) [data-khoa="Sổ tay"],
+html[data-goiy~="tut.t65"]:not([data-goiy-cau="1"]) .dt .dt-tram button:nth-child(1){outline:3px solid var(--ui-amber);outline-offset:2px}
 html[data-goiy~="tut.t65"] [data-goiy-bay="1"]::after{content:var(--goiy-bay,'');position:absolute;z-index:1;width:72px;height:72px;left:calc(50% - 36px);background:center/contain no-repeat var(--hinh-tikko);pointer-events:none;animation:ui-bay-hinh 1.2s ease-out forwards}
 html[data-goiy~="tut.t65"] [data-khoa="Sổ tay"]::after{top:calc(100% + 8px);--bay-tu:translate(-40vw,40vh)}
 html[data-goiy~="tut.t65"] .dt .dt-tram button:nth-child(1)::after{bottom:calc(100% + 8px);--bay-tu:translate(-30vw,-35vh)}
