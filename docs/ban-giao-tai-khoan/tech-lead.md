@@ -59,6 +59,8 @@ export BAN_TAM=C:/<thư mục tạm>
 bash $B/cat.sh 162 161 "<lời báo 1>|<lời báo 2>" <mã commit đủ> > $BAN_TAM/cat162-ra.txt 2>&1
 ```
 
+Đã chạy thử trọn quy trình bằng đúng bộ script này ngày 2026-12-31 trên `main` ở `b3d4f170` (chưa có bốn nhánh): 1038 test đạt, selftest 36 đạt, mọi lượt chơi thử đạt, 465 file.
+
 Script tự làm: chép cây sạch từ commit, chạy test và selftest, gom gói, quét lộ thông tin, dựng `web162/DATN-SP27/choi` và `thu-162.html`, chơi thử hơn mười lượt trên gói. Xong khi dòng cuối bắt đầu bằng `{"diaChi"` và cả file không có `RỚT`, `HẾT GIỜ`, `DỪNG`.
 
 5. **Đo tốc độ khung** so với bản trước: `"$N" $B/khung161.mjs projects/game-moi/tools/am-thanh/edge.mjs $BAN_TAM/gom-161 $BAN_TAM/gom-162`.
