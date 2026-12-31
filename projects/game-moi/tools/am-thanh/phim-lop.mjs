@@ -20,7 +20,7 @@ const no = (ds) => ds.map((x) => ({ ...x, no: true }));
 export const CANH_TIENG = {
   1: {
     nhac: [
-      doan(TU_MO, NOI.o + NOI.dai, [[0, 8.5]], { vao: 1.2, ra: NOI.dai }),
+      doan(TU_MO, NOI.o + NOI.dai, [[0, 8.5], [4.1, 8.5], [4.6, 3.5], [5.4, 3.5], [5.9, 8.5]], { vao: 1.2, ra: NOI.dai }),
       doan(NOI.moi, 24, [[0, -12], [3, -9], [7, -5], [13, -2], [24, -2]], { o: NOI.o, vao: NOI.dai, ra: 2 }),
     ],
     canh: [l('doorClose_000', -24, { o: 3.6, cao: 0.6, vang: 0.5, lp: 2500 }), l('thrusterFire_000', -36, { o: 3.9, dai: 1.3, ra: 1.0, hp: 3000 })],
