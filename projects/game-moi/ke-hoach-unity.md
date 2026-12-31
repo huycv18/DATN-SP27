@@ -101,13 +101,14 @@ Không mang G14b (đổi hàng cũ trong bản lưu web): bản Unity chưa có 
 |---|---|---|---|
 | U-201 | Phim mở đầu tám cảnh, phụ đề tách lớp, bỏ qua, xem lại | GD-207, 219 | L |
 | U-202 | Màn tải tranh C, chuyển cảnh ra vào trạm, cửa tròn | GD-208, 216, 221 | M |
-| U-203 | **Đã gộp 2027-01-01**, còn bong bóng hình Tikko, hình vẽ trong Sổ tay, nối bảng TempPort (làm sau U-207). Toàn bộ lời thoại và chữ mới | GD-175, 218 | M |
+| U-203 | **Đã gộp 2027-01-01**, bong bóng hình Tikko, hình vẽ trong Sổ tay và bảng TempPort đi cùng U-207. Toàn bộ lời thoại và chữ mới | GD-175, 218 | M |
 | U-204 | Ô nhiệm vụ có danh sách vật liệu, vệt sáng chỉ đường, dạy bắn, bớt câu hướng dẫn, nút Bản đồ và các nút đầu màn nền kem như web | GD-181, 205, 206, 209 | L |
 | U-205 | **Đã gộp 2027-01-01**, còn góc vàng ở 25% phải nét đứt và nháy, vạch ngắm cho tay cầm. HUD buổi trong ngày, quãng cách tới trạm, dấu về trạm, kim neon, hình cảnh báo Oxy ở 50%, 25%, 10% (HUD-21) | GD-178, 179, 210, 213 | M |
 | U-205b | **Đã gộp 2027-01-01.** Sửa năm chỗ HUD lệch web: bốn góc nét đứt nháy ở 25%, nền cho chữ "Oxy thấp", ô dụng cụ chưa chọn, bỏ vòng cam chỗ tương tác, thẻ tên phòng đúng font | GD-210 | S |
-| U-206 | Menu chính động, poster bốn nhân vật, thẻ chọn neon, chọn được cả bốn người (Unity mới có Việt và Niamh), nối dấu Jonas và Mei trên bản đồ | GD-194, 200, 201, 202 | M |
-| U-207 | Màn Cảng giờ giao thương giống web 164: thẻ đơn cạnh dock, bảng menu và Fabricator, ống đo, chữ trên sàn đọc được. Ô tiền dùng đồng Tally, hàng dễ phân biệt | GD-180, 199 | M |
-| U-208 | Hai khách Elonko và Trumbo | GD-195, 198 | M |
+| U-206 | Menu chính động, poster bốn nhân vật, thẻ chọn neon, chọn được cả bốn người (Unity mới có Việt và Niamh), nối dấu Jonas và Mei trên bản đồ. Giữ hàng chọn Một mình, online, LAN trên màn Thế giới mới vì co-op là cách chơi chính | GD-194, 200, 201, 202 | M |
+| U-207 | **Đã gộp 2027-01-01**, còn đuôi bong bóng Tikko và dòng nhắc đè nhãn. Màn Cảng giờ giao thương giống web 164: thẻ đơn cạnh dock, bảng menu và Fabricator, ống đo, chữ trên sàn đọc được. Ô tiền dùng đồng Tally, hàng dễ phân biệt | GD-180, 199 | M |
+| U-208 | **Đã gộp 2027-01-01**, giọng để U-308. Hai khách Elonko và Trumbo | GD-195, 198 | M |
+| U-208b | Cảnh tàu khách lúc nói chuyện ở trạm, cảnh Elonko bay thử theo số vòng | GD-195, 198 | S |
 | U-209 | Kín màn ở 16:9, 16:10 và 21:9 | GD-152, 222 | M |
 | U-210 | **Đã gộp 2027-01-01**, cỡ chữ 125% mới xem ở Xưởng và Cửa khí. Bốn chỗ đổi cách hiện: Cargo dạng danh sách cuộn, cỡ chữ 90 tới 125%, đơn tàu và thẻ dịch vụ chỉ có vạch không ghi giây (HCH-06, 18), dock chỉ ghi chữ khi chưa dùng được (HCH-17) | `ux-ui.md` | S |
 
