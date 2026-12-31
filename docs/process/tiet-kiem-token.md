@@ -25,7 +25,7 @@ Lead 2026-12-31: "Giảm lượng tiêu token trên Claude chuyển sang tận d
 
 1. **Ảnh và chữ của Codex chung một hạn mức.** Hết lượt thì dừng cả hai, nên việc ảnh đang chặn Lead đi trước.
 2. **Đề cho Codex phải tự đứng được:** file nào, đổi gì, test nào phải đạt, cấm đụng gì. Ghi rõ "bạn là thợ sửa code, không phải GDM, không commit, không push", vì `AGENTS.md` là bản cũ và viết cho vai GDM.
-3. **Chạy:** `C=$(bash .claude/skills/gpt-bridge/scripts/find-codex.sh)`, rồi `"$C" exec -C <worktree riêng> -c sandbox_mode="workspace-write" -c model_reasoning_effort="low" -o <file trả lời> - < <file đề>`. Chưa thử được lượt nào vì Codex đang hết lượt, lần đầu dùng việc nhỏ. Không mở sandbox rộng hơn.
+3. **Chạy:** `C=$(bash .claude/skills/gpt-bridge/scripts/find-codex.sh)`, rồi `"$C" exec -C <worktree riêng> -c sandbox_mode="workspace-write" -c model_reasoning_effort="low" -o <file trả lời> - < <file đề>`. Đã thử sửa một file nhỏ, chạy được (2026-12-31). Không mở sandbox rộng hơn.
 4. **Claude chỉ đọc diff và dòng kết quả test**, không đọc log của Codex. Hỏng hai lần thì Claude làm lấy.
 5. **Không gửi đi:** khóa, email, tranh gốc của artist, thứ không nằm trong repo công khai, trừ ảnh do GPT vẽ và ảnh chụp game.
 6. **Tối đa 2 Dev Claude cùng lúc** (thay số 3 ở trên) tới khi hạn mức tuần làm mới.
