@@ -108,7 +108,7 @@ Không mang G14b (đổi hàng cũ trong bản lưu web): bản Unity chưa có 
 | Mã | Việc | Nguồn | Cỡ |
 |---|---|---|---|
 | U-301 | **Mẫu thử:** một nhân vật 3D có xương trong Unity, che khuất đúng với hình 2D. **Đạt 2026-12-31**, xuất GLB từ mã web dùng được, không phải dựng lại model | GD-150 | M |
-| U-302 | Bốn nhân vật chính và động tác bay, đi, chạy, cầm dụng cụ | GD-144, 150, 168, 217 | L |
+| U-302 | **Việt xong 2026-12-31, còn Jonas, Mei, Niamh.** Bốn nhân vật chính và động tác bay, đi, chạy, cầm dụng cụ | GD-144, 150, 168, 217 | L |
 | U-303 | Ingrid và Linh 3D, đi lại và làm việc | GD-182 | M |
 | U-304 | Scrapmaw 3D hai phase, rời tổ, chết | GD-163, 167, 169 | L |
 | U-305 | Driftlife chuyển động mượt | GD-149, 162 | M |
