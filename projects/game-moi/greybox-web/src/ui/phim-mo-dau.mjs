@@ -2,7 +2,7 @@
 import { el, nut } from './bo.mjs';
 import { urlHinh } from './hinh-vat.mjs';
 import { giamChuyenDong } from '../data/cai-dat.mjs';
-import { CAU, TIENG } from '../data/phim-mo-dau.mjs';
+import { CAU, CHU, KY_TU_GIAY, NGON_NGU, TIENG } from '../data/phim-mo-dau.mjs';
 import { CANH, ve } from '../render/phim-ve.mjs';
 import { laDtMay } from './man-dt.mjs';
 import { napManhDt } from './manh-dt.mjs';
@@ -21,10 +21,12 @@ function diaChi(ten) {
   return goi.get(k).then((g) => g[ten]).catch((err) => { goi.delete(k); throw err; });
 }
 
-/** Đồng hồ phim. sanSang(n): true hình cảnh n đã về, false đang tải, null tải lỗi (bỏ cảnh đó). */
-export function mayPhim(sanSang) {
-  let n = 1, t = 0, cho = 0, het = false;
-  const toi = () => { n += 1; t = 0; cho = 0; het = n > SO_CANH; };
+export const HAN_GIU = 15; // giây giữ thêm cảnh chờ đọc xong câu, quá thì đi tiếp kẻo tiếng treo làm kẹt phim
+
+/** Đồng hồ phim. sanSang(n): true hình cảnh n đã về, false đang tải, null tải lỗi (bỏ cảnh đó). giu(n): true thì câu của cảnh n chưa đọc xong. */
+export function mayPhim(sanSang, giu = () => false) {
+  let n = 1, t = 0, cho = 0, them = 0, bam = false, het = false;
+  const toi = () => { n += 1; t = 0; cho = 0; them = 0; bam = false; het = n > SO_CANH; };
   const doi = (dt) => { cho += dt; if (cho >= HAN_CHO) het = true; };
   return {
     get n() { return Math.min(n, SO_CANH); }, get t() { return t; }, get het() { return het; },
@@ -35,14 +37,15 @@ export function mayPhim(sanSang) {
       if (!s) return doi(dt);
       t += dt;
       if (t < CANH[n].giay) return;
+      if (!bam && them < HAN_GIU && giu(n)) { t = CANH[n].giay; them += dt; return; } // câu dài hơn cảnh: giữ khung cuối, không cắt giọng
       if (n < SO_CANH && sanSang(n + 1) === false) { t = CANH[n].giay; return doi(dt); } // đứng ở khung cuối, không để màn đen
       toi();
     },
-    qua() { if (!het && t >= CHONG_DUP) t = CANH[n].giay; },
+    qua() { if (!het && t >= CHONG_DUP) { t = CANH[n].giay; bam = true; } },
   };
 }
 
-/** lam: { xongPhim, tiengPhim(id|null), giongPhim(ma|null), choPhim(so), chePhim() }. */
+/** lam: { xongPhim, tiengPhim(id|null), giongPhim(ma|null), dangNoi(), choPhim(so), chePhim() }. */
 export function dung(mo, lam = {}) {
   const anh = new Map(); // tên -> { hinh, ok: undefined đang tải, true, false lỗi }
   const tai = (n) => {
@@ -58,7 +61,9 @@ export function dung(mo, lam = {}) {
   };
   const cua = (n) => CANH[n].anh.map((ten) => anh.get(ten)?.ok);
   const sanSang = (n) => { tai(n); const ds = cua(n); return ds.includes(false) ? null : ds.every(Boolean); };
-  const may = mayPhim(sanSang);
+  let tCau = 0; // giây câu hiện tại đã đứng trên màn
+  const chuCua = (ma) => CHU[NGON_NGU][ma] ?? '';
+  const may = mayPhim(sanSang, (n) => !!CAU[n] && CAU[n + 1] !== CAU[n] && (!!lam.dangNoi?.() || tCau < chuCua(CAU[n]).length / KY_TU_GIAY));
   const lay = (ten) => { const o = anh.get(ten); return o?.ok ? o.hinh : null; };
 
   const canvas = el('canvas');
@@ -72,7 +77,7 @@ export function dung(mo, lam = {}) {
   Object.assign(goc.style, { position: 'absolute', inset: '0', pointerEvents: 'auto', isolation: 'isolate', overflow: 'hidden', background: 'var(--ui-nen)' });
   goc.style.setProperty('left', '0', 'important'); // phủ cả khung rộng, không theo hộp 16:9 ở giữa
   Object.assign(canvas.style, { position: 'absolute', inset: '0', width: '100%', height: '100%' });
-  Object.assign(chu.style, { position: 'absolute', left: '50%', transform: 'translateX(-50%)', bottom: 'calc(max(10px, env(safe-area-inset-bottom)) * var(--px, 1))', width: 'max-content', maxWidth: '90%', margin: '0', padding: 'calc(6px * var(--px, 1)) calc(14px * var(--px, 1))', borderRadius: 'calc(8px * var(--px, 1))', background: 'color-mix(in srgb, var(--ui-muc) 82%, transparent)', textAlign: 'center', textWrap: 'balance', color: 'var(--ui-trang)', fontSize: 'calc(16px * var(--px, 1))', lineHeight: '1.35' });
+  Object.assign(chu.style, { position: 'absolute', left: '50%', transform: 'translateX(-50%)', bottom: 'calc(max(4px, env(safe-area-inset-bottom)) * var(--px, 1))', width: 'max-content', maxWidth: '90%', margin: '0', padding: 'calc(2px * var(--px, 1)) calc(12px * var(--px, 1))', borderRadius: 'calc(8px * var(--px, 1))', background: 'color-mix(in srgb, var(--ui-muc) 82%, transparent)', textAlign: 'center', textWrap: 'balance', color: 'var(--ui-trang)', fontSize: 'calc(16px * var(--px, 1))', lineHeight: '1.3', textShadow: [[-1, -1], [1, -1], [-1, 1], [1, 1], [0, 2]].map(([x, y]) => `${x}px ${y}px 1px var(--ui-muc)`).join() });
   Object.assign(boQua.style, { position: 'absolute', top: 'calc(max(8px, env(safe-area-inset-top)) * var(--px, 1))', right: 'calc(max(16px, env(safe-area-inset-right)) * var(--px, 1))', minWidth: 'calc(88px * var(--px, 1))', minHeight: 'calc(48px * var(--px, 1))', zIndex: '1' });
   chu.hidden = true;
 
@@ -101,6 +106,7 @@ export function dung(mo, lam = {}) {
       return;
     }
     const n = may.n;
+    tCau += dt;
     may.buoc(dt);
     if (may.het) return xong();
     if (sanSang(may.n) !== true) return;
@@ -114,12 +120,13 @@ export function dung(mo, lam = {}) {
       if (!canhCu) lam.choPhim?.(0);
       canhCu = may.n; mocCu = -1;
       goc.dataset.canh = String(may.n);
-      const cau = CAU[may.n] ?? null;
-      if (cau?.ma !== cauCu) {
-        cauCu = cau?.ma;
-        chu.hidden = !cau;
-        chu.textContent = cau?.chu ?? '';
-        lam.giongPhim?.(cau?.ma ?? null);
+      const ma = CAU[may.n] ?? null;
+      if (ma !== cauCu) {
+        cauCu = ma;
+        tCau = 0;
+        chu.hidden = !ma;
+        chu.textContent = chuCua(ma);
+        lam.giongPhim?.(ma);
       }
     }
     for (const [luot, id] of TIENG[may.n] ?? []) if (luot > mocCu && luot <= may.t) lam.tiengPhim?.(id);

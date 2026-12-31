@@ -1,8 +1,8 @@
 // GD-207: phim mở đầu. Đồng hồ, tải lỗi không kẹt, cờ tắt, bản lưu cũ không thấy, gói đăng.
 import { existsSync } from 'node:fs';
 import { test, assert } from './khung.mjs';
-import { BAT, CAU, TIENG } from '../src/data/phim-mo-dau.mjs';
-import { mayPhim, CHONG_DUP, HAN_CHO } from '../src/ui/phim-mo-dau.mjs';
+import { BAT, CAU, CHU, GOI_GIONG, TIENG } from '../src/data/phim-mo-dau.mjs';
+import { mayPhim, CHONG_DUP, HAN_CHO, HAN_GIU } from '../src/ui/phim-mo-dau.mjs';
 import { CANH } from '../src/render/phim-ve.mjs';
 import { moHinhTram } from '../src/tools/tram.mjs';
 
@@ -15,8 +15,10 @@ test('tám cảnh 43 giây, hình và giọng có đủ file, tiếng có trong 
   const goi = (f) => JSON.parse(readFileSync(new URL(`../am-thanh/${f}`, import.meta.url))).am.map((a) => a.ten);
   const co = new Set(['bo-am.json', 'bo-ngoai.json'].flatMap(goi));
   for (const ds of Object.values(TIENG)) for (const [, id] of ds) assert.ok(id === null || co.has(id), id);
-  const giong = goi('phim-giong.json');
-  for (const c of Object.values(CAU)) assert.ok(giong.includes(c.ma), c.ma);
+  for (const [nn, chu] of Object.entries(CHU)) {
+    const giong = goi(GOI_GIONG[nn].replace('am-thanh/', ''));
+    for (const ma of Object.values(CAU)) assert.ok(chu[ma] && giong.includes(ma), `${nn} ${ma}`);
+  }
 });
 
 test('tự chạy hết phim, bấm thì sang cảnh, chạm đúp chỉ tính một', () => {
@@ -54,4 +56,21 @@ test('cờ tắt mặc định, chỉ Thế giới mới mở phim, trước c�
   const ctx = { game: {} };
   assert.equal(moHinhTram(ctx, { canhMo: true, phimMo: true }, {}).loai, 'phim');
   assert.equal(moHinhTram(ctx, { canhMo: true, phimMo: false }, {}).loai, 'tinhday');
+});
+
+test('câu chưa đọc xong thì giữ cảnh, bấm thì qua, tiếng treo cũng không kẹt', () => {
+  let noi = true;
+  const m = mayPhim(() => true, () => noi);
+  chay(m, 8);
+  assert.deepEqual([m.n, m.t], [1, CANH[1].giay]);
+  noi = false;
+  m.buoc(0.1);
+  assert.equal(m.n, 2);
+  noi = true;
+  m.buoc(CHONG_DUP);
+  m.qua();
+  m.buoc(0.01);
+  assert.equal(m.n, 3);
+  chay(m, CANH[3].giay + HAN_GIU + 1);
+  assert.equal(m.n, 4);
 });

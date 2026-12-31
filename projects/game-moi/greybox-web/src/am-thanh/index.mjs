@@ -1,6 +1,7 @@
 // Nối âm thanh vào game: nghe sự kiện sẵn có, đọc ctx mỗi khung vẽ. Không đổi mô phỏng, không nằm trong MODULE_ORDER.
 // main.mjs: const amThanh = createAmThanh(ctx, { mucAm }); rồi gọi amThanh.cap() mỗi khung.
 import { createMay } from './may.mjs';
+import { GOI_GIONG, NGON_NGU } from '../data/phim-mo-dau.mjs';
 import { createGiong } from './giong.mjs';
 import { createNhac, SO as SO_NHAC } from './nhac.mjs';
 import { khuTai } from '../map/vien.mjs';
@@ -55,7 +56,7 @@ export function createAmThanh(ctx, {
   layGoiHome = () => fetch('am-thanh/bo-home.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
   layGoiNgoai = () => fetch('am-thanh/bo-ngoai.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
   layGiong = () => fetch('am-thanh/bo-giong.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
-  layGiongPhim = () => fetch('am-thanh/phim-giong.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+  layGiongPhim = () => fetch(GOI_GIONG[NGON_NGU]).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
   ngau = Math.random,
   taoNhac = (m) => createNhac({ ac: m.ac, dich: m.duongNhac, ngau }),
   truoc = Promise.resolve(), // xong thì mới tải, để file âm 3 MB không giành đường với hình Home
@@ -560,6 +561,7 @@ export function createAmThanh(ctx, {
       coNgoai = true;
       tai(truoc, layGoiNgoai).then((g) => g && may.nap(g));
     }
+    if (ctx.phimMoDau) ctx.phimMoDau.noi = giongPhim.dangDoc();
     giong.canh(cauDangHien()); // trước capCang: câu trong cảnh được ưu tiên
     capCang();
     capBuoc();

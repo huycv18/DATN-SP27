@@ -1,4 +1,5 @@
 // Phim mở đầu, bản tách lớp (GD-207). Dev chép nguyên hoặc nhập thẳng. Khung thiết kế 1774 x 887, phóng cho phủ kín màn.
+// Không có chữ trong phim, trừ tên trạm EMBER. Phụ đề do game vẽ đè, vùng 20% dưới cùng không có gì cần đọc.
 // ve(g, rong, cao, soCanh, t, anh, yen): t tính bằng giây từ đầu cảnh. anh(tên) trả về hình trong xuat/ (tên không đuôi). yen: giảm chuyển động.
 export const W = 1774, H = 887;
 const DA = [1, 2, 3, 4, 5, 6, 7, 8].map((i) => `c5-da-${i}`), TIA = [1, 2, 3].map((i) => `c6-tia-${i}`);
@@ -96,14 +97,15 @@ function canh1(g, t, A, yen) {
   const v = yen ? 0 : t / 5.5; dat(g, A('c1-nen'), W / 2 - 26 * v, H / 2, { s: 1.06 });
   KEN_XA.forEach(([x, y, r], i) => { const a = 0.8 * doan(t, 0.9 + i * 0.42, 1.3 + i * 0.42); if (a) { const d = g.createRadialGradient(x, y, 0, x, y, r); d.addColorStop(0, `rgba(14,6,40,${a})`); d.addColorStop(0.6, `rgba(14,6,40,${a * 0.8})`); d.addColorStop(1, 'rgba(14,6,40,0)'); g.fillStyle = d; g.fillRect(x - r, y - r, 2 * r, 2 * r); } }); // kén xa tắt đèn lần lượt
   mu(g, A, 260 + 60 * v, 800, 1000, 300, 0.32); mu(g, A, 560 - 80 * v, 700, 700, 220, 0.24);
-  dat(g, A('c1-ken'), W / 2, H / 2);
+  g.save(); g.translate(W * 0.2, 0); g.scale(0.8, 0.8); dat(g, A('c1-ken'), W / 2, H / 2); // thu 0,8 để biển EMBER nằm trên vùng phụ đề
   g.save(); g.beginPath(); for (let i = 0; i < KINH.length; i += 2) g.lineTo(KINH[i], KINH[i + 1]); g.clip();
   const ap = em(doan(t, 0.35, 0.8)), buong = em(doan(t, 3.1, 4.3)); // áp tay rồi buông
   dat(g, A('c1-tay'), 1105 + 20 * buong, 470 + 150 * buong, { s: giua(giua(1.12, 1, ap), 0.86, buong), a: ap * (1 - buong) * 0.96, r: 8 * buong });
   const k = em(doan(t, 0.6, 4.9)); dat(g, suongKinh(A, k), 1130, 390, { s: [1.2, 1.42], r: -8, a: 0.95, sang: true });
-  mu(g, A, 1000 + 120 * v, 300, 1500, 900, 0.5 * k, -20); mu(g, A, 1300 - 120 * v, 560, 1500, 800, 0.62 * k, 14); g.fillStyle = `rgba(214,200,240,${0.42 * em(doan(t, 2.6, 5))})`; g.fillRect(0, 0, W, H); g.restore();
+  mu(g, A, 1000 + 120 * v, 300, 1500, 900, 0.5 * k, -20); mu(g, A, 1300 - 120 * v, 560, 1500, 800, 0.62 * k, 14); g.fillStyle = `rgba(214,200,240,${0.42 * em(doan(t, 2.6, 5))})`; g.fillRect(0, 0, W, H); g.restore(); g.restore();
+  const d = g.createLinearGradient(0, 640, 0, 712); d.addColorStop(0, 'rgba(12,5,32,0)'); d.addColorStop(1, '#0C0520'); g.fillStyle = d; g.fillRect(0, 640, W, H - 640); mu(g, A, 700 + 60 * v, 730, 1500, 190, 0.26); mu(g, A, 1350 - 50 * v, 745, 1300, 170, 0.22); // chân kén chìm vào tối
 }
-canh1.may = (t, yen) => ({ z: yen ? 1.06 : giua(1.02, 1.12, em(t / 5.5)), x: giua(W / 2, 960, t / 5.5), y: giua(H / 2, 420, t / 5.5) });
+canh1.may = (t, yen) => ({ z: yen ? 1.06 : giua(1.02, 1.12, em(t / 5.5)), x: giua(W / 2, 960, t / 5.5), y: giua(H / 2, 440, t / 5.5) });
 canh1.sau = (g, t) => { phu(g, '#0B0418', 1 - doan(t, 0, 0.5)); phu(g, '#E9E0F8', em(doan(t, 4.7, 5.5))); };
 
 // ---- Cảnh 2: tàu mẹ rời Trái Đất ----
@@ -135,7 +137,7 @@ function canh3(g, t, A, yen) {
     const [mx, my] = mep(u), goc = giua(2.55, 0.32, u) + 0.12 * (ngau(i, 2) - 0.5), gan = ngau(i, 3), xa = (150 + 330 * gan) * k * (1 + 0.28 * k), x = mx + cx + Math.cos(goc) * xa, y = my + cy + Math.sin(goc) * xa, dai = Math.min(xa, 170 + 420 * gan), a = 1 - doan(k, 2.4, 3.6); if (a <= 0) continue;
     const d = g.createLinearGradient(x, y, x - Math.cos(goc) * dai, y - Math.sin(goc) * dai); d.addColorStop(0, `rgba(255,244,220,${a})`); d.addColorStop(0.2, `rgba(255,200,140,${0.6 * a})`); d.addColorStop(1, 'rgba(255,120,80,0)'); g.strokeStyle = d; g.lineWidth = 1.2 + 2.6 * gan; g.beginPath(); g.moveTo(x, y); g.lineTo(x - Math.cos(goc) * dai, y - Math.sin(goc) * dai); g.stroke();
     if (k < 0.16) { g.fillStyle = `rgba(255,250,240,${1 - k / 0.16})`; g.beginPath(); g.arc(mx + cx, my + cy, 4 + 16 * k, 0, 7); g.fill(); } } // chớp ở mép lúc tách ra
-  const k = Math.max(0, t - 1.1), e = 1 - Math.exp(-k * 1.1), ex = giua(960 + cx, 1240, e) + 30 * k, ey = giua(478 + cy, 660, e) + 12 * k; // Ember, máy bám theo
+  const k = Math.max(0, t - 1.1), e = 1 - Math.exp(-k * 1.1), ex = giua(960 + cx, 1240, e) + 30 * k, ey = giua(478 + cy, 600, e) + 8 * k; // Ember, máy bám theo
   if (k > 0) { const dx = 0.86, dy = 0.51, dai = 640 * kep(k / 0.8), d = g.createLinearGradient(ex, ey, ex - dx * dai, ey - dy * dai); d.addColorStop(0, 'rgba(255,240,200,.95)'); d.addColorStop(0.15, 'rgba(255,170,70,.75)'); d.addColorStop(1, 'rgba(255,90,40,0)'); g.strokeStyle = d; g.lineWidth = 7 + Math.sin(t * 40); g.beginPath(); g.moveTo(ex, ey); g.lineTo(ex - dx * dai, ey - dy * dai); g.stroke(); }
   g.restore(); if (k > 0) dat(g, A('c5-tram'), ex, ey, { s: giua(0.03, 0.1, e), r: yen ? 0 : -8 + 6 * Math.sin(t * 3) });
 }

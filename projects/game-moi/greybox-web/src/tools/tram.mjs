@@ -421,6 +421,7 @@ export function hanhDong(ctx, ui, viec) {
     xongPhim: () => { ctx.phimMoDau = null; ctx.events.emit('phim:het'); if (ui.phimMo) doi({ phimMo: false }); },
     tiengPhim: (ma) => ctx.events.emit('phim:tieng', { ma }),
     giongPhim: (ma) => ctx.events.emit('phim:giong', { ma }),
+    dangNoi: () => !!ctx.phimMoDau?.noi,
     choPhim: (so) => { if (ctx.phimMoDau) ctx.phimMoDau.cho = so; },
     chePhim: () => !!ctx.phimMoDau?.che,
     boCanh() {

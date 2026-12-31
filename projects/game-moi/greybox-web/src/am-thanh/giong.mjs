@@ -39,6 +39,7 @@ export function createGiong({ may, giai, gio, layGoi, cam = () => false, ngau = 
   }
 
   return {
+    dangDoc: ban,
     nap() {
       dangTai ??= Promise.resolve().then(layGoi)
         .then((g) => { kho = new Map(g.am.map((a) => [a.ten, a.file[0].am])); })
