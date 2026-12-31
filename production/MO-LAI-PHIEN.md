@@ -82,5 +82,7 @@ Các plugin khác của tài khoản cũ (Unity, Meshy, Spine, Figma và những
 
 - Tranh gốc của artist và hình làm từ tranh đó: danh sách ở `art/.gitignore`. Đổi máy thì chép tay `art/C/05-nhan-vat/`, `art/C/06-moi-truong/art-29/`, `art/C/12-poster/`.
 - File cảnh PhotoCraft trong `file-craft/` (1,7 GB) và ảnh thô ở `art/C/20-boi-canh/` (2,2 GB). Đổi máy thì chép tay.
-- Tám nhánh dở của bản 162 và phim đã đẩy lên GitHub 2026-12-31 (Lead: "Đẩy nhánh"), chưa ghép vào `main`. Bảng ở `docs/ban-giao-tai-khoan/tech-lead.md`. Commit sau giờ đó thì chỉ có trên máy.
+- `C:/Users/AHy/the-novent-luu-tru/`: gói bản 162 và 163 để so bản sau, nhạc gốc The Great Sea, tiếng, mẫu giọng, video đã duyệt (`tech-lead/DANH-SACH.md`), đề GPT và ảnh tham chiếu (`art/`). Khoảng 1,4 GB. Đổi máy thì chép tay.
+- `C:/Users/AHy/claude-skill-du-phong/`: plugin của tài khoản cũ.
+- Mọi nhánh của bản 162 và 163 đã ghép vào `main`. Còn `gd207-mo-dau` (khung phim cũ, bỏ được) và `luu/main-cu-2026-12-24` (bản lưu cũ, chỉ xóa khi Lead nói).
 - Khóa ElevenLabs nếu có là do Lead tự đặt trên máy, không nằm trong repo.
