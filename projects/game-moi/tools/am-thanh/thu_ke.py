@@ -15,7 +15,7 @@ from scipy.ndimage import maximum_filter1d, minimum_filter1d, uniform_filter1d
 from scipy.signal import butter, sosfilt
 
 SR = g.SR
-CAU = ['Trái Đất đã đi tới giới hạn của nó.', 'Nhân loại phải bắt đầu cuộc hành trình tìm kiếm ngôi nhà mới.',
+CAU = ['Trái Đất đã đi tới giới hạn của nó.', 'Nhân loại phải bắt đầu một cuộc hành trình, đi tìm ngôi nhà mới.',
        'Không may, tàu mẹ gặp nạn.', 'Các trạm con được phóng đi khẩn cấp.']
 NGHI = [1.1, 1.5, .9]  # giây lặng sau câu 1, 2, 3
 SO_LUOT = 6
