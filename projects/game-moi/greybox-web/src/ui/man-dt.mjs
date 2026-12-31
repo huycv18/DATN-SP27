@@ -187,7 +187,7 @@ ${M}.cai-dat .hong{width:172px}
 ${M}.cai-dat .cot{width:152px}
 ${M}.cai-dat .tam,${M}.cai-dat .nap{right:calc(var(--mr) + 188px)}
 ${M}.cai-dat .md{width:156px;font-size:15px}
-${M}.cai-dat .ghi-cong{margin-top:auto;font-size:11px;line-height:1.3;opacity:.85;overflow-wrap:anywhere}
+${M}.cai-dat .hang.ghi-cong span{flex:1;font-size:11px;line-height:1.3;text-align:center}
 ${M}.cai-dat .dk button.gia{width:122px}
 ${M} .ngang{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
 }
@@ -376,11 +376,11 @@ export function dungCaiDat({ muc, trang, cacTrang, nen, he, ghiCong }, lam = {})
     h.capNhat = capNhat;
     return { m, h, chon, capNhat };
   });
-  const cuon = el('div', 'cuon', hang.map((x) => x.h));
+  const cuon = el('div', 'cuon', [ghiCong && el('div', 'hang ghi-cong', [el('span', null, ghiCong)]), ...hang.map((x) => x.h)]); // đầu danh sách: thấy đủ cả dòng mà không phải vuốt
   cuon.dataset.cuon = `cai-dat:${trang}`;
   const md = nutM('vai md', 've-md', 'Về mặc định', () => { dang.m.dat(dang.m.md); lam.doi?.(); for (const x of hang) x.capNhat?.(); });
   goiCaiDat = goc([
-    nen, el('i', 'bat'), dau('Cài đặt'), el('div', 'tam', cuon), el('i', 'hong'), el('div', 'cot giai', [tenMuc, ta, ghiCong && el('div', 'ghi-cong', ghiCong)]), md,
+    nen, el('i', 'bat'), dau('Cài đặt'), el('div', 'tam', cuon), el('i', 'hong'), el('div', 'cot giai', [tenMuc, ta]), md,
     chip(cacTrang.map((t, i) => ({ ten: t, khoa: `trang:${i}`, chon: i === trang, lam: () => lam.trang?.(i) }))), dong(lam.dong),
   ]);
   goiCaiDat.classList.add('cai-dat');
