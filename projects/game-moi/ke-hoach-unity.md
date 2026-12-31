@@ -55,7 +55,7 @@ Cỡ: S là một việc gọn, M là vài file trong một module, L là chạm
 | U-004 | Tạo nhánh chung `feat/web-164-port` từ nhánh của Hào, kéo đủ submodule asset | S | Mở lên có tranh và tiếng, không thiếu file. **Xong 2026-12-31**, chưa xem tay trong Play Mode |
 | U-005 | Dọn nợ kỹ thuật Hào ghi ở `plans/2026-12-25-graybox-chapter1.md`, mục Còn lại | M | Từng dòng có kết luận: sửa ngay, để chặng 4, hoặc bỏ. **Xong 2026-12-31**, không gì phải sửa ngay, `production/reports/2026-12-31-unity-u005-no-ky-thuat.md` |
 | U-006 | Script xuất số và chữ từ `config`, `strings` sang Unity, kèm phép so tự động | M | Chạy lại ở số web 130 thì ra đúng file Hào đang có. Sáu bảng chỉ có ở Unity có nguồn rõ. **Xong 2026-12-31**, `tools/xuat-unity.mjs`, 42 file 0 lệch |
-| U-007 | Đóng băng bản web: gắn tag bản 164, chụp bộ ảnh và clip mẫu mọi màn | S | Có thư mục mẫu để so ở mọi chặng sau |
+| U-007 | Đóng băng bản web: gắn tag bản 164, chụp bộ ảnh và clip mẫu mọi màn | S | Có thư mục mẫu để so ở mọi chặng sau. **Xong phần ảnh 2026-12-31**: 142 ảnh ở `the-novent-luu-tru/mau-web-164`, tag `web-164`. Clip chuyển động quay khi tới gói cần so (U-201, U-302, U-304) |
 
 **Cổng 0:** nhánh chung chơi được hết chương 1 trên máy của Lead.
 
@@ -70,12 +70,15 @@ Cỡ: S là một việc gọn, M là vài file trong một module, L là chạm
 | U-105 | Map theo ngày: một map cả ngày, đồ đã lấy thì hết, vùng đã mở giữ qua ngày | GD-158, 170, 176 | Expedition, Map | L |
 | U-106 | Quanh trạm 40 u không có Driftlife | GD-177, 215 | Map, Creatures | S |
 | U-107 | Bỏ neo: "Khoang neo" thành "Khoang hãm xoay", "bộ hãm" | GD-212, 218 | Station, Story, chữ | M |
-| U-108 | Bảy món hàng mới và công thức | GD-183 | Trade, Workshop | M |
+| U-108 | Bảy món hàng mới và công thức, màn chuẩn bị hiện đủ nguyên liệu từng món (G11b) | GD-183 | Trade, Workshop | M |
 | U-109 | Nâng cấp tốn Tally cộng vật liệu, nâng dụng cụ | GD-142 | Workshop, Equipment | M |
-| U-110 | Chuyến đầu đủ đồ sửa, tối ngày 1 bán cho Tikko | GD-166 | Expedition, Trade, Story | M |
+| U-110 | Chuyến đầu đủ đồ sửa, tối ngày 1 bán cho Tikko, cảng chạy tạm nhận tàu ở dock 3 (G51, G80) | GD-166, 186 | Expedition, Trade, Story | M |
 | U-111 | Luật Scrapmaw mới: đổi nhịp theo neo, lao vào vách mới lộ lõi, phase 2 to hơn | GD-147, 148, 164, 167 | Creatures | L |
 | U-112 | Tách đi bộ và chạy trong trạm, cửa mở tại chỗ | GD-146, 161 | Player, StationViews | M |
+| U-114 | Đón tàu theo món: giữ suất lúc gọi tàu (G8), chọn tàu hợp món (G20b), giao đúng thì tàu lành rồi mới rời (G34b), dịch vụ theo món (G44b) | GD-183 | Trade, TradeViews | M |
 | U-113 | Tăng phiên bản bản lưu, bản cũ thì báo rõ | Đổi dữ liệu ở U-105, U-109 | Core/Save | S |
+
+Không mang G14b (đổi hàng cũ trong bản lưu web): bản Unity chưa có người chơi ngoài phòng nên không có bản lưu cũ cần giữ.
 
 "Neo" của Scrapmaw là ba neo giữ boss, **giữ nguyên**. U-107 chỉ đổi neo của trạm.
 
@@ -107,7 +110,7 @@ Cỡ: S là một việc gọn, M là vài file trong một module, L là chạm
 | U-304 | Scrapmaw 3D hai phase, rời tổ, chết | GD-163, 167, 169 | L |
 | U-305 | Driftlife chuyển động mượt | GD-149, 162 | M |
 | U-306 | Bóng theo dáng thật, chớp trúng đòn, hiệu ứng | GD-143, 165, 173 | M |
-| U-307 | Tranh mới và tranh đổi từ 130 tới 164 | `greybox-web/anh`, `art/C` | M |
+| U-307 | Tranh mới và tranh đổi từ 130 tới 164: đưa sang 207, thay 20, gỡ 38 | `ban-giao/unity/hinh-130-164.csv` | M |
 | U-308 | Tiếng, giọng, nhạc mới | GD-145, 153, 198, 207 | M |
 | U-309 | Kịch bản camera, chỉ lấy phần PC | GD-184 | S |
 
@@ -152,7 +155,7 @@ Các mã web còn lại từ GD-142 tới GD-222, đã soát:
 
 | Mã | Đi đâu |
 |---|---|
-| 151, 154, 156, 160, 185, 186, 188, 190, 193, 196, 203, 204 | Chỉ cho điện thoại hoặc trình duyệt, bỏ |
+| 151, 154, 156, 160, 185, 188, 190, 193, 196, 203, 204 | Chỉ cho điện thoại hoặc trình duyệt, bỏ |
 | 187, 191, 192 | Toàn màn hình, icon, tên game: đặt trong Project Settings lúc làm U-501 |
 | 155 | Tranh Cảng và bến nối dài: vào U-307 |
 | 157, 214 | Bỏ vạch đứt và vòng chân: kiểm ở U-306 |
@@ -172,7 +175,7 @@ Lead chốt 2026-12-31: "tạm thời chúng ta sẽ làm hết hào ko tham gia
 | Dev 2 | U-102, 103, 104, 112, 205, rồi U-403, U-406 |
 | Dev 3 | U-105, 106, 111, 305, rồi U-404 |
 | Dev 4 | U-101, 113, phép so với bản web, U-402, U-501, U-502 |
-| Dev 5 | U-107 tới U-110, U-207, U-208, rồi U-405, U-407 |
+| Dev 5 | U-107 tới U-110, U-114, U-207, U-208, rồi U-405, U-407 |
 | Dev 6 | U-201, 202, 203, 204, 206, 209, 306, 308, U-408 |
 | Art Lead | U-007 phần ảnh mẫu, U-307, xuất model 3D |
 | gd-ux, gd-story | Luật và chữ cho U-203, U-204, soát sau khi ráp |
