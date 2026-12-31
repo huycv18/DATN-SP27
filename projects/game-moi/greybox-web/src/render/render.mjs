@@ -4,7 +4,7 @@ import { PX_U, DEFAULT_PROJECTION, SCREEN_W, SCREEN_H, RONG_CHUAN, doiCanh } fro
 import { param } from '../core/params.mjs';
 import { MAU, shade } from './mau.mjs';
 import { footprint, screenBox, sortScene, shadowParams, lookDistance, blendReceiver, pointInPoly, hull, shadowPoint, receiverUnder, matNhan, BONG_TAU } from './hinh.mjs';
-import { flat, path, prism, cylinder, solid, ring, screenPoly } from './khoi.mjs';
+import { flat, path, prism, cylinder, solid, screenPoly } from './khoi.mjs';
 import { buildDecor, bakeVariant, bakeShadow, pieceAt, manhQuanh } from './lop.mjs';
 import { shadowProfile, shapeOf, scatterRadius, shapePoly } from './bang.mjs';
 import { PX_PER_U, basePoint, fitScale, spriteBox, boxTrims, mirrored } from './anh.mjs';
@@ -20,7 +20,7 @@ import {
 } from './song.mjs';
 import { createCaptureHud } from './bat.mjs';
 import { vePhao, veNgam } from './ngam.mjs';
-import { giamChuyenDong, chatLuong, nhanVat } from '../data/cai-dat.mjs';
+import { giamChuyenDong, chatLuong } from '../data/cai-dat.mjs';
 import { createSights } from './moc-nhin.mjs';
 import { createSongSau, laHo, laTau } from './song-sau.mjs';
 import { createRng, hashSeed } from '../core/rng.mjs';
@@ -1647,13 +1647,6 @@ export function createRenderer(canvas, ctx, { makeCanvas, images = null }) {
           painter.floor(cam, entry.img, entry.pxPerU, poly, 0, origin, along);
         }
         drawHazardFloor(g, cam, h, time, itNhay());
-      }
-      if (pl && !view.trinhChieu) {
-        const chan = findImage(['vong-chan-' + nhanVat()], {});
-        if (chan) {
-          const p = cam.toScreen(pl.x, pl.z, 0), k = (108 / 216) * cam.scale();
-          g.drawImage(chan.img, p.x - (chan.img.width * k) / 2, p.y - (chan.img.height * k) / 2, chan.img.width * k, chan.img.height * k);
-        } else ring(g, cam, pl.x, pl.z, prof?.PlayerRingRadius ?? pl.radius, { stroke: mauNguoi(), width: 2.5 });
       }
 
       if (ctx.boss?.state === 'transition') veBongBung(g, cam, ctx.boss.x - raTo(), ctx.boss.z, time - bossCu.luc); // bóng loang trước khi thân đáp (GD-167)
