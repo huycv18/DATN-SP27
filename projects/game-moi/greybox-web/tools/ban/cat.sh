@@ -20,6 +20,8 @@ hai 'c "lưu" "$D"/luu149.mjs $S/gom-$V $S/gom-$T $K/luu $E' 'c "cheat" "$D"/kie
 hai 'c "cảng" "$D"/loc-khi2.mjs $S/gom-$V $K/cang $E' 'c "750 1920" "$D"/kiem750.mjs $S/gom-$V $K/rong $E'
 hai 'c "vip 750" "$D"/vip-goi.mjs $S/gom-$V $S/gom-$T $K/vip $E 750' 'c "vip 1920" "$D"/vip-goi.mjs $S/gom-$V $S/gom-$T $K/vip $E 1920'
 hai 'c "người mới 750" "$D"/moi160.mjs $S/gom-$V $K/moi $E 750' 'c "người mới 1920" "$D"/moi160.mjs $S/gom-$V $K/moi $E 1920'
+hai 'c "phim 750" "$D"/moi163.mjs $S/gom-$V $K/phim $E 750 xem' 'c "phim 1920" "$D"/moi163.mjs $S/gom-$V $K/phim $E 1920 xem'
+hai 'c "bỏ qua 750" "$D"/moi163.mjs $S/gom-$V $K/boqua $E 750 boqua' 'c "bỏ qua 1920" "$D"/moi163.mjs $S/gom-$V $K/boqua $E 1920 boqua'
 hai 'c "bơm 750" "$D"/bom161.mjs $S/gom-$V $K/bom $E 750' 'c "bơm 1920" "$D"/bom161.mjs $S/gom-$V $K/bom $E 1920'
 hai 'c "tiền 750" "$D"/tien-goi.mjs $S/gom-$V $K/tien $E 750' 'c "tiền 1920" "$D"/tien-goi.mjs $S/gom-$V $K/tien $E 1920'
 hai 'c "menu 750" "$D"/k157.mjs $S/gom-$V $K/k $E 750 menu' 'c "menu 1920" "$D"/k157.mjs $S/gom-$V $K/k $E 1920 menu'
