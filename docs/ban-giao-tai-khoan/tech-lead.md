@@ -97,7 +97,7 @@ Bản 161 đang ở hai link. Bản 162 chưa cắt, chờ Lead cho ghép. Câu 
 | `gd212-hinh` | `11da1133` | Bỏ neo: chữ và hình (GD-212), gồm `gd212-chu`. 1033 test đạt | Không |
 | `gd212-giong` | `846d641b` | Giọng intro.k1 tới k4, chưa đóng gói | Không |
 | `gd207-mo-dau` | `8f70b54a` | Khung chiếu phim cũ, hình tạm | Bỏ khi `gd207-phim` xong |
-| `gd207-phim` | `2c75757d` | Phim mở đầu tám cảnh cho bản 163, tắt sau một cờ, tách từ `gd216-loading`. 1061 test đạt. Bật thử: `?phim=1` rồi tạo thế giới mới, hoặc gom gói với `--phim` | Thiếu tiếng: nhạc cảnh 1 và 2, ù tai cảnh 4, lực đẩy sặc cảnh 6, gió cảnh 7. Chưa nghe tiếng, chưa thử tay cầm. Hình `neo-xa.webp` chép sau khi ghép `gd212-hinh` |
+| `gd207-phim` | `9d573c11` | Phim mở đầu tám cảnh cho bản 163, tắt sau một cờ, tách từ `gd216-loading`. 1061 test đạt. Bật thử: `?phim=1` rồi tạo thế giới mới, hoặc gom gói với `--phim` | Đủ tiếng, chưa ai nghe bằng tai. Chưa thử tay cầm. Hình `neo-xa.webp` chép sau khi ghép `gd212-hinh` |
 
 Các nhánh `gd...` khác đã vào `main` hết.
 
