@@ -16,14 +16,13 @@ Cập nhật 2026-12-31. Lead đổi tài khoản Claude, muốn tổ chức ch�
 
 | Mảng | Trạng thái | Bước tiếp |
 |---|---|---|
-| Bản đang chơi | 162, mã cây `2da1613a`, commit gốc gói `99b487cf`. Link chính: https://huycv18.github.io/DATN-SP27/choi/ . Link Claude thuộc tài khoản cũ | - |
-| Bản 162 | Đã lên link 2026-12-31 16:20 | Chờ Lead chơi thử |
-| Bản 163 | Phim mở đầu, Lead duyệt trọn bộ (nhánh `gd207-phim`, cờ đang tắt). Đổi "vòi hãm" thành "bộ hãm" (nhánh `gd218-bo-ham`, giọng ở `gd207-giong`). Ảnh phòng ngủ đông và lớp xa có tàu mẹ P3-2 | Sau 162: Lead cho ghép, bật cờ phim, cắt bản. Dòng ghi công The Great Sea phải có trong game |
+| Bản đang chơi | 163, mã cây `8d9bc991`, commit gốc gói `906fbaff`. Link chính: https://huycv18.github.io/DATN-SP27/choi/ . Link Claude thuộc tài khoản cũ | Chờ Lead chơi thử |
+| Bản 164 | Chưa có nội dung. Phải gộp file trước (GD-220). Xem lại phim (GD-219) | Theo góp ý của Lead sau khi chơi 163 |
 | Thiết kế | GDD, config, strings đã đổi theo bỏ neo và GD-215, validate 0 lỗi | Dán Google Sheet các tab đã đổi, **xin Lead trước** |
 
 ## Chờ Lead trả lời
 
-1. "Ghép đi" cho bản 163, nói trong phiên Tech Lead, sau khi 162 lên link.
+1. Góp ý sau khi chơi bản 163: phim, cửa tròn, màn loading, kim neon.
 2. Vẽ lại bốn món kiểu cũ ENV-26, 27, 29, 31.
 3. Thử trên iPhone thật: bản 161 hoặc 162, phim, mức hình Cân bằng (GD-204). Nghe giọng Elonko, Trumbo, VO_EMB_15, VO_EMB_16.
 4. Cho người chơi hôm 30/12 thử lại sau các sửa.
@@ -36,7 +35,7 @@ Bản đồ nhỏ trong trạm, tự nhắm khi bắn (chờ người chơi th�
 
 ## Nhịp một việc, làm y như cũ
 
-1. Lead nhắn. GDM ghi lời nguyên văn vào `projects/game-moi/DECISIONS.md`, tạo dòng `GD-###` ở BACKLOG (mã lớn nhất đã cấp: GD-217).
+1. Lead nhắn. GDM ghi lời nguyên văn vào `projects/game-moi/DECISIONS.md`, tạo dòng `GD-###` ở BACKLOG (mã lớn nhất đã cấp: GD-220).
 2. GDM viết đề ngắn cho đúng người: lời Lead, chẩn đoán của GDM ghi rõ là của GDM, điều phải đạt, giới hạn, báo gì khi xong.
 3. Hình: Art Lead vẽ, tự soi, báo tên file. GDM soi, chê cụ thể hoặc gửi Lead kèm một đề xuất và chữ để Lead nhắn lại.
 4. Code: Tech Lead giao Dev hoặc Codex, soát, test, chụp trước và sau. GDM soi ảnh.

@@ -2,7 +2,7 @@
 
 Mục đích: mọi việc có pipeline (nhiều hơn một agent hoặc nhiều hơn một lượt) có một dòng ở đây. Việc nhỏ GDM làm thẳng không cần dòng.
 Trạng thái: `todo` / `doing` / `review` / `done` / `blocked`. Chỉ GDM đặt `done`. Mã `GD-###` tăng dần, không tái dùng.
-Mã lớn nhất đã cấp: GD-218
+Mã lớn nhất đã cấp: GD-220
 
 | ID | Project | Việc | Agent | Phụ thuộc | Trạng thái | Tiêu chí hoàn thành |
 |---|---|---|---|---|---|---|
@@ -211,7 +211,7 @@ Mã lớn nhất đã cấp: GD-218
 | GD-204 | game-moi | Hình trong game nét hơn trên điện thoại 3x: tranh phủ màn đứng yên, kiểm chỗ thu nhỏ hai lần (nối GD-203) | Dev 5 | Ảnh trước và sau ở 3x, cỡ tải tăng dưới 5 MB, khung hình không giảm khi CPU chậm 4 lần | hai tranh phủ màn xong (3678a2e9, bản 160), độ nét cảnh chơi chờ Lead thử Chất lượng hình trên iPhone |  |
 | GD-205 | game-moi | Playtest 2, 4, 5: nút Chạy giữ, nút X góc phải trên mọi bảng, ô nhiệm vụ có hình và gợi ý (projects/game-moi/qa/playtest/2026-12-30/ket-qua.md) | Tech Lead chia Dev | Mọi bảng đóng bằng X góc phải trên, chạm ô nhiệm vụ thì biết làm gì và đi đâu | done (bản 160), chờ người chơi thử lại |  |
 | GD-206 | game-moi | Playtest 3: vệt sáng trên sàn trạm tới đúng đích, đi không mắc đồ | Tech Lead chia Dev | Đi từ mọi phòng tới mọi đích không khựng, đích không nhảy khi chưa xong việc | done (bản 160), chờ người chơi thử lại |  |
-| GD-207 | game-moi | Playtest 1: mở đầu bằng hình, biết mình là ai và vì sao ra ngoài | gd-story, Art Lead, rồi Dev | Lead duyệt khung hình trước. Người mới xem xong nói lại được | doing |  |
+| GD-207 | game-moi | Playtest 1: mở đầu bằng hình, biết mình là ai và vì sao ra ngoài | gd-story, Art Lead, rồi Dev | Lead duyệt khung hình trước. Người mới xem xong nói lại được | done (bản 163), chờ Lead chơi |  |
 | GD-208 | game-moi | Playtest 6, 7: chuyển cảnh ra vào trạm, cổng về trạm mở ra đón | Art Lead, rồi Dev | Người mới tự về được trạm không cần hỏi | done (bản 162), chờ Lead chơi |  |
 | GD-209 | game-moi | Playtest 9: dạy bắn lúc cầm súng lần đầu | gd-combat, rồi Dev | Bắn trúng vật thử trong 20 giây không cần đọc chữ | done (bản 160), chờ người chơi thử lại |  |
 | GD-210 | game-moi | Playtest 10: bỏ nét nháp (vòng tròn dưới chân, vạch phẳng) | Art Lead, rồi Dev | Lead xem ảnh trước và sau | done (bản 161), chờ Lead chơi |  |
@@ -222,6 +222,8 @@ Mã lớn nhất đã cấp: GD-218
 | GD-215 | game-moi | Bỏ hẳn Driftlife quanh điểm xuất phát (Lead) | gd-world luật và số, rồi Dev | 20 map mỗi buổi: 0 con trong 40 u quanh cửa khí, bài hướng dẫn đầu vẫn làm được, map.md khớp | done (bản 162), chờ Lead chơi |  |
 | GD-216 | game-moi | Màn loading lúc ra và về trạm, chờ tải xong map mới vào (Lead) | Tech Lead giao Dev, nối GD-208 | Mạng chậm và máy yếu: vào là thấy đủ hình quanh người chơi, không hiện dần, không kẹt khi tải lỗi | done (bản 162), chờ Lead chơi |  |
 | GD-217 | game-moi | Chân bị vắt chéo khi vừa đi vừa xoay người: tách hướng hông và hướng thân trên (Lead) | Dev 1 | Quay chuột vòng tròn khi đi tám hướng, trong trạm và ngoài trời: chân không cắt nhau, có clip | done (bản 162), chờ Lead chơi |  |
-| GD-218 | game-moi | Đổi "vòi hãm" thành "bộ hãm" trong GDD, config, strings, wiki, giọng. VO_EMB_08 đổi lời cho nối phim | gd-story tài liệu, Tech Lead code và giọng | Không còn chữ "vòi hãm" ở chỗ người chơi thấy hay nghe, test và validate đạt, vào bản 163 | doing |  |
+| GD-218 | game-moi | Đổi "vòi hãm" thành "bộ hãm" trong GDD, config, strings, wiki, giọng. VO_EMB_08 đổi lời cho nối phim | gd-story tài liệu, Tech Lead code và giọng | Không còn chữ "vòi hãm" ở chỗ người chơi thấy hay nghe, test và validate đạt, vào bản 163 | done (bản 163), chờ Lead chơi |  |
+| GD-219 | game-moi | Xem lại phim mở đầu từ menu hoặc Cài đặt | gd-ux chỗ đặt, rồi Dev | Bấm xem lại được, không đụng ván lưu | todo |  |
+| GD-220 | game-moi | Gộp bớt file trong gói, còn 8 file là chạm trần 512 của Artifact | Tech Lead | Gói dưới 450 file, bản lưu và tốc độ tải không đổi | todo, làm trước bản 164 |  |
 | Lỗi (Dev 2, 2026-12-30) | game-moi | Hình bến hiện dần tới khoảng 18 giây khi gọi thẳng hàm xuất phát. Bài đo này bỏ qua bước nạp trước lúc đứng gần Cửa khí (src/tram/ve.mjs, cap.nap), nên chưa chắc người chơi gặp | Tech Lead giao | Đi bộ qua Cửa khí trong bản mới, ra là bến đủ hình | Chưa kiểm |
 | Lỗi (Dev 1, 2026-12-30) | game-moi | tools/xuat-hieu-ung.mjs dừng ở "boss:trung: chưa ghi khi nào phát" (có sẵn trên main), nên ban-giao/unity/hieu-ung-ve-bang-ma.csv mới được sửa tay hai dòng room:* ở GD-210 | gd-tech | Script chạy tới ĐẠT, sinh lại CSV |
