@@ -17,14 +17,14 @@ Cập nhật 2026-12-31. Lead đổi tài khoản Claude, muốn tổ chức ch�
 | Mảng | Trạng thái | Bước tiếp |
 |---|---|---|
 | Bản đang chơi | 161, cây `33077b0b`. Link chính: https://huycv18.github.io/DATN-SP27/choi/ . Link Claude thuộc tài khoản cũ | - |
-| Bản 162 | Bỏ neo cả game, cửa tròn, chuyển cảnh và loading ra vào trạm, hết vắt chéo chân, kim neon, bỏ vòng chân, không Driftlife trong 40 u quanh cửa. Code xong, nằm ở bốn nhánh trên máy | **Chờ Lead nhắn "Ghép đi" trong phiên Tech Lead.** Rồi Tech Lead ghép, cắt bản, GDM soi ảnh và đưa lên |
-| Bản 163 | Phim mở đầu tám cảnh (Lead duyệt hình và chuyển động), ảnh phòng ngủ đông và lớp xa có tàu mẹ P3-2 (Lead duyệt) | Phim đã chạy trong game ở nhánh `gd207-phim` (1061 test đạt theo Tech Lead, tắt sau cờ), GDM soi ảnh đạt. Còn thiếu tiếng: nhạc cảnh 1 và 2, ù tai cảnh 4, lực đẩy sặc cảnh 6, gió cảnh 7. Làm bằng bộ tạo tiếng có sẵn trong game, rồi Lead xem và nghe trước khi bật |
+| Bản 162 | Lead đã cho ghép 2026-12-31, ba nhánh đã vào `main`. Có thêm trạm bơm Oxy sơn lại | Tech Lead đang cắt và chơi thử. "Xong hết" thì GDM đưa lên |
+| Bản 163 | Phim mở đầu, Lead duyệt trọn bộ (nhánh `gd207-phim`, cờ đang tắt). Đổi "vòi hãm" thành "bộ hãm" (nhánh `gd218-bo-ham`, giọng ở `gd207-giong`). Ảnh phòng ngủ đông và lớp xa có tàu mẹ P3-2 | Sau 162: Lead cho ghép, bật cờ phim, cắt bản. Dòng ghi công The Great Sea phải có trong game |
 | Thiết kế | GDD, config, strings đã đổi theo bỏ neo và GD-215, validate 0 lỗi | Dán Google Sheet các tab đã đổi, **xin Lead trước** |
 
 ## Chờ Lead trả lời
 
-1. "Ghép đi" cho bản 162 (phiên Tech Lead mới phải hỏi lại, vì lời Lead phải nói thẳng ở phiên đó).
-2. Vẽ kỹ trạm bơm Oxy (đang hình tạm), vẽ lại bốn món kiểu cũ ENV-26, 27, 29, 31.
+1. "Ghép đi" cho bản 163, nói trong phiên Tech Lead, sau khi 162 lên link.
+2. Vẽ lại bốn món kiểu cũ ENV-26, 27, 29, 31.
 3. Thử trên iPhone thật: bản 161 hoặc 162, phim, mức hình Cân bằng (GD-204). Nghe giọng Elonko, Trumbo, VO_EMB_15, VO_EMB_16.
 4. Cho người chơi hôm 30/12 thử lại sau các sửa.
 5. Wiki: đổi ảnh Scrapmaw, đăng lại wiki.
