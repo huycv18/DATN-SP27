@@ -12,7 +12,8 @@ Phiên nào đọc file này cũng làm tiếp được ngay, kể cả ở tài
 - Remote Control chỉ bật ở GDM, Tech Lead, Art Lead. Lead dùng điện thoại.
 - Đã nhận: U-006, U-005, một phần U-101, U-007 phần ảnh (tag `web-164`, chỉ có trên máy này), bảng kê U-307, GLB Việt.
 - Đang chạy: đợt 2, đề `projects/game-moi/briefs/unity-dot-2.md`. Có báo thì kiểm bằng diff và test, tick vào kế hoạch, giao tiếp chặng 1.
-- Bảng luật đổi 130 tới 164 do Gemini lập: `hang-cho/xong/20-gemini-chenh-1` đã soát và đưa vào kế hoạch (thêm U-114). `-2` và `-3` đang chạy, xong thì soát như vậy.
+- Bảng luật đổi 130 tới 164 do Gemini lập (`hang-cho/xong/20-gemini-chenh-1` tới `-3`): đã soát hết, phần thiếu đã vào kế hoạch (U-114, U-210, thêm ý ở U-108, 110, 111, 205, 306).
+- Lead dặn 2026-12-31: thấy Hào có commit mới thì lấy xuống. Fetch `F:/The-Novent` và submodule mỗi lần mở phiên và trước mỗi cổng. Lần cuối 21:55, chưa có gì mới.
 - Lead cần làm khi rảnh: nối Google Sheets và Drive, gỡ gói Android, WebGL, UWP trong Unity Hub, trả lời có dùng `windows-mcp` không (mỗi phiên tốn khoảng 500 MB).
 
 ## Tech Lead

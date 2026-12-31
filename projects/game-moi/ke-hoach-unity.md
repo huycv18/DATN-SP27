@@ -17,7 +17,7 @@ Bản web dừng ở 164, giữ link để làm mẫu so. Không sửa gì thêm
 
 ## 2. Điểm xuất phát, đã đo
 
-Nền chọn: nhánh `feat/graybox-chapter1` của Hào trong `huyhao27/The-Novent` (commit `e723968`, 2026-12-27). Chưa gộp vào `dev`, thử gộp thì không xung đột.
+Nền chọn: nhánh `feat/graybox-chapter1` của Hào trong `huyhao27/The-Novent` (commit `e723968`, 2026-12-27). Chưa gộp vào `dev`, thử gộp thì không xung đột. Fetch lại 2026-12-31 21:55: Hào chưa có commit mới ở cả hai repo.
 
 | Đo | Kết quả |
 |---|---|
@@ -73,12 +73,12 @@ Cỡ: S là một việc gọn, M là vài file trong một module, L là chạm
 | U-108 | Bảy món hàng mới và công thức, màn chuẩn bị hiện đủ nguyên liệu từng món (G11b) | GD-183 | Trade, Workshop | M |
 | U-109 | Nâng cấp tốn Tally cộng vật liệu, nâng dụng cụ | GD-142 | Workshop, Equipment | M |
 | U-110 | Chuyến đầu đủ đồ sửa, tối ngày 1 bán cho Tikko, cảng chạy tạm nhận tàu ở dock 3 (G51, G80) | GD-166, 186 | Expedition, Trade, Story | M |
-| U-111 | Luật Scrapmaw mới: đổi nhịp theo neo, lao vào vách mới lộ lõi, phase 2 to hơn | GD-147, 148, 164, 167 | Creatures | L |
+| U-111 | Luật Scrapmaw mới: đổi nhịp theo neo, lao vào vách mới lộ lõi, phase 2 to hơn, camera trận lùi khung 5,7 ra 6 và lệch tối đa 4 u về phía boss | GD-147, 148, 164, 167 | Creatures | L |
 | U-112 | Tách đi bộ và chạy trong trạm, cửa mở tại chỗ | GD-146, 161 | Player, StationViews | M |
 | U-114 | Đón tàu theo món: giữ suất lúc gọi tàu (G8), chọn tàu hợp món (G20b), giao đúng thì tàu lành rồi mới rời (G34b), dịch vụ theo món (G44b) | GD-183 | Trade, TradeViews | M |
 | U-113 | Tăng phiên bản bản lưu, bản cũ thì báo rõ | Đổi dữ liệu ở U-105, U-109 | Core/Save | S |
 
-Không mang G14b (đổi hàng cũ trong bản lưu web): bản Unity chưa có người chơi ngoài phòng nên không có bản lưu cũ cần giữ.
+Không mang G14b (đổi hàng cũ trong bản lưu web): bản Unity chưa có người chơi ngoài phòng nên không có bản lưu cũ cần giữ. Bốn nhánh chuyển bản lưu cũ ở `cot-truyen.md` mục 2.5 cũng vậy.
 
 "Neo" của Scrapmaw là ba neo giữ boss, **giữ nguyên**. U-107 chỉ đổi neo của trạm.
 
@@ -92,11 +92,12 @@ Không mang G14b (đổi hàng cũ trong bản lưu web): bản Unity chưa có 
 | U-202 | Màn tải tranh C, chuyển cảnh ra vào trạm, cửa tròn | GD-208, 216, 221 | M |
 | U-203 | Toàn bộ lời thoại và chữ mới | GD-175, 218 | M |
 | U-204 | Ô nhiệm vụ, vệt sáng chỉ đường, dạy bắn, bớt câu hướng dẫn | GD-181, 205, 206, 209 | L |
-| U-205 | HUD buổi trong ngày, quãng cách tới trạm, dấu về trạm, kim neon | GD-178, 179, 210, 213 | M |
+| U-205 | HUD buổi trong ngày, quãng cách tới trạm, dấu về trạm, kim neon, hình cảnh báo Oxy ở 50%, 25%, 10% (HUD-21) | GD-178, 179, 210, 213 | M |
 | U-206 | Menu chính động, poster bốn nhân vật, thẻ chọn neon | GD-194, 200, 201, 202 | M |
 | U-207 | Ô tiền dùng đồng Tally, hàng dễ phân biệt | GD-180, 199 | S |
 | U-208 | Hai khách Elonko và Trumbo | GD-195, 198 | M |
 | U-209 | Kín màn ở 16:9, 16:10 và 21:9 | GD-152, 222 | M |
+| U-210 | Bốn chỗ đổi cách hiện: Cargo dạng danh sách cuộn, cỡ chữ 90 tới 125%, đơn tàu và thẻ dịch vụ chỉ có vạch không ghi giây (HCH-06, 18), dock chỉ ghi chữ khi chưa dùng được (HCH-17) | `ux-ui.md` | S |
 
 **Cổng 2:** Lead chơi ngày đầu trên bản Unity và duyệt.
 
@@ -109,7 +110,7 @@ Không mang G14b (đổi hàng cũ trong bản lưu web): bản Unity chưa có 
 | U-303 | Ingrid và Linh 3D, đi lại và làm việc | GD-182 | M |
 | U-304 | Scrapmaw 3D hai phase, rời tổ, chết | GD-163, 167, 169 | L |
 | U-305 | Driftlife chuyển động mượt | GD-149, 162 | M |
-| U-306 | Bóng theo dáng thật, chớp trúng đòn, hiệu ứng | GD-143, 165, 173 | M |
+| U-306 | Bóng theo dáng thật, chớp trúng đòn, hiệu ứng, nền và mép màn tối dần theo quãng cách trạm | GD-143, 165, 173, 179 | M |
 | U-307 | Tranh mới và tranh đổi từ 130 tới 164: đưa sang 207, thay 20, gỡ 38 | `ban-giao/unity/hinh-130-164.csv` | M |
 | U-308 | Tiếng, giọng, nhạc mới | GD-145, 153, 198, 207 | M |
 | U-309 | Kịch bản camera, chỉ lấy phần PC | GD-184 | S |
@@ -176,7 +177,7 @@ Lead chốt 2026-12-31: "tạm thời chúng ta sẽ làm hết hào ko tham gia
 | Dev 3 | U-105, 106, 111, 305, rồi U-404 |
 | Dev 4 | U-101, 113, phép so với bản web, U-402, U-501, U-502 |
 | Dev 5 | U-107 tới U-110, U-114, U-207, U-208, rồi U-405, U-407 |
-| Dev 6 | U-201, 202, 203, 204, 206, 209, 306, 308, U-408 |
+| Dev 6 | U-201, 202, 203, 204, 206, 209, 210, 306, 308, U-408 |
 | Art Lead | U-007 phần ảnh mẫu, U-307, xuất model 3D |
 | gd-ux, gd-story | Luật và chữ cho U-203, U-204, soát sau khi ráp |
 | gd-qa | Chấm từng cổng, U-503, U-504 |
