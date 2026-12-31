@@ -45,12 +45,12 @@ Trạm Ember, mỗi câu dưới 8 chữ. Tiếng và hình gánh phần còn l�
 
 | Câu | Khung hình có | A | B | C |
 |---|---|---|---|---|
-| k1 | 10,5 (cảnh 1 và 2) | 10 | 8 | 4 |
-| k2 | 5,5 | 5 | 4 | 2,5 |
-| k3 | 5,5 | 6 | 5,5 | 3,5 |
-| k4 | 4,5 | 6 | 6 | 5 |
+| k1 | 10,5 (cảnh 1 và 2) | 9 | 7,5 | 3,5 |
+| k2 | 5,5 | 4,5 | 4 | 2,5 |
+| k3 | 5,5 | 5,5 | 5 | 3,5 |
+| k4 | 4,5 | 6 | 6,5 | 5 |
 
-Bản A và B: cảnh 8 phải dài thêm khoảng 1,5 giây (tổng khoảng 45 giây), hoặc câu cuối đọc đè sang đầu cảnh tỉnh dậy, trước `VO_EMB_08`.
+Cảnh 8 phải dài thêm khoảng 1,5 giây ở bản A, 2 giây ở bản B, 0,5 giây ở bản C (tổng 43,5 tới 45 giây), hoặc câu cuối đọc đè sang đầu cảnh tỉnh dậy, trước `VO_EMB_08`.
 
 ## Khi Lead đã chọn
 
