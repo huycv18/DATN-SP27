@@ -601,6 +601,8 @@ function inKet(r, chiTiet) {
 }
 // Ca sai cố ý: mỗi ca sửa một bản sao trong bộ nhớ, cổng phải báo đúng mã lỗi.
 export function caHong() {
+  // Cửa tròn chỉ còn một trụ: dựng lại trụ đối diện thì hai ca về cửa khí mới có khe để thử.
+  const haiTru = (J, x, z) => { const l = J.Landmark.find((v) => v.LandmarkID === 'LM-AIRLOCK'), [t] = l.Obstacles; l.Obstacles = [1, -1].map((d) => ({ ...t, ObstacleID: `P${d}`, Center: [x ?? t.Center[0], d * z] })); };
   const ch = (J, id) => J.ChunkDefinition.find((c) => c.ChunkDefinitionID === id), m0 = (J, id, t) => J.SpawnMarker.find((m) => m.ChunkID === id && m.MarkerType === t);
   const vat = (x, y, w, h) => ({ ObstacleID: 'THU', Shape: 'Box', Center: [x, y], Size: [w, h], Radius: null, RotationDeg: 0, Height: 1.6, Role: 'Interior', Kind: 'Wreck' });
   return [
@@ -615,8 +617,8 @@ export function caHong() {
     ['Bịt lòng hẻm của G-H01', 'K5', (J) => { ch(J, 'G-H01').Obstacles.push(vat(30, 12, 2, 12)); }],
     ['Đẩy một marker vào vật cản', 'K6', (J) => { const c = ch(J, 'G-X01'); m0(J, 'G-X01', 'Resource').LocalPosition = [...c.Obstacles[0].Center]; }],
     ['Đẩy điểm Oxygen Cache vào vật cản', 'K6', (J) => { J.OxygenCachePoint.find((p) => p.ChunkID === 'G-X01').LocalPosition = [...ch(J, 'G-X01').Obstacles[0].Center]; }],
-    ['Trụ cửa khí lấn vào Corridor', 'K9', (J) => { for (const o of J.Landmark.find((l) => l.LandmarkID === 'LM-AIRLOCK').Obstacles) o.Center[0] = 0; }, 'lối 6 u'],
-    ['Lòng cửa khí chỉ 2,5 u', 'K9', (J) => { for (const o of J.Landmark.find((l) => l.LandmarkID === 'LM-AIRLOCK').Obstacles) o.Center[1] = Math.sign(o.Center[1]) * 1.6; }, 'khe'],
+    ['Trụ cửa khí lấn vào Corridor', 'K9', (J) => haiTru(J, 0, 2.35), 'lối 6 u'],
+    ['Lòng cửa khí chỉ 2,5 u', 'K9', (J) => haiTru(J, null, 1.6), 'khe'],
     ['Đặt Beacon sát hazard', 'K6', (J) => { const h = J.HazardPlacement.find((q) => q.HazardPlacementID.startsWith('G-M01')); m0(J, 'G-M01', 'Beacon').LocalPosition = [h.Start[0] + 10, h.Start[1] + 3]; }],
     ['Kéo dài tia G-H01 bịt hết hẻm', 'K7', (J) => { const h = J.HazardPlacement.find((q) => q.HazardPlacementID.startsWith('G-H01')); h.End = [h.End[0], h.Start[1] + Math.sign(h.End[1] - h.Start[1]) * 8]; }],
     ['Dời đường trôi G-M02 xuyên cánh tàu', 'K7', (J) => { const h = J.HazardPlacement.find((q) => q.HazardPlacementID.startsWith('G-M02') && q.HazardProfileID === 'H01'); h.Start = [2, 12]; h.End = [38, 12]; }, 'cắt vật cản'],

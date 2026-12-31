@@ -588,7 +588,7 @@ export function taoCham({ ctx, input, canvas, goc, menu, cua = window, doc = cua
       an_(tuChoi, !dock);
       lop.classList.toggle('o-cang', o === 'port');
       lop.classList.toggle('o-bay', o === 'trip');
-      lop.classList.toggle('cua-gan', o === 'trip' && !!ctx.cua?.gan); // GD-208: sát cửa tròn thì ô nhiệm vụ còn icon
+      lop.classList.toggle('cua-gan', o === 'trip' && !!(ctx.cua?.gan || ctx.cua?.mo)); // GD-208: sát cửa tròn thì ô nhiệm vụ còn icon, cả lúc vừa ra kẻo câu dài che người
       for (const e of [can.phai, dash]) an_(e, !bay);
 
       const mo = bay ? moHinhHudUi(ctx, {}, giay, nho) : null;
