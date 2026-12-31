@@ -1,0 +1,12 @@
+import { createServer } from 'node:http'; import { readFileSync, existsSync, writeFileSync } from 'node:fs'; import { join, extname, resolve } from 'node:path'; import { pathToFileURL } from 'node:url';
+const goi = resolve(process.argv[2]), ra = resolve(process.argv[3]); const { moEdge } = await import(pathToFileURL(resolve(process.argv[4])).href);
+const K = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png' };
+const may = createServer((q, s) => { const p = decodeURIComponent(q.url.split('?')[0]); const f = join(goi, p === '/' ? 'index.html' : p); if (!existsSync(f)) { s.writeHead(404); s.end(); return; } s.writeHead(200, { 'content-type': K[extname(f)] ?? 'application/octet-stream' }); s.end(readFileSync(f)); });
+await new Promise((r) => { may.listen(0, '127.0.0.1', r); }); const e = await moEdge(1920, 1080); const het = setTimeout(() => { console.log('HẾT GIỜ'); e.dong(); process.exit(2); }, 70000);
+try { await e.lenh('Page.enable'); await e.lenh('Emulation.setDeviceMetricsOverride', { width: 750, height: 260, deviceScaleFactor: 2, mobile: true }); await e.lenh('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
+  await e.toi(`http://127.0.0.1:${may.address().port}/`); for (let i = 0; i < 150 && !(await e.chay("!!window.greybox?.ctx?.c1 && !document.getElementById('tai')").catch(() => 0)); i++) await e.ngu(200);
+  await e.chay("(()=>{window.__bay=0;new MutationObserver((ds)=>{for(const d of ds)if(d.target.dataset.goiyBay==='1')__bay++}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['data-goiy-bay']});return 1})()");
+  await e.chay("(async()=>{const G=await import('/src/game/index.mjs');const c=greybox.ctx;G.choiMoi(c,{seed:7});const g=c.game;Object.assign(g.rooms,{KH04:true});Object.assign(g.milestones,{'C1.2':1,'C1.8':1});g.phase='sleep';g.flags.canh=[];c.events.emit('game:changed',{});return 1})()");
+  for (let i = 0; i < 60 && !(await e.chay('__bay')); i++) await e.ngu(80); await e.ngu(250); writeFileSync(join(ra, 'bay.png'), await e.chup()); await e.ngu(5000); writeFileSync(join(ra, 'bay-sau.png'), await e.chup());
+  const o = await e.chay("({bay:__bay,goiy:document.documentElement.dataset.goiy,conDau:document.querySelectorAll('[data-goiy-bay]').length})"); console.log(o.bay === 1 && !o.conDau ? 'ĐẠT' : 'RỚT', 'tờ hình bay một lần', JSON.stringify(o));
+} finally { clearTimeout(het); await e.dong(); may.closeAllConnections(); may.close(); }

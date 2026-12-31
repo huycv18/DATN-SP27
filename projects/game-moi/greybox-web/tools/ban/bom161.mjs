@@ -1,0 +1,31 @@
+// bom161.mjs <gói> <ảnh ra> <edge> <750|1920>: bay ra, Oxy cạn dần thấy dấu chỉ về, về trạm, bơm giữ nút, ra lại
+import { createServer } from 'node:http'; import { readFileSync, existsSync, writeFileSync, mkdirSync } from 'node:fs'; import { join, extname, resolve } from 'node:path'; import { pathToFileURL } from 'node:url';
+const goi = resolve(process.argv[2]), ra = resolve(process.argv[3]); mkdirSync(ra, { recursive: true }); const { moEdge } = await import(pathToFileURL(resolve(process.argv[4])).href); const W = +process.argv[5], dt = W === 750, H = dt ? 260 : 1080, co = `${W}x${H}`;
+const K = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.woff': 'font/woff' };
+const may = createServer((q, s) => { const p = decodeURIComponent(q.url.split('?')[0]); const f = join(goi, p === '/' ? 'index.html' : p); if (!existsSync(f)) { s.writeHead(404); s.end(); return; } s.writeHead(200, { 'content-type': K[extname(f)] ?? 'application/octet-stream', 'cache-control': 'no-store' }); s.end(readFileSync(f)); });
+await new Promise((r) => { may.listen(0, '127.0.0.1', r); }); let rot = 0; const ghi = (d, t, x = '') => { if (!d) rot++; console.log(d ? 'ĐẠT' : 'RỚT', co, t, x); };
+const e = await moEdge(1920, 1080); const het = setTimeout(() => { console.log('HẾT GIỜ', co); e.dong(); process.exit(2); }, 105000);
+try {
+  await e.lenh('Page.enable'); await e.lenh('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceScaleFactor: dt ? 3 : 1, mobile: dt }); if (dt) await e.lenh('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
+  await e.lenh('Page.addScriptToEvaluateOnNewDocument', { source: "window.__loi=[];addEventListener('error',(e)=>{if(e.message)__loi.push(e.message)});addEventListener('unhandledrejection',(e)=>__loi.push(String(e.reason)))" });
+  await e.toi(`http://127.0.0.1:${may.address().port}/`); for (let i = 0; i < 150 && !(await e.chay("!!window.greybox?.ctx?.c1 && !document.getElementById('tai')").catch(() => 0)); i++) await e.ngu(200); await e.ngu(1000);
+  const anh = async (n) => writeFileSync(join(ra, `${co}-${n}.png`), await e.chup());
+  const G = (js) => e.chay(`(async()=>{const G=await import('/src/game/index.mjs'),c=greybox.ctx,g=c.game;${js}})()`);
+  await G("G.choiMoi(c,{seed:7,kho:G.khoTrinhDuyet(localStorage)});const v=c.game;v.rooms.KH04=true;v.milestones['C1.2']=1;v.milestones['C1.8']=1;v.day=2;v.phase='morning';v.flags.canh=[];c.events.emit('game:changed',{});return G.xuatPhat(c).ok"); await e.ngu(4500);
+  await e.chay('(()=>{const p=greybox.ctx.player;p.x+=34;p.z+=26;return 1})()'); await e.ngu(1500);
+  for (const [phan, ten] of [[0.62, '1-con-62'], [0.48, '2-con-48'], [0.22, '3-con-22'], [0.09, '4-con-9']]) { await e.chay(`(()=>{const p=greybox.ctx.player;p.oxygen=360*${phan};return 1})()`); await e.ngu(900); await anh(ten); }
+  const dv = await e.chay("(async()=>{const D=await import('/src/render/dau-ve.mjs');const c=greybox.ctx;const r=[];for(const k of [.62,.48,.09]){c.player.oxygen=360*k;const d=D.dauVe(c);r.push(!!d)}return r.join()})()"); ghi(dv === 'false,true,true', 'dấu chỉ về hiện từ một nửa trở xuống', dv);
+  await e.chay("(()=>{const c=greybox.ctx;c.player.oxygen=100;c.events.emit('trip:end',{state:'extracted',exitKind:'corridor'});return 1})()"); await e.ngu(1500);
+  await e.chay("(()=>{const b=[...document.querySelectorAll('button')].filter((b)=>b.getClientRects().length).find((b)=>/Tiếp tục/.test(b.textContent));if(b){for(const k of ['pointerdown','pointerup'])b.dispatchEvent(new PointerEvent(k,{bubbles:true,pointerId:1}));b.click()}return 1})()"); await e.ngu(1500);
+  const o0 = await e.chay('greybox.ctx.game.oxy'); ghi(o0 > 60 && o0 <= 101, 'về trạm giữ mức Oxy còn lại', o0);
+  await e.chay("(async()=>{const T=await import('/src/tram/index.mjs');const c=greybox.ctx;c.game.flags.canh=[];Object.assign(c.tram,T.tuTranh(...T.BOM),{vx:0,vz:0});return 1})()"); await e.ngu(1500); ghi((await e.chay('greybox.ctx.tram.prompt?.id')) === 'bom', 'đứng ở chỗ bơm có lời nhắc'); await anh('5-cho-bom');
+  const phim = (t) => e.chay(`(()=>{const b=[...document.querySelectorAll('.dt .viec')].find((x)=>x.getClientRects().length);if(${dt}&&b)b.dispatchEvent(new PointerEvent('pointer${t === 'keydown' ? 'down' : 'up'}',{bubbles:true,pointerId:7,isPrimary:true}));else dispatchEvent(new KeyboardEvent('${t}',{code:'KeyE',key:'e',bubbles:true}));return !!b})()`);
+  await phim('keydown'); await e.ngu(700); await anh('6-dang-bom'); await phim('keyup'); await e.ngu(500); const o1 = await e.chay('greybox.ctx.game.oxy'); ghi(o1 > o0 + 40, 'thả giữa chừng vẫn giữ phần đã bơm', o1);
+  // rời chỗ bơm, vào màn Cửa khí khi bình chưa đầy: nút phải là giữ để bơm
+  await e.chay("(async()=>{const T=await import('/src/tram/index.mjs');const c=greybox.ctx;Object.assign(c.tram,T.tuTranh(...T.PHONG.cuakhi.e),{vx:0,vz:0});c.events.emit('tram:mo',{id:'cuakhi'});return 1})()"); await e.ngu(1300); await anh('7-cua-khi-chua-day');
+  const chu = await e.chay("[...document.querySelectorAll('button')].filter((b)=>b.getClientRects().length).map((b)=>b.textContent.trim()).join('|')"); ghi(/Giữ để bơm/.test(chu) && !/Sẵn sàng/.test(chu), 'Cửa khí bắt bơm trước khi ra', chu.slice(0, 120));
+  await e.chay("(()=>{const b=[...document.querySelectorAll('button')].find((b)=>/Giữ để bơm/.test(b.textContent));b.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,pointerId:9,isPrimary:true,button:0}));window.__b=b;return 1})()"); await e.ngu(3200); await e.chay("(()=>{const b=window.__b;b.isConnected&&b.dispatchEvent(new PointerEvent('pointerup',{bubbles:true,pointerId:9}));return 1})()"); await e.ngu(3500);
+  const s = await e.chay('JSON.stringify([greybox.ctx.game.where,Math.round(greybox.ctx.player?.oxygen??-1)])'); ghi(JSON.parse(s)[0] === 'trip' && JSON.parse(s)[1] > 340, 'giữ đủ thì đầy bình và bay ra', s); await anh('8-ra-lai');
+  const loi = await e.chay('__loi'); ghi(!loi.length, 'lỗi trang', JSON.stringify(loi).slice(0, 300));
+} catch (l) { ghi(false, 'dừng giữa chừng', l.message); } finally { clearTimeout(het); await e.dong(); }
+console.log(rot ? `RỚT ${rot}` : 'ĐẠT HẾT'); may.closeAllConnections(); may.close(); process.exit(rot ? 1 : 0);

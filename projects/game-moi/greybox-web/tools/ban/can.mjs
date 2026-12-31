@@ -1,0 +1,19 @@
+import { createServer } from 'node:http'; import { readFileSync, existsSync, writeFileSync } from 'node:fs'; import { join, extname, resolve } from 'node:path'; import { pathToFileURL } from 'node:url';
+const goi = resolve(process.argv[2]), ra = resolve(process.argv[3]); const { moEdge } = await import(pathToFileURL(resolve(process.argv[4])).href);
+const K = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png' };
+const may = createServer((q, s) => { const p = decodeURIComponent(q.url.split('?')[0]); const f = join(goi, p === '/' ? 'index.html' : p); if (!existsSync(f)) { s.writeHead(404); s.end(); return; } s.writeHead(200, { 'content-type': K[extname(f)] ?? 'application/octet-stream' }); s.end(readFileSync(f)); });
+await new Promise((r) => { may.listen(0, '127.0.0.1', r); }); const e = await moEdge(1920, 1080); const het = setTimeout(() => { console.log('HẾT GIỜ'); e.dong(); process.exit(2); }, 70000);
+try { await e.lenh('Page.enable'); await e.lenh('Emulation.setDeviceMetricsOverride', { width: 750, height: 260, deviceScaleFactor: 2, mobile: true }); await e.lenh('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
+  await e.toi(`http://127.0.0.1:${may.address().port}/`); for (let i = 0; i < 150 && !(await e.chay("!!window.greybox?.ctx?.c1 && !document.getElementById('tai')").catch(() => 0)); i++) await e.ngu(200);
+  let rot=0; const ghi=(d,t,x='')=>{if(!d)rot++;console.log(d?'ĐẠT':'RỚT',t,x)};
+  const cham=(loai,x,y)=>e.lenh('Input.dispatchTouchEvent',{type:loai,touchPoints:loai==='touchEnd'?[]:[{x,y}]});
+  ghi(await e.chay("document.title")==='The Novent','tên web');
+  const bam=async(chu)=>{const c=await e.chay(`(()=>{const b=[...document.querySelectorAll('button')].filter((b)=>b.getClientRects().length).find((b)=>b.textContent.trim().startsWith('${chu}'));if(!b)return 0;const r=b.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]})()`);if(!c)return false;await cham('touchStart',...c);await cham('touchEnd');await e.ngu(600);return true};
+  for(let i=0;i<30&&!(await bam('Cài đặt'));i++)await e.ngu(300); await bam('Điều');
+  const nut=()=>e.chay("(()=>{const h=[...document.querySelectorAll('.hang')].find((x)=>x.textContent.includes('Cần điều khiển'));if(!h)return null;h.scrollIntoView({block:'center'});const b=[...h.querySelectorAll('button')].at(-1).getBoundingClientRect();return {chu:h.innerText.replace(/\\n/g,' '),x:b.x+b.width/2,y:b.y+b.height/2}})()");
+  let o=await nut(); ghi(o&&/Theo tay/.test(o.chu),'mặc định Theo tay',o?.chu); await cham('touchStart',o.x,o.y);await cham('touchEnd');await e.ngu(400);o=await nut();ghi(/Cố định/.test(o.chu),'đổi sang Cố định',o.chu);writeFileSync(join(ra,'can-cai-dat.png'),await e.chup());
+  await e.chay("(async()=>{const G=await import('/src/game/index.mjs');const c=greybox.ctx;G.choiMoi(c,{seed:7});c.game.flags.canh=[];c.events.emit('game:changed',{});const r=G.xuatPhat(c);return r.ok})()"); await e.ngu(4500); await e.chay("(()=>{[...document.querySelectorAll('.ui-x')].find((x)=>x.getClientRects().length)?.click();return 1})()"); await e.ngu(500);
+  const de=()=>e.chay("(()=>{const r=document.querySelector('.dt .dt-can:not(.phai)').getBoundingClientRect();return [Math.round(r.x+r.width/2),Math.round(r.y+r.height/2)]})()"); const nghi=await de(); const x0=await e.chay('greybox.ctx.player.x');
+  await cham('touchStart',nghi[0]+30,nghi[1]);await cham('touchMove',nghi[0]+130,nghi[1]);await e.ngu(700);const giu=await de();writeFileSync(join(ra,'can-co-dinh.png'),await e.chup());const x1=await e.chay('greybox.ctx.player.x');await cham('touchEnd');
+  ghi(String(nghi)===String(giu),'đế đứng yên khi kéo quá hành trình',nghi+' '+giu);ghi(Math.abs(x1-x0)>0.3,'người có bay',(x1-x0).toFixed(2));console.log(rot?'RỚT '+rot:'ĐẠT HẾT');
+} finally { clearTimeout(het); await e.dong(); may.closeAllConnections(); may.close(); }

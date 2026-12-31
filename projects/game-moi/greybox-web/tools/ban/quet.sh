@@ -1,0 +1,4 @@
+# quet.sh <gom>: nội dung không nên để người ngoài nhóm đọc. Bỏ base64 (dòng quá dài khớp giữa chuỗi mã hóa)
+cd "$1"; F=$(find . -type f \( -name '*.mjs' -o -name '*.json' -o -name '*.html' -o -name '*.css' -o -name '*.js' \) ! -path './thu-vien/*' ! -path './anh/canh/*' ! -path './anh/nho/*' ! -path './am-thanh/bo-*')
+K=$(grep -InoiE "[a-z0-9._-]+@[a-z0-9-]+\.[a-z]{2,}|huycv|ahy18|huyhao|ikame|C:[/\\\\]Users|onedrive|sk-[a-z0-9]{10,}|api[_-]?key|password|local_[0-9a-f]{8}" $F | cut -c1-160); [ -z "$K" ] && echo "ĐẠT quét nội dung" || { echo "RỚT"; echo "$K"; }
+T=$(find . -type f -path '*trum-3d*' | sort | tr '\n' ' '); [ "$T" = "./anh/trum-3d.json ./src/trum-3d/noi.mjs " ] && echo "ĐẠT trum-3d đúng hai file (DECISIONS 1ed061c2)" || echo "RỚT trum-3d: $T"; N=$(find . -type f | wc -l); [ $N -le 512 ] || echo "RỚT quá 512 file: $N"; find . -type f | wc -l; du -sm . | cut -f1
