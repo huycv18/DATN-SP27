@@ -20,7 +20,8 @@ Giấy phép đọc trên trang freesound ngày 2026-12-31, chưa tải, chưa n
 
 | Thiếu | Cảnh | Đang thay bằng | Link (CC0) | Dung lượng |
 |---|---|---|---|---|
-| Còi báo động | 3 | Chỉ có nhạc dồn | https://freesound.org/s/420661/ , https://freesound.org/s/420650/ , https://freesound.org/s/350508/ | 2,6 MB, 4,1 MB, 4,8 MB (Kinoton, tổng hợp bằng dao động) |
-| Ù tai sau nổ | 4 | Đuôi vang của vụ nổ | https://freesound.org/s/210533/ | 8,2 MB (mới xác nhận được một) |
-| Bước chân sàn kim loại | 8 | Hai tiếng gõ kim loại nhỏ | https://freesound.org/s/398937/ | 3,5 MB (mới xác nhận được một) |
+| Còi báo động | 3 | Tự tạo (hú lên xuống), chồng trên nhạc và tiếng máy thật | https://freesound.org/s/420661/ , https://freesound.org/s/420650/ , https://freesound.org/s/350508/ | 2,6 MB, 4,1 MB, 4,8 MB (Kinoton, cũng là tiếng tổng hợp) |
+| Ù tai sau nổ | 4 | Tự tạo (hai nốt cao), chồng trên đuôi vang của vụ nổ | https://freesound.org/s/210533/ | 8,2 MB (mới xác nhận được một) |
+| Giai điệu chủ đề một nhạc cụ | 1, 8 | Tự tạo (dây gảy), chồng trên nhạc và tiếng thật | Chưa tìm | |
+| Bước chân sàn kim loại | 8 | Tiếng va kim loại thật, hạ cao độ | https://freesound.org/s/398937/ | 3,5 MB (mới xác nhận được một) |
 | Khí phụt, nắp kén | 1, 8 | Lửa đẩy lọc cao, tiếng cửa đổi cao độ | https://freesound.org/s/234782/ , https://freesound.org/s/457294/ | 254 KB, 1,5 MB |
