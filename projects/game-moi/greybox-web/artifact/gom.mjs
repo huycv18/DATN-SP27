@@ -75,7 +75,6 @@ for (const p of code) {
   if (p === 'src/main.mjs') chu = thay(chu, "'../ban-giao/art/map-dang-a-ten.json'", "'du-lieu/map-dang-a-ten.json'");
   if (p === 'src/main.mjs') chu = thay(chu, 'const GOI_CANH = false;', 'const GOI_CANH = true;');
   if (p === 'src/ui/phim-mo-dau.mjs') chu = thay(chu, 'const GOI_PHIM = false;', 'const GOI_PHIM = true;');
-  if (p === 'src/data/phim-mo-dau.mjs' && process.argv.includes('--phim')) chu = thay(chu, 'export const BAT = false;', 'export const BAT = true;');
   if (p === 'src/data/chuong-1.mjs') { // bộ số luôn đọc đủ một lượt nên dồn vào một file
     chu = thay(chu, "new URL('../../../config/chuong-1/', import.meta.url)", "fetch(new URL('../../du-lieu/chuong-1.json', import.meta.url), { cache: 'no-store' }).then((r) => { if (!r.ok) throw new Error(`Không đọc được bộ số (${r.status})`); return r.json(); })");
     chu = thay(chu, 'doc = docMacDinh', 'doc = async (ten) => (await GOC)[ten]');
@@ -94,9 +93,9 @@ for (const p of code) {
 // three.js chỉ bỏ chú thích và khoảng trắng, giấy phép MIT giữ ở đầu mỗi file
 for (const p of readdirSync(join(WEB, 'thu-vien')).filter((t) => t.endsWith('.js'))) ghi(`thu-vien/${p}`, rutGon(doc(WEB, 'thu-vien', p)));
 ghi('modules.json', JSON.stringify([...MODULE_ORDER.filter((n) => code.includes(`src/${n}/index.mjs`)), 'tools']));
-// Phim mở đầu (GD-207): cờ tắt thì gói không có hình, tiếng và giọng phim. --phim: đóng bản chạy thử có bật phim.
+// Phim mở đầu (GD-207): cờ BAT tắt thì gói không có hình, tiếng và giọng phim.
 const phim = await import('../src/data/phim-mo-dau.mjs');
-const coPhim = phim.BAT || process.argv.includes('--phim');
+const coPhim = phim.BAT;
 if (coPhim) ghi('am-thanh/phim-am.json', doc(WEB, 'am-thanh', 'phim-am.json'));
 for (const p of readdirSync(join(WEB, 'am-thanh')).filter((t) => /^bo-.+\.json$/.test(t))) {
   let chu = doc(WEB, 'am-thanh', p);

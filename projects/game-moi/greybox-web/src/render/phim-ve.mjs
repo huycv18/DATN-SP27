@@ -57,7 +57,7 @@ canh4.may = (t, yen) => { // máy quay: lùi giật lúc nổ, đứng im, cuố
 };
 canh4.sau = (g, t) => { phu(g, '#FFF4DC', 1 - doan(t, 0, 0.3)); phu(g, '#FFF4DC', 0.95 * doan(t, NO - 0.06, NO) * (1 - doan(t, NO + 0.08, NO + 0.6))); phu(g, '#0B0418', doan(t, 6.55, 7)); };
 
-// ---- Cảnh 6: vòi hãm lần lượt hỏng ----
+// ---- Cảnh 6: bộ hãm lần lượt hỏng ----
 // miệng vòi, cỡ tia, lúc bắt đầu khạc, lúc tắt hẳn
 const VOI = [[[150, 339], [146, 366], 0.22, 0.95, 1.85], [[396, 325], [390, 377], 0.46, 1.75, 2.75], [[750, 330], [747, 394], 0.62, 2.65, 3.7]], TAM = [560, 1330];
 function tia(g, A, x, y, s, r, t, khac, tat, i) {

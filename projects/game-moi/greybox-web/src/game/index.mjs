@@ -340,7 +340,7 @@ export function sua(ctx, id) {
   if (id === 'KH05') xepCanh(g, 'sua-KH05');
   if (id === 'KH04') {
     datMoc(ctx, 'C1.2');
-    if (g.phase !== 'sleep') g.phase = 'evening'; // T9b: sửa vòi hãm tốn cả buổi, tối đó Tikko ghé
+    if (g.phase !== 'sleep') g.phase = 'evening'; // T9b: sửa bộ hãm tốn cả buổi, tối đó Tikko ghé
   }
   if (id === 'KH05') datMoc(ctx, 'C1.5');
   if (g.rooms.KH06 && g.rooms.KH07) datMoc(ctx, 'C1.7');

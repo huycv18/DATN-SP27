@@ -52,8 +52,8 @@ test('mạng treo: giữ khung cuối, quá hạn thì bỏ cả phim', () => {
   assert.equal(m.het, true);
 });
 
-test('cờ tắt mặc định, chỉ Thế giới mới mở phim, trước cảnh tỉnh dậy', () => {
-  assert.equal(BAT, false);
+test('cờ bật (bản 163), chỉ Thế giới mới mở phim, trước cảnh tỉnh dậy', () => {
+  assert.equal(BAT, true);
   const ctx = { game: {} };
   assert.equal(moHinhTram(ctx, { canhMo: true, phimMo: true }, {}).loai, 'phim');
   assert.equal(moHinhTram(ctx, { canhMo: true, phimMo: false }, {}).loai, 'tinhday');

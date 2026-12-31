@@ -2,7 +2,7 @@
 // Kịch bản: ban-giao/playtest-161/phim-ban-2.md. Mốc tiếng: art/C/47-phim-mo-dau/README.md.
 
 /** Cờ phim. TẮT tới khi Lead xem bản chạy thử. Thử: thêm ?phim=1 vào địa chỉ, hay đóng gói với --phim. Tắt thì gom.mjs không chép hình và giọng phim. */
-export const BAT = false;
+export const BAT = true;
 
 /** Cỡ chữ phụ đề theo màn thật: 2,2% chiều cao (PROTOTYPE, chỉnh ở đây), không nhỏ hơn 11 px. */
 export const CO_PHU_DE = 'max(11px, 2.2vh)';
