@@ -12,7 +12,7 @@ Phiên nào đọc file này cũng làm tiếp được ngay, kể cả ở tài
 - Remote Control chỉ bật ở GDM, Tech Lead, Art Lead. Lead dùng điện thoại.
 - Đã nhận: U-006, U-005, một phần U-101, U-007 phần ảnh (tag `web-164`, chỉ có trên máy này), bảng kê U-307, GLB Việt.
 - 22:45, Claude 72%, đang tiết kiệm: không Dev Claude nào chạy. Bốn nhân vật 3D đã vào nhánh chung. Nhánh chung `35bb025`, submodule asset ở nhánh local `feat/web-164-paintings`. Đã gộp U-102, 103, 106, 107, 108, 301, 401, phần Việt của U-302, bốn cảnh U-307.
-- 23:10, Claude 83%. Codex đã viết xong, GDM đã đọc và biên dịch 0 hỏng, chưa chạy test, chưa commit: U-111 (`F:/wt/u111`, Tech Lead đang soát), sửa U-401 (`F:/wt/u401s`, phải chạy cả PlayMode), U-114 (`F:/wt/u114`, xem lại thời gian phiên bán vì tàu đậu thêm 1 giây). Báo cáo ở `hang-cho/xong/`.
+- 23:20, Claude 83%. U-111 và ba lỗi U-401 đã gộp (EditMode 1423, PlayMode 4, bot 6/6, theo Tech Lead). Còn chờ soát: U-114 (`F:/wt/u114`), biên dịch 0 hỏng, chưa chạy test, xem lại thời gian phiên bán vì tàu đậu thêm 1 giây.
 - Codex đang làm U-109, rồi U-104, mỗi gói một worktree `F:/wt/<mã>`. Codex không commit. Tech Lead soát, sinh .meta, chạy test, commit, gộp.
 - 00:51 (Claude làm mới): Tech Lead mở lại Dev 3 làm U-105, rồi U-110, U-112.
 - Đề: `projects/game-moi/briefs/unity-dot-2.md`. Mã và GDD web 164 để tra: `the-novent-luu-tru/web-164-ma`.
