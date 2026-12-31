@@ -70,7 +70,7 @@ Quyền chạy lệnh, hộp xin phép và chế độ tự động là do Lead 
 | `gdd-review`, `gdd-sheet-sync` | Soát GDD, dán và đối chiếu Google Sheet | Repo | gd-qa, vai giữ tab |
 | `iartgame`, `tach-nen-icon` | Khung phòng Art, tách nền | Repo | Art Lead |
 | `gd-department`, `kickoff-game`, `gdd-v1`, `gdd-v05`, `playtest`, `retro`, `level-forge` | Vận hành phòng, `gdd-v05` và `level-forge` không dùng cho game này | Repo | GDM |
-| `ahy-ux-ui-game` | UX, UI game PC | `~/.claude/skills` trên máy, chép 2026-12-31 | gd-ux, Art Lead |
+| `ahy-ux-ui-game` | UX, UI game PC | Repo, thêm 2026-12-31 | gd-ux, Art Lead |
 | `istudio` | Bộ máy studio, Lead chọn không dựng, giữ để tra | `~/.claude/skills` trên máy, chép 2026-12-31 | GDM |
 | `ponytail` | Làm gọn code, đang bật mức full | Plugin trên máy `~/.claude/plugins` | Mọi phiên code |
 | `computer-use`, điều khiển trình duyệt | Thao tác app và web trên máy | Có sẵn của app Claude | GDM, khi Lead cho |
