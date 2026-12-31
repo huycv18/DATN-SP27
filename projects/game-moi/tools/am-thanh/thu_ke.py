@@ -23,7 +23,7 @@ SO_LUOT = 6
 MAU = [
     ('nam Bắc trầm, kể chuyện', 'Thiện Minh', 3.3, 0, -44, .07, .8),
     ('nữ Bắc, nhẹ và gần', 'Ngọc Linh', 3.2, 0, -42, .08, .85),
-    ('nam Bắc hạ giọng, rất chậm', 'Thanh Bình', 2.8, -2, -40, .11, .7),
+    ('nam Bắc hạ hai nửa cung, phòng vang hơn', 'Thanh Bình', 2.8, -2, -40, .11, .7),
     ('nam Nam, đọc truyện', 'Đức Trí', 3.4, 0, -44, .07, .9),
 ]
 DAU = 'Trúc Ly'  # giọng đọc số trước mỗi mẫu
@@ -96,8 +96,8 @@ def ghi(ra, ten, x):
 
 
 def lang(x):
-    """Các khoảng dưới -35 dB so đỉnh (hơi thở tính là lặng) dài từ 0,7 giây, không kể đầu và cuối."""
-    co = np.flatnonzero(maximum_filter1d(np.abs(x), SR // 50) > np.abs(x).max() * .018)
+    """Các khoảng dưới -26 dB so đỉnh (hơi thở tính là lặng) dài từ 0,7 giây, không kể đầu và cuối."""
+    co = np.flatnonzero(maximum_filter1d(np.abs(x), SR // 50) > np.abs(x).max() * .05)
     return ', '.join(f'{k / SR:.1f}' for k in np.diff(co) if k >= .7 * SR)
 
 
