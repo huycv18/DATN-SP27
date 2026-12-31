@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Novent</title>
 <style>
-  @font-face { font-family: Montserrat; font-weight: 100 900; font-display: block; src: url(phong/montserrat.woff) format("woff"); } :root { --den: #000; --chu: #EAF1FF; --loi: #5a2020; --cam: #F26B1D; --nga: #F3EFE6; --lot: rgba(18,18,54,.78); --vien: #7C8AC4; font-family: Montserrat, "Segoe UI", Arial, sans-serif; }
+  @font-face { font-family: Montserrat; font-weight: 100 900; font-display: block; src: url(phong/montserrat.woff) format("woff"); } :root { --den: #000; --tai: #0E081A; --chu: #EAF1FF; --loi: #5a2020; --cam: #F26B1D; --nga: #F3EFE6; --lot: rgba(18,18,54,.78); --vien: #7C8AC4; font-family: Montserrat, "Segoe UI", Arial, sans-serif; }
   html, body { margin: 0; height: 100%; overflow: hidden; background: var(--den); color: var(--chu); }
   #khung { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
   /* --ti: tỉ lệ khung, ui/khung.mjs đặt. Phải là một số, không phải phép chia, vì var() thay chữ vào calc. */
@@ -20,7 +20,7 @@
   #loi[hidden] { display: none; }
   /* Màn tải (GD-221): tranh phủ kín cửa sổ ở mọi cỡ, neo giữa vì trạm Ember nằm giữa tranh. Chữ, logo và thanh đặt theo khung nhìn thật, chừa vùng an toàn, không theo tranh.
      --u: một phần trăm bề ngang của khung 16:9 vừa trong cửa sổ, để chữ không phình trên màn rộng. Màu nền là màu giữa tranh, hình chưa về cũng không nháy. */
-  #tai { position: fixed; inset: 0; z-index: 45; overflow: hidden; container-type: size; background: #0C0719; transition: opacity .4s; }
+  #tai { position: fixed; inset: 0; z-index: 45; overflow: hidden; container-type: size; background: var(--tai); transition: opacity .4s; }
   #tai.mo { opacity: 0; }
   #tai .tranh { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
   #tai .khung { --u: min(1cqw, 1.7777778cqh); position: absolute; inset: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
