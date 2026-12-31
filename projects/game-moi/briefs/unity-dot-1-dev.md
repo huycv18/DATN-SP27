@@ -88,3 +88,12 @@ Kết quả U-301 trong Editor: dựng không lỗi, EditMode 1383 đạt. Cỡ,
 6. Lò xo, ghim bàn chân, ngạt, răng cưa ở viền: để phần hai.
 
 Bổ sung cho mục 3: phòng ngả cam là lỗi chung ở `LightMap`, đã sửa ở nhánh chung `fix/room-light-tint`. Gộp `feat/web-164-port` vào rồi mới chỉnh sáng cho người. Xong thì bỏ hẳn đường vẽ 2D của Việt, không để hai người chồng lên nhau.
+
+## Dev 1: ba người còn lại
+
+U-302 phần một đạt và đã gộp (`35bb025`): Việt 3D chạy ở trạm, chuyến bay, cảng. Ảnh `gan.png`, `u302.png` ở `C:/Users/AHy/the-novent-luu-tru/anh-unity/u301/`. Mục ánh sáng: đồng ý, theo web, người không tối theo phòng.
+
+1. Cho bộ dựng nhận bốn người: Việt, Jonas, Mei, Niamh. GLB ở `C:/Users/AHy/the-novent-luu-tru/glb-<tên>-164/`, đọc file ghi chú trong đó. Một menu dựng đủ bốn, một công tắc về 2D cho cả bốn. Đổi tên menu và lớp cho hết chữ `Viet` ở phần dùng chung.
+2. Dụng cụ dùng chung một bộ, không chép bốn lần, nếu GLB dụng cụ giống nhau.
+3. Người nào thiếu clip mà người khác có thì báo, không tự chế.
+4. Chưa làm phần hai (lò xo, ghim chân, ngạt, răng cưa viền). Hạn mức Claude đã qua 70%, làm gọn, xong thì dừng.

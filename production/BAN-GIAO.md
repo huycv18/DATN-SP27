@@ -20,11 +20,11 @@ Phiên nào đọc file này cũng làm tiếp được ngay, kể cả ở tài
 
 ## Tech Lead
 
-- Nhánh chung `feat/web-164-port` ở `0022c46`: EditMode 1384 đạt, 0 trượt. Bot 6/6 ở `b294763`, sau đó chỉ thêm hình và mẫu 3D. Đã có U-102, 103, 106, 107, 108, U-401, 10 file của U-101, bốn cảnh vẽ mới của U-307, mẫu thử U-301. Chưa push. Submodule asset trỏ tới nhánh `feat/web-164-paintings` chỉ có trên máy này: khi được push thì đẩy submodule trước.
+- Nhánh chung `feat/web-164-port` ở `35bb025`: EditMode 1384 đạt, 0 trượt. Bot 6/6 ở `b294763`, sau đó chỉ thêm hình và mẫu 3D. Đã có U-102, 103, 106, 107, 108, U-401, 10 file của U-101, bốn cảnh vẽ mới của U-307, U-301, U-302 phần một (Việt 3D trong game thật). Chưa push. Submodule asset trỏ tới nhánh `feat/web-164-paintings` chỉ có trên máy này: khi được push thì đẩy submodule trước.
 - Bot hết chương ở ngày 5 tới 7, trước U-108 là 4 tới 5, vì bot giữ Quặng cho giá sửa phòng cũ nên bỏ trống vài tối. Đo lại sau U-110, chưa sửa số.
-- U-301 đạt: Việt 3D che khuất đúng với tranh 2D. Ảnh ở `C:/Users/AHy/the-novent-luu-tru/anh-unity/u301/`. Dựng lại mẫu: menu Novent > Art > Build Viet 3D (trial), phần sinh ra nằm ngoài git.
-- Đang chạy: Dev 1 làm U-302 phần một (`F:/wt/u301`). Hàng chờ Codex: U-111 (`u111`, GDM đọc báo cáo trước), U-401 sửa ba lỗi (`u401s`), U-114 (`u114`, file 60). Codex không commit: Tech Lead soát, sinh .meta, test rồi commit.
-- Tiếp theo: U-105 cho Dev 3 (cỡ L, mở sau khi khung 5 giờ làm mới), rồi U-110, U-109, U-104, U-112. U-307 còn: hình khác nhập theo gói, 50 hình cũ của bốn cảnh không ai dùng nhưng chưa xóa (chờ Lead), cửa tròn ở bến là U-202, trụ kính nam ở bến mất khi chép `BeltShape`.
+- U-301 đạt: Việt 3D che khuất đúng với tranh 2D. Ảnh ở `C:/Users/AHy/the-novent-luu-tru/anh-unity/u301/`. Dựng lại mẫu: menu Novent > Art > Build Viet 3D (trial), kết quả nằm trong submodule asset. Công tắc về 2D: Novent > Art > Viet 3D In Game.
+- Đang chạy: Dev 1 làm Jonas, Mei, Niamh 3D (`F:/wt/u301`). Hàng chờ Codex: U-111 (`u111`, GDM đọc báo cáo trước), U-401 sửa ba lỗi (`u401s`), U-114 (`u114`, file 60). Codex không commit: Tech Lead soát, sinh .meta, test rồi commit.
+- Tiếp theo: U-105 cho Dev 3 (cỡ L, mở sau 00:50 ngày 2027-01-01, lúc khung 5 giờ làm mới. 22:44 đã dùng 72%), rồi U-110, U-109, U-104, U-112. U-307 còn: hình khác nhập theo gói, 50 hình cũ của bốn cảnh không ai dùng nhưng chưa xóa (chờ Lead), cửa tròn ở bến là U-202, trụ kính nam ở bến mất khi chép `BeltShape`.
 - Đề Dev: `projects/game-moi/briefs/unity-dot-1-dev.md`. Mỗi gói một worktree `F:/wt/<việc>`, chỉ Tech Lead ra lệnh cho Editor.
 - Soát một nhánh: đọc diff, so mã web 164, `git merge` ở `F:/The-Novent`, rồi `bash projects/game-moi/tools/unity/chay-test.sh edit`, đổi luật thì thêm `bot`, đổi mạng thì thêm `play`. Trượt thì lùi việc gộp, không để nhánh chung đỏ.
 - Dev kiểm biên dịch không cần Unity: `tools/unity/bien-dich.py F:/wt/<việc>`. Số và map: `tools/xuat-unity.mjs`, `--kiem` để xem còn lệch gì.
