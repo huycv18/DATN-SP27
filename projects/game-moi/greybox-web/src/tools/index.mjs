@@ -23,6 +23,7 @@ import { taoThanh, veDich, laMayTinh } from '../ui/chi-dan.mjs';
 import { portCamera } from '../render/cang.mjs';
 import { oHud } from '../render/nhan.mjs';
 import * as game from '../game/index.mjs';
+import { BAT as BAT_PHIM } from '../data/phim-mo-dau.mjs';
 import { xuatChuyen, tenFile, ghiHoiHuong } from '../metrics/index.mjs';
 import { soDaDoi, datSo } from '../params/index.mjs';
 
@@ -50,7 +51,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
     suong: null, suongCanh: {}, anh: null, anhVat: null, doPhanGiai: DO_PHAN_GIAI, mapCu: null,
     mapChon: { layout: 'fallback', seed: null }, mapNhap: { layout: 'fallback', seed: 1 },
     // Chế độ Chơi: màn mở đầu, màn trạm.
-    man: null, moDau: false, hoiGhiDe: false, xemKetQua: false, cargo: false, tamDung: false, hoiBo: false, loi: null, menu: null, hoiMo: false, xemBaoCao: false, cargoUi: {}, canhMo: false, cau: 0, caiDat: false,
+    man: null, moDau: false, hoiGhiDe: false, xemKetQua: false, cargo: false, tamDung: false, hoiBo: false, loi: null, menu: null, hoiMo: false, xemBaoCao: false, cargoUi: {}, canhMo: false, phimMo: false, cau: 0, caiDat: false,
     // Màn con ở trạm và các lựa chọn trên đó.
     phong: null, oChon: null, giuChon: null, khoUi: {}, xuong: {}, shopChon: null, soTay: {},
     nhan: null, lucNhan: -99, lucCham: -99, daTai: new Set(), soChuyen: 0,
@@ -297,7 +298,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
     }
   } catch { console.warn('Trình duyệt chặn localStorage: chơi được nhưng không lưu qua lần tải lại'); }
   const veTrang = () => Object.assign(trang, {
-    moDau: false, hoiGhiDe: false, xemKetQua: false, cargo: false, tamDung: false, hoiBo: false, loi: null, menu: null, hoiMo: false, xemBaoCao: false, cargoUi: {}, canhMo: false, cau: 0, caiDat: false,
+    moDau: false, hoiGhiDe: false, xemKetQua: false, cargo: false, tamDung: false, hoiBo: false, loi: null, menu: null, hoiMo: false, xemBaoCao: false, cargoUi: {}, canhMo: false, phimMo: false, cau: 0, caiDat: false,
     phong: null, oChon: null, giuChon: null, khoUi: {}, xuong: {}, shopChon: null, soTay: {},
   });
   const vaoChoi = (r) => {
@@ -629,6 +630,8 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
 
   // Địa chỉ ?map= và ?xem=map vào thẳng Bay thử. ?choi=1 vào thẳng chế độ Chơi.
   const hoi = new URLSearchParams(cua.location?.search ?? '');
+  // Phim mở đầu (GD-207): chỉ chiếu cho người bấm Thế giới mới, sau cờ BAT hay ?phim=1.
+  viec.coPhim = BAT_PHIM || hoi.has('phim');
   if (coGame && cua.location && !tuDiaChi && hoi.get('xem') !== 'map') {
     const thang = hoi.get('choi') === '1';
     trang.moDau = !thang;

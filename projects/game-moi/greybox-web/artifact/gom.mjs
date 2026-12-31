@@ -74,6 +74,8 @@ for (const p of code) {
   if (p === 'src/main.mjs') for (const t of ['greybox-map', 'map-dang-a']) chu = thay(chu, `'../ban-giao/greybox-web/${t}.json'`, `'du-lieu/${t}.json'`);
   if (p === 'src/main.mjs') chu = thay(chu, "'../ban-giao/art/map-dang-a-ten.json'", "'du-lieu/map-dang-a-ten.json'");
   if (p === 'src/main.mjs') chu = thay(chu, 'const GOI_CANH = false;', 'const GOI_CANH = true;');
+  if (p === 'src/ui/phim-mo-dau.mjs') chu = thay(chu, 'const GOI_PHIM = false;', 'const GOI_PHIM = true;');
+  if (p === 'src/data/phim-mo-dau.mjs' && process.argv.includes('--phim')) chu = thay(chu, 'export const BAT = false;', 'export const BAT = true;');
   if (p === 'src/data/chuong-1.mjs') { // bộ số luôn đọc đủ một lượt nên dồn vào một file
     chu = thay(chu, "new URL('../../../config/chuong-1/', import.meta.url)", "fetch(new URL('../../du-lieu/chuong-1.json', import.meta.url), { cache: 'no-store' }).then((r) => { if (!r.ok) throw new Error(`Không đọc được bộ số (${r.status})`); return r.json(); })");
     chu = thay(chu, 'doc = docMacDinh', 'doc = async (ten) => (await GOC)[ten]');
@@ -93,6 +95,9 @@ for (const p of code) {
 for (const p of readdirSync(join(WEB, 'thu-vien')).filter((t) => t.endsWith('.js'))) ghi(`thu-vien/${p}`, rutGon(doc(WEB, 'thu-vien', p)));
 ghi('modules.json', JSON.stringify([...MODULE_ORDER.filter((n) => code.includes(`src/${n}/index.mjs`)), 'tools']));
 for (const p of readdirSync(join(WEB, 'am-thanh')).filter((t) => /^bo-.+\.json$/.test(t))) ghi(`am-thanh/${p}`, doc(WEB, 'am-thanh', p));
+// Phim mở đầu (GD-207): cờ tắt thì gói không có hình và giọng phim. --phim: đóng bản chạy thử có bật phim.
+const coPhim = (await import('../src/data/phim-mo-dau.mjs')).BAT || process.argv.includes('--phim');
+if (coPhim) ghi('am-thanh/phim-giong.json', doc(WEB, 'am-thanh/phim-giong.json'));
 
 // Dữ liệu
 for (const t of ['greybox-map', 'map-dang-a']) ghi(`du-lieu/${t}.json`, JSON.stringify(JSON.parse(doc(GAME, `ban-giao/greybox-web/${t}.json`))));
@@ -122,6 +127,11 @@ for (const ten of new Set([LOGO, ...MENU, ...(bangAnh.match(/[^"\\]+\.(?:png|web
   file.push(`anh/${ten}`);
 }
 for (const [canh, hinh] of Object.entries(goiCanh)) ghi(`anh/canh/${canh}.json`, JSON.stringify(hinh));
+if (coPhim) {
+  const { CANH } = await import('../src/render/phim-ve.mjs');
+  const daCo = new Set();
+  for (const [k, c] of Object.entries(CANH)) ghi(`anh/phim-${k}.json`, JSON.stringify(Object.fromEntries(c.anh.filter((t) => !daCo.has(t) && daCo.add(t)).map((t) => [t, nhung(`phim/${t}.webp`)]))));
+}
 
 // Hình phủ nhân vật 3D và hình 2D dự phòng, tên cố định theo người và bộ đồ
 const nguoi = readdirSync(join(WEB, 'anh/nhan-vat')).filter((t) => /^((viet|niamh|jonas|mei)-(ngoai|tram)(-2d)?|[a-z]+-3d|ingrid-colle)\.webp$/.test(t));

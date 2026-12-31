@@ -24,13 +24,14 @@ const NGOAI = /^(SFX_(Thrust|Brake|Dash|Oxy|Player|Mine|Tether|Capture|Stasis|Ri
 const GIONG = process.argv[2] === 'giong';
 const CHI_MOI = process.argv[2] === 'moi'; // giữ nguyên byte các file đã có trong gói, chỉ nén file mới
 const NHAC = process.argv[2] === 'nhac';
-const NGUON = new URL(GIONG ? 'goc/giong/' : NHAC ? 'goc/nhac/' : 'goc/', GOC);
-const TEN_RA = GIONG ? 'bo-giong.json' : NHAC ? 'nhac.json' : 'bo-am.json';
+const PHIM = process.argv[2] === 'phim'; // câu kể phim mở đầu (GD-207): gói riêng, tắt phim thì không đăng
+const NGUON = new URL(PHIM ? 'goc/phim-giong/' : GIONG ? 'goc/giong/' : NHAC ? 'goc/nhac/' : 'goc/', GOC);
+const TEN_RA = PHIM ? 'phim-giong.json' : GIONG ? 'bo-giong.json' : NHAC ? 'nhac.json' : 'bo-am.json';
 const NOI_RA = NHAC ? new URL('goc/', GOC) : RA;
 // Gói giọng: 3 MB từ GD-198 (thêm 43 câu khách VIP mà không nén lại giọng cũ), gói tải sau khi vào game.
-const TRAN = GIONG ? 3e6 : NHAC ? 16e6 : 4e6; // byte, mỗi gói
+const TRAN = PHIM ? 1e6 : GIONG ? 3e6 : NHAC ? 16e6 : 4e6; // byte, mỗi gói
 const BIT_RIENG = { AMB_Room_Storage: 40000 }; // ở 32000 mối nối vòng bị bậc
-const LANG_DAU = GIONG ? 300 : 10; // ms, giọng đọc được lấy hơi trước khi nói
+const LANG_DAU = GIONG || PHIM ? 300 : 10; // ms, giọng đọc được lấy hơi trước khi nói
 
 // ---- Vỏ Ogg ----
 const BANG = Uint32Array.from({ length: 256 }, (_, i) => { let c = i << 24; for (let k = 0; k < 8; k++) c = c & 0x80000000 ? (c << 1) ^ 0x04c11db7 : c << 1; return c >>> 0; });
@@ -113,13 +114,13 @@ async function so(ten, lap, le, chu) {
   return { kenh: r.numberOfChannels, mau: r.length, mong: a.length, giong: tot, tre, dinh: 20 * Math.log10(dinh), dau: daut / 48, noi };
 }`;
 
-const bang = GIONG
-  ? readdirSync(NGUON).filter((f) => /^VO_\w+\.wav$/.test(f)).sort().map((f) => ({ ten: f.slice(0, -4), lap: false, file: [{ ten: f.slice(0, -4) }] }))
+const bang = GIONG || PHIM
+  ? readdirSync(NGUON).filter((f) => /^(VO_\w+|intro\.k\d)\.wav$/.test(f)).sort().map((f) => ({ ten: f.slice(0, -4), lap: false, file: [{ ten: f.slice(0, -4) }] }))
   : JSON.parse(readFileSync(new URL('danh-sach.json', NHAC ? NGUON : GOC), 'utf8'));
 const LAI = new Set(GIONG ? process.argv[3]?.split(',') : []);
 const cu = new Map(CHI_MOI || GIONG ? [TEN_RA, 'bo-home.json', 'bo-ngoai.json'].filter((t) => existsSync(new URL(t, RA))).flatMap((t) => JSON.parse(readFileSync(new URL(t, RA), 'utf8')).am.flatMap((a) => a.file.map((f) => [f.ten, f]))).filter(([ten]) => !LAI.has(ten)) : []);
 const chu = createServer((req, res) => {
-  const m = /^\/goc\/([\w-]+)\.wav$/.exec(req.url);
+  const m = /^\/goc\/([\w.-]+)\.wav$/.exec(req.url);
   res.writeHead(200, { 'Content-Type': m ? 'audio/wav' : 'text/html; charset=utf-8' });
   res.end(m ? readFileSync(new URL(`${m[1]}.wav`, NGUON)) : `<!doctype html><script>${TRANG}</script>`);
 });
@@ -136,7 +137,7 @@ try {
       const co = cu.get(f.ten);
       if (co) { tong += Math.floor(co.am.length * 0.75); Object.assign(f, { dai: co.dai, am: co.am }); continue; }
       const kenh = readFileSync(new URL(`${f.ten}.wav`, NGUON)).readUInt16LE(22);
-      const g = await edge.chay(`nen(${JSON.stringify(f.ten)}, ${a.lap}, ${le}, ${BIT_RIENG[a.ten] ?? (GIONG ? BIT_GIONG : a.ten.startsWith('AMB_Room_') ? 32000 : BIT[kenh])})`);
+      const g = await edge.chay(`nen(${JSON.stringify(f.ten)}, ${a.lap}, ${le}, ${BIT_RIENG[a.ten] ?? (GIONG || PHIM ? BIT_GIONG : a.ten.startsWith('AMB_Room_') ? 32000 : BIT[kenh])})`);
       const ogg = dongOgg(Buffer.from(g.dau, 'base64'), g.goi.map((b) => Buffer.from(b, 'base64')), 960, g.n);
       const noi = ogg.toString('base64');
       const k = await edge.chay(`so(${JSON.stringify(f.ten)}, ${a.lap}, ${le}, ${JSON.stringify(noi)})`);

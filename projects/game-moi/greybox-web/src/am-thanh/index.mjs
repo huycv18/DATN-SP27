@@ -55,6 +55,7 @@ export function createAmThanh(ctx, {
   layGoiHome = () => fetch('am-thanh/bo-home.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
   layGoiNgoai = () => fetch('am-thanh/bo-ngoai.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
   layGiong = () => fetch('am-thanh/bo-giong.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+  layGiongPhim = () => fetch('am-thanh/phim-giong.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
   ngau = Math.random,
   taoNhac = (m) => createNhac({ ac: m.ac, dich: m.duongNhac, ngau }),
   truoc = Promise.resolve(), // xong thì mới tải, để file âm 3 MB không giành đường với hình Home
@@ -121,6 +122,16 @@ export function createAmThanh(ctx, {
     giai: async (b64) => ac.decodeAudioData(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)).buffer),
   });
 
+  // Phim mở đầu (GD-207): câu kể ở gói riêng, chỉ tải khi chiếu. ma null là im.
+  const giongPhim = createGiong({
+    may: () => may, gio: () => ac.currentTime, layGoi: layGiongPhim, ngau, cam: () => mucAm().giong === 0,
+    giai: async (b64) => ac.decodeAudioData(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)).buffer),
+  });
+  const tiengPhim = new Set();
+  const ngatPhim = () => { for (const id of tiengPhim) may?.ngat(id); tiengPhim.clear(); };
+  ctx.events.on('phim:tieng', ({ ma }) => { if (!ma) return ngatPhim(); tiengPhim.add(ma); may?.phat(ma); });
+  ctx.events.on('phim:giong', ({ ma }) => { if (may) giongPhim.nap().then(() => giongPhim.canh(ma ? [ma] : [])); });
+  ctx.events.on('phim:het', () => { ngatPhim(); if (may) giongPhim.nap().then(() => giongPhim.canh([])); });
   const noiO = () => ctx.game?.where ?? 'trip';
   const dangBay = () => noiO() === 'trip' && ctx.trip?.state === 'flying';
   const nghe = (ten, fn) => ctx.events.on(ten, (d) => { if (may && dangBay()) fn(d ?? {}); });
@@ -464,7 +475,7 @@ export function createAmThanh(ctx, {
     let lop;
     const cau = cauDangHien();
     if (!ctx.game) bai = 'menu';
-    else if (cau.includes(CANH['UI-05'][0].ma)) bai = null;
+    else if (cau.includes(CANH['UI-05'][0].ma) || ctx.phimMoDau) bai = null;
     else if (noiO() === 'port') {
       bai = 'cang';
       const tau = (ctx.trade?.docks ?? []).filter((d) => d.ship?.state === 'docking' || d.ship?.state === 'waiting').length;
@@ -502,7 +513,7 @@ export function createAmThanh(ctx, {
   let phongCu; let cuaLuc = -99; let hopCu = false; let banVe = { g: null, so: 0 };
   function capTram() {
     const noi = noiO();
-    const phong = ctx.game && noi === 'station' ? ctx.tram?.phong ?? null : undefined;
+    const phong = ctx.game && !ctx.phimMoDau && noi === 'station' ? ctx.tram?.phong ?? null : undefined;
     const gio = ctx.tick * DT;
     if (phong !== undefined && phongCu !== undefined && phong !== phongCu && Math.abs(gio - cuaLuc) >= CUA_CACH) {
       may.phat(phong ? 'SFX_Room_Door_Open' : 'SFX_Room_Door_Close', { muc: 0.5 });
@@ -514,7 +525,7 @@ export function createAmThanh(ctx, {
     cuaTron = moCua;
     const o = noi === 'port' ? 'KH07' : phong;
     for (const [p, ten] of Object.entries(NEN_PHONG)) {
-      const muc = ctx.game && p === o ? (dangNgu ? 0.3 : 1) : 0;
+      const muc = ctx.game && !ctx.phimMoDau && p === o ? (dangNgu ? 0.3 : 1) : 0;
       may.lap(ten, muc, { tau: 0.6 });
       may.lap(ten, muc, { tau: 0.6, khoa: `${ten}.2`, cao: 0.83 }); // hai lớp lệch chu kỳ cho khỏi nghe ra vòng 6 giây
     }
@@ -545,7 +556,7 @@ export function createAmThanh(ctx, {
 
     if (ctx.game) giong.nap(); // vào game rồi mới tải giọng, không làm chậm lúc mở trang
     // Gói ngoài không gian và Cinder tải khi đứng ở Cửa khí, hoặc đã ở ngoài (tiếp tục chuyến đang dở).
-    if (!coNgoai && (dangBay() || ctx.game?.where === 'trip' || ctx.tram?.phong === 'cuakhi')) {
+    if (!coNgoai && (ctx.phimMoDau || dangBay() || ctx.game?.where === 'trip' || ctx.tram?.phong === 'cuakhi')) {
       coNgoai = true;
       tai(truoc, layGoiNgoai).then((g) => g && may.nap(g));
     }
