@@ -6,7 +6,7 @@ import { MAU } from './mau.mjs';
 import { SCREEN_W, SCREEN_H } from '../core/camera.mjs';
 import { thayTrenMan, pxMay, vungAn } from '../render/nhan.mjs';
 import { choDau, oDauVe } from '../render/dau-ve.mjs';
-import { veKim } from './kim.mjs';
+import { veKim } from '../render/kim.mjs';
 
 /** Tách '{move} để bay' thành [{ phim }, 'chữ']. cham: lấy câu viết riêng cho màn chạm nếu có. */
 export function tachChu(ma, rieng = {}, cham = false) {
