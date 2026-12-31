@@ -83,7 +83,7 @@ STT	Task	Sub Task	Short Description	Ref	Phiên bản
 		Buồng ngủ đông và khu hồi sức	- Chức năng: Ngủ sang ngày, lưu. Nơi người được cứu tỉnh lại\n- Người phụ trách: Có sẵn\n- Đầu game: Hoạt động\n- Mở ở chương: 1		MVP
 		Cửa khí	- Chức năng: Xuất phát và về, nạp đầy Oxy khi cả nhóm kết thúc chuyến\n- Người phụ trách: Có sẵn\n- Đầu game: Hoạt động\n- Mở ở chương: 1		MVP
 		Kho	- Chức năng: Chỗ chứa chung, tìm và lọc đồ\n- Người phụ trách: Có sẵn\n- Đầu game: Hoạt động\n- Mở ở chương: 1		MVP
-		Khoang hãm xoay	- Chức năng: Sửa vòi hãm cho Ember hết xoay, việc sửa đầu tiên\n- Người phụ trách: Có sẵn\n- Đầu game: Hỏng\n- Mở ở chương: 1		MVP
+		Khoang hãm xoay	- Chức năng: Sửa bộ hãm cho Ember hết xoay, việc sửa đầu tiên\n- Người phụ trách: Có sẵn\n- Đầu game: Hỏng\n- Mở ở chương: 1		MVP
 		Xưởng	- Chức năng: Tinh chế, chế, nâng cấp\n- Người phụ trách: Kỹ sư\n- Đầu game: Hỏng\n- Mở ở chương: 1		MVP
 		Khoang liên lạc	- Chức năng: Shop, liên lạc, gọi tàu tới cảng\n- Người phụ trách: Thông dịch viên\n- Đầu game: Hỏng\n- Mở ở chương: 1		MVP
 		Cảng	- Chức năng: Chuẩn bị menu và Giờ giao thương. Fabricator, khu bảo trì, 3 dock\n- Người phụ trách: Thông dịch viên\n- Đầu game: Hỏng. Chạy tạm 1 dock từ khi sửa xong khoang hãm xoay\n- Mở ở chương: 1		MVP

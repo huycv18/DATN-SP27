@@ -294,7 +294,6 @@ async function main() {
   // Nhớ trạng thái trước bước cuối để vẽ nội suy.
   let prev = null;
   const manCho = khongHome || !mauCho ? () => false : createManCho({ mau: mauCho, con: (tu) => nong.dangCho(tu) + (ctx.render.stats.cho ? 1 : 0), phan: (tu) => hangGoi.tienDo(tu) });
-  let dangCho = false;
   // GD-207: hình cảnh đầu của phim chưa về thì phủ đúng màn chờ đó, qua một bản thứ hai cho khỏi lẫn với lúc ra vào.
   const choPhim = khongHome || !mauCho ? () => false : createManCho({ mau: mauCho.cloneNode(true), con: () => ctx.phimMoDau?.cho ?? 0 });
   let khungCho = 0; // số khung đã che
