@@ -25,13 +25,14 @@ const GIONG = process.argv[2] === 'giong';
 const CHI_MOI = process.argv[2] === 'moi'; // giữ nguyên byte các file đã có trong gói, chỉ nén file mới
 const NHAC = process.argv[2] === 'nhac';
 const PHIM = process.argv[2] === 'phim'; // câu kể phim mở đầu (GD-207): gói riêng, tắt phim thì không đăng
-const NGUON = new URL(PHIM ? 'goc/phim-giong/' : GIONG ? 'goc/giong/' : NHAC ? 'goc/nhac/' : 'goc/', GOC);
-const TEN_RA = PHIM ? 'phim-giong.json' : GIONG ? 'bo-giong.json' : NHAC ? 'nhac.json' : 'bo-am.json';
+const PHIM_AM = process.argv[2] === 'phimam'; // nhạc và tiếng riêng của phim, phim.py tạo
+const NGUON = new URL(PHIM_AM ? 'goc/phim/' : PHIM ? 'goc/phim-giong/' : GIONG ? 'goc/giong/' : NHAC ? 'goc/nhac/' : 'goc/', GOC);
+const TEN_RA = PHIM_AM ? 'phim-am.json' : PHIM ? 'phim-giong.json' : GIONG ? 'bo-giong.json' : NHAC ? 'nhac.json' : 'bo-am.json';
 const NOI_RA = NHAC ? new URL('goc/', GOC) : RA;
 // Gói giọng: 3 MB từ GD-198 (thêm 43 câu khách VIP mà không nén lại giọng cũ), gói tải sau khi vào game.
-const TRAN = PHIM ? 1e6 : GIONG ? 3e6 : NHAC ? 16e6 : 4e6; // byte, mỗi gói
+const TRAN = PHIM || PHIM_AM ? 1e6 : GIONG ? 3e6 : NHAC ? 16e6 : 4e6; // byte, mỗi gói
 const BIT_RIENG = { AMB_Room_Storage: 40000 }; // ở 32000 mối nối vòng bị bậc
-const LANG_DAU = GIONG || PHIM ? 300 : 10; // ms, giọng đọc được lấy hơi trước khi nói
+const LANG_DAU = PHIM_AM ? 400 : GIONG || PHIM ? 300 : 10; // ms, giọng đọc được lấy hơi trước khi nói
 
 // ---- Vỏ Ogg ----
 const BANG = Uint32Array.from({ length: 256 }, (_, i) => { let c = i << 24; for (let k = 0; k < 8; k++) c = c & 0x80000000 ? (c << 1) ^ 0x04c11db7 : c << 1; return c >>> 0; });
@@ -114,7 +115,9 @@ async function so(ten, lap, le, chu) {
   return { kenh: r.numberOfChannels, mau: r.length, mong: a.length, giong: tot, tre, dinh: 20 * Math.log10(dinh), dau: daut / 48, noi };
 }`;
 
-const bang = GIONG || PHIM
+const bang = PHIM_AM
+  ? readdirSync(NGUON).filter((f) => f.endsWith('.wav')).sort().map((f) => ({ ten: f.slice(0, -4), lap: false, file: [{ ten: f.slice(0, -4) }] }))
+  : GIONG || PHIM
   ? readdirSync(NGUON).filter((f) => /^(VO_\w+|intro\.k\d)\.wav$/.test(f)).sort().map((f) => ({ ten: f.slice(0, -4), lap: false, file: [{ ten: f.slice(0, -4) }] }))
   : JSON.parse(readFileSync(new URL('danh-sach.json', NHAC ? NGUON : GOC), 'utf8'));
 const LAI = new Set(GIONG ? process.argv[3]?.split(',') : []);
