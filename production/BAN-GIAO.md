@@ -4,14 +4,16 @@ Phiên nào đọc file này cũng làm tiếp được ngay, kể cả ở tài
 
 **Mở tiếp ở tài khoản mới:** làm theo `production/MO-LAI-PHIEN.md`, rồi đọc `production/TIEP-TUC.md`, file này, và `TRANG-THAI.md`. Khởi động lại hàng chờ: `python -B -X utf8 projects/game-moi/tools/dieu-phoi/hang_cho.py chay` (chạy nền, chỉ một bản chạy được cùng lúc).
 
-## GDM (2026-12-31 22:00)
+## GDM (2026-12-31 22:25)
 
 - Việc chính: chuyển game sang Unity, GD-223. Kế hoạch `projects/game-moi/ke-hoach-unity.md`, đề đang chạy `projects/game-moi/briefs/unity-dot-1.md`.
 - Bản làm việc: `F:/The-Novent`, nhánh `feat/web-164-port`, chỉ có trên máy này, chưa push. Bản trong OneDrive không dùng.
 - Lead cho chạy hết các chặng không cần duyệt. Vẫn hỏi Lead: push hay PR vào The-Novent, đổi luật LOCKED, xóa dữ liệu, tiêu tiền. Không phiên nào bấm hộp xin quyền thay Lead.
 - Remote Control chỉ bật ở GDM, Tech Lead, Art Lead. Lead dùng điện thoại.
 - Đã nhận: U-006, U-005, một phần U-101, U-007 phần ảnh (tag `web-164`, chỉ có trên máy này), bảng kê U-307, GLB Việt.
-- Đang chạy: đợt 2, đề `projects/game-moi/briefs/unity-dot-2.md`. Có báo thì kiểm bằng diff và test, tick vào kế hoạch, giao tiếp chặng 1.
+- 22:25: nhánh chung `b294763`, submodule asset ở nhánh local `feat/web-164-paintings`. Đã gộp U-102, 103, 106, 107, 108, 401 và bốn cảnh U-307. Dev 1 làm U-301. Codex lần lượt U-111 (`F:/wt/u111`), sửa U-401 (`F:/wt/u401s`), U-114 (`F:/wt/u114`): xong thì đọc `hang-cho/xong/`, rồi Tech Lead soát, chạy test, gộp. U-105 để sau 00:50.
+- Đề: `projects/game-moi/briefs/unity-dot-2.md`. Mã và GDD web 164 để tra: `the-novent-luu-tru/web-164-ma`.
+- Chờ Lead: cho xóa 50 hình cũ của bốn cảnh trong submodule asset (không ai dùng) hay để lại.
 - Bảng luật đổi 130 tới 164 do Gemini lập (`hang-cho/xong/20-gemini-chenh-1` tới `-3`): đã soát hết, phần thiếu đã vào kế hoạch (U-114, U-210, thêm ý ở U-108, 110, 111, 205, 306).
 - Lead dặn 2026-12-31: thấy Hào có commit mới thì lấy xuống. Fetch `F:/The-Novent` và submodule mỗi lần mở phiên và trước mỗi cổng. Lần cuối 21:55, chưa có gì mới.
 - Lead cần làm khi rảnh: nối Google Sheets và Drive, gỡ gói Android, WebGL, UWP trong Unity Hub, trả lời có dùng `windows-mcp` không (mỗi phiên tốn khoảng 500 MB).

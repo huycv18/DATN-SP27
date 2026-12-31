@@ -64,23 +64,25 @@ Cỡ: S là một việc gọn, M là vài file trong một module, L là chạm
 | Mã | Việc | Nguồn | Module Unity | Cỡ |
 |---|---|---|---|---|
 | U-101 | Đưa 12 bảng lệch và 2 bảng thiếu sang (`PlayerBehavior` chỉ sim đọc, không mang). **Đã sang phần chép ngay được**, còn 9 file đi cùng gói luật | `config/chuong-1` | Content | M |
-| U-102 | **Đã viết, chờ U-106 mới gộp.** Oxy 360 và 480, hao nhanh hơn khi đi xa | GD-179 | Player | M |
-| U-103 | **Đã viết, chờ U-106 mới gộp.** Bỏ phanh, thả tay là tự hãm | GD-172 | Player, Input | M |
+| U-102 | **Đã gộp 2026-12-31.** Oxy 360 và 480, hao nhanh hơn khi đi xa | GD-179 | Player | M |
+| U-103 | **Đã gộp 2026-12-31.** Bỏ phanh, thả tay là tự hãm | GD-172 | Player, Input | M |
 | U-104 | Bơm Oxy bằng tay ở Cửa khí | GD-211 | Station, Player | M |
 | U-105 | Map theo ngày: một map cả ngày, đồ đã lấy thì hết, vùng đã mở giữ qua ngày | GD-158, 170, 176 | Expedition, Map | L |
-| U-106 | **Đã viết, chờ Tech Lead soát.** Quanh trạm 40 u không có Driftlife | GD-177, 215 | Map, Creatures | S |
+| U-106 | **Đã gộp 2026-12-31.** Quanh trạm 40 u không có Driftlife | GD-177, 215 | Map, Creatures | S |
 | U-107 | Bỏ neo: "Khoang neo" thành "Khoang hãm xoay", "bộ hãm". **Đã gộp 2026-12-31**, hình còn vẽ mỏ neo đi cùng U-307 | GD-212, 218 | Station, Story, chữ | M |
-| U-108 | Bảy món hàng mới và công thức, màn chuẩn bị hiện đủ nguyên liệu từng món (G11b) | GD-183 | Trade, Workshop | M |
+| U-108 | **Đã gộp 2026-12-31**, kèm G8 và G44b. Bảy món hàng mới và công thức, màn chuẩn bị hiện đủ nguyên liệu từng món (G11b) | GD-183 | Trade, Workshop | M |
 | U-109 | Nâng cấp tốn Tally cộng vật liệu, nâng dụng cụ | GD-142 | Workshop, Equipment | M |
 | U-110 | Chuyến đầu đủ đồ sửa, tối ngày 1 bán cho Tikko, cảng chạy tạm nhận tàu ở dock 3 (G51, G80) | GD-166, 186 | Expedition, Trade, Story | M |
 | U-111 | Luật Scrapmaw mới: đổi nhịp theo neo, lao vào vách mới lộ lõi, phase 2 to hơn, camera trận lùi khung 5,7 ra 6 và lệch tối đa 4 u về phía boss | GD-147, 148, 164, 167 | Creatures | L |
 | U-112 | Tách đi bộ và chạy trong trạm, cửa mở tại chỗ | GD-146, 161 | Player, StationViews | M |
-| U-114 | Đón tàu theo món: giữ suất lúc gọi tàu (G8), chọn tàu hợp món (G20b), giao đúng thì tàu lành rồi mới rời (G34b), dịch vụ theo món (G44b) | GD-183 | Trade, TradeViews | M |
+| U-114 | Đón tàu theo món: chọn tàu hợp món (G20b), giao đúng thì tàu lành rồi mới rời (G34b) | GD-183 | Trade, TradeViews | M |
 | U-113 | Tăng phiên bản bản lưu, bản cũ thì báo rõ | Đổi dữ liệu ở U-105, U-109 | Core/Save | S |
 
 Không mang G14b (đổi hàng cũ trong bản lưu web): bản Unity chưa có người chơi ngoài phòng nên không có bản lưu cũ cần giữ. Bốn nhánh chuyển bản lưu cũ ở `cot-truyen.md` mục 2.5 cũng vậy.
 
 "Neo" của Scrapmaw là ba neo giữ boss, **giữ nguyên**. U-107 chỉ đổi neo của trạm.
+
+**Đo lại sau U-110:** sau U-108 bot hết chương ở ngày 5 tới 7, trước là 4 tới 5, vì bot còn giữ Quặng theo giá sửa phòng cũ. Còn lệch sau U-110 thì mới xét số. Lúc 22:22 còn 7 file lệch bản 164: AttackPattern, AttackSet, ThamSoDon (U-111), Ingredient, UpgradeLevel (U-109, U-110), VfxProfile (U-306), BeltShape.
 
 **Cổng 1:** không bảng nào lệch bản 164. Bot chơi hết chương 6/6 seed. Bot không đo được cảm giác, nên Lead bay thử, đánh boss thử rồi mới qua.
 
