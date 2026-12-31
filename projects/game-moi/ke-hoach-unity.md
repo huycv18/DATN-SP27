@@ -1,6 +1,6 @@
 # Kế hoạch chuyển The Novent từ bản web sang Unity (GD-223)
 
-Ngày 2026-12-31, người giữ: GDM. Trạng thái: PROPOSED, chờ Lead duyệt.
+Ngày 2026-12-31, người giữ: GDM. Trạng thái: nền và người làm đã chốt (mục 6), bắt đầu khi Lead mở xong Unity và MCP.
 
 Lead: "chúng ta sẽ dừng phát triển ở bản Web mà sẽ chuyển game lên Unity", "Đây là chương trình quan trọng vì chúng ta sẽ dừng không phát triển html hiện tại nữa".
 
@@ -35,7 +35,7 @@ Vì vậy đây là việc **đưa phần chênh 130 tới 164 sang, cộng co-o
 
 1. **Bản web là mẫu, không dịch mã.** Mang sang luật, số, công thức, thứ tự xử lý và phép kiểm.
 2. **Số chỉ có một nguồn:** `projects/game-moi/config`. Script xuất sang `Assets/_Project/Content`, không sửa tay hai nơi.
-3. **Mỗi gói việc một nhánh `feat/<việc>` từ `dev`, một PR.** Theo luật code của repo The-Novent. Không commit thẳng vào `dev`.
+3. **Mỗi gói việc một nhánh `feat/<việc>`, cắt từ nhánh chung `feat/web-164-port`** (nhánh này cắt từ `feat/graybox-chapter1`). Tech Lead soát rồi gộp vào nhánh chung. Theo luật code của repo The-Novent. Không commit vào `dev` và nhánh của Hào. Push hay mở PR vào `dev` thì chờ Lead bảo.
 4. **Đổi trạng thái chung phải đi qua `IRequestChannel` ngay từ đầu**, kể cả khi mới chơi một mình. Viết tắt chỗ này là phải viết lại khi làm co-op.
 5. **Xong nghĩa là:** test mới đạt, trọn bộ EditMode đạt, có ảnh hoặc clip trong game đặt cạnh bản web 164, và gd-qa chấm ĐẠT.
 6. **Không thêm tính năng mới** cho tới hết chặng 5. Ý mới ghi vào backlog.
@@ -52,12 +52,12 @@ Cỡ: S là một việc gọn, M là vài file trong một module, L là chạm
 | U-001 | Mở `F:\The-Novent` ở nhánh của Hào, nền tảng Windows | S | Console 0 lỗi |
 | U-002 | Chạy trọn EditMode và bot 6 seed trên máy này | S | Có số đạt, trượt thật, ghi vào báo cáo |
 | U-003 | Lead và GDM chơi trọn chương 1 bản Unity | S | Danh sách lỗi và chỗ khác cảm giác |
-| U-004 | Thống nhất với Hào, Vinh, Vũ, Hoàng: lấy nhánh nào làm nền, ai giữ mảng nào | S | Lead chốt, ghi vào `knowledge.md` của The-Novent |
-| U-005 | Gộp `feat/graybox-chapter1` vào `dev` bằng PR | M | `dev` chơi được, test đạt |
+| U-004 | Tạo nhánh chung `feat/web-164-port` từ nhánh của Hào, kéo đủ submodule asset | S | Mở lên có tranh và tiếng, không thiếu file |
+| U-005 | Dọn nợ kỹ thuật Hào ghi ở `plans/2026-12-25-graybox-chapter1.md`, mục Còn lại | M | Từng dòng có kết luận: sửa ngay, để chặng 4, hoặc bỏ |
 | U-006 | Script xuất số và chữ từ `config`, `strings` sang Unity, kèm phép so tự động | M | Chạy lại ở số web 130 thì ra đúng file Hào đang có. Sáu bảng chỉ có ở Unity có nguồn rõ |
 | U-007 | Đóng băng bản web: gắn tag bản 164, chụp bộ ảnh và clip mẫu mọi màn | S | Có thư mục mẫu để so ở mọi chặng sau |
 
-**Cổng 0:** `dev` chơi được hết chương 1 trên máy của Lead.
+**Cổng 0:** nhánh chung chơi được hết chương 1 trên máy của Lead.
 
 ### Chặng 1. Luật và số ngang bản 164
 
@@ -161,35 +161,33 @@ Các mã web còn lại từ GD-142 tới GD-222, đã soát:
 | 174 | Wiki, không phải code game |
 | 197 | Đã gỡ, không làm |
 
-## 6. Ai làm gì (đề xuất, chờ Lead chốt)
+## 6. Ai làm gì
 
-Đề xuất **cùng code, chia theo mảng**: nhóm dev giữ nền và mạng, phòng mình lo phần chênh vì đã làm phần đó ở bản web.
+Lead chốt 2026-12-31: "tạm thời chúng ta sẽ làm hết hào ko tham gia. nhưng mà chúng ta sẽ làm trên base của Hào". Phòng mình làm toàn bộ, kể cả mạng và co-op. GDM hiểu là Vinh, Vũ, Hoàng cũng chưa tham gia.
 
 | Người | Phần |
 |---|---|
-| Hào | U-004, U-005, mạng (U-401 tới U-403), duyệt mọi PR chạm kiến trúc |
-| Vinh, Vũ, Hoàng | Cùng Hào nhận U-404 tới U-408 và mảng mình đang giữ. Chia cụ thể ở U-004 |
-| Tech Lead | U-001, U-002, U-006, chia việc Dev, giữ Editor, soát trước khi mở PR |
+| Tech Lead | U-001, U-002, U-004 tới U-006, U-401. Chia việc Dev, giữ Editor, soát và gộp nhánh |
 | Dev 1 | U-301 tới U-304 cùng Art Lead, U-309 |
-| Dev 2 | U-102, 103, 104, 112, 205 |
-| Dev 3 | U-105, 106, 111, 305 |
-| Dev 4 | U-101, 113, phép so với bản web, U-501, U-502 |
-| Dev 5 | U-107 tới U-110, U-207, U-208 |
-| Dev 6 | U-201, 202, 206, 209, 308 |
+| Dev 2 | U-102, 103, 104, 112, 205, rồi U-403, U-406 |
+| Dev 3 | U-105, 106, 111, 305, rồi U-404 |
+| Dev 4 | U-101, 113, phép so với bản web, U-402, U-501, U-502 |
+| Dev 5 | U-107 tới U-110, U-207, U-208, rồi U-405, U-407 |
+| Dev 6 | U-201, 202, 203, 204, 206, 209, 306, 308, U-408 |
 | Art Lead | U-007 phần ảnh mẫu, U-307, xuất model 3D |
 | gd-ux, gd-story | Luật và chữ cho U-203, U-204, soát sau khi ráp |
-| gd-qa | Chấm từng cổng |
+| gd-qa | Chấm từng cổng, U-503, U-504 |
+| GDM | U-003 cùng Lead, U-505, nghiệm thu, báo Lead |
 
-Tối đa 2 Dev Claude chạy cùng lúc theo chế độ tiết kiệm token. Việc đi trước: U-006, U-101, U-301.
-
-Nếu Lead chọn **chỉ bàn giao**: phòng làm U-006, U-007, tài liệu từng gói và chấm nghiệm thu. Toàn bộ phần code chuyển cho nhóm dev.
+Tối đa 2 Dev Claude chạy cùng lúc theo chế độ tiết kiệm token. Việc đi trước: U-006, U-101, U-301, U-401.
 
 ## 7. Rủi ro
 
 | Rủi ro | Cách giảm |
 |---|---|
-| Mốc MVP trong kế hoạch của nhóm dev là 2026-12-31, co-op chưa xong | Lead và Hào đặt lại mốc sau chặng 0 |
-| Nhánh của Hào thay module Vinh và Vũ từng làm | U-004 báo trước khi gộp |
+| Mốc MVP trong kế hoạch của nhóm dev là 2026-12-31, co-op chưa xong | Lead đặt lại mốc sau chặng 0 |
+| Nhóm dev vẫn đẩy code vào `dev` trong lúc phòng làm, về sau khó gộp | Tech Lead xem `dev` mỗi cổng, có đổi thì gộp vào nhánh chung ngay. Lead báo nhóm dev biết phòng đang giữ phần này |
+| Phòng chưa từng làm mạng, không còn người của nhóm dev đỡ phần này | U-401 làm sớm và nhỏ: một yêu cầu đi từ máy khách tới host. Kẹt quá hai lần thì báo Lead |
 | Model 3D xuất từ mã web không dùng được trong Unity | U-301 thử sớm. Đường lùi: dựng lại model đó |
 | Laptop 16 GB RAM, 27 phiên cùng Unity dễ hết bộ nhớ | Một Editor. Trước khi chạy Unity thì đóng các phiên không dùng |
 | Sửa số hai nơi rồi lệch nhau | U-006 làm trước mọi gói luật |
@@ -197,6 +195,6 @@ Nếu Lead chọn **chỉ bàn giao**: phòng làm U-006, U-007, tài liệu t�
 
 ## 8. Chờ Lead chốt
 
-1. Phòng cùng code hay chỉ bàn giao (mục 6).
-2. Lấy nhánh của Hào làm nền.
-3. Mốc MVP mới, sau khi có số đo ở chặng 0.
+1. Mốc MVP mới, sau khi có số đo ở chặng 0.
+
+Đã chốt 2026-12-31: phòng làm hết phần code, trên nền nhánh của Hào.

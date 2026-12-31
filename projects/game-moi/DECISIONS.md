@@ -1307,3 +1307,4 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - Repo đích là `huyhao27/The-Novent`, Lead chỉ thẳng repo này. Thay dòng ngày 2026-12-26 "bàn giao vào 1 dự án repo khác". Bản làm việc trên laptop: `F:/The-Novent`.
 - GDM đo: bảng số ở nhánh `feat/graybox-chapter1` trùng khít web 130, lệch web 164 ở 12 bảng và thiếu 3 bảng. Kế hoạch ở `ke-hoach-unity.md` (GD-223), PROPOSED, chờ Lead duyệt.
 - Chờ Lead: phòng cùng code hay chỉ bàn giao. Trước khi Lead chốt thì giữ luật cũ, phòng không sửa code gameplay ở The-Novent.
+- 2026-12-31, Lead: "tạm thời chúng ta sẽ làm hết hào ko tham gia. nhưng mà chúng ta sẽ làm trên base của Hào. nhưng mà đợi tôi mở Unity và MCP đã nhé". Chốt (LOCKED): phòng làm toàn bộ code Unity kể cả mạng, nền là nhánh `feat/graybox-chapter1`. Thay luật "phòng không sửa code gameplay ở The-Novent". Chưa bắt đầu cho tới khi Lead mở xong Unity và MCP. GDM hiểu là cả Vinh, Vũ, Hoàng cũng chưa tham gia.

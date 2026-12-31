@@ -24,7 +24,7 @@ Một câu: tỉnh dậy trên trạm hỏng giữa bãi vỡ của tàu mẹ, m
 | `huycv18/DATN-SP27` (repo này) | Thiết kế: GDD, sim, tool thiết kế, art direction. Phòng Game Designer làm ở đây | `D:\DATN SP27` và các worktree |
 | `huyhao27/The-Novent` | Code game Unity, là sản phẩm cuối. Asset nằm ở submodule `Assets/NoventAssets` (repo private `huyhao27/the-novent-assets`) | `D:\GitHub\The-Novent` |
 
-The-Novent có bộ `.claude/` riêng (luật code, skill, hook), làm trong repo đó thì theo `.claude/CLAUDE.md` của nó. Phòng Game Designer không sửa code gameplay ở The-Novent, chỉ bàn giao yêu cầu và data.
+The-Novent có bộ `.claude/` riêng (luật code, skill, hook), làm trong repo đó thì theo `.claude/CLAUDE.md` của nó. Từ 2026-12-31 phòng làm luôn code Unity ở The-Novent, trên nền nhánh `feat/graybox-chapter1` (Lead: "tạm thời chúng ta sẽ làm hết"). Bản web dừng ở 164. Kế hoạch: `projects/game-moi/ke-hoach-unity.md`. Trên laptop làm ở `F:/The-Novent`.
 
 Vì là dự án Unity: việc cần Unity Editor làm ở phiên cục bộ hoặc Remote Control, phiên Đám mây chỉ làm được tài liệu và script.
 
