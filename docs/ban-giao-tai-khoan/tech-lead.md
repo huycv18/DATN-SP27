@@ -83,7 +83,7 @@ Lượt nào gọi thẳng `xuatPhat` thì bỏ qua cảnh ra cửa. Hai lượt
 
 ## 4. Đang dở
 
-**Bản 163 đã cắt xong ngày 2026-12-31** (phim mở đầu, bộ hãm, viền Sổ tay). Gốc gói `906fbaff`, trên `main` là `108f81c5` cộng `c47d6f6d`. GDM đăng, xem dòng mới nhất trong `projects/game-moi/DECISIONS.md` để biết đã lên chưa. Lên rồi thì chép `thu-163.html` đè file HTML ở Desktop.
+**Bản 163 đã lên hai link ngày 2026-12-31** (phim mở đầu, bộ hãm, viền Sổ tay). Gốc gói `906fbaff`, trên `main` là `108f81c5` cộng `c47d6f6d`. File HTML ở Desktop đã thay bằng bản 163.
 
 **Nhánh:** mọi nhánh Dev đã vào `main`. Còn `gd207-mo-dau` (`8f70b54a`, khung phim cũ, bỏ được) và `luu/main-cu-2026-12-24` (bản lưu cũ, giữ). Không Dev nào còn việc chạy, mọi worktree sạch.
 
@@ -93,8 +93,8 @@ Lượt nào gọi thẳng `xuatPhat` thì bỏ qua cảnh ra cửa. Hai lượt
 
 | Việc | Ghi chú |
 |---|---|
-| Gộp bớt file trong gói | 163 có 504 file, trần 512. Làm trước khi thêm hình |
-| Chỗ xem lại phim mở đầu | Phim chỉ chiếu khi tạo thế giới mới |
+| GD-220, gộp bớt file trong gói | 163 có 504 file, trần 512. Làm trước khi thêm hình |
+| GD-219, chỗ xem lại phim mở đầu | Phim chỉ chiếu khi tạo thế giới mới |
 | Nút Bỏ qua chưa ăn trong 0,4 giây đầu cảnh 1 | Màn chờ còn đang mờ dần |
 | Hình `canh/mon` thấy từ bến chưa vào gói bến | Mạng 3G về trạm sớm còn chờ khoảng 22 giây |
 | Nhãn "Về trạm", "Nhặt" trên canvas trùng nút lớn ở điện thoại | Nhỏ |
