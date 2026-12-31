@@ -102,9 +102,11 @@ export function createImageStore({ load: taiFile, noi = null, warn = (text) => c
       const next = new Map();
       const kho = new Map(); // nhiều chỗ đặt cùng một file thì dùng chung một hình
       const load = (file) => { if (!kho.has(file)) kho.set(file, taiFile(file)); return kho.get(file); };
+      // Kho riêng: bản gói gộp hai hình giống hệt về một file, dòng không ghi cỡ mà nhận bản hoãn tải thì drawImage ném lỗi (GD-216).
+      const hoan = new Map();
       const deDanh = (file, [width, height]) => { // cùng file thì cùng một hình gốc
-        if (!kho.has(file)) kho.set(file, { width, height, tai: async () => (noi ? noi(file) : (await taiFile(file)).src) });
-        return kho.get(file);
+        if (!hoan.has(file)) hoan.set(file, { width, height, tai: async () => (noi ? noi(file) : (await taiFile(file)).src) });
+        return hoan.get(file);
       };
       const nap = (ds) => Promise.all(ds.map(async ([name, raw]) => {
         const row = readImage(raw);

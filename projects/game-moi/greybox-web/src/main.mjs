@@ -28,6 +28,7 @@ import { tenNang } from './tools/tram.mjs';
 import { doiDev, laDev, napDev } from './data/dev.mjs';
 import { cheDo, chayTrinhChieu, choNghi } from './trinh-chieu.mjs';
 import { createSplash } from './splash.mjs';
+import { createManCho } from './render/man-cho.mjs';
 import { maCanh } from './tram/index.mjs';
 import { KHOA_LUU } from './game/index.mjs';
 import { chayDoTocDo } from './do-toc-do.mjs';
@@ -61,6 +62,7 @@ function canhDau() {
 
 async function main() {
   const goc = document.getElementById('tai');
+  const mauCho = goc?.cloneNode(true); // splash xong là bị gỡ, giữ bản sao làm màn chờ lúc ra vào (GD-216)
   const splash = createSplash({ goc, ve: window.NOVENT_TAI });
   splash.theo('ma', 0); // tới đây là mọi file mã đã về
   const query = new URLSearchParams(location.search);
@@ -287,6 +289,9 @@ async function main() {
   const GIU_CHUOT = ['TOL-601', 'TOL-604']; // Plasma Tether và Mining Drill phải giữ chuột
   // Nhớ trạng thái trước bước cuối để vẽ nội suy.
   let prev = null;
+  const manCho = khongHome || !mauCho ? () => false : createManCho({ mau: mauCho, con: (tu) => nong.dangCho(tu) + (ctx.render.stats.cho ? 1 : 0) });
+  let dangCho = false;
+  let khungCho = 0; // số khung đã che
   const snapshot = () => ({
     cam: { x: ctx.camera.x, z: ctx.camera.z, size: ctx.camera.size },
     player: ctx.player ? { x: ctx.player.x, z: ctx.player.z } : null,
@@ -347,7 +352,13 @@ async function main() {
     last = now;
     try {
       // Đứng thì vẫn đọc input để bỏ cú Dash hay E bấm trong lúc che màn.
-      advanceSim(stepper, seconds, ctx.debug?.paused || ctx.render.stats.cho, docInput);
+      // Ba khung đầu của màn chờ vẫn chạy để nơi mới được dựng (trạm chỉ có sau một bước mô phỏng), không thì chưa ai xin hình của nó.
+      // Cảnh về không dừng theo màn kết quả mở cùng lúc, không thì đứng hình tới khi người chơi chạm (GD-216).
+      const dung = dangCho ? khungCho >= 3 : ctx.debug?.paused && cc.dang() !== 've'; // đếm khung, máy chậm một khung đã hơn 100 ms
+      advanceSim(stepper, seconds, dung || ctx.render.stats.cho, docInput);
+      // Đặt trước khi vẽ: lỗi vẽ không được giữ màn chờ mãi. Về bằng cửa tròn, còn chiếu bến thì chưa đổi nơi.
+      dangCho = !cc.tat && manCho(cc.conNgoai() ? 'trip' : ctx.game?.where, now);
+      khungCho = dangCho ? khungCho + 1 : 0;
       const t = stepper.alpha();
       const { size, yawDeg, pitchDeg, dragging } = ctx.camera;
       const cho = lerp(prev?.cam, ctx.camera, t);

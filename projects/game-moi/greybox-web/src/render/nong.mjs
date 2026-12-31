@@ -121,6 +121,7 @@ export function createNong({ tao = globalThis.createImageBitmap && tuFile, laHin
   tran = () => TRAN[chatLuong()] ?? TRAN.vua, gio = () => performance.now(), trong = () => Object.assign(document.createElement('canvas'), { width: 1, height: 1 }) } = {}) {
   const kho = new Map(); // img -> { ban, byte, luc, kem }, dùng gần nhất nằm cuối
   const cuaBan = new WeakMap(); // bản giải nén -> dòng của nó trong kho
+  const tungHong = new WeakSet(); // hình đã hỏng một lần, đang thử lại
   let rong = null;
   let tong = 0;
   const bo = (img, o) => {
@@ -167,9 +168,11 @@ export function createNong({ tao = globalThis.createImageBitmap && tuFile, laHin
       const that = width * height * 4;
       if (that) { tong += that - o.byte; o.byte = that; } // bản Nhẹ máy và bản bỏ chỗ trống nhỏ hơn cỡ gốc
       o.ban = ban;
+      tungHong.delete(img);
       cuaBan.set(ban, o);
       nghe(img, o);
     } }, () => {
+      tungHong.add(img);
       o.hong = true; // thẻ img thì vẽ hình gốc, hình chưa tải thì để trống rồi 5 giây sau thử lại
       if (img.tai) setTimeout(() => bo(img, o), 5000);
     });
@@ -230,8 +233,8 @@ export function createNong({ tao = globalThis.createImageBitmap && tuFile, laHin
   };
   /** Thả đúng các hình này nếu lần dùng cuối trước mốc luc. Cho hình xin trước mà nơi cần nó đã đi xa, khỏi chờ hết LAU. */
   nong.tha = (imgs, luc) => { for (const img of imgs) { const o = kho.get(img); if (o && o.luc < luc) bo(img, o); } };
-  /** Bao nhiêu hình đang giải nén dở. */
-  nong.dangCho = () => { let n = 0; for (const o of kho.values()) if (!o.ban && !o.hong) n++; return n; };
+  /** Bao nhiêu hình đang giải nén dở, chỉ tính hình còn được xin từ lúc tu (nơi vừa rời đi không tính). Hình đang thử lại sau khi hỏng không tính, kẻo màn chờ đợi nó mãi (GD-216). */
+  nong.dangCho = (tu = -Infinity) => { let n = 0; for (const [img, o] of kho) if (o.luc >= tu && !o.ban && !o.hong && !tungHong.has(img)) n++; return n; };
   /** Các hình vừa vẽ trong nửa giây qua. */
   nong.vua = () => { const nay = gio(); return [...kho].filter(([, o]) => nay - o.luc < 500).map(([img]) => img); };
   /** Số byte đang giữ. */

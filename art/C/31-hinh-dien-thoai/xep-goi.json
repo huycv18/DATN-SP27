@@ -8,7 +8,7 @@
   "tranh-man": ["ui/tranh/*", "tam-concept/D/KH*"],
   "tram-ngu": ["canh/KH01-*"],
   "tram-giua": ["canh/HUB-*"],
-  "tram-cua-kho": ["canh/KH02-*", "canh/KH03-*"],
+  "tram-cua-kho": ["canh/KH02-*", "canh/KH03-*", "khi/*"],
   "tram-xuong": ["canh/KH04-*", "canh/KH05-*", "canh/KH06-*"],
   "tram-may": ["canh/KH13-*"],
   "tram-cang": ["canh/KH07-*", "tam-concept/E/*"],
