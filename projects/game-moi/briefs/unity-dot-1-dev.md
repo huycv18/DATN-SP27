@@ -38,3 +38,25 @@ Bỏ "neo" của trạm: "Khoang neo" thành "Khoang hãm xoay", bộ phận tê
 4. Lời thoại lấy đúng theo `strings/strings.tsv`, không tự viết. Câu Unity đang dùng mà web đã bỏ thì liệt kê, để U-203.
 5. Báo danh sách hình và cảnh còn vẽ mỏ neo, không sửa hình.
 6. Xong khi: grep chữ "neo" chỉ còn neo của Scrapmaw và từ khóa mã, mỗi chỗ còn lại có lý do trong báo cáo. Không đụng câu về phanh, đó là phần của Dev 2.
+
+## Tình trạng, 2026-12-31 tối
+
+U-401 và U-107 đã gộp vào `feat/web-164-port`: EditMode 1350 đạt, 0 trượt. U-102 và U-103 soát xong, còn ở nhánh riêng: gộp vào thì 14 ca của `MapBuilderGoldenTests` trượt, vì số map đã là bản 164 mà luật sinh vật và map mẫu còn là bản 130. U-106 gỡ chỗ này.
+
+## Dev 3: U-106
+
+Worktree `F:/wt/u106`, nhánh `feat/u106-quanh-tram`, cắt từ `feat/u102-oxy-ham`.
+
+1. Mang luật rải của web 164 sang `Gameplay/Map`: `CreatureEmberRadius` 40, `CreatureEmberGroupMax` 0, `CreatureFullDistance`, `EmberCreatureDistance` 44 tới 48, và `OreBonus`. Mẫu: `greybox-web/src/map/ghep-dang.mjs` (quanh dòng 119, 429, 450, 491) và `dang.mjs`, commit `44856918`, `a1542622`, GD-177, GD-215.
+2. Ghi lại `Tests/EditMode/Gameplay/Map/Golden/maps.json` **bằng cách chạy mã web 164**, không lấy đầu ra của Unity làm mẫu. Giữ nguyên dạng file và danh sách seed. Script ghi để ở `projects/game-moi/tools/unity/`, commit vào `main` của DATN-SP27 đúng một đường dẫn. `geometry.json`, `rim.json` cũng ghi lại nếu dữ liệu nguồn đổi.
+3. Web 164 đổi map theo ngày (`SeedStrategy` là `WorldDay`, U-105). Gói này chỉ lo cùng seed thì ra cùng map, chưa đổi cách chọn seed. `BeltShape` cũng chưa chép: nếu map mẫu cần nó thì báo Tech Lead kèm lý do, đừng tự chép.
+4. Test mới: nhiều seed, không Driftlife nào trong 40 u quanh cửa khí.
+
+## Dev 5: U-108
+
+Worktree `F:/wt/u108`, nhánh `feat/u108-hang-moi`, cắt từ `feat/web-164-port`.
+
+1. Bảy món hàng mới và công thức theo GD-183: chép `TradeProduct` bằng script. Với `Ingredient` thì thêm lựa chọn vào `projects/game-moi/tools/xuat-unity.mjs` để chỉ chép các dòng có `Use` là `Trade`, giữ nguyên dòng khác (chúng thuộc U-109, U-110), có test trong `xuat-unity.test.mjs`. `--kiem` vẫn phải báo lệch.
+2. Đổi mọi chỗ đang gắn mã hàng cũ (`CGO-102`, `103`, `104`, `109`, `113`, `151` tới `154`): `GameRule`, chữ, hình, bot, test. Hàng nay có công thức hai nguyên liệu, kiểm luật nạp máy, trừ kho và mất nguyên liệu khi không dùng.
+3. Mẫu: `greybox-web/src/trade`, tìm commit bằng `git log --grep=GD-183`. Hình món hàng thiếu thì liệt kê mã, không vẽ.
+4. Bot chơi hết chương phụ thuộc hàng để bán, nên báo rõ chỗ nào trong bot đã sửa.
