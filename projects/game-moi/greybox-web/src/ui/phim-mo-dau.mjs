@@ -2,7 +2,7 @@
 import { el, nut } from './bo.mjs';
 import { urlHinh } from './hinh-vat.mjs';
 import { giamChuyenDong } from '../data/cai-dat.mjs';
-import { CAU, CHU, CO_GIONG, KY_TU_GIAY, NGON_NGU, TIENG } from '../data/phim-mo-dau.mjs';
+import { CAU, CHU, CO_GIONG, KY_TU_GIAY, NGON_NGU, TIENG, TRE } from '../data/phim-mo-dau.mjs';
 import { CANH, ve } from '../render/phim-ve.mjs';
 import { laDtMay } from './man-dt.mjs';
 import { napManhDt } from './manh-dt.mjs';
@@ -63,7 +63,7 @@ export function dung(mo, lam = {}) {
   const sanSang = (n) => { tai(n); const ds = cua(n); return ds.includes(false) ? null : ds.every(Boolean); };
   let tCau = 0; // giây câu hiện tại đã đứng trên màn
   const chuCua = (ma) => CHU[NGON_NGU][ma] ?? '';
-  const may = mayPhim(sanSang, (n) => !!CAU[n] && CAU[n + 1] !== CAU[n] && (!!lam.dangNoi?.() || tCau < chuCua(CAU[n]).length / KY_TU_GIAY));
+  const may = mayPhim(sanSang, (n) => !!CAU[n] && CAU[n + 1] !== CAU[n] && (!!lam.dangNoi?.() || tCau < (TRE[n] ?? 0) + chuCua(CAU[n]).length / KY_TU_GIAY));
   const lay = (ten) => { const o = anh.get(ten); return o?.ok ? o.hinh : null; };
 
   const canvas = el('canvas');
@@ -81,7 +81,7 @@ export function dung(mo, lam = {}) {
   Object.assign(boQua.style, { position: 'absolute', top: 'calc(max(8px, env(safe-area-inset-top)) * var(--px, 1))', right: 'calc(max(16px, env(safe-area-inset-right)) * var(--px, 1))', minWidth: 'calc(88px * var(--px, 1))', minHeight: 'calc(48px * var(--px, 1))', zIndex: '1' });
   chu.hidden = true;
 
-  let luc = null, hen = 0, daGan = false, canhCu = 0, cauCu = null, mocCu = -1;
+  let luc = null, hen = 0, daGan = false, canhCu = 0, cauCu = null, cauCho = null, mocCu = -1;
   const g = canvas.getContext('2d');
   const dong = () => { cancelAnimationFrame(hen); hen = 0; removeEventListener('keydown', phimBam, true); };
   const qua = () => { if (may.qua()) lam.tiengPhim?.(null); }; // người chơi nhảy cảnh thì tắt clip đang kêu, tự qua thì để mờ chéo
@@ -125,10 +125,16 @@ export function dung(mo, lam = {}) {
       if (ma !== cauCu) {
         cauCu = ma;
         tCau = 0;
-        chu.hidden = !ma;
+        chu.hidden = true;
         chu.textContent = chuCua(ma);
-        if (CO_GIONG) lam.giongPhim?.(ma);
+        cauCho = ma ? (TRE[may.n] ?? 0) : null;
+        if (!ma && CO_GIONG) lam.giongPhim?.(null);
       }
+    }
+    if (cauCho !== null && tCau >= cauCho) {
+      cauCho = null;
+      chu.hidden = false;
+      if (CO_GIONG) lam.giongPhim?.(cauCu);
     }
     for (const [luot, id] of TIENG[may.n] ?? []) if (luot > mocCu && luot <= may.t) lam.tiengPhim?.(id);
     mocCu = may.t;

@@ -413,10 +413,12 @@ VO_EMB_09	Đang kết nối với tàu mẹ Cradle.	60	UI-05
 VO_EMB_10	Không có tín hiệu.	60	UI-05
 VO_EMB_15	Vòi hãm hỏng. Trạm đang xoay.	60	UI-05
 VO_EMB_16	Việc cần làm ngay: sửa vòi hãm. Đồ ở ngoài cửa khí.	60	UI-05
-intro.k1	Trái Đất đã cạn. Bạn ngủ, chờ một quê nhà mới.	60	UI-05
-intro.k2	Rồi tàu mẹ gặp nạn.	60	UI-05
-intro.k3	Trạm Ember của bạn thoát được, nhưng mất lái.	60	UI-05
-intro.k4	Vòi hãm hỏng. Ra ngoài tìm đồ sửa, trạm mới hết xoay.	60	UI-05
+intro.k1	Trái Đất đã đi tới giới hạn của nó.	90	UI-05
+intro.k2	Nhân loại phải bắt đầu một cuộc hành trình, đi tìm ngôi nhà mới.	90	UI-05
+intro.k3	Không may, tàu mẹ gặp nạn. Các trạm con được phóng đi khẩn cấp.	90	UI-05
+intro.k4	Sau vụ nổ, chỉ còn lại những mảnh vỡ và xác trạm ngổn ngang.	90	UI-05
+intro.k5	Dư chấn đã phá hỏng động cơ và bộ hãm. Trạm Ember cứ thế xoay mãi giữa không gian.	90	UI-05
+intro.k6	Dậy đi. Nếu không, chúng ta sẽ mãi mãi nằm lại trong vũ trụ này.	90	UI-05
 VO_ING_13	Vỏ thủng. Dây đứt. Máy nằm im cả. Được, vẫn cứu được.	80	UI-53
 VO_LIN_20	Khoan, đang nói gì vậy ta? Chữ Oru này tôi học hồi ở phái bộ.	80	UI-53
 VO_LIN_21	Để tôi coi hết đã. Đọc sót một nét là sai cả đường đi.	80	UI-53

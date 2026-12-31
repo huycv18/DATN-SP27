@@ -2,7 +2,7 @@
 // main.mjs: const amThanh = createAmThanh(ctx, { mucAm }); rồi gọi amThanh.cap() mỗi khung.
 import { createMay } from './may.mjs';
 import { createTiengPhim } from './phim.mjs';
-import { BAN as BAN_PHIM, GOI_GIONG, NGON_NGU } from '../data/phim-mo-dau.mjs';
+import { BAN as BAN_PHIM, CO_GIONG, GOI_GIONG, NGON_NGU } from '../data/phim-mo-dau.mjs';
 import { createGiong } from './giong.mjs';
 import { createNhac, SO as SO_NHAC } from './nhac.mjs';
 import { khuTai } from '../map/vien.mjs';
@@ -141,7 +141,7 @@ export function createAmThanh(ctx, {
     goiPhim.then(() => { if (luot === luotPhim) boPhim.keu(ma); });
   });
   ctx.events.on('phim:giong', ({ ma }) => { if (may) giongPhim.nap().then(() => giongPhim.canh(ma ? [ma] : [])); });
-  ctx.events.on('phim:het', () => { ngatPhim(); if (may) giongPhim.nap().then(() => giongPhim.canh([])); });
+  ctx.events.on('phim:het', () => { ngatPhim(); if (may && CO_GIONG) giongPhim.nap().then(() => giongPhim.canh([])); });
   const noiO = () => ctx.game?.where ?? 'trip';
   const dangBay = () => noiO() === 'trip' && ctx.trip?.state === 'flying';
   const nghe = (ten, fn) => ctx.events.on(ten, (d) => { if (may && dangBay()) fn(d ?? {}); });
