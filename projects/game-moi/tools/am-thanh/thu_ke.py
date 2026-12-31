@@ -1,6 +1,6 @@
 """Bốn mẫu giọng người dẫn chuyện phim mở đầu để Lead chọn (GD-207), hai nam hai nữ. Chỉ giọng có sẵn của VieNeu, không gọi mạng, không phát ra loa.
 
-    C:/Users/AHy/VieNeu-TTS/venv/Scripts/python.exe projects/game-moi/tools/am-thanh/thu_ke.py <thư mục ra>
+    C:/Users/AHy/VieNeu-TTS/venv/Scripts/python.exe projects/game-moi/tools/am-thanh/thu_ke.py <thư mục ra> [k6]
 
 Ra mau-1..4 và bon-mau (đọc "Mẫu một" tới "Mẫu bốn" trước mỗi mẫu), mỗi thứ một .wav và một .mp3, kèm bảng số đo.
 """
@@ -101,6 +101,26 @@ def lang(x):
     return ', '.join(f'{k / SR:.1f}' for k in np.diff(co) if k >= .7 * SR)
 
 
+def k6(may, ra):
+    """Câu k6: giọng trạm Ember trong game (Ngọc Huyền), đọc gần và khẩn hơn nên lọc bộ đàm chỉ pha nửa."""
+    doan = []
+    for chu in ['Dậy đi.', 'Nếu không, chúng ta sẽ mãi mãi nằm lại trong vũ trụ này.']:
+        luot = []
+        for k in range(SO_LUOT):
+            np.random.seed(k)
+            x = d.rut_lang(g.xu_ly(np.asarray(may.infer(chu, voice=d.GIONG, temperature=.95, top_k=50), float), g.SR), .3)
+            luot.append(x)
+        giua = np.median([len(x) for x in luot])  # lên xuống giọng nhất trong các lượt dài bình thường
+        doan.append(max((x for x in luot if .85 * giua <= len(x) <= 1.15 * giua), key=d.len_xuong))
+    x = np.concatenate([doan[0], np.zeros(SR), doan[1]])
+    loc_dam = g.xu_ly(x, SR, True)
+    n = min(len(x), len(loc_dam))
+    x = g.xu_ly(.65 * x[:n] + .35 * loc_dam[:n], SR)
+    ghi(ra, 'k6', x)
+    print(f'| k6 | {len(x) / SR:.2f} s | {", ".join(f"{len(c.split()) * SR / len(a):.1f}" for c, a in zip(["Dậy đi.", "Nếu không, chúng ta sẽ mãi mãi nằm lại trong vũ trụ này."], doan))} âm tiết/s | '
+          f'RMS {20 * np.log10(np.sqrt(np.mean(x ** 2))):.1f} | đỉnh {20 * np.log10(np.abs(x).max()):.1f} | lặng {lang(x)} |')
+
+
 def main(ra):
     from vieneu import Vieneu
     may = Vieneu()
@@ -121,4 +141,10 @@ def main(ra):
 
 if __name__ == '__main__':
     sys.stdout.reconfigure(encoding='utf-8')
-    main(Path(sys.argv[1]))
+    if sys.argv[2:] == ['k6']:
+        from vieneu import Vieneu
+        ra = Path(sys.argv[1])
+        ra.mkdir(parents=True, exist_ok=True)
+        k6(Vieneu(), ra)
+    else:
+        main(Path(sys.argv[1]))
