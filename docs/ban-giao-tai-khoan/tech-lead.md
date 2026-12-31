@@ -82,7 +82,7 @@ Các lượt chơi viết cho bản 161. Bản 162 có cửa tròn, chuyển c�
 
 Bản 161 đang ở hai link. Bản 162 chưa cắt, chờ Lead cho ghép. Câu đang hỏi Lead, nguyên văn:
 
-> Bạn có đồng ý cho tôi ghép bốn nhánh `gd216-loading`, `gd217-xoay-nguoi`, `gd212-hinh` và `gd212-giong` vào `main` trên máy này, không push, để ra bản 162 không? Nhắn "Ghép đi" hoặc "Khoan đã".
+> Bạn có đồng ý cho tôi ghép bốn nhánh `gd216-nap-truoc`, `gd217-xoay-nguoi`, `gd212-hinh` và `gd212-giong` vào `main` trên máy này, không push, để ra bản 162 không? Nhắn "Ghép đi" hoặc "Khoan đã".
 
 **Các nhánh dưới đây chỉ nằm trên máy này, chưa push.** Tên worktree xem bằng `git worktree list`.
 
@@ -90,18 +90,18 @@ Bản 161 đang ở hai link. Bản 162 chưa cắt, chờ Lead cho ghép. Câu 
 |---|---|---|---|
 | `gd208-chuyen-canh` | `d55e5f2b` | Cửa tròn trên sàn, đèn dẫn, cảnh ra vào (GD-208). Gồm `gd208-cua-tron` | Không ghép riêng: có hai lỗi đứng hình, sửa ở `gd216-loading` |
 | `gd216-loading` | `03969cfa` | Màn loading ra và về trạm, gồm cả nhánh trên. 1055 test đạt | Chưa thử máy thật |
-| `gd216-nap-truoc` | xem `git log` | Tải gói bến trước, vì mạng 3G đi ra ngay phải chờ 165 giây | Dev 2 đang làm, chưa nghiệm thu |
+| `gd216-nap-truoc` | `91f35aa1` | Gồm `gd216-loading`, thêm tải gói bến trước: mạng 3G đi ra ngay còn chờ 35 giây (trước 165). 1058 test đạt. Đây là nhánh ghép cho 162 | Giọng, tiếng và người 3D tải sau hình bến khi mạng chậm. Hình `canh/mon` thấy từ bến chưa vào gói bến. Chưa thử máy thật |
 | `gd217-xoay-nguoi` | `01646dd3` | Hết vắt chéo chân trong trạm, tách từ `gd208-chuyen-canh`. 1059 test đạt | Chưa ai xem chạy liền |
 | `gd212-hinh` | `11da1133` | Bỏ neo: chữ và hình (GD-212), gồm `gd212-chu`. 1033 test đạt | Không |
 | `gd212-giong` | `846d641b` | Giọng intro.k1 tới k4, chưa đóng gói | Không |
 | `gd207-mo-dau` | `8f70b54a` | Khung chiếu phim cũ, hình tạm | Bỏ khi `gd207-phim` xong |
-| `gd207-phim` | xem `git log` | Phim mở đầu tám cảnh cho bản 163, tắt sau một cờ | Dev 1 đang làm, chưa nghiệm thu |
+| `gd207-phim` | `2c75757d` | Phim mở đầu tám cảnh cho bản 163, tắt sau một cờ, tách từ `gd216-loading`. 1061 test đạt. Bật thử: `?phim=1` rồi tạo thế giới mới, hoặc gom gói với `--phim` | Thiếu tiếng: nhạc cảnh 1 và 2, ù tai cảnh 4, lực đẩy sặc cảnh 6, gió cảnh 7. Chưa nghe tiếng, chưa thử tay cầm. Hình `neo-xa.webp` chép sau khi ghép `gd212-hinh` |
 
 Các nhánh `gd...` khác đã vào `main` hết.
 
 **Đã ở `main`, chờ vào 162:** GD-162 (HUD điện thoại, bảng tên khu một dòng), GD-213 (kim chỉ hướng neon), GD-214 (bỏ vòng chân), GD-215 (không còn Driftlife trong 40 u quanh cửa).
 
-**Sau khi Lead cho ghép:** ghép theo thứ tự `gd212-hinh`, `gd216-loading`, `gd217-xoay-nguoi`, `gd212-giong`. Dựng lại bảng hình, hình `BEN-EMBER-rong` (`python -B -X utf8 art/C/20-boi-canh/keo_ben.py`), bộ hình nhẹ và wiki. GDM cần ảnh 750x260 mật độ 3: cửa đóng, đang mở, người chìm, KH04 trước và sau khi sửa. Chữ, hình, giọng bỏ neo phải cùng một bản. Phim không vào 162.
+**Sau khi Lead cho ghép:** ghép theo thứ tự `gd212-hinh`, `gd216-nap-truoc`, `gd217-xoay-nguoi`, `gd212-giong`. Dựng lại bảng hình, hình `BEN-EMBER-rong` (`python -B -X utf8 art/C/20-boi-canh/keo_ben.py`), bộ hình nhẹ và wiki. GDM cần ảnh 750x260 mật độ 3: cửa đóng, đang mở, người chìm, KH04 trước và sau khi sửa. Chữ, hình, giọng bỏ neo phải cùng một bản. Phim không vào 162.
 
 **Bản 163:** phim mở đầu. Yêu cầu của Lead: không có chữ trong hình, phụ đề và giọng chọn theo khóa và ngôn ngữ, câu dài thì giữ cảnh thêm. GDM trình Lead bản chạy thử trước khi bật. Kèm hai hình tàu mẹ mới: `art/C/48-tau-me-dia/ngu-dong-xa.webp` đè `anh/splash/`, `art/C/49-bo-neo/xuat/neo-xa.webp` đè `anh/ui/tranh/`.
 
