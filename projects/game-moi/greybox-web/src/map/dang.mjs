@@ -4,7 +4,7 @@ import { createRng, hashSeed } from '../core/rng.mjs';
 import { tungPhan } from '../core/tung-phan.mjs';
 import { contactWith } from '../player/collision.mjs';
 import { khungVien, khuTai, trongVien, ganVien } from './vien.mjs';
-import { ghepDang } from './ghep-dang.mjs';
+import { ghepDang, nhomBen } from './ghep-dang.mjs';
 import { openBounds, rimData, rimFields } from './ria.mjs';
 
 // Nhóm vật của gd-world sang khóa hình trong anh/bang-anh.json.
@@ -25,7 +25,12 @@ function raiDriftlife(db, map, seed, phase) {
   const r = createRng(hashSeed(seed ?? 0, 'dang-a:driftlife'));
   const inPhase = (e) => !e.AllowedPhaseIDs?.length || e.AllowedPhaseIDs.includes(phase);
   const size = (id) => { const t = db.CreatureToken.find((k) => k.CreatureTokenID === id); return t.GroupMin + r.int(t.GroupMax - t.GroupMin + 1); };
-  const out = [];
+  const { vien } = map.rim;
+  const thoang = (x, z, r) => !map.solids.some((s) => contactWith(s, x, z, r)) && !map.holes.some((h) => trongVien(h, x, z));
+  const le = db.SpawnRules[0].CreatureObstacleClearance;
+  const rBen = seed === null ? r : createRng(hashSeed(0, 'dang-a:driftlife'));
+  const out = nhomBen(db, rBen, map.spawn, ([x, z]) => trongVien(vien, x, z) && ganVien(vien, x, z).d > le && thoang(x, z, le), size)
+    .map((c) => ({ ...c, markerId: c.id, chunkId: null }));
   const put = (x, z, contentId) => out.push({ id: `DL-${out.length + 1}`, markerId: `DL-${out.length + 1}`, chunkId: null, x, z, contentId, count: size(contentId) });
   // Hang Sáng: ổ Arc Eel cố định của ngách (map.md 3.11).
   const cave = map.pockets.find((p) => p.id === 'NG-8');
@@ -38,8 +43,8 @@ function raiDriftlife(db, map, seed, phase) {
       const x = r.range(minX, maxX);
       const z = r.range(minZ, maxZ);
       if (khuTai(map, x, z)?.id !== depth || !trongVien(map.rim.vien, x, z)) continue;
-      if (ganVien(map.rim.vien, x, z).d < 4 || Math.hypot(x, z - 36) < 24) continue; // chừa mép và cửa khí
-      if (map.solids.some((s) => contactWith(s, x, z, 2)) || map.holes.some((h) => trongVien(h, x, z))) continue;
+      if (ganVien(vien, x, z).d < 4 || Math.hypot(x - map.spawn.x, z - map.spawn.z) < map.banKinhCuaKhi) continue;
+      if (!thoang(x, z, 2)) continue;
       if (out.some((c) => Math.hypot(c.x - x, c.z - z) < 10)) continue;
       let roll = r() * total;
       put(x, z, species.find((e) => (roll -= e.Weight) < 0).ContentID);
@@ -94,13 +99,14 @@ export function* dungDan(db, { id, seed = null, phase = 'Morning' }, { corridorW
   Object.assign(rim, { eastLimit, bounds: base });
 
   const areas = Object.entries(S.DepthAreas).map(([k, rings]) => ({ id: k, rings }));
-  const seeded = seed !== null && (yield* ghepDang(db, fixed, { vien, holes: S.Holes, areas }, seed, phase));
+  const spawn = { x: bounds.PlayerStart[0], z: bounds.PlayerStart[1], facingDeg: bounds.PlayerFacingDeg };
+  const seeded = seed !== null && (yield* ghepDang(db, fixed, { vien, holes: S.Holes, areas, spawn }, seed, phase));
   const plan = seeded || viDu(S); // ghép không nổi, hoặc không xin theo seed: map ví dụ
   const solids = [...fixed, ...plan.solids];
   const map = {
     scene: 'wake', id, seed, topHeight, usedFallback: seed !== null && !seeded, attempts: plan.attempts ?? 0,
     layoutVersion: db.LayoutVersion, layoutHash: db.LayoutHash,
-    spawn: { x: bounds.PlayerStart[0], z: bounds.PlayerStart[1], facingDeg: bounds.PlayerFacingDeg },
+    spawn, banKinhCuaKhi: db.SpawnRules[0].CreatureEmberRadius,
     rim, bounds: openBounds(rim), solids, holes: S.Holes,
     corridor: {
       minX: -corridorWidth, maxX: S.Corridor.Max[0], minZ: S.Corridor.Min[1], maxZ: S.Corridor.Max[1],

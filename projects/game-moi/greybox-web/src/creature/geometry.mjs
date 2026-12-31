@@ -98,13 +98,29 @@ function area(map) {
   return areas.get(map);
 }
 
-const clampToMap = (map, p, r) => {
+const banCuaKhi = (map) => map.rim?.vien ? map.banKinhCuaKhi ?? 0 : 0;
+const cachCuaKhi = (map, x, z) => Math.hypot(x - map.spawn.x, z - map.spawn.z);
+export const trongCuaKhi = (map, x, z, r = 0) => banCuaKhi(map) > 0 && cachCuaKhi(map, x, z) < banCuaKhi(map) + r;
+
+function dayRaCuaKhi(map, p, ban, tu) {
+  if (cachCuaKhi(map, p.x, p.z) >= ban) return p;
+  const { x, z } = map.spawn;
+  const goc = p.x === x && p.z === z ? tu : p;
+  const g = Math.atan2(goc.z - z, goc.x - x);
+  return { x: x + ban * Math.cos(g), z: z + ban * Math.sin(g) };
+}
+
+export const dichNgoaiCua = (map, p, r, tu) => banCuaKhi(map) > 0 ? dayRaCuaKhi(map, p, banCuaKhi(map) + r, tu) : p;
+
+const clampToMap = (map, p, r, ban, tu) => {
   if (map.rim?.vien) {
-    if (trongVien(map.rim.vien, p.x, p.z)) return;
-    const q = ganVien(map.rim.vien, p.x, p.z);
-    const k = (q.d + r) / (q.d || 1); // vào trong viền đúng một thân
-    p.x += (q.x - p.x) * k;
-    p.z += (q.z - p.z) * k;
+    if (!trongVien(map.rim.vien, p.x, p.z)) {
+      const q = ganVien(map.rim.vien, p.x, p.z);
+      const k = (q.d + r) / (q.d || 1); // vào trong viền đúng một thân
+      p.x += (q.x - p.x) * k;
+      p.z += (q.z - p.z) * k;
+    }
+    if (ban) Object.assign(p, dayRaCuaKhi(map, p, ban, tu));
     return;
   }
   const b = area(map);
@@ -114,21 +130,23 @@ const clampToMap = (map, p, r) => {
 };
 
 /** Dời một đoạn, trượt dọc vật cản. Kẹt không gỡ được thì đứng yên. Trả vị trí mới. */
-export function slide(map, x, z, dx, dz, r) {
+export function slide(map, x, z, dx, dz, r, quaCua = false) {
   const steps = Math.max(1, Math.ceil(Math.hypot(dx, dz) / (r * 0.5 || 0.1)));
   const p = { x, z };
+  const cua = quaCua ? 0 : banCuaKhi(map);
   for (let i = 0; i < steps; i++) {
     const from = { ...p };
+    const ban = cua && Math.min(cua + r, cachCuaKhi(map, from.x, from.z)); // trong vòng thì bơi ra dần sau khi thả
     p.x += dx / steps;
     p.z += dz / steps;
-    clampToMap(map, p, r);
+    clampToMap(map, p, r, ban, from);
     let c = deepest(map, p.x, p.z, r);
     for (let k = 0; c && k < 4; k++) {
       p.x += c.nx * (c.pen + 1e-4);
       p.z += c.nz * (c.pen + 1e-4);
       c = deepest(map, p.x, p.z, r);
     }
-    if (c && c.pen > 1e-3) return from;
+    if ((c && c.pen > 1e-3) || (ban && cachCuaKhi(map, p.x, p.z) < ban - 1e-6)) return from;
   }
   return p;
 }
@@ -136,10 +154,10 @@ export function slide(map, x, z, dx, dz, r) {
 export const isFree = (map, x, z, r) => !deepest(map, x, z, r);
 
 /** Thân bán kính r đứng được ở đây: không chạm vật cản và nằm trong vùng sống. */
-export function oDuoc(map, x, z, r) {
+export function oDuoc(map, x, z, r, quaCua = false) {
   if (map.rim?.vien) { if (!trongVien(map.rim.vien, x, z)) return false; } else {
     const b = area(map);
     if (b && (x < b.minX + r || x > b.maxX - r || z < b.minZ + r || z > b.maxZ - r)) return false;
   }
-  return isFree(map, x, z, r);
+  return (quaCua || !trongCuaKhi(map, x, z, r)) && isFree(map, x, z, r);
 }

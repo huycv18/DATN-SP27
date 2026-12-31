@@ -11,31 +11,31 @@ const khoaO = (i, j) => (i + 2048) * N + j + 2048;
 const tam = (k) => ({ x: Math.floor(k / N) - 2048 + 0.5, z: (k % N) - 2048 + 0.5 });
 
 /** Thân bán kính r bơi thẳng từ a tới b có lọt không. */
-export function thong(map, a, b, r) {
+export function thong(map, a, b, r, quaCua = false) {
   const L = Math.hypot(b.x - a.x, b.z - a.z);
   const n = Math.ceil(L / 0.4);
-  for (let i = 1; i <= n; i++) if (!oDuoc(map, a.x + ((b.x - a.x) * i) / n, a.z + ((b.z - a.z) * i) / n, r - 0.05)) return false;
+  for (let i = 1; i <= n; i++) if (!oDuoc(map, a.x + ((b.x - a.x) * i) / n, a.z + ((b.z - a.z) * i) / n, r - 0.05, quaCua)) return false;
   return true;
 }
 
 // Ô nào thân r đứng được, nhớ theo map và số cửa đang mở.
 const nho = new WeakMap();
-function oTrong(map, r) {
-  const khoa = `${r}|${(map.doors ?? []).filter((d) => d.open).length}|${map.solids.length}`;
+function oTrong(map, r, quaCua) {
+  const khoa = `${r}|${(map.doors ?? []).filter((d) => d.open).length}|${map.solids.length}|${quaCua}`;
   if (!nho.has(map)) nho.set(map, new Map());
   const theo = nho.get(map);
   if (!theo.has(khoa)) theo.set(khoa, new Map());
   const o = theo.get(khoa);
   return (k) => {
     let v = o.get(k);
-    if (v === undefined) { const p = tam(k); o.set(k, v = oDuoc(map, p.x, p.z, r + HO)); }
+    if (v === undefined) { const p = tam(k); o.set(k, v = oDuoc(map, p.x, p.z, r + HO, quaCua)); }
     return v;
   };
 }
 
 /** Các điểm từ a tới gần b nhất có thể. cu: đường đang đi, ket: đường đó vừa kẹt. Không nhích được thì trả null. */
-export function timDuong(map, a, b, r, cu = null, ket = false) {
-  const trong = oTrong(map, r);
+export function timDuong(map, a, b, r, cu = null, ket = false, quaCua = false) {
+  const trong = oTrong(map, r, quaCua);
   const h = (k) => { const p = tam(k); return Math.hypot(p.x - b.x, p.z - b.z); };
   const quen = new Set((cu ?? []).map((p) => khoaO(Math.floor(p.x), Math.floor(p.z))));
   const gia = new Map();
@@ -52,7 +52,7 @@ export function timDuong(map, a, b, r, cu = null, ket = false) {
   const [ci, cj] = [Math.floor(a.x), Math.floor(a.z)];
   for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) {
     const k = khoaO(ci + i, cj + j);
-    if (!trong(k) || !thong(map, a, tam(k), r)) continue;
+    if (!trong(k) || !thong(map, a, tam(k), r, quaCua)) continue;
     const g = Math.hypot(tam(k).x - a.x, tam(k).z - a.z);
     gia.set(k, g); them(g + h(k), k);
   }
@@ -81,13 +81,13 @@ export function timDuong(map, a, b, r, cu = null, ket = false) {
 
 const GOC = [0, 30, 60, 90, 120, 150, 180];
 /** Chỉ có hướng (chạy trốn, bơi theo đàn, giằng co): xoay hướng tới khi phía trước xa u trống. Trả góc lệch (rad), phia là phía đang giữ, 0 là chưa chọn. */
-export function gocTranh(map, v, ux, uz, xa, phia) {
+export function gocTranh(map, v, ux, uz, xa, phia, quaCua) {
   for (const p of phia ? [phia, -phia] : [0]) {
     for (const g of GOC) {
       for (const s of p ? [p] : [1, -1]) {
         const a = (g * s * Math.PI) / 180;
         const [c, n] = [Math.cos(a), Math.sin(a)];
-        if (thong(map, v, { x: v.x + (ux * c - uz * n) * xa, z: v.z + (ux * n + uz * c) * xa }, v.radius)) return a;
+        if (thong(map, v, { x: v.x + (ux * c - uz * n) * xa, z: v.z + (ux * n + uz * c) * xa }, v.radius, quaCua)) return a;
       }
     }
   }

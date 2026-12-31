@@ -15,7 +15,22 @@ const TAT = structuredClone(DATA);
 delete TAT.SpawnProfile[0].OreBonusNear; // thiếu trường thì coi là 0
 delete TAT.SpawnProfile[0].OreBonusMid;
 const nap = (d) => Object.assign(loadMapData(d), { MapShape: d.MapShape });
-const dung = (db, seed) => buildShape(db, { id: 'seed', seed, phase: 'Morning' }, { corridorWidth: 6, cacheValue: (c, f) => c[f] });
+const dung = (db, seed, phase = 'Morning') => buildShape(db, { id: 'seed', seed, phase }, { corridorWidth: 6, cacheValue: (c, f) => c[f] });
+
+test('sáng, chiều và đêm không có nhóm trong vòng cửa khí, ban ngày luôn có nhóm bến ở 44 tới 48 u', () => {
+  const db = nap(DATA);
+  const { CreatureEmberRadius: banKinh } = db.SpawnRules[0];
+  for (const phase of ['Morning', 'Afternoon', 'NightExpedition']) {
+    for (const seed of [null, ...Array.from({ length: 30 }, (_, i) => i + 1)]) {
+      const { creatures, spawn, banKinhCuaKhi } = dung(db, seed, phase);
+      const xa = (c) => Math.hypot(c.x - spawn.x, c.z - spawn.z);
+      const nhan = `${phase}, seed ${seed}`;
+      assert.ok(creatures.every((c) => xa(c) >= banKinh), nhan);
+      if (phase !== 'NightExpedition') assert.ok(creatures.some((c) => c.id.startsWith('EMBER:') && c.contentId === 'DL-G01' && xa(c) >= 44 && xa(c) <= 48), nhan);
+      assert.equal(banKinhCuaKhi, banKinh, nhan);
+    }
+  }
+});
 
 test('300 seed: node cũ, đàn, hòm, Cache, Beacon giữ nguyên, chỉ thêm Quặng ở Gần và Giữa', () => {
   const [bat, tat] = [nap(BAT), nap(TAT)];
@@ -50,7 +65,7 @@ test('hệ số 0 ra đúng map của 148', () => {
   assert.equal(hashSeed(0, JSON.stringify(ds)), 1881752795);
 });
 
-test('chuyến đầu giữ nguyên đồ cố định, bản lưu 148 giữ đồ đã lấy trong ngày', async () => {
+test('chuyến đầu giữ đồ cố định, bản lưu cũ mở được và bỏ dấu map của bản cũ', async () => {
   const chuyen = async (data) => {
     const { ctx, step } = await createWorld(data, { seed: 1 });
     game.choiMoi(ctx, { seed: 5, kho: game.khoBoNho() });
@@ -64,5 +79,7 @@ test('chuyến đầu giữ nguyên đồ cố định, bản lưu 148 giữ đ�
   assert.deepEqual(moi.ds, cu.ds);
   const luu = structuredClone(moi.g);
   luu.mapNgay = { day: luu.day, seed: game.seedChuyen(luu.saveSeed, luu.day, luu.rooms.KH04), ban: 1, wake: { lay: ['x'] } };
+  assert.deepEqual(game.docBanLuu(JSON.stringify(luu)), { ...luu, mapNgay: {} });
+  luu.mapNgay.ban = game.BAN_GAME;
   assert.deepEqual(game.docBanLuu(JSON.stringify(luu)).mapNgay, luu.mapNgay);
 });

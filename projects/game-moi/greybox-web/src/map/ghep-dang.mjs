@@ -113,6 +113,20 @@ export function* ghepDang(db, coDinh, base, seed, phase = 'Morning') {
   return null;
 }
 
+export function nhomBen(db, r, spawn, duocQuai, size) {
+  const rules = db.SpawnRules[0];
+  const ds = [];
+  for (const e of db.SpawnEntry.filter((v) => v.ContentType === 'CreatureDefinition' && v.MinCount > 0 && db.SpawnEntryScope.some((s) => s.SpawnEntryID === v.SpawnEntryID && s.ChunkID === 'AN-EMBER'))) {
+    for (let k = 0, thuLan = 0; k < e.MinCount && thuLan < 200; thuLan++) {
+      const [g, d] = [r.range(-1, 1) * rules.EmberCreatureAngle * (Math.PI / 180), r.range(...rules.EmberCreatureDistance)];
+      const at = [spawn.x + Math.cos(g) * d, spawn.z + Math.sin(g) * d];
+      if (!duocQuai(at)) continue;
+      ds.push({ id: `EMBER:C${++k}`, x: at[0], z: at[1], contentId: e.ContentID, count: size(e.ContentID) });
+    }
+  }
+  return ds;
+}
+
 function* thu(db, coDinh, base, r, phase) {
   const S = db.MapShape;
   const E = S.Example;
@@ -346,9 +360,10 @@ function* thu(db, coDinh, base, r, phase) {
   // ---- Driftlife ----
   const inPhase = (e) => !e.AllowedPhaseIDs?.length || e.AllowedPhaseIDs.includes(phase);
   const size = (id) => { const t = db.CreatureToken.find((k) => k.CreatureTokenID === id); return t.GroupMin + r.int(t.GroupMax - t.GroupMin + 1); };
-  const creatures = [];
+  const creatures = nhomBen(db, r, base.spawn, duocQuai, size);
+  if (!creatures.length) return null; // thử bố cục khác để luôn có nhóm dạy bắt
   const nhomDanh = new Set(rules.AttackerContentIDs);
-  const cachCua = (x, z) => Math.hypot(x, z - 36); // cửa khí Ember
+  const cachCua = (x, z) => Math.hypot(x - base.spawn.x, z - base.spawn.z);
   const oCua = (x, z) => `${Math.floor(x / W.ChunkWidth)},${Math.floor((z - S.Grid.OriginZ) / W.ChunkHeight)}`;
   // Loài tấn công không ở gần trạm, và trần số đàn cùng loài trong một ô (SpawnRules.MaxGroupsPerChunk).
   const chonCho = ([x, z], id) => {
@@ -356,15 +371,6 @@ function* thu(db, coDinh, base, r, phase) {
     const tran = rules.MaxGroupsPerChunk?.find((k) => k.DepthTag === khu(x, z) && k.ContentID === id)?.Count ?? Infinity;
     return tran === Infinity || creatures.filter((c) => c.contentId === id && oCua(c.x, c.z) === oCua(x, z)).length < tran;
   };
-  // Một nhóm ngay ngoài bến, để vừa ra là thấy (SE-EM-2).
-  for (const e of db.SpawnEntry.filter((v) => v.ContentType === 'CreatureDefinition' && v.MinCount > 0 && db.SpawnEntryScope.some((s) => s.SpawnEntryID === v.SpawnEntryID && s.ChunkID === 'AN-EMBER'))) {
-    for (let k = 0, thuLan = 0; k < e.MinCount && thuLan < 200; thuLan++) {
-      const [g, d] = [r.range(-1, 1) * rules.EmberCreatureAngle * (Math.PI / 180), r.range(...rules.EmberCreatureDistance)];
-      const at = [Math.cos(g) * d, 36 + Math.sin(g) * d];
-      if (!duocQuai(at)) continue;
-      creatures.push({ id: `EMBER:C${++k}`, x: at[0], z: at[1], contentId: e.ContentID, count: size(e.ContentID) });
-    }
-  }
   const quanh = ([x, z], gan_, xa) => { const [g, d] = [r() * Math.PI * 2, r.range(gan_, xa)]; return [x + Math.cos(g) * d, z + Math.sin(g) * d]; };
   const dich = (m) => {
     for (let k = 0, at = m.at; k < 16; k++, at = quanh(m.at, 1, 4)) if (duocQuai(at)) return { ...m, at };
@@ -416,13 +422,13 @@ function* thu(db, coDinh, base, r, phase) {
       count--;
     }
   }
-  // Gần trạm thì thưa (GD-177): quanh Ember chỉ vài nhóm Driftmoth nhỏ, khu Gần đông dần tới CreatureFullDistance.
+  // Giữ nhóm dạy bắt để luôn có mục tiêu ngoài vòng cửa khí.
   // Bốc theo chỗ đứng, không dùng r, nên quặng và phần đặt sau không đổi. Đặt đủ rồi mới bớt để hai khu kia giữ nguyên.
   const giu = [...creatures].sort((a, b) => cachCua(a.x, a.z) - cachCua(b.x, b.z)).reduce((ds, c) => {
     const d = cachCua(c.x, c.z);
     if (d < rules.CreatureEmberRadius) {
       if (c.contentId === 'DL-G01' && ds.length < rules.CreatureEmberGroupMax) ds.push({ ...c, count: Math.min(c.count, rules.CreatureEmberGroupSize) });
-    } else if (khu(c.x, c.z) !== 'Near' || createRng((Math.imul(Math.round(c.x * 100), 73856093) ^ Math.imul(Math.round(c.z * 100), 19349663)) >>> 0)() < (d - rules.CreatureEmberRadius) / (rules.CreatureFullDistance - rules.CreatureEmberRadius)) ds.push(c);
+    } else if (c.id.startsWith('EMBER:') || khu(c.x, c.z) !== 'Near' || createRng((Math.imul(Math.round(c.x * 100), 73856093) ^ Math.imul(Math.round(c.z * 100), 19349663)) >>> 0)() < (d - rules.CreatureEmberRadius) / (rules.CreatureFullDistance - rules.CreatureEmberRadius)) ds.push(c);
     return ds;
   }, []);
   creatures.splice(0, creatures.length, ...giu);

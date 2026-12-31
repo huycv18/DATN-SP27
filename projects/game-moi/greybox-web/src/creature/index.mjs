@@ -3,7 +3,7 @@ import { createRng, hashSeed } from '../core/rng.mjs';
 import { TUNE } from './so-tam.mjs';
 import { TETHER } from '../gear/so-tam.mjs';
 import { attackDef, list, rowOf } from './bang.mjs';
-import { isFree, slide } from './geometry.mjs';
+import { isFree, slide, trongCuaKhi } from './geometry.mjs';
 import { attackStep, endAttack, heSoCham, provoke, separate, setMode, struggle, think } from './behavior.mjs';
 import { createBoss } from './boss.mjs';
 
@@ -85,7 +85,7 @@ function spawnGroup(ctx, st, root, point) {
           const angle = rng() * Math.PI * 2;
           const d = Math.sqrt(rng()) * toa;
           const p = { x: point.x + Math.cos(angle) * d, z: point.z + Math.sin(angle) * d };
-          if (isFree(map, p.x, p.z, radius + xa)) at = p;
+          if (!trongCuaKhi(map, p.x, p.z, radius) && isFree(map, p.x, p.z, radius + xa)) at = p;
         }
       }
       at ??= { x: point.x, z: point.z };
@@ -223,6 +223,7 @@ export function init(ctx) {
   }));
   ctx.events.on('creature:held', ({ id, held }) => withAgent(id, (a, list) => {
     a.held = !!held;
+    if (ctx.map.banKinhCuaKhi) { a.duong = null; a.doLai = 0; }
     if (a.held) {
       if (a.attack?.phase === 'telegraph') endAttack(a); // con đang bị bắt không ra đòn mới
       // Bắt một con trong đàn phản công là chọc cả đàn (bảng 3.3).
@@ -276,7 +277,7 @@ export function step(ctx, dt) {
   st.time += dt;
   dayBat(ctx, list, dt);
   const p = ctx.player;
-  const thuc = list.filter((a) => a.mode !== 'idle' || !p || a.stasisLeft > 0 || a.wakeLeft > 0 || a.held || a.attack || Math.hypot(a.view.x - p.x, a.view.z - p.z) < TUNE.ngu);
+  const thuc = list.filter((a) => a.mode !== 'idle' || !p || a.stasisLeft > 0 || a.wakeLeft > 0 || a.held || a.attack || Math.hypot(a.view.x - p.x, a.view.z - p.z) < TUNE.ngu || trongCuaKhi(ctx.map, a.view.x, a.view.z, a.view.radius - 1e-6));
   xepDan(thuc);
   for (const a of thuc) {
     const v = a.view;
@@ -289,7 +290,7 @@ export function step(ctx, dt) {
       v.stasisTime = a.stasisLeft;
       v.vx = Math.cos(a.driftAngle) * a.stasis.drift;
       v.vz = Math.sin(a.driftAngle) * a.stasis.drift;
-      const to = slide(ctx.map, v.x, v.z, v.vx * dt, v.vz * dt, v.radius);
+      const to = slide(ctx.map, v.x, v.z, v.vx * dt, v.vz * dt, v.radius, a.held);
       v.x = to.x;
       v.z = to.z;
     } else if (a.wakeLeft > 0) {

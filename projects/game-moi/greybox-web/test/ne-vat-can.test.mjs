@@ -6,7 +6,7 @@ import { createWorld } from '../src/core/world.mjs';
 import { napC1 } from '../src/data/chuong-1.mjs';
 import { cachVat } from '../src/metrics/duong.mjs';
 import { isFree, lineOfSight, oDuoc } from '../src/creature/geometry.mjs';
-import { timDuong } from '../src/creature/duong.mjs';
+import { thong, timDuong } from '../src/creature/duong.mjs';
 
 const DT = 0.02;
 const data = { ...docJson('../ban-giao/greybox-web/greybox-map.json'), MapShape: docJson('../ban-giao/greybox-web/map-dang-a.json'), MapNames: docJson('../ban-giao/art/map-dang-a-ten.json') };
@@ -112,7 +112,7 @@ test('người bay vòng quanh đá: Arc Eel đuổi theo, không đứng yên q
 });
 
 test('lao trúng đá: khựng lại, choáng thêm WallStunDuration rồi mới tới pha Hồi', () => {
-  const cho = ctx.map.nodes.map((n) => ({ x: n.x, z: n.z })).find((p) => isFree(ctx.map, p.x, p.z, 7));
+  const cho = ctx.map.nodes.map((n) => ({ x: n.x, z: n.z })).find((p) => oDuoc(ctx.map, p.x, p.z, 7));
   assert.ok(cho, 'không có chỗ trống');
   const va = [];
   ctx.events.on('creature:bump', (o) => va.push(o));
@@ -140,8 +140,10 @@ test('rải quái: sinh cách vật cản ít nhất 1 u, đông đúng đích, 
     const sat = ctx.creatures.filter((c) => !isFree(ctx.map, c.x, c.z, c.radius + 0.99));
     assert.deepEqual(sat.map((c) => c.id), [], `map ${seed}: sinh sát vật cản`);
     assert.ok(ctx.creatures.length > 500, `map ${seed}: ${ctx.creatures.length} con`);
-    const xa = (c) => Math.hypot(c.x, c.z - 36);
-    assert.ok(creatures.some((c) => c.contentId === 'DL-G01' && Math.hypot(c.x - spawn.x, c.z - spawn.z) < L.EmberCreatureDistance[1] + 1), `map ${seed}: ngoài bến không có Driftmoth`);
+    const xa = (c) => Math.hypot(c.x - spawn.x, c.z - spawn.z);
+    const [gan, xaNhat] = L.EmberCreatureDistance;
+    assert.ok(creatures.some((c) => c.id.startsWith('EMBER:') && c.contentId === 'DL-G01' && xa(c) >= gan && xa(c) <= xaNhat), `map ${seed}: ngoài bến không có Driftmoth`);
+    assert.ok(ctx.creatures.every((c) => xa(c) >= L.CreatureEmberRadius), `map ${seed}: có con sinh trong vòng cửa khí`);
     for (const c of creatures) if (L.AttackerContentIDs.includes(c.contentId)) assert.ok(xa(c) >= L.AttackerMinDistanceFromEmber, `${c.id} cách bến ${xa(c).toFixed(0)} u`);
   }
 });
@@ -159,4 +161,72 @@ test('không sinh lại trong chuyến (D-EXP-50): con đã bắt hay đã chế
   assert.equal(ctx.creatures.length, 4);
   ctx.events.emit('trip:reset', {});
   assert.equal(ctx.creatures.length, 6, 'chuyến sau đủ lại');
+});
+
+function truocCua(id, xaCon, xaNguoi) {
+  ctx.events.emit('map:request', { layout: 'seed', seed: 1 });
+  const { x, z } = ctx.map.spawn;
+  const banKinh = data.SpawnRules[0].CreatureEmberRadius;
+  ctx.map.banKinhCuaKhi = banKinh;
+  ctx.map.solids = [];
+  ctx.map.rim.vien = [[x - 80, z - 80], [x + 80, z - 80], [x + 80, z + 80], [x - 80, z + 80]];
+  const con = { x: x + banKinh + xaCon, z };
+  datMot(id, con, { x: x + banKinh + xaNguoi, z });
+  const c = ctx.creatures[0];
+  Object.assign(c, con, { faceDeg: 180 });
+  return { c, xa: () => Math.hypot(c.x - x, c.z - z), banKinh };
+}
+
+test('đường tới điểm bên kia cung tròn vòng ngoài cửa khí', () => {
+  const { c, banKinh } = truocCua('DL-G01', 2, 3);
+  const { x, z } = ctx.map.spawn;
+  const a = { x: x + banKinh - 1, z: z - 12 };
+  const b = { x: a.x, z: z + 12 };
+  assert.equal(thong(ctx.map, a, b, c.radius), false);
+  const duong = timDuong(ctx.map, a, b, c.radius);
+  const cuoi = duong?.at(-1);
+  assert.ok(cuoi && Math.hypot(cuoi.x - b.x, cuoi.z - b.z) < 1);
+  assert.ok(duong.every((p, i) => thong(ctx.map, duong[i - 1] ?? a, p, c.radius)));
+});
+
+test('Arc Eel đuổi người qua cửa khí thì dừng ngoài vòng', () => {
+  const { c, xa, banKinh } = truocCua('DL-G05', 5, 2);
+  ctx.events.emit('creature:damage', { id: c.id, amount: 1, source: 'TOL-601' });
+  for (let i = 0; i < 140 && !c.duoi; i++) step({});
+  assert.ok(c.duoi);
+  ctx.player.x -= 7;
+  let ganNhat = xa();
+  for (let i = 0; i < 300; i++) {
+    step({});
+    ganNhat = Math.min(ganNhat, xa());
+    assert.ok(xa() >= banKinh + c.radius - 1e-6);
+  }
+  assert.ok(ganNhat < banKinh + 2, ganNhat);
+});
+
+test('Skitter Ray chạy trốn về phía cửa khí thì bơi vòng ra ngoài', () => {
+  const { c, xa, banKinh } = truocCua('DL-G02', 2, 8);
+  ctx.events.emit('creature:damage', { id: c.id, amount: 1, source: 'TOL-601' });
+  assert.equal(c.state, 'flee');
+  const z = c.z;
+  for (let i = 0; i < 120; i++) {
+    step({});
+    assert.ok(xa() >= banKinh + c.radius - 1e-6);
+  }
+  assert.ok(Math.abs(c.z - z) > 1);
+});
+
+test('Tether kéo Driftmoth qua ranh, thả ra thì nó bơi từng bước ra ngoài', () => {
+  const { c, xa, banKinh } = truocCua('DL-G01', 2, -5);
+  assert.equal(oDuoc(ctx.map, ctx.player.x, ctx.player.z, c.radius), false);
+  ctx.events.emit('creature:held', { id: c.id, held: true });
+  for (let i = 0; i < 600 && xa() > banKinh - 2; i++) step({});
+  assert.ok(xa() <= banKinh - 2, xa());
+  ctx.events.emit('creature:held', { id: c.id, held: false });
+  for (let i = 0; i < 300 && xa() < banKinh + c.radius; i++) {
+    const { x, z } = c;
+    step({});
+    assert.ok(Math.hypot(c.x - x, c.z - z) < 0.3);
+  }
+  assert.ok(xa() >= banKinh + c.radius, xa());
 });

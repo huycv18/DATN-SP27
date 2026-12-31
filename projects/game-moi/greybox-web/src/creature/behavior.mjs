@@ -1,7 +1,7 @@
 // Hành vi và đòn của một con (combat-driftlife.md 2.2, 2.8, 3.4 đến 3.7).
 // a: trạng thái trong của một con, a.view là object đưa ra ctx.creatures.
 import { TUNE } from './so-tam.mjs';
-import { lineOfSight, slide } from './geometry.mjs';
+import { dichNgoaiCua, lineOfSight, slide, trongCuaKhi } from './geometry.mjs';
 import { gocTranh, thong, timDuong } from './duong.mjs';
 
 const DEG = 180 / Math.PI;
@@ -51,7 +51,7 @@ const NHIN = 1.2; // u, nhìn trước chừng này ngoài thân khi chỉ có h
 
 // Đi theo một hướng, tăng giảm tốc theo CreatureMovement. Hệ số chậm nhân sau cùng nên trúng đòn là khựng ngay.
 // coDuong: hướng đã tính theo đường vòng. Không có thì phía trước vướng là xoay sang bên, giữ phía đã chọn tới khi hết vướng.
-function move(ctx, a, dirX, dirZ, top, dt, coDuong = false) {
+function move(ctx, a, dirX, dirZ, top, dt, coDuong = false, quaCua = a.held) {
   const v = a.view;
   const len = Math.hypot(dirX, dirZ);
   if (!len || !top) { v.vx = 0; v.vz = 0; return; }
@@ -64,13 +64,13 @@ function move(ctx, a, dirX, dirZ, top, dt, coDuong = false) {
     a.doLai -= dt;
     if (a.doLai <= 0) {
       a.doLai = DO_LAI;
-      a.lech = gocTranh(ctx.map, v, ux, uz, v.radius + NHIN, a.phia);
+      a.lech = gocTranh(ctx.map, v, ux, uz, v.radius + NHIN, a.phia, quaCua);
       a.phia = Math.sign(a.lech);
     }
     const [c, n] = [Math.cos(a.lech), Math.sin(a.lech)];
     [ux, uz] = [ux * c - uz * n, ux * n + uz * c];
   }
-  const to = slide(ctx.map, v.x, v.z, ux * speed * dt, uz * speed * dt, v.radius);
+  const to = slide(ctx.map, v.x, v.z, ux * speed * dt, uz * speed * dt, v.radius, quaCua);
   doKet(a, to, speed * dt, dt);
   v.vx = (to.x - v.x) / dt;
   v.vz = (to.z - v.z) / dt;
@@ -92,23 +92,23 @@ function doKet(a, to, quang, dt) {
 }
 
 // Bơi tới một điểm. Vướng vật cản thì đi theo đường vòng ngắn nhất, dò lại khi đích dời hay khi kẹt.
-function moveTo(ctx, a, p, speed, dt) {
+function moveTo(ctx, a, p, speed, dt, quaCua = a.held) {
   const v = a.view;
   a.doLai -= dt;
   if (a.doLai <= 0) {
     a.doLai = DO_LAI;
-    if (thong(ctx.map, v, p, v.radius)) a.duong = null;
+    if (thong(ctx.map, v, p, v.radius, quaCua)) a.duong = null;
     else if (!a.duong || a.doiPhia || Math.hypot(p.x - a.dich.x, p.z - a.dich.z) > 1.5) {
-      a.duong = timDuong(ctx.map, v, p, v.radius, a.duong, a.doiPhia);
+      a.duong = timDuong(ctx.map, v, p, v.radius, a.duong, a.doiPhia, quaCua);
       a.dich = { x: p.x, z: p.z };
     }
     a.doiPhia = false;
     // Bỏ các điểm đầu đường khi điểm sau đã bơi thẳng tới được.
-    while (a.duong?.length > 1 && thong(ctx.map, v, a.duong[1], v.radius)) a.duong.shift();
+    while (a.duong?.length > 1 && thong(ctx.map, v, a.duong[1], v.radius, quaCua)) a.duong.shift();
   }
   while (a.duong?.length > 1 && Math.hypot(a.duong[0].x - v.x, a.duong[0].z - v.z) < 0.3) a.duong.shift();
   const q = a.duong?.[0] ?? p;
-  move(ctx, a, q.x - v.x, q.z - v.z, speed, dt, true);
+  move(ctx, a, q.x - v.x, q.z - v.z, speed, dt, true, quaCua);
 }
 
 function wander(ctx, a, dt) {
@@ -121,11 +121,13 @@ function wander(ctx, a, dt) {
       const angle = a.rng() * Math.PI * 2;
       const d = a.rng() * a.spec.patrol;
       const p = { x: a.home.x + Math.cos(angle) * d, z: a.home.z + Math.sin(angle) * d };
+      if (trongCuaKhi(ctx.map, p.x, p.z, a.view.radius)) continue;
       const [dx, dz] = [p.x - a.view.x, p.z - a.view.z];
       const thuan = dx * Math.cos(a.view.faceDeg / DEG) + dz * Math.sin(a.view.faceDeg / DEG);
       const diem = (a.spec.align ? thuan : 0) - (thong(ctx.map, a.view, p, a.view.radius) ? 0 : 100); // chỗ bơi thẳng tới được đứng trước
       if (diem > nhat) { nhat = diem; a.goal = p; }
     }
+    if (nhat === -Infinity) a.goal = { x: a.view.x, z: a.view.z };
     a.wanderTime = 2 + a.rng() * 3;
   }
   if (a.dan && (a.spec.cohesion || a.spec.align)) theoDan(ctx, a, dt);
@@ -264,7 +266,7 @@ export function attackStep(ctx, st, a, dt) {
     else if (at.def.shape === 'line' && !at.def.still) {
       const far = Math.min(at.def.speed * dt, at.def.range - at.travel); // không lao quá AttackLength
       at.travel += far;
-      const to = slide(ctx.map, v.x, v.z, at.dirX * far, at.dirZ * far, v.radius);
+      const to = slide(ctx.map, v.x, v.z, at.dirX * far, at.dirZ * far, v.radius, a.held);
       a.clamp?.(to);
       dam = a.spec?.wallStun != null && (to.x - v.x) * at.dirX + (to.z - v.z) * at.dirZ < far * 0.5;
       v.vx = (to.x - v.x) / dt;
@@ -328,6 +330,11 @@ export function think(ctx, a, group, dt) {
   const p = ctx.player;
   const spec = a.spec;
   a.time = Math.max(0, a.time - dt);
+  if (trongCuaKhi(ctx.map, v.x, v.z, v.radius - 1e-6)) {
+    const dich = dichNgoaiCua(ctx.map, a.anchor, v.radius + NHIN, v);
+    moveTo(ctx, a, dich, spec.wanderSpeed, dt, true);
+    return;
+  }
   if (v.moiBat) { v.vx = 0; v.vz = 0; return; } // đứng yên để tập bắt
   if (a.mode === 'flee') {
     const d = away(ctx, a);
@@ -364,7 +371,11 @@ export function think(ctx, a, group, dt) {
     if ((a.far > 0 && a.far >= spec.disengageDelay) || a.unseen > spec.memory || a.ket > spec.giveUp) { setMode(a, 'return'); return; }
     const def = clear ? pick(a, d) : null;
     if (def) { startAttack(a, def); publishAttack(a); return; }
-    if (d > TUNE.standOff || !clear) moveTo(ctx, a, p, spec.chaseSpeed, dt);
+    const dich = dichNgoaiCua(ctx.map, p, v.radius + 0.5, v);
+    if (dich !== p) {
+      if (distTo(v, dich) > 0.3) moveTo(ctx, a, dich, spec.chaseSpeed, dt);
+      else { v.vx = 0; v.vz = 0; }
+    } else if (d > TUNE.standOff || !clear) moveTo(ctx, a, p, spec.chaseSpeed, dt);
     else {
       face(a, p.x - v.x, p.z - v.z, dt);
       const around = slide(ctx.map, v.x, v.z, (-(p.z - v.z) / d) * a.side * a.slow * dt, ((p.x - v.x) / d) * a.side * a.slow * dt, v.radius);
@@ -449,7 +460,7 @@ export function separate(ctx, list) { // khoảng cách theo SeparationDistance,
       const ux = d > 1e-6 ? dx / d : 1;
       const uz = d > 1e-6 ? dz / d : 0;
       for (const [o, sign] of [[a, -1], [b, 1]]) {
-        Object.assign(o.view, slide(ctx.map, o.view.x, o.view.z, ux * gap * 0.5 * sign, uz * gap * 0.5 * sign, o.view.radius));
+        Object.assign(o.view, slide(ctx.map, o.view.x, o.view.z, ux * gap * 0.5 * sign, uz * gap * 0.5 * sign, o.view.radius, o.held));
       }
     }
   }

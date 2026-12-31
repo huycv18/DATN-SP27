@@ -88,6 +88,24 @@ test('đang giữ Tether hoặc kéo buồng thì không sinh đàn mới', () =
   assert.equal(b.sau.dan.length, 0);
 });
 
+test('vòng cửa khí ngăn đàn mới, đàn cũ bay hết và bóng Scrapmaw vẫn lướt', () => {
+  const d = do_();
+  Object.assign(d.ctx.map, { spawn: { x: 0, z: 0 }, banKinhCuaKhi: 18, rim: { vien: [] } });
+  const dan = () => d.sau.dan.filter((x) => x.loai !== 'BS-1');
+  d.chay(5);
+  assert.equal(dan().length, 0);
+  assert.ok(d.sau.dan.some((x) => x.loai === 'BS-1'));
+  d.ctx.player.x = d.ctx.map.banKinhCuaKhi;
+  d.chay(DT);
+  const cu = dan();
+  assert.ok(cu.length > 0);
+  d.ctx.player.x--;
+  d.chay(DT);
+  assert.deepEqual(dan(), cu);
+  d.chay(180, () => assert.ok(dan().every((x) => cu.includes(x))));
+  assert.equal(dan().length, 0);
+});
+
 test('bóng Scrapmaw: gần cửa Cinder, một lần mỗi chuyến, hạ rồi thì thôi', () => {
   const dem = (d, giay) => { const s = new Set(); d.chay(giay, () => d.sau.dan.filter((x) => x.loai === 'BS-1').forEach((x) => s.add(x.sinh))); return s.size; };
   assert.equal(dem(do_({ pl: { x: 0, z: 0 } }), 120), 1);

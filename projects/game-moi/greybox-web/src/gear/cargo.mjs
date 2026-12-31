@@ -78,7 +78,7 @@ export function troiDrops(ctx, dt) {
   for (const d of ctx.drops) {
     if (!(d.troi > 0) || d.scene !== (ctx.map.scene ?? 'wake')) continue;
     const xa = luatTroi(ctx, 'DropSpeed') * (d.troi / T) * dt;
-    Object.assign(d, slide(ctx.map, d.x, d.z, d.dirX * xa, d.dirZ * xa, 0.22));
+    Object.assign(d, slide(ctx.map, d.x, d.z, d.dirX * xa, d.dirZ * xa, 0.22, true));
     d.troi = Math.max(0, d.troi - dt);
   }
 }

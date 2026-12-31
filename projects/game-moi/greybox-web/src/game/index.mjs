@@ -9,7 +9,7 @@ import { planMenu, productName, stageOf } from '../trade/menu.mjs';
 
 export { KHOANG, MOC, LOAI, TRANG_BI };
 export const PHIEN_BAN = 1;
-export const BAN_GAME = 1; // Tách khỏi định dạng lưu vì bản mới có thể đổi cách rải đồ.
+export const BAN_GAME = 2; // Tách khỏi định dạng lưu vì bản mới có thể đổi cách rải đồ.
 export const KHOA_LUU = 'novent.choi';
 export const TEN_PHA = { morning: 'Sáng', afternoon: 'Chiều', evening: 'Tối', sleep: 'Ngủ' };
 const PHA_SAU = { morning: 'afternoon', afternoon: 'evening', evening: 'sleep', sleep: 'sleep' };

@@ -125,7 +125,8 @@ export function createSongSau({ ctx, bong, findImage, calm, muc = chatLuong, ho 
     const khu = SO[khuTai(map, cam.x, cam.z)?.id] ? khuTai(map, cam.x, cam.z).id : 'Mid';
     // Bay hết màn thì bỏ, hoặc camera đã đi xa chỗ đàn sinh ra.
     dan = dan.filter((d) => d.toc * (t - d.sinh) - d.con[d.con.length - 1].tre < 2 * d.nua && Math.hypot(d.x - cam.x, d.z - cam.z) < 2 * d.nua); // bay quá hai nửa màn thì bỏ, nhường chỗ cho đàn mới
-    const ban = giuTether || !!ctx.tow?.attachedId || coDanh; // đang kéo Tether hoặc đang bị đánh: không sinh đàn mới
+    const dangBan = giuTether || !!ctx.tow?.attachedId || coDanh;
+    const ban = dangBan || (pl && map.rim?.vien && map.banKinhCuaKhi && Math.hypot(pl.x - map.spawn.x, pl.z - map.spawn.z) < map.banKinhCuaKhi);
     if (!ban) {
       for (const lop of ['L2', 'L3', 'L0']) {
         if (t < ke[lop]) continue;
@@ -135,10 +136,10 @@ export function createSongSau({ ctx, bong, findImage, calm, muc = chatLuong, ho 
         const [it, nhieu] = SO[khu][lop] ?? [1, 1];
         if (!them(lop, l.loai, it + rng.int(nhieu - it + 1), cam, W, H, k)) ke[lop] = t + 1; // đang kín: thử lại ngay khi bay tiếp
       }
-      const cua = !daLuot && pl && !ctx.game?.flags?.bossDown && map.portals?.find((p) => p.to === 'cinder');
-      if (cua && Math.hypot((cua.minX + cua.maxX) / 2 - pl.x, (cua.minZ + cua.maxZ) / 2 - pl.z) < SCRAPMAW.gan) {
-        daLuot = them('L3', SCRAPMAW.loai, 1, cam, W, H, k, SCRAPMAW.to, SCRAPMAW.toc); // một lần mỗi chuyến
-      }
+    }
+    const cua = !dangBan && !daLuot && pl && !ctx.game?.flags?.bossDown && map.portals?.find((p) => p.to === 'cinder');
+    if (cua && Math.hypot((cua.minX + cua.maxX) / 2 - pl.x, (cua.minZ + cua.maxZ) / 2 - pl.z) < SCRAPMAW.gan) {
+      daLuot = them('L3', SCRAPMAW.loai, 1, cam, W, H, k, SCRAPMAW.to, SCRAPMAW.toc); // một lần mỗi chuyến
     }
     if (dong && pl && !calm()) {
       // Dash hoặc bắn ngay phía trên đàn L2: đàn tản ra rồi tụ lại.
