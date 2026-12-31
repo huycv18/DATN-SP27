@@ -2,7 +2,7 @@
 
 Mục đích: mọi việc có pipeline (nhiều hơn một agent hoặc nhiều hơn một lượt) có một dòng ở đây. Việc nhỏ GDM làm thẳng không cần dòng.
 Trạng thái: `todo` / `doing` / `review` / `done` / `blocked`. Chỉ GDM đặt `done`. Mã `GD-###` tăng dần, không tái dùng.
-Mã lớn nhất đã cấp: GD-217
+Mã lớn nhất đã cấp: GD-218
 
 | ID | Project | Việc | Agent | Phụ thuộc | Trạng thái | Tiêu chí hoàn thành |
 |---|---|---|---|---|---|---|
@@ -222,5 +222,6 @@ Mã lớn nhất đã cấp: GD-217
 | GD-215 | game-moi | Bỏ hẳn Driftlife quanh điểm xuất phát (Lead) | gd-world luật và số, rồi Dev | 20 map mỗi buổi: 0 con trong 40 u quanh cửa khí, bài hướng dẫn đầu vẫn làm được, map.md khớp | xong trên main, vào bản 162. GDM nhận lệch 0,16 nhóm mỗi map ở khu Gần. Còn: gd-economy chạy lại xuat-map-sim ở lần chạy sim kế tiếp |  |
 | GD-216 | game-moi | Màn loading lúc ra và về trạm, chờ tải xong map mới vào (Lead) | Tech Lead giao Dev, nối GD-208 | Mạng chậm và máy yếu: vào là thấy đủ hình quanh người chơi, không hiện dần, không kẹt khi tải lỗi | doing |  |
 | GD-217 | game-moi | Chân bị vắt chéo khi vừa đi vừa xoay người: tách hướng hông và hướng thân trên (Lead) | Dev 1 | Quay chuột vòng tròn khi đi tám hướng, trong trạm và ngoài trời: chân không cắt nhau, có clip | doing |  |
+| GD-218 | game-moi | Đổi "vòi hãm" thành "bộ hãm" trong GDD, config, strings, wiki, giọng. VO_EMB_08 đổi lời cho nối phim | gd-story tài liệu, Tech Lead code và giọng | Không còn chữ "vòi hãm" ở chỗ người chơi thấy hay nghe, test và validate đạt, vào bản 163 | doing |  |
 | Lỗi (Dev 2, 2026-12-30) | game-moi | Hình bến hiện dần tới khoảng 18 giây khi gọi thẳng hàm xuất phát. Bài đo này bỏ qua bước nạp trước lúc đứng gần Cửa khí (src/tram/ve.mjs, cap.nap), nên chưa chắc người chơi gặp | Tech Lead giao | Đi bộ qua Cửa khí trong bản mới, ra là bến đủ hình | Chưa kiểm |
 | Lỗi (Dev 1, 2026-12-30) | game-moi | tools/xuat-hieu-ung.mjs dừng ở "boss:trung: chưa ghi khi nào phát" (có sẵn trên main), nên ban-giao/unity/hieu-ung-ve-bang-ma.csv mới được sửa tay hai dòng room:* ở GD-210 | gd-tech | Script chạy tới ĐẠT, sinh lại CSV |
