@@ -1,4 +1,4 @@
-"""Bốn mẫu giọng kể phim mở đầu để Lead chọn (GD-207). Chỉ giọng có sẵn của VieNeu, không gọi mạng, không phát ra loa.
+"""Bốn mẫu giọng người dẫn chuyện phim mở đầu để Lead chọn (GD-207), hai nam hai nữ. Chỉ giọng có sẵn của VieNeu, không gọi mạng, không phát ra loa.
 
     C:/Users/AHy/VieNeu-TTS/venv/Scripts/python.exe projects/game-moi/tools/am-thanh/thu_ke.py <thư mục ra>
 
@@ -15,16 +15,16 @@ from scipy.ndimage import maximum_filter1d, minimum_filter1d, uniform_filter1d
 from scipy.signal import butter, sosfilt
 
 SR = g.SR
-CAU = ['Trái Đất không còn sống được nữa.', 'Nhưng con tàu không tới được đó.', 'Dậy đi.',
-       'Muốn trạm dừng lại, bạn phải ra ngoài tìm đồ về sửa.']
-NGHI = [1.2, 1.6, 1.0]  # giây lặng sau câu 1, 2, 3
+CAU = ['Trái Đất đã đi tới giới hạn của nó.', 'Nhân loại phải bắt đầu cuộc hành trình tìm kiếm ngôi nhà mới.',
+       'Không may, tàu mẹ gặp nạn.', 'Các trạm con được phóng đi khẩn cấp.']
+NGHI = [1.1, 1.5, .9]  # giây lặng sau câu 1, 2, 3
 SO_LUOT = 6
 # tên, giọng có sẵn, âm tiết mỗi giây muốn đạt, cao độ (nửa cung), mức hơi thở dBFS, độ dội, temperature
-MAU = [
-    ('nam Bắc trầm, kể chuyện', 'Thiện Minh', 3.3, 0, -44, .07, .8),
-    ('nữ Bắc, nhẹ và gần', 'Ngọc Linh', 3.2, 0, -42, .08, .85),
-    ('nam Bắc hạ hai nửa cung, phòng vang hơn', 'Thanh Bình', 2.8, -2, -40, .11, .7),
-    ('nam Nam, đọc truyện', 'Đức Trí', 3.4, 0, -44, .07, .9),
+MAU = [  # người dẫn chuyện ngôi thứ ba, trầm và chậm, khác hẳn giọng Ember (Ngọc Huyền, khoảng 213 Hz)
+    ('nam trầm nhất, miền Nam', 'Đức Trí', 2.9, -1, -44, .09, .75),
+    ('nam trầm, miền Bắc', 'Thiện Minh', 2.9, -1, -44, .09, .75),
+    ('nữ hạ ba nửa cung, miền Bắc', 'Ngọc Linh', 2.9, -3, -43, .09, .75),
+    ('nữ hạ ba nửa cung, miền Nam', 'Kim Thanh', 2.9, -3, -43, .09, .75),
 ]
 DAU = 'Trúc Ly'  # giọng đọc số trước mỗi mẫu
 
