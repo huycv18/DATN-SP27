@@ -145,3 +145,15 @@ Worktree `F:/wt/u110`, nhánh `feat/u110-gia`, cắt từ `feat/web-164-port` �
 8. Test EditMode cho từng luật ở ý 3, 4, 5, và ca bản lưu đang ở giữa chương mà cảng chưa sửa.
 
 Không đụng: vẽ trạm (Dev 4 làm U-112b), HUD và prefab UI (tôi đang sửa), lời thoại, thẻ giao diện của U-203 và U-208. Không chạy Unity, không sửa `.meta`, `.prefab`, `.unity`, `.asset`. Tự kiểm bằng `projects/game-moi/tools/unity/bien-dich.py`. Commit vào nhánh của mình, không push, không gộp. Màn nào cần thêm ô hay nút thì ghi vào báo cáo để tôi dựng.
+
+## Dev 4: U-113
+
+Worktree `F:/wt/u113`, nhánh `feat/u113-ban-luu`, cắt từ `feat/web-164-port` ở `109ada3`. Mục tiêu: bản lưu cũ mở được an toàn, hoặc báo rõ vì sao không mở, không mất dữ liệu.
+
+1. Mẫu: `web-164-ma/.../greybox-web/src/game/index.mjs` dòng 12 (`BAN_GAME`), `doiHangCu` và chỗ nạp ván dòng 45 tới 95. Mã Unity: `Core/Save/SaveService.cs` (`CurrentVersion` là 2, `Migrate`), `Gameplay/Map/MapDaySaveData.cs`.
+2. Hàng cũ trong kho đổi sang món mới như `doiHangCu` (GD-183, G14b). Đủ bảng đổi, có test cho từng mã, và cho mã lạ không có trong bảng.
+3. Bản lưu map trong ngày kèm phiên bản bộ sinh map. Khác phiên bản thì bỏ phần map của ngày đó, giữ mọi thứ khác.
+4. File lưu của phiên bản mới hơn game: không ghi đè, không xóa, báo rõ ở danh sách thế giới. File hỏng thì đường `.bak` đang có phải còn chạy. Chữ mới ghi vào `ui.csv`, ngắn, tiếng Việt.
+5. Bản lưu số 1 và số 2 đều phải mở được. Lấy một bản lưu số 1 thật làm mẫu test: `F:/The-Novent` không giữ bản nào, dựng từ mã ở commit `35bb025`.
+
+Dev 3 vừa xong U-110 (chưa gộp) có chạm `ExpeditionService` và phiên bán: đừng sửa hai chỗ đó. Không chạy Unity, không sửa `.meta`, `.prefab`, `.unity`, `.asset`. Tự kiểm bằng `projects/game-moi/tools/unity/bien-dich.py`. Commit vào nhánh của mình, không push, không gộp. Xong thì gửi báo cáo bằng tin nhắn sang Tech Lead.
