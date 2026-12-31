@@ -1,15 +1,17 @@
 // GD-207: phát tiếng phim mở đầu qua bộ máy âm. Game (index.mjs) và lệnh xuất video (tools/am-thanh/phim-mp4.mjs) dùng chung.
-/** keu(ma): tên tiếng trong gói, 'CAT' cắt sạch, rỗng thì tắt êm (người chơi nhảy cảnh, hết phim). */
+/** keu(ma): tên tiếng trong gói. 'CAT': cắt sạch (vụ nổ). 'HET': hết phim, nhạc tắt dần vào game. Rỗng: người chơi nhảy cảnh,
+ * chỉ tắt tiếng của cảnh, nhạc chạy tiếp vì một clip nhạc đi qua nhiều cảnh. */
 export function createTiengPhim(may) {
-  const lap = new Set(), mot = new Set();
-  const tatLap = (giu, tau) => { for (const ten of lap) if (!giu || !ten.endsWith(giu)) { may.lap(ten, 0, { tau }); lap.delete(ten); } };
-  const ngat = (tau) => { tatLap(null, tau); for (const ten of mot) may.ngat(ten, tau); mot.clear(); };
+  const dang = new Set();
   return {
     keu(ma) {
-      if (!ma || ma === 'CAT') return ngat(ma ? 0.015 : 0.25);
-      tatLap(ma.slice(ma.lastIndexOf('_')), 0.2);
-      if (/^(MUS|NEN)_/.test(ma)) { may.lap(ma, 1, { tau: 0.2 }); if (may.co(ma)) lap.add(ma); }
-      else if (may.phat(ma)) mot.add(ma);
+      if (ma && ma !== 'CAT' && ma !== 'HET') { if (may.phat(ma)) dang.add(ma); return; }
+      for (const ten of dang) {
+        const nhac = ten.startsWith('MUS_');
+        if (!ma && nhac) continue;
+        may.ngat(ten, ma === 'CAT' ? 0.015 : ma === 'HET' && nhac ? 1.2 : 0.25);
+        dang.delete(ten);
+      }
     },
   };
 }

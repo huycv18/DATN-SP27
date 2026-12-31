@@ -97,7 +97,7 @@ ghi('modules.json', JSON.stringify([...MODULE_ORDER.filter((n) => code.includes(
 // Phim mở đầu (GD-207): cờ tắt thì gói không có hình, tiếng và giọng phim. --phim: đóng bản chạy thử có bật phim.
 const phim = await import('../src/data/phim-mo-dau.mjs');
 const coPhim = phim.BAT || process.argv.includes('--phim');
-if (coPhim) ghi(`am-thanh/phim-am-${phim.BAN}.json`, doc(WEB, 'am-thanh', `phim-am-${phim.BAN}.json`));
+if (coPhim) ghi('am-thanh/phim-am.json', doc(WEB, 'am-thanh', 'phim-am.json'));
 for (const p of readdirSync(join(WEB, 'am-thanh')).filter((t) => /^bo-.+\.json$/.test(t))) {
   let chu = doc(WEB, 'am-thanh', p);
   if (p === 'bo-giong.json' && !coPhim) { const g = JSON.parse(chu); g.am = g.am.filter((a) => !a.ten.startsWith('intro.')); chu = JSON.stringify(g); } // lời kể phim chỉ đi cùng phim

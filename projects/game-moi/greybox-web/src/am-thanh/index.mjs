@@ -2,7 +2,6 @@
 // main.mjs: const amThanh = createAmThanh(ctx, { mucAm }); rồi gọi amThanh.cap() mỗi khung.
 import { createMay } from './may.mjs';
 import { createTiengPhim } from './phim.mjs';
-import { BAN as BAN_PHIM } from '../data/phim-mo-dau.mjs';
 import { createGiong } from './giong.mjs';
 import { createNhac, SO as SO_NHAC } from './nhac.mjs';
 import { khuTai } from '../map/vien.mjs';
@@ -57,7 +56,7 @@ export function createAmThanh(ctx, {
   layGoiHome = () => fetch('am-thanh/bo-home.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
   layGoiNgoai = () => fetch('am-thanh/bo-ngoai.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
   layGiong = () => fetch('am-thanh/bo-giong.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
-  layAmPhim = () => fetch(`am-thanh/phim-am-${BAN_PHIM}.json`).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+  layAmPhim = () => fetch('am-thanh/phim-am.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
   ngau = Math.random,
   taoNhac = (m) => createNhac({ ac: m.ac, dich: m.duongNhac, ngau }),
   truoc = Promise.resolve(), // xong thì mới tải, để file âm 3 MB không giành đường với hình Home
@@ -127,9 +126,9 @@ export function createAmThanh(ctx, {
   // Phim mở đầu (GD-207): câu kể ở gói riêng, chỉ tải khi chiếu. ma null là im.
   let cauPhim = null; // câu kể phim đang cần đọc: đi đường câu cảnh của giọng chính
   let boPhim = null; let goiPhim = null; let luotPhim = 0; // tiếng xin trước khi gói về thì phát khi về, đã cắt thì thôi
-  const ngatPhim = () => { luotPhim += 1; boPhim?.keu(null); };
+  const ngatPhim = (ma) => { if (ma) luotPhim += 1; boPhim?.keu(ma); };
   ctx.events.on('phim:tieng', ({ ma }) => {
-    if (!ma) return ngatPhim();
+    if (!ma || ma === 'CAT') return ngatPhim(ma);
     if (!may) return;
     boPhim ??= createTiengPhim(may);
     const luot = luotPhim;
@@ -137,7 +136,7 @@ export function createAmThanh(ctx, {
     goiPhim.then(() => { if (luot === luotPhim) boPhim.keu(ma); });
   });
   ctx.events.on('phim:giong', ({ ma }) => { cauPhim = ma; if (ma) giong.nap(); });
-  ctx.events.on('phim:het', () => { ngatPhim(); cauPhim = null; });
+  ctx.events.on('phim:het', () => { ngatPhim('HET'); cauPhim = null; });
   const noiO = () => ctx.game?.where ?? 'trip';
   const dangBay = () => noiO() === 'trip' && ctx.trip?.state === 'flying';
   const nghe = (ten, fn) => ctx.events.on(ten, (d) => { if (may && dangBay()) fn(d ?? {}); });

@@ -8,8 +8,9 @@ export const BU_TONG = 10 ** (7.5 / 20); // bù cho hai thanh mặc định 80%,
 export const MUC_MAC_DINH = Object.freeze({ tong: 80, nhac: 70, hieuUng: 80, canhBao: 90, giong: 100 }); // %
 
 export const AM = {
-  // Phim mở đầu (GD-207), gói phim-am-A/B.json: nhạc và giai điệu ở thanh Nhạc, tiếng nền và tiếng chính ở thanh Hiệu ứng. Mức đã trộn sẵn trong file.
-  ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8].flatMap((n) => ['MUS', 'GIAI', 'NEN', 'SFX'].map((d) => [`${d}_Phim_${n}`, { nhom: d === 'MUS' || d === 'GIAI' ? 'nhac' : 'hieuUng', muc: 1, uu: 10, giuCao: true }]))),
+  // Phim mở đầu (GD-207), gói phim-am.json: nhạc ở thanh Nhạc, tiếng ở thanh Hiệu ứng. Mức đã trộn sẵn trong file.
+  MUS_Phim_1: { nhom: 'nhac', muc: 1, uu: 10, giuCao: true }, MUS_Phim_5: { nhom: 'nhac', muc: 1, uu: 10, giuCao: true },
+  ...Object.fromEntries([1, 3, 4, 5, 6, 7, 8].map((n) => [`SFX_Phim_${n}`, { nhom: 'hieuUng', muc: 1, uu: 10, giuCao: true }])),
   SFX_Thrust_Loop: { nhom: 'hieuUng', muc: 0.5, uu: 9 },
   SFX_Brake: { nhom: 'hieuUng', muc: 0.5, uu: 3 },
   SFX_Dash: { nhom: 'hieuUng', muc: 0.7, uu: 5 },

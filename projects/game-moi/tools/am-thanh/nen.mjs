@@ -24,11 +24,9 @@ const NGOAI = /^(SFX_(Thrust|Brake|Dash|Oxy|Player|Mine|Tether|Capture|Stasis|Ri
 const GIONG = process.argv[2] === 'giong';
 const CHI_MOI = process.argv[2] === 'moi'; // giữ nguyên byte các file đã có trong gói, chỉ nén file mới
 const NHAC = process.argv[2] === 'nhac';
-const PHIM_AM = process.argv[2] === 'phimam'; // nhạc và tiếng riêng của phim, phim-cc0.mjs trộn: nen.mjs phimam A|B
-const BAN_PHIM = PHIM_AM ? process.argv[3] : '';
-if (PHIM_AM && !BAN_PHIM) throw new Error('Thiếu tên bản: phimam A hay phimam B');
-const NGUON = new URL(PHIM_AM ? `goc/phim-${BAN_PHIM}/` : GIONG ? 'goc/giong/' : NHAC ? 'goc/nhac/' : 'goc/', GOC);
-const TEN_RA = PHIM_AM ? `phim-am-${BAN_PHIM}.json` : GIONG ? 'bo-giong.json' : NHAC ? 'nhac.json' : 'bo-am.json';
+const PHIM_AM = process.argv[2] === 'phimam'; // nhạc và tiếng riêng của phim, phim-cc0.mjs trộn: nen.mjs phimam
+const NGUON = new URL(PHIM_AM ? 'goc/phim/' : GIONG ? 'goc/giong/' : NHAC ? 'goc/nhac/' : 'goc/', GOC);
+const TEN_RA = PHIM_AM ? 'phim-am.json' : GIONG ? 'bo-giong.json' : NHAC ? 'nhac.json' : 'bo-am.json';
 const NOI_RA = NHAC ? new URL('goc/', GOC) : RA;
 // Gói giọng: 3 MB từ GD-198 (thêm 43 câu khách VIP mà không nén lại giọng cũ), gói tải sau khi vào game.
 const TRAN = PHIM_AM ? 2e6 : GIONG ? 3e6 : NHAC ? 16e6 : 4e6; // byte, mỗi gói
@@ -119,7 +117,7 @@ async function so(ten, lap, le, chu) {
 }`;
 
 const bang = PHIM_AM
-  ? readdirSync(NGUON).filter((f) => f.endsWith('.wav')).sort().map((f) => ({ ten: f.slice(0, -4), lap: /^(MUS|NEN)_/.test(f), file: [{ ten: f.slice(0, -4) }] })) // nhạc và tiếng nền lặp
+  ? readdirSync(NGUON).filter((f) => f.endsWith('.wav')).sort().map((f) => ({ ten: f.slice(0, -4), lap: false, file: [{ ten: f.slice(0, -4) }] }))
   : GIONG
   ? readdirSync(NGUON).filter((f) => /^(VO_\w+|intro\.k\d)\.wav$/.test(f)).sort().map((f) => ({ ten: f.slice(0, -4), lap: false, file: [{ ten: f.slice(0, -4) }] }))
   : JSON.parse(readFileSync(new URL('danh-sach.json', NHAC ? NGUON : GOC), 'utf8'));

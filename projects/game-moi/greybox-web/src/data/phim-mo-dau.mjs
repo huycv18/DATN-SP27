@@ -25,9 +25,7 @@ export const CAU = { 1: 'intro.k1', 2: 'intro.k2', 3: 'intro.k3', 5: 'intro.k4',
 export const TRE = { 1: 1, 8: 1 };
 export const KY_TU_GIAY = 15; // tốc độ đọc phụ đề khi không có giọng
 
-// Tiếng phim: phối từ file CC0, lớp nào ở cảnh nào sửa ở tools/am-thanh/phim-lop.mjs. Gói phim-am-<BAN>.json, đổi BAN để nghe bản kia.
-// MUS_ (nhạc) và NEN_ (tiếng nền) lặp được nên cảnh giữ lâu vẫn liền, GIAI_ (giai điệu) và SFX_ phát một lần tính từ đầu cảnh.
-export const BAN = 'A';
-/** [giây trong cảnh, tiếng]. Tiếng nào gói không có thì bỏ qua. 'CAT': cắt sạch mọi tiếng. Nền của cảnh trước tự tắt khi cảnh sau kêu. */
-export const TIENG = Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8].map((n) => [n, ['MUS', 'NEN', 'GIAI', 'SFX'].map((d) => [0, `${d}_Phim_${n}`])]));
-TIENG[3].push([4.6, 'CAT']); // lặng trước vụ nổ ở giây 1,1 của cảnh 4
+// Tiếng phim: gói am-thanh/phim-am.json, trộn từ tools/am-thanh/phim-lop.mjs. Nhạc bản quyền CC BY, bắt buộc ghi công (GHI_CONG).
+export const GHI_CONG = "'The Great Sea' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au";
+/** [giây trong cảnh, tiếng]. 'CAT': cắt sạch mọi tiếng. Nhạc hai clip: cảnh 1 tới 3, rồi cảnh 5 tới hết. */
+export const TIENG = { 1: [[0, 'MUS_Phim_1'], [0, 'SFX_Phim_1']], 2: [], 3: [[0, 'SFX_Phim_3']], 4: [[0, 'CAT'], [0, 'SFX_Phim_4']], 5: [[0, 'MUS_Phim_5'], [0, 'SFX_Phim_5']], 6: [[0, 'SFX_Phim_6']], 7: [[0, 'SFX_Phim_7']], 8: [[0, 'SFX_Phim_8']] };

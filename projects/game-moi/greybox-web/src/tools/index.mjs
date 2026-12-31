@@ -3,7 +3,7 @@
 // Mọi lần vẽ đi qua ctx.render.addOverlay. Phím công cụ tự nghe ở đây, không vào mô phỏng.
 import { veDauVe } from '../render/dau-ve.mjs';
 import { napCaiDat, coGiaoDien, giamChuyenDong, goiY, mayManCham, bangCheat, KHOA_THAT } from '../data/cai-dat.mjs';
-import { apCoGiaoDien } from '../ui/man/cai-dat.mjs';
+import { apCoGiaoDien, datPhim } from '../ui/man/cai-dat.mjs';
 import { trongVien } from '../map/vien.mjs';
 import { SCREEN_W, SCREEN_H } from '../core/camera.mjs';
 import { cacVung } from '../ui/hinh-vat.mjs';
@@ -632,6 +632,7 @@ export function init(ctx, { document: doc = globalThis.document, canvas, toCanva
   const hoi = new URLSearchParams(cua.location?.search ?? '');
   // Phim mở đầu (GD-207): chỉ chiếu cho người bấm Thế giới mới, sau cờ BAT hay ?phim=1.
   viec.coPhim = BAT_PHIM || hoi.has('phim');
+  datPhim(viec.coPhim);
   if (coGame && cua.location && !tuDiaChi && hoi.get('xem') !== 'map') {
     const thang = hoi.get('choi') === '1';
     trang.moDau = !thang;

@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 // GD-207: xuất cả phim (hình, phụ đề, tiếng) ra mp4 bằng đúng bộ chiếu và bộ phát của game, trong Edge ẩn, không ra loa. In độ to từng cảnh.
-// Đứng ở projects/game-moi:  ELECTRON_RUN_AS_NODE=1 <Code.exe> tools/am-thanh/phim-mp4.mjs <A|B> <file ra.mp4>. Có giọng kể (bo-giong.json).
+// Đứng ở projects/game-moi:  ELECTRON_RUN_AS_NODE=1 <Code.exe> tools/am-thanh/phim-mp4.mjs <file ra.mp4>. Có giọng kể (bo-giong.json).
 import { createServer } from 'node:http';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { moEdge } from './edge.mjs';
-const [, , BAN, RA] = process.argv;
-if (!/^[AB]$/.test(BAN ?? '') || !RA) throw new Error('Cách dùng: phim-mp4.mjs <A|B> <file ra.mp4>');
+const [, , RA] = process.argv;
+if (!RA) throw new Error('Cách dùng: phim-mp4.mjs <file ra.mp4>');
 const WEB = fileURLToPath(new URL('../../greybox-web', import.meta.url));
 const KIEU = { '.mjs': 'text/javascript', '.json': 'application/json', '.webp': 'image/webp' };
 const TRANG = `<!doctype html><meta charset=utf-8><style>body{margin:0;background:#000}#k{position:relative;width:750px;height:260px}</style><div id=k></div><script type=module>
@@ -21,7 +21,7 @@ window.chay = async () => {
   await ac.resume();
   const may = createMay(ac, { ngau: () => 0.5 });
   may.datMuc(MUC_MAC_DINH);
-  await may.nap(await lay('am-thanh/phim-am-__BAN__.json'));
+  await may.nap(await lay('am-thanh/phim-am.json'));
   const bo = createTiengPhim(may);
   const giong = createGiong({ may: () => may, gio: () => ac.currentTime, layGoi: () => lay('am-thanh/bo-giong.json'), giai: (b) => ac.decodeAudioData(Uint8Array.from(atob(b), (c) => c.charCodeAt(0)).buffer) });
   await giong.nap();
@@ -62,8 +62,8 @@ window.chay = async () => {
   ve();
   await het;
   const hetLuc = (performance.now() - t0) / 1000;
-  bo.keu(null); giong.canh([]);
-  await new Promise((r) => setTimeout(r, 1200));
+  bo.keu('HET'); giong.canh([]);
+  await new Promise((r) => setTimeout(r, 3500));
   dang = false;
   await new Promise((r) => { may_ghi.onstop = r; may_ghi.stop(); });
   const blob = new Blob(manh, { type: 'video/mp4' });
@@ -99,7 +99,7 @@ window.sanSang = true;
 </script>`;
 const chu = createServer((req, res) => {
   const p = decodeURIComponent(req.url.split('?')[0]);
-  if (p === '/') { res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); return res.end(TRANG.replace('__BAN__', BAN)); }
+  if (p === '/') { res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); return res.end(TRANG); }
   try { const d = readFileSync(join(WEB, p)); res.writeHead(200, { 'Content-Type': KIEU[extname(p)] ?? 'application/octet-stream' }); res.end(d); } catch { res.writeHead(404); res.end(); }
 });
 await new Promise((r) => chu.listen(0, '127.0.0.1', r));
@@ -112,5 +112,5 @@ try {
   let b = '';
   for (let i = 0; i < kq.dai; i += 2e6) b += await edge.chay(`window.__b64.slice(${i},${i + 2e6})`);
   writeFileSync(RA, Buffer.from(b, 'base64'));
-  console.log(`bản ${BAN}, phim ${kq.het} giây. giua: mức dải 300 tới 3000 Hz (dB RMS)`); console.table(kq.bang);
+  console.log(`phim ${kq.het} giây. giua: mức dải 300 tới 3000 Hz (dB RMS)`); console.table(kq.bang);
 } finally { await edge.dong(); chu.close(); }

@@ -187,6 +187,7 @@ ${M}.cai-dat .hong{width:172px}
 ${M}.cai-dat .cot{width:152px}
 ${M}.cai-dat .tam,${M}.cai-dat .nap{right:calc(var(--mr) + 188px)}
 ${M}.cai-dat .md{width:156px;font-size:15px}
+${M}.cai-dat .ghi-cong{margin-top:auto;font-size:11px;line-height:1.3;opacity:.85;overflow-wrap:anywhere}
 ${M}.cai-dat .dk button.gia{width:122px}
 ${M} .ngang{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
 }
@@ -313,7 +314,7 @@ export function dungCheat(mo, lam = {}) {
  * Cài đặt (ux/dien-thoai.md 3d). Hàng sửa tại chỗ, không vẽ lại: thay phần tử giữa lúc kéo thì đứt cú kéo.
  * muc: các mục của trang đang mở (id, ten, ta, gia(), dat(v), ds hay keo, md, mo()). he: cỡ chữ đang đặt.
  */
-export function dungCaiDat({ muc, trang, cacTrang, nen, he }, lam = {}) {
+export function dungCaiDat({ muc, trang, cacTrang, nen, he, ghiCong }, lam = {}) {
   const tenMuc = el('div', 'ten'); const ta = el('div');
   let dang; let goiCaiDat;
   const hang = muc.map((m) => {
@@ -379,7 +380,7 @@ export function dungCaiDat({ muc, trang, cacTrang, nen, he }, lam = {}) {
   cuon.dataset.cuon = `cai-dat:${trang}`;
   const md = nutM('vai md', 've-md', 'Về mặc định', () => { dang.m.dat(dang.m.md); lam.doi?.(); for (const x of hang) x.capNhat?.(); });
   goiCaiDat = goc([
-    nen, el('i', 'bat'), dau('Cài đặt'), el('div', 'tam', cuon), el('i', 'hong'), el('div', 'cot giai', [tenMuc, ta]), md,
+    nen, el('i', 'bat'), dau('Cài đặt'), el('div', 'tam', cuon), el('i', 'hong'), el('div', 'cot giai', [tenMuc, ta, ghiCong && el('div', 'ghi-cong', ghiCong)]), md,
     chip(cacTrang.map((t, i) => ({ ten: t, khoa: `trang:${i}`, chon: i === trang, lam: () => lam.trang?.(i) }))), dong(lam.dong),
   ]);
   goiCaiDat.classList.add('cai-dat');

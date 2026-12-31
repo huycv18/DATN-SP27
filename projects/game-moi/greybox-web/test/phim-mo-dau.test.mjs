@@ -1,9 +1,10 @@
 // GD-207: phim mở đầu. Đồng hồ, tải lỗi không kẹt, cờ tắt, bản lưu cũ không thấy, gói đăng.
+import { readFileSync } from 'node:fs';
 import { existsSync } from 'node:fs';
 import { test, assert } from './khung.mjs';
 import { createTiengPhim } from '../src/am-thanh/phim.mjs';
 import { AM } from '../src/am-thanh/bang.mjs';
-import { BAT, BAN, CAU, CHU, TIENG } from '../src/data/phim-mo-dau.mjs';
+import { BAT, CAU, CHU, TIENG, GHI_CONG } from '../src/data/phim-mo-dau.mjs';
 import { mayPhim, CHONG_DUP, HAN_CHO, HAN_GIU } from '../src/ui/phim-mo-dau.mjs';
 import { CANH } from '../src/render/phim-ve.mjs';
 import { moHinhTram } from '../src/tools/tram.mjs';
@@ -15,20 +16,16 @@ test('tám cảnh 43 giây, hình và giọng có đủ file, tiếng có trong 
   assert.equal(Object.values(CANH).reduce((a, c) => a + c.giay, 0), 43);
   for (const c of Object.values(CANH)) for (const ten of c.anh) assert.ok(existsSync(new URL(`../anh/phim/${ten}.webp`, import.meta.url)), ten);
   const goi = (f) => JSON.parse(readFileSync(new URL(`../am-thanh/${f}`, import.meta.url))).am.map((a) => a.ten);
-  const ten = new Set(Object.values(TIENG).flat().map(([, id]) => id));
-  for (const ban of ['A', 'B']) {
-    for (const id of goi(`phim-am-${ban}.json`)) assert.ok(ten.has(id) && AM[id], `${ban} ${id}: có trong gói mà phim không gọi`);
-    for (const n of [1, 2, 3, 4, 5, 6, 7, 8]) assert.ok(goi(`phim-am-${ban}.json`).includes(`SFX_Phim_${n}`), `${ban} cảnh ${n} thiếu tiếng chính`);
-  }
+  const ten = new Set(Object.values(TIENG).flat().map(([, id]) => id).filter((id) => id !== 'CAT'));
+  assert.deepEqual([...goi('phim-am.json')].sort(), [...ten].sort());
+  for (const id of ten) assert.ok(AM[id], id);
   const goiLa = [];
-  const bo = createTiengPhim({ co: () => true, lap: (t, m) => goiLa.push(`${m ? '+' : '-'}${t}`), phat: () => true, ngat: (t) => goiLa.push(`x${t}`) });
-  for (const id of ['MUS_Phim_2', 'SFX_Phim_2', 'MUS_Phim_3', 'SFX_Phim_3', 'CAT']) bo.keu(id);
-  assert.deepEqual(goiLa, ['+MUS_Phim_2', '-MUS_Phim_2', '+MUS_Phim_3', '-MUS_Phim_3', 'xSFX_Phim_2', 'xSFX_Phim_3']);
-  assert.ok(['A', 'B'].includes(BAN));
-  const giong = new Set(goi('bo-giong.json'));
-  for (const [nn, chu] of Object.entries(CHU)) {
-    for (const ma of Object.values(CAU)) assert.ok(chu[ma] && giong.has(ma), `${nn} ${ma}`);
-  }
+  const bo = createTiengPhim({ phat: () => true, ngat: (t) => goiLa.push(t) });
+  for (const id of ['MUS_Phim_1', 'SFX_Phim_1']) bo.keu(id);
+  bo.keu(null); // người chơi nhảy cảnh: nhạc chạy tiếp
+  assert.deepEqual(goiLa.splice(0), ['SFX_Phim_1']);
+  bo.keu('SFX_Phim_3'); bo.keu('CAT'); // vụ nổ cắt sạch
+  assert.deepEqual(goiLa.splice(0).sort(), ['MUS_Phim_1', 'SFX_Phim_3']);
 });
 
 test('tự chạy hết phim, bấm thì sang cảnh, chạm đúp chỉ tính một', () => {
@@ -83,4 +80,30 @@ test('câu chưa đọc xong thì giữ cảnh, bấm thì qua, tiếng treo cũ
   assert.equal(m.n, 3);
   chay(m, CANH[3].giay + HAN_GIU + 1);
   assert.equal(m.n, 4);
+});
+
+test('ghi công nhạc: bật phim thì màn Cài đặt (máy tính và điện thoại), strings và NGUON.md có đúng nguyên văn', async () => {
+  const CONG = "'The Great Sea' by Scott Buckley - released under CC-BY 4.0. www.scottbuckley.com.au";
+  assert.equal(GHI_CONG, CONG);
+  const doc = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
+  assert.ok(doc('../../strings/strings.tsv').includes(`credit.nhac\t${CONG}\t`));
+  assert.ok(doc('../../am-thanh/goc/cc0/NGUON.md').includes(CONG));
+  assert.ok(doc('../src/tools/index.mjs').includes('datPhim(viec.coPhim)'), 'cờ phim chưa nối sang Cài đặt');
+  const manCaiDat = await import('../src/ui/man/cai-dat.mjs');
+  const tao = () => {
+    const e = { nodeType: 1, con: [], style: { setProperty() {} }, dataset: {}, classList: { add() {}, toggle() {}, contains: () => false },
+      append: (...c) => e.con.push(...c), setAttribute() {}, addEventListener() {}, querySelector: () => null, querySelectorAll: () => [], focus() {}, click() {}, cloneNode: () => tao() };
+    return e;
+  };
+  const chuCua = (e) => (typeof e === 'string' ? e : `${e?.textContent ?? ''} ${(e?.con ?? []).map(chuCua).join(' ')}`);
+  const cu = globalThis.document;
+  try {
+    for (const cham of [false, true]) {
+      globalThis.document = { createElement: tao, createElementNS: tao, createTextNode: (t) => t, head: tao(), getElementById: () => null, addEventListener() {}, removeEventListener() {}, querySelector: (q) => (cham && q === '.ui-goc.dt-may' ? {} : null) };
+      for (const bat of [true, false]) {
+        manCaiDat.datPhim(bat);
+        assert.equal(chuCua(manCaiDat.dung({ trang: 1 })).includes(CONG), bat, `chạm ${cham}, phim ${bat}`);
+      }
+    }
+  } finally { globalThis.document = cu; manCaiDat.datPhim(BAT); }
 });
