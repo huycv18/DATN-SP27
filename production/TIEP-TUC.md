@@ -16,8 +16,8 @@ Cập nhật 2026-12-31. Lead đổi tài khoản Claude, muốn tổ chức ch�
 
 | Mảng | Trạng thái | Bước tiếp |
 |---|---|---|
-| Bản đang chơi | 161, cây `33077b0b`. Link chính: https://huycv18.github.io/DATN-SP27/choi/ . Link Claude thuộc tài khoản cũ | - |
-| Bản 162 | Lead đã cho ghép 2026-12-31, ba nhánh đã vào `main`. Có thêm trạm bơm Oxy sơn lại | Tech Lead đang cắt và chơi thử. "Xong hết" thì GDM đưa lên |
+| Bản đang chơi | 162, mã cây `2da1613a`, commit gốc gói `99b487cf`. Link chính: https://huycv18.github.io/DATN-SP27/choi/ . Link Claude thuộc tài khoản cũ | - |
+| Bản 162 | Đã lên link 2026-12-31 16:20 | Chờ Lead chơi thử |
 | Bản 163 | Phim mở đầu, Lead duyệt trọn bộ (nhánh `gd207-phim`, cờ đang tắt). Đổi "vòi hãm" thành "bộ hãm" (nhánh `gd218-bo-ham`, giọng ở `gd207-giong`). Ảnh phòng ngủ đông và lớp xa có tàu mẹ P3-2 | Sau 162: Lead cho ghép, bật cờ phim, cắt bản. Dòng ghi công The Great Sea phải có trong game |
 | Thiết kế | GDD, config, strings đã đổi theo bỏ neo và GD-215, validate 0 lỗi | Dán Google Sheet các tab đã đổi, **xin Lead trước** |
 
