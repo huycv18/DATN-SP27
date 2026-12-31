@@ -12,3 +12,21 @@ Lead bật ngày 2026-12-30: "Đưa cả tổ chức chuyển sang chế độ t
 8. **Model:** mặc định Sonnet, mức medium. Opus chỉ GDM, Tech Lead, Art Lead, cũng ở medium. Lỗi khó quá hai lần thử thì báo để nâng tạm.
 9. **Ít bản hơn, mỗi bản nhiều việc hơn.** Không cắt bản chỉ để có một sửa nhỏ, trừ lỗi làm kẹt người chơi.
 10. **Xong một bản thì xóa ngữ cảnh phiên**, việc còn dở ghi vào file trước.
+
+## Dồn việc sang Codex và Gemini
+
+Lead 2026-12-31: "Giảm lượng tiêu token trên Claude chuyển sang tận dụng token từ Codex và Gemini". Lúc đó hạn mức tuần của Claude đã dùng 74%, làm mới tối 2027-01-04 (giờ UTC 17:00).
+
+| Ai | Làm việc gì |
+|---|---|
+| Claude | Nói với Lead, chốt luật, chia việc, lỗi khó, soát kết quả bằng diff và test, ghép nhánh, cắt bản, đưa lên link |
+| Codex (GPT) | 1. Vẽ và sửa ảnh. 2. Còn lượt thì: viết test, đổi chữ hàng loạt, sửa code đã rõ file và rõ cách làm, đọc log dài rồi tóm tắt |
+| Gemini | Chưa có trên máy. Có rồi thì nhận: đọc tài liệu dài, soát GDD chéo tab, soát chữ, nhận xét ảnh chụp game |
+
+1. **Ảnh và chữ của Codex chung một hạn mức.** Hết lượt thì dừng cả hai, nên việc ảnh đang chặn Lead đi trước.
+2. **Đề cho Codex phải tự đứng được:** file nào, đổi gì, test nào phải đạt, cấm đụng gì. Ghi rõ "bạn là thợ sửa code, không phải GDM, không commit, không push", vì `AGENTS.md` là bản cũ và viết cho vai GDM.
+3. **Chạy:** `C=$(bash .claude/skills/gpt-bridge/scripts/find-codex.sh)`, rồi `"$C" exec -C <worktree riêng> -c sandbox_mode="workspace-write" -c model_reasoning_effort="low" -o <file trả lời> - < <file đề>`. Chưa thử được lượt nào vì Codex đang hết lượt, lần đầu dùng việc nhỏ. Không mở sandbox rộng hơn.
+4. **Claude chỉ đọc diff và dòng kết quả test**, không đọc log của Codex. Hỏng hai lần thì Claude làm lấy.
+5. **Không gửi đi:** khóa, email, tranh gốc của artist, thứ không nằm trong repo công khai, trừ ảnh do GPT vẽ và ảnh chụp game.
+6. **Tối đa 2 Dev Claude cùng lúc** (thay số 3 ở trên) tới khi hạn mức tuần làm mới.
+7. **Ảnh trình Lead chỉ gửi một nơi:** Art Lead soi rồi báo GDM tên file, GDM gửi Lead. Art Lead không gửi trùng.
