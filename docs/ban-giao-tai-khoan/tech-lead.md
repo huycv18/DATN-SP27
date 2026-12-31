@@ -78,38 +78,24 @@ Script tự làm: chép cây sạch từ commit, chạy test và selftest, gom g
 | `k157`, `rieng`, `am-html` | Menu và giọng, gói `choi/`, tiếng trong bản một file |
 | `dv161`, `ghep-anh.py` | Chụp dấu chỉ về theo từng hướng, ghép nhiều ảnh thành một tờ |
 
-Các lượt chơi viết cho bản 161. Bản 162 có cửa tròn, chuyển cảnh và màn loading, nên lượt nào chờ theo giây sau khi ra hoặc về trạm có thể phải sửa thời gian chờ.
+Lượt nào gọi thẳng `xuatPhat` thì bỏ qua cảnh ra cửa. Hai lượt `moi160` và `bom161` bấm nút thật, đã bắt được lỗi kẹt ở Cửa khí của bản 162, đừng bỏ.
 
 ## 4. Đang dở
 
-Bản 161 đang ở hai link. Bản 162 chưa cắt, chờ Lead cho ghép. Câu đang hỏi Lead, nguyên văn:
+**Bản 162 đã lên hai link ngày 2026-12-31.** Gốc gói `99b487cf`, trên `main` là `a5f9c49c` cộng `8cb0d2d1`. HTML ở Desktop đã thay. Các nhánh `gd208`, `gd212-chu`, `gd212-hinh`, `gd216`, `gd217` đã vào `main`.
 
-> Bạn có đồng ý cho tôi ghép ba nhánh `gd216-nap-truoc`, `gd217-xoay-nguoi` và `gd212-hinh` vào `main` trên máy này, không push, để ra bản 162 không? Nhắn "Ghép đi" hoặc "Khoan đã".
+**Bản 163:** Lead đã duyệt phim (bản nhạc E). Dev 1 đang ghép thử trên nhánh `gd163`, tách từ `main`. Ghép thật vào `main` phải hỏi Lead trong phiên Tech Lead, một câu gộp.
 
-**Các nhánh dưới đây đã đẩy lên GitHub ngày 2026-12-31 để lưu, chưa ghép.** Tên worktree xem bằng `git worktree list`.
+| Nhánh | Commit | Làm gì |
+|---|---|---|
+| `gd163` | xem `git log` | Nhánh ghép thử, gồm ba nhánh dưới, bật cờ phim, viền Sổ tay chờ câu chỉ dẫn tắt |
+| `gd207-phim` | `f4814a9e` | Phim mở đầu tám cảnh, sáu câu kể, nhạc The Great Sea (CC BY 4.0, phải có dòng ghi công trong Cài đặt, trang Âm thanh) |
+| `gd207-giong` | `7c74ef5d` | Ba câu Ember thu lại. `giay` trong `src/data/thoai.mjs`: VO_EMB_08 2,0, VO_EMB_15 1,2, VO_EMB_16 4,0 |
+| `gd218-bo-ham` | `656ded28` | Đổi "vòi hãm" thành "bộ hãm" |
 
-| Nhánh | Commit | Làm gì | Còn thiếu |
-|---|---|---|---|
-| `gd208-chuyen-canh` | `d55e5f2b` | Cửa tròn trên sàn, đèn dẫn, cảnh ra vào (GD-208). Gồm `gd208-cua-tron` | Không ghép riêng: có hai lỗi đứng hình, sửa ở `gd216-loading` |
-| `gd216-loading` | `03969cfa` | Màn loading ra và về trạm, gồm cả nhánh trên. 1055 test đạt | Chưa thử máy thật |
-| `gd216-nap-truoc` | `91f35aa1` | Gồm `gd216-loading`, thêm tải gói bến trước: mạng 3G đi ra ngay còn chờ 35 giây (trước 165). 1058 test đạt. Đây là nhánh ghép cho 162 | Giọng, tiếng và người 3D tải sau hình bến khi mạng chậm. Hình `canh/mon` thấy từ bến chưa vào gói bến. Chưa thử máy thật |
-| `gd217-xoay-nguoi` | `01646dd3` | Hết vắt chéo chân trong trạm, tách từ `gd208-chuyen-canh`. 1059 test đạt | Chưa ai xem chạy liền |
-| `gd212-hinh` | `11da1133` | Bỏ neo: chữ và hình (GD-212), gồm `gd212-chu`. 1033 test đạt | Không |
-| `gd212-giong` | `846d641b` | Chỉ một sửa ở công cụ đọc `doc_vieneu.py`, không có file tiếng. Không vào 162, đi cùng phim qua `gd207-giong` | Không |
-| `gd207-mo-dau` | `8f70b54a` | Khung chiếu phim cũ, hình tạm | Bỏ khi `gd207-phim` xong |
-| `gd207-phim` | `3c6eabe3` | Phim mở đầu tám cảnh cho bản 163, tắt sau một cờ. Đủ sáu câu giọng, phụ đề theo chiều cao màn, hai bản nhạc A và B. 1061 test đạt. Bật thử: `?phim=1` rồi tạo thế giới mới. Đổi bản nhạc ở `BAN` trong `src/data/phim-mo-dau.mjs` | Lead chọn A hay B. Còi, ù tai, giai điệu còn là tiếng tự tạo, link thay ở `am-thanh/goc/cc0/NGUON.md`. Hình `neo-xa.webp` chép sau khi ghép `gd212-hinh`. Chưa thử tay cầm |
-| `gd207-giong` | `7c74ef5d` | Sáu câu lời phim (đã có trong `gd207-phim`) và ba câu Ember mới cho GD-218 | Trường `giay` trong `src/data/thoai.mjs`: VO_EMB_08 2,0, VO_EMB_15 1,2, VO_EMB_16 4,0. Chưa ai nghe |
-| `gd218-bo-ham` | `656ded28` | Đổi "vòi hãm" thành "bộ hãm" trong tài liệu, strings, thoại. Bản 163 | Gộp cùng `gd207-giong`. Bỏ phần intro.k cũ, lấy sáu câu ở `gd207-phim` |
+Bỏ được khi 163 xong: `gd207-mo-dau`, `gd212-giong`.
 
-Các nhánh `gd...` khác đã vào `main` hết.
-
-**Đã ở `main`, chờ vào 162:** GD-162 (HUD điện thoại, bảng tên khu một dòng), GD-213 (kim chỉ hướng neon), GD-214 (bỏ vòng chân), GD-215 (không còn Driftlife trong 40 u quanh cửa).
-
-**Sau khi Lead cho ghép:** ghép theo thứ tự `gd212-hinh`, `gd216-nap-truoc`, `gd217-xoay-nguoi`. Dựng lại bảng hình, hình `BEN-EMBER-rong` (`python -B -X utf8 art/C/20-boi-canh/keo_ben.py`), bộ hình nhẹ và wiki. GDM cần ảnh 750x260 mật độ 3: cửa đóng, đang mở, người chìm, KH04 trước và sau khi sửa. Chữ, hình, giọng bỏ neo phải cùng một bản. Phim không vào 162.
-
-**Bản 163:** phim mở đầu. Yêu cầu của Lead: không có chữ trong hình, phụ đề và giọng chọn theo khóa và ngôn ngữ, câu dài thì giữ cảnh thêm. GDM trình Lead bản chạy thử trước khi bật. Kèm hai hình tàu mẹ mới: `art/C/48-tau-me-dia/ngu-dong-xa.webp` đè `anh/splash/`, `art/C/49-bo-neo/xuat/neo-xa.webp` đè `anh/ui/tranh/`.
-
-**Chờ Lead:** thử trên iPhone thật, nghe hai câu `am-thanh/goc/giong/VO_EMB_15.wav` và `VO_EMB_16.wav`.
+**Chờ Lead:** thử trên iPhone thật, nghe tiếng bằng tai.
 
 ## 5. Bẫy đã gặp
 
@@ -126,3 +112,6 @@ Các nhánh `gd...` khác đã vào `main` hết.
 - Không quá 6 tiến trình test cùng lúc, và chỉ một phiên chạy trọn bộ mỗi lần, máy ít RAM.
 - Hình ảnh chỉ đưa vào repo khi do nhóm làm, vì repo công khai.
 - Bộ nạp hình trên điện thoại lấy từ gói `anh/nho`. Hình mới thiếu trong `xep-goi.json` thì bản điện thoại hỏng mà bản máy tính vẫn chạy.
+- Màn đang mở làm `ctx.debug.paused` bật. Cảnh nào chạy bằng mô phỏng thì phải chạy tiếp khi cờ này bật, nếu không sẽ đứng hình.
+- Hình trong gói điện thoại nhỏ hơn hình gốc. Cắt khung từ dải hình thì lấy `img.width`, không gõ cứng cỡ gốc.
+- Test đọc file ngoài `projects/game-moi` thì thêm đường dẫn đó vào lệnh `git archive` ở `cong-toi.sh` và `goi-nhanh.sh`.
