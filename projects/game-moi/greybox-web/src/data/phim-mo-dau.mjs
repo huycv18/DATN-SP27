@@ -19,14 +19,14 @@ export const GOI_GIONG = { vi: 'am-thanh/phim-giong.json' };
 export const CAU = { 1: 'intro.k1', 2: 'intro.k1', 3: 'intro.k2', 5: 'intro.k3', 8: 'intro.k4' };
 export const KY_TU_GIAY = 15; // tốc độ đọc phụ đề khi không có giọng
 
-/** [giây trong cảnh, tiếng đã có trong game]. null: cắt mọi tiếng phim. Tiếng còn thiếu ghi ở báo cáo GD-207. */
+/** [giây trong cảnh, tiếng]. null: cắt mọi tiếng phim. MUS_Phim, SFX_Phim nằm ở gói riêng phim-am.json (tools/am-thanh/phim.py). */
 export const TIENG = {
-  1: [[0.35, 'SFX_Airlock_Breath'], [3.6, 'SFX_Pod_Lock']],
-  2: [[0.1, 'SFX_Oru_Engine']],
-  3: [[0, 'SFX_Wake_Alarm'], ...[0.3, 1.4, 2.5, 3.6].map((t) => [t, 'SFX_Ship_Left'])],
-  4: [[0, null], [1.1, 'SFX_Core_Break'], [2, null]],
-  5: [[0.3, 'SFX_Anchor_Crack'], [2.3, 'SFX_Door_Thumping']],
-  6: [[0.35, 'SFX_Cooling_Vent'], [4.6, 'SFX_Machine_Stop']],
-  7: [[3.8, 'SFX_Pod_Lock']],
+  1: [[0, 'MUS_Phim_1'], [0.35, 'SFX_Airlock_Breath'], [3.6, 'SFX_Pod_Lock']],
+  2: [[0, 'MUS_Phim_2'], [0.1, 'SFX_Oru_Engine']],
+  3: [[0, null], [0, 'SFX_Wake_Alarm'], ...[0.3, 1.4, 2.5, 3.6].map((t) => [t, 'SFX_Ship_Left'])],
+  4: [[0, null], [1.1, 'SFX_Core_Break'], [1.7, null], [1.75, 'SFX_Phim_U_Tai']], // nổ, cắt hẳn tiếng, chỉ còn ù tai
+  5: [[0, null], [0.3, 'SFX_Anchor_Crack'], [2.3, 'SFX_Door_Thumping']],
+  6: [[0.35, 'SFX_Phim_Day_Sac'], [4.6, 'SFX_Machine_Stop']],
+  7: [[0, null], [0.05, 'SFX_Phim_Gio'], [3.8, 'SFX_Pod_Lock']],
   8: [[0.2, 'SFX_Airlock_Cycle'], [2.6, 'SFX_Step'], [3.2, 'SFX_Step']],
 };

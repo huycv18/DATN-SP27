@@ -56,6 +56,7 @@ export function createAmThanh(ctx, {
   layGoiHome = () => fetch('am-thanh/bo-home.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
   layGoiNgoai = () => fetch('am-thanh/bo-ngoai.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
   layGiong = () => fetch('am-thanh/bo-giong.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+  layAmPhim = () => fetch('am-thanh/phim-am.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
   layGiongPhim = () => fetch(GOI_GIONG[NGON_NGU]).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
   ngau = Math.random,
   taoNhac = (m) => createNhac({ ac: m.ac, dich: m.duongNhac, ngau }),
@@ -129,8 +130,15 @@ export function createAmThanh(ctx, {
     giai: async (b64) => ac.decodeAudioData(Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)).buffer),
   });
   const tiengPhim = new Set();
-  const ngatPhim = () => { for (const id of tiengPhim) may?.ngat(id); tiengPhim.clear(); };
-  ctx.events.on('phim:tieng', ({ ma }) => { if (!ma) return ngatPhim(); tiengPhim.add(ma); may?.phat(ma); });
+  let goiPhim = null; let luotPhim = 0; // tiếng xin trước khi gói về thì phát khi về, đã cắt thì thôi
+  const ngatPhim = () => { luotPhim += 1; for (const id of tiengPhim) may?.ngat(id); tiengPhim.clear(); };
+  ctx.events.on('phim:tieng', ({ ma }) => {
+    if (!ma) return ngatPhim();
+    if (!may) return;
+    const luot = luotPhim;
+    goiPhim ??= tai(Promise.resolve(), layAmPhim).then((g) => g && may.nap(g));
+    goiPhim.then(() => { if (luot === luotPhim) { tiengPhim.add(ma); may.phat(ma); } });
+  });
   ctx.events.on('phim:giong', ({ ma }) => { if (may) giongPhim.nap().then(() => giongPhim.canh(ma ? [ma] : [])); });
   ctx.events.on('phim:het', () => { ngatPhim(); if (may) giongPhim.nap().then(() => giongPhim.canh([])); });
   const noiO = () => ctx.game?.where ?? 'trip';

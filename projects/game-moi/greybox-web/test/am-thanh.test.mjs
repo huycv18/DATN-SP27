@@ -56,7 +56,8 @@ test('gói âm: đủ âm đợt 1, tiếng bước, đợt 2, 20 âm GD-141, 58
   const chan = GOI.am.find((a) => a.ten === 'SFX_Step').file;
   assert.equal(chan.length, 6);
   assert.ok(chan.every((f) => f.dai < 0.15), 'bước chân ngắn dưới 0,15 giây');
-  assert.deepEqual(GOI.am.map((a) => a.ten).sort(), Object.keys(AM).sort());
+  // MUS_Phim, SFX_Phim (GD-207) ở gói riêng phim-am.json, phim-mo-dau.test.mjs soi
+  assert.deepEqual(GOI.am.map((a) => a.ten).sort(), Object.keys(AM).filter((t) => !/_Phim_/.test(t)).sort());
   for (const g of [BO, NGOAI]) assert.ok(JSON.stringify(g).length < 4e6);
   assert.equal(NGOAI.le, BO.le);
   assert.ok(NGOAI.am.some((a) => a.ten === 'AMB_Helmet_Breath') && BO.am.some((a) => a.ten === 'AMB_Station_Hum'));

@@ -13,7 +13,7 @@ test('tám cảnh 43 giây, hình và giọng có đủ file, tiếng có trong 
   assert.equal(Object.values(CANH).reduce((a, c) => a + c.giay, 0), 43);
   for (const c of Object.values(CANH)) for (const ten of c.anh) assert.ok(existsSync(new URL(`../anh/phim/${ten}.webp`, import.meta.url)), ten);
   const goi = (f) => JSON.parse(readFileSync(new URL(`../am-thanh/${f}`, import.meta.url))).am.map((a) => a.ten);
-  const co = new Set(['bo-am.json', 'bo-ngoai.json'].flatMap(goi));
+  const co = new Set(['bo-am.json', 'bo-ngoai.json', 'phim-am.json'].flatMap(goi));
   for (const ds of Object.values(TIENG)) for (const [, id] of ds) assert.ok(id === null || co.has(id), id);
   for (const [nn, chu] of Object.entries(CHU)) {
     const giong = goi(GOI_GIONG[nn].replace('am-thanh/', ''));
