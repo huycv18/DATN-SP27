@@ -4,6 +4,7 @@ Cập nhật 2026-12-31. Lead đổi tài khoản Claude, muốn tổ chức ch�
 
 ## GDM đọc theo thứ tự
 
+0. `production/BAN-GIAO.md`: đang làm tới đâu, mới nhất.
 1. `CLAUDE.md`: vai GDM, bảng vai, thẩm quyền.
 2. `docs/knowledge/95-cach-lead-lam-viec.md`, mục 0: Lead nói chuyện thế nào, đã cho quyền gì, gu hình.
 3. `docs/process/tiet-kiem-token.md`: đang bật. Có cách chia việc cho Codex và Gemini, lệnh chạy.

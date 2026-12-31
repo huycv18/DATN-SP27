@@ -31,3 +31,21 @@ Lead 2026-12-31: "Giảm lượng tiêu token trên Claude chuyển sang tận d
 6. **Tối đa 2 Dev Claude cùng lúc** (thay số 3 ở trên) tới khi hạn mức tuần làm mới.
 7. **Ảnh trình Lead chỉ gửi một nơi:** Art Lead soi rồi báo GDM tên file, GDM gửi Lead. Art Lead không gửi trùng.
 8. **Chạy Gemini:** chép file cần soát vào một thư mục nháp, đứng trong đó, `P=$(ls -d "$HOME"/AppData/Local/Microsoft/WinGet/Packages/Google.Anti*/agy.exe)`, rồi `"$P" --mode plan --sandbox --print-timeout 140s -p "<đề>" </dev/null`. Đã thử một file, 31 giây. Chỉ cho đọc, không cho sửa file dự án, không tắt hỏi quyền. Mỗi lần gọi là một việc lẻ do Claude giao, không chạy lặp tự động. Kết quả là gợi ý, Claude kiểm lại trước khi sửa.
+
+## Chạy xuyên suốt: mốc 70% và 90%
+
+Lead 2026-12-31: "khi Claude tới 70% thì chuyển sang chế độ tiết kiệm, tận dụng tối đa token từ Gemini và Codex và nhớ là gemini cx cần bàn giao khi gần hết lưu lượng, tự động chạy lại codex và Gemini khi chúng dc làm mới token. Khi Claude đạt 90% thì không làm task mới nữa mà làm bàn giao cho tài khoản khác. Hệ thống này đảm bảo công việc dc thực hiện xuyên suốt mà ko ngắt quãng." Áp cho mọi phiên. Lấy số cao hơn giữa khung 5 giờ và khung tuần.
+
+| Ai | Đã dùng | Làm gì |
+|---|---|---|
+| Claude | Dưới 70% | Tối đa 2 Dev Claude. Việc rõ cách làm vẫn đẩy sang hàng chờ |
+| Claude | 70% | Còn 1 Dev Claude. Đọc dài, soát, viết test, sửa rõ file: đưa hết vào hàng chờ. Claude chỉ chia việc, soát diff, gộp nhánh. Không mở gói cỡ L |
+| Claude | 90% | Không nhận việc mới. Commit phần đã xong, đưa việc giao được vào hàng chờ, cập nhật `production/BAN-GIAO.md`, báo GDM rồi dừng. GDM báo Lead mở tài khoản khác |
+| Codex, Gemini | 70% | Script tự chuyển sang model nhẹ |
+| Codex, Gemini | 90% | Script tự dừng, giữ phần đã viết, chờ làm mới rồi chạy tiếp đúng chỗ dở |
+
+1. **Xem hạn mức Claude** bằng công cụ `get_usage`: GDM và hai Lead xem trước mỗi gói việc, phiên khác không cần.
+2. **Giao việc cho Codex, Gemini qua hàng chờ:** đặt một file vào `C:/Users/AHy/the-novent-luu-tru/hang-cho/cho/`. Cách viết ở đầu `projects/game-moi/tools/dieu-phoi/hang_cho.py`. Kết quả ở `hang-cho/xong/<tên>/tra-loi.md`. Cách này thay điều 8 cũ "không chạy lặp tự động": mỗi việc vẫn do Claude giao, script chỉ chạy lại việc bị ngắt vì hết hạn mức.
+3. Gemini chỉ đọc. Codex chỉ được ghi trong `F:/wt/` hoặc `hang-cho/nhap/`. Không bên nào commit, Claude soát rồi mới gộp. Codex làm web cũ vẫn dùng `tools/codex/dev.sh`.
+4. **Hàng chờ vẫn chạy khi Claude hết hạn mức**, miễn máy bật và app Claude mở. Nên trước mốc 90% xếp sẵn việc vào đó.
+5. `production/BAN-GIAO.md` là bàn giao sống: xong gói nào sửa phần của mình ngay, không đợi tới 90%.
