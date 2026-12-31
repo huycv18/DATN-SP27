@@ -21,6 +21,9 @@ def ve(ten, xa=4.2):
     for dau in (1, -.55):
         Z = Z0 + dau * h[J, I]; u, w_ = X * np.sin(b) - Y * -np.cos(b), X * np.cos(b) - Y * np.sin(b); d = xa + w_ * np.cos(a) - Z * np.sin(a); kq.append((u / d, (-w_ * np.sin(a) - Z * np.cos(a)) / d, d, dau))
     lo = [min(q[k].min() for q in kq) for k in (0, 1)]; hi = [max(q[k].max() for q in kq) for k in (0, 1)]; s = min(1330 / (hi[0] - lo[0]), 860 / (hi[1] - lo[1])); bong = np.zeros(H * W, bool); mau = np.full(H * W, 255.)
+    def chieu(X, Y, Z=0):      # điểm trên mặt bằng ra điểm ảnh, dùng cho canh_xoe.py
+        X, Y = np.asarray(X, float), np.asarray(Y, float); Z = Z + p["vong"] * Y ** 2 * 1.2 + .05 * np.clip(-X - .5, 0, 9) ** 2; u, w_ = X * np.sin(b) + Y * np.cos(b), X * np.cos(b) - Y * np.sin(b); d = xa + w_ * np.cos(a) - Z * np.sin(a); return (u / d - (lo[0] + hi[0]) / 2) * s + W / 2, ((-w_ * np.sin(a) - Z * np.cos(a)) / d - (lo[1] + hi[1]) / 2) * s + H / 2
+    ve.chieu = chieu
     n = np.stack([gJ[J, I] * TL, -gI[J, I] * TL, np.ones(len(J))], 1); n /= np.linalg.norm(n, axis=1)[:, None]; sang = np.clip(n @ np.array([.35, -.62, .70]), 0, 1)
     for u, v, d, dau in kq:
         x = ((u - (lo[0] + hi[0]) / 2) * s + W / 2).astype(int); y = ((v - (lo[1] + hi[1]) / 2) * s + H / 2).astype(int); k = y * W + x; t = np.argsort(-d); k, d = k[t], d[t]; c = (40 + 185 * sang if dau > 0 else np.full(len(k), 28.))[t]; ok = d < sau[k]; mau[k[ok]] = c[ok]; sau[k[ok]] = d[ok]; bong[k] = True
