@@ -87,6 +87,8 @@ def chay_viec(f, ai, d, ghi, de):
              "-c", "model_reasoning_effort=medium", "--color", "never", "-o", str(ra)] + (["resume", phien[1]] if phien else []) + ["-"]
     else:
         de = "Chỉ dùng công cụ đọc file có sẵn, đọc từng file một. Không chạy lệnh terminal, lệnh đó bị chặn và làm hỏng cả việc.\n\n" + de
+        ten = [x.relative_to(d).as_posix() for x in sorted(d.rglob("*")) if x.is_file()][:200]  # nó không liệt kê được thư mục
+        de += f"\n\nFile trong {d.as_posix()}:\n" + "\n".join(ten)
         c = [tim_gemini(), "--mode", "plan", "--sandbox", "--model", model, "--print-timeout", "1200s"]
     vao = "Làm tiếp việc đang dở theo đúng đề ở trên, rồi viết báo cáo." if phien else LUAT + de
     if ai == "gemini" and ra.exists() and ra.stat().st_size:

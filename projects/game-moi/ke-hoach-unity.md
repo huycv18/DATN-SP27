@@ -53,8 +53,8 @@ Cỡ: S là một việc gọn, M là vài file trong một module, L là chạm
 | U-002 | Chạy trọn EditMode và bot 6 seed trên máy này | S | Có số đạt, trượt thật, ghi vào báo cáo. **Xong 2026-12-31**, `production/reports/2026-12-31-unity-so-do-goc.md` |
 | U-003 | Lead và GDM chơi trọn chương 1 bản Unity | S | Danh sách lỗi và chỗ khác cảm giác |
 | U-004 | Tạo nhánh chung `feat/web-164-port` từ nhánh của Hào, kéo đủ submodule asset | S | Mở lên có tranh và tiếng, không thiếu file. **Xong 2026-12-31**, chưa xem tay trong Play Mode |
-| U-005 | Dọn nợ kỹ thuật Hào ghi ở `plans/2026-12-25-graybox-chapter1.md`, mục Còn lại | M | Từng dòng có kết luận: sửa ngay, để chặng 4, hoặc bỏ |
-| U-006 | Script xuất số và chữ từ `config`, `strings` sang Unity, kèm phép so tự động | M | Chạy lại ở số web 130 thì ra đúng file Hào đang có. Sáu bảng chỉ có ở Unity có nguồn rõ |
+| U-005 | Dọn nợ kỹ thuật Hào ghi ở `plans/2026-12-25-graybox-chapter1.md`, mục Còn lại | M | Từng dòng có kết luận: sửa ngay, để chặng 4, hoặc bỏ. **Xong 2026-12-31**, không gì phải sửa ngay, `production/reports/2026-12-31-unity-u005-no-ky-thuat.md` |
+| U-006 | Script xuất số và chữ từ `config`, `strings` sang Unity, kèm phép so tự động | M | Chạy lại ở số web 130 thì ra đúng file Hào đang có. Sáu bảng chỉ có ở Unity có nguồn rõ. **Xong 2026-12-31**, `tools/xuat-unity.mjs`, 42 file 0 lệch |
 | U-007 | Đóng băng bản web: gắn tag bản 164, chụp bộ ảnh và clip mẫu mọi màn | S | Có thư mục mẫu để so ở mọi chặng sau |
 
 **Cổng 0:** nhánh chung chơi được hết chương 1 trên máy của Lead.
@@ -63,7 +63,7 @@ Cỡ: S là một việc gọn, M là vài file trong một module, L là chạm
 
 | Mã | Việc | Nguồn | Module Unity | Cỡ |
 |---|---|---|---|---|
-| U-101 | Đưa 12 bảng lệch và 3 bảng thiếu sang | `config/chuong-1` | Content | M |
+| U-101 | Đưa 12 bảng lệch và 2 bảng thiếu sang (`PlayerBehavior` chỉ sim đọc, không mang). **Đã sang phần chép ngay được**, còn 9 file đi cùng gói luật | `config/chuong-1` | Content | M |
 | U-102 | Oxy 360 và 480, hao nhanh hơn khi đi xa | GD-179 | Player | M |
 | U-103 | Bỏ phanh, thả tay là tự hãm | GD-172 | Player, Input | M |
 | U-104 | Bơm Oxy bằng tay ở Cửa khí | GD-211 | Station, Player | M |
