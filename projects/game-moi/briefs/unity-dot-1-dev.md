@@ -75,3 +75,14 @@ Worktree `F:/wt/u301`, nhánh `feat/u301-viet-3d`. Mục tiêu: trả lời đư
 4. Shader: tô bóng hai mức và viền ngoài, theo công thức cuối `doc-truoc.md`. Kính mũ, lò xo, ghim bàn chân để U-302.
 5. Mọi việc trong Editor gom vào một menu `Novent/Art/Build Viet 3D (trial)` tự tạo prefab, controller, vật liệu, và một cảnh thử ở `Scenes/Dev/` có vài vật 2D. Tech Lead chép GLB vào `Assets/NoventAssets/Characters/Viet/`, chạy menu, chụp và gửi ảnh lại. **Chưa thay nhân vật trong game thật.**
 6. Dừng sớm nếu thấy GLB không dùng được: báo ngay kèm lý do, không cố sửa model.
+
+## Dev 1: U-301 đạt, làm tiếp U-302 phần một
+
+Kết quả U-301 trong Editor: dựng không lỗi, EditMode 1383 đạt. Cỡ, màu, viền, clip đi và bay khớp web. Che khuất đúng cả với tường thử và tranh thật ở Khoang hãm xoay: đứng sau thì bị che và hiện mờ, đứng trước thì vẽ trọn. Ảnh: `C:/Users/AHy/the-novent-luu-tru/anh-unity/u301/`. Nhánh chung ở `7fc0c40`, làm tiếp ở `F:/wt/u301` sau khi `git merge feat/web-164-port`.
+
+1. **Nhẹ bớt phần tự sinh.** `Built/` của riêng Việt nặng 44 MB vì clip bị chép ra dạng chữ. Trỏ thẳng vào clip trong GLB, phần chạy một lần thì giữ ở khung cuối bằng code. Mục tiêu dưới 1 MB một người, để commit được. Tạm thời `Built/` và cảnh thử nằm ngoài git.
+2. Đưa Việt 3D vào game thật qua `VisualCatalog` và chỗ tạo nhân vật, chỉ Việt. Ba người còn lại vẫn dùng tấm hình cũ cho tới khi có GLB. Có một công tắc để quay về bản 2D.
+3. Người ăn theo sắc và độ sáng của phòng, của trời như nhân vật 2D đang ăn. Lúc này người 3D sáng trắng hơn cảnh.
+4. Kính mũ trong thấy mặt, như ảnh `so-voi-game.png`.
+5. Cầm dụng cụ khi bay: chân vẫn bay, chỉ thân trên cầm và bắn.
+6. Lò xo, ghim bàn chân, ngạt, răng cưa ở viền: để phần hai.
