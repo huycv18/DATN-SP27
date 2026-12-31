@@ -1,14 +1,17 @@
 #!/usr/bin/env bash
 # Nạp lại, chờ biên dịch, chạy test trong Unity Editor đang mở, in tổng và lỗi. Chỉ Tech Lead dùng.
-#   chay-test.sh edit | play | bot ["1 4"]        bot: chơi hết chương 1, 6 seed hoặc các seed nêu ra
+#   chay-test.sh edit | play | phim | bot ["1 4"]
+#   phim: chơi ngày đầu từ menu bằng phím và chuột giả lập, ảnh ở F:/The-Novent/Logs/KeyPlay
+#   bot: chơi hết chương 1, 6 seed hoặc các seed nêu ra
 D=$(cd "$(dirname "$0")" && pwd); KQ=$(mktemp)
 N=Novent.Tests.Gameplay.Autoplay.ChapterAutoplayTests
 case "$1" in
   edit) set -- '{"mode":"EditMode","include_failed_tests":true}' ;;
   play) set -- '{"mode":"PlayMode","include_failed_tests":true,"init_timeout":120000}' ;;
+  phim) set -- '{"mode":"PlayMode","include_failed_tests":true,"init_timeout":120000,"test_names":["Novent.Tests.Play.KeyPlayTests.FirstDay_FromTheMenu_ReachesTheNextMorning"]}' ;;
   bot) L=$(for i in ${2:-1 2 3 4 5 6}; do printf '"%s.Chapter_PlayedFromTheFirstDay_ReachesTheEnd(%s)",' $N $i; done)
     set -- "{\"mode\":\"EditMode\",\"include_details\":true,\"include_failed_tests\":true,\"test_names\":[$L\"$N.Trip_OxygenRunsOut_KeepsOneThingAndTheDayGoesOn\"]}" true ;;
-  *) echo "edit | play | bot"; exit 2 ;;
+  *) echo "edit | play | phim | bot"; exit 2 ;;
 esac
 export PYTHONIOENCODING=utf8
 python "$D/mcp.py" refresh_unity '{"mode":"force","scope":"all","compile":"request","wait_for_ready":true}' >/dev/null 2>&1
