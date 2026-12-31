@@ -356,8 +356,8 @@ async function main() {
     try {
       // Đứng thì vẫn đọc input để bỏ cú Dash hay E bấm trong lúc che màn.
       // Ba khung đầu của màn chờ vẫn chạy để nơi mới được dựng (trạm chỉ có sau một bước mô phỏng), không thì chưa ai xin hình của nó.
-      // Cảnh về không dừng theo màn kết quả mở cùng lúc, không thì đứng hình tới khi người chơi chạm (GD-216).
-      const dung = dangCho ? khungCho >= 3 : ctx.debug?.paused && cc.dang() !== 've'; // đếm khung, máy chậm một khung đã hơn 100 ms
+      // Cảnh ra và về không dừng theo màn đang mở (Cửa khí, kết quả), không thì đứng hình mãi (GD-216).
+      const dung = dangCho ? khungCho >= 3 : ctx.debug?.paused && !cc.dang(); // đếm khung, máy chậm một khung đã hơn 100 ms
       advanceSim(stepper, seconds, dung || ctx.render.stats.cho, docInput);
       // Đặt trước khi vẽ: lỗi vẽ không được giữ màn chờ mãi. Về bằng cửa tròn, còn chiếu bến thì chưa đổi nơi.
       dangCho = !cc.tat && manCho(cc.conNgoai() ? 'trip' : ctx.game?.where, now);

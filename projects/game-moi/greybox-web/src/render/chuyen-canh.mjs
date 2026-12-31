@@ -166,8 +166,8 @@ function congSang(g, dam, ve) {
 function veCanhNap(g, cam, mo, hinh) {
   const img = hinh('nap');
   if (!img) return;
-  const k = (PX_U * cam.scale()) / 108, q = cam.toScreen(0, 0), i = Math.round(11 * mo), [w, h] = NAP, to = k / 2;
-  g.drawImage(img, (i % 4) * w, Math.floor(i / 4) * h, w, h, q.x + 7 * k - (w * to) / 2, q.y - 615 * k - (h * to) / 2, w * to, h * to);
+  const k = (PX_U * cam.scale()) / 108, q = cam.toScreen(0, 0), i = Math.round(11 * mo), [w, h] = NAP, to = k / 2, [cw, ch] = [img.width / 4, img.height / 3]; // gói điện thoại có hình nhỏ hơn, cắt theo cỡ thật
+  g.drawImage(img, (i % 4) * cw, Math.floor(i / 4) * ch, cw, ch, q.x + 7 * k - (w * to) / 2, q.y - 615 * k - (h * to) / 2, w * to, h * to);
 }
 
 /** Sáu tia hơi quanh vòng tròn bán kính r, neo ở chân tia, đổi hình mỗi 0,1 giây, nở 0,4 tới 1 lần rồi tan. truoc: nửa vòng phía người xem. */

@@ -93,3 +93,15 @@ test('lần thứ tư trong một ván rút còn 1 giây, giảm chuyển độn
   while (ctx.chuyenCanh.dang() && n < 300) { w.step({}); n++; }
   assert.ok(Math.abs(n / BUOC - 0.6) < 0.05, `giảm chuyển động ${n / BUOC}`);
 });
+
+test('nắp trần Cửa khí: cắt đúng một khung cả khi gói điện thoại thu nhỏ hình', async () => {
+  const { veTrongNap } = await import('../src/render/chuyen-canh.mjs');
+  for (const [width, height] of [[1504, 798], [752, 399]]) {
+    const cat = [];
+    const img = { width, height };
+    const g = new Proxy({ globalAlpha: 1 }, { get: (o, k) => (k in o ? o[k] : (...a) => { if (k === 'drawImage' && a.length === 9) cat.push(a.slice(1, 5)); }), set: () => true });
+    const cam = { scale: () => 1, toScreen: () => ({ x: 0, y: 0 }) };
+    veTrongNap(g, cam, { nap: 1, mo: 5 / 11, hoi: 0, cao: 0, den: 0, t: 0 }, (ten) => (ten === 'nap' ? img : null), () => {});
+    assert.deepEqual(cat, [[width / 4, height / 3, width / 4, height / 3]]);
+  }
+});
