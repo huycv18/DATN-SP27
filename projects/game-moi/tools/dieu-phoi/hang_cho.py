@@ -100,6 +100,8 @@ def chay_viec(f, ai, d, ghi, de):
         while p.poll() is None:
             time.sleep(3 if time.time() - t0 < 60 else 30)
             het = time.time() - t0 > 60 and (da_dung(ai) or 0) >= DUNG
+            if p.poll() is not None:  # xong đúng lúc đang dò hạn mức
+                break
             if het or time.time() - t0 > 3600:
                 subprocess.run(["taskkill", "/F", "/T", "/PID", str(p.pid)], capture_output=True)
                 p.wait()
@@ -107,7 +109,7 @@ def chay_viec(f, ai, d, ghi, de):
     if p.returncode == 0 and ra.exists() and ra.stat().st_size:
         return "xong"
     moi = log.read_text("utf-8", "replace")[len(cu):]
-    return "het" if re.search(r"usage limit|quota|rate.?limit|RESOURCE_EXHAUSTED", moi, re.I) or (da_dung(ai) or 0) >= DUNG else "hong"
+    return "het" if re.search(r"hit your usage limit|quota (exceeded|exhausted)|exceeded your .{0,20}quota|RESOURCE_EXHAUSTED", moi, re.I) or (da_dung(ai) or 0) >= DUNG else "hong"
 
 
 def viec(ai):
@@ -132,10 +134,16 @@ def mot_luot(ai):
     if muc is None or muc >= DUNG or ram() < RAM_MB:
         return False
     f, v = x
-    kq = chay_viec(f, *v)
+    try:
+        kq = chay_viec(f, *v)
+    except Exception as e:  # thư mục mất, không mở được công cụ: tính là một lần hỏng, không chặn việc sau mãi
+        with open(KHO / "loi.log", "a", encoding="utf-8") as l:
+            l.write(f"{time.ctime()} {f.stem} {e!r}\n")
+        kq = "hong"
     if kq == "het":
         return False
     o = KHO / "dang" / f.stem
+    o.mkdir(parents=True, exist_ok=True)
     if kq == "hong":
         n = o / "so-lan-hong"
         lan = int(n.read_text()) + 1 if n.exists() else 1
