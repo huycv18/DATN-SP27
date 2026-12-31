@@ -394,7 +394,7 @@ Mỗi lần thua boss tốn thêm khoảng 4,5 phút (người trung bình) và 
 - Không nâng cấp nào làm người chơi về đích sớm hơn. Oxy và Cargo cho mỗi chuyến nhiều đồ hơn nhưng tiền mua chúng tốn thêm một phiên. D-C1-19 muốn nâng cấp là lựa chọn có đánh đổi. Hiện mới có cái giá, lợi ích chỉ là chuyến an toàn và dài hơn. Playtest phải hỏi người chơi có thấy đáng mua không.
 - Món có Driftlife 3 sao lời hơn trên mỗi giây máy: Thuốc tê 8,0 Tally, Pin khởi động tới 13,8, còn Bộ vá vỏ 5,0, Bình đẩy 5,5, Cáp kéo tàu 6,3 (giá bảy món, GD-183). Playtest phải xem người chơi có nhồi Pin không. Món không có Driftlife vẫn cần vì menu có 4 loại.
 - Phần ngoài trời còn thấp vì khi đủ dụng cụ, Cargo 30 kg đầy trước khi hết Oxy ở 90 đến 100% số chuyến bay gần của người trung bình và giỏi. Riêng người mới về sớm vì chừa nhiều Oxy, lúc đầu game 40% số chuyến đầy túi. Muốn dài hơn thì giảm mật độ thêm hoặc nới Cargo, phải thử trên build trước.
-- Thời lượng nhạy với Ember Mooring. Sáu mảnh phế liệu và một Driftmoth luôn có ở đó mỗi chuyến ([map.md](map.md) mục 4). QA thử bỏ sáu mảnh này thì chương dài thêm khoảng 16 phút. Số này đo trên map trước, chưa đo lại.
+- Thời lượng nhạy với Ember Mooring. Sáu mảnh phế liệu luôn có ở đó mỗi chuyến, nhóm Driftmoth gần nhất cách cửa khí 44 tới 48 u từ GD-215 ([map.md](map.md) mục 4). QA thử bỏ sáu mảnh này thì chương dài thêm khoảng 16 phút. Số này đo trên map trước, chưa đo lại.
 - Co-op 2 người mới sim một phiên bán (1.875 Tally, 9 trên 34 tàu bỏ đi) và chưa sim cả chương. Trận Scrapmaw co-op chưa sim lại với bộ đòn GD-148. Sim cũng chưa tính Stasis Gun, bắt tay, Rifle ngoài trận boss và chuyến đêm.
 
 ### 3.5 RP và Hạng cảng

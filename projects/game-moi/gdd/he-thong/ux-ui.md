@@ -685,7 +685,7 @@ Mốc phút theo sim người mới (P50 ở `tools/ket-qua/sim-chuong-1.md`: s�
 | 1 tới 3 | Điểm sáng ở Kho rồi Cửa khí, mục tiêu "Sửa Khoang hãm xoay" | Đi, mở Cửa khí, Sẵn sàng | Đi trong trạm, ra ngoài | T02, T03 | Rời trạm |
 | 3 | Vòng sáng (12, 36). Phế liệu đầu nằm ngay trước nó | Bay, buông để dừng | Bay, thả tay là tự hãm | T04, nhặt món đầu là tắt. Cạnh phế liệu thì T07 đứng trước (GD-181) | Tới vòng |
 | 3 tới 5 | Ba phế liệu ở bến | Nhặt, mở túi | Nhặt tay, túi tính kg. 15 giây sau khi ra ngoài: Oxy | T07, T06, T11 | Nhặt 1 món, mở túi 1 lần |
-| 5 tới 6 | Bốn phế liệu vòng xuống nam (chỗ 4 đến 7), Driftmoth bay gần | Nhặt theo dấu hướng | Đi theo dấu | Không có dòng mới. Driftmoth để dạy sau khi sửa vòi hãm | |
+| 5 tới 6 | Bốn phế liệu vòng xuống nam (chỗ 4 đến 7), không có Driftlife (GD-215) | Nhặt theo dấu hướng | Đi theo dấu | Không có dòng mới. Driftmoth để dạy sau khi sửa vòi hãm | |
 | 6 | Node khoan (chỗ 8) | Khoan | Khoan | T08 | Node vỡ |
 | 6 tới 8 | Phế liệu rồi hòm đầu (chỗ 9, 10) | Giữ để mở hòm | Container | T38 | Mở xong |
 | 8 tới 9 | Đủ đồ và đã mở hòm: dấu hướng chỉ hành lang, cạnh hòm thứ hai | Bay về | Lối về. Oxy còn 50% thì luôn chỉ về | T09 (hoặc T62) | Về tới trạm |

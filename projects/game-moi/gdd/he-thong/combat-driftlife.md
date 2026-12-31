@@ -37,7 +37,7 @@ Người chơi chỉ có một thanh Oxy và luôn mang theo Plasma Tether. Mộ
 - Cảm giác: tôi là người sống sót khéo tay. Tôi đọc con vật, chọn đúng lúc dừng bắn, và lấy được thứ mình cần với ít Oxy nhất.
 - Quyết định mỗi lần gặp Driftlife: bắt sống (đáng giá hơn, phải đứng gần và giữ ngắm), hạ (chắc ăn, được mẫu chết), hay né (giữ Oxy cho việc khác). Hai hoạt động Driftlife Capture và Driftlife Hunting đều tùy chọn (LOCKED R03-ACTIVITIES).
 - Pillar phục vụ: CP2 (mỗi đòn trúng là mất giây thở, mỗi phát bắn thêm là rủi ro mất mẫu sống), CP4 (nâng cấp Tether mở thêm loài bắt được), CP1 (mỗi loài một hành vi phải đọc), CP5 (mỗi boss một cơ chế).
-- 30 giây đầu: một đám Driftmoth trôi quanh mảnh vỡ, không đánh. Người chơi bắn thử một phát, luồng sáng bám vào một con, giữ ngắm và bơi theo thì nó bị hút về và thành mẫu sống. Bắn quá tay thì nó chết, thân còn nguyên, thành mẫu chết. Hai kết quả đó dạy trọn luật bắt.
+- Lần đầu gặp, cách cửa khí 44 tới 48 u (trong 40 u không có Driftlife, GD-215): một đám Driftmoth trôi quanh mảnh vỡ, không đánh. Người chơi bắn thử một phát, luồng sáng bám vào một con, giữ ngắm và bơi theo thì nó bị hút về và thành mẫu sống. Bắn quá tay thì nó chết, thân còn nguyên, thành mẫu chết. Hai kết quả đó dạy trọn luật bắt.
 
 ## 2. Luật
 
