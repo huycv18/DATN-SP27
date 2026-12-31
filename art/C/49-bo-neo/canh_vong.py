@@ -34,9 +34,9 @@ lop.append(dict(ten="voi", o="voi", x=[[0, VX]], y=[[0, VY]], ghiChu="vòi hãm 
 i = next(k for k, l in enumerate(B["lop"]) if l["ten"] == "cap"); B["lop"] = [l for l in B["lop"] if l["ten"] not in ("cap", "mong")]; B["lop"][i:i] = lop
 B["mayQuay"]["rung"].update(luc=1.9, bien=9, tat=1.3); L = {l["ten"]: l for l in B["lop"]}
 # Lớp xa: tranh splash có viền trơn quanh phần vẽ, nối vòng thì lộ mảng đen. Cắt lấy phần có sao, tấm lẻ lật ngang nên mép luôn liền
-VE = (214, 36, 1794, 922); xa = Image.open(N.ANH / "splash/ngu-dong-xa.webp").convert("RGB").crop(VE)
+VE = (214, 36, 1794, 922); xa = Image.open(D.parent / "48-tau-me-dia/ngu-dong-xa.webp").convert("RGB").crop(VE)
 a = np.asarray(xa).astype(float); h, w = a.shape[:2]; r = np.random.default_rng(4); may = sum(gaussian_filter(r.standard_normal((h, w)), (k * .7, k), mode="reflect") * k * 3.2 / n for n, k in ((1, 95), (2, 44), (4, 18))); may = np.clip(.8 + .13 * may, .6, 1.05)      # hai mép tranh gốc ít sương, lật nối lại thành quãng tối rộng. Phủ thêm sương cùng màu
-c = np.arange(w); m = np.maximum(np.clip((470 - c) / 260, 0, 1), np.clip((c - 1330) / 160, 0, 1)); m = m * m * (3 - 2 * m); them = np.clip(np.array([54, 31, 78.]) * may[..., None] - gaussian_filter(a, (30, 30, 0)), 0, 255) * m[None, :, None]; xa = Image.fromarray((a + them).clip(0, 255).astype("u1")); xa.save(D / "xuat/neo-xa.webp", quality=86, method=6)
+c = np.arange(w); m = np.maximum(np.clip((470 - c) / 260, 0, 1), np.clip((c - 1330) / 160, 0, 1)); m = m * m * (3 - 2 * m); m = np.maximum(m, .8); them = np.clip(np.array([54, 31, 78.]) * may[..., None] - gaussian_filter(a, (30, 30, 0)), 0, 255) * m[None, :, None]; xa = Image.fromarray((a + them).clip(0, 255).astype("u1")); xa.save(D / "xuat/neo-xa.webp", quality=86, method=6)
 L["xa"].update(hinh="ui/tranh/neo-xa.webp", lap=xa.width, dy=VE[1], x=[[m[0], m[1] + VE[0], *m[2:]] for m in L["xa"]["x"]])
 L["toiTrong"].update(a=[[0, 0], [1.9, 0], [1.94, .4, "deu"], [2.02, .1, "deu"], [2.12, .3, "deu"], [2.26, 0, "deu"], [3.9, 0], [5.1, .4, "mem"]], ghiChu="nháy một nhịp lúc vòi cùng phụt, rồi tối khi đêm xuống")
 (D / "xuat/neo-canh.json").write_text(json.dumps(B, ensure_ascii=False, indent=1) + "\n", "utf8", newline="\n"); print(S.size, (D / "xuat/neo-canh.webp").stat().st_size // 1024, "KB")

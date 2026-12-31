@@ -31,7 +31,7 @@ Tỉ lệ đang dùng: Ember rộng 0,8 cửa khoang, Cradle rộng khoảng 18 
 
 | Hình | Kết quả |
 |---|---|
-| `anh/splash/ngu-dong-xa.webp`, ảnh mở màn | Đã vẽ lại: `ngu-dong-xa.webp` ở thư mục này, cùng cỡ, chép đè là xong. Trước và sau ở `to-ngu-dong.webp`. **Chờ Lead duyệt**, chưa chép vào `anh/` |
-| `C/49-bo-neo/xuat/neo-xa.webp`, lớp xa cảnh C1.2 | Cắt từ chính ảnh mở màn. Ảnh trên được duyệt thì chạy lại `canh_vong.py` để ra bản mới |
+| `anh/splash/ngu-dong-xa.webp`, ảnh mở màn | Đã vẽ lại: `ngu-dong-xa.webp` ở thư mục này, cùng cỡ, chép đè là xong. Trước và sau ở `to-ngu-dong.webp`. **Lead duyệt 2026-12-31** kèm chỉnh xác tàu to hơn, hạ thấp chút, đã chỉnh. Chép vào `anh/` cùng bản 163, không vào 162 |
+| `C/49-bo-neo/xuat/neo-xa.webp`, lớp xa cảnh C1.2 | Cắt từ chính ảnh mở màn. Đã xuất lại, vào cùng bản 163. `neo-canh` và các hình khác không đổi |
 | `vg6-mui-tau` | Giữ. Là tàu thăm dò nhỏ có buồng lái kẹt trong băng, không phải mũi tàu mẹ |
 | `anh/ui/tranh/map-khong-chu.webp` | Giữ. Dầm thẳng là vật có thật trong vùng bay, đổi dáng thì bản đồ chỉ sai chỗ |
