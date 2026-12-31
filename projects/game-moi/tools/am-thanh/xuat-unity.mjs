@@ -166,7 +166,7 @@ export function xuatAmThanh(ra, { giuNhac = false } = {}) {
 
   const thoai = cauThoai();
   const canh = new Map(Object.entries(CANH).flatMap(([k, ds]) => ds.map((c) => [c.ma, k])));
-  for (const f of readdirSync(join(GOC, 'am-thanh/goc/giong')).filter((f) => f.endsWith('.wav')).sort()) {
+  for (const f of readdirSync(join(GOC, 'am-thanh/goc/giong')).filter((f) => f.startsWith('VO_') && f.endsWith('.wav')).sort()) { // câu kể phim intro.* chưa vào bản Unity
     const ma = f.slice(0, -4), c = thoai.get(ma);
     if (!c) throw new Error(`Câu ${ma} không có trong kịch bản`);
     const nhom = Object.keys(NHOM).find((n) => NHOM[n].includes(ma));

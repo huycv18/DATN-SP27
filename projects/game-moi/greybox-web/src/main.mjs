@@ -294,6 +294,9 @@ async function main() {
   // Nhớ trạng thái trước bước cuối để vẽ nội suy.
   let prev = null;
   const manCho = khongHome || !mauCho ? () => false : createManCho({ mau: mauCho, con: (tu) => nong.dangCho(tu) + (ctx.render.stats.cho ? 1 : 0), phan: (tu) => hangGoi.tienDo(tu) });
+  let dangCho = false;
+  // GD-207: hình cảnh đầu của phim chưa về thì phủ đúng màn chờ đó, qua một bản thứ hai cho khỏi lẫn với lúc ra vào.
+  const choPhim = khongHome || !mauCho ? () => false : createManCho({ mau: mauCho.cloneNode(true), con: () => ctx.phimMoDau?.cho ?? 0 });
   let khungCho = 0; // số khung đã che
   const snapshot = () => ({
     cam: { x: ctx.camera.x, z: ctx.camera.z, size: ctx.camera.size },
@@ -363,6 +366,8 @@ async function main() {
       dangCho = !cc.tat && manCho(cc.conNgoai() ? 'trip' : ctx.game?.where, now);
       khungCho = dangCho ? khungCho + 1 : 0;
       if (khungCho === 1) moHinhRoi(); // đi ngay: hình rời của bến không đợi phần sau Home (GD-216)
+      const che = choPhim(ctx.phimMoDau?.cho ? 'trip' : 'station', now);
+      if (ctx.phimMoDau) ctx.phimMoDau.che = che;
       const t = stepper.alpha();
       const { size, yawDeg, pitchDeg, dragging } = ctx.camera;
       const cho = lerp(prev?.cam, ctx.camera, t);

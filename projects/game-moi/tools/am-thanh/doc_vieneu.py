@@ -138,7 +138,12 @@ def doc(may, cau, ten, cung=None):
     cung = doi_cung if cung is None else cung
     if cung:
         x = librosa.effects.pitch_shift(x, sr=g.SR, n_steps=cung)
-    return g.xu_ly(x, g.SR, cau['Lọc'] == 'Có') * 10 ** (-THAP_HON.get(cau.get('Mã'), 0) / 20)
+    y = g.xu_ly(x, g.SR, cau['Lọc'] == 'Có')
+    if cau['Lọc'] == 'Nhẹ':  # câu kể phim mở đầu (GD-212): nửa khô nửa lọc, cân lại mức
+        loc = g.xu_ly(x, g.SR, True)
+        n = min(len(y), len(loc))
+        y = g.xu_ly((y[:n] + loc[:n]) / 2, g.SR)
+    return y * 10 ** (-THAP_HON.get(cau.get('Mã'), 0) / 20)
 
 
 def main():
@@ -149,7 +154,7 @@ def main():
     ten, chi = bang_doc(a.kich_ban), set(filter(None, a.chi.split(',')))
     # g.BO là mã bỏ của kịch bản đầu, file bổ sung dùng lại số đó nên không lọc
     cau = [c for c in (g.bang(Path(a.kich_ban).read_text(encoding='utf-8')) if a.kich_ban else g.doc_kich_ban()[1])
-           if c.get('Mã', '').startswith('VO_') and (not chi or c['Mã'] in chi)]
+           if c.get('Mã', '').startswith(('VO_', 'intro.')) and (not chi or c['Mã'] in chi)]
     from vieneu import Vieneu
     may = Vieneu()
     RA.mkdir(parents=True, exist_ok=True)
