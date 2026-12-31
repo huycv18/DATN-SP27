@@ -64,12 +64,12 @@ Cỡ: S là một việc gọn, M là vài file trong một module, L là chạm
 | Mã | Việc | Nguồn | Module Unity | Cỡ |
 |---|---|---|---|---|
 | U-101 | Đưa 12 bảng lệch và 2 bảng thiếu sang (`PlayerBehavior` chỉ sim đọc, không mang). **Đã sang phần chép ngay được**, còn 9 file đi cùng gói luật | `config/chuong-1` | Content | M |
-| U-102 | Oxy 360 và 480, hao nhanh hơn khi đi xa | GD-179 | Player | M |
-| U-103 | Bỏ phanh, thả tay là tự hãm | GD-172 | Player, Input | M |
+| U-102 | **Đã viết, chờ U-106 mới gộp.** Oxy 360 và 480, hao nhanh hơn khi đi xa | GD-179 | Player | M |
+| U-103 | **Đã viết, chờ U-106 mới gộp.** Bỏ phanh, thả tay là tự hãm | GD-172 | Player, Input | M |
 | U-104 | Bơm Oxy bằng tay ở Cửa khí | GD-211 | Station, Player | M |
 | U-105 | Map theo ngày: một map cả ngày, đồ đã lấy thì hết, vùng đã mở giữ qua ngày | GD-158, 170, 176 | Expedition, Map | L |
 | U-106 | Quanh trạm 40 u không có Driftlife | GD-177, 215 | Map, Creatures | S |
-| U-107 | Bỏ neo: "Khoang neo" thành "Khoang hãm xoay", "bộ hãm" | GD-212, 218 | Station, Story, chữ | M |
+| U-107 | Bỏ neo: "Khoang neo" thành "Khoang hãm xoay", "bộ hãm". **Đã gộp 2026-12-31**, hình còn vẽ mỏ neo đi cùng U-307 | GD-212, 218 | Station, Story, chữ | M |
 | U-108 | Bảy món hàng mới và công thức, màn chuẩn bị hiện đủ nguyên liệu từng món (G11b) | GD-183 | Trade, Workshop | M |
 | U-109 | Nâng cấp tốn Tally cộng vật liệu, nâng dụng cụ | GD-142 | Workshop, Equipment | M |
 | U-110 | Chuyến đầu đủ đồ sửa, tối ngày 1 bán cho Tikko, cảng chạy tạm nhận tàu ở dock 3 (G51, G80) | GD-166, 186 | Expedition, Trade, Story | M |
@@ -125,7 +125,7 @@ Phần nền (U-401 tới U-403) chạy **song song từ chặng 1**, không đ�
 
 | Mã | Việc | Cỡ |
 |---|---|---|
-| U-401 | Máy khách gửi được yêu cầu tới host, có mã giao dịch chống làm hai lần | L |
+| U-401 | Máy khách gửi được yêu cầu tới host, có mã giao dịch chống làm hai lần. **Đã gộp 2026-12-31**, chưa thử hai bản game riêng và Relay. Thiết kế `unity-co-op.md` | L |
 | U-402 | Chỗ người chơi 1 tới 4, giữ 15 giây khi rớt mạng | M |
 | U-403 | Hai người thấy nhau bay và đi trong trạm | M |
 | U-404 | Cùng map, node, Driftlife, đồ rơi | L |
