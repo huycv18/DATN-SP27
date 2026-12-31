@@ -1,7 +1,7 @@
 // Nối âm thanh vào game: nghe sự kiện sẵn có, đọc ctx mỗi khung vẽ. Không đổi mô phỏng, không nằm trong MODULE_ORDER.
 // main.mjs: const amThanh = createAmThanh(ctx, { mucAm }); rồi gọi amThanh.cap() mỗi khung.
 import { createMay } from './may.mjs';
-import { GOI_GIONG, NGON_NGU } from '../data/phim-mo-dau.mjs';
+import { BAN, GOI_GIONG, NGON_NGU } from '../data/phim-mo-dau.mjs';
 import { createGiong } from './giong.mjs';
 import { createNhac, SO as SO_NHAC } from './nhac.mjs';
 import { khuTai } from '../map/vien.mjs';
@@ -56,7 +56,7 @@ export function createAmThanh(ctx, {
   layGoiHome = () => fetch('am-thanh/bo-home.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
   layGoiNgoai = () => fetch('am-thanh/bo-ngoai.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
   layGiong = () => fetch('am-thanh/bo-giong.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
-  layAmPhim = () => fetch('am-thanh/phim-am.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+  layAmPhim = () => fetch(`am-thanh/phim-am-${BAN}.json`).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
   layGiongPhim = () => fetch(GOI_GIONG[NGON_NGU]).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
   ngau = Math.random,
   taoNhac = (m) => createNhac({ ac: m.ac, dich: m.duongNhac, ngau }),
@@ -131,7 +131,7 @@ export function createAmThanh(ctx, {
   });
   const tiengPhim = new Set();
   let goiPhim = null; let luotPhim = 0; // tiếng xin trước khi gói về thì phát khi về, đã cắt thì thôi
-  const ngatPhim = () => { luotPhim += 1; for (const id of tiengPhim) may?.ngat(id); tiengPhim.clear(); };
+  const ngatPhim = () => { luotPhim += 1; for (const id of tiengPhim) may?.ngat(id, 0.25); tiengPhim.clear(); };
   ctx.events.on('phim:tieng', ({ ma }) => {
     if (!ma) return ngatPhim();
     if (!may) return;

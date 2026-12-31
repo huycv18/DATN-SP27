@@ -2,7 +2,7 @@
 import { el, nut } from './bo.mjs';
 import { urlHinh } from './hinh-vat.mjs';
 import { giamChuyenDong } from '../data/cai-dat.mjs';
-import { CAU, CHU, KY_TU_GIAY, NGON_NGU, TIENG } from '../data/phim-mo-dau.mjs';
+import { CAU, CHU, CO_GIONG, KY_TU_GIAY, NGON_NGU, TIENG } from '../data/phim-mo-dau.mjs';
 import { CANH, ve } from '../render/phim-ve.mjs';
 import { laDtMay } from './man-dt.mjs';
 import { napManhDt } from './manh-dt.mjs';
@@ -41,7 +41,7 @@ export function mayPhim(sanSang, giu = () => false) {
       if (n < SO_CANH && sanSang(n + 1) === false) { t = CANH[n].giay; return doi(dt); } // đứng ở khung cuối, không để màn đen
       toi();
     },
-    qua() { if (!het && t >= CHONG_DUP) { t = CANH[n].giay; bam = true; } },
+    qua() { if (het || t < CHONG_DUP) return false; t = CANH[n].giay; bam = true; return true; },
   };
 }
 
@@ -84,13 +84,14 @@ export function dung(mo, lam = {}) {
   let luc = null, hen = 0, daGan = false, canhCu = 0, cauCu = null, mocCu = -1;
   const g = canvas.getContext('2d');
   const dong = () => { cancelAnimationFrame(hen); hen = 0; removeEventListener('keydown', phimBam, true); };
+  const qua = () => { if (may.qua()) lam.tiengPhim?.(null); }; // người chơi nhảy cảnh thì tắt clip đang kêu, tự qua thì để mờ chéo
   const xong = () => { if (!hen) return; dong(); lam.xongPhim?.(); };
   const phimBam = (e) => {
     if (e.ctrlKey || e.altKey || e.metaKey || e.code === 'Escape' || e.code === 'Tab' || /^F\d/.test(e.code)) return; // Esc bấm nút Bỏ qua
     e.preventDefault(); e.stopPropagation();
-    if (!e.repeat) may.qua();
+    if (!e.repeat) qua();
   };
-  goc.addEventListener('click', (e) => { if (!e.target.closest?.('button')) may.qua(); });
+  goc.addEventListener('click', (e) => { if (!e.target.closest?.('button')) qua(); });
 
   const khung = (nay) => {
     if (goc.isConnected) daGan = true;
@@ -126,7 +127,7 @@ export function dung(mo, lam = {}) {
         tCau = 0;
         chu.hidden = !ma;
         chu.textContent = chuCua(ma);
-        lam.giongPhim?.(ma);
+        if (CO_GIONG) lam.giongPhim?.(ma);
       }
     }
     for (const [luot, id] of TIENG[may.n] ?? []) if (luot > mocCu && luot <= may.t) lam.tiengPhim?.(id);

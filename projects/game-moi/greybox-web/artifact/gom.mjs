@@ -96,8 +96,9 @@ for (const p of readdirSync(join(WEB, 'thu-vien')).filter((t) => t.endsWith('.js
 ghi('modules.json', JSON.stringify([...MODULE_ORDER.filter((n) => code.includes(`src/${n}/index.mjs`)), 'tools']));
 for (const p of readdirSync(join(WEB, 'am-thanh')).filter((t) => /^bo-.+\.json$/.test(t))) ghi(`am-thanh/${p}`, doc(WEB, 'am-thanh', p));
 // Phim mở đầu (GD-207): cờ tắt thì gói không có hình và giọng phim. --phim: đóng bản chạy thử có bật phim.
-const coPhim = (await import('../src/data/phim-mo-dau.mjs')).BAT || process.argv.includes('--phim');
-if (coPhim) for (const p of ['phim-giong.json', 'phim-am.json']) ghi(`am-thanh/${p}`, doc(WEB, 'am-thanh', p));
+const phim = await import('../src/data/phim-mo-dau.mjs');
+const coPhim = phim.BAT || process.argv.includes('--phim');
+if (coPhim) for (const p of [`phim-am-${phim.BAN}.json`, ...(phim.CO_GIONG ? ['phim-giong.json'] : [])]) ghi(`am-thanh/${p}`, doc(WEB, 'am-thanh', p));
 
 // Dữ liệu
 for (const t of ['greybox-map', 'map-dang-a']) ghi(`du-lieu/${t}.json`, JSON.stringify(JSON.parse(doc(GAME, `ban-giao/greybox-web/${t}.json`))));

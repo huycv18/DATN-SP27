@@ -1,7 +1,7 @@
 // GD-207: phim mở đầu. Đồng hồ, tải lỗi không kẹt, cờ tắt, bản lưu cũ không thấy, gói đăng.
 import { existsSync } from 'node:fs';
 import { test, assert } from './khung.mjs';
-import { BAT, CAU, CHU, GOI_GIONG, TIENG } from '../src/data/phim-mo-dau.mjs';
+import { BAT, BAN, CAU, CHU, CO_GIONG, GOI_GIONG, TIENG } from '../src/data/phim-mo-dau.mjs';
 import { mayPhim, CHONG_DUP, HAN_CHO, HAN_GIU } from '../src/ui/phim-mo-dau.mjs';
 import { CANH } from '../src/render/phim-ve.mjs';
 import { moHinhTram } from '../src/tools/tram.mjs';
@@ -13,8 +13,12 @@ test('tám cảnh 43 giây, hình và giọng có đủ file, tiếng có trong 
   assert.equal(Object.values(CANH).reduce((a, c) => a + c.giay, 0), 43);
   for (const c of Object.values(CANH)) for (const ten of c.anh) assert.ok(existsSync(new URL(`../anh/phim/${ten}.webp`, import.meta.url)), ten);
   const goi = (f) => JSON.parse(readFileSync(new URL(`../am-thanh/${f}`, import.meta.url))).am.map((a) => a.ten);
-  const co = new Set(['bo-am.json', 'bo-ngoai.json', 'phim-am.json'].flatMap(goi));
-  for (const ds of Object.values(TIENG)) for (const [, id] of ds) assert.ok(id === null || co.has(id), id);
+  for (const ban of ['A', 'B']) {
+    const co = new Set(goi(`phim-am-${ban}.json`));
+    for (const ds of Object.values(TIENG)) for (const [, id] of ds) assert.ok(co.has(id), `${ban} ${id}`);
+  }
+  assert.ok(['A', 'B'].includes(BAN));
+  assert.equal(CO_GIONG, false); // lời kể đang viết lại
   for (const [nn, chu] of Object.entries(CHU)) {
     const giong = goi(GOI_GIONG[nn].replace('am-thanh/', ''));
     for (const ma of Object.values(CAU)) assert.ok(chu[ma] && giong.includes(ma), `${nn} ${ma}`);
