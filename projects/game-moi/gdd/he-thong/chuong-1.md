@@ -20,7 +20,7 @@ Chương 1 là toàn bộ MVP. Người chơi tỉnh dậy trên Station Ember �
 
 ```mermaid
 flowchart TD
-  A["Tỉnh dậy, chuyến đầu đủ đồ sửa vòi hãm"] --> B["Sửa Khoang hãm xoay, Ember hết xoay, trời tối"]
+  A["Tỉnh dậy, chuyến đầu đủ đồ sửa bộ hãm"] --> B["Sửa Khoang hãm xoay, Ember hết xoay, trời tối"]
   B --> H["Tối ngày 1: giao đơn đầu cho Tikko, Cảng chạy tạm một dock"]
   B --> C["Vào Station Cinder, cứu Ingrid"]
   H --> T["Các tối sau: bán tạm một dock"]
@@ -79,7 +79,7 @@ Hai nhánh sau khi Linh về chạy song song. Người chơi tự chọn kiếm
 
 - Danh sách và cách mở: LOCKED D-C1-15, D-C1-16. Blueprint đặt trong Station Cinder (LOCKED D-GDD-09).
 - Mỗi track có một nâng cấp đáng kể trong chương 1 (LOCKED D-C1-17). Mốc: Oxy 360 lên 480 từ bản 148 (GD-179, trước là 330 lên 450), Cargo 30 lên 40 kg.
-- Vật liệu sửa vòi hãm và Xưởng phải lấy được bằng tay, Drill và container (LOCKED D-C1-16).
+- Vật liệu sửa bộ hãm và Xưởng phải lấy được bằng tay, Drill và container (LOCKED D-C1-16).
 - Chi tiết: [vat-pham.md](vat-pham.md), [nguoi-choi.md](nguoi-choi.md).
 
 ## 4. Driftlife và Scrapmaw
@@ -111,10 +111,10 @@ Mỗi điều kiện truyện phải tới được bằng thứ người chơi 
 
 | Bước | Rủi ro kẹt | Cách tránh |
 |---|---|---|
-| Sửa vòi hãm, Xưởng | Thiếu dụng cụ để lấy vật liệu | Vật liệu nằm trong nhóm nhặt tay, Drill, container |
+| Sửa bộ hãm, Xưởng | Thiếu dụng cụ để lấy vật liệu | Vật liệu nằm trong nhóm nhặt tay, Drill, container |
 | Mở khu Linh | Bộ kích nguồn cần băng hoặc xác gắn cứng | Công thức chỉ dùng vật liệu của bước trước |
 | Đơn tutorial | Không có nguyên liệu, giao hỏng | Đơn dựng sẵn, thử lại được, Tikko mang đủ nguyên liệu cho 1 suất (LOCKED P-GDM-13) |
-| Sau chuyến đầu | Vật liệu vừa đủ sửa vòi hãm, không còn gì để bán | Tikko mang nguyên liệu của đơn đầu. Đồ bảo đảm lặp lại nếu chuyến đầu thua |
+| Sau chuyến đầu | Vật liệu vừa đủ sửa bộ hãm, không còn gì để bán | Tikko mang nguyên liệu của đơn đầu. Đồ bảo đảm lặp lại nếu chuyến đầu thua |
 | Mua van | Hết hàng ở Shop | Linh kiện bắt buộc luôn có hàng (LOCKED D-ST-07) |
 | Hạ Scrapmaw | Không có trang bị đủ mạnh | Thắng được bằng trang bị cơ bản. Sim đạt với cả người mới, cần thử trên build (TBD-C1-03) |
 | Mất loot boss | Chuyến thất bại sau khi hạ boss | Loot nhiệm vụ xuất hiện lại ở khu boss (LOCKED D-EXP-32) |
@@ -130,7 +130,7 @@ Mỗi điều kiện truyện phải tới được bằng thứ người chơi 
 
 Bộ số chương 1 bản đầu đã có ở [bộ số chương 1](../../config/chuong-1/README.md): node, loài, sản phẩm, công thức, giá, trang bị, Shop, boss, phiên bán. Còn thiếu: Milestone, Quest và Condition (TBD-C1-01), Shape map, bảng tài nguyên riêng ban đêm và sim chuyến đêm (TBD-C1-02), tham số riêng của Recharging, Hull Repair, Diagnostics (TBD-C1-06).
 
-Mốc theo sim, người chơi trung bình, mua Oxy trước (phút, P50): sửa vòi hãm 9, đơn đầu 11, cứu Ingrid 18, Xưởng 33, cứu Linh 42, đủ ba dock 50, hạ Scrapmaw 73, mua van 109, kết chương 114 (sim 29/12 với map theo ngày GD-176 và thưa Driftlife GD-177). Trước GD-166 đơn đầu ở phút 60. Đoạn mở truyện 5 phút là giả định, chưa đo.
+Mốc theo sim, người chơi trung bình, mua Oxy trước (phút, P50): sửa bộ hãm 9, đơn đầu 11, cứu Ingrid 18, Xưởng 33, cứu Linh 42, đủ ba dock 50, hạ Scrapmaw 73, mua van 109, kết chương 114 (sim 29/12 với map theo ngày GD-176 và thưa Driftlife GD-177). Trước GD-166 đơn đầu ở phút 60. Đoạn mở truyện 5 phút là giả định, chưa đo.
 
 Đoạn đã hạ boss, đủ vật liệu và chỉ chờ Tally: 13 phút ở P50, 19 ở P90. Người mới chỉ mua van mất 128 phút ở P50, đánh Scrapmaw 5 lần, P90 là 9 lần (đã có luật 72a và bộ số GD-167). Người giỏi chỉ mua van xong ở phút 74.
 

@@ -179,7 +179,7 @@ Ví dụ: buổi tối bạn muốn bán, bạn bấm Giờ giao thương ở UI
 | UI-17 | Không có phòng hỏng đang đứng: màn không mở | Cảnh sửa ngắn | Vật liệu cần và đang có | "Không đủ vật liệu" | Đang sửa thì nút khóa, chỉ một người bấm được |
 | UI-18 | Chưa mở giai đoạn | Cảnh lắp | Ba điều còn thiếu | "Không đủ vật liệu" | Đã lắp hiện "Xong" |
 | UI-19 | Chưa có manh mối | Không | Mục tiêu và mốc | Không | Mục chương sau ẩn |
-| UI-38 | Chỉ còn Giờ giao thương và bỏ qua khi chưa mở đi đêm | Chờ đồng đội trả lời | Ba lựa chọn | Đồng đội bấm Không thì về lại lựa chọn | Khoang hãm xoay chưa sửa thì ô bán khóa. Sửa xong vòi hãm mà KH06, KH07 chưa cùng chạy thì vẫn bán được ở Cảng tạm |
+| UI-38 | Chỉ còn Giờ giao thương và bỏ qua khi chưa mở đi đêm | Chờ đồng đội trả lời | Ba lựa chọn | Đồng đội bấm Không thì về lại lựa chọn | Khoang hãm xoay chưa sửa thì ô bán khóa. Sửa xong bộ hãm mà KH06, KH07 chưa cùng chạy thì vẫn bán được ở Cảng tạm |
 | UI-44 | Không có | "Đang lưu" | Ai đã Ready | "Lưu lỗi, thử lại" | Không |
 | UI-21 | "Chưa có mẫu" | Không | Mẫu và bản thiết kế | Không | "Hết bản thiết kế" |
 | UI-22 | "Chưa có mẫu" | Không | Ô nuôi | Không | Sau MVP |
@@ -605,7 +605,7 @@ Luật chung:
 3. Mỗi người chơi thấy bước của thao tác cá nhân một lần. Bước gắn với mốc thế giới (sửa phòng, phiên bán đầu) hiện cho mọi người đang online.
 4. Bước đã qua xem lại ở Sổ tay. Cài đặt tắt được gợi ý, trừ lời nhắc phím ở đích tương tác.
 5. Không bước nào đòi vật liệu người chơi chưa chắc có (chuong-1.md mục 7).
-6. Chuỗi mốc (GD-166, PROPOSED): tỉnh dậy, bay và nhặt, khoan, sửa vòi hãm, đơn đầu cho Tikko ngay tối ngày 1, Cinder và kéo buồng Ingrid, Xưởng, Bộ kích nguồn, Linh đọc hình vẽ, Khoang liên lạc và Cảng đủ ba dock. Khu boss mở khi có Linh và đơn đầu, van ở Shop, đi đêm khi có đơn đầu và Xưởng. Mốc định nghĩa ở [chuong-1.md](chuong-1.md) và [cot-truyen.md](cot-truyen.md).
+6. Chuỗi mốc (GD-166, PROPOSED): tỉnh dậy, bay và nhặt, khoan, sửa bộ hãm, đơn đầu cho Tikko ngay tối ngày 1, Cinder và kéo buồng Ingrid, Xưởng, Bộ kích nguồn, Linh đọc hình vẽ, Khoang liên lạc và Cảng đủ ba dock. Khu boss mở khi có Linh và đơn đầu, van ở Shop, đi đêm khi có đơn đầu và Xưởng. Mốc định nghĩa ở [chuong-1.md](chuong-1.md) và [cot-truyen.md](cot-truyen.md).
 7. Mỗi lúc một dòng. Hai bước cùng kích thì bước sau chờ bước trước tắt, cách 2 giây. Người chơi đã tự làm được việc nào thì không hiện dòng của việc đó. Cảnh báo Oxy (T62, T63) chen lên trước mọi dòng dạy.
 
 #### Bộ câu ngày 1 (GD-181, PROPOSED, vào bản 148)
@@ -625,7 +625,7 @@ Ngày 1 còn 5 câu dạy và 3 câu cảnh báo, mỗi câu tối đa 6 từ, m
 | T63 | Oxy sắp hết. Về ngay! | như máy tính | 8 giây hoặc đã về |
 | T60 | Xa quá bị đẩy vào | như máy tính | 8 giây |
 
-Ô mục tiêu khi cần sửa vòi hãm ghi "Sửa vòi hãm cho trạm hết xoay". Đây là mục tiêu, không tính là câu hướng dẫn.
+Ô mục tiêu khi cần sửa bộ hãm ghi "Sửa bộ hãm cho trạm hết xoay". Đây là mục tiêu, không tính là câu hướng dẫn.
 
 Bản 149: ba câu trả tạm của bản 148 đã gỡ. Trên máy tính ô kg và ô khoan nháy, demo.run hiện đúng một ô phím Shift (RB nếu cầm tay cầm) nháy ở thanh chỉ dẫn vì không có nút Chạy.
 
@@ -662,7 +662,7 @@ Ngày 2, con Driftmoth đầu tiên đứng yên để tập bắt (luật 45a �
 ```mermaid
 flowchart TD
   A["Tỉnh dậy: T30, T01, T02"] --> B["Chuyến đầu: T03 đến T11, T08, T38, T09"]
-  B --> C["Sửa vòi hãm: T12, T32"]
+  B --> C["Sửa bộ hãm: T12, T32"]
   C --> H["Đơn đầu tối ngày 1: T21 đến T24, T64, T65"]
   H --> D["Driftlife: T13, T19, T39, T14, T31"]
   H --> E["Cinder, Ingrid: T16, T29"]
@@ -677,7 +677,7 @@ Phiên bán đầu (PROPOSED I-C1-06, GD-166): mở ngay tối ngày sửa xong 
 
 #### Kịch bản 20 phút đầu (GD-166, PROPOSED)
 
-Mốc phút theo sim người mới (P50 ở `tools/ket-qua/sim-chuong-1.md`: sửa vòi hãm 11, đơn đầu 14, cứu Ingrid 22. Người trung bình 9, 11, 18), phút giữa các mốc là chia ước tính, chưa chơi thật. Chuyến đầu theo [map.md](map.md) 2.4.1 và `config/chuong-1/FirstTripNode.csv`. Chữ ở mục 2.13, máy chạm dùng bản chữ theo nút chạm (`dien-thoai.md` mục 4).
+Mốc phút theo sim người mới (P50 ở `tools/ket-qua/sim-chuong-1.md`: sửa bộ hãm 11, đơn đầu 14, cứu Ingrid 22. Người trung bình 9, 11, 18), phút giữa các mốc là chia ước tính, chưa chơi thật. Chuyến đầu theo [map.md](map.md) 2.4.1 và `config/chuong-1/FirstTripNode.csv`. Chữ ở mục 2.13, máy chạm dùng bản chữ theo nút chạm (`dien-thoai.md` mục 4).
 
 | Phút | Thấy | Làm | Học | Chữ | Tắt khi |
 |---|---|---|---|---|---|
@@ -685,7 +685,7 @@ Mốc phút theo sim người mới (P50 ở `tools/ket-qua/sim-chuong-1.md`: s�
 | 1 tới 3 | Điểm sáng ở Kho rồi Cửa khí, mục tiêu "Sửa Khoang hãm xoay" | Đi, mở Cửa khí, Sẵn sàng | Đi trong trạm, ra ngoài | T02, T03 | Rời trạm |
 | 3 | Vòng sáng (12, 36). Phế liệu đầu nằm ngay trước nó | Bay, buông để dừng | Bay, thả tay là tự hãm | T04, nhặt món đầu là tắt. Cạnh phế liệu thì T07 đứng trước (GD-181) | Tới vòng |
 | 3 tới 5 | Ba phế liệu ở bến | Nhặt, mở túi | Nhặt tay, túi tính kg. 15 giây sau khi ra ngoài: Oxy | T07, T06, T11 | Nhặt 1 món, mở túi 1 lần |
-| 5 tới 6 | Bốn phế liệu vòng xuống nam (chỗ 4 đến 7), không có Driftlife (GD-215) | Nhặt theo dấu hướng | Đi theo dấu | Không có dòng mới. Driftmoth để dạy sau khi sửa vòi hãm | |
+| 5 tới 6 | Bốn phế liệu vòng xuống nam (chỗ 4 đến 7), không có Driftlife (GD-215) | Nhặt theo dấu hướng | Đi theo dấu | Không có dòng mới. Driftmoth để dạy sau khi sửa bộ hãm | |
 | 6 | Node khoan (chỗ 8) | Khoan | Khoan | T08 | Node vỡ |
 | 6 tới 8 | Phế liệu rồi hòm đầu (chỗ 9, 10) | Giữ để mở hòm | Container | T38 | Mở xong |
 | 8 tới 9 | Đủ đồ và đã mở hòm: dấu hướng chỉ hành lang, cạnh hòm thứ hai | Bay về | Lối về. Oxy còn 50% thì luôn chỉ về | T09 (hoặc T62) | Về tới trạm |
@@ -718,18 +718,18 @@ Bảy hoạt động mở theo tình huống và mốc, không theo ngày hay H�
 | T11 | Cargo tính bằng kg | Sau món thứ ba | Cargo có từ 2 loại | Mở Cargo | Mở Cargo một lần | D-EXP-41A |
 | T10 | Đầy thì bỏ bớt, không bị phạt | Lần đầu không nhặt được vì quá kg | Không dựng riêng | Mở Cargo, thả một món hoặc quay về | Thả 1 món hoặc sau 8 giây | D-EXP-02 |
 | T08 | Khoan để lấy khoáng | Lần đầu cạnh node quặng, đang cầm Mining Drill | Một node độ cứng thấp trên đường | Giữ nút dùng lên node tới khi vỡ, nhặt loot | Vỡ 1 node | D-EXP-11 |
-| T38 | Container cần giữ để mở | Lần đầu cạnh container thường | Một container có vật liệu sửa vòi hãm | Giữ Tương tác | Mở xong | D-EXP-10 |
-| T09 | Về ở hành lang thu hồi | Đủ vật liệu sửa vòi hãm và đã mở hòm đầu, hoặc Oxy chạm 50% | Recovery Corridor sáng trên Minimap | Bay vào vùng thoát, xác nhận | Về tới trạm | D-EXP-08, D-EXP-49 |
+| T38 | Container cần giữ để mở | Lần đầu cạnh container thường | Một container có vật liệu sửa bộ hãm | Giữ Tương tác | Mở xong | D-EXP-10 |
+| T09 | Về ở hành lang thu hồi | Đủ vật liệu sửa bộ hãm và đã mở hòm đầu, hoặc Oxy chạm 50% | Recovery Corridor sáng trên Minimap | Bay vào vùng thoát, xác nhận | Về tới trạm | D-EXP-08, D-EXP-49 |
 | T12 | Mang vật liệu về làm trạm sống lại | Đứng ở Khoang hãm xoay đủ vật liệu | Vật liệu đủ hoặc thiếu từng loại | Xác nhận sửa, xem cảnh sửa | Sửa xong | K11 |
 | T60 | Ra khỏi rìa thì bị đẩy vào | Bị dòng cuốn đẩy lần đầu | Không dựng riêng | Chỉ nhìn dòng "Xa quá bị dòng cuốn đẩy vào đấy." | Sau 8 giây | map.md 2.14, PROPOSED chờ người chơi thử |
 | T61 | Hốc có dấu hiệu là vào được | Thấy miệng ngách đang mở lần đầu | Không dựng riêng | Chỉ nhìn dòng "Hốc có đèn là bên trong có đồ." | Vào ngách hoặc sau 8 giây | map.md 2.14, PROPOSED chờ người chơi thử |
 | T62 | Nửa Oxy thì tính đường về | Oxy 50% lần đầu | Không dựng riêng | Chỉ nhìn dòng "Oxy còn nửa. Về lối này." và dấu HUD-23 | Sau 8 giây | D-EXP-05, PROPOSED chờ người chơi thử |
 | T63 | Còn một phần tư thì về | Oxy 25%, lần nào cũng hiện | Không dựng riêng | Chỉ nhìn dòng "Oxy sắp hết. Về ngay!" | Sau 8 giây hoặc đã về | D-EXP-05, PROPOSED chờ người chơi thử |
-| T32 | Bản đồ chỉ hiện thứ đã thấy | Chuyến sau khi sửa vòi hãm | Lối tới Cinder mở | Mở World Map | Mở 1 lần | D-EXP-49 |
+| T32 | Bản đồ chỉ hiện thứ đã thấy | Chuyến sau khi sửa bộ hãm | Lối tới Cinder mở | Mở World Map | Mở 1 lần | D-EXP-49 |
 | T67 | Ban ngày có hai chuyến | Ngày 2, buổi sáng, trong trạm, lần đầu có đủ hai chuyến ban ngày | Mũi tên chỉ vào đồng hồ buổi HTR-02 | Chỉ nhìn | Sau 8 giây hoặc khi rời trạm | R02-DAY, PROPOSED |
 | T68 | Càng xa trạm, Oxy hao càng nhanh | Lần đầu cách cửa khí quá 80 m, ngoài Cinder, từ bản 148 | Số mét (HUD-22) sáng viền | Chỉ nhìn | Sau 8 giây. Một lần mỗi bản lưu | nguoi-choi.md 2.2 ý 2b |
 | T69 | Bơm Oxy trước khi ra | Lần đầu về trạm mà bình chưa đầy | Chỗ bơm ở Cửa khí sáng viền | Giữ để bơm | Bơm đầy một lần. Một lần mỗi bản lưu | tram-va-cang T39 |
-| T13 | Tether gây sát thương và giữ con vật | Driftlife đầu tiên trong tầm, sau khi đã sửa vòi hãm | Một Driftmoth, hiền | Ngắm, giữ nút dùng | Bám trúng 1 lần | D-EXP-15, D-EXP-16 |
+| T13 | Tether gây sát thương và giữ con vật | Driftlife đầu tiên trong tầm, sau khi đã sửa bộ hãm | Một Driftmoth, hiền | Ngắm, giữ nút dùng | Bám trúng 1 lần | D-EXP-15, D-EXP-16 |
 | T19 | Bắt sống hơn bắn chết | Vòng bắt đầu đầy lần đầu | Cùng con hoặc con kế | Giữ tới khi đầy vòng | Bắt được 1 con, hoặc sau lần chết đầu | D-C1-14 |
 | T39 | Lệch thì còn kịp kéo lại | Lần lệch đầu tiên | Không dựng riêng | Bẻ ngắm theo con vật | Kéo lại được, hoặc thoát | D-EXP-20 |
 | T14 | Sáng báo đòn thì Dash | Đòn báo trước đầu tiên | Một đòn nhẹ, báo trước rõ | Dash ra khỏi vùng | Né được 1 đòn | D-EXP-23 |

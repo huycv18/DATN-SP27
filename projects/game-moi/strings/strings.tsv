@@ -408,15 +408,15 @@ VO_LIN_15	Trạm mở đủ ba cửa rồi nha, ai nghe được thì ghé chơi
 VO_LIN_16	Sửa giúp tôi liên lạc với cảng đi, gọi được thì mới có thêm khách chứ.	80	UI-53
 VO_LIN_17	Khoan, hình này tôi đọc được nè. Để tôi dịch xem Tikko nói gì.	80	UI-53
 VO_LIN_18	Chữ bên cạnh ghi Scrapmaw. Nó nằm sau cửa khoang máy ở Cinder đó.	80	UI-53
-VO_EMB_08	Buồng ngủ đông đã mở. Chào mừng trở lại.	60	UI-05
+VO_EMB_08	Bạn tỉnh rồi. Tốt quá.	60	UI-05
 VO_EMB_09	Đang kết nối với tàu mẹ Cradle.	60	UI-05
 VO_EMB_10	Không có tín hiệu.	60	UI-05
-VO_EMB_15	Vòi hãm hỏng. Trạm đang xoay.	60	UI-05
-VO_EMB_16	Việc cần làm ngay: sửa vòi hãm. Đồ ở ngoài cửa khí.	60	UI-05
+VO_EMB_15	Bộ hãm không phản hồi.	60	UI-05
+VO_EMB_16	Việc cần làm ngay: sửa bộ hãm. Đồ ở ngoài cửa khí.	60	UI-05
 intro.k1	Trái Đất đã cạn. Bạn ngủ, chờ một quê nhà mới.	60	UI-05
 intro.k2	Rồi tàu mẹ gặp nạn.	60	UI-05
 intro.k3	Trạm Ember của bạn thoát được, nhưng mất lái.	60	UI-05
-intro.k4	Vòi hãm hỏng. Ra ngoài tìm đồ sửa, trạm mới hết xoay.	60	UI-05
+intro.k4	Bộ hãm hỏng. Ra ngoài tìm đồ sửa, trạm mới hết xoay.	60	UI-05
 VO_ING_13	Vỏ thủng. Dây đứt. Máy nằm im cả. Được, vẫn cứu được.	80	UI-53
 VO_LIN_20	Khoan, đang nói gì vậy ta? Chữ Oru này tôi học hồi ở phái bộ.	80	UI-53
 VO_LIN_21	Để tôi coi hết đã. Đọc sót một nét là sai cả đường đi.	80	UI-53

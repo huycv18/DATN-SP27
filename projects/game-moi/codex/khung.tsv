@@ -60,7 +60,7 @@ Tàu vội	Thương nhân	Tàu	Tàu vội		Type: Ai: Dân Oru vãng lai, không 
 Buồng ngủ đông và khu hồi sức	Trạm và nâng cấp	Khoang	Buồng ngủ đông và khu hồi sức		Chức năng: Ngủ sang ngày, lưu. Nơi người được cứu tỉnh lại / Người phụ trách: Có sẵn / Đầu game: Hoạt động / Mở ở chương: 1
 Cửa khí	Trạm và nâng cấp	Khoang	Cửa khí		Chức năng: Xuất phát và về, nạp đầy Oxy khi cả nhóm kết thúc chuyến / Người phụ trách: Có sẵn / Đầu game: Hoạt động / Mở ở chương: 1
 Kho	Trạm và nâng cấp	Khoang	Kho		Chức năng: Chỗ chứa chung, tìm và lọc đồ / Người phụ trách: Có sẵn / Đầu game: Hoạt động / Mở ở chương: 1
-Khoang hãm xoay	Trạm và nâng cấp	Khoang	Khoang hãm xoay		Chức năng: Sửa vòi hãm cho Ember hết xoay, việc sửa đầu tiên / Người phụ trách: Có sẵn / Đầu game: Hỏng / Mở ở chương: 1
+Khoang hãm xoay	Trạm và nâng cấp	Khoang	Khoang hãm xoay		Chức năng: Sửa bộ hãm cho Ember hết xoay, việc sửa đầu tiên / Người phụ trách: Có sẵn / Đầu game: Hỏng / Mở ở chương: 1
 Xưởng	Trạm và nâng cấp	Khoang	Xưởng		Chức năng: Tinh chế, chế, nâng cấp / Người phụ trách: Kỹ sư / Đầu game: Hỏng / Mở ở chương: 1
 Khoang liên lạc	Trạm và nâng cấp	Khoang	Khoang liên lạc		Chức năng: Shop, liên lạc, gọi tàu tới cảng / Người phụ trách: Thông dịch viên / Đầu game: Hỏng / Mở ở chương: 1
 Cảng	Trạm và nâng cấp	Khoang	Cảng		Chức năng: Chuẩn bị menu và Giờ giao thương. Fabricator, khu bảo trì, 3 dock / Người phụ trách: Thông dịch viên / Đầu game: Hỏng. Chạy tạm 1 dock từ khi sửa xong khoang hãm xoay / Mở ở chương: 1

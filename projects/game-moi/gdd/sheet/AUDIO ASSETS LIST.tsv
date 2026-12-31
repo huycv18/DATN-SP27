@@ -76,7 +76,7 @@ STT	Name	Loại	Mô tả	Sự kiện phát	Phát	Nhãn	Nguồn GDD	Link	Web Ref
 75	SFX_Pod_Lock	SFX	Tiếng khóa buồng khi buồng về trạm	Buồng ngủ đông về tới trạm	Một lần	MVP	cot-truyen.md mục 7		
 76	SFX_Story_Clue	SFX	Một tiếng chuông ngắn khi nhặt vật manh mối	Nhặt một vật manh mối của truyện	Một lần	MVP	cot-truyen.md mục 7		
 77	SFX_Wake_Alarm	SFX	Báo động yếu và tiếng buồng xả khí khi tỉnh dậy	Cảnh tỉnh dậy ở đầu game	Một lần	MVP	cot-truyen.md mục 7		
-78	SFX_Anchor_Lock	SFX	Tiếng vòi hãm phụt một loạt rồi trạm đứng yên	Cảnh trạm hết xoay	Một lần	MVP	cot-truyen.md mục 7		
+78	SFX_Anchor_Lock	SFX	Tiếng vòi phụt của bộ hãm xì một loạt rồi trạm đứng yên	Cảnh trạm hết xoay	Một lần	MVP	cot-truyen.md mục 7		
 79	SFX_Oru_Engine	SFX	Động cơ lọc xọc của tàu Oru đầu tiên	Tàu Oru đầu tiên tới cảng	Một lần	MVP	cot-truyen.md mục 7		
 80	SFX_Lantern_Signal	SFX	Giọng người lẫn nhiễu của sóng Lantern	Bắt được sóng Lantern ở mốc đóng chương một	Một lần	MVP	cot-truyen.md mục 7		
 81	SFX_Skiff_Engine	SFX	Động cơ Skiff tách bến	Skiff tách bến để vào map nhánh	Một lần	Sau MVP	map.md mục 7		
