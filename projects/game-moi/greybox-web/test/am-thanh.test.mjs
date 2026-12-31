@@ -497,8 +497,8 @@ test('gói giọng: mỗi mã trong thoai.mjs và mỗi câu ngắn đều có t
   assert.equal(MA_VIP.length, 43);
   assert.deepEqual(goi.am.map((a) => a.ten).sort(), [...MA_GIONG].sort());
   assert.ok(JSON.stringify(goi).length < 3e6); // GD-198: nâng từ 1,5 MB để giữ nguyên giọng cũ, gói tải sau khi vào game
-  const cu = goi.am.filter((a) => ![...MA_VIP, ...MA_PHIM, 'VO_EMB_15', 'VO_EMB_16'].includes(a.ten)).map((a) => a.file[0].am).join('');
-  assert.equal(createHash('sha256').update(cu).digest('hex').slice(0, 16), '680343b2201e1ad1', 'giọng cũ Lead đã chọn, không nén lại (GD-212 bỏ VO_EMB_11)');
+  const cu = goi.am.filter((a) => ![...MA_VIP, ...MA_PHIM, 'VO_EMB_08', 'VO_EMB_15', 'VO_EMB_16'].includes(a.ten)).map((a) => a.file[0].am).join('');
+  assert.equal(createHash('sha256').update(cu).digest('hex').slice(0, 16), 'b8a35ba566af8dcc', 'giọng cũ Lead đã chọn, không nén lại (GD-212 bỏ VO_EMB_11, GD-218 thu lại VO_EMB_08)');
   for (const a of goi.am) assert.ok(a.file[0].dai > 0.3 && a.file[0].am.startsWith('T2dnU'), `${a.ten} phải là Ogg`);
 });
 
