@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><title>Phim mở đầu, thử chuyển động</title><style>body{margin:0;background:#111;overflow:hidden}canvas{width:100vw;height:100vh;display:block}</style><canvas></canvas>
+<script type="module">import { ve, CANH } from './phim.mjs'; // mở qua máy chủ: xem.html?canh=4, thêm &t=2.5 để đứng yên ở một giây
+const q = new URLSearchParams(location.search), so = Number(q.get('canh') ?? 4), c = document.querySelector('canvas'), g = c.getContext('2d'), H = {}; await Promise.all(CANH[so].anh.map(async (n) => { const i = new Image(); i.src = `xuat/${n}.webp`; await i.decode(); H[n] = i; }));
+window.khung = (t) => { c.width = innerWidth * devicePixelRatio; c.height = innerHeight * devicePixelRatio; ve(g, c.width, c.height, so, t, (n) => H[n], q.has('yen')); return 1; }; window.san = 1;
+if (q.has('t')) khung(Number(q.get('t'))); else { const d = performance.now(); (function v() { khung(((performance.now() - d) / 1000) % (CANH[so].giay + 0.6)); requestAnimationFrame(v); })(); }</script>
