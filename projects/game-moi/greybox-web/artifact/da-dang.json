@@ -489,19 +489,14 @@
   "anh/nho/mei.json": "c39898e4d91f5158",
   "anh/nho/niamh.json": "22c21f4058950904",
   "anh/nho/viet.json": "b457673f91252a41",
-  "anh/splash/xac-tau-xa.webp": "1ac82ef553707fad",
-  "anh/splash/xac-tau-giua.webp": "bb7cb106425eb612",
-  "anh/splash/xac-tau-gan.webp": "2e117b7898eeb7c4",
-  "anh/splash/ngu-dong-xa.webp": "80c2e93ee77232a9",
-  "anh/splash/ngu-dong-giua.webp": "b9e6583f1add2eb9",
-  "anh/splash/ngu-dong-gan.webp": "4e2fcecb8f8aabbb",
-  "anh/splash/nhin-tren-xa.webp": "32d05d1d1c933ccb",
-  "anh/splash/nhin-tren-giua.webp": "b116e99dcb9c610a",
+  "anh/splash/tai.webp": "33dc59509beed3c7",
+  "anh/splash/tai-nhe.webp": "d8b1f0e8386f32ae",
   "anh/splash/nhin-tren-gan.webp": "54c98e83959bf9a2",
+  "anh/splash/ngu-dong-giua.webp": "b9e6583f1add2eb9",
   "phong/montserrat.woff": "3d7eb0a902e0ade0",
   "phong/OFL-Montserrat.txt": "c728a3aba1e525cd",
   "vo/vo.mjs": "4211bde46525a9f3",
-  "vo/ban-tin.json": "a1cb3ef0be088436",
-  "index.html": "79668d058e91cd5a"
+  "vo/ban-tin.json": "b7d286f02cf034d2",
+  "index.html": "3e8df1fed1d64fde"
  }
 }

@@ -2,7 +2,7 @@
 
 Mục đích: mọi việc có pipeline (nhiều hơn một agent hoặc nhiều hơn một lượt) có một dòng ở đây. Việc nhỏ GDM làm thẳng không cần dòng.
 Trạng thái: `todo` / `doing` / `review` / `done` / `blocked`. Chỉ GDM đặt `done`. Mã `GD-###` tăng dần, không tái dùng.
-Mã lớn nhất đã cấp: GD-221
+Mã lớn nhất đã cấp: GD-222
 
 | ID | Project | Việc | Agent | Phụ thuộc | Trạng thái | Tiêu chí hoàn thành |
 |---|---|---|---|---|---|---|
@@ -225,6 +225,7 @@ Mã lớn nhất đã cấp: GD-221
 | GD-218 | game-moi | Đổi "vòi hãm" thành "bộ hãm" trong GDD, config, strings, wiki, giọng. VO_EMB_08 đổi lời cho nối phim | gd-story tài liệu, Tech Lead code và giọng | Không còn chữ "vòi hãm" ở chỗ người chơi thấy hay nghe, test và validate đạt, vào bản 163 | done (bản 163), chờ Lead chơi |  |
 | GD-219 | game-moi | Xem lại phim mở đầu từ menu hoặc Cài đặt | gd-ux chỗ đặt, rồi Dev | Bấm xem lại được, không đụng ván lưu | todo |  |
 | GD-220 | game-moi | Gộp bớt file trong gói, còn 8 file là chạm trần 512 của Artifact | Tech Lead | Gói dưới 450 file, bản lưu và tốc độ tải không đổi | todo, làm trước bản 164 |  |
-| GD-221 | game-moi | Tranh màn tải game mới: tối hơn, phủ kín màn mọi tỉ lệ (Lead). Ảnh Lead chụp ở `C:/Users/AHy/the-novent-luu-tru/gdm/lead-man-tai-khong-kin.webp` | Art Lead vẽ, Tech Lead ráp | Không viền đen ở 1366x768, 1915x911, 2560x1080, 750x260. Lead chọn hình | doing |  |
+| GD-221 | game-moi | Tranh màn tải game mới: tối hơn, phủ kín màn mọi tỉ lệ (Lead). Ảnh Lead chụp ở `C:/Users/AHy/the-novent-luu-tru/gdm/lead-man-tai-khong-kin.webp` | Art Lead vẽ, Tech Lead ráp | Không viền đen ở 1366x768, 1915x911, 2560x1080, 750x260. Lead chọn hình | done (bản 164), chờ Lead xem |  |
+| GD-222 | game-moi | Màn 16:10 (1920x1200, nhiều laptop) cả game còn hai dải đen mỏng trên dưới, vì khung thấp nhất là 16:9 | Dev 1 | Kín màn ở 1920x1200 và 2560x1600, HUD không lệch | todo |  |
 | Lỗi (Dev 2, 2026-12-30) | game-moi | Hình bến hiện dần tới khoảng 18 giây khi gọi thẳng hàm xuất phát. Bài đo này bỏ qua bước nạp trước lúc đứng gần Cửa khí (src/tram/ve.mjs, cap.nap), nên chưa chắc người chơi gặp | Tech Lead giao | Đi bộ qua Cửa khí trong bản mới, ra là bến đủ hình | Chưa kiểm |
 | Lỗi (Dev 1, 2026-12-30) | game-moi | tools/xuat-hieu-ung.mjs dừng ở "boss:trung: chưa ghi khi nào phát" (có sẵn trên main), nên ban-giao/unity/hieu-ung-ve-bang-ma.csv mới được sửa tay hai dòng room:* ở GD-210 | gd-tech | Script chạy tới ĐẠT, sinh lại CSV |
