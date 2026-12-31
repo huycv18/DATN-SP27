@@ -18,7 +18,7 @@ Cập nhật 2026-12-31. Lead đổi tài khoản Claude, muốn tổ chức ch�
 |---|---|---|
 | Bản đang chơi | 161, cây `33077b0b`. Link chính: https://huycv18.github.io/DATN-SP27/choi/ . Link Claude thuộc tài khoản cũ | - |
 | Bản 162 | Bỏ neo cả game, cửa tròn, chuyển cảnh và loading ra vào trạm, hết vắt chéo chân, kim neon, bỏ vòng chân, không Driftlife trong 40 u quanh cửa. Code xong, nằm ở bốn nhánh trên máy | **Chờ Lead nhắn "Ghép đi" trong phiên Tech Lead.** Rồi Tech Lead ghép, cắt bản, GDM soi ảnh và đưa lên |
-| Bản 163 | Phim mở đầu tám cảnh (Lead duyệt hình và chuyển động), ảnh phòng ngủ đông và lớp xa có tàu mẹ P3-2 (Lead duyệt) | Dev ráp phim ở nhánh `gd207-phim`, thêm tiếng và giọng, gửi Lead xem bản chạy thử trước khi bật |
+| Bản 163 | Phim mở đầu tám cảnh (Lead duyệt hình và chuyển động), ảnh phòng ngủ đông và lớp xa có tàu mẹ P3-2 (Lead duyệt) | Phim đã chạy trong game ở nhánh `gd207-phim` (1061 test đạt theo Tech Lead, tắt sau cờ), GDM soi ảnh đạt. Còn thiếu tiếng: nhạc cảnh 1 và 2, ù tai cảnh 4, lực đẩy sặc cảnh 6, gió cảnh 7. Làm bằng bộ tạo tiếng có sẵn trong game, rồi Lead xem và nghe trước khi bật |
 | Thiết kế | GDD, config, strings đã đổi theo bỏ neo và GD-215, validate 0 lỗi | Dán Google Sheet các tab đã đổi, **xin Lead trước** |
 
 ## Chờ Lead trả lời
