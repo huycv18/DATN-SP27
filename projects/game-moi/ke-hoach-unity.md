@@ -1,0 +1,202 @@
+# Kế hoạch chuyển The Novent từ bản web sang Unity (GD-223)
+
+Ngày 2026-12-31, người giữ: GDM. Trạng thái: PROPOSED, chờ Lead duyệt.
+
+Lead: "chúng ta sẽ dừng phát triển ở bản Web mà sẽ chuyển game lên Unity", "Đây là chương trình quan trọng vì chúng ta sẽ dừng không phát triển html hiện tại nữa".
+
+## 1. Đích đến
+
+Bản Unity thay hẳn bản web khi đủ bốn điều:
+
+1. Chơi từ menu tới hết chương 1 trên PC, luật và số như bản web 164.
+2. Hai người chơi co-op trọn chương 1 trên hai máy.
+3. Hình, tiếng, phim mở đầu ngang bản web 164 hoặc hơn.
+4. Người chưa chơi tự đi hết ngày đầu, không cần ai chỉ.
+
+Bản web dừng ở 164, giữ link để làm mẫu so. Không sửa gì thêm, trừ lỗi làm link không mở được.
+
+## 2. Điểm xuất phát, đã đo
+
+Nền chọn: nhánh `feat/graybox-chapter1` của Hào trong `huyhao27/The-Novent` (commit `e723968`, 2026-12-27). Chưa gộp vào `dev`, thử gộp thì không xung đột.
+
+| Đo | Kết quả |
+|---|---|
+| Bảng số Unity so với web 130 | Trùng khít ở mọi bảng hai bên cùng có |
+| Bảng số Unity so với web 164 | Lệch 12 bảng, thiếu 3 bảng (`FirstTripNode`, `OxygenDistance`, `PlayerBehavior`) |
+| Bảng chỉ có ở Unity | 6: `Dialogue`, `Equipment`, `GameRule`, `Milestone`, `RecipeOutput`, `Room` |
+| Mã web đổi từ 130 tới 164 | 173 file, thêm khoảng 15.900 dòng. Nặng nhất: giao diện, vẽ, Scrapmaw 3D, nhân vật 3D |
+| GDD hệ thống đổi từ 130 tới 164 | 14 file |
+| Kiểm thử Unity | Hào ghi 1345 đạt, bot chơi hết chương 6/6 seed. **Phòng chưa chạy lại** |
+| Mạng | Chỉ đồng bộ ngày và buổi. Máy khách gửi yêu cầu thì đang bị bỏ (`PendingRequestForwarder`, việc 1B-03) |
+
+Vì vậy đây là việc **đưa phần chênh 130 tới 164 sang, cộng co-op**, không phải làm lại từ đầu.
+
+## 3. Luật của chương trình
+
+1. **Bản web là mẫu, không dịch mã.** Mang sang luật, số, công thức, thứ tự xử lý và phép kiểm.
+2. **Số chỉ có một nguồn:** `projects/game-moi/config`. Script xuất sang `Assets/_Project/Content`, không sửa tay hai nơi.
+3. **Mỗi gói việc một nhánh `feat/<việc>` từ `dev`, một PR.** Theo luật code của repo The-Novent. Không commit thẳng vào `dev`.
+4. **Đổi trạng thái chung phải đi qua `IRequestChannel` ngay từ đầu**, kể cả khi mới chơi một mình. Viết tắt chỗ này là phải viết lại khi làm co-op.
+5. **Xong nghĩa là:** test mới đạt, trọn bộ EditMode đạt, có ảnh hoặc clip trong game đặt cạnh bản web 164, và gd-qa chấm ĐẠT.
+6. **Không thêm tính năng mới** cho tới hết chặng 5. Ý mới ghi vào backlog.
+7. **Một Editor trên laptop này.** Tech Lead giữ Editor, các Dev khác viết luật C# thuần và test chạy ngoài Editor.
+
+## 4. Các chặng
+
+Cỡ: S là một việc gọn, M là vài file trong một module, L là chạm nhiều module. Chưa ghi ngày vì chưa có số đo tốc độ làm Unity của nhóm. Đo ở chặng 0 và 1 rồi mới đặt mốc.
+
+### Chặng 0. Dựng nền chung
+
+| Mã | Việc | Cỡ | Xong khi |
+|---|---|---|---|
+| U-001 | Mở `F:\The-Novent` ở nhánh của Hào, nền tảng Windows | S | Console 0 lỗi |
+| U-002 | Chạy trọn EditMode và bot 6 seed trên máy này | S | Có số đạt, trượt thật, ghi vào báo cáo |
+| U-003 | Lead và GDM chơi trọn chương 1 bản Unity | S | Danh sách lỗi và chỗ khác cảm giác |
+| U-004 | Thống nhất với Hào, Vinh, Vũ, Hoàng: lấy nhánh nào làm nền, ai giữ mảng nào | S | Lead chốt, ghi vào `knowledge.md` của The-Novent |
+| U-005 | Gộp `feat/graybox-chapter1` vào `dev` bằng PR | M | `dev` chơi được, test đạt |
+| U-006 | Script xuất số và chữ từ `config`, `strings` sang Unity, kèm phép so tự động | M | Chạy lại ở số web 130 thì ra đúng file Hào đang có. Sáu bảng chỉ có ở Unity có nguồn rõ |
+| U-007 | Đóng băng bản web: gắn tag bản 164, chụp bộ ảnh và clip mẫu mọi màn | S | Có thư mục mẫu để so ở mọi chặng sau |
+
+**Cổng 0:** `dev` chơi được hết chương 1 trên máy của Lead.
+
+### Chặng 1. Luật và số ngang bản 164
+
+| Mã | Việc | Nguồn | Module Unity | Cỡ |
+|---|---|---|---|---|
+| U-101 | Đưa 12 bảng lệch và 3 bảng thiếu sang | `config/chuong-1` | Content | M |
+| U-102 | Oxy 360 và 480, hao nhanh hơn khi đi xa | GD-179 | Player | M |
+| U-103 | Bỏ phanh, thả tay là tự hãm | GD-172 | Player, Input | M |
+| U-104 | Bơm Oxy bằng tay ở Cửa khí | GD-211 | Station, Player | M |
+| U-105 | Map theo ngày: một map cả ngày, đồ đã lấy thì hết, vùng đã mở giữ qua ngày | GD-158, 170, 176 | Expedition, Map | L |
+| U-106 | Quanh trạm 40 u không có Driftlife | GD-177, 215 | Map, Creatures | S |
+| U-107 | Bỏ neo: "Khoang neo" thành "Khoang hãm xoay", "bộ hãm" | GD-212, 218 | Station, Story, chữ | M |
+| U-108 | Bảy món hàng mới và công thức | GD-183 | Trade, Workshop | M |
+| U-109 | Nâng cấp tốn Tally cộng vật liệu, nâng dụng cụ | GD-142 | Workshop, Equipment | M |
+| U-110 | Chuyến đầu đủ đồ sửa, tối ngày 1 bán cho Tikko | GD-166 | Expedition, Trade, Story | M |
+| U-111 | Luật Scrapmaw mới: đổi nhịp theo neo, lao vào vách mới lộ lõi, phase 2 to hơn | GD-147, 148, 164, 167 | Creatures | L |
+| U-112 | Tách đi bộ và chạy trong trạm, cửa mở tại chỗ | GD-146, 161 | Player, StationViews | M |
+| U-113 | Tăng phiên bản bản lưu, bản cũ thì báo rõ | Đổi dữ liệu ở U-105, U-109 | Core/Save | S |
+
+"Neo" của Scrapmaw là ba neo giữ boss, **giữ nguyên**. U-107 chỉ đổi neo của trạm.
+
+**Cổng 1:** không bảng nào lệch bản 164. Bot chơi hết chương 6/6 seed. Bot không đo được cảm giác, nên Lead bay thử, đánh boss thử rồi mới qua.
+
+### Chặng 2. Mở đầu, hướng dẫn, giao diện
+
+| Mã | Việc | Nguồn | Cỡ |
+|---|---|---|---|
+| U-201 | Phim mở đầu tám cảnh, phụ đề tách lớp, bỏ qua, xem lại | GD-207, 219 | L |
+| U-202 | Màn tải tranh C, chuyển cảnh ra vào trạm, cửa tròn | GD-208, 216, 221 | M |
+| U-203 | Toàn bộ lời thoại và chữ mới | GD-175, 218 | M |
+| U-204 | Ô nhiệm vụ, vệt sáng chỉ đường, dạy bắn, bớt câu hướng dẫn | GD-181, 205, 206, 209 | L |
+| U-205 | HUD buổi trong ngày, quãng cách tới trạm, dấu về trạm, kim neon | GD-178, 179, 210, 213 | M |
+| U-206 | Menu chính động, poster bốn nhân vật, thẻ chọn neon | GD-194, 200, 201, 202 | M |
+| U-207 | Ô tiền dùng đồng Tally, hàng dễ phân biệt | GD-180, 199 | S |
+| U-208 | Hai khách Elonko và Trumbo | GD-195, 198 | M |
+| U-209 | Kín màn ở 16:9, 16:10 và 21:9 | GD-152, 222 | M |
+
+**Cổng 2:** Lead chơi ngày đầu trên bản Unity và duyệt.
+
+### Chặng 3. Hình 3D, hoạt ảnh, tiếng
+
+| Mã | Việc | Nguồn | Cỡ |
+|---|---|---|---|
+| U-301 | **Mẫu thử:** một nhân vật 3D có xương trong Unity, che khuất đúng với hình 2D | GD-150 | M |
+| U-302 | Bốn nhân vật chính và động tác bay, đi, chạy, cầm dụng cụ | GD-144, 150, 168, 217 | L |
+| U-303 | Ingrid và Linh 3D, đi lại và làm việc | GD-182 | M |
+| U-304 | Scrapmaw 3D hai phase, rời tổ, chết | GD-163, 167, 169 | L |
+| U-305 | Driftlife chuyển động mượt | GD-149, 162 | M |
+| U-306 | Bóng theo dáng thật, chớp trúng đòn, hiệu ứng | GD-143, 165, 173 | M |
+| U-307 | Tranh mới và tranh đổi từ 130 tới 164 | `greybox-web/anh`, `art/C` | M |
+| U-308 | Tiếng, giọng, nhạc mới | GD-145, 153, 198, 207 | M |
+| U-309 | Kịch bản camera, chỉ lấy phần PC | GD-184 | S |
+
+U-301 làm **ngay trong chặng 1**. Model 3D của bản web phần lớn dựng bằng mã, nên phải biết sớm xuất sang Unity được tới đâu.
+
+**Cổng 3:** đặt ảnh Unity cạnh ảnh mẫu 164 ở từng nơi, Lead duyệt.
+
+### Chặng 4. Co-op hai người
+
+Phần nền (U-401 tới U-403) chạy **song song từ chặng 1**, không đợi tới cuối.
+
+| Mã | Việc | Cỡ |
+|---|---|---|
+| U-401 | Máy khách gửi được yêu cầu tới host, có mã giao dịch chống làm hai lần | L |
+| U-402 | Chỗ người chơi 1 tới 4, giữ 15 giây khi rớt mạng | M |
+| U-403 | Hai người thấy nhau bay và đi trong trạm | M |
+| U-404 | Cùng map, node, Driftlife, đồ rơi | L |
+| U-405 | Kho, chế, nâng cấp, sửa khoang, dụng cụ theo từng người | L |
+| U-406 | Ngạt, chia Oxy, cùng kéo buồng ngủ đông | M |
+| U-407 | Cảng hai người, Scrapmaw hai người | L |
+| U-408 | Thoại, phim, tạm dừng khi có hai người | S |
+
+**Cổng 4:** hai máy chơi từ đầu tới hết chương 1, không dùng lệnh gỡ lỗi. Rút mạng giữa chừng vào lại vẫn còn đồ.
+
+### Chặng 5. Nghiệm thu
+
+| Mã | Việc | Xong khi |
+|---|---|---|
+| U-501 | Bản build Windows chạy trên máy không cài Unity | Chơi hết chương, log không lỗi |
+| U-502 | Tốc độ khung | Đạt mức Lead chốt ở máy yếu nhất của nhóm |
+| U-503 | Chấm theo tab MVP Criteria Checklist | gd-qa ĐẠT từng dòng |
+| U-504 | Playtest người mới, một người và hai người | Tự đi hết ngày đầu |
+| U-505 | Soát nguồn và giấy phép của nhạc, giọng, font, hình | Có danh sách ghi công đủ |
+
+## 5. Không mang sang
+
+- Điều khiển chạm, bố cục điện thoại, gói hình nhỏ cho điện thoại.
+- Cách vẽ, bộ nhớ hình, tự hạ chất lượng của trình duyệt.
+- GD-220 (gộp file trong gói web): hủy.
+
+Các mã web còn lại từ GD-142 tới GD-222, đã soát:
+
+| Mã | Đi đâu |
+|---|---|
+| 151, 154, 156, 160, 185, 186, 188, 190, 193, 196, 203, 204 | Chỉ cho điện thoại hoặc trình duyệt, bỏ |
+| 187, 191, 192 | Toàn màn hình, icon, tên game: đặt trong Project Settings lúc làm U-501 |
+| 155 | Tranh Cảng và bến nối dài: vào U-307 |
+| 157, 214 | Bỏ vạch đứt và vòng chân: kiểm ở U-306 |
+| 159, 171 | Bảng cheat: thêm vào DevTools có sẵn ở Unity khi cần |
+| 189 | Tờ Tikko chỉ bay một lần: kiểm ở U-204 |
+| 174 | Wiki, không phải code game |
+| 197 | Đã gỡ, không làm |
+
+## 6. Ai làm gì (đề xuất, chờ Lead chốt)
+
+Đề xuất **cùng code, chia theo mảng**: nhóm dev giữ nền và mạng, phòng mình lo phần chênh vì đã làm phần đó ở bản web.
+
+| Người | Phần |
+|---|---|
+| Hào | U-004, U-005, mạng (U-401 tới U-403), duyệt mọi PR chạm kiến trúc |
+| Vinh, Vũ, Hoàng | Cùng Hào nhận U-404 tới U-408 và mảng mình đang giữ. Chia cụ thể ở U-004 |
+| Tech Lead | U-001, U-002, U-006, chia việc Dev, giữ Editor, soát trước khi mở PR |
+| Dev 1 | U-301 tới U-304 cùng Art Lead, U-309 |
+| Dev 2 | U-102, 103, 104, 112, 205 |
+| Dev 3 | U-105, 106, 111, 305 |
+| Dev 4 | U-101, 113, phép so với bản web, U-501, U-502 |
+| Dev 5 | U-107 tới U-110, U-207, U-208 |
+| Dev 6 | U-201, 202, 206, 209, 308 |
+| Art Lead | U-007 phần ảnh mẫu, U-307, xuất model 3D |
+| gd-ux, gd-story | Luật và chữ cho U-203, U-204, soát sau khi ráp |
+| gd-qa | Chấm từng cổng |
+
+Tối đa 2 Dev Claude chạy cùng lúc theo chế độ tiết kiệm token. Việc đi trước: U-006, U-101, U-301.
+
+Nếu Lead chọn **chỉ bàn giao**: phòng làm U-006, U-007, tài liệu từng gói và chấm nghiệm thu. Toàn bộ phần code chuyển cho nhóm dev.
+
+## 7. Rủi ro
+
+| Rủi ro | Cách giảm |
+|---|---|
+| Mốc MVP trong kế hoạch của nhóm dev là 2026-12-31, co-op chưa xong | Lead và Hào đặt lại mốc sau chặng 0 |
+| Nhánh của Hào thay module Vinh và Vũ từng làm | U-004 báo trước khi gộp |
+| Model 3D xuất từ mã web không dùng được trong Unity | U-301 thử sớm. Đường lùi: dựng lại model đó |
+| Laptop 16 GB RAM, 27 phiên cùng Unity dễ hết bộ nhớ | Một Editor. Trước khi chạy Unity thì đóng các phiên không dùng |
+| Sửa số hai nơi rồi lệch nhau | U-006 làm trước mọi gói luật |
+| Co-op để cuối mới lộ lỗi | Nền mạng chạy song song từ chặng 1, luật 4 ở mục 3 |
+
+## 8. Chờ Lead chốt
+
+1. Phòng cùng code hay chỉ bàn giao (mục 6).
+2. Lấy nhánh của Hào làm nền.
+3. Mốc MVP mới, sau khi có số đo ở chặng 0.

@@ -1300,3 +1300,10 @@ Lead: "Duyệt cả 5 đề xuất UX V2". Bản đối chiếu: `qa/GD-099-doi-
 - 2026-12-31, Lead chụp màn tải game trên PC (cửa sổ khoảng 2,1:1, hai bên đen): "sửa nối cái Back ground này đi tỉ lệ nó ko full màn, và đang khá là chói, gen ảnh khác tối hơn và tỉ lệ full được màn đi". Hệ quả: tranh màn tải mới, tối hơn, phủ kín mọi tỉ lệ từ 4:3 tới 3:1, không viền đen. Thay tranh splash đang dùng. Lead chọn hình (GD-221).
 - 2026-12-31, Lead chọn tranh màn tải: "C nhưng sáng lên chút". Chốt (LOCKED) tranh C trong `art/C/51-man-tai/`, nhìn từ trong xác tàu ra trạm Ember. Sáng lên một chút, nền vẫn tối. Vào bản 164 (GD-221).
 - 2026-12-31 18:25: bản 164 đã lên cả hai chỗ, Lead: "Duyệt đẩy lên đi nhé": Artifact (version 1798716263-1c9c, cây 813531e2, 498 file khớp) và trang GitHub (gh-pages 8faa4dc9, 502 file khớp). 1088 test đạt. Màn tải game có tranh C mới, tối hơn, phủ kín màn mọi tỉ lệ (GD-221). Ba tranh màn tải cũ bỏ khỏi gói, gồm ảnh ngủ đông đổi hôm nay. Còn: màn 16:10 cả game có hai dải đen mỏng (GD-222).
+
+## 2026-12-31: dừng bản web, chuyển game sang Unity
+
+- Lead: "chúng ta sẽ dừng phát triển ở bản Web mà sẽ chuyển game lên Unity" và "Lập kế hoạch chi tiết cho chương trình chuyển đổi nền tảng từ html lên Unity. Đây là chương trình quan trọng vì chúng ta sẽ dừng không phát triển html hiện tại nữa." Chốt (LOCKED): bản web dừng ở 164, chỉ giữ làm mẫu. Không mở bản 165.
+- Repo đích là `huyhao27/The-Novent`, Lead chỉ thẳng repo này. Thay dòng ngày 2026-12-26 "bàn giao vào 1 dự án repo khác". Bản làm việc trên laptop: `F:/The-Novent`.
+- GDM đo: bảng số ở nhánh `feat/graybox-chapter1` trùng khít web 130, lệch web 164 ở 12 bảng và thiếu 3 bảng. Kế hoạch ở `ke-hoach-unity.md` (GD-223), PROPOSED, chờ Lead duyệt.
+- Chờ Lead: phòng cùng code hay chỉ bàn giao. Trước khi Lead chốt thì giữ luật cũ, phòng không sửa code gameplay ở The-Novent.
