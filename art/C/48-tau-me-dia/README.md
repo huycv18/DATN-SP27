@@ -27,11 +27,11 @@ Lead 2026-12-30: "tàu mẹ tôi muốn nó kiểu như đĩa bay nó giống m�
 
 Tỉ lệ đang dùng: Ember rộng 0,8 cửa khoang, Cradle rộng khoảng 18 lần Ember. Đây là số đo trên tranh, chưa đối chiếu với cỡ trong GDD.
 
-## Hình cũ phải đổi theo P3-2, làm sau khi Lead duyệt phác phim
+## Hình cũ trong game, rà theo P3-2 (2026-12-31)
 
-| Hình | Đang vẽ | Đổi thành |
-|---|---|---|
-| `C/49-bo-neo/xuat/neo-xa.webp`, lớp xa cảnh C1.2 | Xác tàu dài | Hai cánh lìa của P3-2 mờ xa |
-| `greybox-web/anh/splash/ngu-dong-xa.webp`, ảnh mở màn | Xác tàu dài mũi nhọn ngoài cửa sổ | Hai cánh lìa của P3-2 |
-| Mảnh `vg6-mui-tau` | Mũi tàu cũ | Mũi thon dẹt của P3-2 |
-| `greybox-web/anh/ui/tranh/map-khong-chu.webp` | Cạnh dầm thẳng dài ở góc trên phải | Nét cong của mép cánh, chỗ đặt giữ nguyên |
+| Hình | Kết quả |
+|---|---|
+| `anh/splash/ngu-dong-xa.webp`, ảnh mở màn | Đã vẽ lại: `ngu-dong-xa.webp` ở thư mục này, cùng cỡ, chép đè là xong. Trước và sau ở `to-ngu-dong.webp`. **Chờ Lead duyệt**, chưa chép vào `anh/` |
+| `C/49-bo-neo/xuat/neo-xa.webp`, lớp xa cảnh C1.2 | Cắt từ chính ảnh mở màn. Ảnh trên được duyệt thì chạy lại `canh_vong.py` để ra bản mới |
+| `vg6-mui-tau` | Giữ. Là tàu thăm dò nhỏ có buồng lái kẹt trong băng, không phải mũi tàu mẹ |
+| `anh/ui/tranh/map-khong-chu.webp` | Giữ. Dầm thẳng là vật có thật trong vùng bay, đổi dáng thì bản đồ chỉ sai chỗ |

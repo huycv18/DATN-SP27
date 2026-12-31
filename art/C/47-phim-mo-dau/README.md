@@ -8,7 +8,7 @@
 |---|---|
 | `phim.mjs` | Bộ phát canvas, không phụ thuộc gì. `ve(g, rộng, cao, cảnh, t, anh, yen)`, `CANH[cảnh]` cho số giây và tên hình cần tải. Tự phủ kín mọi cỡ màn, không hở mép |
 | `xuat/` | Hình các lớp. Hình `c4-lua`, `c4-vong`, `c6-phut`, `-khac`, `-tia`, `-khoi` nền đen, vẽ cộng sáng (`lighter`) |
-| `xem.html` | Xem thử qua máy chủ: `xem.html` (cả phim, có câu kể), `?canh=4` (một cảnh), `&t=2.5` đứng ở một giây, `&yen` giảm chuyển động |
+| `xem.html` | Xem thử qua máy chủ: `xem.html` (cả phim), `?canh=4` (một cảnh), `&t=2.5` đứng ở một giây, `&yen` giảm chuyển động |
 | `tach_4_6.py`, `tach_6_canh.py` | Dựng lại `xuat/` từ `goc/` |
 
 **Cảnh 4, 7 giây**
@@ -52,7 +52,7 @@ Mốc cho âm thanh, tính trong từng cảnh: cảnh 3 các đợt phóng 0,3,
 - **Cỡ:** cả tám cảnh khoảng 2 MB. Tải theo từng cảnh bằng `CANH[n].anh`, cảnh sau tải trong lúc chiếu cảnh trước.
 - **Tốc độ:** Edge giả lập 750 x 260 mật độ 3, CPU chậm 4 lần: 124 tới 143 hình một giây, 95% số hình dưới 10,1 ms. Đo trên card đồ họa máy tính, chưa thử iPhone thật.
 - **Độ nét:** nền và thân trạm phóng khoảng 1,5 lần trên iPhone ngang mật độ 3, hơi mềm. Tàu, vòi lớn, kén, người đủ nét.
-- **Câu kể:** `xem.html` vẽ chữ chỉ để xem thử. Trong game dùng chữ và giọng của game.
+- **Chữ:** Lead 2026-12-31: "đừng cho text vào phim vì sau làm thêm ngôn ngữ khác". Trong hình và mã chỉ có tên trạm EMBER. Phụ đề do game vẽ đè theo ngôn ngữ, dùng vùng 20% dưới cùng, đủ hai dòng. `xem.html?vung` tô vùng đó.
 
 **BỎ bản phác lượt 3** (Lead 2026-12-30: "Tệ quá"). Làm lại theo `projects/game-moi/briefs/dot88-phim-mo-dau-va-bo-neo.md`, chốt dáng tàu mẹ ở `C/48-tau-me-dia/` trước.
 
