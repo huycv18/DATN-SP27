@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { existsSync } from 'node:fs';
 import { test, assert } from './khung.mjs';
 import { createTiengPhim, TAT_HET } from '../src/am-thanh/phim.mjs';
-import { lichPhim, mucNhac, NHUONG, NO_LUC } from '../src/am-thanh/phim-nhac.mjs';
+import { lichPhim, mucNhac, NHO, NO_LUC } from '../src/am-thanh/phim-nhac.mjs';
 import { AM } from '../src/am-thanh/bang.mjs';
 import { BAT, CAU, CHU, TIENG, GHI_CONG, GIONG_DAI } from '../src/data/phim-mo-dau.mjs';
 import { mayPhim, CHONG_DUP, HAN_CHO, HAN_GIU } from '../src/ui/phim-mo-dau.mjs';
@@ -119,7 +119,7 @@ function chayNhac({ nhay, boQua } = {}) {
       if (nhay && ac.currentTime >= nhay[0] && n < nhay[1]) { n = nhay[1]; t = 0; bo.keu(null); nhay = null; } else if (t >= (lich.tu[n + 1] ?? lich.het) - lich.tu[n]) { n += 1; t = 0; }
       if (boQua && ac.currentTime >= boQua) { n = 9; boQua = 0; }
       if (n > 8) bo.keu('HET');
-    } else gain = duong.d[Math.min(100, Math.round(((ac.currentTime - duong.tu) / duong.dai) * 100))];
+    } else gain = duong.d[Math.min(duong.d.length - 1, Math.round(((ac.currentTime - duong.tu) / duong.dai) * (duong.d.length - 1)))];
     ghi.push(20 * Math.log10(gain + 1e-9));
     ac.currentTime += 1 / 60;
   }
@@ -138,21 +138,21 @@ test('nhạc phim: không đoạn nào đổi quá 6 dB trong 0,3 giây, kể c�
   }
 });
 
-test('nhạc phim: hạ trước câu 0,6 giây, trở lại trong 1,5 giây, giữ thấp giữa hai câu gần nhau, chìm sau nổ rồi mới trở lại', () => {
-  const lich = lichPhim(), db = (t) => mucNhac(t, lich).db;
-  assert.equal(lich.doan.length, 3, 'câu 1 tới 3 gộp một, 4 và 5 một, 6 một');
-  const [a, b, c] = lich.doan;
-  assert.ok(db(b[0] - NHUONG.truoc) > db(b[0]) + 4 || b[0] - NHUONG.truoc < lich.tu[5] + 4, 'hạ trước câu');
-  assert.ok(db(c[0] - NHUONG.truoc) - db(c[0]) > 4.9, 'hạ trước câu cuối');
-  assert.ok(db(b[1] + NHUONG.sau) - db(b[1]) > 4.9, 'trở lại sau câu');
-  for (let t = a[0]; t <= lich.tu[4] - 2; t += 0.1) if (t > 3) assert.ok(db(t) <= NHUONG.muc + 1e-9, `còn cao ở ${t}`);
-  assert.ok(db(0) <= -25);
+test('nhạc phim: dâng tới vụ nổ, nhô giữa hai câu, chìm sau nổ, dâng lại rồi nhường "Dậy đi", nốt cuối ngân trong trạm', () => {
+  const lich = lichPhim(), db = (t) => mucNhac(t, lich).db, k = (i) => lich.cau[`intro.k${i}`];
+  assert.ok(db(0) <= -30, 'nổi lên từ im');
+  assert.ok(db(k(3)[1]) <= -10, 'dưới trần khi có giọng');
+  assert.ok(db((k(1)[1] + k(2)[0]) / 2) - db(k(1)[1]) > NHO - 1, 'nhô giữa hai câu');
   const no = lich.tu[4] + NO_LUC;
-  assert.ok(db(no - 0.01) > db(lich.tu[4] - 3) + 4, 'dâng tới lúc nổ');
+  assert.ok(db(no - 0.01) > db(k(3)[1]) + 4, 'dâng tới lúc nổ');
   assert.ok(db(no + 1.2) < db(no - 0.01) - 14 && mucNhac(no + 1.2, lich).loc < 600, 'chìm và tối');
   assert.ok(db(no + 3) > -45 && db(no + 4.3) <= -79, 'đuôi 3 tới 4 giây rồi lặng');
-  assert.ok(db(lich.tu[5]) < -30 && db(lich.tu[5] + 4) > -6, 'trở lại trong 4 giây');
-  assert.equal(TAT_HET, 4);
+  const ve = lich.tu[5];
+  assert.ok(db(ve) < -30, 'trở lại từ nhỏ');
+  for (let t = ve; t < k(6)[0] - 1.7; t += 0.25) assert.ok(db(t + 0.25) >= db(t) - 1e-9, `đang dâng mà hạ ở ${t}`);
+  assert.ok(db(k(6)[0] - 1.6) - db(k(6)[0]) >= 12, 'nhường hẳn cho Ember');
+  assert.ok(db(lich.het - 0.01) - db(k(6)[0]) > 8, 'nốt cuối nổi lại');
+  assert.deepEqual(TAT_HET, { giu: 2, tat: 3 });
 });
 
 test('giây từng câu trong dữ liệu khớp bo-giong.json', () => {

@@ -1,9 +1,9 @@
 // GD-207: phát tiếng phim mở đầu qua bộ máy âm. Game (index.mjs) và lệnh xuất video (tools/am-thanh/phim-mp4.mjs) dùng chung.
 import { lichPhim, mucNhac, DOC } from './phim-nhac.mjs';
 
-export const TAT_HET = 4; // giây nhạc tắt khi hết phim hay bấm Bỏ qua
+export const TAT_HET = { giu: 2, tat: 3 }; // giây: hết phim hay Bỏ qua thì nốt còn ngân trong trạm rồi mới tắt
 
-/** keu(ma): tên tiếng trong gói. 'HET': hết phim hay bỏ qua, nhạc tắt theo chữ S, còn ngân khi game đã hiện.
+/** keu(ma): tên tiếng trong gói. 'HET': hết phim hay bỏ qua, nhạc giữ 2 giây rồi tắt theo chữ S.
  * Rỗng: người chơi nhảy cảnh, chỉ tắt tiếng của cảnh. nhip(n, t): gọi mỗi khung với cảnh và giây trong cảnh. */
 export function createTiengPhim(may) {
   const dang = new Set();
@@ -19,10 +19,11 @@ export function createTiengPhim(may) {
   const ngat = (ten, mo) => { may.ngat(ten, mo); dang.delete(ten); };
   function het() {
     const { muc } = may.nhacPhim, gio = may.ac.currentTime, tu = db ?? 0;
-    const duong = Float32Array.from({ length: 101 }, (_, i) => { const k = i / 100, m = k * k * (3 - 2 * k); return i === 100 ? 0 : bien(tu - 40 * m) * Math.min(1, (1 - k) * 20); });
+    const { giu, tat } = TAT_HET, dai = giu + tat;
+    const duong = Float32Array.from({ length: 201 }, (_, i) => { const t = (i / 200) * dai, k = Math.max(0, Math.min(1, (t - giu) / tat)); return i === 200 ? 0 : bien(tu - 36 * k * k * (3 - 2 * k)) * Math.min(1, (dai - t) / 0.2); });
     muc.cancelScheduledValues?.(gio);
-    muc.setValueCurveAtTime(duong, gio, TAT_HET);
-    for (const ten of dang) if (ten.startsWith('MUS_')) { may.ngat(ten, 0.05, TAT_HET); dang.delete(ten); } else ngat(ten, 0.25);
+    muc.setValueCurveAtTime(duong, gio, dai);
+    for (const ten of dang) if (ten.startsWith('MUS_')) { may.ngat(ten, 0.05, dai); dang.delete(ten); } else ngat(ten, 0.25);
     db = null;
   }
   return {

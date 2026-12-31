@@ -64,7 +64,7 @@ window.chay = async () => {
   await het;
   const hetLuc = (performance.now() - t0) / 1000;
   bo.keu('HET'); giong.canh([]);
-  await new Promise((r) => setTimeout(r, 4600));
+  await new Promise((r) => setTimeout(r, 5600));
   dang = false;
   await new Promise((r) => { may_ghi.onstop = r; may_ghi.stop(); });
   const blob = new Blob(manh, { type: 'video/mp4' });
