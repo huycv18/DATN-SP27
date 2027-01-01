@@ -30,7 +30,7 @@ Phiên nào đọc file này cũng làm tiếp được ngay, kể cả ở tài
 - Phiên bán của bot dài thêm 1 giây vì tàu lành đậu lại, một seed mất 3 dịch vụ và 46 Tally. Số mẫu trong `ScriptedSessionTests` đã ghi lại.
 - U-301 đạt: Việt 3D che khuất đúng với tranh 2D. Ảnh ở `C:/Users/AHy/the-novent-luu-tru/anh-unity/u301/`. Dựng lại mẫu: menu Novent > Art > Build 3D Characters (trial), kết quả nằm trong submodule asset. Công tắc về 2D: Novent > Art > 3D Characters In Game.
 - U-302 còn phần hai: lò xo đồ treo, ghim bàn chân, ngạt, răng cưa ở viền. Màn chọn nhân vật mới có Việt và Niamh, thêm Jonas và Mei ở U-206.
-- Đang chạy: không Dev Claude nào, Claude 83% lúc 09:53, làm mới 10:50. Codex làm U-201 (phim mở đầu) ở `F:/wt/u201`, giữ `UI/Menu/WorldStarter.cs` và cảnh tỉnh dậy, không commit: Tech Lead soát, sinh .meta, test rồi commit.
+- Đang chạy: không Dev Claude nào, Claude 83% lúc 09:53, làm mới 10:50. Codex làm U-306 ở `F:/wt/u306`, không commit: Tech Lead soát, sinh .meta, test rồi commit.
 - Đã gộp U-208, U-207, U-206. Còn nợ của ba gói:
   - U-208: 43 giọng để U-308 (`projects/game-moi/am-thanh/goc/giong`).
   - U-207: nút mua bình Oxy ở báo cáo chưa bấm thử. Chưa so bảng dịch vụ tàu với ảnh web 73.
@@ -49,7 +49,12 @@ Phiên nào đọc file này cũng làm tiếp được ngay, kể cả ở tài
 - U-105 còn nợ: sương bản đồ (U-115), dấu quặng và hộp trên bản đồ, khách co-op chưa nhận seed và danh sách đã lấy của host.
 - Tiếp theo, sau 10:50: Dev 3 làm U-404b (khách không về trạm được khi chủ phòng còn ở ngoài, hàng đợi gói tin đầy, xem `unity-co-op.md`), Dev 4 làm lượt lẻ sau U-208b (đề đã có). Rồi gộp U-201, U-402b (host LAN điếc sau khi khách bị tắt ngang, xem `unity-co-op.md`), U-405, U-406. Phần lẻ: tranh Cảng sau hộp thoại khách đặc biệt cụt hai bên ở màn rộng (U-209), ô nhiệm vụ thiếu hình từng vật liệu. U-307 còn: hình khác nhập theo gói, 50 hình cũ của bốn cảnh không ai dùng nhưng chưa xóa (chờ Lead), cửa tròn ở bến là U-202, trụ kính nam ở bến mất khi chép `BeltShape`.
 - Ảnh còn nợ GDM, chụp gộp một lượt ở lần gộp kế: hai người đứng gần nhau trong trạm và lúc bay (hai bản game, chọn hai nhân vật khác nhau), mây bản đồ, câu tả vùng, tờ hình Tikko bay, nút X ở Cài đặt và Tạm dừng, bong bóng mời mua bình Oxy ở báo cáo, cảnh Elonko bay thử, Driftlife lúc trúng đòn và bị kéo, phao tập bắn.
-- U-211 (ngắm bằng cần phải, đường ngắm, dấu đích): Codex làm ở `F:/wt/u211` sau U-201, không đụng `Net`, `RemoteFlyer.cs`, `CrewMirror.cs`.
+- Chờ gộp, đúng thứ tự này, mỗi gói một lượt test:
+  1. Dev 3 `a8ed78e` ở `feat/u404-cung-chuyen`: vào lại giữa chuyến giữ Oxy, thay kết nối cũ. Chưa nằm trong nhánh chung. Chạy bot: Dev 3 ra seed 2 ở ngày 7 khi chạy bằng Mono ngoài Editor, trong Editor sau U-404 vẫn là ngày 8.
+  2. U-201 phim mở đầu (`F:/wt/u201`, nền `1b36756`, chưa commit). Chép 48 PNG theo dòng U-201 trong `bang-dich.csv`, Rebuild Visual Catalog. Tiếng lấy ở `projects/game-moi/am-thanh/goc/phim` và `goc/giong` (`intro.k1` tới `k6`, bỏ thư mục `bo`), đích ở `hang-cho/xong/99zc-codex-u201-phim/tra-loi.md`, Rebuild Sound Catalog. Repo này public: không chép thêm file tiếng vào đây. Chụp tám cảnh và một ảnh phụ đề 125% vào `anh-unity/choi-phim/u201`. Thử: bỏ qua, xem lại ở Cách chơi, chơi tiếp không phát, khách vào phòng không bị phim chặn. Lượt phím phải qua được phim.
+  3. U-211 ngắm bằng cần phải (`F:/wt/u211`, nền `859889a`, chưa commit). Sau U-201 vì cùng sửa `NoventInput.inputactions`. `AimView.cs` dòng 131, 132 viết cứng chữ: "Hết đạn" dùng khóa `gear.no-ammo`, "Xa quá" thêm khóa mới. Phao tập giờ tính trúng ở phần dụng cụ: xem vỡ đúng một lần. Chụp phao và bốn kiểu đường ngắm: trúng, trượt, chặn vì tường, xa quá. Nợ chơi tay: bấm cần phải vẫn là Ping, dễ ping nhầm khi ngắm.
+  4. U-306 (bóng, chớp trúng đòn, tối dần khi xa trạm): Codex đang làm ở `F:/wt/u306`, nền đã gồm U-305.
+- Sau mỗi gói chạy `xuat-unity.mjs --kiem`.
 - Đề Dev: `projects/game-moi/briefs/unity-dot-1-dev.md`. Mỗi gói một worktree `F:/wt/<việc>`, chỉ Tech Lead ra lệnh cho Editor.
 - Soát một nhánh: đọc diff, so mã web 164, `git merge` ở `F:/The-Novent`, rồi `bash projects/game-moi/tools/unity/chay-test.sh edit`, đổi luật thì thêm `bot`, đổi mạng thì thêm `play`. Trượt thì lùi việc gộp, không để nhánh chung đỏ.
 - Dev kiểm biên dịch không cần Unity: `tools/unity/bien-dich.py F:/wt/<việc>`. Số và map: `tools/xuat-unity.mjs`, `--kiem` để xem còn lệch gì.
