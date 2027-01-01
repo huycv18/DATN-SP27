@@ -217,3 +217,49 @@ Worktree `F:/wt/u202b`, nhánh `feat/u202b-hinh-cua`, cắt từ `feat/web-164-p
 9. Tắt vòng đáp cũ vẽ trong tranh BEN-EMBER ở chỗ cửa tròn, nếu miếng vá sàn chưa che hết.
 
 Theo Luật chung ở đầu file.
+
+## Dev 4: U-202c, rồi U-204
+
+Worktree `F:/wt/u202c`, nhánh `feat/u202c-ve-tram`, cắt từ `thu/hinh` ở `9c956c8` (đã có U-202b, U-115b). Hai việc, commit riêng. Xong U-202c thì báo ngay, rồi làm tiếp U-204 trên cùng worktree.
+
+**U-202c, lỗi nhìn thấy trong game khi về trạm** (ảnh `anh-unity/u202/ve-tram-trong.png`, web `mau-web-164/noi/chuyen_Ve_*.png`):
+
+1. Khoảng một giây đầu màn hình trống trơn: `TripStage` dọn cảnh bay ngay khi có `TripEndedEvent`, nên không thấy người chui xuống cửa. Cảnh bay phải còn nguyên tới lúc `Swap`. Hướng gợi ý: diễn phần chìm trước, tới `Swap` mới gửi `EndTripRequest`. Chọn cách ít sửa nhất mà co-op vẫn đúng: host không bị chặn, người khác vẫn bay bình thường.
+2. Màn báo cáo mở trước khi người leo ra khỏi nắp, nên che mất phần sau. Mở báo cáo khi chuyển cảnh xong, như web.
+3. Kiểm luôn chiều ra: người leo lên từ cửa tròn, không có khung trống.
+4. Thua chuyến, bỏ cuộc và về bằng Beacon giữ như đang có. Có test cho thứ tự: chìm, đổi cảnh, báo cáo.
+
+**U-204, ô nhiệm vụ và chỉ đường.** Mẫu web: `src/tram/hud.mjs`, `src/tram/index.mjs` dòng 322 và 418, `src/tram/ve.mjs` dòng 291 và 678, `src/game/muc-tieu.mjs`, `src/tools/chi-dan.mjs`, `src/gear/phao.mjs`, `src/render/ngam.mjs`, `art/C/43-chi-duong/README.md`. Lý do từng việc: `projects/game-moi/qa/playtest/2026-12-30/ket-qua.md` điểm 3, 4, 5, 9.
+
+1. Ô nhiệm vụ: hình việc cần làm, danh sách vật liệu còn thiếu, việc mới thì nảy một lần và kêu, mở ra có cách làm.
+2. Vệt sáng trên sàn từ chân người tới đúng đích, vòng qua cửa. Một lúc một đích, chỉ đổi khi xong việc. Thay mũi tên hiện tại.
+3. Người trượt dọc mép đồ trong trạm, không đứng khựng.
+4. Dạy bắn: phao tập khi cầm súng lần đầu, đường ngắm, dấu đích. Tay cầm có đường ngắm.
+5. Nút Bản đồ, và các nút đầu màn nền kem như web. Nút X ở góc phải trên của mọi bảng.
+6. Tờ hình của Tikko chỉ bay một lần (GD-189). Bớt câu hướng dẫn theo `chi-dan.mjs` (GD-181).
+7. Bỏ phần chỉ dành cho màn chạm. Prefab giao diện sửa qua `Scripts/Editor/UI`, không sửa tay.
+
+Theo Luật chung ở đầu file.
+
+## Dev 3: U-403, rồi U-402
+
+Worktree `F:/wt/u402`, nhánh `feat/u402-cho-ngoi`, cắt từ `thu/hinh` ở `9c956c8`. Hai việc, commit riêng. Đọc trước: `projects/game-moi/unity-co-op.md`, `.claude/rules/coop.md`, `Scripts/Net`, `Gameplay/Player/FlyerRoster.cs`. Xong U-403 thì báo ngay, rồi làm U-402.
+
+**U-403, hai người thấy nhau:**
+
+1. Lúc bay: vị trí, vận tốc, hướng, dụng cụ đang cầm của mỗi người tới mọi máy. Host gọi `AddRemote` để biết vị trí khách: chưa có thì nhặt đồ, cửa, pod, bắt Driftlife, về trạm của khách đều bị bỏ.
+2. Trong trạm và ở Cảng: người kia đi, chạy, đứng đúng chỗ, đúng nhân vật đã chọn.
+3. Chuyển động của người ở máy khác nội suy, không giật. Chủ nhân vật giữ vị trí của mình, host kiểm tầm khi có yêu cầu.
+4. Khác cảnh thì không vẽ nhau. Người rời hay rớt thì bỏ khỏi `FlyerRoster` ở mọi máy.
+5. Người vào muộn thấy ngay người đang có.
+
+**U-402, chỗ người chơi:**
+
+1. Mỗi người có chỗ 1 tới 4, gắn theo hồ sơ máy (`IPlayerProfiles`), không theo mã NGO. Màu theo nhân vật, chỗ chỉ để phân biệt.
+2. Rớt mạng thì giữ chỗ 15 giây. Vào lại trong 15 giây thì nhận đúng chỗ, đúng đồ theo người. Quá giờ thì trả chỗ.
+3. Số thứ tự yêu cầu trong `RequestRelay` chuyển theo chỗ ngồi. Khóa gửi yêu cầu trong lúc nối và lúc rời, để không chạy nhầm dưới danh tính chơi một mình.
+4. Phòng đầy, khác phiên bản: giữ câu báo đang có.
+
+Test: PlayMode như `RequestRelayTests` (host và khách trong một tiến trình), cộng EditMode cho luật chỗ ngồi và nội suy. Chơi một mình không được đổi gì, không cấp phát mỗi khung. Việc cần gắn vào prefab thì ghi trong báo cáo. Ghi rõ các bước thử hai máy vào báo cáo.
+
+Theo Luật chung ở đầu file.
