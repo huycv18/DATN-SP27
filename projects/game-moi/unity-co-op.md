@@ -45,4 +45,20 @@ Game co-op giữa bạn bè, không chống gian lận. Chỉ sửa chỗ làm s
 | Rớt giữa chuyến rồi vào lại thì là người bay mới, bình đầy, đứng ở cửa. Phải nhận lại Oxy lúc rớt | U-404, mục 5 |
 | Host chưa phát hiện người kia rớt thì người đó vào lại bị báo phòng đầy. Cùng hồ sơ máy thì nên thay kết nối cũ | U-404 |
 | Khách chưa nhận `TripEndedEvent`, nên chưa có báo cáo khi về | U-404, mục 5 |
-| Chưa thử hai bản game riêng: vào trạm thấy nhau, cùng ra ngoài, vào Cinder, rớt rồi vào lại trong 15 giây, người thứ ba vào phòng hai chỗ | Tech Lead, khi có U-403b |
+| Khách bị tắt ngang (treo máy, tắt từ Task Manager) thì host LAN thôi nhận kết nối mới, kể cả của người khác, đo hơn 30 giây vẫn vậy. Chưa rõ gốc, nghi gói Unity Transport 2.7.4 trên Windows. Chưa thử qua Relay | U-402b |
+| Người thứ ba vào phòng hai chỗ, vào Cinder cùng nhau: chưa thử | Tech Lead |
+
+## Thử hai bản game trên một máy, 2027-01-01 08:47
+
+Host là Editor, mở "Mở phòng LAN" ở màn Thế giới mới. Khách là bản dev ở `F:/novent-build/dev`, chạy bằng `-novent-join 127.0.0.1 -novent-profile khach -novent-saves <thư mục>`. Dựng bản dev: menu Novent > Build > Dev Windows, khoảng một phút.
+
+| Việc | Kết quả |
+|---|---|
+| Khách vào phòng | Đạt, chỗ 2, vào thẳng trạm |
+| Thấy nhau trong trạm | Đạt, vị trí hai bên khớp |
+| Host ra ngoài, khách đi theo | Đạt, cùng chuyến, vị trí khớp, thấy Oxy của nhau |
+| Khách đóng cửa sổ rồi vào lại | Đạt, nhận lại chỗ 2 |
+| Khách bị tắt ngang rồi vào lại | Trượt, xem bảng trên |
+| Khách tự điều khiển: đi, nhặt, bắt, về trạm | Chưa thử, chờ U-404 |
+
+Trước khi dựng hay chạy hai bản: máy 16 GB dễ hết RAM. Hai tiến trình nhập hình phụ của Unity từng giữ gần 17 GB bộ nhớ ảo, trả lại bằng `AssetDatabase.DesiredWorkerCount = 0` rồi `AssetDatabase.ForceToDesiredWorkerCount()`.
