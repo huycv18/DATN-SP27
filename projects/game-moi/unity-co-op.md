@@ -59,6 +59,13 @@ Host là Editor, mở "Mở phòng LAN" ở màn Thế giới mới. Khách là 
 | Host ra ngoài, khách đi theo | Đạt, cùng chuyến, vị trí khớp, thấy Oxy của nhau |
 | Khách đóng cửa sổ rồi vào lại | Đạt, nhận lại chỗ 2 |
 | Khách bị tắt ngang rồi vào lại | Trượt, xem bảng trên |
-| Khách tự điều khiển: đi, nhặt, bắt, về trạm | Chưa thử, chờ U-404 |
+| Khách vào bằng màn "Tham gia", gõ địa chỉ (09:50, sau U-404) | Đạt |
+| Khách bấm Sẵn sàng | Đạt, cả hai cùng ra, cùng map 157 chỗ nhặt |
+| Khách bay, nhặt một món | Đạt ở máy khách, hàng vào túi. Chưa xem chủ phòng có thấy món đó mất không |
+| Khách về trạm khi chủ phòng còn ở ngoài | Trượt: đứng ở hành lang (-2,8; 36,0) không có nút Về trạm, chuyến vẫn chạy. Chưa rõ là đã tính về khi bay qua cửa tròn hay nút bị mất |
+| Máy khách báo "Receive queue is full, 128" | Hai lần trong khoảng một phút, nghi gói trạng thái 525 con vật gửi dồn |
+| Bắt Driftlife, đồ rơi, kết chuyến, vào Cinder | Chưa thử |
+
+Chủ phòng bằng bản dev: `-novent-host <tên thế giới mới> -novent-profile chu -novent-saves <thư mục trống>`, rồi Editor vào bằng "Tham gia", địa chỉ 127.0.0.1.
 
 Trước khi dựng hay chạy hai bản: máy 16 GB dễ hết RAM. Hai tiến trình nhập hình phụ của Unity từng giữ gần 17 GB bộ nhớ ảo, trả lại bằng `AssetDatabase.DesiredWorkerCount = 0` rồi `AssetDatabase.ForceToDesiredWorkerCount()`.

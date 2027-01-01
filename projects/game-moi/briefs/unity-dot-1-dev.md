@@ -314,3 +314,14 @@ Worktree và commit gốc Tech Lead báo lúc giao. Commit riêng từng mục.
 5. Dòng gỡ lỗi "Host Offline, Players, Ping" chỉ hiện trong Editor và bản dev.
 
 Không đụng `UI/Menu/WorldStarter.cs` và cảnh tỉnh dậy: Codex làm U-201 ở đó. Theo Luật chung ở đầu file.
+
+## Dev 3: U-404b (sau 10:50)
+
+Worktree và commit gốc Tech Lead báo lúc giao. Đọc bảng "Thử hai bản game" trong `unity-co-op.md`.
+
+1. Khách về tới hành lang khi chủ phòng còn ở ngoài: không có nút Về trạm, chuyến vẫn chạy. Tìm gốc: nút bị mất, hay cửa tròn đã tính là về mà không báo. Người về trước phải thấy mình đã về: đứng yên, màn báo "Đã về, chờ đồng đội", xem được đồng đội.
+2. "Receive queue is full, 128" ở máy khách: đo cỡ và số gói mỗi giây lúc có 525 con vật, chỉ gửi con ở gần người chơi hoặc con có thay đổi, rồi mới tăng hàng đợi nếu còn cần.
+3. Test một tiến trình cho mục 1. Kiểm node khách đào xong thì chủ phòng thấy mất.
+4. Log `[Pos]` thêm: số node đã lấy, số con đang thấy, ai đã về. Để đọc hai log mà so.
+
+Theo Luật chung ở đầu file.
