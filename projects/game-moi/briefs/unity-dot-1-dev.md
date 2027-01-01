@@ -302,3 +302,15 @@ Không sửa `CreatureView.cs` (Codex), không sửa `Scripts/Net`, `Gameplay/Ma
 Lưu ý từ lượt soát trước: tìm đường mỗi lần đẩy vào tường từng quét cả phòng, test lên 170 giây. Việc chạy nhiều lần thì giới hạn vùng tìm. Hình giao diện mới phải có dòng trong `AssetManifest.csv` và hình chép theo.
 
 Theo Luật chung ở đầu file.
+
+## Dev 4: lượt lẻ sau U-208b (chờ Claude dưới 70%)
+
+Worktree và commit gốc Tech Lead báo lúc giao. Commit riêng từng mục.
+
+1. Ô nhiệm vụ: mỗi vật liệu một dòng có hình nhỏ, dấu đủ hay thiếu, số canh phải, như web (ảnh 14 và `noi/vip_Gap_elonko.png`). Giờ là chữ liền một dòng.
+2. Nút X ở Thế giới mới dùng chung cỡ và hình với nút X của Sổ tay.
+3. Trạm: nút Bản đồ (M) cạnh Kho như web. Ở trạm mở bản đồ vành đai.
+4. Màn rộng hơn 16:9: tranh Cảng sau hộp thoại khách đặc biệt bị cắt cụt hai bên, cho mờ dần hoặc phủ kín.
+5. Dòng gỡ lỗi "Host Offline, Players, Ping" chỉ hiện trong Editor và bản dev.
+
+Không đụng `UI/Menu/WorldStarter.cs` và cảnh tỉnh dậy: Codex làm U-201 ở đó. Theo Luật chung ở đầu file.
