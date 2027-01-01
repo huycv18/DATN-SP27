@@ -124,7 +124,7 @@ Không mang G14b (đổi hàng cũ trong bản lưu web): bản Unity chưa có 
 | U-303 | Ingrid và Linh 3D, đi lại và làm việc | GD-182 | M |
 | U-304 | Scrapmaw 3D hai phase, rời tổ, chết | GD-163, 167, 169 | L |
 | U-305 | **Đã gộp 2027-01-01**, chưa nhìn lúc trúng đòn và bị kéo trong chuyến thật. Driftlife chuyển động mượt | GD-149, 162 | M |
-| U-306 | Bóng theo dáng thật, chớp trúng đòn, hiệu ứng, nền và mép màn tối dần theo quãng cách trạm | GD-143, 165, 173, 179 | M |
+| U-306 | **Đã gộp 2027-01-01**, bóng theo dáng để sau công tắc, chờ Lead chọn. Bóng theo dáng thật, chớp trúng đòn, hiệu ứng, nền và mép màn tối dần theo quãng cách trạm | GD-143, 165, 173, 179 | M |
 | U-307 | Tranh mới và tranh đổi từ 130 tới 164: đưa sang 207, thay 20, gỡ 38. **Phần Art xong 2026-12-31**, hình xếp sẵn ở `the-novent-luu-tru/hinh-unity-164`, Tech Lead nhập theo từng gói | `ban-giao/unity/hinh-130-164.csv` | M |
 | U-308 | Tiếng, giọng, nhạc mới. Đếm 2027-01-01: Unity thiếu 60 trên 158 tiếng và 62 trên 98 câu giọng của `am-thanh/goc`, nhạc đủ. Âm nào web 164 không dùng thì bỏ | GD-145, 153, 198, 207 | M |
 | U-309 | Kịch bản camera, chỉ lấy phần PC | GD-184 | S |
@@ -145,6 +145,7 @@ Phần nền (U-401 tới U-403) chạy **song song từ chặng 1**, không đ�
 | U-403 | **Đã gộp 2027-01-01**, hai bản game qua LAN trên một máy thấy nhau. Chưa thử Relay. Hai người thấy nhau bay và đi trong trạm | M |
 | U-404 | **Đã gộp 2027-01-01**, còn lỗi ở U-404b. Cùng map, node, Driftlife, đồ rơi. Host nhận Oxy còn lại của khách khi về trạm và tự kiểm khách đứng đúng chỗ bơm (dư từ U-104). Khách nhận seed map ngày và danh sách đồ đã lấy (dư từ U-105) | L |
 | U-404b | Chủ phòng còn ở ngoài thì khách ở hành lang phải có nút Về trạm. Hàng đợi gói tin đầy ở máy khách. Thử bắt Driftlife, đồ rơi, kết chuyến, Cinder bằng hai bản game | M |
+| U-405b | Truyện và mốc gửi từ host sang khách: hiện khách xem lại cảnh tỉnh dậy sau mỗi chuyến. Dev 3. Làm trước U-408 | M |
 | U-405 | Kho, chế, nâng cấp, sửa khoang, dụng cụ theo từng người | L |
 | U-406 | Người chết ngạt tự chọn giữ 1 đơn vị dù người kia về an toàn (K2). Ngạt, chia Oxy, cùng kéo buồng ngủ đông | M |
 | U-407 | Cảng hai người, Scrapmaw hai người | L |
