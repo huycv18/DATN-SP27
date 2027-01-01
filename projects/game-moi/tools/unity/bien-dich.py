@@ -14,7 +14,7 @@ UNITY = Path("C:/Program Files/Unity/Hub/Editor/6000.3.15f1/Editor/Data")
 
 
 def main(cay, het):
-    dag = max((NHA / "Library/Bee/artifacts").glob("*.dag"), key=lambda p: p.stat().st_mtime)
+    dag = max((NHA / "Library/Bee/artifacts").glob("*E.dag"), key=lambda p: p.stat().st_mtime)
     thu_muc = {json.loads(p.read_text("utf-8-sig"))["name"]: p.parent for p in (cay / "Assets/_Project").rglob("*.asmdef")}
     rsp, thieu = {}, []
     for ten in thu_muc:
