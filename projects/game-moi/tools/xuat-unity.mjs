@@ -15,7 +15,7 @@ import { isDeepStrictEqual } from 'node:util';
 import { docCsvDu } from './xuat-json-unity.mjs';
 
 const GOC = fileURLToPath(new URL('../', import.meta.url));
-const MAP = { BeltAndCinder: 'ban-giao/greybox-web/greybox-map.json', BeltShape: 'ban-giao/greybox-web/map-dang-a.json', BeltNames: 'ban-giao/art/map-dang-a-ten.json' };
+const MAP = { BeltAndCinder: 'ban-giao/greybox-web/greybox-map.json', BeltShape: 'ban-giao/greybox-web/map-dang-a.json', BeltNames: 'ban-giao/art/map-dang-a-ten.json', BeltRegions: 'greybox-web/anh/ui/tranh/map-vung.json' };
 const KHONG_CHEP = new Set(['PlayerBehavior.csv']); // hồ sơ người chơi giả của sim, game không đọc
 const lf = (t) => t.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
 const boc = (o) => (/[",\n]/.test(o) ? `"${o.replaceAll('"', '""')}"` : o);
