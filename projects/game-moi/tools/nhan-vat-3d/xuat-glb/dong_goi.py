@@ -77,7 +77,9 @@ tuyen = lambda c: tuple(float(v / 12.92 if v <= .04045 else ((v + .055) / 1.055)
 
 
 def dung(d, ten, ra):
-    j, so = nap(d, ten); ds = [trai(m, so) for m in j["luoi"]]; cu = j.get("dungCu"); f = ANH / f"{ten}.webp"; anh = np.asarray(Image.open(f).convert("RGB")).astype(float) / 255 if not cu else None; W = 256 if cu else 2048
+    j, so = nap(d, ten); ds = [trai(m, so) for m in j["luoi"]]; cu = j.get("dungCu"); f = ANH / f"{ten}.webp"
+    npc = ANH / f"{ten.removesuffix('-tram')}-3d.webp"; f = npc if npc.exists() else f      # NPC: {ten}.webp là tờ hình 2D, tranh của model là -3d
+    anh = np.asarray(Image.open(f).convert("RGB")).astype(float) / 255 if not cu else None; W = 256 if cu else 2048
     for dam in np.arange(1300 if not cu else 300, 40, -10):      # dày nhất mà vừa khổ
         k = nuong(ds, anh, W, W // (4 if cu else 1), dam)
         if k: break

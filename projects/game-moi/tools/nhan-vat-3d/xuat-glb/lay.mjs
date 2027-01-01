@@ -4,7 +4,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import * as T from '../../../greybox-web/thu-vien/three.module.js';
 import { taoDoNghe } from '../../../greybox-web/src/nhan-vat/khoi.mjs';
-import { NGUOI } from '../../../greybox-web/src/nhan-vat/dung.mjs';
+import { NGUOI, NPC_3D } from '../../../greybox-web/src/nhan-vat/dung.mjs';
 import { dungNguoiDa } from '../../../greybox-web/src/nhan-vat/dung-da.mjs';
 import { datPhu } from '../../../greybox-web/src/nhan-vat/xuong.mjs';
 import { dangCua, tronDang } from '../../../greybox-web/src/nhan-vat/dang.mjs';
@@ -84,6 +84,7 @@ function dien(id, bo, c) {
   const [dong, tay3d] = [tram ? createDongTac(T, ke) : createDongTacBay(T, ke), c.sung ? createCam() : null];
   const NEN = { gia: { x: 0, z: 0 }, giu: null, khoan: null, tia: null, nhat: 0, keo: false, ban: 9, sung: GIAT[c.sung] ?? null, dau: 9, dung: 0 };
   const cho = c.cho ?? 3;
+  const so = c.so ?? SO;
   let cu = null;
   let t = 0;
   const khung = (dt) => {
@@ -94,7 +95,7 @@ function dien(id, bo, c) {
     cu = tronDang(cu, dangCua(pl, t, { dung: tram, yen: false, tay: c.tay ?? 0, haiTay: c.haiTay ?? false, viec, id }), dt);
     const dg = chonDien(viec, pl, tram, t, c.sung && !tram ? null : id);
     const kenh = ke.buoc(dg, dt, bienCua(id, dg));
-    if (tram) { dong.dat(m, cu, pl, dt, { id, so: SO, tay: c.tay ?? 0, yen: false, viec, kenh }); datPhu(m); return null; }
+    if (tram) { dong.dat(m, cu, pl, dt, { id, so, tay: c.tay ?? 0, yen: false, viec, kenh }); datPhu(m); return null; }
     const giat = GIAT[c.sung];
     const o = c.sung && { ma: c.sung, bac: 1, dung: !!c.dung || !!viec.khoan, ban: viec.ban < 0.2, giat: giat && viec.ban < giat.GunTime ? giat.GunKick * (1 - viec.ban / giat.GunTime) * 0.35 : 0, goc: 0, quay: 0, ep: pl.dashing ? 1 : 0,
       trai: (!viec.giu || viec.giu === 'socket') && !(viec.nhat > 0) && !viec.keo && pl.mode !== 'suffocating' && !canTrai(dg), khoan: viec.khoan ? muiKhoan(viec) : null };
@@ -106,7 +107,7 @@ function dien(id, bo, c) {
   };
   for (let i = 0; i < Math.round(cho * 60); i++) khung(1 / 60);
   // Vòng lặp: đi và chạy thì đúng một bước đôi, còn lại trộn 0,8 giây đuôi vào đầu cho nối liền.
-  const dai = c.v && tram ? saiXuong(id, c.v, SO) / c.v : c.dai;
+  const dai = c.v && tram ? saiXuong(id, c.v, so) / c.v : c.dai;
   const n = Math.max(2, Math.round(dai * FPS));
   const tron = c.lien === false ? 0 : c.v && tram ? 4 : Math.min(n - 1, Math.round(0.8 * FPS));
   const [kho, kiem] = [[], []];
@@ -157,7 +158,16 @@ const CLIP = {
   }),
 };
 
-for (const id of Object.keys(NGUOI)) for (const bo of ['ngoai', 'tram']) {
+// Hai NPC của trạm (GD-182, U-303): chỉ đồ trạm, tốc độ đi như src/tram/npc.mjs, ba việc lấy đúng khung của game.
+const TOC_NPC = { ingrid: 1.2, linh: 1.4 };
+const viecNPC = (ten) => ({ dai: KHUNG[ten].giay, viec: (t) => ({ dien: [ten, t] }) });
+const clipNPC = (id) => ({
+  Stand: { dai: 6 }, Walk: { v: TOC_NPC[id], so: { ...SO, di: TOC_NPC[id] } },
+  Work: viecNPC(`lamNPC-${id}`), Rest: viecNPC(`nghiNPC-${id}`), Sit: viecNPC(`ngoiNPC-${id}`),
+});
+
+const DUNG = [...Object.keys(NGUOI).flatMap((id) => [[id, 'ngoai'], [id, 'tram']]), ...Object.keys(NPC_3D).map((id) => [id, 'tram'])];
+for (const [id, bo] of DUNG) {
   const ten = `${id}-${bo}`;
   if (chon.length && !chon.includes(ten)) continue;
   const f = tep(ten);
@@ -166,8 +176,8 @@ for (const id of Object.keys(NGUOI)) for (const bo of ['ngoai', 'tram']) {
   const xuong = m.khung.bones.map((x) => x.name);
   if (bo === 'ngoai') nut.push({ ten: 'toolSocket', cha: 'nguoi', t: [0, 0, 0], r: [0, 0, 0, 1], s: Array(3).fill(1 / m.cao) });
   const luoi = ghiDa(f, m, manh);
-  const clip = Object.entries(CLIP[bo](id)).map(([q, c]) => { const r = dien(id, bo, c); return { ten: q, giay: r.giay, n: r.n, lien: c.lien !== false, toc: c.v ?? 0, key: Object.fromEntries(Object.keys(r.key[0]).map((o) => [o, f.so(r.key.flatMap((x) => x[o]))])), kiem: r.kiem }; });
-  f.ghi({ ten, cao: m.cao, caoMan: NGUOI[id].cao, long: { P: m.long.P.toArray(), T: m.long.T.toArray() }, voi: m.voi, nut, xuong, nghich: f.so(m.khung.boneInverses.flatMap((x) => x.toArray())), luoi, rieng: luoiRieng(f, m.goc), clip });
+  const clip = Object.entries(id in NPC_3D ? clipNPC(id) : CLIP[bo](id)).map(([q, c]) => { const r = dien(id, bo, c); return { ten: q, giay: r.giay, n: r.n, lien: c.lien !== false, toc: c.v ?? 0, key: Object.fromEntries(Object.keys(r.key[0]).map((o) => [o, f.so(r.key.flatMap((x) => x[o]))])), kiem: r.kiem }; });
+  f.ghi({ ten, cao: m.cao, caoMan: (NGUOI[id] ?? NPC_3D[id]).cao, long: { P: m.long.P.toArray(), T: m.long.T.toArray() }, voi: m.voi, nut, xuong, nghich: f.so(m.khung.boneInverses.flatMap((x) => x.toArray())), luoi, rieng: luoiRieng(f, m.goc), clip });
   console.log(ten, xuong.length, 'xương', luoi.length, 'mảnh', clip.length, 'clip');
 }
 
