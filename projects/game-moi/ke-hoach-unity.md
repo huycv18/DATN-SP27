@@ -84,7 +84,7 @@ Cỡ: S là một việc gọn, M là vài file trong một module, L là chạm
 | U-112 | **Đi, chạy, bảng tên cửa đã gộp 2027-01-01.** Tách đi bộ và chạy trong trạm, cửa mở tại chỗ | GD-146, 161 | Player, StationViews | M |
 | U-112b | **Đã gộp 2027-01-01.** Cửa mở tại chỗ ở phòng có tranh: ghép tranh nhiều phòng, cắt theo nóc, hết đường nối lộ ra khi đứng ở buồng ngủ. Mẫu: web `tram/ve.mjs` dòng 445 tới 545 | GD-146 | StationViews | M |
 | U-114 | **Đã gộp 2027-01-01.** Đón tàu theo món: chọn tàu hợp món (G20b), giao đúng thì tàu lành rồi mới rời (G34b) | GD-183 | Trade, TradeViews | M |
-| U-115 | **Luật đã gộp 2027-01-01**, phần nhìn đang sửa (U-115b): chỗ chưa tới còn lộ hình bãi và tên vùng. Sương trên bản đồ: chỉ mở chỗ đã bay tới, ô đã mở giữ mãi trong ván, sáng như nhau, co-op dùng chung. Kèm dấu quặng và hộp trên bản đồ. Unity đang vẽ cả map. Mẫu: web `tools/index.mjs`, tìm `suong`, `moO` | GD-170 | Map, UI/Map, Core/Save | M |
+| U-115 | **Đã gộp 2027-01-01**, còn lẻ: mây lặp đều thành hàng, thiếu câu tả vùng. Sương trên bản đồ: chỉ mở chỗ đã bay tới, ô đã mở giữ mãi trong ván, sáng như nhau, co-op dùng chung. Kèm dấu quặng và hộp trên bản đồ. Unity đang vẽ cả map. Mẫu: web `tools/index.mjs`, tìm `suong`, `moO` | GD-170 | Map, UI/Map, Core/Save | M |
 | U-113 | **Đã gộp 2027-01-01**, chưa thử trên một bản lưu số 1 thật. Tăng phiên bản bản lưu, bản cũ thì báo rõ. Bản lưu map trong ngày kèm phiên bản bộ sinh map (web: `BAN_GAME`) | Đổi dữ liệu ở U-105, U-109 | Core/Save | S |
 
 Không mang G14b (đổi hàng cũ trong bản lưu web): bản Unity chưa có người chơi ngoài phòng nên không có bản lưu cũ cần giữ. Bốn nhánh chuyển bản lưu cũ ở `cot-truyen.md` mục 2.5 cũng vậy.
@@ -100,13 +100,13 @@ Không mang G14b (đổi hàng cũ trong bản lưu web): bản Unity chưa có 
 | Mã | Việc | Nguồn | Cỡ |
 |---|---|---|---|
 | U-201 | Phim mở đầu tám cảnh, phụ đề tách lớp, bỏ qua, xem lại | GD-207, 219 | L |
-| U-202 | **Luật đã gộp 2027-01-01**, cửa tròn đang đổi sang hình web (U-202b). Màn tải tranh C, chuyển cảnh ra vào trạm, cửa tròn | GD-208, 216, 221 | M |
+| U-202 | **Đã gộp 2027-01-01**, đang sửa màn trống một giây lúc về trạm (U-202c), màn tải chưa so ảnh. Màn tải tranh C, chuyển cảnh ra vào trạm, cửa tròn | GD-208, 216, 221 | M |
 | U-203 | **Đã gộp 2027-01-01**, bong bóng hình Tikko, hình vẽ trong Sổ tay và bảng TempPort đi cùng U-207. Toàn bộ lời thoại và chữ mới | GD-175, 218 | M |
 | U-204 | Ô nhiệm vụ có danh sách vật liệu, vệt sáng chỉ đường, dạy bắn, bớt câu hướng dẫn, nút Bản đồ và các nút đầu màn nền kem như web | GD-181, 205, 206, 209 | L |
 | U-205 | **Đã gộp 2027-01-01**, còn góc vàng ở 25% phải nét đứt và nháy, vạch ngắm cho tay cầm. HUD buổi trong ngày, quãng cách tới trạm, dấu về trạm, kim neon, hình cảnh báo Oxy ở 50%, 25%, 10% (HUD-21) | GD-178, 179, 210, 213 | M |
 | U-205b | **Đã gộp 2027-01-01.** Sửa năm chỗ HUD lệch web: bốn góc nét đứt nháy ở 25%, nền cho chữ "Oxy thấp", ô dụng cụ chưa chọn, bỏ vòng cam chỗ tương tác, thẻ tên phòng đúng font | GD-210 | S |
 | U-206 | **Đã gộp 2027-01-01.** Menu chính động, poster bốn nhân vật, thẻ chọn neon, chọn được cả bốn người (Unity mới có Việt và Niamh), nối dấu Jonas và Mei trên bản đồ. Giữ hàng chọn Một mình, online, LAN trên màn Thế giới mới vì co-op là cách chơi chính | GD-194, 200, 201, 202 | M |
-| U-207 | **Đã gộp 2027-01-01**, còn đuôi bong bóng Tikko và dòng nhắc đè nhãn. Màn Cảng giờ giao thương giống web 164: thẻ đơn cạnh dock, bảng menu và Fabricator, ống đo, chữ trên sàn đọc được. Ô tiền dùng đồng Tally, hàng dễ phân biệt | GD-180, 199 | M |
+| U-207 | **Đã gộp 2027-01-01**, bảng dịch vụ tàu chưa so ảnh 73. Màn Cảng giờ giao thương giống web 164: thẻ đơn cạnh dock, bảng menu và Fabricator, ống đo, chữ trên sàn đọc được. Ô tiền dùng đồng Tally, hàng dễ phân biệt | GD-180, 199 | M |
 | U-208 | **Đã gộp 2027-01-01**, giọng để U-308. Hai khách Elonko và Trumbo | GD-195, 198 | M |
 | U-208b | Cảnh tàu khách lúc nói chuyện ở trạm, cảnh Elonko bay thử theo số vòng | GD-195, 198 | S |
 | U-209 | Kín màn ở 16:9, 16:10 và 21:9 | GD-152, 222 | M |
