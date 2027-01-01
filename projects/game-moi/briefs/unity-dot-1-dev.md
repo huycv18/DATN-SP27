@@ -263,3 +263,41 @@ Worktree `F:/wt/u402`, nhánh `feat/u402-cho-ngoi`, cắt từ `thu/hinh` ở `9
 Test: PlayMode như `RequestRelayTests` (host và khách trong một tiến trình), cộng EditMode cho luật chỗ ngồi và nội suy. Chơi một mình không được đổi gì, không cấp phát mỗi khung. Việc cần gắn vào prefab thì ghi trong báo cáo. Ghi rõ các bước thử hai máy vào báo cáo.
 
 Theo Luật chung ở đầu file.
+
+## Dev 3: U-403b, rồi U-404
+
+Worktree `F:/wt/u404`, nhánh `feat/u404-cung-chuyen`, cắt từ `4854f0d` (đã có U-403, U-402, U-204). Hai việc, commit riêng, xong U-403b thì báo ngay.
+
+**U-403b, đường để Tech Lead thử hai bản game trên một máy** (GDM yêu cầu). Chỉ có trong Editor và bản dev:
+
+1. Đối số dòng lệnh chạy từ màn mở đầu thật, không chỉ cảnh `Net_Test`: `-novent-join <địa chỉ> [cổng]` vào phòng LAN, `-novent-profile <tên>` dùng hồ sơ riêng để hai bản trên một máy không trùng người, `-novent-saves <thư mục>` để bản lưu không đè nhau.
+2. Ghi log mỗi 2 giây: mình là ai, chỗ ngồi, cảnh, vị trí mình và vị trí từng người đang thấy. Đủ để đọc hai file log mà biết hai bên khớp.
+3. Một lệnh dựng bản dev Windows (`BuildPipeline`, menu Novent, gọi được bằng mã) ra `F:/novent-build/dev`, không ghi vào repo.
+
+**U-404, cùng một chuyến.** Đọc trước: `unity-co-op.md`, `.claude/rules/coop.md`, `Gameplay/Map`, `Gameplay/Creatures`, `Gameplay/Gear`, `Gameplay/Expedition`.
+
+1. Cùng map: khách dựng map theo seed ngày của host, nhận danh sách đồ đã lấy trong ngày, các chỗ đã thấy, cửa đã mở. Vào muộn nhận đủ.
+2. Node: host quyết ai đào, đào tới đâu, vỡ lúc nào. Đồ rơi ra một người nhặt, người kia thấy mất.
+3. Driftlife: host chạy hành vi, mọi máy thấy cùng vị trí, trạng thái, máu. Bắt và bắn từ khách đi qua yêu cầu, host kiểm tầm và tra số.
+4. Hiểm họa theo giờ của chuyến, khớp giữa hai máy.
+5. Kết chuyến: host nhận Oxy còn lại của khách. Hàng mang về vào kho chung một lần. Một người về trước, người kia vẫn bay.
+6. Chơi một mình không đổi gì: bot 6 seed phải ra cùng ngày như trước (7, 8, 7, 7, 8, 7).
+
+Không sửa `CreatureView.cs`: Codex làm U-305 ở đó. Gói lớn thì chia commit theo từng mục. Test PlayMode host và khách trong một tiến trình cho mục 1, 2, 3, 5.
+
+Theo Luật chung ở đầu file.
+
+## Dev 4: U-208b và phần lẻ
+
+Worktree `F:/wt/u208b`, nhánh `feat/u208b-canh-khach`, cắt từ `4854f0d`. Commit riêng từng mục.
+
+1. U-208b: cảnh tàu Elonko, Trumbo lúc nói chuyện ở trạm và cảnh Elonko bay thử 1 hoặc 2 vòng. Mẫu: `src/render/canh-vip.mjs`, `src/tools/tram.mjs` dòng 55 tới 65 và 441, `src/render/cang.mjs` dòng 277. Ảnh `mau-web-164/noi/vip_Gap_*.png`. Đang có: `TradeViews/Views/VipShipView.cs`, `IVipTrade.ElonkoFlightLaps`, đủ hình dọc, ngang, mặt sau trong Visual Catalog. Giảm chuyển động thì theo web.
+2. Phần còn của U-204: đường ngắm khi dùng tay cầm, dấu đích (`render/ngam.mjs`), nút X ở bảng không có thanh đầu. Tờ hình của Tikko: web cho bay một lần (GD-189), Unity chưa có, làm như web.
+3. Bản đồ: mây đang lặp đều thành hàng như vảy cá, web rải lệch và to nhỏ khác nhau (`UI/Map/MapFogGraphic.cs`). Vùng đã tới có câu tả dưới tên như web ("Home Basin", ảnh 64).
+4. Bong bóng hình ở nút mua bình Oxy trong báo cáo khi chưa có Linh (`ui/man/bao-cao.mjs` dòng 40, 58, ô `oxy` của `NPC_Tikko_Bubbles_Sheet`).
+
+Không sửa `CreatureView.cs` (Codex), không sửa `Scripts/Net`, `Gameplay/Map`, `Gameplay/Expedition` (Dev 3).
+
+Lưu ý từ lượt soát trước: tìm đường mỗi lần đẩy vào tường từng quét cả phòng, test lên 170 giây. Việc chạy nhiều lần thì giới hạn vùng tìm. Hình giao diện mới phải có dòng trong `AssetManifest.csv` và hình chép theo.
+
+Theo Luật chung ở đầu file.
