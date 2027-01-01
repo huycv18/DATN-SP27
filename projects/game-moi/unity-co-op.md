@@ -37,3 +37,12 @@ Game co-op giữa bạn bè, không chống gian lận. Chỉ sửa chỗ làm s
 | Người rời lúc đang sạc hay làm mát vẫn giữ chỗ. Cảng cho qua kiểm tầm với người ở máy khác. Số lượng hàng quá lớn làm tràn phép tính | U-407 |
 | Sát thương, choáng, giữ, vị trí thả pod, mở cửa, hết Oxy lấy thẳng theo lời máy khách | U-404, U-406: host tự kiểm tầm và tự tra số khi viết lại phần đó |
 | Lệnh cheat chạy được từ máy khách | Để nguyên, chỉ có ở bản dev, tiện thử co-op |
+
+## Còn nợ sau U-403, U-402 (2027-01-01, Dev 3 báo)
+
+| Chỗ hở | Xử lý ở |
+|---|---|
+| Rớt giữa chuyến rồi vào lại thì là người bay mới, bình đầy, đứng ở cửa. Phải nhận lại Oxy lúc rớt | U-404, mục 5 |
+| Host chưa phát hiện người kia rớt thì người đó vào lại bị báo phòng đầy. Cùng hồ sơ máy thì nên thay kết nối cũ | U-404 |
+| Khách chưa nhận `TripEndedEvent`, nên chưa có báo cáo khi về | U-404, mục 5 |
+| Chưa thử hai bản game riêng: vào trạm thấy nhau, cùng ra ngoài, vào Cinder, rớt rồi vào lại trong 15 giây, người thứ ba vào phòng hai chỗ | Tech Lead, khi có U-403b |

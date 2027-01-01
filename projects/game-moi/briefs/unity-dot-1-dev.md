@@ -281,6 +281,7 @@ Worktree `F:/wt/u404`, nhánh `feat/u404-cung-chuyen`, cắt từ `4854f0d` (đ�
 3. Driftlife: host chạy hành vi, mọi máy thấy cùng vị trí, trạng thái, máu. Bắt và bắn từ khách đi qua yêu cầu, host kiểm tầm và tra số.
 4. Hiểm họa theo giờ của chuyến, khớp giữa hai máy.
 5. Kết chuyến: host nhận Oxy còn lại của khách. Hàng mang về vào kho chung một lần. Một người về trước, người kia vẫn bay.
+   Rớt rồi vào lại giữa chuyến thì nhận lại Oxy lúc rớt, không được bình đầy. Cùng hồ sơ máy vào lại khi host chưa biết đã rớt thì thay kết nối cũ, không báo phòng đầy.
 6. Chơi một mình không đổi gì: bot 6 seed phải ra cùng ngày như trước (7, 8, 7, 7, 8, 7).
 
 Không sửa `CreatureView.cs`: Codex làm U-305 ở đó. Gói lớn thì chia commit theo từng mục. Test PlayMode host và khách trong một tiến trình cho mục 1, 2, 3, 5.
