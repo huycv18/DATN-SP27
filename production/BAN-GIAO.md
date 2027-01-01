@@ -14,7 +14,7 @@ Phiên nào đọc file này cũng làm tiếp được ngay, kể cả ở tài
 - 22:45, Claude 72%, đang tiết kiệm: không Dev Claude nào chạy. Bốn nhân vật 3D đã vào nhánh chung. Nhánh chung `35bb025`, submodule asset ở nhánh local `feat/web-164-paintings`. Đã gộp U-102, 103, 106, 107, 108, 301, 401, phần Việt của U-302, bốn cảnh U-307.
 - 2027-01-01 04:00. Nhánh chung `feat/web-164-port` (`9c956c8`, chưa push) có thêm U-210, U-205, U-205b, U-105, U-112b, U-110, U-113, U-203, U-208, U-207, U-206, U-115, U-202. EditMode 1732 đạt, PlayMode 4, lượt phím hai ca đạt, bot 6/6, chương xong ngày 7 tới 8 (theo Tech Lead). Sim cho lối chơi chỉ mua van cũng ra 7 tới 8 ngày nên không sửa số.
 - 07:50: Dev 3 làm U-403 rồi U-402. Dev 4 sửa U-202c rồi U-204. U-208b xếp sau. Codex có đề U-305 trong hàng chờ, chạy khoảng 08:50 ở `F:/wt/u305`.
-- Codex: U-203, U-208 bị model tiết kiệm bỏ dở, đã xếp lại và chạy lại từ 03:49. Từ 70% hạn mức Codex chỉ nhận việc đọc. Hàng chờ nghỉ khi RAM trống dưới 800 MB.
+- Codex: U-203, U-208 bị model tiết kiệm bỏ dở, đã xếp lại và chạy lại từ 03:49. Từ 70% hạn mức Codex chỉ nhận việc đọc. Hàng chờ nghỉ khi RAM trống dưới 800 MB. Mọi đề phải có dòng cấm sửa `Content/Tables` của Unity: bảng chỉ sửa ở `config` rồi chạy `xuat-unity.mjs`, cần dòng mới thì ghi vào báo cáo.
 - Lead chưa chơi tay được, thử bằng máy (kế hoạch mục 9, Nợ chơi tay).
 - Đề: `projects/game-moi/briefs/unity-dot-2.md`. Mã và GDD web 164 để tra: `the-novent-luu-tru/web-164-ma`.
 - Chờ Lead: cho xóa 50 hình cũ của bốn cảnh trong submodule asset (không ai dùng) hay để lại.
