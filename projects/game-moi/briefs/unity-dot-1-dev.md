@@ -341,3 +341,12 @@ Theo Luật chung ở đầu file.
 - **Làm**: hai phase, rời tổ, chết, xác, khớp các trạng thái luật đang có.
 - **Xong khi**: `bien-dich.py` sạch, có test khớp trạng thái luật sang động tác. Ghi rõ các bước trong Editor.
 - **Giới hạn**: chỉ đổi hình. Luật, vùng trúng đòn, HP, nhịp đòn giữ nguyên từng số. Không tự mở Unity.
+
+## Dev 3: U-405b Truyện và mốc cho khách (2027-01-01, 13:00)
+
+- **Lỗi thấy khi thử hai bản game**: trạng thái truyện của host chưa hề gửi sang khách. Khách bỏ qua cảnh tỉnh dậy, đi một chuyến, về trạm thì cảnh đó phát lại. `PendingSceneId` bên khách kẹt ở `UI-05`.
+- **Worktree**: `F:/wt/u405b`, nhánh `feat/u405b-truyen-khach`, đã gồm U-404b, U-402b.
+- **Đọc trước**: `StoryService.cs`, `StoryTriggers.cs`, `ISyncedDayCycle`, `ISyncedVipTrade` và chỗ `CrewRelay`, `Net` ghi chúng. `UI/Flow/UiFlow.cs`, `StationQueue.cs`.
+- **Làm**: host gửi cho khách các cảnh đang chờ, các mốc đã đạt, trạng thái hết chương. Khách vào giữa chừng nhận đủ. Mốc đổi thì khách thấy thông báo một lần, người vừa vào không bị dồn thông báo cũ. Một người bỏ qua cảnh thì cảnh không mở lại cho chính người đó, người kia đang xem dở vẫn xem hết.
+- **Xong khi**: `bien-dich.py` sạch, test hai dịch vụ nói chuyện qua cùng một luồng byte như `CreatureSyncTests`. Test khách bỏ cảnh, nạp lại cảnh trạm, cảnh không phát lại.
+- **Giới hạn**: kho, chế, nâng cấp, sửa khoang là U-405 của Codex, không đụng. Không đổi luật truyện, lời thoại. Không tự mở Unity.
