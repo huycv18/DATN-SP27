@@ -24,7 +24,7 @@ Phiên nào đọc file này cũng làm tiếp được ngay, kể cả ở tài
 
 ## Tech Lead
 
-- Nhánh chung `feat/web-164-port` ở `9c956c8`: EditMode 1732 đạt, PlayMode 4 đạt, hai ca chơi bằng phím đạt, 0 trượt, bot 6/6 và ca hết Oxy đạt. Đã có U-102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 112b, 113, 114, 115, 202, 203, 205, 206, 207, 208, 210, U-401, 10 file của U-101, bốn cảnh vẽ mới của U-307, U-301, U-302 trừ phần hai (bốn người 3D trong game thật). Chưa push. Submodule asset trỏ tới nhánh `feat/web-164-paintings` chỉ có trên máy này: khi được push thì đẩy submodule trước.
+- Nhánh chung `feat/web-164-port` ở `00e0ad4`: EditMode 1732 đạt, PlayMode 4 đạt, hai ca chơi bằng phím đạt, 0 trượt, bot 6/6 và ca hết Oxy đạt. Đã có U-102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 112b, 113, 114, 115, 202, 203, 205, 206, 207, 208, 210, U-401, 10 file của U-101, bốn cảnh vẽ mới của U-307, U-301, U-302 trừ phần hai (bốn người 3D trong game thật). Chưa push. Submodule asset trỏ tới nhánh `feat/web-164-paintings` chỉ có trên máy này: khi được push thì đẩy submodule trước.
 - Bot hết chương sau U-208 (và U-203): seed 1 tới 6 ở ngày 7, 8, 7, 7, 8, 7. Sau U-110 là 7, 8, 7, 7, 8, 8. Trước U-110 là 6, 6, 6, 7, 6, 6. Oxy thấp nhất 50, hạ Scrapmaw 72 giây. Tally và Oxy từng ngày: `production/reports/2027-01-01-unity-bot-u110.md`. GDM đã so với sim, giữ nguyên số. Bảng còn lệch web 164: VfxProfile (U-306).
 - U-112b đã gộp: nhiều phòng cùng hiện trên tranh, nóc mờ theo từng cửa như web. Điểm cửa là số tính từ web 164, nằm ở `RoomSpotPlan.Door` và `StationLayout.asset`: đổi bố cục trạm thì phải đổi theo. Hai phòng cùng mở tốn 24,8 MB tranh. Tranh phòng xa chưa nhả, để U-502 làm cùng lúc đo tốc độ khung. Đứng sâu trong phòng thì Trung tâm đóng và lộ vài mảnh nối ở mép tranh, web 164 cũng vậy. Ảnh: `anh-unity/u112b/`.
 - Phiên bán của bot dài thêm 1 giây vì tàu lành đậu lại, một seed mất 3 dịch vụ và 46 Tally. Số mẫu trong `ScriptedSessionTests` đã ghi lại.
@@ -35,6 +35,7 @@ Phiên nào đọc file này cũng làm tiếp được ngay, kể cả ở tài
   - U-208: cảnh tàu Elonko, Trumbo lúc nói chuyện ở trạm và cảnh Elonko bay thử (U-208b). 43 giọng để U-308 (`projects/game-moi/am-thanh/goc/giong`).
   - U-207: nút mua bình Oxy ở báo cáo chưa bấm thử. Chưa so bảng dịch vụ tàu với ảnh web 73.
   - U-206: menu có thêm "Thế giới đã lưu", "Tham gia" và màn Thế giới mới có hàng chọn Một mình, online, LAN, vì web không có co-op (GDM quyết). Chưa thử hai máy.
+- Sau mỗi lần gộp gói có chạm bảng: chạy `xuat-unity.mjs --kiem`. Codex từng thêm dòng thẳng vào Unity ở U-203, U-208, xuất lại là mất. Giờ chỉ còn `VfxProfile` lệch (U-306). Dòng chỉ Unity cần thì để ở `config/unity-rieng/them/`.
 - Đọc bản lưu: `JsonUtility` trả chuỗi null thành chuỗi rỗng. So bằng `string.IsNullOrEmpty`, đừng so `!= null` (U-208 từng làm người chơi không ngủ được).
 - Graphic tự viết cho giao diện phải có `[RequireComponent(typeof(CanvasRenderer))]`, thiếu là không vẽ mà không báo lỗi. Font Montserrat không có ▽ ◇ □ ▸: vẽ bằng `MenuSign`.
 - Bản lưu (U-113): đổi cách bộ sinh map rải đồ thì tăng `MapDaySaveData.CurrentGenerator`, không thì danh sách đã lấy trong ngày chỉ sai chỗ. File lưu của bản game mới hơn không bị ghi đè.
