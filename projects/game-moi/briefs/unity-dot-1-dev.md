@@ -212,5 +212,8 @@ Worktree `F:/wt/u202b`, nhánh `feat/u202b-hinh-cua`, cắt từ `feat/web-164-p
 4. Cái đèn nhỏ cũ đang đứng giữa cửa (xem ảnh): web dời nó sang bên trái cửa. Tìm nguồn và đặt theo web.
 5. Hình nằm ở `hinh-unity-164/Assets/...`, dòng bảng kê ở `them-vao-AssetManifest.csv`: chép hình và thêm dòng vào `AssetManifest.csv` trong worktree. `.meta` và Visual Catalog do Tech Lead làm. Id hình theo `Gameplay/Visuals/Art/ArtNaming.cs`, khung dải và điểm neo xem `hinh-unity-164/so-lieu`.
 6. Bộ đếm rút ngắn chuyển cảnh tính theo thế giới như web, không theo lần chạy game.
+7. Oxy không được trôi trong lúc chuyển cảnh nếu web không trôi: giờ mất 1,25 giây trước khi đổi cảnh. Xem web dừng gì lúc đó rồi làm đúng, có test. Co-op: không dừng mô phỏng của host vì một người đang chuyển cảnh.
+8. Về bằng Beacon: làm đúng như web, có cảnh hay không thì theo mã web.
+9. Tắt vòng đáp cũ vẽ trong tranh BEN-EMBER ở chỗ cửa tròn, nếu miếng vá sàn chưa che hết.
 
 Theo Luật chung ở đầu file.
