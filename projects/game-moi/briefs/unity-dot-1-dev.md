@@ -325,3 +325,19 @@ Worktree và commit gốc Tech Lead báo lúc giao. Đọc bảng "Thử hai b�
 4. Log `[Pos]` thêm: số node đã lấy, số con đang thấy, ai đã về. Để đọc hai log mà so.
 
 Theo Luật chung ở đầu file.
+
+## Dev 3: U-303 Ingrid và Linh 3D (2027-01-01, 11:30)
+
+- **Worktree**: `F:/wt/u303`, nhánh `feat/u303-ingrid-linh`.
+- **Đọc trước**: mục U-301, U-302 ở trên, `tools/nhan-vat-3d/xuat-glb/doc-truoc.md`. Web: `NPC_3D` trong `nhan-vat/dung.mjs`, clip `lamNPC`, `nghiNPC`, `ngoiNPC` trong `khung-chinh.mjs`, lối đi `src/tram/npc.mjs`.
+- **Làm**: mở rộng `xuat-glb/lay.mjs` để xuất Ingrid và Linh từ tag `web-164`, để ở `C:/Users/AHy/the-novent-luu-tru/glb-ingrid-164` và `glb-linh-164`. Trong Unity hai người dùng lại đường nhân vật 3D của U-302 thay tấm 2D, đi lại, làm việc, ngồi nghỉ như web.
+- **Xong khi**: `kiem.py` đạt cho hai GLB, `bien-dich.py` sạch, có test chọn clip theo việc đang làm. Ghi rõ các bước tôi phải làm trong Editor (nhập GLB, dựng prefab).
+- **Giới hạn**: không sửa lối đi, lời thoại, giờ giấc. Không tự mở Unity, không nhập vào `F:/The-Novent`.
+
+## Dev 4: U-304 Scrapmaw 3D (2027-01-01, 11:30)
+
+- **Worktree**: `F:/wt/u304`, nhánh `feat/u304-scrapmaw`, cắt từ U-306 vì gói đó sửa chớp trúng đòn (`BossHitFlash.cs` dùng lại được).
+- **Nguồn**: `greybox-web/src/trum-3d` ở tag `web-164`. Xuất GLB theo đường của `tools/nhan-vat-3d/xuat-glb` nếu được, chỉ viết C# cho phần chuyển động tính liên tục.
+- **Làm**: hai phase, rời tổ, chết, xác, khớp các trạng thái luật đang có.
+- **Xong khi**: `bien-dich.py` sạch, có test khớp trạng thái luật sang động tác. Ghi rõ các bước trong Editor.
+- **Giới hạn**: chỉ đổi hình. Luật, vùng trúng đòn, HP, nhịp đòn giữ nguyên từng số. Không tự mở Unity.
