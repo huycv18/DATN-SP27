@@ -12,8 +12,8 @@ Phiên nào đọc file này cũng làm tiếp được ngay, kể cả ở tài
 - Remote Control chỉ bật ở GDM, Tech Lead, Art Lead. Lead dùng điện thoại.
 - Đã nhận: U-006, U-005, một phần U-101, U-007 phần ảnh (tag `web-164`, chỉ có trên máy này), bảng kê U-307, GLB Việt.
 - 22:45, Claude 72%, đang tiết kiệm: không Dev Claude nào chạy. Bốn nhân vật 3D đã vào nhánh chung. Nhánh chung `35bb025`, submodule asset ở nhánh local `feat/web-164-paintings`. Đã gộp U-102, 103, 106, 107, 108, 301, 401, phần Việt của U-302, bốn cảnh U-307.
-- 2027-01-01 04:00. Nhánh chung `feat/web-164-port` (`c92a4ae`, chưa push) có thêm U-210, U-205, U-205b, U-105, U-112b, U-110, U-113, U-203, U-208, U-207. EditMode 1664 đạt, PlayMode 4, lượt phím hai ca đạt, bot 6/6, chương xong ngày 7 tới 8 (theo Tech Lead). Sim cho lối chơi chỉ mua van cũng ra 7 tới 8 ngày nên không sửa số.
-- 06:40: Tech Lead đang gộp U-206 (`F:/wt/u206`), rồi sửa lẻ màn Cảng và U-208b. Dev 3 làm U-115, Dev 4 làm U-202. Gói kế cho Codex: U-305, viết đề sau khi U-206 gộp.
+- 2027-01-01 04:00. Nhánh chung `feat/web-164-port` (`6eb1ab0`, chưa push) có thêm U-210, U-205, U-205b, U-105, U-112b, U-110, U-113, U-203, U-208, U-207, U-206, U-115, U-202. EditMode 1721 đạt, PlayMode 4, lượt phím hai ca đạt, bot 6/6, chương xong ngày 7 tới 8 (theo Tech Lead). Sim cho lối chơi chỉ mua van cũng ra 7 tới 8 ngày nên không sửa số.
+- 07:20: Dev 3 sửa U-115b rồi U-402, U-403. Dev 4 sửa U-202b rồi U-204. Tech Lead sửa lẻ màn Cảng và U-208b. Codex có đề U-305 trong hàng chờ, chạy khoảng 08:50 ở `F:/wt/u305`.
 - Codex: U-203, U-208 bị model tiết kiệm bỏ dở, đã xếp lại và chạy lại từ 03:49. Từ 70% hạn mức Codex chỉ nhận việc đọc. Hàng chờ nghỉ khi RAM trống dưới 800 MB.
 - Lead chưa chơi tay được, thử bằng máy (kế hoạch mục 9, Nợ chơi tay).
 - Đề: `projects/game-moi/briefs/unity-dot-2.md`. Mã và GDD web 164 để tra: `the-novent-luu-tru/web-164-ma`.
