@@ -141,12 +141,12 @@ Phần nền (U-401 tới U-403) chạy **song song từ chặng 1**, không đ�
 |---|---|---|
 | U-401 | Máy khách gửi được yêu cầu tới host, có mã giao dịch chống làm hai lần. **Đã gộp 2026-12-31**, chưa thử hai bản game riêng và Relay. Thiết kế và lỗi đã soát `unity-co-op.md` | L |
 | U-402 | **Đã gộp 2027-01-01**, hai bản game qua LAN trên một máy: vào lại đúng chỗ, trừ khi khách bị tắt ngang (U-402b). Chỗ người chơi 1 tới 4, giữ 15 giây khi rớt mạng | M |
-| U-402b | Khách bị tắt ngang thì host LAN vẫn nhận người vào lại và người mới. Làm sau U-404. Chi tiết: `unity-co-op.md` | S |
+| U-402b | **Đã gộp 2027-01-01**, đủ vòng test ở `e2be484`. Khách bị tắt ngang thì host LAN vẫn nhận người vào lại và người mới. Làm sau U-404. Chi tiết: `unity-co-op.md` | S |
 | U-403 | **Đã gộp 2027-01-01**, hai bản game qua LAN trên một máy thấy nhau. Chưa thử Relay. Hai người thấy nhau bay và đi trong trạm | M |
 | U-404 | **Đã gộp 2027-01-01**, còn lỗi ở U-404b. Cùng map, node, Driftlife, đồ rơi. Host nhận Oxy còn lại của khách khi về trạm và tự kiểm khách đứng đúng chỗ bơm (dư từ U-104). Khách nhận seed map ngày và danh sách đồ đã lấy (dư từ U-105) | L |
-| U-404b | Chủ phòng còn ở ngoài thì khách ở hành lang phải có nút Về trạm. Hàng đợi gói tin đầy ở máy khách. Thử bắt Driftlife, đồ rơi, kết chuyến, Cinder bằng hai bản game | M |
+| U-404b | **Đã gộp 2027-01-01**, đủ vòng test ở `e2be484`. Chủ phòng còn ở ngoài thì khách ở hành lang phải có nút Về trạm. Hàng đợi gói tin đầy ở máy khách. Thử bắt Driftlife, đồ rơi, kết chuyến, Cinder bằng hai bản game | M |
 | U-405b | Truyện và mốc gửi từ host sang khách: hiện khách xem lại cảnh tỉnh dậy sau mỗi chuyến. Dev 3. Làm trước U-408 | M |
-| U-405 | Kho, chế, nâng cấp, sửa khoang, dụng cụ theo từng người | L |
+| U-405 | Codex xong, GDM đã soát 2027-01-01, chờ gộp và thử hai bản game. Kho, chế, nâng cấp, sửa khoang, dụng cụ theo từng người | L |
 | U-406 | Người chết ngạt tự chọn giữ 1 đơn vị dù người kia về an toàn (K2). Ngạt, chia Oxy, cùng kéo buồng ngủ đông | M |
 | U-407 | Cảng hai người, Scrapmaw hai người | L |
 | U-408 | Thoại, phim, tạm dừng khi có hai người. Phần gửi truyện và mốc sang khách đã tách ra U-405b | S |
