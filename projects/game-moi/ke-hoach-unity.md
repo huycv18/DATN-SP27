@@ -102,15 +102,16 @@ Không mang G14b (đổi hàng cũ trong bản lưu web): bản Unity chưa có 
 | U-201 | Phim mở đầu tám cảnh, phụ đề tách lớp, bỏ qua, xem lại | GD-207, 219 | L |
 | U-202 | **Đã gộp 2027-01-01.** Màn tải tranh C, chuyển cảnh ra vào trạm, cửa tròn | GD-208, 216, 221 | M |
 | U-203 | **Đã gộp 2027-01-01**, bong bóng hình Tikko, hình vẽ trong Sổ tay và bảng TempPort đi cùng U-207. Toàn bộ lời thoại và chữ mới | GD-175, 218 | M |
-| U-204 | **Đã gộp 2027-01-01**, còn đường ngắm tay cầm, dấu đích, tờ hình Tikko bay, nút X ở bảng không có thanh đầu, chưa nhìn phao tập bắn. Ô nhiệm vụ có danh sách vật liệu, vệt sáng chỉ đường, dạy bắn, bớt câu hướng dẫn, nút Bản đồ và các nút đầu màn nền kem như web | GD-181, 205, 206, 209 | L |
+| U-204 | **Đã gộp 2027-01-01**, đường ngắm và dấu đích tách sang U-211, chưa nhìn phao tập bắn, tờ hình Tikko bay, nút X ở Cài đặt và Tạm dừng. Ô nhiệm vụ có danh sách vật liệu, vệt sáng chỉ đường, dạy bắn, bớt câu hướng dẫn, nút Bản đồ và các nút đầu màn nền kem như web | GD-181, 205, 206, 209 | L |
 | U-205 | **Đã gộp 2027-01-01**, còn góc vàng ở 25% phải nét đứt và nháy, vạch ngắm cho tay cầm. HUD buổi trong ngày, quãng cách tới trạm, dấu về trạm, kim neon, hình cảnh báo Oxy ở 50%, 25%, 10% (HUD-21) | GD-178, 179, 210, 213 | M |
 | U-205b | **Đã gộp 2027-01-01.** Sửa năm chỗ HUD lệch web: bốn góc nét đứt nháy ở 25%, nền cho chữ "Oxy thấp", ô dụng cụ chưa chọn, bỏ vòng cam chỗ tương tác, thẻ tên phòng đúng font | GD-210 | S |
 | U-206 | **Đã gộp 2027-01-01.** Menu chính động, poster bốn nhân vật, thẻ chọn neon, chọn được cả bốn người (Unity mới có Việt và Niamh), nối dấu Jonas và Mei trên bản đồ. Giữ hàng chọn Một mình, online, LAN trên màn Thế giới mới vì co-op là cách chơi chính | GD-194, 200, 201, 202 | M |
 | U-207 | **Đã gộp 2027-01-01**, bảng dịch vụ tàu chưa so ảnh 73. Màn Cảng giờ giao thương giống web 164: thẻ đơn cạnh dock, bảng menu và Fabricator, ống đo, chữ trên sàn đọc được. Ô tiền dùng đồng Tally, hàng dễ phân biệt | GD-180, 199 | M |
 | U-208 | **Đã gộp 2027-01-01**, giọng để U-308. Hai khách Elonko và Trumbo | GD-195, 198 | M |
-| U-208b | Cảnh tàu khách lúc nói chuyện ở trạm, cảnh Elonko bay thử theo số vòng | GD-195, 198 | S |
+| U-208b | **Đã gộp 2027-01-01**, chưa nhìn cảnh bay thử, Trumbo mới thử mở và bỏ qua. Cảnh tàu khách lúc nói chuyện ở trạm, cảnh Elonko bay thử theo số vòng | GD-195, 198 | S |
 | U-209 | Kín màn ở 16:9, 16:10 và 21:9 | GD-152, 222 | M |
 | U-210 | **Đã gộp 2027-01-01**, cỡ chữ 125% mới xem ở Xưởng và Cửa khí. Bốn chỗ đổi cách hiện: Cargo dạng danh sách cuộn, cỡ chữ 90 tới 125%, đơn tàu và thẻ dịch vụ chỉ có vạch không ghi giây (HCH-06, 18), dock chỉ ghi chữ khi chưa dùng được (HCH-17) | `ux-ui.md` | S |
+| U-211 | Ngắm bằng cần phải của tay cầm, đường ngắm và dấu đích như web | GD-209 | S |
 
 **Cổng 2:** Lead chơi ngày đầu trên bản Unity và duyệt.
 
@@ -139,8 +140,9 @@ Phần nền (U-401 tới U-403) chạy **song song từ chặng 1**, không đ�
 | Mã | Việc | Cỡ |
 |---|---|---|
 | U-401 | Máy khách gửi được yêu cầu tới host, có mã giao dịch chống làm hai lần. **Đã gộp 2026-12-31**, chưa thử hai bản game riêng và Relay. Thiết kế và lỗi đã soát `unity-co-op.md` | L |
-| U-402 | **Đã gộp 2027-01-01**, mới test trong một tiến trình, chờ thử hai bản game (U-403b). Chỗ người chơi 1 tới 4, giữ 15 giây khi rớt mạng | M |
-| U-403 | **Đã gộp 2027-01-01**, mới test trong một tiến trình, chờ thử hai bản game (U-403b). Hai người thấy nhau bay và đi trong trạm | M |
+| U-402 | **Đã gộp 2027-01-01**, hai bản game qua LAN trên một máy: vào lại đúng chỗ, trừ khi khách bị tắt ngang (U-402b). Chỗ người chơi 1 tới 4, giữ 15 giây khi rớt mạng | M |
+| U-402b | Khách bị tắt ngang thì host LAN vẫn nhận người vào lại và người mới. Làm sau U-404. Chi tiết: `unity-co-op.md` | S |
+| U-403 | **Đã gộp 2027-01-01**, hai bản game qua LAN trên một máy thấy nhau. Chưa thử Relay. Hai người thấy nhau bay và đi trong trạm | M |
 | U-404 | Cùng map, node, Driftlife, đồ rơi. Host nhận Oxy còn lại của khách khi về trạm và tự kiểm khách đứng đúng chỗ bơm (dư từ U-104). Khách nhận seed map ngày và danh sách đồ đã lấy (dư từ U-105) | L |
 | U-405 | Kho, chế, nâng cấp, sửa khoang, dụng cụ theo từng người | L |
 | U-406 | Ngạt, chia Oxy, cùng kéo buồng ngủ đông | M |
