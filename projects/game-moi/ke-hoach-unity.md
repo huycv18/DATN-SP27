@@ -121,8 +121,8 @@ Không mang G14b (đổi hàng cũ trong bản lưu web): bản Unity chưa có 
 |---|---|---|---|
 | U-301 | **Mẫu thử:** một nhân vật 3D có xương trong Unity, che khuất đúng với hình 2D. **Đạt 2026-12-31**, xuất GLB từ mã web dùng được, không phải dựng lại model | GD-150 | M |
 | U-302 | **Phần một xong 2026-12-31: cả bốn người, hai bộ đồ. Phần hai còn lò xo đồ treo, ghim bàn chân, dáng ngạt, răng cưa ở viền.** Bốn nhân vật chính và động tác bay, đi, chạy, cầm dụng cụ | GD-144, 150, 168, 217 | L |
-| U-303 | Ingrid và Linh 3D, đi lại và làm việc | GD-182 | M |
-| U-304 | Scrapmaw 3D hai phase, rời tổ, chết | GD-163, 167, 169 | L |
+| U-303 | **Đã gộp 2027-01-01**, đủ vòng test. Ingrid và Linh 3D, đi lại và làm việc | GD-182 | M |
+| U-304 | Phase 1 đã gộp 2027-01-01, phase 2, rời tổ và chết có mã ở `8d070af`, chưa test. Scrapmaw 3D hai phase, rời tổ, chết | GD-163, 167, 169 | L |
 | U-305 | **Đã gộp 2027-01-01**, chưa nhìn lúc trúng đòn và bị kéo trong chuyến thật. Driftlife chuyển động mượt | GD-149, 162 | M |
 | U-306 | **Đã gộp 2027-01-01**, bóng theo dáng để sau công tắc, chờ Lead chọn. Bóng theo dáng thật, chớp trúng đòn, hiệu ứng, nền và mép màn tối dần theo quãng cách trạm | GD-143, 165, 173, 179 | M |
 | U-307 | Tranh mới và tranh đổi từ 130 tới 164: đưa sang 207, thay 20, gỡ 38. **Phần Art xong 2026-12-31**, hình xếp sẵn ở `the-novent-luu-tru/hinh-unity-164`, Tech Lead nhập theo từng gói | `ban-giao/unity/hinh-130-164.csv` | M |
