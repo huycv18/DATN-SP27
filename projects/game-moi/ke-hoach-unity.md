@@ -126,7 +126,7 @@ Không mang G14b (đổi hàng cũ trong bản lưu web): bản Unity chưa có 
 | U-305 | **Đã gộp 2027-01-01**, chưa nhìn lúc trúng đòn và bị kéo trong chuyến thật. Driftlife chuyển động mượt | GD-149, 162 | M |
 | U-306 | **Đã gộp 2027-01-01**, bóng theo dáng để sau công tắc, chờ Lead chọn. Bóng theo dáng thật, chớp trúng đòn, hiệu ứng, nền và mép màn tối dần theo quãng cách trạm | GD-143, 165, 173, 179 | M |
 | U-307 | Tranh mới và tranh đổi từ 130 tới 164: đưa sang 207, thay 20, gỡ 38. **Phần Art xong 2026-12-31**, hình xếp sẵn ở `the-novent-luu-tru/hinh-unity-164`, Tech Lead nhập theo từng gói | `ban-giao/unity/hinh-130-164.csv` | M |
-| U-308 | Tiếng, giọng, nhạc mới. Đếm 2027-01-01: Unity thiếu 60 trên 158 tiếng và 62 trên 98 câu giọng của `am-thanh/goc`, nhạc đủ. Âm nào web 164 không dùng thì bỏ | GD-145, 153, 198, 207 | M |
+| U-308 | Codex xong, GDM đã soát 2027-01-01, gộp sau U-405. Còn nợ tiếng đồng xu ở báo cáo cảng. Tiếng, giọng, nhạc mới. Đếm 2027-01-01: Unity thiếu 60 trên 158 tiếng và 62 trên 98 câu giọng của `am-thanh/goc`, nhạc đủ. Âm nào web 164 không dùng thì bỏ | GD-145, 153, 198, 207 | M |
 | U-309 | Kịch bản camera, chỉ lấy phần PC | GD-184 | S |
 
 U-301 làm **ngay trong chặng 1**. Model 3D của bản web phần lớn dựng bằng mã, nên phải biết sớm xuất sang Unity được tới đâu.
