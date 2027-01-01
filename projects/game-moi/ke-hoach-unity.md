@@ -149,7 +149,7 @@ Phần nền (U-401 tới U-403) chạy **song song từ chặng 1**, không đ�
 | U-405 | Kho, chế, nâng cấp, sửa khoang, dụng cụ theo từng người | L |
 | U-406 | Người chết ngạt tự chọn giữ 1 đơn vị dù người kia về an toàn (K2). Ngạt, chia Oxy, cùng kéo buồng ngủ đông | M |
 | U-407 | Cảng hai người, Scrapmaw hai người | L |
-| U-408 | Thoại, phim, tạm dừng khi có hai người | S |
+| U-408 | Thoại, phim, tạm dừng khi có hai người. Phần gửi truyện và mốc sang khách đã tách ra U-405b | S |
 
 **Cổng 4:** hai máy chơi từ đầu tới hết chương 1, không dùng lệnh gỡ lỗi. Rút mạng giữa chừng vào lại vẫn còn đồ.
 
