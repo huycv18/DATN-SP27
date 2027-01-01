@@ -185,3 +185,32 @@ Worktree `F:/wt/u202`, nhánh `feat/u202-chuyen-canh`, cắt từ `feat/web-164-
 6. Test EditMode cho luật (tầm mở cửa, mốc giây, bản giảm chuyển động).
 
 Không sửa `UI/Menu` ngoài `LoadingPanel.cs`, không sửa `UI/Map`: U-206 và U-115 đang giữ. Không sửa `Gameplay/TradeViews`: U-207 đang giữ. Theo Luật chung ở đầu file.
+
+## Dev 3: U-115b
+
+Worktree `F:/wt/u115b`, nhánh `feat/u115b-suong-hinh`, cắt từ `feat/web-164-port` ở `6eb1ab0` (đã có U-115, U-206). Luật sương đạt. Còn phần nhìn của bản đồ lớn và minimap chưa giống web.
+
+Ảnh: Unity `anh-unity/u115/ban-do-lon.png`, web `mau-web-164/man/64_WorldMap_DangBay.png`, `80_WorldMap_TrongCinder.png`, `noi/noi_BenEmber.png` (minimap).
+
+1. Sương phủ kín cả khung bản đồ, không chỉ trong đường bao vành đai: giờ nhìn là thấy hết hình dáng bãi. Ngoài vùng đã mở, web chỉ để nét đứt mờ quanh các vùng.
+2. Tên vùng chỉ hiện khi đã tới vùng đó (`tenVung` trong `src/tools/index.mjs`). Lưu cùng phần sương, co-op dùng chung.
+3. Mép sương bồng như mây và có lớp mây nhạt như web nếu làm được bằng mã, không thêm hình mới.
+4. Chú thích có dòng cho dấu quặng và hộp khi trên bản đồ đang có dấu đó, chữ theo web. Dòng Recovery Corridor đang mất dấu màu.
+5. Minimap theo cùng cách che.
+
+Theo Luật chung ở đầu file.
+
+## Dev 4: U-202b
+
+Worktree `F:/wt/u202b`, nhánh `feat/u202b-hinh-cua`, cắt từ `feat/web-164-port` ở `6eb1ab0` (đã có U-202). Luật cửa, chuyển cảnh và màn tải đạt. Đề trước ghi "vẽ bằng mã" là chưa đủ: web dùng hình cho cửa tròn, đèn dẫn và nắp trong trạm.
+
+Ảnh: Unity `anh-unity/u202/cua-mo.png`, `cua-dong.png`, web `mau-web-164/noi/noi_BenEmber.png`, `chuyen_Ra_*.png`, `chuyen_Ve_*.png`.
+
+1. Cửa tròn: thay phần vẽ bằng mã bằng hình `GATE_*`, đúng thứ tự lớp trong `render/cua-tron.mjs` (`veCua`): vá sàn, giếng, cánh (dải khung theo độ mở), vành, bảy đèn chạy vòng, quầng, cột sáng, người chìm.
+2. Đèn dẫn: hình `GUIDE_*`, cáp nối, sóng sáng chạy về cửa (`veDenDan`).
+3. Chuyển cảnh trong trạm: nắp `HATCH_*`, hơi xì, người chui xuống và trèo lên theo `render/chuyen-canh.mjs`. Giờ mới có màn sáng vàng.
+4. Cái đèn nhỏ cũ đang đứng giữa cửa (xem ảnh): web dời nó sang bên trái cửa. Tìm nguồn và đặt theo web.
+5. Hình nằm ở `hinh-unity-164/Assets/...`, dòng bảng kê ở `them-vao-AssetManifest.csv`: chép hình và thêm dòng vào `AssetManifest.csv` trong worktree. `.meta` và Visual Catalog do Tech Lead làm. Id hình theo `Gameplay/Visuals/Art/ArtNaming.cs`, khung dải và điểm neo xem `hinh-unity-164/so-lieu`.
+6. Bộ đếm rút ngắn chuyển cảnh tính theo thế giới như web, không theo lần chạy game.
+
+Theo Luật chung ở đầu file.
