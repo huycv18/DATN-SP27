@@ -10,3 +10,5 @@ Sáu bảng này Hào lập khi làm bản Unity, vì ở bản web chúng nằm
 | `Milestone` | `MOC` trong `greybox-web/src/game/so-tam.mjs`, theo `gdd/he-thong/cot-truyen.md` |
 | `RecipeOutput` | Công thức cho ra món nào: `gdd/he-thong/vat-pham.md`. Công thức ở `chuong-1/Ingredient.csv` chỉ có đầu vào |
 | `Room` | `KHOANG` trong `greybox-web/src/game/so-tam.mjs`, theo `gdd/he-thong/tram-va-cang.md` A3, A4, A8 |
+
+`them/`: dòng thêm vào bảng chung ở `chuong-1` chỉ cho bản Unity. Giờ có `QST-FIZZO`, `QST-DOBU` (GD-195, GD-198), vì ở web chúng nằm trong `src/game/fizzo.mjs`.

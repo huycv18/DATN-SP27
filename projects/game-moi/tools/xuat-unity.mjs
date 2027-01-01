@@ -63,7 +63,9 @@ export function dung(den, tu) {
   const bang = (tu
     ? git('ls-tree', '--name-only', tu, './config/chuong-1/').split('\n').filter((t) => t.endsWith('.csv')).map((t) => basename(t))
     : readdirSync(join(GOC, 'config/chuong-1')).filter((t) => t.endsWith('.csv'))).filter((t) => !KHONG_CHEP.has(t));
-  const ra = bang.map((t) => [t.slice(0, -4), `Tables/${t}`, doc(`config/chuong-1/${t}`)]);
+  // Dòng chỉ bản Unity cần (hai món đặt riêng của khách đặc biệt, ở web nằm trong mã) ghép vào cuối bảng chung.
+  const them = (t) => { const f = join(GOC, 'config/unity-rieng/them', t); return existsSync(f) ? lf(readFileSync(f, 'utf8')).split('\n').slice(1).join('\n') : ''; };
+  const ra = bang.map((t) => [t.slice(0, -4), `Tables/${t}`, doc(`config/chuong-1/${t}`) + them(t)]);
   // Sáu bảng này sinh ra bên Unity sau web 130, nên luôn đọc bản hiện hành.
   for (const t of readdirSync(join(GOC, 'config/unity-rieng')).filter((x) => x.endsWith('.csv'))) ra.push([t.slice(0, -4), `Tables/${t}`, lf(readFileSync(join(GOC, 'config/unity-rieng', t), 'utf8'))]);
   for (const [ten, p] of Object.entries(MAP)) ra.push([ten, `Maps/${ten}.json`, doc(p)]);

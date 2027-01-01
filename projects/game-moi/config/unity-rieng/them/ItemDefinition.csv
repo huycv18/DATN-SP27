@@ -1,0 +1,3 @@
+ItemDefinitionID,NameKey,Category,WeightMode,UnitWeightKg,Status,Note
+QST-FIZZO,Lõi đẩy đặt riêng,QuestItem,Fixed,0,PROPOSED,GD-195
+QST-DOBU,Bảng tên khổng lồ,QuestItem,Fixed,0,PROPOSED,GD-198
